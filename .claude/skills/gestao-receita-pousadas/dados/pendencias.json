@@ -1673,7 +1673,9 @@
       "texto": "O contêiner da sessão foi trocado em 24/11 e o arquivo da credencial do Beds24 (/root/.beds24) sumiu: a API devolve 401. Sem ela, as rotinas não veem reservas, cancelamentos, inventário nem alertas de segurança, e não editam estadia. Salvar o token de longa duração do Beds24 (leitura e escrita de inventário) como segredo de rede do ambiente, host beds24.com, cabeçalho 'token' sem prefixo, pelo cartão que a skill abre (nunca no chat).",
       "atualizacoes": [
         "27/11 09:45 BRT: o cartão de credencial (request_credential, host beds24.com, cabeçalho 'token') foi recusado ou não pôde ser mostrado; não pedir de novo por ele. O dono pode cadastrar em Configurações do ambiente → Editar → Network secrets (host beds24.com, cabeçalho token, sem prefixo). De 24/11 10:53 a 27/11 as rotinas foram cortadas por reinícios do processo."
-      ]
+      ],
+      "resolvido_em": "2026-11-30",
+      "resolucao": "Beds24 responde de novo pelo segredo de rede do ambiente (diagnóstico do dono em 30/11 ~14:20 BRT: GET /properties 200 com 350362 e 350364; calendário 08/12 dos quartos 722805 e 722813, 200). Fim do plano B: conferir na próxima rotina se os scripts beds24.py funcionam com o segredo injetado pelo proxy."
     },
     {
       "id": "plano-20261124-por-gravar",
@@ -1731,6 +1733,17 @@
       "urgencia": 1,
       "aberta_em": "2026-11-30",
       "texto": "Em 30/11 o PriceLabs recusou gravar por data em 6 quartos (Panorâmica I, Afrodite, Panorâmica II, King Spa 7, Balcony, King Spa 2) com 'Pricing data for this date isn't available yet. Please refresh the listing and try again', inclusive em 21-22/12. Nesses 6, a atualização automática da madrugada não rodou (último envio 29/11 13:12 UTC; last_refreshed_at vazio) e o recálculo pela API (10:54 BRT) devolveu o calendário mas não ficou salvo. Só o Moinhos está normal. Pendentes de gravar: Panorâmica I 21/12 R$ 1.824 e 22/12 R$ 1.645; Afrodite 21/12 R$ 2.203 e 22/12 R$ 1.990; King Spa 7 22/12 R$ 1.743; King Spa 2 22/12 R$ 1.733; Balcony 22/12 R$ 1.511. Tentar de novo na próxima rotina; se persistir, o dono abre chamado no suporte do PriceLabs."
+    },
+    {
+      "id": "decisoes-2026-11-30-execucao",
+      "tipo": "skill",
+      "urgencia": 1,
+      "aberta_em": "2026-11-30",
+      "texto": "Executar as decisões de 30/11 (dono: '4 sim, 1 sim, 2 sim, 9 sim'). (4) promoções da Villa: esperar o dono avisar o dia em que tirou as promoções/planos 432138662 e 419782010; no mesmo dia medir o fator e repor o enviado. (1) Natal flexível e (2) Réveillon 29→01: montar o plano de restrições no Beds24 e no PriceLabs, listar no validador as estadias que passam a caber sem pedido (22→25, 24→27, 27→30...) e pedir ao dono o ok ou propor a trava; só então gravar. (9) Natal do Recanto: 09/12 checar vendidas por noite em 23-26/12 (<8 de 16: Moinhos 2.450, Panorâmicas 2.900, Afrodite 3.335, nunca subindo); 16/12 ao piso de feriado (Moinhos e Panorâmica II 1.905, Panorâmica I 2.000, Afrodite 2.300) nas noites com unidade livre. Ordens dono-2026-11-30-*.",
+      "executar_em": [
+        "2026-12-09",
+        "2026-12-16"
+      ]
     }
   ],
   "versao": "2026-11-12T13"

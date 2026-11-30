@@ -7045,6 +7045,15 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
   - King Spa 2 03→07/12: direta de R$ 10.680, cancelada no mesmo dia.
   - Do 5º lote: a de 29-30/11 passou da Balcony para a King Spa 7; a da King Spa 2 em 29/11 foi cancelada.
 
+## 30/11/2026 ~14:10-15:30 — decisões do dono, diagnóstico do Beds24 e relatório compartilhável
+- **Decisões do dono:** "4 sim, 1 sim, 2 sim, 9 sim". Viraram as ordens `dono-2026-11-30-promocoes-villa`, `dono-2026-11-30-natal-flexivel`, `dono-2026-11-30-reveillon-29-01` e `dono-2026-11-30-natal-recanto-dois-passos`, mais a pendência `decisoes-2026-11-30-execucao`.
+- **Beds24 (diagnóstico pedido pelo dono, só GET):**
+  - GET /properties: 200, ids 350362 e 350364, sem mais páginas.
+  - Calendário de 08/12, quartos 722805 e 722813: 200, 1 linha cada.
+  - Resultado: o segredo de rede do ambiente está aplicado; fim do plano B. Na próxima rotina, conferir os scripts `beds24.py`.
+- **Chave da API do PriceLabs:** o dono colou a chave no chat. Ela não foi gravada em arquivo nem no repositório. O formulário seguro falhou porque a sessão estava longa demais. Orientação dada: cadastrar nas configurações do ambiente (Network secrets, host api.pricelabs.co, cabeçalho X-API-Key) e trocar a chave, que ficou exposta no chat.
+- **Relatório completo** da validação e do plano de 12 meses, para compartilhar: https://claude.ai/artifact/B5Qdg1XfTcHthnJEgSAm2K (seções 1 a 7, Anexo A com a concorrência e o growth, Anexo B com os 6 períodos de mercado).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

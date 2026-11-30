@@ -7025,6 +7025,17 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 - **Fatores e RevPAR da semana:** não medidos. Sem Beds24 e sem coleta, não há a busca de vitrine nem a lista completa de reservas da semana. Ficam para quando o Beds24 voltar.
 - **6 quartos sem dado salvo no PriceLabs:** pendência `pricelabs-sem-dado-6-quartos-20261130`.
 
+## 30/11/2026 ~16:45 — validação completa e plano de 12 meses (pedido do dono)
+- **Pedido:** "Vamos lançar um agente Fable 5.2 para que possamos validar tudo que estamos fazendo. [...] análise completa para os próximos 12 meses de toda a nossa concorrência e de tudo que deveremos fazer para que possamos atingir todos os nossos objetivos."
+- **Como foi feito:** workflow com 18 agentes Fable 5.2, todos só de leitura (sem gravação, recálculo ou edição).
+  - 4 auditores: regras, código, operação e estado ao vivo, cada um com um revisor cético.
+  - 6 analistas de mercado, um por período de dez/2026 a nov/2027 (Booking e PriceLabs).
+  - 1 perfil da concorrência e growth.
+  - Síntese, crítico de lacunas e versão final.
+- **Resultado:** 53 achados, 46 confirmados e 7 descartados. A suíte de 523 testes passa. Foram levantadas 39 decisões do dono (0 a 38), cada uma com recomendação.
+- **Arquivos** em `pricelabs/analise-12-meses/`: `relatorio-2026-11-30.md` (relatório final), `validacao.json` (achados e veredictos), `mercado-por-periodo.json`, `concorrencia-e-growth.md` e `lacunas-da-revisao.json`.
+- **Nada muda nas regras sem o "sim" do dono.** Cada resposta vira ordem em `dados/ordens_dono.json` e é executada na primeira rotina que gravar.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

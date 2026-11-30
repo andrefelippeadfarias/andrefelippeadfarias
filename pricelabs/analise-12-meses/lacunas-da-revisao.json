@@ -1,0 +1,152 @@
+[
+ {
+  "item": "Seção 1 (Metas × projeção) e 4.2: só dezembro tem projeção ('provável' R$ 352 mil). Janeiro a novembro têm meta, mas nenhum número de vendido nem de provável.",
+  "por_que": "A própria fonte traz o provável de janeiro: R$ 307 mil, alvo R$ 357 mil (estrategia-dez-jan/estrategia.md:54). O vendido por mês sai dos calendários de hoje e não foi usado. Sem isso o dono não vê a distância até a meta em cada mês.",
+  "como_corrigir": "Acrescentar em 4.2 a coluna 'vendido hoje' (suítes-noite, sem Afrodite, bruto com os lotes suspeitos; rec_<Q>.json de 30/11): dez Recanto 95/465 (20,4%) e Villa 164/465 (35,3%); jan 28 e 43; fev 19 e 13 (de 420); mar 9 e 14; abr 0 e 9 (de 450); mai 16 e 6; jun 12 e 9; jul 1 e 5; ago 3 e 0; set 2 e 1; out 3 e 1; nov 0 e 0. Incluir o provável de janeiro e marcar 'sem projeção' de fevereiro em diante. Dizer que a Afrodite vem sem ocupação no calendário (mu_occupancy = -1), por isso os denominadores 45, 30 e 60."
+ },
+ {
+  "item": "Seção 1 e 4.2: o fechamento de novembro/2026 não aparece, embora hoje seja o último dia do mês.",
+  "por_que": "metas_faturamento.json ('acompanhamento') manda fechar o mês no dia 1 e recalibrar o índice. Novembro tem meta de 370 mínimo / 345 realista e é a base de comparação de tudo.",
+  "como_corrigir": "Incluir o realizado de novembro por pousada contra 220/183 (Recanto) e 150/162 (Villa), marcando que depende do Beds24 ou do Report Builder. Pôr em 5.7, em 01/12: 'fechar novembro e recalibrar o índice'."
+ },
+ {
+  "item": "Seção 4.2, coluna Meta: as metas estão só somadas (Recanto + Villa). Falta a abertura por pousada e os três níveis (hoje / realista / máximo).",
+  "por_que": "metas_faturamento.json → por_pousada e plano-12-meses.md:134-144 trazem a meta por pousada. A soma esconde que a Villa passa o mínimo em abril (193 contra 150) e setembro (180 contra 150), enquanto o Recanto fica abaixo (208 contra 220; 217 contra 220).",
+  "como_corrigir": "Abrir a coluna em Recanto e Villa (ex.: dez 350/265 e 300/257; jan 350/206 e 300/192; ago 350/234 e 300/194) e citar o nível 'máximo' do arquivo."
+ },
+ {
+  "item": "Seção 1: 'Julho e maio superam o mínimo. Dezembro a março, agosto e outubro ficam abaixo nas duas pousadas.'",
+  "por_que": "Incompleto contra plano-12-meses.md:146-148: junho também fica abaixo nas duas (347 contra 350 e 287 contra 300), e o Recanto fica abaixo em abril e setembro. Abril e setembro passam o mínimo só na soma (401 e 397 contra 370).",
+  "como_corrigir": "Reescrever: abaixo nas duas em dez-mar, junho (por pouco), agosto e outubro; só o Recanto em abril e setembro; acima em maio e julho."
+ },
+ {
+  "item": "Seção 4.2 e 4.3: as metas por feriado e por temporada de metas_faturamento.json não foram cobertas.",
+  "por_que": "O arquivo tem piso/base/meta por feriado: Natal 24-26/12 R$ 55,4 / 76,1 / 94,1 mil; Réveillon 29/12-02/01 115,0 / 156,9 / 188,4; Aniversário de SP 33,6 / 47,4 / 60,1; Carnaval 101,4 / 122,4 / 150,1; Páscoa 55,8 / 70,3 / 87,0; Tiradentes 21,6 / 28,2 / 35,4; festas 18/12-02/01 237 / 322 / 395. O relatório só cita os R$ 250 mil do Réveillon (decisão 8) e não diz que a meta realista do arquivo é R$ 188 mil.",
+  "como_corrigir": "Pôr uma linha de meta em cada feriado de 4.3 (dez a abr) com o vendido de hoje, e citar na decisão 8 o valor da meta realista (R$ 188,4 mil). Para Corpus Christi, Namorados, 9 de Julho, 7/9, 12/10, Finados e Proclamação, dizer que não há meta registrada e incluir o pedido na decisão 29."
+ },
+ {
+  "item": "Seção 4.2, março e abril: o realista usado (262 e 401) diverge do bloco 'meses' do mesmo arquivo de metas.",
+  "por_que": "metas_faturamento.json → meses dá 'meta' de R$ 323.658 em março e R$ 396.834 em abril; por_pousada dá 262.066 e 400.833. A diferença de março (R$ 62 mil) é provavelmente o ajuste da Páscoa, mas o relatório não explica qual número vale.",
+  "como_corrigir": "Citar as duas leituras, dizer qual foi adotada e por quê, e pôr a reconciliação entre as pendências do arquivo de metas."
+ },
+ {
+  "item": "Seção 1, ação 3: 'decisões 1, 2 e 9. Juntas valem até R$ 39 mil'. Seção 7, decisão 9: 'até R$ 39 mil, junto com a decisão 1'.",
+  "por_que": "Conta errada contra a fonte: decisão 1 = R$ 14-18 mil, decisão 2 = R$ 8-10 mil, decisão 9 sozinha = até R$ 39 mil (estrategia.md:796, :814, :877). Além disso, os R$ 39 mil foram calculados para a descida direta ao piso com 70% de ocupação; o relatório mudou para dois passos (2.450 e depois 1.905) sem refazer a conta.",
+  "como_corrigir": "Mostrar cada valor em separado, sem somar como se fossem independentes, e marcar que o efeito da decisão 9 em dois passos não foi recalculado."
+ },
+ {
+  "item": "Seção 7, decisão 3: Recanto 01/01 a 3.600 e 02/01 a 2.900 enviados, sem fonte.",
+  "por_que": "A decisão 3 de 27/11 propunha alvo público de R$ 1.950 na Moinhos e R$ 1.750 na King Spa 7 (tabela 3.7), só depois de medir o 01→03 pela régua comparável (estrategia.md:819-824). 3.600 × 0,585 = 2.106, outro alvo. O relatório não diz se a medição foi feita nem de onde vêm os novos valores. Falta também o alvo da King Spa 7.",
+  "como_corrigir": "Citar a medição de 30/11 que sustenta 3.600 e 2.900 (ou voltar aos valores da tabela 3.7), dar o valor da Villa em três preços e dizer que a ordem dono-2026-11-16-reveillon-250k muda."
+ },
+ {
+  "item": "Seção 7: várias propostas de 4.3 e 5 dependem do 'sim' do dono, mas não têm decisão numerada.",
+  "por_que": "O relatório afirma que 'todo valor proposta só entra com ordem sua', mas faltam perguntas para: (a) Moinhos 11-12/12 −10% em 04/12 e King Spa 7 18-19/12 de 2.161 para 1.700, ambas com ordem de preço por data vigente (dono-2026-11-03-recanto-fds-hidro-1211 e dono-2026-11-02-villa-fds-hidro-1218); (b) descida do dia útil em jan/fev (Recanto 1.654→1.400 e 1.478→1.300; Villa 1.598→1.250 e fim de semana 1.998→1.700), contra as ordens de 09/11 e 19/11; (c) cortes da Villa de março a novembro; (d) regra de evento para CBQ e L'Étape; (e) domingo e segunda de ponte mais baratos; (f) descida da Páscoa em 05/03; (g) descidas de junho em D60/D45/D14; (h) degraus de alta de julho; (i) mídia paga, influenciador em permuta e lareira elétrica.",
+  "como_corrigir": "Criar uma decisão para cada grupo, dizendo qual ordem muda (id) e o valor em três preços, ou rebaixar esses itens para 'a estudar' fora das tabelas."
+ },
+ {
+  "item": "Seção 4.3, Villa de março a novembro (fim de semana 1.650-1.900; feriados 2.052; Corpus Christi 3.750): cortes de 22% a 36% sem fonte por linha, e em choque com a decisão 14.",
+  "por_que": "A decisão 14 pede para 'estender as posições do plano de 09/11', mas as tabelas propõem baixar a King Spa 7 (ex.: agosto 2.722→1.750, −36%; março 2.220→1.650). As ordens de 02/11 ('aumente o valor da Villa... sábado muito baixo') e de 04/11 ('inverno e final de semana F5') apontam o contrário. Nenhuma linha traz o percentil ou a busca que gerou o número.",
+  "como_corrigir": "Em cada linha, citar a medição (data da busca, n, percentil alvo) e marcar como estimativa. Na decisão 14, dizer com clareza que a proposta é baixar a Villa e que isso muda o espírito das ordens de 02/11 e 04/11."
+ },
+ {
+  "item": "Seção 4.3, feriados da Villa de setembro a novembro: a proposta de 2.052 só cobre sexta e sábado da King Spa 7.",
+  "por_que": "No calendário de hoje, domingo e segunda da ponte estão em 2.575 (05-06/09, 10-11/10, 14/11), a King Spa 2 em 2.565 e a Balcony em 1.905. Baixar só a King Spa 7 a 2.052 deixa domingo mais caro que sábado, a King Spa 2 acima da King Spa 7 e a Balcony a 7% da King Spa 7 (a Regra G pede 10%: 1.847).",
+  "como_corrigir": "Dar a proposta para as 4 noites e para os 3 quartos da Villa, com a Balcony em 0,9 × a suíte com banheira livre mais barata."
+ },
+ {
+  "item": "Seção 4.1 e 4.3: as tabelas só trazem Moinhos e King Spa 7. Não há preço para Panorâmica I e II, Afrodite, King Spa 2 e Balcony em nenhum mês.",
+  "por_que": "A convenção 'a King Spa 2 acompanha' não bate com o calendário: de março a novembro a King Spa 2 está abaixo da King Spa 7 (dia útil de março 979 contra 1.140; fim de semana 1.905 contra 2.220). É ela a âncora da Balcony. A Balcony está em 1.905 fixos nos fins de semana de março a novembro, acima do que a Regra G daria com as propostas (0,9 × 1.650 = 1.485).",
+  "como_corrigir": "Acrescentar por mês ao menos a razão de cada quarto contra a referência, ou uma tabela-resumo dos 7 quartos. Corrigir a convenção: a âncora da Balcony é a mais barata e livre entre King Spa 7 e King Spa 2."
+ },
+ {
+  "item": "Seção 5.1: 'Balcony sempre abaixo da King Spa 2'. Seção 4.3, junho: 'Balcony em dia útil... corrigir para 1.150-1.250'.",
+  "por_que": "A ordem dono-2026-10-07-regra-g diz '10% abaixo da suíte com banheira mais barata e livre'. Com a King Spa 7 a 1.500 e a King Spa 2 em 1.682 (hoje), a Regra G dá 1.350; 1.150-1.250 fica de 17% a 23% abaixo. O dono recusou Balcony mais barata em 09/11 e 16/11 (estrategia.md:885).",
+  "como_corrigir": "Usar a redação da ordem em 5.1 e refazer a faixa de junho com 0,9 × a âncora, mostrando a conta e os três preços."
+ },
+ {
+  "item": "Seção 4.3, setembro, linha 'CBQ 15-18/09 (proposta) 1.950 × 0,41 = 800'.",
+  "por_que": "17 e 18/09 são sexta e sábado. O fator é 0,425 (829), e 829 fica abaixo do piso de R$ 850 de fim de semana, que volta em 01/03/2027. Hoje essas duas noites estão em 2.006 (rec_Q7.json), então a proposta baixa o fim de semana do evento.",
+  "como_corrigir": "Separar: quarta e quinta 15-16/09 a 1.950 (× 0,585 = 1.141; × 0,41 = 800); sexta e sábado no mínimo 2.006 (× 0,425 = 853) ou acima."
+ },
+ {
+  "item": "Seção 4.3, setembro: 'L'Étape 24-25/09' a 2.381 aparece sem a marca de proposta.",
+  "por_que": "O calendário de hoje tem a Moinhos em 2.052 em 24-25/09. É alta de 16%, não 'manter'. A seção 4.2 diz que o L'Étape está com preço de dia comum.",
+  "como_corrigir": "Marcar '(proposta; hoje 2.052)' e incluir na decisão sobre a regra de evento."
+ },
+ {
+  "item": "Seção 4.3, Villa em dia útil de março e de agosto a novembro: público de 433 a 506 com a promoção.",
+  "por_que": "Público abaixo de R$ 500 significa Genius 3 real abaixo do piso de R$ 500 do dono. O relatório só faz esse alerta em janeiro. Março já está assim hoje (1.140 × 0,38 = 433), e as propostas de 1.150 repetem o problema.",
+  "como_corrigir": "Repetir a condição em cada mês: a proposta só vale depois de a promoção sair. Enquanto ela existir, dar o enviado mínimo que mantém a vitrine acima do piso."
+ },
+ {
+  "item": "Seção 2.1 e resumo: 'Os pisos em preço enviado estão cumpridos em todas as noites'.",
+  "por_que": "O piso do dono é em vitrine Genius 3 e em líquido. O relatório mostra em 2.4 e 4.3 que os fatores medidos são menores: Villa de 0,36 a 0,44; Recanto 0,495 em fevereiro; Carnaval do Recanto com diária recebida perto de R$ 690 (est.), abaixo dos R$ 800. A frase do resumo induz a erro.",
+  "como_corrigir": "Trocar por 'cumpridos no enviado nominal; não verificados na vitrine real' e listar as datas onde o medido indica piso furado (Villa em dia útil, Natal e Réveillon da Villa, Carnaval do Recanto)."
+ },
+ {
+  "item": "Seção 5.1: 'janeiro: dia útil do Recanto a R$ 958 de vitrine, contra mediana de R$ 384'.",
+  "por_que": "A conta não fecha com a tabela: 1.654 × 0,585 = 968. A comparação usa a busca ampla (n = 7, menor tarifa do hotel), contra a ordem dono-2026-11-18-suites-comparaveis ('ignore todos os outros valores de suítes sem banheira e café da manhã').",
+  "como_corrigir": "Corrigir o valor e comparar com a mediana comparável de janeiro. Se não foi medida, dizer isso e pôr na lista do que falta medir."
+ },
+ {
+  "item": "Seção 4.2, coluna 'Concorrência (p25-p50-p90)': os percentis são da menor tarifa de hotéis com filtro de hidro, não de suíte comparável.",
+  "por_que": "A ordem de 18/11 manda rankear sempre por suíte com banheira e café. Só setembro traz as duas leituras, e elas diferem em 80% (1.022 contra 1.848). As recomendações de preço dos outros meses se apoiam na leitura que a ordem manda ignorar.",
+  "como_corrigir": "Marcar a coluna como 'busca ampla, não comparável', incluir a régua comparável onde existe (dez-fev em ancora_mercado.json) e 'não medida' nos demais meses."
+ },
+ {
+  "item": "Seção 4.2, coluna Estadia mínima: 'Semana 1' em quase todos os meses.",
+  "por_que": "A ordem dono-2026-11-04-estadia-dia-chegada só abre 1 noite em domingo, terça e quinta; os outros dias pedem 2. O calendário confirma (02/12, quarta, mínimo 2). A decisão 21 só cobre janeiro e fevereiro.",
+  "como_corrigir": "Escrever 'domingo, terça e quinta 1; demais 2 (ordem de 04/11)' e marcar como proposta onde se quer 1 noite todos os dias."
+ },
+ {
+  "item": "Seções 4.3 (Páscoa: 'abaixo de 40% em 05/03, descer ao p75') e 7 (decisão 9: descida em 09/12, D14).",
+  "por_que": "A ordem de 04/11 diz 'baixar gradualmente caso a lotação esteja abaixo da expectativa 7 dias antes'. O plano de 12 meses pede 'sem desconto antes de D10' nas festas (estrategia.md:880). A decisão 9 não avisa que antecipa essa regra, e a Páscoa (D20) nem tem decisão. O próprio relatório repete 'sem desconto antes de D-10' em 5.1.",
+  "como_corrigir": "Na decisão 9 e numa decisão nova para a Páscoa, dizer que a descida é antes de D7 e quais ordens mudam (dono-2026-11-09-plano-nov-fev e dono-2026-11-19-precificacao-dez-fev)."
+ },
+ {
+  "item": "Seção 7, decisões 1 e 2: faltam as estadias vizinhas e as ordens que mudam.",
+  "por_que": "A versão simples do Réveillon (só 29→01) ainda abre estadias como 27→30 e exige o ok do dono para cada uma (estrategia.md:810-811). A decisão 1 muda a ordem dono-2026-11-03-festas-pacotes. Em 16/11 o efeito colateral precisou de ok explícito.",
+  "como_corrigir": "Listar em cada decisão as estadias extras que passam a caber e o id da ordem alterada. Na decisão 9, incluir a Panorâmica II e a Afrodite (2.300 na versão de 27/11)."
+ },
+ {
+  "item": "Seções 5.2 e 7 (decisões 4 e 27): tirar promoções da Villa, tarifa não reembolsável e cancelamento mais curto.",
+  "por_que": "regras.md §1 (Proibido sempre): não mexer em descontos de OTA (30-50%) nem em ofertas da Booking, 'todas obrigatórias'. O relatório não separa a promoção suspeita das ofertas que o dono mantém de propósito.",
+  "como_corrigir": "Dizer que a ação é só do dono e só para as promoções e planos que ele não criou (432138662 e 419782010), que as ofertas obrigatórias ficam, e que a decisão 27 altera o §1."
+ },
+ {
+  "item": "Seção 4.2, julho: 'Não baixar', sem tratar o atraso contra o mercado.",
+  "por_que": "O relatório diz que o mercado já tem 3-5% em julho. O calendário de hoje mostra Recanto 1 de 465 (0,2%) e Villa 5 de 465 (1,1%). É o mês que carrega a meta do ano (817 realista). Só há gatilho em 09/05, e só para os sábados da King Spa 7.",
+  "como_corrigir": "Citar o número próprio ao lado do mercado e definir gatilho também para o Recanto, com data anterior a 09/05 (ex.: revisão de D-120 em março)."
+ },
+ {
+  "item": "Seção 2.1 e 5.8: as metas de ocupação por janela de regras.md §3 (linha 26) não foram medidas.",
+  "por_que": "As metas são 7 dias 70%, 15 dias 50%, 30 dias 35%, 45 dias 25% e 60 dias 15%, e a 'prioridade máxima é encher os próximos 7 dias'. O relatório só cita 01-03/12 e põe D0-D7 nos KPIs. Dezembro inteiro está em 20,4% no Recanto, bruto.",
+  "como_corrigir": "Incluir a tabela de hoje (7/15/30/45/60 dias, por pousada, com e sem Balcony, com e sem lotes suspeitos) contra as metas."
+ },
+ {
+  "item": "Seção 2.3 e 3.1: anomalias do calendário de hoje que não entraram.",
+  "por_que": "(1) Balcony no sábado 12/12 a 1.041 com 3 de 6, contra 2.045 na sexta 11/12 e King Spa 7 e 2 esgotadas (rec_Balcony.json). O público de R$ 983 da seção 3.1 é a média dessas duas noites. (2) Balcony em 24/12 com 4 de 6, e 0 de 6 em 23 e 25/12, com mínimo de 2 noites e pacote 23→25: a estadia não fecha, o que indica lote suspeito ou furo de restrição. (3) Villa em 30/12 com 5 unidades a menos que em 31/12 (9 contra 14); o relatório diz 6.",
+  "como_corrigir": "Citar os dois casos em E4/C4 (lotes) e E12 (restrições), conferir a noite de 24/12 na lista de reservas do PriceLabs e corrigir a contagem de 30/12."
+ },
+ {
+  "item": "Seção 2.2: dos 7 achados descartados, só R1, E2 e E10 têm explicação.",
+  "por_que": "R6, R15, C3 e E7 aparecem só pelo código. O dono não sabe o que foi afirmado e por que caiu.",
+  "como_corrigir": "Uma linha por achado descartado: o que dizia e a evidência que o derrubou."
+ },
+ {
+  "item": "Seção 5 (5.3 a 5.5) e 3.4: recomendações e números sem fonte.",
+  "por_que": "Sem fonte ou marca de estimativa: Namorados 'R$ 250 a R$ 400 acima'; mídia paga 'parar se o custo por reserva passar de 18%'; meta de nota 8,7-8,8 com '165 e 111 avaliações' (contagens atuais não citadas); 'cancelamentos 20% em novembro'; 'em 2024, 42% a 50% das reservas ficaram sem valor (P12)' sem linha; degraus de julho +8/+15/+25%; escada de Namorados +8% a cada 2 unidades; cancelamento dos concorrentes de 5 a 8 dias; comodidades erradas no anúncio do Recanto.",
+  "como_corrigir": "Citar arquivo:linha ou a busca (data e ferramenta) em cada um, ou marcar 'est.' e 'hipótese a testar'. Para a nota, mostrar a conta com o número atual de avaliações."
+ },
+ {
+  "item": "Seção 1: 'Dezembro: provável de cerca de R$ 352 mil (est. de 27/11)'.",
+  "por_que": "O número é de 3 dias atrás, não separa pousada e inclui os lotes suspeitos, que o relatório diz valerem cerca de 24% da receita de dezembro da Villa. O próprio KPI 1 pede 'com e sem os lotes'.",
+  "como_corrigir": "Dar o provável por pousada e nas duas versões (com e sem lotes), marcado como estimativa de 27/11 não refeita por falta do Beds24."
+ },
+ {
+  "item": "Seção 7, decisão 12, contra regras.md §2.",
+  "por_que": "O §2 dá à skill autonomia sobre base, mínimo e máximo do anúncio (±15% por semana). A decisão 12 recomenda não liberar essas ferramentas, e a 15b pede autorização para corrigir a base da Balcony. O relatório não diz que restringe uma autonomia vigente.",
+  "como_corrigir": "Dizer na decisão 12 que é restrição temporária ao §2 (até quando) e como a correção da base da Balcony será gravada sem essa permissão."
+ }
+]

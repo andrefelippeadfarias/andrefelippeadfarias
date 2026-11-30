@@ -7054,6 +7054,27 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 - **Chave da API do PriceLabs:** o dono colou a chave no chat. Ela não foi gravada em arquivo nem no repositório. O formulário seguro falhou porque a sessão estava longa demais. Orientação dada: cadastrar nas configurações do ambiente (Network secrets, host api.pricelabs.co, cabeçalho X-API-Key) e trocar a chave, que ficou exposta no chat.
 - **Relatório completo** da validação e do plano de 12 meses, para compartilhar: https://claude.ai/artifact/B5Qdg1XfTcHthnJEgSAm2K (seções 1 a 7, Anexo A com a concorrência e o growth, Anexo B com os 6 períodos de mercado).
 
+## 30/11/2026 16:53 (rodada às 18:00-18:10 BRT) — PriceLabs voltou a aceitar gravação; 7 itens de 21-22/12 gravados e enviados
+- **PriceLabs voltou a aceitar gravação.** O teste na King Spa 7 de 22/12 passou às 18:00 BRT.
+- **Plano gravado:** o plano das 10:54, revalidado às 18:05 com `--aceitar-velho` (aviso: calendário da Balcony com 7 h). Logs sem mudança manual. Valores enviados, antes → depois (recálculo das 18:09):
+
+| Quarto | Noite | Antes | Depois | Motivo |
+|---|---|---|---|---|
+| Panorâmica I | 21/12 | R$ 1.658 | R$ 1.835 | escada, 3/6 vendidas |
+| Panorâmica I | 22/12 | R$ 1.495 | R$ 1.658 | escada, 3/6 vendidas |
+| Afrodite | 21/12 | R$ 2.020 | R$ 2.220 | 20% acima da mais cara das outras |
+| Afrodite | 22/12 | R$ 1.800 | R$ 2.000 | 20% acima da mais cara das outras |
+| King Spa 7 | 22/12 | R$ 1.584 | R$ 1.746 | escada, 3/7 vendidas |
+| King Spa 2 | 22/12 | R$ 1.575 | R$ 1.740 | escada, 4/9 vendidas |
+| Balcony | 22/12 | R$ 1.410 | R$ 1.511 | Regra G |
+
+- **Ledger:** `pace.py registrar` (6 passos).
+- **Envio:** recálculo de confirmação nos 5 quartos (3ª tentativa do dia em cada um) e Sync Now às 18:09-18:10.
+- **Achados do levantamento das noites de semana até 15/12** (Beds24, 15:05):
+  - **King Spa 7 em 12/12 com 9 reservas para 7 suítes (overbooking de 2):** a recepção precisa resolver.
+  - **Balcony em 12/12:** 2 unidades fora de venda sem reserva que explique.
+  - **Moinhos 01/12 (Booking, R$ 351):** cancelada em 28/11.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

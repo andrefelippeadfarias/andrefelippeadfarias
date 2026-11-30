@@ -7019,6 +7019,12 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
   - Os 7 itens de 21-22/12 foram **recusados pelo PriceLabs** com "Pricing data for this date isn't available yet. Please refresh the listing and try again". Foram 2 tentativas: 5 quartos na segunda, e a Panorâmica I também na primeira (a reinicialização cortou as outras 4).
   - Nada foi gravado. Tento de novo às 13:53.
 
+## 30/11/2026 10:53 (cont.) — revisão de segunda: mínimo do Moinhos
+- **Referência semanal atualizada** (`quartos.json`), com o mínimo e a base vigentes em 30/11: Moinhos 1.216/1.173, Panorâmica I 1.220/1.480, Afrodite 1.500/2.000, Panorâmica II 1.220/1.590, King Spa 7 944/1.480, Balcony 690/1.270, King Spa 2 944/1.270.
+- **Mínimo do anúncio do Moinhos: R$ 1.216 → R$ 1.220.** Último passo da ordem `dono-2026-11-09-minimo-piso-semana`. O Recanto chegou ao alvo de R$ 1.220; a Villa já está em R$ 944. Validado, gravado com `update_listing_data` e conferido na resposta (min 1220).
+- **Fatores e RevPAR da semana:** não medidos. Sem Beds24 e sem coleta, não há a busca de vitrine nem a lista completa de reservas da semana. Ficam para quando o Beds24 voltar.
+- **6 quartos sem dado salvo no PriceLabs:** pendência `pricelabs-sem-dado-6-quartos-20261130`.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

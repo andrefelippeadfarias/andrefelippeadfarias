@@ -7036,6 +7036,15 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 - **Arquivos** em `pricelabs/analise-12-meses/`: `relatorio-2026-11-30.md` (relatório final), `validacao.json` (achados e veredictos), `mercado-por-periodo.json`, `concorrencia-e-growth.md` e `lacunas-da-revisao.json`.
 - **Nada muda nas regras sem o "sim" do dono.** Cada resposta vira ordem em `dados/ordens_dono.json` e é executada na primeira rotina que gravar.
 
+## 30/11/2026 13:53 — rotina leve (plano B): PriceLabs ainda recusa gravar em 6 quartos
+- **Teste de gravação** (King Spa 7, 22/12): recusado de novo com "Pricing data for this date isn't available yet". Os 6 quartos continuam com `last_refreshed_at` vazio e o último envio em 29/11 às 13:12 UTC; só o Moinhos está normal. Os 7 itens de 21-22/12 seguem pendentes (`pricelabs-sem-dado-6-quartos-20261130`). Não gastei recálculo: o das 10:54 não ficou salvo.
+- **Logs:** nenhuma mudança manual.
+- **Reservas desde a manhã** (lista do PriceLabs):
+  - Balcony 11→13/12 pela Booking, R$ 1.470 (R$ 735 por noite, com comissão: parece legítima).
+  - Panorâmica I 29/11: direta a R$ 500 e Booking a R$ 526, as duas de última hora num domingo.
+  - King Spa 2 03→07/12: direta de R$ 10.680, cancelada no mesmo dia.
+  - Do 5º lote: a de 29-30/11 passou da Balcony para a King Spa 7; a da King Spa 2 em 29/11 foi cancelada.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

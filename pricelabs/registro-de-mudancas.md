@@ -7009,6 +7009,16 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 - **Logs:** nenhuma mudança manual em 28 e 29/11.
 - **Envio diário:** 28/11 às 09:14-09:40 BRT nos 7 quartos.
 
+## 30/11/2026 07:53 e 10:53 — revisão de segunda adiada; gravações recusadas pelo PriceLabs (plano B)
+- **07:53:** o Beds24 estava sob carga. Só o Moinhos recalculou; os outros 6 quartos deram 400 ("Beds24 temporarily unavailable or under high load"), registrados como falha na cota. Pela regra, parei e marquei "não conferido".
+- **Atualização automática da madrugada:** só o Moinhos foi atualizado (05:40 UTC). Nos outros 6, o último envio é de 29/11 às 13:12 UTC, e o `last_refreshed_at` estava vazio às 07:55.
+- **5º lote suspeito na Villa (29/11 às 08:46 BRT):** 10 reservas da Booking no mesmo segundo, todas sem comissão. Os detalhes estão em `dados/pendencias.json` (`villa-booking-lote5-20261129`). As noites delas ficam fora do motor até a confirmação do dono.
+- **10:53:**
+  - Os 6 quartos recalcularam (10:54 BRT). O plano do motor teve 11 itens validados.
+  - Tirei 4 itens da Villa em 01-02/12 (King Spa 2 e Balcony): a venda que puxou esses degraus é do 5º lote.
+  - Os 7 itens de 21-22/12 foram **recusados pelo PriceLabs** com "Pricing data for this date isn't available yet. Please refresh the listing and try again". Foram 2 tentativas: 5 quartos na segunda, e a Panorâmica I também na primeira (a reinicialização cortou as outras 4).
+  - Nada foi gravado. Tento de novo às 13:53.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

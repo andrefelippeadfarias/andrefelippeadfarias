@@ -1744,6 +1744,27 @@
         "2026-12-09",
         "2026-12-16"
       ]
+    },
+    {
+      "id": "recanto-desconto-ultima-hora-20261130",
+      "tipo": "dono",
+      "urgencia": 0,
+      "aberta_em": "2026-11-30",
+      "texto": "Booking mostra o Recanto a 0,31-0,33 do enviado de D0 a D3 (R$ 416-486 em 30/11-03/12), contra 0,652-0,661 em 21/11: desconto de última hora surgido nos últimos 9 dias, sobre os planos 332484307, 378605968 e 447653867. Genius 3 estimado em R$ 291-340, abaixo do piso de R$ 500, e as noites não venderam. Perguntar ao dono quem criou e pedir para limitar (ou remover, se não foi ele, tratando a conta do Recanto como a da Villa). Decisão 13 no Moinhos só depois disso. Fonte: pricelabs/analise-12-meses/semana-ate-15-12-2026-11-30.md, seção 4."
+    },
+    {
+      "id": "villa-plano-447656299-20261130",
+      "tipo": "dono",
+      "urgencia": 1,
+      "aberta_em": "2026-11-30",
+      "texto": "Villa: plano 447656299 vende a 0,28-0,43 do enviado em 30/11-01/12 (D0-D1). Não é um dos dois da decisão 4 (432138662 e 419782010). Perguntar ao dono o que é."
+    },
+    {
+      "id": "villa-overbooking-vk7-12-12-20261130",
+      "tipo": "dono",
+      "urgencia": 0,
+      "aberta_em": "2026-11-30",
+      "texto": "Beds24 (30/11 15:05): King Spa 7 no sábado 12/12 com 9 reservas para 7 suítes (numAvail -2), e Balcony 12/12 com 2 unidades fora de venda sem reserva. A recepção precisa resolver."
     }
   ],
   "versao": "2026-11-12T13"

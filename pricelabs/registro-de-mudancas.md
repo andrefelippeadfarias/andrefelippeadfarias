@@ -6993,6 +6993,22 @@ A lista de reservas do PriceLabs não trouxe nada novo depois de 10:52 BRT. A li
 
 Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (token não cadastrado). Nada gravado.
 
+## 28 e 29/11/2026 — rotinas cortadas por reinicializações (plano B, sem Beds24): nada gravado
+- **Nenhuma gravação no PriceLabs em 28 e 29/11.** O serviço reiniciou em todas as rotinas, sempre antes da gravação. Os planos foram feitos e validados (28/11 às 07:56 e 13:55; 29/11 às 07:55), mas não foram gravados. Na de 29/11 às 19:53, a gravação ficou à espera de aprovação e não rodou.
+- **Plano validado de 29/11 07:55 (7 itens, não gravado):** Panorâmica I 21/12 R$ 1.658 → 1.824 e 22/12 R$ 1.495 → 1.645; Afrodite 21/12 R$ 2.020 → 2.203 e 22/12 R$ 1.800 → 1.990; King Spa 7 22/12 R$ 1.584 → 1.743; King Spa 2 22/12 R$ 1.575 → 1.733; Balcony 22/12 R$ 1.410 → 1.511 (Regra G). O plano de hoje refaz tudo com calendário novo.
+- **Item tirado do motor (28/11 13:55):** Balcony 29/11 de R$ 686 para R$ 2.464, com 0 de 6 vendidas em D1. Um cancelamento na King Spa 2 (de 2/2 para 1/2) baixou as suítes com banheira da Villa de 8/9 para 7/9, abaixo dos 80%. Com isso a Regra G voltou a valer e ancorou a Balcony na King Spa 7, que estava no preço de proteção p90 (R$ 2.856). Vai para aprendizados e pendências.
+- **King Spa 7 29/11:** reabriu com 6 de 7 a R$ 2.856 (proteção). O motor segurou o preço porque a noite estava à frente da curva, e ela esgotou de novo (7 de 7). Corrige o que escrevi em 27/11 ("desce no plano da manhã").
+- **Reservas (lista do PriceLabs, plano B):**
+  - Moinhos 01/12 pela Booking a R$ 351 (27% do enviado de R$ 1.279; abaixo do piso de vitrine de R$ 500). Em 29/11 o calendário já mostrava a noite em 1 de 7.
+  - King Spa 7 22/12, direta a R$ 450.
+  - Panorâmica II 28→29/11 pela Booking, R$ 1.509.
+  - Panorâmica I 21-22/12 (3 de 6).
+  - Afrodite 28→30/12 (Booking, R$ 2.180): cancelada em 28/11, reabriu.
+  - Panorâmica II 27→28/11 (Booking, R$ 1.754): cancelada.
+  - King Spa 2 27→28/11 (Booking): cancelada.
+- **Logs:** nenhuma mudança manual em 28 e 29/11.
+- **Envio diário:** 28/11 às 09:14-09:40 BRT nos 7 quartos.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

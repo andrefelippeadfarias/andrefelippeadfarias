@@ -7075,6 +7075,11 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
   - **Balcony em 12/12:** 2 unidades fora de venda sem reserva que explique.
   - **Moinhos 01/12 (Booking, R$ 351):** cancelada em 28/11.
 
+## 30/11/2026 19:53 — rotina leve: sem movimento novo
+- **Beds24** (de volta; GET nas reservas alteradas desde 17:45 BRT): nenhuma reserva nova ou cancelada. Só duas reservas antigas da Panorâmica I foram alteradas (30/11→02/12, Booking, e 04→06/12, Airbnb), sem mudança de noite.
+- **Logs do PriceLabs:** só as 5 gravações da API das 18:00-18:08. Nenhuma mudança manual.
+- **Nada a reaplicar.** Seguem com o dono: o desconto de última hora do Recanto na Booking, o plano 447656299 da Villa e o overbooking da King Spa 7 em 12/12.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

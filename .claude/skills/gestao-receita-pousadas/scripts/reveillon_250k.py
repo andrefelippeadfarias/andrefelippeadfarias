@@ -1763,6 +1763,19 @@ def juntar_planos(planos: list[dict]) -> dict:
         for k in ("estado_novo", "estado_flags"):
             if k in p and k not in out:
                 out[k] = p[k]
+    # revisão 7 de 01/12: as listas do plano do pace.py (`ancora_em_protecao`, decisão 15a; `precos_vigentes`, o preço
+    # vigente no lugar do calendário velho) vão juntas; sem elas, o validador barra a Balcony que o pace segurou ou lê o
+    # calendário velho da suíte e trava o plano juntado inteiro
+    for k in ("ancora_em_protecao", "precos_vigentes"):
+        lst, vistos = [], set()
+        for p in planos:
+            for x in p.get(k) or []:
+                chave = json.dumps(x, sort_keys=True, ensure_ascii=False)
+                if chave not in vistos:
+                    vistos.add(chave)
+                    lst.append(x)
+        if lst:
+            out[k] = lst
     return out
 
 

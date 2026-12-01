@@ -1364,10 +1364,15 @@ class TestRevisao6(Base):
         # a regra gravada de manhã (R$ 1.422,40) é a vigente: o item muda o preço e fica (antes: "sem efeito")
         fica, nulos = pace.sem_efeito(self.cfg, [it], rec, {"Balcony": {n: rp(self, "Balcony", n, 1422.4)}}, set())
         self.assertEqual((fica, nulos), ([it], []))
-        # a regra vigente já no valor do item: sem efeito, como antes (com ou sem o recálculo dela)
-        for cal in (rec, {"Balcony": {n: row(1422.4, "0/6", 1422.4, 1422.4)}}, {}):
+        # a regra vigente já no valor do item: sem efeito, como antes (com o recálculo dela ou sem recálculo da noite)
+        for cal in (rec, {}):
             fica, nulos = pace.sem_efeito(self.cfg, [it], cal, {"Balcony": {n: rp(self, "Balcony", n, 1562.1)}}, set())
             self.assertEqual((fica, nulos), ([], [it]))
+        # revisão 7 de 01/12: com o recálculo velho (R$ 1.422,40, de antes da gravação da regra), o item fica: o --precos
+        # do validador traz esse calendário, e sem o item ele conferiria o preço velho
+        cal = {"Balcony": {n: row(1422.4, "0/6", 1422.4, 1422.4)}}
+        fica, nulos = pace.sem_efeito(self.cfg, [it], cal, {"Balcony": {n: rp(self, "Balcony", n, 1562.1)}}, set())
+        self.assertEqual((fica, nulos), ([it], []))
         # sem regra na noite: vale o recálculo, como antes
         self.assertEqual(pace.sem_efeito(self.cfg, [it], rec, {}, set()), ([], [it]))
         self.assertEqual(pace.sem_efeito(self.cfg, [it], {"Balcony": {n: row(1422.4, "0/6", 1422.4, 1422.4)}}, {},
@@ -1478,6 +1483,458 @@ class TestRevisao6(Base):
             bruta, ln_b, _ = item("5/7", None)
             self.assertEqual((bruta["min_price"], bruta["max_price"], ln_b["status"]), (mn, 3487.0, "frente"))
             self.assertNotIn("lote suspeito", bruta["motivo"])
+
+
+
+class TestRevisao7(Base):
+    """Revisão 7 de 01/12 do "Aplique tudo": o validador vê o preço vigente do pace. Na rotina leve, o --precos traz o
+    recálculo das 07:53 dos quartos sem movimento (o SKILL.md proíbe recalcular quarto só para a coerência e manda
+    validar com --aceitar-velho), anterior à gravação da manhã; o pace usa o preço dentro do piso/teto vigente
+    (preco_no_vigente) e grava no plano a lista `precos_vigentes`; o validador usa o preço da lista quando o --precos
+    bate com o `preco_recalculo` dela. O sem_efeito só tira o item quando o recálculo também mostra o valor dele.
+    Cenários A a G pela CLI de verdade (pace.py plano -> gravação simulada -> rotina leve -> validar_plano.py com
+    --aceitar-velho), com dados/quartos.json e as ordens reais; nada é gravado em dados/."""
+
+    @classmethod
+    def setUpClass(cls):
+        from comum import carregar_quartos
+        cls.real = carregar_quartos()  # pace.main e validar_plano.main leem dados/quartos.json
+
+    # ---------- ajudas
+    def b(self, q):
+        return float(self.real["por_curto"][q]["base"])
+
+    def pct(self, q, reais, cima=True):
+        x = (float(reais) / self.b(q) - 1) * 100
+        return math.ceil(x - 1e-9) if cima else math.floor(x + 1e-9)
+
+    def ef(self, q, p):
+        return round(self.b(q) * (1 + float(p) / 100), 2)
+
+    def regra(self, q, n, piso=None, teto=None, motivo="ontem"):
+        r = {"date": n, "reason": motivo}
+        if piso is not None:
+            r.update(min_price=str(self.pct(q, piso)), min_price_type="percent_base")
+        if teto is not None:
+            r.update(max_price=str(max(self.pct(q, teto, False), self.pct(q, piso) if piso is not None else -100)),
+                     max_price_type="percent_base")
+        return r
+
+    def vig(self, q, g, campo):
+        return self.ef(q, g[campo]) if g and g.get(campo) not in (None, "") else None
+
+    @staticmethod
+    def dia(n, preco, mu, mn=None, mx=None):
+        return {"date": n, "price": preco, "min_price": preco if mn is None else mn,
+                "max_price": 5000 if mx is None else mx, "mu_occupancy": mu, "num_bookings": int(mu.split("/")[0])}
+
+    @staticmethod
+    def anc(n, p25, p50, p75, p90, mx, tipo="semana", busca="2026-11-30"):
+        return {"noites": {n: {"p25": p25, "p50": p50, "p75": p75, "p90": p90, "max": mx, "n": 19, "busca_em": busca,
+                               "tipo": tipo, "p50_medido": True}}, "por_tipo": {}}
+
+    def regra_de_item(self, q, it, antiga):
+        """A regra por data depois de gravar o item (a API mescla os campos; piso e teto em percent_base)."""
+        r = dict(antiga or {"date": it["data"]}, reason=it.get("motivo", "")[:250])
+        if it.get("min_price") is not None:
+            r.update(min_price=str(self.pct(q, it["min_price"])), min_price_type="percent_base")
+        if it.get("max_price") is not None:
+            pm = self.pct(q, it["max_price"], False)
+            if r.get("min_price") not in (None, ""):
+                pm = max(pm, int(r["min_price"]))
+            r.update(max_price=str(pm), max_price_type="percent_base")
+        return r
+
+    def rodar(self, tmp, tag, hoje, dias, rec, regras, anc, noites, idades, lote=None, velho=True):
+        """pace.py plano (main) e validar_plano.py (main) como na rotina: (cod do validador, saída do validador, plano,
+        plano de apagar, saída do pace). Recálculo, regras, âncora, ledger e lote em arquivos temporários."""
+        import io
+        from contextlib import redirect_stdout
+        from unittest import mock
+        import validar_plano as VP
+
+        def w(nome, obj):
+            caminho = os.path.join(tmp, f"{tag}_{nome}.json")
+            with open(caminho, "w", encoding="utf-8") as f:
+                json.dump(obj, f, ensure_ascii=False)
+            return caminho
+        lt = w("lote", {"noites": lote or {}})
+        saida = os.path.join(tmp, f"{tag}_plano.json")
+        args = ["plano", "--hoje", hoje.isoformat()]
+        args += [f"{q}=" + w(f"rec_{q}", {"data": {"pricing_array": ls}}) for q, ls in rec.items()]
+        args += ["--dias", str(dias), "--ancora", w("anc", anc), "--passos", w("passos", {"passos": []}),
+                 "--suspeitas", lt, "--saida", saida, "--regras"]
+        args += [f"{q}=" + w(f"ov_{q}", {"data": {"overrides": list(d.values())}}) for q, d in regras.items()]
+        if noites is not None:
+            args += ["--noites"] + noites
+        out = io.StringIO()
+        with mock.patch.object(pace, "hoje_brt", lambda cfg=None: hoje), redirect_stdout(out):
+            self.assertEqual(pace.main(args), 0, out.getvalue()[-1500:])
+        with open(saida, encoding="utf-8") as f:
+            plano = json.load(f)
+        ap = saida.replace(".json", "_apagar.json")
+        apagar = []
+        if os.path.exists(ap):
+            with open(ap, encoding="utf-8") as f:
+                apagar = json.load(f)["itens"]
+        agora = dt.datetime.now(dt.timezone.utc)
+        coleta = {"rooms": {q: {"last_refreshed_at": (agora - dt.timedelta(hours=idades.get(q, 1))).isoformat(),
+                                "days": [{"date": r["date"], "price": float(r["price"]),
+                                          "min_price": float(r["min_price"]),
+                                          "multi_unit_occupancy": r["mu_occupancy"]} for r in ls]}
+                            for q, ls in rec.items()}}
+        cod, txt = self.validar_cli(saida, w("coleta", coleta), hoje, lt, velho)
+        return cod, txt, plano, apagar, out.getvalue()
+
+    @staticmethod
+    def validar_cli(plano, coleta, hoje, lote, velho=True):
+        import io
+        from contextlib import redirect_stdout
+        import validar_plano as VP
+        out = io.StringIO()
+        with redirect_stdout(out):
+            cod = VP.main([plano, "--hoje", hoje.isoformat(), "--precos", coleta, "--suspeitas", lote]
+                          + (["--aceitar-velho"] if velho else []))
+        return cod, out.getvalue()
+
+    def sequencia(self, tmp, hoje, dias, rec, regras, anc, mov, idade=9, lote=None):
+        """Manhã (07:53, rotina completa) -> gravação (apagar antes, depois os itens) -> rotina leve com os movimentos
+        `mov` [(quarto, noite, +1/-1)]: só os quartos com movimento ganham recálculo novo (preço dentro da regra
+        gravada); os outros ficam com o recálculo da manhã (`idade` h, --aceitar-velho), --noites do movimento."""
+        regras = {q: dict(d) for q, d in regras.items()}
+        cod_m, txt_m, pm, apg_m, _ = self.rodar(tmp, "m", hoje, dias, rec, regras, anc, None, {}, lote, velho=False)
+        self.assertEqual(cod_m, 0, txt_m)
+        for a in apg_m:
+            regras.get(a["quarto"], {}).pop(a["data"], None)
+        for it in pm["itens"]:
+            if it.get("tipo") == "data":
+                regras.setdefault(it["quarto"], {})[it["data"]] = self.regra_de_item(
+                    it["quarto"], it, regras.get(it["quarto"], {}).get(it["data"]))
+        leve = json.loads(json.dumps(rec))
+        movidos, noites = set(), []
+        for q, n, d in mov:
+            for r in leve[q]:
+                if r["date"] == n:
+                    v, t = (int(x) for x in r["mu_occupancy"].split("/"))
+                    r["mu_occupancy"], r["num_bookings"] = f"{v + d}/{t}", v + d
+            movidos.add(q)
+            noites.append(f"{q}={n}")
+        for q in movidos:
+            for r in leve[q]:
+                g = regras.get(q, {}).get(r["date"])
+                lo, hi = self.vig(q, g, "min_price"), self.vig(q, g, "max_price")
+                p = float(r["price"])
+                p = max(p, lo) if lo is not None else p
+                p = max(min(p, hi), lo or 0) if hi is not None else p
+                r.update(price=round(p, 2), min_price=lo if lo is not None else r["min_price"],
+                         max_price=hi if hi is not None else 5000)
+        idades = {q: (1 if q in movidos else idade) for q in leve}
+        cod, txt, pl, apg, txt_p = self.rodar(tmp, "l", hoje, dias, leve, regras, anc, noites, idades, lote)
+        return {"manha": pm, "regras": regras, "leve": leve, "cod": cod, "txt": txt, "plano": pl, "apagar": apg,
+                "pace": txt_p, "plano_arq": os.path.join(tmp, "l_plano.json"), "coleta": os.path.join(tmp, "l_coleta.json"),
+                "lote": os.path.join(tmp, "l_lote.json")}
+
+    def sem_lista(self, tmp, r, hoje, tirar=()):
+        """O mesmo plano leve validado sem a lista `precos_vigentes` (e sem os itens dos quartos `tirar`)."""
+        pl = dict(r["plano"], itens=[x for x in r["plano"]["itens"] if x["quarto"] not in tirar])
+        pl.pop("precos_vigentes", None)
+        arq = os.path.join(tmp, "sem_lista.json")
+        with open(arq, "w", encoding="utf-8") as f:
+            json.dump(pl, f, ensure_ascii=False)
+        return self.validar_cli(arq, r["coleta"], hoje, r["lote"])
+
+    def com_lista_sem(self, tmp, r, hoje, tirar):
+        """O mesmo plano leve com a lista, sem os itens dos quartos `tirar` (o que o sem_efeito de dcb3e71 fazia)."""
+        pl = dict(r["plano"], itens=[x for x in r["plano"]["itens"] if x["quarto"] not in tirar])
+        arq = os.path.join(tmp, "com_lista.json")
+        with open(arq, "w", encoding="utf-8") as f:
+            json.dump(pl, f, ensure_ascii=False)
+        return self.validar_cli(arq, r["coleta"], hoje, r["lote"])
+
+    @staticmethod
+    def itens(r, q):
+        return [x for x in r["plano"]["itens"] if x["quarto"] == q]
+
+    # ---------- A: regra dos 80% gravada de manhã, venda e cancelamento na leve
+    def test_a_regra_dos_80_na_leve(self):
+        """Completa 04/12, noite 05/12: a regra dos 80% leva a Balcony de R$ 2.540 ao mercado do quarto sem banheira
+        (R$ 1.003,30). Leve: a King Spa 7 vende (7/7) e a King Spa 2 cancela (1/2; 8 de 9). Em dcb3e71: "sem efeito (já
+        vigente): Balcony ... 1003.3" e "ERRO Regra G 2026-12-05: Balcony 2540 acima da suíte ... (2210)"; em 9fa810a,
+        01312b6 e 8aad066, cod 0. Também em D0 e em D3."""
+        for hoje, n in ((date(2026, 12, 4), "2026-12-05"), (date(2026, 12, 4), "2026-12-04"),
+                        (date(2026, 12, 2), "2026-12-05")):
+            with self.subTest(hoje=hoje, noite=n), tempfile.TemporaryDirectory() as tmp:
+                rec = {"VK7": [self.dia(n, 2915.2, "6/7", 1613.2)], "VK2": [self.dia(n, 2376.8, "2/2")],
+                       "Balcony": [self.dia(n, 2540.0, "4/6", 2540.0, 2540.0)]}
+                regras = {"VK7": {n: {"date": n, "min_price": "9", "min_price_type": "percent_base", "reason": "Pace"}},
+                          "VK2": {}, "Balcony": {n: self.regra("Balcony", n, 2540.0, 2540.0, "Regra G (ontem)")}}
+                r = self.sequencia(tmp, hoje, (date.fromisoformat(n) - hoje).days, rec, regras,
+                                   self.anc(n, 1173, 1564, 1955, 2502, 2972), [("VK7", n, 1), ("VK2", n, -1)], idade=7)
+                self.assertEqual(r["cod"], 0, r["txt"])
+                self.assertNotIn("sem efeito (já vigente): Balcony", r["pace"])
+                bi = self.itens(r, "Balcony")
+                self.assertEqual([(x["min_price"], x["max_price"], x["ordem_id"]) for x in bi],
+                                 [(1003.3, 1003.3, PD.ORDEM_ID)])
+                self.assertIn(f"no mercado do quarto sem banheira pela ordem {PD.ORDEM_ID} (8/9", r["txt"])
+                vg = {(x["quarto"], x["data"]): x for x in r["plano"]["precos_vigentes"]}
+                self.assertEqual((vg[("Balcony", n)]["preco"], vg[("Balcony", n)]["preco_recalculo"]), (1003.3, 2540.0))
+                # sem o item da Balcony (o sem_efeito de dcb3e71), a lista basta: "já no mercado"
+                cod, txt = self.com_lista_sem(tmp, r, hoje, ("Balcony",))
+                self.assertEqual(cod, 0, txt)
+                self.assertIn("já no mercado", txt)
+                self.assertIn("aviso calendário velho", txt)
+                # sem o item e sem a lista: o calendário velho, ERRO como em dcb3e71 (o validador segue conservador)
+                cod, txt = self.sem_lista(tmp, r, hoje, ("Balcony",))
+                self.assertEqual(cod, 1, txt)
+                self.assertIn("Balcony 2540 acima da suíte com banheira mais barata livre", txt)
+
+    # ---------- B: King Spa de referência com o calendário das 07:53
+    def test_b_suite_de_referencia_com_calendario_velho(self):
+        """Completa 02/12, noite 12/12 (D10): a trava sobe a Balcony a R$ 2.082,80 e a manhã grava a King Spa 2 a
+        R$ 2.502. Leve: a King Spa 7 vende; King Spa 2 e Balcony com o calendário das 07:53. Em 01312b6, 8aad066 e
+        dcb3e71: "ERRO Regra G 2026-12-12: teto da Balcony 2261 acima da suíte ... (1826)"; em 9fa810a, cod 0. Também
+        em D3 e D1."""
+        n = "2026-12-12"
+        for hoje in (date(2026, 12, 2), date(2026, 12, 9), date(2026, 12, 11)):
+            with self.subTest(hoje=hoje), tempfile.TemporaryDirectory() as tmp:
+                rec = {"VK7": [self.dia(n, 1803.5, "1/7")], "VK2": [self.dia(n, 1825.9, "0/2")],
+                       "Balcony": [self.dia(n, 1341.2, "1/6")]}
+                r = self.sequencia(tmp, hoje, (date.fromisoformat(n) - hoje).days, rec, {"VK7": {}, "VK2": {}, "Balcony": {}},
+                                   self.anc(n, 1188, 1584, 1980, 2534, 3010), [("VK7", n, 1)])
+                self.assertEqual(r["cod"], 0, r["txt"])
+                self.assertNotIn("ERRO", r["txt"])
+                b = self.itens(r, "Balcony")[0]
+                vg = {(x["quarto"], x["data"]): x for x in r["plano"]["precos_vigentes"]}
+                self.assertEqual(vg[("VK2", n)]["preco_recalculo"], 1825.9)
+                self.assertGreater(vg[("VK2", n)]["preco"], b["max_price"])
+                self.assertIn(f"VK2 {n} R$ 1826 → R$", r["txt"])
+                # sem a lista: o validador lê a King Spa 2 velha e barra (como em dcb3e71)
+                cod, txt = self.sem_lista(tmp, r, hoje)
+                self.assertEqual(cod, 1, txt)
+                self.assertIn("acima da suíte com banheira mais barata livre (1826)", txt)
+
+    # ---------- C: D0, a trava segura a Balcony sem item
+    def test_c_d0_trava_sem_item(self):
+        """D0 07/12: a manhã desce a Balcony de R$ 1.400 a R$ 1.117,60. Leve: a King Spa 7 vende (4/7) e a King Spa 2
+        esgota; a trava (D0 nunca sobe) segura a Balcony sem item e o validador conferia o calendário das 07:53: "ERRO
+        ... Balcony 1400 acima da suíte ... (1391)". Em 9fa810a, cod 0."""
+        n = "2026-12-07"
+        hoje = date(2026, 12, 7)
+        for mov in ([("VK7", n, 1), ("VK2", n, 1)], [("VK2", n, 1)]):
+            with self.subTest(mov=mov), tempfile.TemporaryDirectory() as tmp:
+                rec = {"VK7": [self.dia(n, 1450, "3/7")], "VK2": [self.dia(n, 1250, "1/2")],
+                       "Balcony": [self.dia(n, 1400, "0/6")]}
+                r = self.sequencia(tmp, hoje, 0, rec, {"VK7": {}, "VK2": {}, "Balcony": {}},
+                                   self.anc(n, 700, 900, 1100, 1400, 1600, busca="2026-11-27"), mov)
+                self.assertEqual(r["cod"], 0, r["txt"])
+                self.assertEqual(self.itens(r, "Balcony"), [])
+                self.assertIn("Balcony 1118 abaixo do alvo", r["txt"])
+                self.assertIn("em D0 a Balcony nunca sobe", r["txt"])
+                self.assertNotIn("Balcony 1400", r["txt"])
+
+    # ---------- D: regra dos 80% e cancelamento na leve (cli_80)
+    def test_d_regra_dos_80_e_cancelamento(self):
+        """01/12, noite 04/12 (D3). Ontem: Balcony piso = teto em R$ 965,20; manhã 9 de 9 vendidas, a regra dos 80% leva
+        a Balcony a R$ 1.003,30. Leve: a King Spa 2 cancela (8 de 9). Em dcb3e71: "sem efeito" e "ERRO ... Balcony 965
+        mais de 5% abaixo do alvo 1989"; em 8aad066, cod 0."""
+        hoje, n = date(2026, 12, 1), "2026-12-04"
+        pb = self.ef("Balcony", self.pct("Balcony", 965.2))
+        p7, p2 = self.ef("VK7", self.pct("VK7", 1200)), self.ef("VK2", self.pct("VK2", 1070))
+        regras = {"Balcony": {n: self.regra("Balcony", n, pb, pb, "Regra G (ontem)")},
+                  "VK7": {n: self.regra("VK7", n, p7, None, "Pace (ontem)")},
+                  "VK2": {n: self.regra("VK2", n, p2, None, "Pace (ontem)")}}
+        rec = {"VK7": [self.dia(n, p7, "7/7")], "VK2": [self.dia(n, p2, "2/2")], "Balcony": [self.dia(n, pb, "0/6", pb, pb)]}
+        with tempfile.TemporaryDirectory() as tmp:
+            r = self.sequencia(tmp, hoje, 3, rec, regras, self.anc(n, 1300, 1700, 2100, 2600, 3200, tipo="fds"),
+                               [("VK2", n, -1)], idade=12)
+            self.assertEqual(r["cod"], 0, r["txt"])
+            self.assertEqual([(x["min_price"], x["ordem_id"]) for x in self.itens(r, "Balcony")], [(1003.3, PD.ORDEM_ID)])
+            self.assertIn("Balcony 1003 abaixo do alvo 1989 no mercado do quarto sem banheira", r["txt"])
+
+    # ---------- E: trava de manhã e King Spa 2 velha na leve (cli_ref)
+    def test_e_trava_com_king_spa_velha(self):
+        """01/12, noites 11/12 e 12/12. Ontem: King Spa 7 e 2 com piso e a Balcony na Regra G; a manhã (4/7, 1/2) sobe a
+        King Spa 2 e a trava sobe a Balcony um passo; leve: a King Spa 7 vende, King Spa 2 com o calendário velho.
+        Antes: "ERRO ... teto da Balcony 2235 acima da suíte ... (2108)"; em 9fa810a, cod 0."""
+        hoje = date(2026, 12, 1)
+        for n, (q7, q2) in (("2026-12-11", (2150, 2100)), ("2026-12-12", (2250, 2200))):
+            with self.subTest(noite=n), tempfile.TemporaryDirectory() as tmp:
+                p7, p2 = self.ef("VK7", self.pct("VK7", q7)), self.ef("VK2", self.pct("VK2", q2))
+                pb = self.ef("Balcony", self.pct("Balcony", 0.88 * min(p7, p2)))
+                regras = {"Balcony": {n: self.regra("Balcony", n, pb, pb, "Regra G (ontem)")},
+                          "VK7": {n: self.regra("VK7", n, p7, None, "Pace (ontem)")},
+                          "VK2": {n: self.regra("VK2", n, p2, None, "Pace (ontem)")}}
+                rec = {"VK7": [self.dia(n, p7, "4/7")], "VK2": [self.dia(n, p2, "1/2")],
+                       "Balcony": [self.dia(n, pb, "0/6", pb, pb)]}
+                r = self.sequencia(tmp, hoje, (date.fromisoformat(n) - hoje).days, rec, regras,
+                                   self.anc(n, 1300, 1700, 2100, 2600, 3200, tipo="fds"), [("VK7", n, 1)], idade=12)
+                self.assertEqual(r["cod"], 0, r["txt"])
+                self.assertNotIn("ERRO", r["txt"])
+                cod, txt = self.sem_lista(tmp, r, hoje)
+                self.assertEqual(cod, 1, txt)
+                self.assertIn("ERRO Regra G", txt)
+
+    # ---------- F: 9 de 9 -> 8 de 9 na leve, com a descida da decisão 17 da King Spa 2
+    def test_f_regra_dos_80_e_decisao_17(self):
+        """01/12, noite 03/12 (D2). Ontem: King Spa 7 e 2 esgotadas na proteção (R$ 2.923) e a Balcony a R$ 635; a manhã
+        leva a Balcony ao mercado (R$ 685,80). Leve: a King Spa 2 cancela (decisão 17: desce da proteção à reta). Em
+        dcb3e71: "sem efeito" da Balcony e "ERRO ... Balcony 635 mais de 5% abaixo do alvo 2423", travando a descida da
+        King Spa 2 junto."""
+        hoje, n = date(2026, 12, 1), "2026-12-03"
+        p7, p2 = self.pct("VK7", 2923), self.pct("VK2", 2923)
+        lo7, lo2 = self.ef("VK7", p7), self.ef("VK2", p2)
+        pb = self.pct("Balcony", 635)
+        xb = self.ef("Balcony", pb)
+        regras = {"VK7": {n: {"date": n, "min_price": str(p7), "min_price_type": "percent_base", "reason": PROTECAO}},
+                  "VK2": {n: {"date": n, "min_price": str(p2), "min_price_type": "percent_base",
+                              "reason": PROTECAO.replace("7/7", "2/2")}},
+                  "Balcony": {n: {"date": n, "min_price": str(pb), "min_price_type": "percent_base", "max_price": str(pb),
+                                  "max_price_type": "percent_base", "reason": "Balcony no mercado (régua anterior)"}}}
+        rec = {"VK7": [self.dia(n, lo7, "7/7")], "VK2": [self.dia(n, lo2, "2/2")],
+               "Balcony": [self.dia(n, xb, "1/6", xb, xb)]}
+        with tempfile.TemporaryDirectory() as tmp:
+            r = self.sequencia(tmp, hoje, 2, rec, regras, self.anc(n, 900, 1200, 1500, 1900, 2200), [("VK2", n, -1)])
+            self.assertEqual(r["cod"], 0, r["txt"])
+            self.assertIn("decisão 17", self.itens(r, "VK2")[0]["motivo"])
+            self.assertEqual([(x["min_price"], x["ordem_id"]) for x in self.itens(r, "Balcony")], [(685.8, PD.ORDEM_ID)])
+            self.assertIn("no mercado do quarto sem banheira", r["txt"])
+
+    # ---------- G: rotina real de 30/11 (noite 14/12, lote suspeito na King Spa 7), reduzida à Villa
+    def test_g_cancelamento_com_lote_e_balcony_sem_item(self):
+        """30/11, noite 14/12 (D14), regras e recálculos de 30/11: King Spa 7 7/7 a R$ 1.110 com 2 de lote suspeito (C4:
+        sem proteção), King Spa 2 2/2 a R$ 1.105 (a manhã grava a proteção) e a Balcony 0/6 a R$ 965 (a manhã a sobe).
+        Leve: cancelamento na King Spa 7; a Balcony fica sem item, dentro da faixa, e o validador lia o calendário das
+        07:53: "ERRO ... Balcony 965 mais de 5% abaixo do alvo" em 8aad066 e dcb3e71; em 01312b6 e 9fa810a, cod 0."""
+        hoje, n = date(2026, 11, 30), "2026-12-14"
+        regras = {"VK7": {n: {"date": n, "min_stay": 2, "min_price": "-25", "min_price_type": "percent_base",
+                              "max_price": "-25", "max_price_type": "percent_base", "reason": "Escada de vendas"}},
+                  "VK2": {n: {"date": n, "min_stay": 2, "min_price": "-13", "min_price_type": "percent_base",
+                              "max_price": "-13", "max_price_type": "percent_base", "reason": "Escada de vendas"}},
+                  "Balcony": {n: {"date": n, "min_stay": 2, "min_price": "-24", "min_price_type": "percent_base",
+                                  "max_price": "-24", "max_price_type": "percent_base", "reason": "Regra G"}}}
+        rec = {"VK7": [self.dia(n, 1110, "7/7", 1110, 1110)], "VK2": [self.dia(n, 1105, "2/2", 1105, 1105)],
+               "Balcony": [self.dia(n, 965, "0/6", 965, 965)]}
+        with tempfile.TemporaryDirectory() as tmp:
+            r = self.sequencia(tmp, hoje, 14, rec, regras, self.anc(n, 630, 918, 1277, 2006, 2990, busca="2026-11-29"),
+                               [("VK7", n, -1)], lote={"VK7": {n: 2}})
+            self.assertEqual(r["cod"], 0, r["txt"])
+            self.assertEqual(self.itens(r, "Balcony"), [])
+            vg = {(x["quarto"], x["data"]): x for x in r["plano"]["precos_vigentes"]}
+            self.assertEqual(vg[("Balcony", n)]["preco_recalculo"], 965.0)
+            self.assertGreater(vg[("Balcony", n)]["preco"], 965.0)
+            cod, txt = self.sem_lista(tmp, r, hoje)
+            self.assertEqual(cod, 1, txt)
+            self.assertIn("Balcony 965 mais de 5% abaixo do alvo", txt)
+
+
+    # ---------- o pace: a lista no plano
+    def test_pace_grava_a_lista_so_do_que_trocou(self):
+        """precos_vigentes: só a suíte-noite cujo preço preco_no_vigente trocou, de D0 a `dias`; na rotina leve, só as
+        noites do filtro e dos itens."""
+        hoje, n, n2, fora = date(2026, 12, 7), "2026-12-17", "2026-12-15", "2026-12-20"
+        rp = TestRevisao5.regra_piso_teto
+        cals = {"VK7": {n: row(1450, "3/7"), n2: row(1450, "3/7")}, "VK2": {n: row(1250, "1/2"), n2: row(1250, "1/2")},
+                "Balcony": {n: row(1400, "0/6"), n2: row(1400, "0/6"), fora: row(1400, "0/6")}}
+        rg = {"Balcony": {x: rp(self, "Balcony", x, 1244.6) for x in (n, n2, fora)},
+              "VK7": {n: {"date": n, "min_price": "-20", "min_price_type": "percent_base", "reason": "Pace"}}}
+        res = self.plano(cals, hoje, 10, anc_semana(n, n2), regras=rg)
+        vg = {(x["quarto"], x["data"]): x for x in res["precos_vigentes"]}
+        self.assertEqual(set(vg), {("Balcony", n), ("Balcony", n2)})          # a King Spa 7 já estava dentro da regra
+        self.assertEqual((vg[("Balcony", n)]["preco"], vg[("Balcony", n)]["preco_recalculo"]), (1244.6, 1400.0))
+        res = self.plano(cals, hoje, 10, anc_semana(n, n2), regras=rg, noites_filtro={("VK7", n)})
+        self.assertEqual({(x["quarto"], x["data"]) for x in res["precos_vigentes"]}, {("Balcony", n)})
+        self.assertEqual(self.plano(cals, hoje, 10, anc_semana(n, n2))["precos_vigentes"], [])  # sem --regras
+
+    def test_sem_efeito_exige_o_recalculo(self):
+        """O item piso = teto já na regra vigente só sai como "sem efeito" quando o recálculo também mostra o valor dele
+        (o --precos do validador é esse recálculo)."""
+        n = "2026-12-05"
+        rp = TestRevisao5.regra_piso_teto
+        it = {"tipo": "data", "quarto": "Balcony", "data": n, "min_price": 1003.3, "max_price": 1003.3, "motivo": "t"}
+        rg = {"Balcony": {n: rp(self, "Balcony", n, 1003.3)}}
+        for cal, sai in (({n: row(2540, "4/6", 2540, 2540)}, False),        # recálculo das 07:53 (antes da gravação)
+                         ({n: row(1003.3, "4/6", 2540, 2540)}, False),      # preço já no valor, piso/teto velhos
+                         ({n: row(1003.3, "4/6", 1003.3, 1003.3)}, True),   # recálculo novo
+                         ({n: row(1003, "4/6", 1003, 1003)}, True),         # o PriceLabs arredonda ao real
+                         ({}, True)):                                       # sem recálculo da noite: vale a regra
+            fica, nulos = pace.sem_efeito(self.cfg, [it], {"Balcony": cal}, rg, set())
+            self.assertEqual((fica, nulos), (([], [it]) if sai else ([it], [])), cal)
+
+    # ---------- o validador: só vale a entrada que bate com o --precos
+    def test_preco_cal_so_com_o_mesmo_calendario(self):
+        hoje, n = date(2026, 12, 2), "2026-12-12"
+        cals = {"VK2": {n: row(1825.9, "0/2")}}
+        lst = [{"quarto": "VK2", "data": n, "preco": 2502, "preco_recalculo": 1825.9},
+               {"quarto": "Balcony"}, {"quarto": "Xis", "data": n, "preco": 1, "preco_recalculo": 1}, "lixo",
+               {"quarto": "VK7", "data": n, "preco": "abc", "preco_recalculo": 10}]
+        v = Validador(self.cfg, hoje, precos_de(self.cfg, cals), ordens=ORDENS_REAIS, vigentes=lst)
+        self.assertEqual(v.preco_cal("VK2", n), 2502.0)
+        self.assertEqual(set(v.vigentes), {("VK2", n)})
+        for preco in (1830, 1838.5):                                         # dentro de 1% da base (R$ 12,70)
+            v = Validador(self.cfg, hoje, precos_de(self.cfg, {"VK2": {n: row(preco, "0/2")}}), vigentes=lst)
+            self.assertEqual(v.preco_cal("VK2", n), 2502.0)
+        for preco in (2000, 1800):                                           # outro calendário: vale o --precos
+            v = Validador(self.cfg, hoje, precos_de(self.cfg, {"VK2": {n: row(preco, "0/2")}}), vigentes=lst)
+            self.assertEqual(v.preco_cal("VK2", n), float(preco))
+        v = Validador(self.cfg, hoje, precos_de(self.cfg, cals))             # sem a lista: o --precos
+        self.assertEqual(v.preco_cal("VK2", n), 1825.9)
+
+    def test_king_spa_de_calendario_fresco_abaixo_da_balcony_segue_erro(self):
+        """A King Spa 2 sem item com calendário fresco (R$ 2.000, não bate com o preco_recalculo da lista) de fato abaixo
+        da Balcony: ERRO, com ou sem a lista. Com o --precos igual ao recálculo trocado, vale o vigente da lista."""
+        hoje, n = date(2026, 12, 2), "2026-12-12"
+        vk7 = {"tipo": "data", "quarto": "VK7", "data": n, "min_price": 2506, "motivo": "teste"}
+        bal = {"tipo": "data", "quarto": "Balcony", "data": n, "min_price": 2260.6, "max_price": 2260.6,
+               "preco_antes": 2082.8, "motivo": "teste"}
+        lst = [{"quarto": "VK2", "data": n, "preco": 2502, "preco_recalculo": 1825.9}]
+        for vk2, lista, erro in ((2000, lst, True), (2000, None, True), (1825.9, None, True), (1825.9, lst, False)):
+            cals = {"VK7": {n: row(2506, "2/7")}, "VK2": {n: row(vk2, "0/2")}, "Balcony": {n: row(2082.8, "1/6")}}
+            v = Validador(self.cfg, hoje, precos_de(self.cfg, cals), ordens=ORDENS_REAIS, vigentes=lista)
+            v.validar([vk7, bal])
+            g = [e for e in v.erros if "Regra G" in e]
+            self.assertEqual(bool(g), erro, (vk2, lista, v.erros))
+            if erro:
+                self.assertIn(f"acima da suíte com banheira mais barata livre ({vk2:.0f})", g[0])
+
+    def test_balcony_de_fato_abaixo_do_alvo_segue_erro(self):
+        """Balcony sem item a R$ 965 (calendário fresco) com a King Spa 7 a R$ 1.850 e a King Spa 2 esgotada, fora de D0,
+        sem a regra dos 80%: ERRO sem a lista e com a entrada da Balcony que não bate com o --precos."""
+        hoje, n = date(2026, 12, 7), "2026-12-17"
+        cals = {"VK7": {n: row(1850, "4/7")}, "VK2": {n: row(2000, "2/2")}, "Balcony": {n: row(965, "0/6")}}
+        vk7 = {"tipo": "data", "quarto": "VK7", "data": n, "min_price": 1850, "motivo": "teste"}
+        for lista in (None, [], [{"quarto": "Balcony", "data": n, "preco": 1600, "preco_recalculo": 1200}],
+                      [{"quarto": "VK7", "data": n, "preco": 1850, "preco_recalculo": 1400}]):
+            v = Validador(self.cfg, hoje, precos_de(self.cfg, cals), ordens=ORDENS_REAIS, vigentes=lista)
+            v.validar([vk7])
+            self.assertTrue(any("Balcony 965 mais de 5% abaixo do alvo" in e for e in v.erros), (lista, v.erros))
+            self.assertNotIn("calendário velho", " ".join(v.avisos))
+
+    def test_caso_b_da_revisao_4_segue_erro_com_a_lista(self):
+        """Item da trava à mão com preco_antes R$ 700, o calendário já a R$ 900 e sem preco_recalculo: ERRO, com a lista
+        vazia, com entrada de outro quarto e com a da Balcony que não bate com o --precos."""
+        hoje, n = date(2026, 12, 7), "2026-12-10"
+        cals = {"VK7": {n: row(1500, "3/7")}, "VK2": {n: row(2000, "1/2")}, "Balcony": {n: row(900, "0/6")}}
+        vk7 = {"tipo": "data", "quarto": "VK7", "data": n, "min_price": 1500, "motivo": "teste"}
+        it_b = {"tipo": "data", "quarto": "Balcony", "data": n, "min_price": 700, "max_price": 700, "preco_antes": 700,
+                "regra_g_trava": "sobe no máximo 20% por rodada a D3", "motivo": "teste"}
+        for lista in ([], [{"quarto": "VK2", "data": n, "preco": 2000, "preco_recalculo": 1800}],
+                      [{"quarto": "Balcony", "data": n, "preco": 700, "preco_recalculo": 1200}]):
+            v = Validador(self.cfg, hoje, precos_de(self.cfg, cals), ordens=ORDENS_REAIS, vigentes=lista)
+            v.validar([vk7, it_b])
+            self.assertTrue(TestRevisao5.erro_5(v), (lista, v.erros))
+            self.assertFalse(TestRevisao5.aviso_trava(v), v.avisos)
+
+    def test_juntar_planos_leva_as_listas(self):
+        """reveillon_250k.juntar_planos (e o `payloads`) levam `ancora_em_protecao` e `precos_vigentes` do plano do pace."""
+        import reveillon_250k as RV
+        n = "2026-12-12"
+        x = {"quarto": "VK2", "data": n, "preco": 2502, "preco_recalculo": 1825.9}
+        a = {"hoje": "2026-12-02", "itens": [], "precos_vigentes": [x], "ancora_em_protecao": [{"quarto": "VK7", "data": n}]}
+        b = {"hoje": "2026-12-02", "itens": [], "precos_vigentes": [dict(x)]}
+        out = RV.juntar_planos([a, b, {"hoje": "2026-12-02", "itens": []}])
+        self.assertEqual(out["precos_vigentes"], [x])
+        self.assertEqual(out["ancora_em_protecao"], [{"quarto": "VK7", "data": n}])
+        self.assertNotIn("precos_vigentes", RV.juntar_planos([{"hoje": "2026-12-02", "itens": []}]))
 
 
 if __name__ == "__main__":

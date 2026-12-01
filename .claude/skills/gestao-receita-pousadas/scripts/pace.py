@@ -858,7 +858,10 @@ def sem_efeito(cfg: dict, itens: list[dict], cals: dict, regras: dict, apagar: s
     pelo pace e voltou a R$ 723,90 pela Regra G, o mesmo de antes). Gravar não muda nada e o ledger registraria um passo
     que não houve, travando o passo verdadeiro do dia. Só vale para item com piso e teto, sem apagar nem min_stay novo.
     Com regra por data vigente na noite, o piso e o teto vigentes são os DELA (como em preco_no_vigente), não os do
-    recálculo: na rotina leve o recálculo pode ser o das 07:53, anterior à gravação da manhã (revisão 6 de 01/12)."""
+    recálculo: na rotina leve o recálculo pode ser o das 07:53, anterior à gravação da manhã (revisão 6 de 01/12).
+    Revisão 7 de 01/12: e o recálculo da noite (o calendário que o validador lê no --precos) também tem de mostrar o
+    valor do item (recalculo_confirma); com o recálculo velho, o item fica (regravar o mesmo valor não muda nada no
+    PriceLabs e o passo de pace sai do ledger pelo sincronizar_pace, porque o preço de antes já é o vigente)."""
     fica, nulos = [], []
     for it in itens:
         k = (it["quarto"], it["data"])
@@ -876,11 +879,34 @@ def sem_efeito(cfg: dict, itens: list[dict], cals: dict, regras: dict, apagar: s
         cur_min, cur_max = vigente(cfg, it["quarto"], r_, rg, "min_price"), vigente(cfg, it["quarto"], r_, rg, "max_price")
         novo = max(efetivo(cfg, it["quarto"], float(it["min_price"])),
                    efetivo(cfg, it["quarto"], float(it["max_price"]), para_baixo=True))
-        if cur_min is not None and cur_max is not None and abs(novo - cur_min) <= 1 and abs(novo - cur_max) <= 1:
+        if cur_min is not None and cur_max is not None and abs(novo - cur_min) <= 1 and abs(novo - cur_max) <= 1 \
+                and recalculo_confirma(cfg, it["quarto"], r, novo):
             nulos.append(it)
         else:
             fica.append(it)
     return fica, nulos
+
+
+def recalculo_confirma(cfg: dict, curto: str, r: dict, novo: float) -> bool:
+    """Revisão 7 de 01/12: o recálculo da noite `r` (o lido pelo plano, sem a troca de preco_no_vigente) mostra o valor
+    `novo` do item piso = teto? Preço a até 1% da base + R$ 1 (a folga do validador para o mesmo calendário) e, quando o
+    recálculo traz piso e teto, os dois a até R$ 1. Sem recálculo da noite, True (vale só a regra, como antes).
+    Na rotina leve, o recálculo das 07:53 dos quartos sem movimento é anterior à gravação da manhã: a regra vigente já
+    está no valor do item, mas o --precos do validador traz o preço de antes. Sem o item, o validador lia esse preço
+    velho e dava ERRO falso de Regra G, travando o plano leve inteiro (01/12, noite 05/12: a Balcony da regra dos 80%
+    gravada de manhã a R$ 1.003,30, o item refeito na leve saía como "sem efeito" e o validador via a Balcony a R$ 2.540
+    "acima da suíte"; revisão 6 de 01/12). Com o item no plano, o validador confere o valor do item."""
+    if not r:
+        return True
+    base = float(cfg["por_curto"][curto]["base"])
+    p = r.get("price")
+    if p not in (None, "") and abs(float(p) - novo) > 0.01 * base + 1:
+        return False
+    for c in ("min_price", "max_price"):
+        v = r.get(c)
+        if v not in (None, "") and float(v) > 0 and abs(float(v) - novo) > 1:
+            return False
+    return True
 
 
 def plano(cfg: dict, ancora: dict, cals: dict, hoje: date, ordens: dict, passos: dict, bloqueios: set | None = None,
@@ -897,8 +923,10 @@ def plano(cfg: dict, ancora: dict, cals: dict, hoje: date, ordens: dict, passos:
     e a Afrodite acompanham a Moinhos e a Panorâmica I do filtro (são função delas; revisão de 10/11).
     As funções sem as ordens (pisos_enviados, prêmio e faixa da Afrodite) olham as `ordens` desta chamada (o plano do
     dono só vale com a ordem dele nelas).
-    Devolve também `regra_g_travas` (Regra G com trava, decisão 15a: para o relatório) e `ancora_em_protecao` (suítes
-    com banheira livres no preço de proteção, fora da âncora da Regra G: vai no plano para o validador)."""
+    Devolve também `regra_g_travas` (Regra G com trava, decisão 15a: para o relatório), `ancora_em_protecao` (suítes
+    com banheira livres no preço de proteção, fora da âncora da Regra G: vai no plano para o validador) e
+    `precos_vigentes` (os preços do calendário que preco_no_vigente trocou pelo vigente, precos_vigentes_do_plano: vão
+    no plano para o validador, revisão 7 de 01/12)."""
     with PD.com_ordens(ordens):
         return _plano(cfg, ancora, cals, hoje, ordens, passos, bloqueios, dias, agora, regra_j_ativa, regras,
                       noites_filtro, suspeitas)
@@ -1308,8 +1336,18 @@ def _plano(cfg: dict, ancora: dict, cals: dict, hoje: date, ordens: dict, passos
             if it.get("quarto") == "Balcony" and it.get("tipo") == "data" else None
         if rec is not None:
             it["preco_recalculo"] = float(rec)
+    # revisão 7 de 01/12: todo preço que preco_no_vigente trocou vai no plano (`precos_vigentes`), não só o do item da
+    # Balcony. Na rotina leve, o --precos do validador traz o recálculo das 07:53 dos quartos sem movimento (o SKILL.md
+    # proíbe recalcular quarto só para a coerência): a King Spa de referência, a Balcony sem item (D0, dentro da faixa,
+    # já no mercado pela regra dos 80%) e o Recanto ficavam no preço de antes da gravação da manhã e o validador dava
+    # ERRO falso de Regra G, travando o plano leve inteiro (01/12: noite 12/12, teto da Balcony 2261 "acima" da King
+    # Spa 2 a R$ 1.826 do calendário velho, gravada de manhã a R$ 2.502)
+    noites_pv = None
+    if noites_filtro is not None:
+        noites_pv = {n for (_, n) in noites_filtro} | {str(it.get("data")) for it in itens if it.get("data")}
     return {"hoje": hoje.isoformat(), "itens": itens, "linhas": linhas, "fora": fora, "plano_sem_regua": plano_sem_regua,
-            "regra_g_travas": travas_g, "ancora_em_protecao": protegidas_g}
+            "regra_g_travas": travas_g, "ancora_em_protecao": protegidas_g,
+            "precos_vigentes": precos_vigentes_do_plano(cals, hoje, dias, noites_pv)}
 
 
 def item_do_plano(cfg: dict, p: dict, pn: dict, curto: str, d: date, k: int, r: dict, regra_n: dict | None,
@@ -1414,6 +1452,28 @@ def preco_no_vigente(cfg: dict, cals: dict, regras: dict) -> dict:
                 r = dict(r, price=x, preco_recalculo=preco)
             novo[noite] = r
         out[k] = novo
+    return out
+
+
+def precos_vigentes_do_plano(cals: dict, hoje: date, dias: int, noites: set | None = None) -> list[dict]:
+    """Revisão 7 de 01/12: [{quarto, data, preco, preco_recalculo}] de toda suíte-noite em que preco_no_vigente trocou o
+    preço do calendário (`preco_recalculo`, o do recálculo lido) pelo preço dentro do piso/teto vigente (`preco`, o que o
+    pace usou), de D0 a `dias` e, na rotina leve (`noites`), só nas noites do filtro e dos itens. Vai no plano (chave
+    `precos_vigentes`, como `ancora_em_protecao`): o validador usa o `preco` quando o --precos bate com o
+    `preco_recalculo` (é o mesmo calendário velho que o pace leu) e ignora a entrada quando não bate (calendário novo)."""
+    out = []
+    for k in sorted(cals):
+        for noite, r in sorted((cals.get(k) or {}).items()):
+            if not r or r.get("preco_recalculo") in (None, ""):
+                continue
+            try:
+                kd = (data(noite) - hoje).days
+            except (TypeError, ValueError):
+                continue
+            if kd < 0 or kd > dias or (noites is not None and noite not in noites):
+                continue
+            out.append({"quarto": k, "data": noite, "preco": round(float(r["price"]), 2),
+                        "preco_recalculo": round(float(r["preco_recalculo"]), 2)})
     return out
 
 
@@ -2303,9 +2363,12 @@ def main(argv=None) -> int:
     if a.saida:
         with open(a.saida, "w", encoding="utf-8") as f:
             # `ancora_em_protecao`: o validador (trava_regra_g) só aceita a Balcony abaixo da faixa da Regra G sem item
-            # dela quando a suíte de referência dele está no preço de proteção (decisão 15a; revisão de 01/12)
+            # dela quando a suíte de referência dele está no preço de proteção (decisão 15a; revisão de 01/12).
+            # `precos_vigentes` (revisão 7 de 01/12): o preço vigente que o pace usou no lugar do calendário velho; o
+            # validador o usa quando o --precos é esse mesmo calendário. Ao juntar com outro plano, leve as duas listas
             json.dump({"hoje": res["hoje"], "itens": itens, "sombra": sombra,
-                       "ancora_em_protecao": res.get("ancora_em_protecao") or []}, f, ensure_ascii=False, indent=1)
+                       "ancora_em_protecao": res.get("ancora_em_protecao") or [],
+                       "precos_vigentes": res.get("precos_vigentes") or []}, f, ensure_ascii=False, indent=1)
         print(f"{len(itens)} itens em {a.saida}{' (SOMBRA: não grave)' if sombra else ''}")
         sa = a.saida_apagar or re.sub(r"\.json$", "", a.saida) + "_apagar.json"
         if apagar:

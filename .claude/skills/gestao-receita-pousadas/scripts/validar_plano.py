@@ -19,6 +19,13 @@ Formato do plano (JSON):
       "como_desfazer": "..."}
    ]}
 
+Chaves do plano do pace.py (leve as duas ao juntar planos): "ancora_em_protecao" ([{quarto, data}], suítes com banheira
+no preço de proteção que não ancoram a Regra G, decisão 15a) e "precos_vigentes" ([{quarto, data, preco,
+preco_recalculo}], revisão 7 de 01/12: o preço vigente que o pace usou no lugar do calendário velho, pace.preco_no_vigente).
+Com --precos, o preço de uma suíte-noite da lista é o "preco" quando o --precos bate com o "preco_recalculo" (1% da
+base: é o mesmo recálculo velho da rotina leve); senão vale o --precos. Vale na Regra G, na trava da Regra G, na regra
+dos 80%, na coerência do Recanto da ordem, no piso da Balcony da ordem e no preço de antes do item sem preco_antes.
+
 Campos de "data": preco/price_type são opcionais (pode ser só min_stay). Decisão do dono (07/10):
 preço por data SEMPRE em "percent" (percentual sobre o recomendado, ex.: -20), para o PriceLabs
 continuar flutuando. O piso da data vai em "min_price" e, se preciso, o teto em "max_price".
@@ -348,7 +355,7 @@ def falta_ok_do_dono(o: dict, pt: dict) -> str | None:
 class Validador:
     def __init__(self, cfg: dict, hoje: date, precos: dict | None = None, horas_max: float = 6, aceitar_velho: bool = False,
                  ordens: dict | None = None, estados: dict | None = None, estado_plano: dict | None = None,
-                 protegidas=None, suspeitas: dict | None = None):
+                 protegidas=None, suspeitas: dict | None = None, vigentes=None):
         self.cfg, self.hoje = cfg, hoje
         # revisão 3 de 01/12 (C4 da ordem dono-2026-11-30-aplique-tudo): reservas de lote suspeito {curto: {data:
         # unidades}} (comum.carregar_suspeitas; a CLI lê dados/reservas_suspeitas.json, como o pace.py). Saem das vendidas
@@ -367,6 +374,19 @@ class Validador:
         self.estado_plano = estado_plano or {}
         self.precos = precos or {}          # (curto, "AAAA-MM-DD") -> {"preco", "livres", "vendidas", "total"}
         self.meta_precos = self.precos.pop("_meta", {}) if isinstance(self.precos, dict) else {}
+        # revisão 7 de 01/12: preços vigentes do pace (`precos_vigentes` do plano do pace.py: [{"quarto", "data", "preco",
+        # "preco_recalculo"}]): o preço que pace.preco_no_vigente pôs no lugar do calendário velho (rotina leve, recálculo
+        # das 07:53 anterior à gravação da manhã). Vale só quando o --precos bate com o preco_recalculo (preco_cal)
+        self.vigentes: dict = {}            # (curto, data) -> (preço vigente, preço do recálculo trocado)
+        for x in vigentes or []:
+            try:
+                q_, d_ = str(x["quarto"]), str(x["data"])[:10]
+                pv, pr = float(x["preco"]), float(x["preco_recalculo"])
+            except (KeyError, TypeError, ValueError, AttributeError):
+                continue
+            if q_ in cfg["por_curto"] and pv > 0 and pr > 0:
+                self.vigentes[(q_, d_)] = (pv, pr)
+        self.vigentes_usados: dict = {}     # (curto, data) -> (calendário, vigente): vai num aviso
         self.horas_max, self.aceitar_velho = horas_max, aceitar_velho
         self.tetos: dict = {}               # (curto, data) -> max_price
         self.apagados: set = set()          # (curto, data) com item de apagar (Regra G com trava: o plano mexe na noite)
@@ -406,6 +426,28 @@ class Validador:
 
     def fator_piso(self, q) -> float:
         return q["fator_vitrine"] if q.get("piso_feriado_base") == "vitrine" else q["fator_real"]
+
+    def preco_cal(self, curto: str, ds: str):
+        """Preço da noite no calendário de --precos, ou o preço vigente do pace (`precos_vigentes` do plano) quando esse
+        calendário é o recálculo velho que o pace trocou: o --precos a até 1% da base do `preco_recalculo` da entrada (a
+        mesma folga de trava_regra_g). Entrada que não bate (calendário novo, outra coleta) não vale: fica o --precos.
+        Revisão 7 de 01/12: na rotina leve, o --precos traz o recálculo das 07:53 dos quartos sem movimento (o SKILL.md
+        proíbe recalcular quarto só para a coerência e manda validar com --aceitar-velho); o pace já usa o preço dentro
+        do piso/teto vigente (pace.preco_no_vigente) e o validador lia o preço de antes da gravação da manhã: ERRO falso
+        de Regra G (King Spa de referência, Balcony sem item) e o plano leve inteiro sem gravar."""
+        x = (self.precos.get((curto, ds)) or {}).get("preco")
+        v = self.vigentes.get((curto, ds))
+        if v is None or x in (None, ""):
+            return x
+        try:
+            cal = float(x)
+        except (TypeError, ValueError):
+            return x
+        if abs(cal - v[1]) > 0.01 * float(self.cfg["por_curto"][curto]["base"]):
+            return x
+        if abs(cal - v[0]) >= 0.5:
+            self.vigentes_usados[(curto, ds)] = (cal, v[0])
+        return v[0]
 
     # ---------- validações
     def validar(self, itens: list[dict]) -> None:
@@ -484,6 +526,13 @@ class Validador:
         self.validar_coerencia_da_ordem()
         self.validar_excecoes()
         self.validar_portao_sem_preco(itens)
+        if self.vigentes_usados:
+            # revisão 7 de 01/12: diz no relatório onde o validador conferiu pelo preço vigente do pace
+            lst = sorted(self.vigentes_usados.items())
+            txt = "; ".join(f"{q} {d} R$ {c:.0f} → R$ {v:.0f}" for (q, d), (c, v) in lst[:8])
+            self.avisos.append(f"aviso calendário velho: {len(lst)} preço(s) do --precos conferido(s) pelo preço vigente "
+                               f"do pace (precos_vigentes do plano): {txt}" + (f"; e mais {len(lst) - 8}" if len(lst) > 8
+                                                                                  else ""))
 
     def validar_portao_sem_preco(self, itens: list[dict]) -> None:
         """Revisão de 16/11: o portão do 01→03 (item com `portao_0103`) não abre na rotina em que o preço do fim de semana
@@ -586,7 +635,7 @@ class Validador:
                              f"({self.fracao:.0%} do mínimo de referência)")
         antes = it.get("preco_antes")
         if antes is None:
-            antes = (self.precos.get((q["curto"], d.isoformat())) or {}).get("preco")
+            antes = self.preco_cal(q["curto"], d.isoformat())
 
         if tipo_preco == "fixed" and excecao != "dono":
             self.erro(i, it, "preço fixo: o dono decidiu em 07/10 usar sempre percentual, com o piso em "
@@ -1164,7 +1213,7 @@ class Validador:
                 pk = self.precos.get((k, ds)) or {}
                 v = self.enviados.get((k, ds), finais.get((k, ds)))
                 if v is None:
-                    v = pk.get("preco")
+                    v = self.preco_cal(k, ds)
                 if v is None:
                     v = self._piso_periodo_de(o, r, k, ds, "Villa")[0]
                 if v is None:
@@ -1206,7 +1255,7 @@ class Validador:
             def val(k):
                 if (k, ds) in self.enviados:
                     return self.enviados[(k, ds)], True
-                v = (self.precos.get((k, ds)) or {}).get("preco")
+                v = self.preco_cal(k, ds)
                 return (float(v) if v is not None else None), False
             cadeia = list(c.get("cadeia") or [])
             for ia, a in enumerate(cadeia):
@@ -1560,7 +1609,7 @@ class Validador:
             {d for (k, d) in self.tetos if k == "Balcony"}
         for d in sorted(datas):
             def preco(k):
-                return finais.get((k, d), (self.precos.get((k, d)) or {}).get("preco"))
+                return finais.get((k, d), self.preco_cal(k, d))
 
             def livre(k):
                 return (self.precos.get((k, d)) or {}).get("livres", 1) > 0
@@ -1649,7 +1698,9 @@ class Validador:
             17/12: King Spa 2 reaberta na proteção a R$ 2.154, King Spa 7 livre a R$ 2.400, Balcony a R$ 700).
         Revisão 5 de 01/12: `balc` já vem com o teto do item (validar_balcony); o apagar da Balcony na noite não é "sem
         item" (o preço volta ao algoritmo, sem prova de que não desce); o calendário de --precos que o pace trocou pelo
-        preço vigente (`preco_recalculo` do item, pace.preco_no_vigente) não é o preço de antes."""
+        preço vigente (`preco_recalculo` do item, pace.preco_no_vigente) não é o preço de antes. Revisão 7 de 01/12: com a
+        lista `precos_vigentes` do plano, o calendário velho vale como o preço vigente (preco_cal); o preço de antes é o
+        maior entre ele e o preco_antes do item."""
         it = self.item_data.get(("Balcony", d))
         bb = float(self.cfg["por_curto"]["Balcony"]["base"])
         folga = 0.01 * bb + 1
@@ -1662,9 +1713,11 @@ class Validador:
             # calendário já a R$ 900) também
             if it is None:
                 return ("Balcony", d) not in self.apagados
-            cal = (self.precos.get(("Balcony", d)) or {}).get("preco")
+            cru = (self.precos.get(("Balcony", d)) or {}).get("preco")
+            # revisão 7 de 01/12: com a lista `precos_vigentes` do plano, o calendário velho já vem como o preço vigente
+            cal = self.preco_cal("Balcony", d)
             rec = it.get("preco_recalculo")
-            if cal not in (None, "") and rec not in (None, "") and abs(float(cal) - float(rec)) <= 0.01 * bb:
+            if cru not in (None, "") and rec not in (None, "") and abs(float(cru) - float(rec)) <= 0.01 * bb:
                 # revisão 5 de 01/12: o --precos é o calendário velho que o pace já pôs no piso/teto vigente (rotina
                 # leve: recálculo das 07:53, antes da gravação da manhã); o preço de antes é o vigente, o preco_antes do
                 # item. Antes, a subida da trava de R$ 1.359 a R$ 1.486 contra o calendário a R$ 1.600 virava "desce" e
@@ -1872,7 +1925,8 @@ def main(argv=None) -> int:
     # da ordem usam o estado em disco com essas flags, como o `registrar` vai gravar
     v = Validador(cfg, hoje, precos, horas_max=a.horas, aceitar_velho=a.aceitar_velho,
                   estado_plano={k: plano.get(k) for k in ("estado_novo", "estado_flags")},
-                  protegidas=plano.get("ancora_em_protecao"), suspeitas=carregar_suspeitas(a.suspeitas))
+                  protegidas=plano.get("ancora_em_protecao"), suspeitas=carregar_suspeitas(a.suspeitas),
+                  vigentes=plano.get("precos_vigentes"))
     v.validar(plano.get("itens", []))
     for m in v.avisos:
         print(m)

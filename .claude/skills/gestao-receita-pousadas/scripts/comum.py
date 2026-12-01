@@ -153,6 +153,18 @@ def orfa_permitida(cfg: dict, d: date, sabado: bool = False) -> bool:
     return bool((par.get("estadia_por_dia_chegada") or {}).get("orfa_em_feriado"))
 
 
+def lados_abertos_sabado_festa(cfg: dict, d: date) -> tuple[str, ...]:
+    """Lados (check_in, check_out do PriceLabs por data) que o sábado de festa abre (`regra_h_beds24.sabados_excecao`,
+    dono 02/11, ordem dono-2026-11-02-festas-sabado-aberto: 26/12 "none", entrada e saída abertas nos 7 quartos).
+    "noCheckIn" (sem entrada) abre só a saída; "noCheckOut", só a entrada. Fora do sábado de festa, ou com o sábado fora
+    do `sabado_override` noCheckInOrCheckOut (dono 02/11: todo sábado fechado), (). Revisão 10 de 01/12."""
+    rh = (cfg.get("parametros") or {}).get("regra_h_beds24") or {}
+    if d.weekday() != 5 or rh.get("sabado_override") != "noCheckInOrCheckOut":
+        return ()
+    exc = (rh.get("sabados_excecao") or {}).get(d.isoformat())
+    return {"none": ("check_in", "check_out"), "noCheckIn": ("check_out",), "noCheckOut": ("check_in",)}.get(exc, ())
+
+
 def sexta_reaberta(cfg: dict, quarto: str | None, d: date) -> str | None:
     """Override de sexta que o dono tirou do quarto (`regra_h_beds24.sexta_reaberta_por_quarto`; dono 05/11: "Isso, pode
     abrir Afrodite, saída de sexta" tirou o noCheckOut da Afrodite de `sexta_override_por_quarto`): numa sexta fora de

@@ -94,8 +94,9 @@ from datetime import date, datetime, timedelta, timezone
 from functools import lru_cache
 
 from comum import (ARQ_SUSPEITAS, DIAS_SEMANA, aguardando_dono, carregar_quartos, carregar_suspeitas, data, data_de_pacote,
-                   estadia_do_dia, estadia_pacote, hoje_brt, ler_instante, ler_json, lote_da_noite, orfa_permitida,
-                   periodo_feriado, reais, regra_dia_chegada, maximo_da_noite, resultado_workflow, sexta_reaberta)
+                   estadia_do_dia, estadia_pacote, hoje_brt, lados_abertos_sabado_festa, ler_instante, ler_json,
+                   lote_da_noite, orfa_permitida, periodo_feriado, reais, regra_dia_chegada, maximo_da_noite,
+                   resultado_workflow, sexta_reaberta)
 from ordens import carregar_ordens, cobre, congelada, ordem_valida, ordens_por_data
 import plano_dono as PD
 from vender_janelas import checar_prova_janela, parametros as par_janelas
@@ -1351,7 +1352,9 @@ class Validador:
         "todos os sábados fechados sempre, tanto para a entrada quanto para a saída", `regra_h_beds24.sabado_override`):
         abrir a entrada ou a saída num sábado é erro sem excecao "dono". Antes (Regra H de 01/11): a chegada no sábado ficava LIBERADA (o sábado sozinho é barrado pela estadia mínima 2); fechar a
         saída no sábado é permitido (barra a sexta sozinha, como o noCheckOut do Beds24). Fechar outra noite, ou a
-        chegada no sábado, só com excecao "dono"."""
+        chegada no sábado, só com excecao "dono". Revisão 10 de 01/12: com qualquer ordem no item, abre o lado que o sábado
+        de festa abre (`regra_h_beds24.sabados_excecao`, 26/12) e a entrada do sábado órfão com estadia 1, `orfa` "sábado"
+        e `orfa_prova` (a prova é conferida na estadia)."""
         if it.get("check_in") is None and it.get("check_out") is None:
             return
         for campo in ("check_in", "check_out"):
@@ -1366,6 +1369,27 @@ class Validador:
                 "noCheckInOrCheckOut"
             if d.weekday() == 5 and sab_fechado:
                 # dono 02/11: "mantenha todos os sábados fechados sempre, tanto para a entrada quanto para a saída"
+                if s[5] == "1" and campo in lados_abertos_sabado_festa(self.cfg, d):
+                    # revisão 10 de 01/12: o sábado de festa (`regra_h_beds24.sabados_excecao`, 26/12 "none"; dono 02/11,
+                    # ordem dono-2026-11-02-festas-sabado-aberto, entrada e saída abertas nos 7 quartos) abre o lado que a
+                    # exceção abre, com qualquer ordem no item (o pace regrava a máscara da regra apagada; antes a regra
+                    # 1111111 apagada em 26/12 dava "check_in abre o sábado" e travava a rotina inteira). Outro sábado
+                    # (12/12, 02/01, que saiu da exceção em 03/11) segue barrado
+                    continue
+                try:
+                    ms_orfa = int(it["min_stay"]) if it.get("min_stay") is not None else None
+                except (TypeError, ValueError):
+                    ms_orfa = None
+                if s[5] == "1" and campo == "check_in" and it.get("orfa") == "sábado" and \
+                        it.get("orfa_prova") is not None and ms_orfa is not None and ms_orfa < 2:
+                    # revisão 10 de 01/12: a entrada do sábado órfão (dono 02/11, `orfas.sexta_esgotada` noCheckOut: sexta
+                    # esgotada, sábado livre) que o pace regrava da regra apagada, com estadia 1, `orfa` "sábado" e
+                    # `orfa_prova`, qualquer que seja a ordem do item, como a estadia 1 dele (revisão de 05/11): a prova
+                    # é conferida na estadia (sábado órfão sem prova, fora de pacote e do sábado de festa, regra
+                    # desligada ou calendário que desmente dão ERRO lá). Só a entrada; a saída aberta segue barrada.
+                    # Antes, no sábado de hoje (a sexta já passou) com a regra antiga de entrada aberta e validade, "check_in
+                    # abre o sábado" travava a rotina inteira
+                    continue
                 if s[5] == "1" and excecao != "dono":
                     self.erro(i, it, f"{q['nome']}: {campo} abre o sábado contra a ordem do dono de 02/11 (sábado fechado "
                                      "para entrada e saída, sempre); só com nova ordem do dono (excecao 'dono')")

@@ -68,8 +68,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ancora_mercado import ARQ_ANCORA, ancora_da_noite, percentil_de, tipo_noite, valor_percentil  # noqa: E402
 from calendario_12m import estadia_da_noite, ler_recalculo, prova_sabado_orfao  # noqa: E402
 from validar_plano import estadia_exigida  # noqa: E402
-from comum import (PASTA_SKILL, abrir_dia, carregar_quartos, data, esgotado, hoje_brt, ler_json,  # noqa: E402
-                   mascara_valida, maximo_da_noite, periodo_feriado, sexta_reaberta, vendidas_total)
+from comum import (PASTA_SKILL, abrir_dia, carregar_quartos, data, data_de_pacote, esgotado, hoje_brt,  # noqa: E402
+                   lados_abertos_sabado_festa, ler_json, mascara_valida, maximo_da_noite, periodo_feriado,
+                   sexta_reaberta, vendidas_total)
 # C4 (lote suspeito): em comum.py desde a revisão 3 de 01/12, porque o validador também lê o arquivo
 from comum import ARQ_SUSPEITAS, carregar_suspeitas, lote_da_noite  # noqa: E402,F401
 from ordens import (ARQ_ORDENS, alvo_da_ordem, carregar_ordens, cobre, congelada, ordem_valida,  # noqa: E402
@@ -1570,7 +1571,15 @@ def ajustar_tetos(cfg: dict, itens: list[dict], regras: dict, cals: dict | None 
     (`lead_time_expiry` não vazia nem 0) vai para `apagar`, mesmo sem soltar o teto (a mescla da API herdaria a validade e
     o item nasceria morto com a noite dentro do prazo); o item herda da regra apagada tudo o que não define, menos a
     validade: estadia, chegada e saída (como acima) e o piso e o teto dela (em R$) quando não traz min_price/max_price;
-    só não herda o teto quando o solta de propósito."""
+    só não herda o teto quando o solta de propósito.
+    Revisão 10 de 01/12 (também no ramo do teto solto, que herdava assim desde 9fa810a): chegada e saída só com a
+    máscara ligada na regra (`check_in_check_out_enabled` "1"; o payload manda a máscara sempre ligada); no sábado
+    (`sabado_override` noCheckInOrCheckOut, dono 02/11) a máscara herdada fecha o sábado dos dois lados, salvo o lado
+    que o sábado de festa abre (`sabados_excecao`, 26/12) e a entrada do sábado órfão provado (o validador aceita os
+    dois com qualquer ordem no item; a prova do órfão é conferida na estadia); em feriado e pacote, a
+    estadia herdada abaixo da exigida sobe a ela (fora de órfã; a janela vence depois). Antes o item regravava a regra
+    como estava e o validador travava a rotina inteira (26/12, 12/12, segunda de Carnaval), ou a máscara desligada ia
+    ligada ao PriceLabs."""
     apagar, saida = [], []
     for it in itens:
         it = dict(it)
@@ -1625,9 +1634,18 @@ def ajustar_tetos(cfg: dict, itens: list[dict], regras: dict, cals: dict | None 
                 mot_a = f"solta o teto (R$ {em_reais_pct(q, reg.get('max_price'))}) antes de regravar o piso"
             apagar.append({"tipo": "apagar", "quarto": it["quarto"], "data": it["data"],
                            "motivo": f"{mot_a}: {it.get('motivo', '')[:120]}"})
+            # revisão 10 de 01/12: chegada e saída só com a máscara LIGADA na regra (check_in_check_out_enabled "1", como
+            # o reveillon_250k lê e a resposta da gravação confere): o payload manda a máscara sempre ligada, e a regra
+            # com a máscara desligada ("0") ou sem a chave não fechava nada no PriceLabs (06/12, terça 08/12: check_in
+            # 1011111 desligado virava chegada de terça fechada; sem a personalização ligada no quarto, erro 400 no lote)
+            masc_ligada = str(reg.get("check_in_check_out_enabled") or "").strip().lower() in ("1", "true")
+            herdou = set()
             for campo in ("min_stay", "check_in", "check_out"):
+                if campo != "min_stay" and not masc_ligada:
+                    continue
                 if reg.get(campo) not in (None, "") and it.get(campo) is None:
                     it[campo] = int(reg[campo]) if campo == "min_stay" else reg[campo]
+                    herdou.add(campo)
             co, d_ = str(it.get("check_out") or ""), data(it["data"])
             if sexta_reaberta(cfg, it["quarto"], d_) and mascara_valida(co) and co[d_.weekday()] == "0":
                 # dono 05/11: a regra apagada trazia a saída de sexta fechada (01/11); regrava com a sexta aberta
@@ -1646,6 +1664,30 @@ def ajustar_tetos(cfg: dict, itens: list[dict], regras: dict, cals: dict | None 
                     it["min_stay"] = max(2, int(estadia_exigida(cfg, d_, periodo_feriado(cfg, d_)) or 2))
                 elif it.get("min_stay") is not None:
                     it.update(orfa="sábado", orfa_prova=prova_sab)
+            rh = (cfg.get("parametros") or {}).get("regra_h_beds24") or {}
+            if (herdou & {"check_in", "check_out"}) and d_.weekday() == 5 and \
+                    rh.get("sabado_override") == "noCheckInOrCheckOut":
+                # revisão 10 de 01/12 (dono 02/11: "todos os sábados fechados sempre, tanto para a entrada quanto para a
+                # saída"): a máscara herdada fecha o sábado dos dois lados (o lado sem máscara iria "1111111" no payload),
+                # salvo o lado que o sábado de festa abre (26/12, `sabados_excecao`) e a entrada do sábado órfão provado
+                # (orfa "sábado", sexta esgotada), que fica como a regra tinha. Antes a regra "sem chegada no sábado"
+                # (check_out 1111111) de 12/12 travava a rotina inteira: "check_out abre o sábado"
+                abre = lados_abertos_sabado_festa(cfg, d_)
+                for campo in ("check_in", "check_out"):
+                    if campo in abre or (campo == "check_in" and it.get("orfa") == "sábado") or \
+                            (campo not in herdou and it.get(campo) is not None):
+                        continue
+                    m = str(it.get(campo) or "1111111")
+                    if mascara_valida(m) and m[5] == "1":
+                        it[campo] = m[:5] + "0" + m[6:]
+            fer_d = periodo_feriado(cfg, d_)
+            if "min_stay" in herdou and not it.get("orfa") and (fer_d or data_de_pacote(cfg, d_)):
+                # revisão 10 de 01/12: em feriado e pacote a estadia herdada abaixo da exigida sobe a ela, como no sábado
+                # (a órfã provada fica; a janela, abaixo, vence). Antes a regra "Véspera de feriado: 2 diárias" apagada
+                # na segunda de Carnaval 08/02/2027 (o feriado exige 3) regravava 2 e travava a rotina inteira
+                exig = estadia_exigida(cfg, d_, fer_d)
+                if exig and it.get("min_stay") is not None and int(it["min_stay"]) < int(exig):
+                    it["min_stay"] = int(exig)
             jal = janela_da_noite(janelas, cfg, it["quarto"], it["data"], hoje)
             if jal and not it.get("orfa") and it.get("check_in") is None and it.get("check_out") is None:
                 # dono 16/11: a janela aberta segue aberta no PriceLabs (o validador recalcula a prova)

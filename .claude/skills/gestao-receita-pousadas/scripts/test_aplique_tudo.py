@@ -2217,7 +2217,7 @@ class TestRevisao9(Base):
         rec = {"VK7": [self.dia(n, p7, "4/7", p7, p7)], "VK2": [self.dia(n, 1634.05, "1/2", 944, 5000)],
                "Balcony": [self.dia(n, pb, "1/6", pb, pb)]}
         g2 = dict(self.regra("VK2", n, 2755.9, 2755.9, "Véspera de feriado: 2 diárias"), min_stay=2,
-                  check_in="1111111", check_out="1111111", lead_time_expiry=7)
+                  check_in="1111111", check_out="1111111", check_in_check_out_enabled="1", lead_time_expiry=7)
         regras = {"VK7": {n: self.regra("VK7", n, p7, p7, "Pace (ontem)")}, "VK2": {n: g2},
                   "Balcony": {n: self.regra("Balcony", n, pb, pb, "Regra G (ontem)")}}
         with tempfile.TemporaryDirectory() as tmp:
@@ -2254,7 +2254,7 @@ class TestRevisao9(Base):
         b2 = float(self.cfg["por_curto"]["VK2"]["base"])
         g = {"date": n, "min_price": "117", "min_price_type": "percent_base", "max_price": "117",
              "max_price_type": "percent_base", "min_stay": 2, "check_in": "1111101", "check_out": "1111110",
-             "reason": "Véspera de feriado: 2 diárias", "lead_time_expiry": 7}
+             "check_in_check_out_enabled": "1", "reason": "Véspera de feriado: 2 diárias", "lead_time_expiry": 7}
         item = {"tipo": "data", "quarto": "VK2", "data": n, "min_price": 1961, "motivo": "Pace"}
         itens, apagar = pace.ajustar_tetos(self.cfg, [dict(item)], {"VK2": {n: g}})
         self.assertEqual([(x["quarto"], x["data"]) for x in apagar], [("VK2", n)])
@@ -2337,6 +2337,265 @@ class TestRevisao9(Base):
             self.assertIn(("VK7", n), {(x["quarto"], x["data"]) for x in pl["precos_vigentes"]})
         self.assertEqual(pace.recalculo_fora_da_regra(pl["precos_vigentes"], None), [])   # rotina completa: sem aviso
         self.assertEqual(pace.recalculo_fora_da_regra(pl["precos_vigentes"], {("VK2", n)}), [])
+
+
+class TestRevisao10(Base):
+    """Revisão 10 de 01/12: a noite que vai para `apagar` só pela validade (revisão 9) herdava chegada, saída e estadia da
+    regra apagada como estavam: a máscara desligada ia ligada no payload, o sábado aberto pela regra travava a rotina
+    inteira ("check_in abre o sábado", inclusive no sábado de festa 26/12, que o dono abriu) e a estadia do feriado abaixo
+    da exigida também ("feriado exige estadia mínima 3"). 25e1366 e 9fa810a gravavam só piso e teto (a mescla mantinha a
+    regra). Agora: chegada e saída só com a máscara ligada na regra; no sábado, a máscara herdada fecha o sábado dos dois
+    lados, salvo o lado do sábado de festa (o validador aceita) e a entrada do sábado órfão provado; em feriado e pacote a
+    estadia herdada sobe à exigida (fora de órfã e janela). Vale também no ramo antigo do teto solto. Pela CLI de verdade
+    (pace.py plano -> validar_plano.main), com os cenários dos revisores (rev9/rev1/rx/repro_f1.sh)."""
+
+    @classmethod
+    def setUpClass(cls):
+        from comum import carregar_quartos
+        cls.real = carregar_quartos()  # pace.main e validar_plano.main leem dados/quartos.json
+
+    b, pct, ef, regra, rodar = TestRevisao7.b, TestRevisao7.pct, TestRevisao7.ef, TestRevisao7.regra, TestRevisao7.rodar
+    dia, anc, validar_cli = (staticmethod(TestRevisao7.dia), staticmethod(TestRevisao7.anc),
+                             staticmethod(TestRevisao7.validar_cli))
+
+    def cen_1204(self, n, mascara=None, min_stay=2, lte=7, p7=2900.0, pb=1900.0, mu2="0/2", mu7="3/7"):
+        """A regra do caso 1204 (test_caso_1204: "Véspera de feriado: 2 diárias", piso = teto R$ 2.755,90, estadia 2,
+        validade `lte`) na King Spa 2, viva, com a `mascara` (check_in, check_out, check_in_check_out_enabled ou None)."""
+        p2 = self.ef("VK2", self.pct("VK2", 2755.9))
+        rec = {"VK7": [self.dia(n, p7, mu7, p7, p7)], "VK2": [self.dia(n, p2, mu2, p2, p2)],
+               "Balcony": [self.dia(n, pb, "1/6", pb, pb)]}
+        g2 = dict(self.regra("VK2", n, 2755.9, 2755.9, "Véspera de feriado: 2 diárias"), lead_time_expiry=lte)
+        if min_stay is not None:
+            g2["min_stay"] = min_stay
+        if mascara:
+            g2.update(check_in=mascara[0], check_out=mascara[1])
+            if mascara[2] is not None:
+                g2["check_in_check_out_enabled"] = mascara[2]
+        regras = {"VK7": {n: self.regra("VK7", n, p7, p7, "Pace (ontem)")}, "VK2": {n: g2},
+                  "Balcony": {n: self.regra("Balcony", n, pb, pb, "Regra G (ontem)")}}
+        return rec, regras
+
+    def vk2(self, pl, apagar, n):
+        self.assertIn(("VK2", n), {(x["quarto"], x["data"]) for x in apagar})
+        return next(x for x in pl["itens"] if x["quarto"] == "VK2" and x["data"] == n)
+
+    def payload_vk2(self, itens, n):
+        import validar_plano as VP
+        lid = self.real["por_curto"]["VK2"]["id"]
+        pay = VP.montar_payload(self.real, itens)
+        return next(o for bl in pay["update_listing_date_overrides"] if bl["listing_id"] == lid for o in bl["overrides"]
+                    if o["date"] == n)
+
+    def test_sabado_de_festa_26_12(self):
+        """(1) 10/12, sábado de festa 26/12 (D16), King Spa 2 0/2 com a regra do caso 1204 (máscaras 1111111): o HEAD da
+        revisão 9 dava "check_in abre o sábado contra a ordem do dono de 02/11" e a rotina inteira parava (sabados_excecao
+        26/12 "none", ordem dono-2026-11-02-festas-sabado-aberto). Sem a chave da máscara, nada a herdar; com a máscara
+        ligada, o sábado de festa fica aberto dos dois lados e o validador aceita."""
+        hoje, n = date(2026, 12, 10), "2026-12-26"
+        anc = self.anc(n, 1500, 2000, 2500, 3100, 3800, tipo="sabado", busca="2026-12-10")
+        for mascara, esperado in ((("1111111", "1111111", None), (None, None)),
+                                  (("1111111", "1111111", "1"), ("1111111", "1111111"))):
+            with self.subTest(mascara=mascara), tempfile.TemporaryDirectory() as tmp:
+                rec, regras = self.cen_1204(n, mascara)
+                cod, txt, pl, apagar, _ = self.rodar(tmp, "r10", hoje, 16, rec, regras, anc, None, {}, velho=False)
+                self.assertEqual(cod, 0, txt)
+                self.assertNotIn("abre o sábado", txt)
+                it = self.vk2(pl, apagar, n)
+                self.assertEqual((it.get("check_in"), it.get("check_out")), esperado)
+                self.assertEqual(it["min_stay"], 2)
+                o = self.payload_vk2(pl["itens"], n)
+                if esperado[0] is None:
+                    self.assertNotIn("check_in_check_out_enabled", o)
+                else:
+                    self.assertEqual((o["check_in_check_out_enabled"], o["check_in"], o["check_out"]),
+                                     ("1", "1111111", "1111111"))
+
+    def test_sabado_12_12_sem_chegada(self):
+        """(2) 06/12, sábado 12/12 (D6), regra "sem chegada no sábado" (check_in 1111101, check_out 1111111, ligada,
+        validade 3, viva): o HEAD da revisão 9 dava "check_out abre o sábado". O item fecha o sábado dos dois lados."""
+        hoje, n = date(2026, 12, 6), "2026-12-12"
+        anc = self.anc(n, 1139, 1519, 1899, 2354, 2886, tipo="sabado", busca="2026-12-05")
+        for ci, co in (("1111101", "1111111"), ("1111111", "1111111")):
+            with self.subTest(check_in=ci, check_out=co), tempfile.TemporaryDirectory() as tmp:
+                rec, regras = self.cen_1204(n, (ci, co, "1"), lte=3, p7=2012.8, pb=1435.1, mu2="1/2", mu7="4/7")
+                cod, txt, pl, apagar, _ = self.rodar(tmp, "r10", hoje, 10, rec, regras, anc, None, {}, velho=False)
+                self.assertEqual(cod, 0, txt)
+                it = self.vk2(pl, apagar, n)
+                self.assertEqual((it["check_in"], it["check_out"]), ("1111101", "1111101"))
+                self.assertEqual(it["min_stay"], 2)
+
+    def test_carnaval_estadia_herdada_sobe_a_exigida(self):
+        """(3) 10/12 com --dias 60, segunda de Carnaval 08/02/2027 (o feriado exige 3), regra do caso 1204 sem máscara:
+        o HEAD da revisão 9 regravava a estadia 2 e dava "feriado (Carnaval) exige estadia mínima 3; item com 2"."""
+        hoje, n = date(2026, 12, 10), "2027-02-08"
+        with tempfile.TemporaryDirectory() as tmp:
+            rec, regras = self.cen_1204(n, None, p7=2900.0, pb=2000.0, mu7="2/7")
+            regras["VK7"][n]["min_stay"] = 3
+            regras["Balcony"][n]["min_stay"] = 3
+            cod, txt, pl, apagar, _ = self.rodar(tmp, "r10", hoje, 60, rec, regras,
+                                                 self.anc(n, 1500, 2000, 2500, 3100, 3800, busca="2026-12-09"), None, {},
+                                                 velho=False)
+            self.assertEqual(cod, 0, txt)
+            self.assertNotIn("exige estadia mínima", txt)
+            self.assertEqual(self.vk2(pl, apagar, n)["min_stay"], 3)
+
+    def test_mascara_desligada_nao_vai_ao_payload(self):
+        """(4) 06/12, terça 08/12, regra com validade 7 e a máscara DESLIGADA (check_in_check_out_enabled "0", check_in
+        1011111): o HEAD da revisão 9 passava no validador e o payload ligava a máscara (chegada de terça fechada). Sem
+        a chave, também não herda (o payload sempre manda a máscara ligada). Com "1", herda como antes."""
+        hoje, n = date(2026, 12, 6), "2026-12-08"
+        anc = self.anc(n, 1139, 1519, 1899, 2354, 2886, busca="2026-12-05")
+        for en in ("0", None, "1"):
+            with self.subTest(check_in_check_out_enabled=en), tempfile.TemporaryDirectory() as tmp:
+                rec, regras = self.cen_1204(n, ("1011111", "1111111", en), p7=2012.8, pb=1435.1, mu2="1/2", mu7="4/7")
+                rec["VK2"] = [self.dia(n, 1634.05, "1/2", 944, 5000)]
+                cod, txt, pl, apagar, _ = self.rodar(tmp, "r10", hoje, 12, rec, regras, anc, None, {}, velho=False)
+                self.assertEqual(cod, 0, txt)
+                it = self.vk2(pl, apagar, n)
+                o = self.payload_vk2(pl["itens"], n)
+                if en == "1":
+                    self.assertEqual((it["check_in"], it["check_out"]), ("1011111", "1111111"))
+                    self.assertEqual(o["check_in_check_out_enabled"], "1")
+                else:
+                    self.assertNotIn("check_in", it)
+                    self.assertNotIn("check_out", it)
+                    for k in ("check_in_check_out_enabled", "check_in", "check_out"):
+                        self.assertNotIn(k, o)
+
+    def test_ajustar_tetos_sabado_feriado_e_pacote(self):
+        """Unidade (vale também para o ramo do teto solto, desde 9fa810a): sábado fecha os dois lados da máscara herdada
+        (o lado sem máscara na regra também, senão o payload mandaria 1111111); o sábado de festa fica aberto; a entrada
+        do sábado órfão provado fica como a regra tinha; máscara do próprio item não muda; feriado e pacote sobem a
+        estadia herdada à exigida (a órfã fica; estadia do próprio item não muda; herdada acima fica)."""
+        cfg = self.real
+        g = {"min_price": "100", "min_price_type": "percent_base", "max_price": "100", "max_price_type": "percent_base",
+             "min_stay": 2, "check_in": "1111111", "check_out": "1111111", "check_in_check_out_enabled": "1",
+             "reason": "Véspera de feriado: 2 diárias", "lead_time_expiry": 7}
+
+        def aj(n, regra, item=None, cal=None, solta=False):
+            it = dict({"tipo": "data", "quarto": "VK2", "data": n, "min_price": 2000, "motivo": "Pace"}, **(item or {}))
+            if solta:
+                it["max_price"] = float(cfg["por_curto"]["VK2"]["max"])
+            (x,), ap = pace.ajustar_tetos(cfg, [it], {"VK2": {n: dict(regra, date=n)}},
+                                          None if cal is None else {"VK2": cal}, hoje=date(2026, 12, 6))
+            self.assertEqual([(a["quarto"], a["data"]) for a in ap], [("VK2", n)])
+            return x
+
+        sab = "2026-12-12"
+        for solta in (False, True):
+            with self.subTest(solta=solta):
+                x = aj(sab, g, solta=solta)
+                self.assertEqual((x["check_in"], x["check_out"]), ("1111101", "1111101"))
+                x = aj(sab, {k: v for k, v in g.items() if k != "check_out"}, solta=solta)
+                self.assertEqual((x["check_in"], x["check_out"]), ("1111101", "1111101"))
+                x = aj(sab, g, item={"check_in": "1111111"}, solta=solta)       # a do item não muda (o validador decide)
+                self.assertEqual((x["check_in"], x["check_out"]), ("1111111", "1111101"))
+                x = aj("2026-12-26", g, solta=solta)                            # sábado de festa: aberto
+                self.assertEqual((x["check_in"], x["check_out"]), ("1111111", "1111111"))
+                x = aj("2026-12-19", dict(g, check_in_check_out_enabled="0"), solta=solta)
+                self.assertNotIn("check_in", x)
+        # sábado órfão provado (sexta esgotada, sábado livre; estadia 1 na regra): a entrada fica aberta, a saída fecha
+        orfao = {"2026-12-11": {"mu_occupancy": "2/2"}, sab: {"mu_occupancy": "1/2"}}
+        x = aj(sab, dict(g, min_stay=1), cal=orfao)
+        self.assertEqual((x["min_stay"], x["orfa"]), (1, "sábado"))
+        self.assertEqual((x["check_in"], x["check_out"]), ("1111111", "1111101"))
+        # sexta livre: não é órfão, a estadia vai a 2 e o sábado fecha dos dois lados
+        x = aj(sab, dict(g, min_stay=1), cal={"2026-12-11": {"mu_occupancy": "1/2"}, sab: {"mu_occupancy": "1/2"}})
+        self.assertEqual((x["min_stay"], x["check_in"], x["check_out"]), (2, "1111101", "1111101"))
+        # feriado (Carnaval, exige 3) e pacote do dono (24/12, a estadia por data)
+        sem_masc = {k: v for k, v in g.items() if k not in ("check_in", "check_out", "check_in_check_out_enabled")}
+        car = "2027-02-08"
+        self.assertEqual(aj(car, sem_masc)["min_stay"], 3)
+        self.assertEqual(aj(car, sem_masc, solta=True)["min_stay"], 3)
+        self.assertEqual(aj(car, dict(sem_masc, min_stay=4))["min_stay"], 4)      # herdada acima fica
+        self.assertEqual(aj(car, sem_masc, item={"min_stay": 2})["min_stay"], 2)  # a do item não muda
+        from validar_plano import estadia_pacote
+        pac = estadia_pacote(cfg, date(2026, 12, 24))
+        self.assertIsNotNone(pac)
+        self.assertEqual(aj("2026-12-24", dict(sem_masc, min_stay=1))["min_stay"], max(1, int(pac)))
+        # fora de feriado, pacote e sábado nada muda (a regra do dia de chegada decide, como antes)
+        x = aj("2026-12-08", g)
+        self.assertEqual((x["check_in"], x["check_out"]), ("1111111", "1111111"))
+
+    def test_negativo_sabado_aberto_fora_da_festa_continua_erro(self):
+        """O validador só aceita o sábado aberto no lado que `sabados_excecao` abre: 12/12 e 02/01 (que saiu da exceção
+        em 03/11) seguem com ERRO, inclusive com excecao 'dono' de uma ordem que não libera o sábado; com 26/12 em
+        "noCheckIn", só a saída abre."""
+        import copy
+        from validar_plano import Validador
+        hoje = date(2026, 12, 10)
+
+        def erros(cfg, n, ci, co, **extra):
+            it = dict({"tipo": "data", "quarto": "VK2", "data": n, "min_stay": 2, "check_in": ci, "check_out": co,
+                       "motivo": "teste"}, **extra)
+            v = Validador(cfg, hoje, {}, ordens=ORDENS_REAIS)
+            v.validar([it])
+            return [e for e in v.erros if "sábado" in e]
+
+        cfg = copy.deepcopy(self.real)
+        self.assertEqual(erros(cfg, "2026-12-26", "1111111", "1111111"), [])
+        self.assertEqual(erros(cfg, "2026-12-26", "1111101", "1111101"), [])
+        for n in ("2026-12-12", "2027-01-02"):
+            for ci, co in (("1111111", "1111101"), ("1111101", "1111111")):
+                with self.subTest(n=n, check_in=ci, check_out=co):
+                    e = erros(cfg, n, ci, co)
+                    self.assertTrue(any("abre o sábado" in x for x in e), e)
+                    e = erros(cfg, n, ci, co, excecao="dono", ordem_id=pace.ORDEM_APLIQUE_TUDO)
+                    self.assertTrue(any("abre o sábado" in x for x in e), e)
+        cfg["parametros"]["regra_h_beds24"]["sabados_excecao"] = {"2026-12-26": "noCheckIn"}
+        self.assertEqual(erros(cfg, "2026-12-26", "1111101", "1111111"), [])
+        e = erros(cfg, "2026-12-26", "1111111", "1111101")
+        self.assertTrue(any("check_in abre o sábado" in x for x in e), e)
+        cfg["parametros"]["regra_h_beds24"]["sabados_excecao"] = {}
+        e = erros(cfg, "2026-12-26", "1111111", "1111111")
+        self.assertTrue(any("abre o sábado" in x for x in e), e)
+
+    def test_entrada_do_sabado_orfao_provado(self):
+        """A entrada do sábado órfão provado (sexta esgotada, sábado livre; orfa "sábado" com orfa_prova e estadia 1) que o
+        pace regrava da regra apagada passa no validador com qualquer ordem no item; a prova é conferida na estadia. Caso
+        975 do fz.py do revisor (sábado de hoje, a sexta já passou): 531ef9d dava "check_in abre o sábado", 9fa810a não
+        apagava a regra. Negativos: a saída aberta, estadia 2, sem prova, prova que não fecha, regra desligada, sábado de
+        pacote e o calendário que desmente seguem com ERRO."""
+        import copy
+        from validar_plano import Validador
+        cfg, hoje, sab, sx = self.real, date(2026, 12, 6), "2026-12-12", "2026-12-11"
+        g = {"date": sab, "min_price": "60", "min_price_type": "percent_base", "max_price": "60",
+             "max_price_type": "percent_base", "min_stay": 1, "check_in": "1111111", "check_out": "1111101",
+             "check_in_check_out_enabled": "1", "reason": "Sábado órfão", "lead_time_expiry": 3}
+        cal = {sx: {"mu_occupancy": "2/2", "price": "2755"}, sab: {"mu_occupancy": "1/2", "price": "1500"}}
+        it = {"tipo": "data", "quarto": "VK2", "data": sab, "min_price": 1961.0, "motivo": "Escada de vendas",
+              "excecao": "dono", "ordem_id": pace.ORDEM_APLIQUE_TUDO}
+        (x,), ap = pace.ajustar_tetos(cfg, [dict(it)], {"VK2": {sab: g}}, {"VK2": cal}, hoje=hoje)
+        self.assertEqual([a["data"] for a in ap], [sab])
+        self.assertEqual((x["min_stay"], x["orfa"], x["check_in"], x["check_out"]), (1, "sábado", "1111111", "1111101"))
+
+        def erros(item, c=cfg, precos=None):
+            v = Validador(c, hoje, precos or {}, ordens=ORDENS_REAIS)
+            v.validar([item])
+            return v.erros
+
+        self.assertEqual(erros(x), [])
+        sem_dono = {k: v for k, v in x.items() if k not in ("excecao", "ordem_id")}
+        self.assertFalse(any("sábado" in e for e in erros(sem_dono)), erros(sem_dono))
+        casos = (
+            (dict(x, check_out="1111111"), "check_out abre o sábado"),
+            (dict(x, min_stay=2), "check_in abre o sábado"),
+            ({k: v for k, v in x.items() if k != "orfa_prova"}, "check_in abre o sábado"),
+            ({k: v for k, v in x.items() if k != "orfa"}, "check_in abre o sábado"),
+            (dict(x, orfa_prova=dict(x["orfa_prova"], anterior_vendidas=1)), "sábado órfão sem prova"),
+        )
+        for item, msg in casos:
+            with self.subTest(msg=msg, item={k: item.get(k) for k in ("min_stay", "check_out", "orfa")}):
+                e = erros(item)
+                self.assertTrue(any(msg in m for m in e), e)
+        desl = copy.deepcopy(cfg)
+        desl["parametros"]["regra_h_beds24"]["orfas"]["ativa"] = False
+        self.assertTrue(any("regra de 02/11 desligada" in m for m in erros(x, desl)), erros(x, desl))
+        pac = dict(x, data="2027-01-02")                                 # sábado de pacote (Réveillon)
+        self.assertTrue(any("abre o sábado" in m or "fora de pacote" in m for m in erros(pac)), erros(pac))
+        desmente = {("VK2", sx): {"preco": 2755.0, "livres": 1, "vendidas": 1, "total": 2},
+                    ("VK2", sab): {"preco": 1500.0, "livres": 1, "vendidas": 1, "total": 2}, "_meta": {"idade_h": {}}}
+        self.assertTrue(any("desmente o sábado órfão" in m for m in erros(x, precos=desmente)), erros(x, precos=desmente))
 
 if __name__ == "__main__":
     unittest.main()

@@ -2544,8 +2544,9 @@ class TestDecisoes0511AfroditeSextaOrfasFeriado(unittest.TestCase):
             [dict(sexta, check_out="1111111", min_price=2500, manter_reason=True)], hoje=self.H)))
         # pace: a regra apagada trazia a saída de sexta fechada; o item regrava com a sexta aberta
         mx = float(CFG["por_curto"]["Afrodite"]["max"])
+        # (revisão 10 de 01/12: a máscara só é herdada ligada, check_in_check_out_enabled "1", como a API a devolve)
         reg = {"date": "2026-11-13", "max_price": "-20", "max_price_type": "percent_base", "min_stay": "2",
-               "check_in": "1111111", "check_out": "1111011"}
+               "check_in": "1111111", "check_out": "1111011", "check_in_check_out_enabled": "1"}
         it = {"tipo": "data", "quarto": "Afrodite", "data": "2026-11-13", "min_price": 2500, "max_price": mx, "motivo": "p"}
         (x,), _ = pace.ajustar_tetos(CFG, [it], {"Afrodite": {"2026-11-13": reg}})
         self.assertEqual((x["check_in"], x["check_out"]), ("1111111", "1111111"))

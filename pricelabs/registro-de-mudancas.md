@@ -7113,6 +7113,47 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 - **Correção do `beds24.py`:** a leitura sem token próprio tomava 401 no `api.beds24.com` (o segredo de rede só é injetado no `beds24.com`). Agora tenta o `beds24.com/api/v2` uma vez e fica nele; a escrita (com token) segue no endereço oficial. Inventário lido pelo script de novo. Testes: 526 OK (3 novos; 2 testes de festas atualizados para a config nova).
 - **Desfazer:** voltar a `regra_h_beds24` de antes (máxima 2 em 23, 24 e 29/12; 24/12 `noCheckInOrCheckOut`; sem a mínima de 25/12) e a Afrodite 24/12 a `check_in`/`check_out` 1110111.
 
+## 01/12/2026 07:53 (gravação às 08:07-08:10 BRT) — rotina completa: motor de pace na Villa e no Recanto, reabertas de hoje e amanhã
+- **Beds24 (desde 30/11 19:40 BRT):**
+  - Novas: Moinhos 30/11→02/12 (Booking, lançada às 20:09).
+  - Canceladas: Panorâmica II 30/11→02/12 e Afrodite 30/11→03/12 (Booking, reservas de setembro, canceladas às 21:00 do dia da chegada); Afrodite 28→30/12 (Booking, criada e cancelada em 20 min, 23:21-23:40).
+  - Alterada: Panorâmica I 04→06/12 (Airbnb).
+  - **Vigilância:** rajada de 3 cancelamentos da Booking em 3 h (alerta ao dono). O alerta "reserva sem valor" não vale hoje: a leitura do Beds24 pelo segredo de rede não traz valores (pendência `beds24-leitura-sem-valores-20261201`).
+  - Overbooking da King Spa 7 em 12/12: o inventário não mostra mais noite negativa.
+- **Logs do PriceLabs:** só as nossas gravações de 30/11 (nenhuma mudança manual). Envio aos canais: 01/12 às 22:08-22:12 BRT de 30/11; o envio da Villa saiu 2 min antes da gravação da reposição de 07-10/12, que chega no envio diário de hoje.
+- **Recálculos:** Moinhos, Panorâmica I e Afrodite ok (07:59-08:00). A Panorâmica II deu 400 ("Beds24 temporarily unavailable"); pela regra, parei. Panorâmica II e Villa decididas com o recálculo da noite (01:11 e 21:09 UTC), conferido sem movimento no Beds24 depois dele (validado com `--aceitar-velho`).
+- **Plano do motor:** 66 itens gerados. Tirei 18:
+  - Moinhos e Panorâmica II 07/12, King Spa 7 07-10/12, King Spa 2 08-10/12 e Balcony 07-10/12: subiriam pela escada de vendas que já existia quando o dono mandou baixar ("Aplique tudo", decisões 13 e 4). Ficam no preço da ordem.
+  - Villa 02/12 (King Spa 2 e Balcony): mesmo motivo de 30/11 (degrau puxado pelo 5º lote).
+  - Proteção da King Spa 7 em 14 e 16/12 e a regra dos 80% da Balcony em 14/12: noites cheias com reservas dos lotes suspeitos (C4).
+- **Item reposto:** Balcony 06/12 a R$ 686 (regra dos 80%, já vigente): sem o item o validador cobrava a Regra G (falso erro, corrigido no motor em revisão).
+- **Validado:** 49 itens, 0 erro (apagar: 7 datas da King Spa 2, 0 erro). **Gravado e conferido na resposta** (1 delete + 11 update, 08:07-08:09). Valores enviados (público ~×0,63 Recanto / ×0,65 Villa):
+
+| Quarto | Noite(s) | Antes → depois | Motivo |
+|---|---|---|---|
+| Panorâmica II | 01/12 (D0) | R$ 2.862 → R$ 1.288 | reabriu por cancelamento; ordem do Recanto |
+| Afrodite | 01/12 (D0) | R$ 2.860 → R$ 1.560 | reabriu por cancelamento; escada |
+| Afrodite | 02/12 (D1) | R$ 3.200 → R$ 1.800, estadia 2 → 1 | reabriu; noite órfã (03/12 esgotada) |
+| Panorâmica II | 02/12 | R$ 1.495 → R$ 1.479 | ordem do Recanto |
+| King Spa 7 | 02/12 | R$ 1.436 → R$ 1.598 | escada, 3/7 |
+| King Spa 7 | 04/12 | estadia 1 → 2 | sexta pelo dia de chegada |
+| King Spa 7 / Balcony | 05/12 | R$ 2.457 → R$ 2.205 / R$ 2.210 → R$ 1.981 | plano do dono (-10% a D4) / Regra G |
+| King Spa 7 | 06, 13, 15/12 | R$ 1.658 → 1.909; 1.169 → 1.288; 1.110 → 1.228 | escada (6/7, 6/7, 5/7) |
+| King Spa 7 | 11/12 | R$ 2.560 → R$ 2.279 | plano do dono (fds) |
+| Afrodite / Panorâmica II / Panorâmica I | 07-08/12 | Afrodite R$ 1.980 → 2.000 e 1.700 → 1.800; Panorâmica II 08/12 R$ 1.336 → 1.240-1.320; Panorâmica I 08/12 R$ 1.406 → 1.495 | ordem do Recanto; escada |
+| King Spa 2 / Balcony | 15-16/12 | R$ 1.105 → 1.219 / R$ 965 → 1.067 | escada; Regra G |
+| Balcony | 13/12 | R$ 1.016 → R$ 686 | regra dos 80% (8/9) |
+| Natal Villa | 23-26/12 | King Spa 7 R$ 3.730/3.863 → 3.552/3.670; King Spa 2 R$ 4.077/4.305 → 3.874/4.089; Balcony R$ 3.302-3.480 → 3.137/3.302 | pace atrás (curva ~40% a D22-25); Regra G |
+| King Spa 7 | 28/12 | R$ 2.486 → R$ 2.694 | escada, 3/7 |
+| King Spa 2 / Balcony | 03-13/01 | King Spa 2 +5 a 7% (R$ 1.600-1.880 → R$ 1.676-2.019); Balcony 04/01 R$ 1.460 → 1.511 | escada; plano do dono |
+| King Spa 2 | 06/12, 13-14/12, 06-07/01, 11-12/01, 14/01 | proteção p90 (R$ 3.086 / R$ 2.998), teto livre | noites esgotadas |
+
+- **Estadia (plano de 15 dias):** gravados só Afrodite 02/12 (órfã) e King Spa 7 04/12. O plano queria devolver 2 noites na chegada de segunda e quarta (02, 07, 09, 14/12) contra a ordem "Aplique tudo"; não gravado (pendência `estadia-seg-qua-ordem-aplique-20261201`). Lote do Beds24 (69 itens) não aplicado: sem credencial de escrita.
+- **Ledger:** `pace.py registrar` (36 passos). `marcar-envio` (48 passos). Âncora reconstruída com as 5 buscas.
+- **Réveillon:** plano rodado; 1 item (Balcony 31/12, esgotada) não gravado. A receita lida saiu R$ 0 (leitura sem valores) e a linha de alarme parou a escada: sem efeito real até a leitura com valores. Portão da Villa segue fechado.
+- **Revisão dos 12 meses (vencida):** `pricelabs/revisao-12-meses/2026-12-01.md`; faturamento inválido (leitura sem valores); fevereiro atrás do mercado pela 2ª revisão seguida nas duas pousadas (pendência `fevereiro-atras-2-revisoes-20261201`).
+- **Conferência:** pendente para a leve das 10:53 (cota de recálculo; pendência `conferir-gravacao-0112-1053`).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

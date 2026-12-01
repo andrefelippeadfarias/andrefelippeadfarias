@@ -1799,6 +1799,38 @@
       ]
     },
     {
+      "id": "estadia-seg-qua-ordem-aplique-20261201",
+      "responsavel": "skill",
+      "desde": "2026-12-01",
+      "urgencia": 1,
+      "texto": "calendario_12m.py (auditar e plano --so-estadia) e o validar_plano.py não conhecem o item semana_1_noite da ordem dono-2026-11-30-aplique-tudo (estadia 1 na chegada de segunda e quarta até 15/12): em 01/12 o plano de estadia mandou voltar Moinhos, Panorâmicas, Afrodite e Villa a 2 noites em 02, 07, 09 e 14/12 e o validador aceitou. Na rotina, filtrar à mão até 15/12 (01/12: gravados só Afrodite 02/12 órfã e King Spa 7 04/12). O lote do Beds24 do auditar traz os mesmos itens (não aplicar). Correção: ler a ordem por data no calendario_12m e barrar no validador.",
+      "atualizado_em": "2026-12-01"
+    },
+    {
+      "id": "beds24-leitura-sem-valores-20261201",
+      "responsavel": "dono",
+      "desde": "2026-12-01",
+      "urgencia": 2,
+      "texto": "A leitura do Beds24 pelo segredo de rede (desde 30/11) não traz o valor das reservas (price/receita 0 em 273 de 273). Ficam sem valor: a lista de reservas abaixo do planejado, o alerta 'reserva sem valor' da vigilância (dispara em toda reserva), o faturamento da revisão de 12 meses (01/12 saiu R$ 0) e a receita da linha de alarme do Réveillon (escada parada por receita 0). Pedido ao dono: token do Beds24 com leitura financeira (bookings-financial) no segredo de rede, ou um invite code novo. Até lá, essas leituras não valem e a escada do Réveillon não anda.",
+      "atualizado_em": "2026-12-01"
+    },
+    {
+      "id": "fevereiro-atras-2-revisoes-20261201",
+      "responsavel": "dono",
+      "desde": "2026-12-01",
+      "urgencia": 2,
+      "texto": "Revisão de 12 meses: fevereiro/2027 atrás do mercado no ritmo de venda em duas revisões seguidas (16/11 e 01/12), nas duas pousadas (Recanto 4% vendido x mercado 6%; Villa 3% x 6%). Proposta: abrir já o Carnaval (06-09/02) e os fins de semana de fevereiro pela régua do plano do dono 09/11, com campanha à base (ondas) e pacote de Carnaval; o dono decide.",
+      "atualizado_em": "2026-12-01"
+    },
+    {
+      "id": "conferir-gravacao-0112-1053",
+      "responsavel": "skill",
+      "desde": "2026-12-01",
+      "urgencia": 1,
+      "texto": "Rotina de 01/12 07:53: 51 datas gravadas às 11:07-11:10 UTC sem o recálculo de conferência (cota: Panorâmica I, Afrodite e Panorâmica II só liberam às 10:54 BRT; Beds24 deu 400 na Panorâmica II e a regra manda parar). Na leve das 10:53: recalcular Panorâmica II, King Spa 7, Balcony e King Spa 2 (e Afrodite se houver vaga), rodar ler_recalculo.py com plano_grava.json e confirmar as regras vivas.",
+      "atualizado_em": "2026-12-01"
+    },
+    {
       "id": "c4-lote-outros-scripts-20261201",
       "tipo": "skill",
       "responsavel": "skill",

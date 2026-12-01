@@ -7176,6 +7176,17 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 - **Logs:** só as nossas gravações. **Envio diário de hoje NÃO saiu:** último envio às 22:08-22:12 BRT de 30/11 nos 7 quartos (`last_refreshed_at` vazio, como em 30/11). As gravações de hoje (08:07-09:11) só chegam aos canais com o Sync Now ou o próximo envio.
 - **Conferência:** recalculados Panorâmica II, Afrodite, Panorâmica I, King Spa 7 e Balcony: 30 de 30 itens gravados hoje ✅ (regra viva, piso igual ao gravado). King Spa 2 deu 400 (Beds24 sob carga): parei; a gravação dela foi conferida na resposta da API.
 
+## 01/12/2026 13:53 — rotina leve (modo economia de tokens)
+- **Beds24 desde 10:40 BRT:**
+  - Novas (Booking): Moinhos 01/12 (1 noite, 13:30); Panorâmica II 02→04/12 (11:58), que esgota a Panorâmica II em 03/12.
+  - Cancelada: King Spa 7 30/11 (noite passada; lote de 11/11).
+  - 3 reservas antigas alteradas.
+  - Vigilância: só o alerta "sem valor", que não vale (leitura sem valores).
+- **Nada gravado:**
+  - Moinhos 01/12 é noite de hoje (não sobe).
+  - Panorâmica II sem cota de recálculo até 22:11 BRT: sem passo, pela regra. A proteção de 03/12 (D2) entra no plano da manhã. Em 02/12 a estadia já é 1.
+- **Conferência da King Spa 2:** 400 de novo (limite do Beds24). Fica para a rotina da manhã; a resposta da gravação já mostrou as regras.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

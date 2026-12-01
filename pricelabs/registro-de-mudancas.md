@@ -7198,6 +7198,17 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
   - 5 reservas antigas alteradas.
 - **Nada gravado:** Panorâmica I e King Spa 2 sem cota de recálculo até 18:08-18:09 BRT; pela regra, sem passo. O plano da manhã reavalia, já com o lote fora da conta.
 
+## 01/12/2026 19:53 — rotina leve (modo economia de tokens)
+- **Beds24 desde 16:40 BRT:**
+  - Novas: Panorâmica I hoje (direta e Airbnb); King Spa 2 01/12 e 02/12 (Airbnb).
+  - Canceladas:
+    - Panorâmica II hoje (Booking de setembro, cancelada às 16:54, o 3º caso de cancelamento no dia da chegada em 2 dias);
+    - King Spa 7 hoje (direta);
+    - King Spa 7 02→06/12 (Booking, criada e cancelada em 6 min).
+  - 8 reservas antigas da Panorâmica I de 31/12, já canceladas em setembro, voltaram a aparecer como alteradas (sem efeito).
+- **Inventário D0-D2 (Beds24):** nenhuma noite esgotou ou reabriu de forma que peça proteção. A King Spa 7 esgotada hoje é noite de hoje, com lote. A King Spa 2 de 02/12 segue com 1 livre.
+- **Nada gravado** e nenhuma chamada ao PriceLabs.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

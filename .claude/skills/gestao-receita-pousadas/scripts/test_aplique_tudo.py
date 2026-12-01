@@ -1937,5 +1937,137 @@ class TestRevisao7(Base):
         self.assertNotIn("precos_vigentes", RV.juntar_planos([{"hoje": "2026-12-02", "itens": []}]))
 
 
+
+class TestRevisao8(Base):
+    """Revisão 8 de 01/12: regra por data com validade (`lead_time_expiry` N) a N dias ou menos da noite não vale (o
+    PriceLabs a ignora; aprendizado de 09/10). get_listing_date_overrides ainda a devolve, e o pace.preco_no_vigente
+    trocava o preço real do recálculo (fresco, `dso_flag 0`) pelo da regra morta: a King Spa 2 entrava na Regra G e em
+    `precos_vigentes` a R$ 2.870 com R$ 1.800 no PriceLabs, a Balcony subia pela trava a R$ 2.032 e o validador
+    (2142aaa) a conferia contra a regra morta. Em 9fa810a, 8aad066 e dcb3e71 o validador conferia pelo --precos e barrava
+    ("Balcony 2032 acima da suíte ... (1800)"). Cenário pela CLI de verdade, como em TestRevisao7."""
+
+    @classmethod
+    def setUpClass(cls):
+        from comum import carregar_quartos
+        cls.real = carregar_quartos()  # pace.main e validar_plano.main leem dados/quartos.json
+
+    b, pct, ef, regra, rodar = TestRevisao7.b, TestRevisao7.pct, TestRevisao7.ef, TestRevisao7.regra, TestRevisao7.rodar
+    dia, anc, validar_cli = (staticmethod(TestRevisao7.dia), staticmethod(TestRevisao7.anc),
+                             staticmethod(TestRevisao7.validar_cli))
+
+    def caso(self, n, leve, p2=1800.0, regra_vk2=2862.0):
+        """Hoje 07/12. King Spa 2 com regra piso = teto R$ 2.862, estadia 2 e validade 3 (lte.py da revisão); recálculo
+        com o preço do algoritmo (R$ 1.800, 0/2). King Spa 7 a R$ 2.604,80 (3/7; na leve vende, 4/7) e Balcony com regra
+        a R$ 1.701,80 (1/6). Na leve, King Spa 2 e Balcony com o recálculo de 9 h e --aceitar-velho."""
+        p7, pb = self.ef("VK7", self.pct("VK7", 2600)), self.ef("Balcony", self.pct("Balcony", 1700))
+        rec = {"VK7": [self.dia(n, p7, "4/7" if leve else "3/7", p7, p7)], "VK2": [self.dia(n, p2, "0/2", 944, 5000)],
+               "Balcony": [self.dia(n, pb, "1/6", pb, pb)]}
+        regras = {"VK7": {n: self.regra("VK7", n, p7, p7, "Pace (ontem)")},
+                  "VK2": {n: dict(self.regra("VK2", n, regra_vk2, regra_vk2, "Véspera de feriado: política de 2 diárias"),
+                                  min_stay=2, lead_time_expiry=3)},
+                  "Balcony": {n: self.regra("Balcony", n, pb, pb, "Regra G (ontem)")}}
+        anc = self.anc(n, 1300, 1700, 2100, 2600, 3200)
+        return rec, regras, anc
+
+    def test_regra_vencida(self):
+        hoje, g = date(2026, 12, 7), {"lead_time_expiry": 3}
+        for noite, venc in (("2026-12-07", True), ("2026-12-09", True), ("2026-12-10", True), ("2026-12-11", False)):
+            self.assertEqual(pace.regra_vencida(g, noite, hoje), venc, noite)
+            self.assertEqual(pace.regra_vencida({"lead_time_expiry": "3"}, noite, hoje), venc, noite)
+        for lte in (None, "", 0, "0"):                                       # sem validade
+            self.assertFalse(pace.regra_vencida({"lead_time_expiry": lte}, "2026-12-08", hoje))
+        self.assertFalse(pace.regra_vencida({}, "2026-12-08", hoje))
+        self.assertFalse(pace.regra_vencida(None, "2026-12-08", hoje))
+        self.assertFalse(pace.regra_vencida(g, "2026-12-08", None))         # sem hoje: como antes
+        self.assertTrue(pace.regra_vencida({"lead_time_expiry": "abc"}, "2026-12-20", hoje))  # ilegível: não confia
+
+    def test_preco_no_vigente_ignora_a_regra_vencida(self):
+        hoje = date(2026, 12, 7)
+        for n, troca in (("2026-12-09", False), ("2026-12-10", False), ("2026-12-11", True)):
+            rec, regras, _ = self.caso(n, False)
+            cal = {"VK2": {n: row(1800, "0/2", 944, 5000)}}
+            aj = pace.preco_no_vigente(self.cfg, cal, {"VK2": regras["VK2"]}, hoje)
+            r = aj["VK2"][n]
+            self.assertEqual((float(r["price"]) > 2800, "preco_recalculo" in r), (troca, troca), n)
+            # sem `hoje` (chamada antiga): troca sempre, como antes
+            self.assertGreater(float(pace.preco_no_vigente(self.cfg, cal, {"VK2": regras["VK2"]})["VK2"][n]["price"]), 2800)
+            # a regra sem validade segue valendo
+            sem = {"VK2": {n: {k: v for k, v in regras["VK2"][n].items() if k != "lead_time_expiry"}}}
+            self.assertIn("preco_recalculo", pace.preco_no_vigente(self.cfg, cal, sem, hoje)["VK2"][n])
+
+    def test_king_spa_com_regra_vencida_ancora_pelo_preco_real(self):
+        """Completa e leve, D1 e D2: a King Spa 2 fica fora de `precos_vigentes`, a Balcony não passa de 90% do preço
+        real dela (ou do item novo da King Spa 2) e o plano passa. O plano de 2142aaa (Balcony a R$ 2.032 pela trava, sem
+        item da King Spa 2) volta a dar ERRO com a lista do pace, como em 9fa810a, 8aad066 e dcb3e71."""
+        hoje = date(2026, 12, 7)
+        bb = self.b("Balcony")
+        for n in ("2026-12-08", "2026-12-09"):
+            for leve in (False, True):
+                with self.subTest(noite=n, leve=leve), tempfile.TemporaryDirectory() as tmp:
+                    rec, regras, anc = self.caso(n, leve)
+                    cod, txt, pl, _, _ = self.rodar(tmp, "r8", hoje, (date.fromisoformat(n) - hoje).days, rec, regras, anc,
+                                                    [f"VK7={n}"] if leve else None,
+                                                    {"VK2": 9, "Balcony": 9} if leve else {}, velho=leve)
+                    self.assertEqual(cod, 0, txt)
+                    self.assertNotIn("VK2", [x["quarto"] for x in pl["precos_vigentes"]])
+                    self.assertNotIn(f"VK2 {n} R$ 1800 →", txt)
+                    vk2 = [x for x in pl["itens"] if x["quarto"] == "VK2"]
+                    ref = float(vk2[0]["min_price"]) if vk2 else 1800.0
+                    if leve:
+                        self.assertEqual(vk2, [])                            # fora do filtro: a King Spa 2 fica a R$ 1.800
+                    bal = [x for x in pl["itens"] if x["quarto"] == "Balcony"]
+                    self.assertEqual(len(bal), 1, pl["itens"])
+                    for campo in ("min_price", "max_price"):
+                        self.assertLessEqual(float(bal[0][campo]), 0.9 * ref + 0.01 * bb + 1, (campo, bal[0]))
+                    # o plano de 2142aaa: Balcony a R$ 2.032 pela trava, sem item da King Spa 2
+                    velho = dict(pl, itens=[dict(x, min_price=2032.0, max_price=2032.0) if x["quarto"] == "Balcony" else x
+                                            for x in pl["itens"] if x["quarto"] != "VK2"])
+                    arq = os.path.join(tmp, "plano_2142aaa.json")
+                    with open(arq, "w", encoding="utf-8") as f:
+                        json.dump(velho, f, ensure_ascii=False)
+                    cod, txt = self.validar_cli(arq, os.path.join(tmp, "r8_coleta.json"), hoje,
+                                                os.path.join(tmp, "r8_lote.json"), leve)
+                    self.assertEqual(cod, 1, txt)
+                    self.assertIn("Balcony 2032 acima da suíte com banheira mais barata livre (1800)", txt)
+
+    def test_protecao_vencida_ancora(self):
+        """A proteção da esgotada com validade vencida (herdada na mescla) já não vale: a King Spa 2 reaberta está no
+        preço do algoritmo (R$ 2.000), ancora a Regra G e não vai em `ancora_em_protecao` (o validador não afrouxa a
+        conferência da Balcony por ela). A proteção sem validade segue fora da âncora (decisão 15a)."""
+        hoje, n = date(2026, 12, 7), "2026-12-09"
+        cals = {"VK7": {n: row(2604.8, "4/7")}, "VK2": {n: row(2000, "1/2", 944, 5000)},
+                "Balcony": {n: row(1905, "1/6", 1905, 1905)}}
+        anc = anc_semana(n, p25=1300, p50=1700, p75=2100, p90=2600, mx=3200)
+        bb = float(self.cfg["por_curto"]["Balcony"]["base"])
+        for lte in (3, None):
+            g = regra_protecao(self.cfg, "VK2", n, 2862)
+            if lte is not None:
+                g["lead_time_expiry"] = lte
+            rg = {"VK2": {n: g}, "Balcony": {n: TestRevisao5.regra_piso_teto(self, "Balcony", n, 1905)}}
+            with self.subTest(lead_time_expiry=lte):
+                res = self.plano(cals, hoje, 2, anc, regras=rg, noites_filtro={("VK7", n)})
+                bal = self.por(res)[("Balcony", n)]
+                if lte is not None:
+                    self.assertEqual(res["ancora_em_protecao"], [])
+                    self.assertEqual(res["precos_vigentes"], [])
+                    self.assertLessEqual(bal["min_price"], 0.9 * 2000 + 0.01 * bb + 1)
+                else:
+                    self.assertEqual([x["quarto"] for x in res["ancora_em_protecao"]], ["VK2"])
+                    self.assertGreater(bal["min_price"], 2000)       # a suíte em proteção (R$ 2.870) não ancora
+
+    def test_regra_com_validade_no_prazo_segue_valendo(self):
+        """Noite 11/12 a D4 com validade 3: a regra vale. Na leve, a King Spa 2 com o recálculo de antes da gravação
+        da manhã (R$ 1.800) segue trocada pelo preço da regra e vai em `precos_vigentes` (como em 2142aaa)."""
+        hoje, n = date(2026, 12, 7), "2026-12-11"
+        with tempfile.TemporaryDirectory() as tmp:
+            rec, regras, anc = self.caso(n, True)
+            cod, txt, pl, _, _ = self.rodar(tmp, "r8", hoje, 4, rec, regras, anc, [f"VK7={n}"], {"VK2": 9, "Balcony": 9})
+            self.assertEqual(cod, 0, txt)
+            vg = {(x["quarto"], x["data"]): x for x in pl["precos_vigentes"]}
+            self.assertEqual(vg[("VK2", n)]["preco_recalculo"], 1800.0)
+            self.assertGreater(vg[("VK2", n)]["preco"], 2800)
+            self.assertIn(f"VK2 {n} R$ 1800 → R$", txt)
+
+
 if __name__ == "__main__":
     unittest.main()

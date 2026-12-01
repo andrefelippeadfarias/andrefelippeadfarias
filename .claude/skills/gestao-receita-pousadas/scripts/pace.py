@@ -938,7 +938,7 @@ def _plano(cfg: dict, ancora: dict, cals: dict, hoje: date, ordens: dict, passos
     p = par_pace(cfg)
     regras = regras or {}
     suspeitas = suspeitas or {}
-    cals = preco_no_vigente(cfg, cals, regras)
+    cals = preco_no_vigente(cfg, cals, regras, hoje)  # revisão 8 de 01/12: regra com validade vencida não troca o preço
     agora = agora or dt.datetime.now(dt.timezone.utc)
     bloqueios = bloqueios or set()
     itens, linhas, fora = [], [], []
@@ -1422,10 +1422,29 @@ def item_do_plano(cfg: dict, p: dict, pn: dict, curto: str, d: date, k: int, r: 
     return it, linha
 
 
-def preco_no_vigente(cfg: dict, cals: dict, regras: dict) -> dict:
+def regra_vencida(regra: dict | None, noite: str, hoje: date | None) -> bool:
+    """A regra por data tem validade (`lead_time_expiry` N) e a noite está a N dias ou menos de `hoje`? Aí o PriceLabs a
+    ignora: o recálculo mostra `dso_flag 0` e o preço do algoritmo, mas get_listing_date_overrides ainda devolve a regra
+    (aprendizado de 09/10: validade 3, noite 11/10, a Queen 7 a R$ 949 em 08/10, D3). Validade 0 ou vazia = sem validade
+    (o menor valor que o PriceLabs grava é 1); validade ilegível conta como vencida (não confia na regra). Sem `hoje`,
+    False (como antes)."""
+    lte = (regra or {}).get("lead_time_expiry")
+    if hoje is None or lte in (None, "", 0, "0"):
+        return False
+    try:
+        return (data(noite) - hoje).days <= int(float(lte))
+    except (TypeError, ValueError):
+        return True
+
+
+def preco_no_vigente(cfg: dict, cals: dict, regras: dict, hoje: date | None = None) -> dict:
     """Calendário velho (ex.: o da manhã na rotina leve) com o preço dentro do piso/teto das regras por data VIGENTES
     (get_listing_date_overrides): o preço do recálculo antigo não vê o que foi gravado depois dele (revisão 01/11: a Regra
-    G com a King Spa de antes das 21:03 desfazia as descidas da Balcony). Com recálculo novo não muda nada."""
+    G com a King Spa de antes das 21:03 desfazia as descidas da Balcony). Com recálculo novo não muda nada.
+    Revisão 8 de 01/12: com `hoje`, a regra com validade vencida (regra_vencida) não troca o preço: o PriceLabs já não a
+    aplica e o preço do calendário é o real. Antes, a King Spa 2 com a regra de R$ 2.862 vencida (validade 3, noite a
+    D2) e o recálculo fresco a R$ 1.800 entrava na Regra G a R$ 2.870 e em `precos_vigentes`: a Balcony subia pela trava
+    a R$ 2.032 e o validador a conferia contra a regra morta, com a King Spa 2 livre a R$ 1.800 no PriceLabs."""
     if not regras:
         return cals
     out = {}
@@ -1437,7 +1456,7 @@ def preco_no_vigente(cfg: dict, cals: dict, regras: dict) -> dict:
         novo = {}
         for noite, r in cal.items():
             g = rk.get(noite)
-            if not g or r is None:
+            if not g or r is None or regra_vencida(g, noite, hoje):
                 novo[noite] = r
                 continue
             preco = float(r["price"])
@@ -1460,7 +1479,9 @@ def precos_vigentes_do_plano(cals: dict, hoje: date, dias: int, noites: set | No
     preço do calendário (`preco_recalculo`, o do recálculo lido) pelo preço dentro do piso/teto vigente (`preco`, o que o
     pace usou), de D0 a `dias` e, na rotina leve (`noites`), só nas noites do filtro e dos itens. Vai no plano (chave
     `precos_vigentes`, como `ancora_em_protecao`): o validador usa o `preco` quando o --precos bate com o
-    `preco_recalculo` (é o mesmo calendário velho que o pace leu) e ignora a entrada quando não bate (calendário novo)."""
+    `preco_recalculo` (é o mesmo calendário velho que o pace leu) e ignora a entrada quando não bate (calendário novo).
+    A regra com validade vencida (regra_vencida, revisão 8 de 01/12) não troca o preço e não entra: o validador confere
+    essa suíte-noite pelo --precos, como em 9fa810a."""
     out = []
     for k in sorted(cals):
         for noite, r in sorted((cals.get(k) or {}).items()):
@@ -1771,7 +1792,11 @@ def coerencia(cfg: dict, cals: dict, finais: dict, itens: list[dict], hoje: date
         it = por_chave.get((k, noite))
         if it is not None:
             return em_protecao(item=it)
-        return em_protecao((regras.get(k) or {}).get(noite))
+        # revisão 8 de 01/12: a proteção com validade vencida (regra_vencida; a mescla herda a validade) já não vale no
+        # PriceLabs: a suíte está no preço do algoritmo e ancora a Regra G. Antes, a King Spa 2 reaberta a R$ 2.000 (09/12
+        # a D2, validade 3) ia em `ancora_em_protecao` e o validador conferia a Balcony com a folga da suíte em proteção
+        rg = (regras.get(k) or {}).get(noite)
+        return em_protecao(rg) and not regra_vencida(rg, noite, hoje)
 
     noites = {n for (_, n) in finais} | {n for n in (cals.get("Balcony") or {}) if 0 <= (data(n) - hoje).days <= dias}
     if noites_filtro is not None:

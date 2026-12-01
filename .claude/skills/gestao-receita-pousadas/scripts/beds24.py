@@ -98,7 +98,11 @@ import urllib.parse
 import urllib.request
 from collections import defaultdict
 
-BASE = "https://api.beds24.com/v2"  # 01/11: beds24.com/api/v2 deixou de aceitar o cabeçalho `token` a partir deste ambiente
+BASE = os.environ.get("BEDS24_BASE") or "https://api.beds24.com/v2"  # 01/11: beds24.com/api/v2 deixou de aceitar o cabeçalho `token` a partir deste ambiente
+# 30/11: com o long life token só no segredo de rede do ambiente (site beds24.com), o proxy injeta o cabeçalho no
+# beds24.com e não no api.beds24.com (401 sem credencial); a leitura sem token próprio tenta então este endereço uma vez
+# e segue nele até o fim do processo.
+BASE_SEGREDO = "https://beds24.com/api/v2"
 # Propriedades e quartos do Beds24, pelos IDs que o PriceLabs usa (propriedade___quarto).
 PROPRIEDADES = {"350362": "Recanto dos Moinhos", "350364": "Villa Dolce Amore"}
 QUARTOS = {"722805": ("Q7", 7), "722806": ("Double", 6), "722807": ("Afrodite", 1), "722808": ("Q2", 2),
@@ -181,13 +185,15 @@ def _esperar_credito():
 
 
 _PREFIXO_BASE = urllib.parse.urlsplit(BASE).path
+_PREFIXOS = (_PREFIXO_BASE, urllib.parse.urlsplit(BASE_SEGREDO).path)
 
 
 def _abrir(req):
     """JSON da resposta, respeitando o crédito de 5 min. Com 429, espera o ResetsIn (ou 60 s sem ele) e tenta 1 vez só;
     o segundo 429, ou outro erro HTTP, sobe como HTTPError para o _get/_post. Cada tentativa entra em _CHAMADAS."""
     caminho = urllib.parse.urlsplit(req.full_url).path
-    rotulo = f"{req.get_method()} {caminho[len(_PREFIXO_BASE):] if caminho.startswith(_PREFIXO_BASE) else caminho}"
+    pref = next((p for p in _PREFIXOS if p and caminho.startswith(p)), "")
+    rotulo = f"{req.get_method()} {caminho[len(pref):]}"
     for tentativa in (1, 2):
         _esperar_credito()
         _CHAMADAS[rotulo] += 1
@@ -206,20 +212,37 @@ def _abrir(req):
             _CREDITO.clear()
 
 
+_BASE_LEITURA = {}  # 30/11: o endereço que respondeu à leitura sem token próprio (fica até o fim do processo)
+
+
 def _get(caminho, params=None, cabecalhos=None):
-    url = f"{BASE}{caminho}"
-    if params:
-        url += "?" + urllib.parse.urlencode(params, doseq=True)
-    req = urllib.request.Request(url, headers={"accept": "application/json", **(cabecalhos or {})})
-    try:
-        return _abrir(req)
-    except urllib.error.HTTPError as e:
-        corpo = e.read().decode("utf-8", "replace")[:300]
-        if e.code in (401, 403) and "token" not in (cabecalhos or {}) and "refreshToken" not in (cabecalhos or {}):
-            raise ErroBeds24(f"HTTP {e.code} em {caminho}: sem credencial. Cadastre o long life token do Beds24 em "
-                             "Network secrets (cabeçalho `token`, sem prefixo, site beds24.com) ou BEDS24_TOKEN.",
-                             e.code) from None
-        raise ErroBeds24(f"HTTP {e.code} em {caminho}: {corpo}", e.code) from None
+    sem_token = "token" not in (cabecalhos or {}) and "refreshToken" not in (cabecalhos or {})
+    # 30/11: sem token próprio, o segredo de rede só é injetado no beds24.com; o api.beds24.com devolve 401. Tenta o
+    # BASE e, com 401/403, o BASE_SEGREDO uma vez; a escrita (_post, com token) segue sempre no BASE
+    bases = [_BASE_LEITURA["base"]] if sem_token and _BASE_LEITURA.get("base") else \
+        list(dict.fromkeys([BASE] + ([BASE_SEGREDO] if sem_token else [])))
+    erro = None
+    for base in bases:
+        url = f"{base}{caminho}"
+        if params:
+            url += "?" + urllib.parse.urlencode(params, doseq=True)
+        req = urllib.request.Request(url, headers={"accept": "application/json", **(cabecalhos or {})})
+        try:
+            r = _abrir(req)
+        except urllib.error.HTTPError as e:
+            erro = e
+            if e.code in (401, 403) and sem_token and base != bases[-1]:
+                continue
+            break
+        if sem_token:
+            _BASE_LEITURA["base"] = base
+        return r
+    corpo = erro.read().decode("utf-8", "replace")[:300]
+    if erro.code in (401, 403) and sem_token:
+        raise ErroBeds24(f"HTTP {erro.code} em {caminho}: sem credencial. Cadastre o long life token do Beds24 em "
+                         "Network secrets (cabeçalho `token`, sem prefixo, site beds24.com) ou BEDS24_TOKEN.",
+                         erro.code) from None
+    raise ErroBeds24(f"HTTP {erro.code} em {caminho}: {corpo}", erro.code) from None
 
 
 def _post(caminho, corpo, cabecalhos):

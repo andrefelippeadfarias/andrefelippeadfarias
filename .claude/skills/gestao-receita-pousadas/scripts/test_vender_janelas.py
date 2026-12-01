@@ -525,10 +525,10 @@ class TestInventarioDaRegra(unittest.TestCase):
         cl2 = c12.classificar_beds24(c, inv2, D(2026, 12, 20), D(2026, 12, 26))[0]
         self.assertNotIn("2026-12-24", [s["data"] for s in cl2["sabados_fora_da_regra"]])
         self.assertIn("2026-12-24 blackout", cl2["outras_noites_bloqueadas"])
-        # sem blackout o pacote segue trocado como antes
+        # sem blackout o pacote segue trocado como antes (dono 30/11, decisão 1: 24/12 com entrada aberta e saída fechada)
         inv3 = {"VK2": quarto(2, {"2026-12-24": {"override": "none"}}, de=D(2026, 12, 20), ate=D(2026, 12, 26))}
         cl3 = c12.classificar_beds24(c, inv3, D(2026, 12, 20), D(2026, 12, 26))[0]
-        self.assertIn(("2026-12-24", F), [(s["data"], s["troca"]) for s in cl3["sabados_fora_da_regra"]])
+        self.assertIn(("2026-12-24", "noCheckOut"), [(s["data"], s["troca"]) for s in cl3["sabados_fora_da_regra"]])
 
 
 class TestBeds24ComJanelas(unittest.TestCase):

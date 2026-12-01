@@ -7104,6 +7104,15 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
   - overbooking da King Spa 7 em 12/12;
   - ondas à base (textos em semana-ate-15-12-2026-11-30.md, seção 6).
 
+## 30/11/2026 ~22:15-22:30 BRT — "Aplique tudo": decisões 1 (Natal flexível) e 2 (Réveillon 29→01)
+
+- **Config (`quartos.json` → `regra_h_beds24`):** máxima 3 em 23, 24 e 29/12 (antes 2); 24/12 com entrada aberta e saída fechada (`noCheckOut`; antes sem entrada nem saída); mínima 2 por data em 25/12. Cabem: 23→25, 23→26, 24→26, 25→27, os colaterais aprovados 22→25, 24→27 e 27→30, e 29→01 (conta como pacote do Réveillon no `reveillon_250k.py`, que cobre 30→01). Seguem barradas: 25→26, 22→26, 23→27, 24→28, 29→02 e 29→03. Preço não muda.
+- **Auditor (`calendario_12m.py plano`, 23 a 30/12, inventário do Beds24 lido 01/12 01:18 UTC):** 28 itens do Beds24 (7 quartos × máxima 3 em 23, 24 e 29/12 e 24/12 `noCheckOut`), simulados sem erro (28 a gravar, 0 pulados).
+- **PriceLabs, gravado e conferido:** Afrodite 24/12 com chegada aberta e saída fechada (`check_in` 1111111, `check_out` 1110111); preço, piso, teto e estadia 2 da regra mantidos. Logs desde 30/11: só as nossas gravações (nenhuma mudança manual).
+- **Beds24: NÃO gravado.** O contêiner não tem credencial de escrita (o token do segredo de rede é só leitura; o refresh token do invite code se perdeu). Os 28 itens ficam com o dono (tela do Beds24) ou com um novo invite code: pendência `beds24-escrita-festas-20261130`. Até lá, só a Afrodite muda (24→26, depois do próximo envio do PriceLabs).
+- **Correção do `beds24.py`:** a leitura sem token próprio tomava 401 no `api.beds24.com` (o segredo de rede só é injetado no `beds24.com`). Agora tenta o `beds24.com/api/v2` uma vez e fica nele; a escrita (com token) segue no endereço oficial. Inventário lido pelo script de novo. Testes: 526 OK (3 novos; 2 testes de festas atualizados para a config nova).
+- **Desfazer:** voltar a `regra_h_beds24` de antes (máxima 2 em 23, 24 e 29/12; 24/12 `noCheckInOrCheckOut`; sem a mínima de 25/12) e a Afrodite 24/12 a `check_in`/`check_out` 1110111.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

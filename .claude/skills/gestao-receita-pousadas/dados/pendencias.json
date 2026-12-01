@@ -1739,7 +1739,7 @@
       "tipo": "skill",
       "urgencia": 1,
       "aberta_em": "2026-11-30",
-      "texto": "Executar as decisões de 30/11 (dono: '4 sim, 1 sim, 2 sim, 9 sim'). (4) promoções da Villa: esperar o dono avisar o dia em que tirou as promoções/planos 432138662 e 419782010; no mesmo dia medir o fator e repor o enviado. (1) Natal flexível e (2) Réveillon 29→01: montar o plano de restrições no Beds24 e no PriceLabs, listar no validador as estadias que passam a caber sem pedido (22→25, 24→27, 27→30...) e pedir ao dono o ok ou propor a trava; só então gravar. (9) Natal do Recanto: 09/12 checar vendidas por noite em 23-26/12 (<8 de 16: Moinhos 2.450, Panorâmicas 2.900, Afrodite 3.335, nunca subindo); 16/12 ao piso de feriado (Moinhos e Panorâmica II 1.905, Panorâmica I 2.000, Afrodite 2.300) nas noites com unidade livre. Ordens dono-2026-11-30-*.",
+      "texto": "Executar as decisões de 30/11 (dono: '4 sim, 1 sim, 2 sim, 9 sim'). (4) promoções da Villa: esperar o dono avisar o dia em que tirou as promoções/planos 432138662 e 419782010; no mesmo dia medir o fator e repor o enviado. (1) Natal flexível e (2) Réveillon 29→01: colaterais aprovados no 'Aplique tudo' (22→25, 24→27, 27→30); config e Afrodite feitas em 30/11 22:20; Beds24 na pendência beds24-escrita-festas-20261130. (9) Natal do Recanto: 09/12 checar vendidas por noite em 23-26/12 (<8 de 16: Moinhos 2.450, Panorâmicas 2.900, Afrodite 3.335, nunca subindo); 16/12 ao piso de feriado (Moinhos e Panorâmica II 1.905, Panorâmica I 2.000, Afrodite 2.300) nas noites com unidade livre. Ordens dono-2026-11-30-*.",
       "executar_em": [
         "2026-12-09",
         "2026-12-16"
@@ -1786,7 +1786,17 @@
       "tipo": "skill",
       "urgencia": 1,
       "aberta_em": "2026-12-01",
-      "texto": "Ordem dono-2026-11-30-aplique-tudo. Feito em 30/11 22:10 BRT: estadia 1 em 02, 07, 09 e 14/12 (7 quartos com vaga); Moinhos ao piso em 07-10 e 14-15/12; reposição da Villa em 07-10/12 (King Spa 7 -30%, King Spa 2 -18%, Balcony -27%); tabela do balcão (pricelabs/vendas/tabela-balcao-ate-15-12.md). Recálculo e envio feitos na Moinhos e na Panorâmica II; os outros 5 quartos na rotina de 01/12 07:53 (cota). A fazer: (a) decisões 1 e 2 no Beds24 e no PriceLabs (Natal 23→26, 24→26, 25→27, 22→25, 24→27; Réveillon 29→01 e 27→30); (b) código: decisão 5 (escada só em ritmo/frente), 15(a) (Balcony em D0 nunca sobe; um passo por rodada; suíte em proteção não ancora), 17 (noite reaberta em D0-D2 desce à reta), C4 (lote não conta como venda); (c) 04/12: decisão 23 (Moinhos 11-12/12 a 1.920 se abaixo de 3 de 7); (d) 09 e 16/12: decisão 9."
+      "texto": "Ordem dono-2026-11-30-aplique-tudo. Feito em 30/11 22:10 BRT: estadia 1 em 02, 07, 09 e 14/12 (7 quartos com vaga); Moinhos ao piso em 07-10 e 14-15/12; reposição da Villa em 07-10/12 (King Spa 7 -30%, King Spa 2 -18%, Balcony -27%); tabela do balcão (pricelabs/vendas/tabela-balcao-ate-15-12.md). Recálculo e envio feitos na Moinhos e na Panorâmica II; os outros 5 quartos na rotina de 01/12 07:53 (cota). Decisões 1 e 2 (30/11 22:20): config em quartos.json, auditor com 28 itens do Beds24 e Afrodite 24/12 no PriceLabs gravada e conferida; os 28 itens do Beds24 dependem da pendência beds24-escrita-festas-20261130. A fazer: (b) código: decisão 5 (escada só em ritmo/frente), 15(a) (Balcony em D0 nunca sobe; um passo por rodada; suíte em proteção não ancora), 17 (noite reaberta em D0-D2 desce à reta), C4 (lote não conta como venda); (c) 04/12: decisão 23 (Moinhos 11-12/12 a 1.920 se abaixo de 3 de 7); (d) 09 e 16/12: decisão 9."
+    },
+    {
+      "id": "beds24-escrita-festas-20261130",
+      "responsavel": "dono",
+      "desde": "2026-11-30",
+      "urgencia": 1,
+      "texto": "Beds24 sem credencial de ESCRITA neste contêiner (o long life token do segredo de rede é só leitura; o refresh token do invite code se perdeu na troca do contêiner). Faltam 28 mudanças das decisões 1 e 2 (Natal flexível e Réveillon 29→01), nos 7 quartos: estadia máxima 3 em 23/12, 24/12 e 29/12 (hoje 2) e, em 24/12, trocar 'sem entrada nem saída' por 'só saída fechada' (noCheckOut). Caminho A (agora, pela tela do Beds24): Inventory → Calendar (ou Daily Prices) → selecionar os 7 quartos → 23/12 a 24/12 e 29/12: Max Stay 3; 24/12: Override = No Check-out. A Afrodite já está certa no PriceLabs (o envio dele leva a chegada/saída dela). Caminho B: gerar um invite code (READ+WRITE em inventory) em Settings → Marketplace → API e cadastrar como BEDS24_INVITE_CODE nas variáveis do ambiente (vale na próxima sessão); a rotina completa aplica o lote sozinha (calendario_12m auditar). Antes de valer no Beds24, 23→26, 24→27, 22→25, 29→01 e 27→30 seguem barrados; 24→26 passa a caber na Afrodite depois do próximo envio do PriceLabs.",
+      "executar_em": [
+        "2026-12-01"
+      ]
     },
     {
       "id": "c4-lote-outros-scripts-20261201",

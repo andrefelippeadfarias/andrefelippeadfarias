@@ -1176,5 +1176,49 @@ class TestConferenciaFinal0711(unittest.TestCase):
         self.assertNotIn("firstName", r)
 
 
+class TestEnderecoDoSegredo3011(unittest.TestCase):
+    """30/11: o segredo de rede do ambiente só é injetado no beds24.com; o api.beds24.com devolve 401 sem token próprio.
+    A leitura sem token tenta o BASE_SEGREDO uma vez e fica nele; com token (escrita, refresh) segue só no BASE."""
+
+    def setUp(self):
+        import beds24 as b
+        self.b = b
+        b._BASE_LEITURA.clear()
+        self.addCleanup(b._BASE_LEITURA.clear)
+
+    def _http(self, urls, falha_em):
+        def abrir(req):
+            urls.append(req.full_url)
+            if req.full_url.startswith(falha_em):
+                raise urllib.error.HTTPError(req.full_url, 401, "Unauthorized", email.message.Message(), io.BytesIO(b"{}"))
+            return {"ok": True}
+        return abrir
+
+    def test_sem_token_cai_no_endereco_do_segredo_e_fica_nele(self):
+        urls = []
+        with mock.patch.object(self.b, "_abrir", self._http(urls, self.b.BASE)):
+            self.assertEqual(self.b._get("/properties"), {"ok": True})
+            self.assertEqual(self.b._get("/inventory/rooms/calendar", {"roomId": 1}), {"ok": True})
+        self.assertEqual([u.split("?")[0] for u in urls],
+                         [self.b.BASE + "/properties", self.b.BASE_SEGREDO + "/properties",
+                          self.b.BASE_SEGREDO + "/inventory/rooms/calendar"])
+
+    def test_com_token_nao_troca_de_endereco(self):
+        urls = []
+        with mock.patch.object(self.b, "_abrir", self._http(urls, self.b.BASE)):
+            with self.assertRaises(self.b.ErroBeds24) as e:
+                self.b._get("/properties", cabecalhos={"token": "x"})
+        self.assertEqual(urls, [self.b.BASE + "/properties"])
+        self.assertEqual(e.exception.codigo, 401)
+
+    def test_401_nos_dois_enderecos_diz_que_falta_credencial(self):
+        urls = []
+        with mock.patch.object(self.b, "_abrir", self._http(urls, "https://")):
+            with self.assertRaises(self.b.ErroBeds24) as e:
+                self.b._get("/properties")
+        self.assertEqual(len(urls), 2)
+        self.assertIn("sem credencial", str(e.exception))
+
+
 if __name__ == "__main__":
     unittest.main()

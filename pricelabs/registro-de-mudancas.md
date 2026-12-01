@@ -7187,6 +7187,17 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
   - Panorâmica II sem cota de recálculo até 22:11 BRT: sem passo, pela regra. A proteção de 03/12 (D2) entra no plano da manhã. Em 02/12 a estadia já é 1.
 - **Conferência da King Spa 2:** 400 de novo (limite do Beds24). Fica para a rotina da manhã; a resposta da gravação já mostrou as regras.
 
+## 01/12/2026 16:53 — rotina leve: 6º lote suspeito na Villa
+- **6º lote suspeito:** 6 reservas da Booking criadas no mesmo minuto (14:00 BRT, ids 97045643 a 97045648), padrão dos lotes anteriores:
+  - King Spa 7: 01-02/12, 07/12 (2 reservas), 08/12 e 10/12;
+  - King Spa 2: 01/12 e 20/02/2027.
+  Entraram em `dados/reservas_suspeitas.json` (C4: não sobem preço, não contam para a regra dos 80% nem para a proteção).
+- **Outras reservas:**
+  - Novas: Panorâmica I 01→04/12 (Booking, 16:23) e King Spa 2 02/12 (Airbnb, 16:29).
+  - Cancelada: Moinhos 06→11/02/2027 (Booking, 5 noites).
+  - 5 reservas antigas alteradas.
+- **Nada gravado:** Panorâmica I e King Spa 2 sem cota de recálculo até 18:08-18:09 BRT; pela regra, sem passo. O plano da manhã reavalia, já com o lote fora da conta.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

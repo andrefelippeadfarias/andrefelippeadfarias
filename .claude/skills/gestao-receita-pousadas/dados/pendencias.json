@@ -1847,6 +1847,14 @@
       "urgencia": 1,
       "atualizado_em": "2026-12-01",
       "texto": "O motor de pace (também o novo, com C4 e decisão 5) volta a subir as noites que o dono mandou baixar no 'Aplique tudo' (Moinhos 07-10 e 14-15/12 ao piso; Villa 07-10/12 King Spa 7 -30%, King Spa 2 -18%, Balcony pela Regra G), pela escada de vendas que já existia na decisão. Em 01/12 os 18 itens foram tirados à mão. Até a correção (ordem por data para essas noites com as condições da ordem: trava de D3 do Moinhos e medição do fator da Villa depois da retirada dos planos), tirar à mão em toda rotina."
+    },
+    {
+      "id": "villa-booking-lote6-20261201",
+      "responsavel": "dono",
+      "desde": "2026-12-01",
+      "urgencia": 0,
+      "atualizado_em": "2026-12-01",
+      "texto": "6º lote suspeito na Villa: 6 reservas da Booking criadas no Beds24 em 01/12 às 17:00 UTC (14:00 BRT), ids 97045643 a 97045648: King Spa 7 01-02/12, 07/12 (2), 08/12, 10/12; King Spa 2 01/12 e 20/02/2027. Mesmo padrão dos lotes de 17, 21, 24 e 29/11. Confirmar na extranet da Booking e com a recepção; a skill não cancela. Já em dados/reservas_suspeitas.json (C4)."
     }
   ],
   "versao": "2026-11-12T13"

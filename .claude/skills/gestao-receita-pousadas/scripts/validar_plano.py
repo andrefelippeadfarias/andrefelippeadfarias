@@ -19,8 +19,10 @@ Formato do plano (JSON):
       "como_desfazer": "..."}
    ]}
 
-Chaves do plano do pace.py (leve as duas ao juntar planos): "ancora_em_protecao" ([{quarto, data}], suítes com banheira
-no preço de proteção que não ancoram a Regra G, decisão 15a) e "precos_vigentes" ([{quarto, data, preco,
+Chaves do plano do pace.py (leve as três ao juntar planos): "ancora_em_protecao" ([{quarto, data}], suítes com banheira
+no preço de proteção que não ancoram a Regra G, decisão 15a), "regras_com_validade" ([{quarto, data, lead_time_expiry}],
+revisão 11 de 01/12: item sobre regra com validade fora do apagar; o validador repete o aviso do pace, sem ERRO: apague
+e recrie sem validade, passo 6 do SKILL.md) e "precos_vigentes" ([{quarto, data, preco,
 preco_recalculo}], revisão 7 de 01/12: o preço vigente que o pace usou no lugar do calendário velho, pace.preco_no_vigente).
 Com --precos, o preço de uma suíte-noite da lista é o "preco" quando o --precos bate com o "preco_recalculo" (1% da
 base: é o mesmo recálculo velho da rotina leve); senão vale o --precos. Vale na Regra G, na trava da Regra G, na regra
@@ -94,9 +96,8 @@ from datetime import date, datetime, timedelta, timezone
 from functools import lru_cache
 
 from comum import (ARQ_SUSPEITAS, DIAS_SEMANA, aguardando_dono, carregar_quartos, carregar_suspeitas, data, data_de_pacote,
-                   estadia_do_dia, estadia_pacote, hoje_brt, lados_abertos_sabado_festa, ler_instante, ler_json,
-                   lote_da_noite, orfa_permitida, periodo_feriado, reais, regra_dia_chegada, maximo_da_noite,
-                   resultado_workflow, sexta_reaberta)
+                   estadia_do_dia, estadia_pacote, hoje_brt, ler_instante, ler_json, lote_da_noite, orfa_permitida,
+                   periodo_feriado, reais, regra_dia_chegada, maximo_da_noite, resultado_workflow, sexta_reaberta)
 from ordens import carregar_ordens, cobre, congelada, ordem_valida, ordens_por_data
 import plano_dono as PD
 from vender_janelas import checar_prova_janela, parametros as par_janelas
@@ -356,8 +357,11 @@ def falta_ok_do_dono(o: dict, pt: dict) -> str | None:
 class Validador:
     def __init__(self, cfg: dict, hoje: date, precos: dict | None = None, horas_max: float = 6, aceitar_velho: bool = False,
                  ordens: dict | None = None, estados: dict | None = None, estado_plano: dict | None = None,
-                 protegidas=None, suspeitas: dict | None = None, vigentes=None):
+                 protegidas=None, suspeitas: dict | None = None, vigentes=None, validade=None):
         self.cfg, self.hoje = cfg, hoje
+        # revisão 11 de 01/12: noites do item sobre regra com validade fora do apagar (`regras_com_validade` do plano do
+        # pace.py: [{"quarto", "data", "lead_time_expiry"}]); só aviso (passo 6 do SKILL.md), repetido em validar()
+        self.validade = [x for x in (validade or []) if isinstance(x, dict) and x.get("quarto") and x.get("data")]
         # revisão 3 de 01/12 (C4 da ordem dono-2026-11-30-aplique-tudo): reservas de lote suspeito {curto: {data:
         # unidades}} (comum.carregar_suspeitas; a CLI lê dados/reservas_suspeitas.json, como o pace.py). Saem das vendidas
         # da regra dos 80% da Balcony (vendidas_banheira_villa), como no motor; sem elas, conta as vendidas brutas
@@ -455,6 +459,25 @@ class Validador:
         # o plano do dono de 09/11 (R2, Afrodite, exigências) só vale com a ordem dele nas ordens deste validador
         with PD.com_ordens(self.ordens):
             self._validar(itens)
+        self.avisar_validade(itens)
+
+    def avisar_validade(self, itens: list[dict]) -> None:
+        """Revisão 11 de 01/12 (só aviso, nunca ERRO): repete o aviso do pace.py para cada noite de `regras_com_validade`
+        que ainda tem item de data no plano e não tem item de apagar nele (a mescla da API herda a validade da regra e o
+        item nasce morto dentro do prazo: apague e recrie sem validade, passo 6 do SKILL.md). A revisão 9 apagava a regra
+        no próprio plano; desfeito (o item herdava a máscara e a estadia da regra e abria ou fechava noite errada)."""
+        if not self.validade:
+            return
+        de_data = {(it.get("quarto"), it.get("data")) for it in itens if it.get("tipo") == "data"}
+        apagar = {(it.get("quarto"), it.get("data")) for it in itens if it.get("tipo") == "apagar"}
+        vistos = set()
+        for x in self.validade:
+            ch = (x["quarto"], str(x["data"])[:10])
+            if ch in vistos or ch not in de_data or ch in apagar:
+                continue
+            vistos.add(ch)
+            self.avisos.append(f"AVISO regra com validade na noite do item: apague e recrie sem validade (passo 6 do "
+                               f"SKILL.md): {ch[0]} {ch[1]} (lead_time_expiry {x.get('lead_time_expiry')})")
 
     def escopo_plano(self, q: dict, d: date) -> str | None:
         """Onde a ordem do plano do dono de 09/11 serve de exceção 'dono' (revisão de 10/11: tipo 'regra', quartos '*',
@@ -1352,9 +1375,7 @@ class Validador:
         "todos os sábados fechados sempre, tanto para a entrada quanto para a saída", `regra_h_beds24.sabado_override`):
         abrir a entrada ou a saída num sábado é erro sem excecao "dono". Antes (Regra H de 01/11): a chegada no sábado ficava LIBERADA (o sábado sozinho é barrado pela estadia mínima 2); fechar a
         saída no sábado é permitido (barra a sexta sozinha, como o noCheckOut do Beds24). Fechar outra noite, ou a
-        chegada no sábado, só com excecao "dono". Revisão 10 de 01/12: com qualquer ordem no item, abre o lado que o sábado
-        de festa abre (`regra_h_beds24.sabados_excecao`, 26/12) e a entrada do sábado órfão com estadia 1, `orfa` "sábado"
-        e `orfa_prova` (a prova é conferida na estadia)."""
+        chegada no sábado, só com excecao "dono"."""
         if it.get("check_in") is None and it.get("check_out") is None:
             return
         for campo in ("check_in", "check_out"):
@@ -1369,27 +1390,6 @@ class Validador:
                 "noCheckInOrCheckOut"
             if d.weekday() == 5 and sab_fechado:
                 # dono 02/11: "mantenha todos os sábados fechados sempre, tanto para a entrada quanto para a saída"
-                if s[5] == "1" and campo in lados_abertos_sabado_festa(self.cfg, d):
-                    # revisão 10 de 01/12: o sábado de festa (`regra_h_beds24.sabados_excecao`, 26/12 "none"; dono 02/11,
-                    # ordem dono-2026-11-02-festas-sabado-aberto, entrada e saída abertas nos 7 quartos) abre o lado que a
-                    # exceção abre, com qualquer ordem no item (o pace regrava a máscara da regra apagada; antes a regra
-                    # 1111111 apagada em 26/12 dava "check_in abre o sábado" e travava a rotina inteira). Outro sábado
-                    # (12/12, 02/01, que saiu da exceção em 03/11) segue barrado
-                    continue
-                try:
-                    ms_orfa = int(it["min_stay"]) if it.get("min_stay") is not None else None
-                except (TypeError, ValueError):
-                    ms_orfa = None
-                if s[5] == "1" and campo == "check_in" and it.get("orfa") == "sábado" and \
-                        it.get("orfa_prova") is not None and ms_orfa is not None and ms_orfa < 2:
-                    # revisão 10 de 01/12: a entrada do sábado órfão (dono 02/11, `orfas.sexta_esgotada` noCheckOut: sexta
-                    # esgotada, sábado livre) que o pace regrava da regra apagada, com estadia 1, `orfa` "sábado" e
-                    # `orfa_prova`, qualquer que seja a ordem do item, como a estadia 1 dele (revisão de 05/11): a prova
-                    # é conferida na estadia (sábado órfão sem prova, fora de pacote e do sábado de festa, regra
-                    # desligada ou calendário que desmente dão ERRO lá). Só a entrada; a saída aberta segue barrada.
-                    # Antes, no sábado de hoje (a sexta já passou) com a regra antiga de entrada aberta e validade, "check_in
-                    # abre o sábado" travava a rotina inteira
-                    continue
                 if s[5] == "1" and excecao != "dono":
                     self.erro(i, it, f"{q['nome']}: {campo} abre o sábado contra a ordem do dono de 02/11 (sábado fechado "
                                      "para entrada e saída, sempre); só com nova ordem do dono (excecao 'dono')")
@@ -1982,7 +1982,7 @@ def main(argv=None) -> int:
     v = Validador(cfg, hoje, precos, horas_max=a.horas, aceitar_velho=a.aceitar_velho,
                   estado_plano={k: plano.get(k) for k in ("estado_novo", "estado_flags")},
                   protegidas=plano.get("ancora_em_protecao"), suspeitas=carregar_suspeitas(a.suspeitas),
-                  vigentes=plano.get("precos_vigentes"))
+                  vigentes=plano.get("precos_vigentes"), validade=plano.get("regras_com_validade"))
     v.validar(plano.get("itens", []))
     for m in v.avisos:
         print(m)

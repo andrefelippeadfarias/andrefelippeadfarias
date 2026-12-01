@@ -153,18 +153,6 @@ def orfa_permitida(cfg: dict, d: date, sabado: bool = False) -> bool:
     return bool((par.get("estadia_por_dia_chegada") or {}).get("orfa_em_feriado"))
 
 
-def lados_abertos_sabado_festa(cfg: dict, d: date) -> tuple[str, ...]:
-    """Lados (check_in, check_out do PriceLabs por data) que o sábado de festa abre (`regra_h_beds24.sabados_excecao`,
-    dono 02/11, ordem dono-2026-11-02-festas-sabado-aberto: 26/12 "none", entrada e saída abertas nos 7 quartos).
-    "noCheckIn" (sem entrada) abre só a saída; "noCheckOut", só a entrada. Fora do sábado de festa, ou com o sábado fora
-    do `sabado_override` noCheckInOrCheckOut (dono 02/11: todo sábado fechado), (). Revisão 10 de 01/12."""
-    rh = (cfg.get("parametros") or {}).get("regra_h_beds24") or {}
-    if d.weekday() != 5 or rh.get("sabado_override") != "noCheckInOrCheckOut":
-        return ()
-    exc = (rh.get("sabados_excecao") or {}).get(d.isoformat())
-    return {"none": ("check_in", "check_out"), "noCheckIn": ("check_out",), "noCheckOut": ("check_in",)}.get(exc, ())
-
-
 def sexta_reaberta(cfg: dict, quarto: str | None, d: date) -> str | None:
     """Override de sexta que o dono tirou do quarto (`regra_h_beds24.sexta_reaberta_por_quarto`; dono 05/11: "Isso, pode
     abrir Afrodite, saída de sexta" tirou o noCheckOut da Afrodite de `sexta_override_por_quarto`): numa sexta fora de
@@ -240,13 +228,25 @@ def esgotado(r: dict, unidades: int) -> bool:
 # ---------- reservas de lote suspeito (C4, ordem dono-2026-11-30-aplique-tudo)
 # Aqui, e não no pace.py, desde a revisão 3 de 01/12: o validador também desconta o lote da regra dos 80% da Balcony, e o
 # pace importa o validar_plano (o caminho inverso fecharia um ciclo).
-def carregar_suspeitas(caminho=None) -> dict:
+MSG_C4 = ("É a lista de reservas de lote suspeito (C4 da ordem dono-2026-11-30-aplique-tudo: 3 ou mais reservas do mesmo "
+          "canal criadas no mesmo minuto no Beds24, ou comissão 0 em reserva da Booking), que não contam como venda para "
+          "subir preço, para a regra dos 80% da Balcony nem para a proteção da esgotada. Ignorar o arquivo faria o lote "
+          "contar como venda: corrija ({\"noites\": {quarto: {data: unidades}}}, quarto pelo nome curto, ex. VK7) e rode "
+          "de novo")
+
+
+def carregar_suspeitas(caminho=None, curtos=None) -> dict:
     """{curto: {noite: unidades}} das reservas de lote suspeito (dados/reservas_suspeitas.json, chave `noites`; critério
     no `_doc` do arquivo: 3 ou mais reservas do mesmo canal criadas no mesmo minuto, ou comissão 0 em reserva da Booking).
     Arquivo opcional: sem ele, {} (o motor e o validador contam as vendidas como antes). Valor que não é inteiro positivo
     fica de fora. Revisão 9 de 01/12: arquivo vazio (0 bytes ou só espaço) também dá {}, com aviso em stderr; JSON
     inválido para com SystemExit citando o arquivo e o critério da C4 (antes saía um traceback de JSONDecodeError; ignorar
-    o arquivo em silêncio faria o lote voltar a contar como venda para subir preço e para a regra dos 80%)."""
+    o arquivo em silêncio faria o lote voltar a contar como venda para subir preço e para a regra dos 80%).
+    Revisão 11 de 01/12: JSON válido com a forma errada (`noites` que não é objeto, como {"noites": [1]}, que dava
+    AttributeError; noites de um quarto que não são objeto, antes ignoradas em silêncio) também para com SystemExit e a
+    mensagem da C4; quarto que não é nome curto conhecido (`curtos`; sem ele, os de dados/quartos.json: "King Spa 7" em
+    vez de "VK7"), arquivo com conteúdo e sem a chave `noites` e unidades que não são número dão aviso em stderr (o lote
+    desse quarto ou dessa noite não sai das vendidas)."""
     p = Path(caminho or ARQ_SUSPEITAS)
     if not p.exists():
         return {}
@@ -258,17 +258,41 @@ def carregar_suspeitas(caminho=None) -> dict:
     try:
         d = ler_json(p)
     except ValueError as e:
-        raise SystemExit(f"ERRO: {p} não é JSON válido ({e}). É a lista de reservas de lote suspeito (C4 da ordem "
-                         "dono-2026-11-30-aplique-tudo: 3 ou mais reservas do mesmo canal criadas no mesmo minuto no Beds24, "
-                         "ou comissão 0 em reserva da Booking), que não contam como venda para subir preço, para a regra "
-                         "dos 80% da Balcony nem para a proteção da esgotada. Ignorar o arquivo faria o lote contar como "
-                         "venda: corrija o JSON ({\"noites\": {quarto: {data: unidades}}}) e rode de novo")
+        raise SystemExit(f"ERRO: {p} não é JSON válido ({e}). " + MSG_C4)
+    if not isinstance(d, dict):
+        raise SystemExit(f"ERRO: {p} não é um objeto JSON com a chave \"noites\". " + MSG_C4)
+    if "noites" not in d:
+        outras = [k for k in d if not str(k).startswith("_")]
+        if outras:
+            print(f"aviso: {p} sem a chave \"noites\" (tem {', '.join(map(str, outras[:5]))}): nenhuma reserva de lote "
+                  "suspeito (C4) sai das vendidas; o modelo é {\"noites\": {quarto: {data: unidades}}}", file=sys.stderr)
+        return {}
+    noites_q = d.get("noites")
+    if noites_q is None:
+        return {}
+    if not isinstance(noites_q, dict):
+        raise SystemExit(f"ERRO: {p}: \"noites\" não é um objeto ({type(noites_q).__name__}). " + MSG_C4)
+    if curtos is None:
+        try:
+            curtos = set(carregar_quartos()["por_curto"])
+        except (OSError, ValueError, KeyError, TypeError):
+            curtos = None
     out: dict = {}
-    for curto, noites in ((d.get("noites") if isinstance(d, dict) else None) or {}).items():
-        for noite, n in (noites if isinstance(noites, dict) else {}).items():
+    for curto, noites in noites_q.items():
+        if noites is None:
+            continue
+        if not isinstance(noites, dict):
+            raise SystemExit(f"ERRO: {p}: as noites de \"{curto}\" não são um objeto {{data: unidades}} "
+                             f"({type(noites).__name__}). " + MSG_C4)
+        if curtos is not None and str(curto) not in curtos:
+            print(f"aviso: {p}: \"{curto}\" não é nome curto de quarto ({', '.join(sorted(curtos))}): o lote suspeito "
+                  "(C4) dele não sai das vendidas; corrija a chave", file=sys.stderr)
+        for noite, n in noites.items():
             try:
                 n = int(n)
             except (TypeError, ValueError):
+                print(f"aviso: {p}: {curto} {noite}: unidades \"{n}\" não é número; fica de fora do lote suspeito (C4)",
+                      file=sys.stderr)
                 continue
             if n > 0:
                 out.setdefault(str(curto), {})[str(noite)[:10]] = n

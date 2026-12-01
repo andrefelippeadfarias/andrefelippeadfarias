@@ -1765,8 +1765,9 @@ def juntar_planos(planos: list[dict]) -> dict:
                 out[k] = p[k]
     # revisão 7 de 01/12: as listas do plano do pace.py (`ancora_em_protecao`, decisão 15a; `precos_vigentes`, o preço
     # vigente no lugar do calendário velho) vão juntas; sem elas, o validador barra a Balcony que o pace segurou ou lê o
-    # calendário velho da suíte e trava o plano juntado inteiro
-    for k in ("ancora_em_protecao", "precos_vigentes"):
+    # calendário velho da suíte e trava o plano juntado inteiro. Revisão 11 de 01/12: também `regras_com_validade` (item
+    # sobre regra com validade fora do apagar), para o validador repetir o aviso do passo 6 do SKILL.md
+    for k in ("ancora_em_protecao", "precos_vigentes", "regras_com_validade"):
         lst, vistos = [], set()
         for p in planos:
             for x in p.get(k) or []:

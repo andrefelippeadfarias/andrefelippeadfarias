@@ -68,9 +68,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ancora_mercado import ARQ_ANCORA, ancora_da_noite, percentil_de, tipo_noite, valor_percentil  # noqa: E402
 from calendario_12m import estadia_da_noite, ler_recalculo, prova_sabado_orfao  # noqa: E402
 from validar_plano import estadia_exigida  # noqa: E402
-from comum import (PASTA_SKILL, abrir_dia, carregar_quartos, data, data_de_pacote, esgotado, hoje_brt,  # noqa: E402
-                   lados_abertos_sabado_festa, ler_json, mascara_valida, maximo_da_noite, periodo_feriado,
-                   sexta_reaberta, vendidas_total)
+from comum import (PASTA_SKILL, abrir_dia, carregar_quartos, data, esgotado, hoje_brt, ler_json,  # noqa: E402
+                   mascara_valida, maximo_da_noite, periodo_feriado, sexta_reaberta, vendidas_total)
 # C4 (lote suspeito): em comum.py desde a revisão 3 de 01/12, porque o validador também lê o arquivo
 from comum import ARQ_SUSPEITAS, carregar_suspeitas, lote_da_noite  # noqa: E402,F401
 from ordens import (ARQ_ORDENS, alvo_da_ordem, carregar_ordens, cobre, congelada, ordem_valida,  # noqa: E402
@@ -1515,6 +1514,39 @@ def recalculo_fora_da_regra(vigentes: list[dict], noites_filtro: set | None) -> 
     return out
 
 
+AVISO_VALIDADE = "regra com validade na noite do item: apague e recrie sem validade (passo 6 do SKILL.md)"
+
+
+def regras_com_validade(itens: list[dict], apagar: list[dict], regras: dict) -> list[dict]:
+    """Revisão 11 de 01/12 (só aviso; o plano não muda): [{quarto, data, lead_time_expiry}] das noites em que um item de
+    data vai ser gravado sobre regra vigente com validade (`lead_time_expiry` não vazia nem 0) e que não estão em
+    `apagar`. A mescla da API herda a validade e, com a noite dentro do prazo, o item nasce morto: o passo 6 do SKILL.md
+    (apagar e recriar sem validade) segue com quem grava. Vai no plano (chave `regras_com_validade`, como
+    `precos_vigentes`), o validador repete o aviso e o `reveillon_250k.py juntar` leva a lista. A revisão 9 apagava a
+    regra sozinha (ajustar_tetos) e o item herdava a máscara e a estadia dela: abriu órfã fechada, sábado e janela de
+    feriado errados; desfeito na revisão 11 (ajustar_tetos como em 25e1366)."""
+    fora = {(x.get("quarto"), x.get("data")) for x in apagar or []}
+    out, vistos = [], set()
+    for it in itens or []:
+        if it.get("tipo") != "data":
+            continue
+        chave = (it.get("quarto"), it.get("data"))
+        reg = (regras.get(chave[0]) or {}).get(chave[1])
+        if not reg or chave in fora or chave in vistos:
+            continue
+        lte = reg.get("lead_time_expiry")
+        if lte in (None, "", 0, "0"):
+            continue
+        try:
+            if float(lte) == 0:
+                continue
+        except (TypeError, ValueError):
+            pass  # validade ilegível: avisa (regra_vencida também não confia nela)
+        vistos.add(chave)
+        out.append({"quarto": chave[0], "data": chave[1], "lead_time_expiry": lte})
+    return out
+
+
 def sincronizar_pace(itens: list[dict], tol: float) -> None:
     """Depois da coerência (ordem do Recanto, Regra G, Afrodite), o `pace` do item passa a dizer o que vai ser gravado:
     `novo` = piso final e `direcao` pelo preço de antes. Sem mudança real, o passo sai do ledger (revisão 01/11: a
@@ -1566,20 +1598,7 @@ def ajustar_tetos(cfg: dict, itens: list[dict], regras: dict, cals: dict | None 
     "alvos" do `calendario_12m --janelas-json`), a noite da janela fica, depois dos dois recálculos, com a estadia da
     janela e leva `janela` e `janela_prova` (prova lida hoje ou ontem), salvo noite órfã (a órfã vence) e item com
     chegada/saída herdada (o validador recusa máscara no item da janela: fica a estadia da regra, como antes). Sem
-    `janelas`, como antes: apagar a regra e regravar a estadia da regra desfaria a janela no PriceLabs.
-    Revisão 9 de 01/12 (passo 6 do SKILL.md no plano): toda noite de item cuja regra vigente tem validade
-    (`lead_time_expiry` não vazia nem 0) vai para `apagar`, mesmo sem soltar o teto (a mescla da API herdaria a validade e
-    o item nasceria morto com a noite dentro do prazo); o item herda da regra apagada tudo o que não define, menos a
-    validade: estadia, chegada e saída (como acima) e o piso e o teto dela (em R$) quando não traz min_price/max_price;
-    só não herda o teto quando o solta de propósito.
-    Revisão 10 de 01/12 (também no ramo do teto solto, que herdava assim desde 9fa810a): chegada e saída só com a
-    máscara ligada na regra (`check_in_check_out_enabled` "1"; o payload manda a máscara sempre ligada); no sábado
-    (`sabado_override` noCheckInOrCheckOut, dono 02/11) a máscara herdada fecha o sábado dos dois lados, salvo o lado
-    que o sábado de festa abre (`sabados_excecao`, 26/12) e a entrada do sábado órfão provado (o validador aceita os
-    dois com qualquer ordem no item; a prova do órfão é conferida na estadia); em feriado e pacote, a
-    estadia herdada abaixo da exigida sobe a ela (fora de órfã; a janela vence depois). Antes o item regravava a regra
-    como estava e o validador travava a rotina inteira (26/12, 12/12, segunda de Carnaval), ou a máscara desligada ia
-    ligada ao PriceLabs."""
+    `janelas`, como antes: apagar a regra e regravar a estadia da regra desfaria a janela no PriceLabs."""
     apagar, saida = [], []
     for it in itens:
         it = dict(it)
@@ -1609,90 +1628,35 @@ def ajustar_tetos(cfg: dict, itens: list[dict], regras: dict, cals: dict | None 
                 it["max_price"] = mx_noite
             else:
                 it.pop("max_price")
-        # revisão 9 de 01/12 (passo 6 do SKILL.md, agora no plano): o item gravado sobre a regra com validade
-        # (lead_time_expiry) herda a validade na mescla da API e, com a noite dentro do prazo, nasce morto. Antes a noite
-        # só ia para `apagar` quando o teto soltava: 07/12, noite 08/12, King Spa 2 com piso = teto R$ 2.755,90 e validade
-        # 7 (vencida; o PriceLabs a R$ 1.634 do algoritmo): o item de R$ 1.961 herdava a validade e a Balcony de
-        # R$ 1.701,80 ficava acima da King Spa 2
-        validade = bool(reg) and reg.get("lead_time_expiry") not in (None, "", 0, "0")
-        if reg and ((solta and ((not explicito and reg.get("max_price") not in (None, ""))
-                                or reg.get("lead_time_expiry"))) or validade):
-            if not solta:
-                # apagar a regra não pode soltar o teto nem o piso dela: o item que não os traz herda os dois (em R$;
-                # o payload volta ao % da base). Sem a validade, que é o que sai
-                for campo in ("min_price", "max_price"):
-                    v_reg = vigente(cfg, it["quarto"], {}, reg, campo)
-                    if it.get(campo) is None and v_reg is not None:
-                        it[campo] = v_reg
-                        if campo == "max_price" and it.get("min_price") is not None:
-                            # piso do item até R$ 1 acima do teto da regra (senão o teto soltava): piso = teto
-                            it[campo] = max(v_reg, float(it["min_price"]))
-            if validade and not (solta and reg.get("max_price") not in (None, "")):
-                mot_a = (f"tira a validade ({reg.get('lead_time_expiry')} dias; a mescla a herdaria) antes de regravar a "
-                         "noite")
-            else:
-                mot_a = f"solta o teto (R$ {em_reais_pct(q, reg.get('max_price'))}) antes de regravar o piso"
-            apagar.append({"tipo": "apagar", "quarto": it["quarto"], "data": it["data"],
-                           "motivo": f"{mot_a}: {it.get('motivo', '')[:120]}"})
-            # revisão 10 de 01/12: chegada e saída só com a máscara LIGADA na regra (check_in_check_out_enabled "1", como
-            # o reveillon_250k lê e a resposta da gravação confere): o payload manda a máscara sempre ligada, e a regra
-            # com a máscara desligada ("0") ou sem a chave não fechava nada no PriceLabs (06/12, terça 08/12: check_in
-            # 1011111 desligado virava chegada de terça fechada; sem a personalização ligada no quarto, erro 400 no lote)
-            masc_ligada = str(reg.get("check_in_check_out_enabled") or "").strip().lower() in ("1", "true")
-            herdou = set()
-            for campo in ("min_stay", "check_in", "check_out"):
-                if campo != "min_stay" and not masc_ligada:
-                    continue
-                if reg.get(campo) not in (None, "") and it.get(campo) is None:
-                    it[campo] = int(reg[campo]) if campo == "min_stay" else reg[campo]
-                    herdou.add(campo)
-            co, d_ = str(it.get("check_out") or ""), data(it["data"])
-            if sexta_reaberta(cfg, it["quarto"], d_) and mascara_valida(co) and co[d_.weekday()] == "0":
-                # dono 05/11: a regra apagada trazia a saída de sexta fechada (01/11); regrava com a sexta aberta
-                it["check_out"] = abrir_dia(co, d_)
-            if cals is not None:
-                novo, orfa, prova = estadia_da_noite(cfg, it["quarto"], data(it["data"]), cals.get(it["quarto"]) or {},
-                                                     it.get("min_stay"))
-                if novo is not None:
-                    it["min_stay"] = novo
-                    if orfa and novo == 1:
-                        it.update(orfa=orfa, orfa_prova=prova)
-            d_ = data(it["data"])
-            if d_.weekday() == 5 and (it.get("min_stay") is None or int(it["min_stay"]) < 2):
-                prova_sab = prova_sabado_orfao(cfg, it["quarto"], d_, (cals or {}).get(it["quarto"]), hoje=hoje)
-                if prova_sab is None:
-                    it["min_stay"] = max(2, int(estadia_exigida(cfg, d_, periodo_feriado(cfg, d_)) or 2))
-                elif it.get("min_stay") is not None:
-                    it.update(orfa="sábado", orfa_prova=prova_sab)
-            rh = (cfg.get("parametros") or {}).get("regra_h_beds24") or {}
-            if (herdou & {"check_in", "check_out"}) and d_.weekday() == 5 and \
-                    rh.get("sabado_override") == "noCheckInOrCheckOut":
-                # revisão 10 de 01/12 (dono 02/11: "todos os sábados fechados sempre, tanto para a entrada quanto para a
-                # saída"): a máscara herdada fecha o sábado dos dois lados (o lado sem máscara iria "1111111" no payload),
-                # salvo o lado que o sábado de festa abre (26/12, `sabados_excecao`) e a entrada do sábado órfão provado
-                # (orfa "sábado", sexta esgotada), que fica como a regra tinha. Antes a regra "sem chegada no sábado"
-                # (check_out 1111111) de 12/12 travava a rotina inteira: "check_out abre o sábado"
-                abre = lados_abertos_sabado_festa(cfg, d_)
-                for campo in ("check_in", "check_out"):
-                    if campo in abre or (campo == "check_in" and it.get("orfa") == "sábado") or \
-                            (campo not in herdou and it.get(campo) is not None):
-                        continue
-                    m = str(it.get(campo) or "1111111")
-                    if mascara_valida(m) and m[5] == "1":
-                        it[campo] = m[:5] + "0" + m[6:]
-            fer_d = periodo_feriado(cfg, d_)
-            if "min_stay" in herdou and not it.get("orfa") and (fer_d or data_de_pacote(cfg, d_)):
-                # revisão 10 de 01/12: em feriado e pacote a estadia herdada abaixo da exigida sobe a ela, como no sábado
-                # (a órfã provada fica; a janela, abaixo, vence). Antes a regra "Véspera de feriado: 2 diárias" apagada
-                # na segunda de Carnaval 08/02/2027 (o feriado exige 3) regravava 2 e travava a rotina inteira
-                exig = estadia_exigida(cfg, d_, fer_d)
-                if exig and it.get("min_stay") is not None and int(it["min_stay"]) < int(exig):
-                    it["min_stay"] = int(exig)
-            jal = janela_da_noite(janelas, cfg, it["quarto"], it["data"], hoje)
-            if jal and not it.get("orfa") and it.get("check_in") is None and it.get("check_out") is None:
-                # dono 16/11: a janela aberta segue aberta no PriceLabs (o validador recalcula a prova)
-                it["min_stay"] = int(jal["min_stay"])
-                it.update(janela=jal.get("tipo") or "noite", janela_prova=jal["prova"])
+            if reg and ((not explicito and reg.get("max_price") not in (None, "")) or reg.get("lead_time_expiry")):
+                apagar.append({"tipo": "apagar", "quarto": it["quarto"], "data": it["data"],
+                               "motivo": f"solta o teto (R$ {em_reais_pct(q, reg.get('max_price'))}) antes de regravar o piso: {it.get('motivo', '')[:120]}"})
+                for campo in ("min_stay", "check_in", "check_out"):
+                    if reg.get(campo) not in (None, "") and it.get(campo) is None:
+                        it[campo] = int(reg[campo]) if campo == "min_stay" else reg[campo]
+                co, d_ = str(it.get("check_out") or ""), data(it["data"])
+                if sexta_reaberta(cfg, it["quarto"], d_) and mascara_valida(co) and co[d_.weekday()] == "0":
+                    # dono 05/11: a regra apagada trazia a saída de sexta fechada (01/11); regrava com a sexta aberta
+                    it["check_out"] = abrir_dia(co, d_)
+                if cals is not None:
+                    novo, orfa, prova = estadia_da_noite(cfg, it["quarto"], data(it["data"]), cals.get(it["quarto"]) or {},
+                                                         it.get("min_stay"))
+                    if novo is not None:
+                        it["min_stay"] = novo
+                        if orfa and novo == 1:
+                            it.update(orfa=orfa, orfa_prova=prova)
+                d_ = data(it["data"])
+                if d_.weekday() == 5 and (it.get("min_stay") is None or int(it["min_stay"]) < 2):
+                    prova_sab = prova_sabado_orfao(cfg, it["quarto"], d_, (cals or {}).get(it["quarto"]), hoje=hoje)
+                    if prova_sab is None:
+                        it["min_stay"] = max(2, int(estadia_exigida(cfg, d_, periodo_feriado(cfg, d_)) or 2))
+                    elif it.get("min_stay") is not None:
+                        it.update(orfa="sábado", orfa_prova=prova_sab)
+                jal = janela_da_noite(janelas, cfg, it["quarto"], it["data"], hoje)
+                if jal and not it.get("orfa") and it.get("check_in") is None and it.get("check_out") is None:
+                    # dono 16/11: a janela aberta segue aberta no PriceLabs (o validador recalcula a prova)
+                    it["min_stay"] = int(jal["min_stay"])
+                    it.update(janela=jal.get("tipo") or "noite", janela_prova=jal["prova"])
         saida.append(it)
     return saida, apagar
 
@@ -1765,7 +1729,10 @@ def coerencia(cfg: dict, cals: dict, finais: dict, itens: list[dict], hoje: date
     80% conta as suítes com banheira sem o lote suspeito (`suspeitas`, C4) e, em D0, também não sobe a Balcony.
     Revisão 9 de 01/12: no feriado, o item do motor da Balcony livre que a Regra G deixa (abaixo dos 90%, ou no piso de
     feriado) leva o teto no % inteiro da base logo abaixo de 90% da suíte com banheira livre mais barata, nunca abaixo do
-    piso dele, também quando vem sem teto (teto_ate_90; antes ficava o teto do alvo do motor ou o livre)."""
+    piso dele, também quando vem sem teto (teto_ate_90; antes ficava o teto do alvo do motor ou o livre).
+    Revisão 11 de 01/12: com só a suíte em proteção livre, a Balcony abaixo do piso dela e acima de 90% da suíte não
+    sobe ao piso em D0 nem no feriado (fica no preço de agora, `travas_g` "d0"/"feriado"); nas outras noites, a trava de
+    um passo, que nunca corta abaixo do piso nem do limite de segurança (como na âncora fora da proteção)."""
     bloqueios = bloqueios or set()
     plano_finais = plano_finais or {}
     regras = regras or {}
@@ -2054,9 +2021,29 @@ def coerencia(cfg: dict, cals: dict, finais: dict, itens: list[dict], hoje: date
                     piso_b, _, _ = piso_com_ordem(cfg, "Balcony", d, ordens)
                     p_c = max(math.floor((cap / bb - 1) * 100 + 1e-9), math.ceil((piso_b / bb - 1) * 100 - 1e-9))
                     novo_c = round(bb * (1 + p_c / 100), 2)
+                    it = por_chave.get(("Balcony", noite))
+                    sobe_motor = it is not None and it.get("min_price") is not None and \
+                        float(it["min_price"]) >= novo_c - 0.5 and float(it["min_price"]) > atual_b + 0.5
+                    if novo_c > atual_b + 0.5 and not sobe_motor:
+                        # revisão 11 de 01/12 (decisão 15a): com a Balcony abaixo do piso dela e acima de 90% da suíte em
+                        # proteção, o piso a subia aqui também em D0 e no feriado (01/12: D0, Balcony a R$ 639, piso
+                        # R$ 690, King Spa 7 em proteção a R$ 668: ia a R$ 698,50). Como no ramo da âncora fora da
+                        # proteção: em D0 e no feriado a Regra G não sobe a Balcony (fica no preço de agora; o item do
+                        # motor, se houver, fica como está); nas outras noites, a trava de um passo (pmax da antecedência
+                        # sobre o preço atual), nunca abaixo do piso da Balcony nem do limite de segurança
+                        if kd <= 0 or fer:
+                            travas_g.append({"data": noite, "trava": "d0" if kd <= 0 else "feriado", "atual": atual_b,
+                                             "regra_g": novo_c, "novo": None})
+                            continue
+                        lim_c = atual_b * (1 + pmax(cfg, kd) / 100.0)
+                        chao_c = max(math.ceil(piso_b), limite_seguranca(cfg, "Balcony", d))
+                        p_c = min(p_c, max(math.floor((lim_c / bb - 1) * 100 + 1e-9),
+                                           math.ceil((chao_c / bb - 1) * 100 - 1e-9)))
+                        novo_c = round(bb * (1 + p_c / 100), 2)
+                        if novo_c <= atual_b + 0.5:
+                            continue
                     mot_c = (f"Regra G com trava (decisão 15a, {ORDEM_APLIQUE_TUDO}): a suíte com banheira livre está no "
                              f"preço de proteção (R$ {min(refs_todas):.0f}) e não ancora; a Balcony só não passa de 90% dela")
-                    it = por_chave.get(("Balcony", noite))
                     if it is None:
                         r = cals["Balcony"][noite]
                         it = {"tipo": "data", "quarto": "Balcony", "data": noite, "preco_antes": float(r["price"]),
@@ -2341,6 +2328,7 @@ def relatorio_md(cfg: dict, res: dict, sombra: bool) -> str:
                        "ex.: " + ", ".join(f"{x['quarto']} {x['data']} ({x['lote_suspeito']})" for x in com_lote[:6]))
         for t in res.get("regra_g_travas") or []:
             nome = {"d0": "D0, a Balcony não sobe", "um_passo": "um passo por rodada",
+                    "feriado": "feriado, a Regra G não sobe a Balcony",
                     "ancora_em_protecao": "suíte em proteção não ancora"}.get(t["trava"], t["trava"])
             out.append(f"- Regra G com trava (decisão 15a) {t['data']}: {nome}"
                        + (f"; Balcony R$ {t['atual']:.0f}" if t.get("atual") is not None else "")
@@ -2500,6 +2488,13 @@ def main(argv=None) -> int:
     if avisos_rec:
         md += "\n## Recálculo novo fora da regra vigente (--regras desatualizadas?)\n\n" + "".join(
             f"- {x[len('AVISO: '):]}\n" for x in avisos_rec)
+    # revisão 11 de 01/12: item sobre regra com validade fora do `apagar` (só aviso; o passo 6 do SKILL.md segue)
+    validade = regras_com_validade(itens, apagar, regras)
+    for x in validade:
+        print(f"AVISO {AVISO_VALIDADE}: {x['quarto']} {x['data']} (lead_time_expiry {x['lead_time_expiry']})")
+    if validade:
+        md += "\n## Regra com validade na noite do item (apague e recrie sem validade: passo 6 do SKILL.md)\n\n" + "".join(
+            f"- {x['quarto']} {x['data']}: lead_time_expiry {x['lead_time_expiry']}\n" for x in validade)
     if nulos:
         md += "\n## Sem efeito (já vigentes, fora do plano e do ledger)\n\n" + "".join(
             f"- {x['quarto']} {x['data']}: piso/teto R$ {x['min_price']}\n" for x in nulos)
@@ -2513,10 +2508,13 @@ def main(argv=None) -> int:
             # `ancora_em_protecao`: o validador (trava_regra_g) só aceita a Balcony abaixo da faixa da Regra G sem item
             # dela quando a suíte de referência dele está no preço de proteção (decisão 15a; revisão de 01/12).
             # `precos_vigentes` (revisão 7 de 01/12): o preço vigente que o pace usou no lugar do calendário velho; o
-            # validador o usa quando o --precos é esse mesmo calendário. Ao juntar com outro plano, leve as duas listas
+            # validador o usa quando o --precos é esse mesmo calendário. `regras_com_validade` (revisão 11 de 01/12): as
+            # noites do item sobre regra com validade fora do apagar; o validador repete o aviso. Ao juntar com outro
+            # plano, leve as três listas
             json.dump({"hoje": res["hoje"], "itens": itens, "sombra": sombra,
                        "ancora_em_protecao": res.get("ancora_em_protecao") or [],
                        "precos_vigentes": res.get("precos_vigentes") or [],
+                       "regras_com_validade": validade,
                        **({"avisos": avisos_rec} if avisos_rec else {})}, f, ensure_ascii=False, indent=1)
         print(f"{len(itens)} itens em {a.saida}{' (SOMBRA: não grave)' if sombra else ''}")
         sa = a.saida_apagar or re.sub(r"\.json$", "", a.saida) + "_apagar.json"

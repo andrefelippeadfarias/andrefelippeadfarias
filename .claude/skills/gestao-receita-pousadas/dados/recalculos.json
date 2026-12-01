@@ -1720,6 +1720,43 @@
    "resultado": "falha",
    "erro": "400 Beds24 temporarily unavailable or under high load",
    "registrado_em": "2026-12-01T11:00:19Z"
+  },
+  {
+   "quarto": "Q2",
+   "em": "2026-12-01T13:54:26Z",
+   "resultado": "ok",
+   "registrado_em": "2026-12-01T13:54:26Z"
+  },
+  {
+   "quarto": "Afrodite",
+   "em": "2026-12-01T13:54:39Z",
+   "resultado": "ok",
+   "registrado_em": "2026-12-01T13:54:39Z"
+  },
+  {
+   "quarto": "Double",
+   "em": "2026-12-01T13:54:52Z",
+   "resultado": "ok",
+   "registrado_em": "2026-12-01T13:54:52Z"
+  },
+  {
+   "quarto": "VK7",
+   "em": "2026-12-01T13:55:04Z",
+   "resultado": "ok",
+   "registrado_em": "2026-12-01T13:55:04Z"
+  },
+  {
+   "quarto": "Balcony",
+   "em": "2026-12-01T13:55:17Z",
+   "resultado": "ok",
+   "registrado_em": "2026-12-01T13:55:17Z"
+  },
+  {
+   "quarto": "VK2",
+   "em": "2026-12-01T13:55:29Z",
+   "resultado": "falha",
+   "erro": "400 Beds24 temporarily unavailable or under high load",
+   "registrado_em": "2026-12-01T13:55:29Z"
   }
  ]
 }

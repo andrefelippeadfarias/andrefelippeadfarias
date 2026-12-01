@@ -1828,7 +1828,7 @@
       "responsavel": "skill",
       "desde": "2026-12-01",
       "urgencia": 1,
-      "texto": "Rotina de 01/12 07:53: 51 datas gravadas às 11:07-11:10 UTC sem o recálculo de conferência (cota: Panorâmica I, Afrodite e Panorâmica II só liberam às 10:54 BRT; Beds24 deu 400 na Panorâmica II e a regra manda parar). Na leve das 10:53: recalcular Panorâmica II, King Spa 7, Balcony e King Spa 2 (e Afrodite se houver vaga), rodar ler_recalculo.py com plano_grava.json e confirmar as regras vivas.",
+      "texto": "Rotina de 01/12 07:53: 51 datas gravadas às 11:07-11:10 UTC sem o recálculo de conferência (cota: Panorâmica I, Afrodite e Panorâmica II só liberam às 10:54 BRT; Beds24 deu 400 na Panorâmica II e a regra manda parar). Na leve das 10:53: recalcular Panorâmica II, King Spa 7, Balcony e King Spa 2 (e Afrodite se houver vaga), rodar ler_recalculo.py com plano_grava.json e confirmar as regras vivas. | 10:53: 30/30 conferidos (Panorâmica II, Afrodite, Panorâmica I, King Spa 7, Balcony). Falta a King Spa 2 (400 do Beds24): conferir às 13:53.",
       "atualizado_em": "2026-12-01"
     },
     {

@@ -7171,6 +7171,11 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 - **Ledger:** tirados os 16 passos das noites corrigidas e registrados os 10 do plano do motor novo.
 - **Pendência nova:** `aplique-tudo-noites-07-10-motor-20261201` (o motor ainda sobe as noites de 07-10/12 que o dono baixou; tirar à mão até a ordem por data).
 
+## 01/12/2026 10:53 — rotina leve (modo economia de tokens)
+- **Beds24 desde 07:40 BRT:** 1 cancelamento (Moinhos 30/11→02/12, Booking, a reserva das 20:09 de ontem, cancelada às 08:52). Moinhos de hoje fica em R$ 1.279: o desconto de última hora da Booking (D0-D3) levaria o Genius 3 abaixo de R$ 500. Vigilância: 0 alerta.
+- **Logs:** só as nossas gravações. **Envio diário de hoje NÃO saiu:** último envio às 22:08-22:12 BRT de 30/11 nos 7 quartos (`last_refreshed_at` vazio, como em 30/11). As gravações de hoje (08:07-09:11) só chegam aos canais com o Sync Now ou o próximo envio.
+- **Conferência:** recalculados Panorâmica II, Afrodite, Panorâmica I, King Spa 7 e Balcony: 30 de 30 itens gravados hoje ✅ (regra viva, piso igual ao gravado). King Spa 2 deu 400 (Beds24 sob carga): parei; a gravação dela foi conferida na resposta da API.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

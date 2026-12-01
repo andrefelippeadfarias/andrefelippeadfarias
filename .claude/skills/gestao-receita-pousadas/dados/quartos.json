@@ -325,7 +325,7 @@
    "sexta_reaberta_nota": "Dono 05/11/2026 ('Isso, pode abrir Afrodite, saída de sexta.'; ordem dono-2026-11-05-afrodite-sexta-orfas-feriado): override de sexta que a ordem antiga do dono punha no quarto e que a nova tirou. Nas sextas fora de pacote, a auditoria reabre: no Beds24, o override antigo (noCheckOut) vira 'none' (item com pricelabs_tambem, porque o envio do PriceLabs leva a chegada/saída da Afrodite ao Beds24); no PriceLabs por data (calendario_12m.comparar com --regras, e pace.ajustar_tetos ao herdar a regra apagada), check_out com o 5º caractere (sexta) em 1, o resto da máscara e o check_in mantidos. O validador barra fechar de novo a saída de sexta desse quarto sem ordem do dono mais nova que esta.",
    "override_por_data": {
     "2026-12-23": "none",
-    "2026-12-24": "noCheckInOrCheckOut",
+    "2026-12-24": "noCheckOut",
     "2026-12-25": "none",
     "2026-12-30": "none",
     "2026-12-31": "noCheckInOrCheckOut",
@@ -336,21 +336,22 @@
    "estadia_minima_por_data": {
     "2026-12-23": 2,
     "2026-12-24": 2,
+    "2026-12-25": 2,
     "2026-12-29": 1,
     "2026-12-30": 2,
     "2026-12-31": 2
    },
    "estadia_maxima_por_data": {
-    "2026-12-23": 2,
-    "2026-12-24": 2,
-    "2026-12-29": 2,
+    "2026-12-23": 3,
+    "2026-12-24": 3,
+    "2026-12-29": 3,
     "2026-12-30": 4,
     "2026-12-31": 4,
     "2027-01-01": 4,
     "2027-01-02": 4
    },
-   "override_por_data_motivo": "Dono 03/11: pacotes fechados (Natal 23→25; Ano Novo 30→01 ou 30→03)",
-   "override_por_data_nota": "Dono 03/11: 'Natal de 23 a 25. Vamos deixar esse período pré-definido para que apenas tenhamos reservas nessas datas. Ano Novo, altíssima temporada, de 30 a 01 prefixado. Podendo o hóspede estender até o dia 03 apenas.' Chegada/saída por data valem para todos os quartos, acima da regra do sábado e da sexta da Afrodite (25/12 e 01/01 abrem a saída da Afrodite). Os quartos do Beds24 usam restrictionStrategy 'stayThrough': estadia mínima e máxima valem em cada noite da reserva. Estadia mínima 2 em 31/12 (antes 3) para o 30→01 caber; máxima 2 em 29/12 barra 28→01 e 29→01. A mínima vai também ao PriceLabs por data (o envio dele leva ao Beds24); a máxima só existe no Beds24. Reservas já feitas fora dos pacotes ficam como estão (a skill nunca mexe em reserva). Ordem dono-2026-11-03-festas-pacotes.",
+   "override_por_data_motivo": "Dono 03/11: pacotes fechados (Natal 23→25; Ano Novo 30→01 ou 30→03). Dono 30/11 ('4 sim, 1 sim, 2 sim, 9 sim' e 'Aplique tudo'; ordens dono-2026-11-30-natal-flexivel, dono-2026-11-30-reveillon-29-01 e dono-2026-11-30-aplique-tudo): Natal flexível (23→25, 23→26, 24→26, 25→27; colaterais aprovados 22→25 e 24→27) e Réveillon também 29→01 (colateral aprovado 27→30)",
+   "override_por_data_nota": "Dono 03/11: 'Natal de 23 a 25. Vamos deixar esse período pré-definido para que apenas tenhamos reservas nessas datas. Ano Novo, altíssima temporada, de 30 a 01 prefixado. Podendo o hóspede estender até o dia 03 apenas.' Chegada/saída por data valem para todos os quartos, acima da regra do sábado e da sexta da Afrodite (25/12 e 01/01 abrem a saída da Afrodite). Os quartos do Beds24 usam restrictionStrategy 'stayThrough': estadia mínima e máxima valem em cada noite da reserva. Estadia mínima 2 em 31/12 (antes 3) para o 30→01 caber; máxima 2 em 29/12 barra 28→01 e 29→01. A mínima vai também ao PriceLabs por data (o envio dele leva ao Beds24); a máxima só existe no Beds24. Reservas já feitas fora dos pacotes ficam como estão (a skill nunca mexe em reserva). Ordem dono-2026-11-03-festas-pacotes. Dono 30/11 (decisões 1 e 2 e 'Aplique tudo'): máxima 3 em 23 e 24/12 (antes 2), 24/12 com entrada aberta e saída fechada (noCheckOut; antes noCheckInOrCheckOut), mínima 2 em 25/12 (barra a noite avulsa 25→26), máxima 3 em 29/12 (antes 2; abre 29→01 e 27→30; 29→02 e 29→03 seguem barradas). Cabem: 23→25, 23→26, 24→26, 25→27, 22→25, 24→27, 29→01, 27→30, 30→01, 30→03, 01→03. Preço não muda.",
    "override_por_data_por_quarto": {
     "2027-01-01": {
      "Q7": "none",
@@ -581,12 +582,44 @@
    "inicio": "2026-12-23",
    "fim": "2026-12-24",
    "piso_real": 1000,
-   "nota": "Piso padrão R$ 1.000 reais (regras.md, feriado novo); a Skill pode ajustar pelos dados, nunca abaixo de R$ 800. Natal e Réveillon são picos em qualquer dia da semana (exceção à regra do feriado em fim de semana). Janela alinhada à sazonalidade em 14/10: noites 24 a 26/12 (sábado 26/12 é alta no calendário), 2 noites. Dono 03/11: 'Natal de 23 a 25 ... pré-definido para que apenas tenhamos reservas nessas datas': pacote fechado, chegada 23/12 e saída 25/12 (noites 23 e 24); 24/12 sem chegada nem saída; estadia máxima 2 nas noites 23 e 24 no Beds24 (stayThrough). Ordem dono-2026-11-03-festas-pacotes.",
+   "nota": "Piso padrão R$ 1.000 reais (regras.md, feriado novo); a Skill pode ajustar pelos dados, nunca abaixo de R$ 800. Natal e Réveillon são picos em qualquer dia da semana (exceção à regra do feriado em fim de semana). Janela alinhada à sazonalidade em 14/10: noites 24 a 26/12 (sábado 26/12 é alta no calendário), 2 noites. Dono 03/11: 'Natal de 23 a 25 ... pré-definido para que apenas tenhamos reservas nessas datas': pacote fechado, chegada 23/12 e saída 25/12 (noites 23 e 24); 24/12 sem chegada nem saída; estadia máxima 2 nas noites 23 e 24 no Beds24 (stayThrough). Ordem dono-2026-11-03-festas-pacotes. Dono 30/11 (decisão 1, 'Aplique tudo'; ordem dono-2026-11-30-natal-flexivel): Natal flexível com mínimo 2: 23→25, 23→26, 24→26 e 25→27 (colaterais aprovados 22→25 e 24→27); máxima 3 em 23 e 24/12; 24/12 com entrada aberta e saída fechada.",
    "estadia_minima": 2,
    "pacote": {
-    "chegada": "2026-12-23",
-    "saidas": [
+    "chegadas": [
+     "2026-12-23",
+     "2026-12-24",
      "2026-12-25"
+    ],
+    "saidas": [
+     "2026-12-25",
+     "2026-12-26",
+     "2026-12-27"
+    ],
+    "estadias": [
+     [
+      "2026-12-23",
+      "2026-12-25"
+     ],
+     [
+      "2026-12-23",
+      "2026-12-26"
+     ],
+     [
+      "2026-12-24",
+      "2026-12-26"
+     ],
+     [
+      "2026-12-25",
+      "2026-12-27"
+     ],
+     [
+      "2026-12-22",
+      "2026-12-25"
+     ],
+     [
+      "2026-12-24",
+      "2026-12-27"
+     ]
     ]
    }
   },
@@ -596,7 +629,7 @@
    "fim": "2026-12-26",
    "piso_real": 1000,
    "estadia_minima": 2,
-   "nota": "Dono 03/11: o pacote de Natal passou a 23→25. As noites 25 e 26/12 eram do Natal (janela de 14/10) e seguem com o mesmo piso de feriado e estadia 2; o dono não mexeu no preço delas. Sábado 26/12 continua aberto para entrada e saída (exceção do dono de 02/11)."
+   "nota": "Dono 03/11: o pacote de Natal passou a 23→25. As noites 25 e 26/12 eram do Natal (janela de 14/10) e seguem com o mesmo piso de feriado e estadia 2; o dono não mexeu no preço delas. Sábado 26/12 continua aberto para entrada e saída (exceção do dono de 02/11). Dono 30/11 (decisão 1): mínima 2 em 25/12 por data (barra 25→26); 24→26, 25→27 e 24→27 cabem."
   },
   {
    "nome": "Réveillon (véspera 29/12)",
@@ -604,20 +637,23 @@
    "fim": "2026-12-29",
    "piso_real": 1000,
    "estadia_minima": 1,
-   "nota": "Dono 03/11: o pacote do Ano Novo passou a 30→01 ou 30→03. A noite 29/12 sai do pacote e fica com o mesmo piso de feriado; estadia mínima 1 e máxima 2 no Beds24 (stayThrough): vende 29→30 e 28→30, e barra 28→01 e 29→01."
+   "nota": "Dono 03/11: o pacote do Ano Novo passou a 30→01 ou 30→03. A noite 29/12 sai do pacote e fica com o mesmo piso de feriado; estadia mínima 1 e máxima 2 no Beds24 (stayThrough): vende 29→30 e 28→30, e barra 28→01 e 29→01. Dono 30/11 (decisão 2, 'Aplique tudo'; ordem dono-2026-11-30-reveillon-29-01): máxima 3 em 29/12 (antes 2): abre 29→01 e o colateral aprovado 27→30; 29→02 e 29→03 seguem barradas (5 noites não aprovadas)."
   },
   {
    "nome": "Réveillon",
    "inicio": "2026-12-30",
    "fim": "2027-01-02",
    "piso_real": 1000,
-   "nota": "Piso padrão R$ 1.000 reais (regras.md, feriado novo); a Skill pode ajustar pelos dados, nunca abaixo de R$ 800. Natal e Réveillon são picos em qualquer dia da semana (exceção à regra do feriado em fim de semana). Janela alinhada à sazonalidade em 14/10: noites 29/12 a 2/1 (muito alta), 3 noites. Dono 03/11: 'Ano Novo, altíssima temporada, de 30 a 01 prefixado. Podendo o hóspede estender até o dia 03 apenas': pacote fechado, chegada só em 30/12 e saída em 01/01 ou 03/01; 31/12 e 02/01 sem chegada nem saída, 01/01 sem chegada; estadia mínima 2 em 30 e 31/12; máxima 4 nas noites 30/12 a 02/01 no Beds24 (stayThrough). Ordem dono-2026-11-03-festas-pacotes.",
+   "nota": "Piso padrão R$ 1.000 reais (regras.md, feriado novo); a Skill pode ajustar pelos dados, nunca abaixo de R$ 800. Natal e Réveillon são picos em qualquer dia da semana (exceção à regra do feriado em fim de semana). Janela alinhada à sazonalidade em 14/10: noites 29/12 a 2/1 (muito alta), 3 noites. Dono 03/11: 'Ano Novo, altíssima temporada, de 30 a 01 prefixado. Podendo o hóspede estender até o dia 03 apenas': pacote fechado, chegada só em 30/12 e saída em 01/01 ou 03/01; 31/12 e 02/01 sem chegada nem saída, 01/01 sem chegada; estadia mínima 2 em 30 e 31/12; máxima 4 nas noites 30/12 a 02/01 no Beds24 (stayThrough). Ordem dono-2026-11-03-festas-pacotes. Dono 30/11 (decisão 2): também 29→01 (3 noites; conta como pacote do Réveillon no reveillon_250k.py, que cobre 30→01).",
    "estadia_minima": 2,
    "pacote": {
     "chegada": "2026-12-30",
     "saidas": [
      "2027-01-01",
      "2027-01-03"
+    ],
+    "chegadas_extras": [
+     "2026-12-29"
     ]
    }
   },

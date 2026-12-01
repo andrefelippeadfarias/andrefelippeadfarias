@@ -15410,9 +15410,10 @@
     }
    },
    "substitui": "dono-2026-11-03-festas-pacotes (só a parte do Natal: deixa de ser só 23→25)",
-   "aguardando_dono": "Estadias que passam a caber sem terem sido pedidas (22→25 pela máxima de 3 em 23-24/12; 24→27 se 25-26/12 aceitarem 3 noites; outras que o validador listar): precisam do ok explícito do dono, uma a uma, ou de uma trava que as barre. Sem isso não grava.",
    "nota": "Preço não muda. Execução: Beds24 (stayThrough: máxima de 23-24/12 de 2 para 3; chegada aberta em 24/12 e 25/12) e PriceLabs (estadia mínima por data nos 7 quartos e chegada/saída da Afrodite). Só grava depois de o validador listar os efeitos colaterais e o dono aprovar ou existir a trava. Beds24 voltou a responder em 30/11 (GET 200).",
-   "como_desfazer": "Voltar às restrições da ordem dono-2026-11-03-festas-pacotes (Natal só 23→25: máxima 2 em 23-24/12; 24/12 sem chegada nem saída)."
+   "como_desfazer": "Voltar às restrições da ordem dono-2026-11-03-festas-pacotes (Natal só 23→25: máxima 2 em 23-24/12; 24/12 sem chegada nem saída).",
+   "aguardando_dono_resolvido": "Dono 30/11 ~22:05 BRT ('Aplique tudo'; ordem dono-2026-11-30-aplique-tudo, item decisoes_1_2_colaterais): aprovados os colaterais 22→25, 24→27 e 27→30. Era: Estadias que passam a caber sem terem sido pedidas (22→25 pela máxima de 3 em 23-24/12; 24→27 se 25-26/12 aceitarem 3 noites; outras que o validador listar): precisam do ok explícito do dono, uma a uma, ou de uma trava que as barre. Sem isso não grava.",
+   "execucao": "30/11 22:20 BRT: quartos.json (regra_h_beds24) atualizado; auditor gerou 28 itens do Beds24 (7 quartos: máxima 3 em 23, 24 e 29/12; 24/12 noCheckOut) e o item da Afrodite no PriceLabs (24/12 entrada aberta, saída fechada), gravado e conferido. Beds24 SEM credencial de escrita neste contêiner: os 28 itens aguardam o dono (tela do Beds24 ou novo invite code)."
   },
   {
    "id": "dono-2026-11-30-reveillon-29-01",
@@ -15466,9 +15467,10 @@
     }
    },
    "substitui": "dono-2026-11-03-festas-pacotes e dono-2026-11-16-reveillon-250k só no ponto '29/12 não muda' (a máxima de 2 noites de 29/12 sobe para 3)",
-   "aguardando_dono": "Estadias que passam a caber sem terem sido pedidas (ex.: 27→30, com a máxima de 29/12 em 3) precisam do ok explícito do dono ou de uma trava. O 29→03 (5 noites) não foi aprovado: a máxima de 4 em 30/12-02/01 fica.",
    "nota": "Versão simples: abrir só o 29→01 (cabe na máxima de 4 de 30/12-02/01). Condição: só gravar depois de o script do Réveillon e o validador contarem o pacote 29→01. Preço de 29/12 segue o piso de feriado e a escada vigente.",
-   "como_desfazer": "Voltar a máxima de 29/12 a 2 noites no Beds24 e em quartos.json (feriados) e fechar a chegada do 29→01."
+   "como_desfazer": "Voltar a máxima de 29/12 a 2 noites no Beds24 e em quartos.json (feriados) e fechar a chegada do 29→01.",
+   "aguardando_dono_resolvido": "Dono 30/11 ~22:05 BRT ('Aplique tudo'; ordem dono-2026-11-30-aplique-tudo, item decisoes_1_2_colaterais): aprovados os colaterais 22→25, 24→27 e 27→30. Era: Estadias que passam a caber sem terem sido pedidas (ex.: 27→30, com a máxima de 29/12 em 3) precisam do ok explícito do dono ou de uma trava. O 29→03 (5 noites) não foi aprovado: a máxima de 4 em 30/12-02/01 fica.",
+   "execucao": "30/11 22:20 BRT: quartos.json (regra_h_beds24) atualizado; auditor gerou 28 itens do Beds24 (7 quartos: máxima 3 em 23, 24 e 29/12; 24/12 noCheckOut) e o item da Afrodite no PriceLabs (24/12 entrada aberta, saída fechada), gravado e conferido. Beds24 SEM credencial de escrita neste contêiner: os 28 itens aguardam o dono (tela do Beds24 ou novo invite code)."
   },
   {
    "id": "dono-2026-11-30-promocoes-villa",

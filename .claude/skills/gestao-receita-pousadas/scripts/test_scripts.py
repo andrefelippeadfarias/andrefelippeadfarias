@@ -1030,7 +1030,8 @@ class TestCalendario12m(unittest.TestCase):
     def test_pacotes_festas_beds24(self):
         """Dono 03/11: Natal só 23→25 e Ano Novo só 30→01 ou 30→03. A auditoria do Beds24 leva cada quarto à chegada/saída
         por data (acima da sexta da Afrodite e do sábado) e à estadia mínima/máxima por data (stayThrough); o lote leva
-        min_stay também ao PriceLabs e max_stay só ao Beds24; 24/12 fechado não vai a 'outras noites'."""
+        min_stay também ao PriceLabs e max_stay só ao Beds24; 24/12 fechado não vai a 'outras noites'. Dono 30/11 (decisões
+        1 e 2, 'Aplique tudo'): 24/12 com entrada aberta e saída fechada (noCheckOut), máxima 3 em 23, 24 e 29/12."""
         import datetime as dt
         import calendario_12m as c12
         f = "noCheckInOrCheckOut"
@@ -1047,17 +1048,17 @@ class TestCalendario12m(unittest.TestCase):
                          [("2026-12-25", "none"), ("2027-01-01", "noCheckIn")])
         self.assertTrue(all(s.get("pricelabs_tambem") for s in cl["Afrodite"]["sabados_fora_da_regra"]))
         self.assertEqual([(s["data"], s["troca"]) for s in cl["Double"]["sabados_fora_da_regra"]],
-                         [("2026-12-24", f), ("2026-12-31", f), ("2027-01-02", f)])
+                         [("2026-12-24", "noCheckOut"), ("2026-12-31", f), ("2027-01-02", f)])
         self.assertEqual(cl["Double"]["outras_noites_bloqueadas"], [])
         est = {s["data"]: s for s in cl["Double"]["estadia_por_data"]}
-        self.assertEqual((est["2026-12-23"]["min_alvo"], est["2026-12-23"]["max_alvo"]), (2, 2))
-        self.assertEqual((est["2026-12-29"]["min_alvo"], est["2026-12-29"]["max_alvo"]), (1, 2))
+        self.assertEqual((est["2026-12-23"]["min_alvo"], est["2026-12-23"]["max_alvo"]), (2, 3))
+        self.assertEqual((est["2026-12-29"]["min_alvo"], est["2026-12-29"]["max_alvo"]), (1, 3))
         self.assertEqual(est["2026-12-31"]["min_alvo"], 2)            # 3 barrava o 30→01 (stayThrough)
         self.assertNotIn("max_alvo", est["2026-12-31"])                # já 4
         self.assertNotIn("2027-01-02", est)                            # mínima 3 e máxima 4: certo
         lote = c12.plano_beds24_sabados(list(cl.values()), "teste")
         l29 = [i for i in lote if i["quarto"] == "Double" and i["de"] == "2026-12-29"][0]
-        self.assertEqual((l29["min_stay"], l29["max_stay"], l29.get("pricelabs_tambem")), (1, 2, True))
+        self.assertEqual((l29["min_stay"], l29["max_stay"], l29.get("pricelabs_tambem")), (1, 3, True))
         self.assertFalse(any(k.startswith("price") and k != "pricelabs_tambem" for i in lote for k in i))
 
     def test_beds24_estadia_maxima_no_corpo(self):

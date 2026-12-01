@@ -1765,6 +1765,28 @@
       "urgencia": 0,
       "aberta_em": "2026-11-30",
       "texto": "Beds24 (30/11 15:05): King Spa 7 no sábado 12/12 com 9 reservas para 7 suítes (numAvail -2), e Balcony 12/12 com 2 unidades fora de venda sem reserva. A recepção precisa resolver."
+    },
+    {
+      "id": "aplique-tudo-d3-trava-moinhos-20261130",
+      "tipo": "skill",
+      "urgencia": 1,
+      "aberta_em": "2026-12-01",
+      "executar_em": [
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06",
+        "2026-12-07",
+        "2026-12-11",
+        "2026-12-12"
+      ],
+      "texto": "Trava da decisão 13 (ordem dono-2026-11-30-aplique-tudo): Moinhos a R$ 1.232 enviado (Genius 3 R$ 505) em 07-10 e 14-15/12. Quando cada noite chegar a D3 (07/12 em 04/12; 08/12 em 05/12; 09/12 em 06/12; 10/12 em 07/12; 14/12 em 11/12; 15/12 em 12/12), medir na Booking: se o desconto de última hora ainda estiver ativo (público ≈ 0,32 do enviado), voltar a noite ao preço anterior (motivo do item: 'antes R$ ...')."
+    },
+    {
+      "id": "aplique-tudo-execucao-20261130",
+      "tipo": "skill",
+      "urgencia": 1,
+      "aberta_em": "2026-12-01",
+      "texto": "Ordem dono-2026-11-30-aplique-tudo. Feito em 30/11 22:10 BRT: estadia 1 em 02, 07, 09 e 14/12 (7 quartos com vaga); Moinhos ao piso em 07-10 e 14-15/12; reposição da Villa em 07-10/12 (King Spa 7 -30%, King Spa 2 -18%, Balcony -27%); tabela do balcão (pricelabs/vendas/tabela-balcao-ate-15-12.md). Recálculo e envio feitos na Moinhos e na Panorâmica II; os outros 5 quartos na rotina de 01/12 07:53 (cota). A fazer: (a) decisões 1 e 2 no Beds24 e no PriceLabs (Natal 23→26, 24→26, 25→27, 22→25, 24→27; Réveillon 29→01 e 27→30); (b) código: decisão 5 (escada só em ritmo/frente), 15(a) (Balcony em D0 nunca sobe; um passo por rodada; suíte em proteção não ancora), 17 (noite reaberta em D0-D2 desce à reta), C4 (lote não conta como venda); (c) 04/12: decisão 23 (Moinhos 11-12/12 a 1.920 se abaixo de 3 de 7); (d) 09 e 16/12: decisão 9."
     }
   ],
   "versao": "2026-11-12T13"

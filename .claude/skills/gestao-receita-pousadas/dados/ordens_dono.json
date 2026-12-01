@@ -15539,6 +15539,43 @@
    ],
    "nota": "Interpretação da skill: é descida; nenhum passo sobe a noite (novo = menor entre o preço vigente e o do passo; em 25-26/12 a Moinhos já está a R$ 2.264, abaixo de 2.450). Antecipa a regra 'sem desconto antes de D10' do plano de 12 meses e muda, só nestas noites, a posição da régua das ordens dono-2026-11-09-plano-nov-fev e dono-2026-11-19-precificacao-dez-fev. A escada de vendas continua subindo com reservas novas até o p75 comparável. Panorâmica II fica igual ou abaixo da Panorâmica I (ordem do Recanto).",
    "como_desfazer": "Regravar o preço anterior de cada noite (no motivo do item: 'antes R$ ...')."
+  },
+  {
+   "id": "dono-2026-11-30-aplique-tudo",
+   "data": "2026-11-30",
+   "criada_em": "2026-12-01T01:10:00Z",
+   "texto": "Aplique tudo",
+   "contexto": "Resposta do dono no chat (30/11 ~22:05 BRT) ao relatório das noites de semana até 15/12 (pricelabs/analise-12-meses/semana-ate-15-12-2026-11-30.md, seção 9) e ao resumo das 19:53, que pedia: desconto de última hora do Recanto, plano 447656299 da Villa, 1 noite na chegada de segunda e quarta, Moinhos ao piso, tabela mínima do balcão e o overbooking de 12/12. Leitura da skill: 'sim' para todas as recomendações das seções 4, 5, 6 e 9 e para as estadias que passam a caber pelas decisões 1 e 2 (22→25, 24→27, 27→30), nos termos e condições em que foram recomendadas.",
+   "tipo": "regra",
+   "quartos": [
+    "Q7",
+    "Double",
+    "Afrodite",
+    "Q2",
+    "VK7",
+    "VK2",
+    "Balcony"
+   ],
+   "de": "2026-11-30",
+   "ate": "2026-12-31",
+   "libera": [
+    "estadia",
+    "fixo"
+   ],
+   "itens_aprovados": {
+    "semana_1_noite": "Estadia mínima 1 na chegada de segunda e quarta de 30/11 a 15/12 nas duas pousadas (02, 07, 09 e 14/12). Sexta e sábado não mudam. Muda a ordem dono-2026-11-04-estadia-dia-chegada só nesse período.",
+    "decisao_13_moinhos": "Moinhos direto ao piso de R$ 1.220 enviado (Genius 3 R$ 500) nas noites de segunda a quinta de 07-10 e 14-15/12; domingos ficam. 01-03/12 não: estão na janela D0-D3 do desconto de última hora da Booking (Genius 3 cairia a ~R$ 263-278, abaixo do piso). Trava: se a noite chegar a D3 com o desconto ainda ativo na Booking, volta ao preço anterior (motivo do item).",
+    "decisao_4_ordem": "Villa: primeiro o enviado novo (King Spa 7 -30% e King Spa 2 -18% sobre a base; Balcony pela Regra G, 90% da King Spa livre mais barata) em 07-10/12, King Spa 7 de 07-08/12 incluída (noites de lote); depois o dono retira os planos 432138662 e 419782010 e a skill mede o fator. 14-15/12 só depois da conferência dos lotes.",
+    "6a_tabela_balcao": "Tabela mínima do balcão: público da Booking menos 10%, nunca abaixo do Genius 3 do dia nem de R$ 500 nas suítes com banheira; Balcony mínimo R$ 450; noite de domingo vendida pela tabela; abaixo do mínimo só com o sim do dono por escrito.",
+    "6b_ondas": "Onda do Recanto à base já (textos na seção 6); a da Villa só depois das decisões 10 e 4.",
+    "decisao_5": "A escada só sobe noite no ritmo ou à frente da curva (pendência escada-nao-sobe-atras-20261123).",
+    "decisao_15a_17": "Regra G: em D0 a Balcony nunca sobe e nas demais noites sobe no máximo um passo por rodada; suíte em proteção não ancora. Noite reaberta por cancelamento em D0-D2 desce do preço de proteção para a reta da escada.",
+    "decisao_23_moinhos": "Moinhos 11-12/12 a R$ 1.920 se em 04/12 seguir abaixo de 3 de 7.",
+    "decisoes_1_2_colaterais": "Aprovadas as estadias que passam a caber: 22→25 e 24→27 (Natal), 27→30 (Réveillon 29→01).",
+    "do_dono_ou_recepcao": "Desconto de última hora do Recanto (limitar para Genius 3 >= R$ 500; se não foi o dono, segurança da conta), plano 447656299 da Villa, decisão 10 (segurança da Villa), 11 (lotes: cancelar os confirmados falsos), 12 (permissões mínimas de gravação), 33 e 34 (anúncios), overbooking da King Spa 7 em 12/12.",
+    "nao_aplicar": "Nada abaixo de R$ 500 no Genius 3 (item 12 da seção 9: não); Balcony abaixo da Regra G; Visibility Booster."
+   },
+   "como_desfazer": "Regravar o preço e a estadia anteriores de cada item (motivo: 'antes R$ ...'; estadia 2 na chegada de segunda e quarta)."
   }
  ]
 }

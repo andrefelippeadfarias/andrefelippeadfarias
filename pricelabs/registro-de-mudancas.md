@@ -7080,6 +7080,30 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 - **Logs do PriceLabs:** só as 5 gravações da API das 18:00-18:08. Nenhuma mudança manual.
 - **Nada a reaplicar.** Seguem com o dono: o desconto de última hora do Recanto na Booking, o plano 447656299 da Villa e o overbooking da King Spa 7 em 12/12.
 
+## 30/11/2026 ~22:05-22:15 BRT — "Aplique tudo": noites de semana até 15/12 (ordem dono-2026-11-30-aplique-tudo)
+- **Pedido do dono:** "Aplique tudo", em resposta à análise das noites de semana até 15/12 (pricelabs/analise-12-meses/semana-ate-15-12-2026-11-30.md).
+- **Plano:** 32 itens validados (0 erros; 4 avisos de idade do calendário da Balcony, aceitos sem cota de recálculo). Logs sem mudança manual. Gravado em 13 chamadas às 22:10, todas conferidas na resposta. Valores enviados, antes → depois:
+
+| Quarto | Noites | Mudança |
+|---|---|---|
+| 7 quartos com vaga | 02, 07, 09 e 14/12 (chegada de segunda e quarta) | estadia mínima 2 → 1 |
+| Moinhos | 07, 08, 09, 10, 14 e 15/12 | R$ 1.466 (R$ 1.267 nas terças) → R$ 1.232 (público R$ 721; Genius 3 R$ 505); trava em D3 enquanto existir o desconto de última hora da Booking |
+| King Spa 7 | 07-10/12 | R$ 1.376-1.732 → R$ 1.036 (-30% da base) |
+| King Spa 2 | 08-10/12 | R$ 1.549-1.689 → R$ 1.041 (-18%) |
+| Balcony | 07-10/12 | R$ 1.321-1.486 → R$ 927 (-27%; Regra G, 90% da King Spa mais barata) |
+
+- **01-03/12 não entraram na decisão 13:** estão na janela do desconto de última hora, e o Genius 3 cairia abaixo de R$ 500.
+- **Envio:** Moinhos e Panorâmica II recalculadas (conferem: Moinhos R$ 1.232 com estadia 1) e enviadas às 22:11. Os outros 5 quartos ficam para o envio automático da madrugada e a rotina de 01/12 07:53 (sem cota de recálculo hoje).
+- **Tabela do balcão (6a):** pricelabs/vendas/tabela-balcao-ate-15-12.md.
+- **Do dono e da recepção:**
+  - desconto de última hora do Recanto;
+  - plano 447656299 da Villa;
+  - decisões 10 (segurança), 11 (lotes) e 12 (permissões);
+  - 33 e 34 (anúncios);
+  - retirada dos planos 432138662 e 419782010 depois do envio da Villa;
+  - overbooking da King Spa 7 em 12/12;
+  - ondas à base (textos em semana-ate-15-12-2026-11-30.md, seção 6).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

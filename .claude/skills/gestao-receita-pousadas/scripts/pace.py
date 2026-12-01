@@ -1561,10 +1561,10 @@ def coerencia(cfg: dict, cals: dict, finais: dict, itens: list[dict], hoje: date
     sobe; nas outras noites sobe no máximo o limite de passo da antecedência (pmax) sobre o preço atual dela, por
     rodada; a suíte com banheira no preço de proteção da esgotada (`regras`: regra vigente com o motivo da proteção, sem
     item novo do motor) não é âncora: vale a livre mais barata fora da proteção e, sem nenhuma, a Balcony só desce (não
-    passa de 90% da suíte). `travas_g` recebe as noites em que a trava mudou a Balcony (item gravado com a trava, item
-    removido ou item da Regra G que a trava deixou de gravar); `protegidas_g`, as suítes com banheira livres no preço de
-    proteção nas noites da Regra G (o validador as lê do plano). A regra dos 80% conta as suítes com banheira sem o lote
-    suspeito (`suspeitas`, C4) e, em D0, também não sobe a Balcony."""
+    passa de 90% da suíte, nem o teto do item do motor dela). `travas_g` recebe as noites em que a trava mudou a
+    Balcony (item gravado com a trava, item removido ou item da Regra G que a trava deixou de gravar); `protegidas_g`,
+    as suítes com banheira livres no preço de proteção nas noites da Regra G (o validador as lê do plano). A regra dos
+    80% conta as suítes com banheira sem o lote suspeito (`suspeitas`, C4) e, em D0, também não sobe a Balcony."""
     bloqueios = bloqueios or set()
     plano_finais = plano_finais or {}
     regras = regras or {}
@@ -1814,8 +1814,25 @@ def coerencia(cfg: dict, cals: dict, finais: dict, itens: list[dict], hoje: date
                 cap = math.floor(min(refs_todas) * (1 - desc))
                 atual_b = preco("Balcony", noite)
                 travas_g.append({"data": noite, "trava": "ancora_em_protecao", "atual": atual_b, "ref": min(refs_todas)})
-                if atual_b is not None and atual_b > cap + 0.01 * bb + 1 and not congelada(ordens, "Balcony", d) \
-                        and not ordens_por_data(ordens, "Balcony", d):
+                livre_c = not congelada(ordens, "Balcony", d) and not ordens_por_data(ordens, "Balcony", d)
+                it_c = por_chave.get(("Balcony", noite))
+                if livre_c and it_c is not None and it_c.get("max_price") is not None and float(it_c["max_price"]) > cap \
+                        and (atual_b is None or atual_b <= cap + 0.01 * bb + 1):
+                    # revisão 4 de 01/12: a Balcony fica com o item do motor (piso até 90% da suíte), mas o teto dele vinha
+                    # do alvo do motor e podia passar da suíte em proteção (a proteção da noite reaberta não se atualiza
+                    # e o mercado sobe): 18/12, noite 28/12, King Spa 7 reaberta a R$ 2.154 e Balcony 5/6 com teto
+                    # R$ 2.222, ERRO "teto da Balcony acima da suíte" no validador e o plano inteiro sem gravar. O teto
+                    # vai ao % inteiro da base logo abaixo dos 90% da suíte, nunca abaixo do piso do item. O motivo não
+                    # diz "proteção" (o validador não avisa a subida de mais de 15% de item com proteção no motivo)
+                    p_cap = math.floor((cap / bb - 1) * 100 + 1e-9)
+                    chao_c = it_c.get("min_price")
+                    if chao_c in (None, ""):
+                        chao_c = cals["Balcony"][noite].get("min_price") or 0
+                    it_c["max_price"] = max(round(bb * (1 + p_cap / 100), 2), float(chao_c))
+                    mot_t = f"teto até 90% da suíte com banheira que não ancora (R$ {min(refs_todas):.0f}; decisão 15a)"
+                    if mot_t not in it_c["motivo"]:
+                        it_c["motivo"] = (it_c["motivo"] + "; " + mot_t)[:250]
+                if atual_b is not None and atual_b > cap + 0.01 * bb + 1 and livre_c:
                     piso_b, _, _ = piso_com_ordem(cfg, "Balcony", d, ordens)
                     p_c = max(math.floor((cap / bb - 1) * 100 + 1e-9), math.ceil((piso_b / bb - 1) * 100 - 1e-9))
                     novo_c = round(bb * (1 + p_c / 100), 2)

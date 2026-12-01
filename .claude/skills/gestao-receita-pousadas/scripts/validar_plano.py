@@ -1542,9 +1542,9 @@ class Validador:
         abaixo do alvo (fora do feriado); aviso acima dos 90% (também no feriado, revisão de 31/10). Com percentual,
         compara o piso; contra suíte fora do plano, vira aviso. Regra G com trava (decisão 15a do dono, 30/11): a
         Balcony abaixo da faixa em D0, com `regra_g_trava` no item ou sem item dela com todas as suítes com banheira
-        livres no preço de proteção é aviso (trava_regra_g), salvo item que desce abaixo do preço de antes. Regra dos 80%
-        (plano do dono de 09/11, sem o lote suspeito): aviso com o item da Balcony da ordem do plano ou sem item dela
-        (balcony_da_regra_80, revisão de 01/12)."""
+        livres no preço de proteção é aviso (trava_regra_g), salvo item que desce abaixo do preço de antes (preco_antes
+        ou o calendário de --precos). Regra dos 80% (plano do dono de 09/11, sem o lote suspeito): aviso com o item da
+        Balcony da ordem do plano ou sem item dela (balcony_da_regra_80, revisão de 01/12)."""
         desc = self.par.get("regra_g_desconto", 0.10)
         datas = {d for (k, d) in finais if k in ("Balcony", "VK7", "VK2")}
         for d in sorted(datas):
@@ -1594,7 +1594,7 @@ class Validador:
                 self.avisos.append(f"aviso Regra G {d}: Balcony {balc:.0f} abaixo do alvo {alvo:.0f} pela ordem "
                                    f"{libera_g[0]} (libera regra_g)")
                 continue
-            trava = self.trava_regra_g(d, ("Balcony", d) in finais, [k for (_, _, k) in refs]) \
+            trava = self.trava_regra_g(d, ("Balcony", d) in finais, [k for (_, _, k) in refs], balc) \
                 if balc < alvo * 0.95 else None
             if trava:
                 # decisão 15(a) do dono (30/11, ordem dono-2026-11-30-aplique-tudo): a trava de subida da Regra G deixa a
@@ -1613,10 +1613,11 @@ class Validador:
                     self.erros.append(f"ERRO {msg}")
 
 
-    def trava_regra_g(self, d: str, balcony_no_plano: bool, livres: list) -> str | None:
+    def trava_regra_g(self, d: str, balcony_no_plano: bool, livres: list, balc: float | None = None) -> str | None:
         """Decisão 15(a) do dono (30/11, ordem dono-2026-11-30-aplique-tudo; pace.coerencia): a Regra G sobe a Balcony
         com trava. Por que a Balcony abaixo da faixa (mais de 5% abaixo do alvo) é aviso, não ERRO, ou None:
-          - D0 (a Balcony nunca sobe em D0), se o item dela, quando houver, não desce abaixo do preço de antes;
+          - D0 (a Balcony nunca sobe em D0), se o item dela, quando houver, não desce abaixo do preço de antes (o valor
+            planejado, `balc` de validar_balcony, contra o maior entre o preco_antes do item e o calendário de --precos);
           - item da Balcony com `regra_g_trava` (um passo por rodada, ou a suíte livre está no preço de proteção e não
             ancora) que não desce abaixo do preço de antes;
           - o plano não mexe na Balcony e TODAS as suítes com banheira livres na noite (`livres`, as referências de
@@ -1631,9 +1632,17 @@ class Validador:
         folga = 0.01 * float(self.cfg["por_curto"]["Balcony"]["base"]) + 1
 
         def nao_desce():
-            if it is None or it.get("min_price") in (None, "") or it.get("preco_antes") in (None, ""):
-                return it is None
-            return float(it["min_price"]) >= float(it["preco_antes"]) - folga
+            # revisão 4 de 01/12: compara o valor que o plano dá à Balcony (`balc`, o de validar_balcony: no preço fixo é o
+            # 'preco', não o min_price) com o maior entre o preco_antes do item e o preço do calendário de --precos. Antes
+            # comparava o min_price com o preco_antes do próprio item: o fixo a R$ 700 com min_price R$ 900 passava como
+            # aviso em D0, e o item da trava com preco_antes velho (R$ 700, calendário já a R$ 900) também
+            if it is None:
+                return True
+            antes = [float(x) for x in (it.get("preco_antes"), (self.precos.get(("Balcony", d)) or {}).get("preco"))
+                     if x not in (None, "")]
+            if balc is None or not antes:
+                return False
+            return float(balc) >= max(antes) - folga
         if d == self.hoje.isoformat() and nao_desce():
             return "em D0 a Balcony nunca sobe"
         if it is not None and it.get("regra_g_trava") and nao_desce():

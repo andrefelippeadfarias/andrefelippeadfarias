@@ -1,0 +1,472 @@
+"""Ordem do dono de 30/11 ("Aplique tudo", dono-2026-11-30-aplique-tudo) no motor de pace (pace.py) e no validador:
+decisão 5 (a escada só sobe noite no ritmo ou à frente da curva), decisão 15(a) (Regra G com trava: D0 nunca sobe, um
+passo por rodada, suíte em proteção não ancora), decisão 17 (noite reaberta por cancelamento de D0 a D2 desce da proteção
+à reta da escada) e C4 (reserva de lote suspeito não conta como venda para subir preço nem para a regra dos 80%).
+Rodar na pasta scripts/: python3 -m unittest -q test_aplique_tudo"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import math
+import os
+import tempfile
+import unittest
+from datetime import date
+
+import config_de_teste
+import pace
+import plano_dono as PD
+from ordens import carregar_ordens
+from validar_plano import Validador
+
+ORDENS_REAIS = carregar_ordens()
+PLANO = {PD.ORDEM_ID: ORDENS_REAIS[PD.ORDEM_ID]}
+PROTECAO = ("Proteção da noite esgotada (7/7; Regra J desligada pelo dono em 31/10): piso no p90 do mercado com hidro, "
+            "R$ 1856 público = R$ 2855 enviados (busca própria); teto livre")
+
+
+def row(preco, mu, mn=None, mx=None):
+    """Noite do recálculo: piso no preço (salvo informado) e teto livre (R$ 5.000, salvo informado)."""
+    v = int(mu.split("/")[0])
+    return {"price": str(preco), "min_price": str(mn if mn is not None else preco),
+            "max_price": str(mx if mx is not None else 5000), "mu_occupancy": mu if not mu.endswith("/1") else "-1",
+            "num_bookings": str(v)}
+
+
+def anc_semana(*noites, p25=700, p50=900, p75=1100, p90=1400, mx=1600, busca="2026-11-27"):
+    return {"noites": {n: {"p25": p25, "p50": p50, "p75": p75, "p90": p90, "max": mx, "n": 19, "busca_em": busca,
+                           "tipo": "semana", "p50_medido": True} for n in noites}, "por_tipo": {}}
+
+
+def regra_protecao(cfg, curto, n, preco):
+    """Regra por data vigente gravada pela proteção da noite esgotada (piso em percent_base, teto livre)."""
+    base = float(cfg["por_curto"][curto]["base"])
+    return {"date": n, "min_price": str(math.ceil(preco / base * 100 - 100)), "min_price_type": "percent_base",
+            "reason": PROTECAO}
+
+
+def precos_de(cfg, cals):
+    """--precos do validador a partir dos calendários (preço, livres, vendidas, total)."""
+    out = {}
+    for q, cal in cals.items():
+        for n, r in cal.items():
+            v, t = pace.vendidas_total(r, cfg["por_curto"][q]["unidades"])
+            out[(q, n)] = {"preco": float(r["price"]), "livres": t - v, "vendidas": v, "total": t}
+    out["_meta"] = {"idade_h": {q: 1.0 for q in cals}}
+    return out
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        self.cfg = config_de_teste.carregar()
+        # os testes conferem a lógica, não a calibração do dia
+        self.cfg["parametros"]["fator_publico"] = {"Recanto": 0.63, "Villa": 0.65}
+        self.cfg["parametros"]["pace"]["escada_vendas"] = {"ativa": True, "p_topo": 90}
+        self.passos = {"passos": []}
+
+    def plano(self, cals, hoje, dias, anc, ordens=None, **kw):
+        kw.setdefault("regra_j_ativa", False)
+        return pace.plano(self.cfg, anc, cals, hoje, {} if ordens is None else ordens, self.passos, dias=dias, **kw)
+
+    @staticmethod
+    def por(res):
+        return {(i["quarto"], i["data"]): i for i in res["itens"]}
+
+    @staticmethod
+    def linha(res, q, n):
+        return next(x for x in res["linhas"] if x["quarto"] == q and x["data"] == n)
+
+    def validar(self, itens, hoje, cals):
+        v = Validador(self.cfg, hoje, precos_de(self.cfg, cals), ordens=ORDENS_REAIS)
+        v.validar(itens)
+        return v
+
+
+class TestDecisao5EscadaSoNoRitmo(Base):
+    """Decisão 5: 'A escada só sobe noite no ritmo ou à frente da curva' (pendência escada-nao-sobe-atras-20261123)."""
+
+    def test_escada_geral_segura_noite_atras_e_sobe_no_ritmo(self):
+        hoje, n = date(2026, 12, 7), "2026-12-10"  # quinta, D3 (curva de semana: 42%)
+        anc = anc_semana(n)
+        for mu, st in (("0/7", "muito_atras"), ("1/7", "atras")):
+            res = self.plano({"VK7": {n: row(1000, mu)}}, hoje, 4, anc)
+            ln = self.linha(res, "VK7", n)
+            self.assertEqual(ln["status"], st)
+            self.assertGreater(ln["alvo_enviado"], 1000)       # a escada pedia subir...
+            self.assertEqual(res["itens"], [])                  # ...e o preço segura
+            self.assertIsNone(ln["direcao"])
+            self.assertIn("decisão 5", ln["segurou"])
+            self.assertIn(pace.ORDEM_APLIQUE_TUDO, ln["segurou"])
+        # no ritmo (3 de 7, 43% contra 42%): a escada sobe, como antes
+        res = self.plano({"VK7": {n: row(1000, "3/7")}}, hoje, 4, anc)
+        self.assertEqual(self.linha(res, "VK7", n)["status"], "ritmo")
+        it = self.por(res)[("VK7", n)]
+        self.assertEqual(it["pace"]["direcao"], "sobe")
+        self.assertGreater(it["min_price"], 1000)
+        self.assertNotIn("segurou", self.linha(res, "VK7", n))
+
+    def test_noite_atras_ainda_desce(self):
+        hoje, n = date(2026, 12, 7), "2026-12-10"
+        res = self.plano({"VK7": {n: row(2400, "1/7")}}, hoje, 4, anc_semana(n))
+        it = self.por(res)[("VK7", n)]
+        self.assertEqual(it["pace"]["direcao"], "desce")
+        self.assertLess(it["min_price"], 2400)
+
+    def test_escada_da_ordem_segura_noite_atras(self):
+        """Escada da ordem (alvo_por_data com escada_vendas, dono 01/11): a reta acima do preço não sobe a noite atrás."""
+        hoje, n = date(2026, 11, 1), "2026-11-10"  # terça, D9 (curva de semana ~24%)
+        anc = {"noites": {n: {"p25": 286, "p50": 388, "p75": 500, "p90": 579, "max": 724, "n": 19,
+                              "busca_em": "2026-10-30", "tipo": "semana", "p50_medido": True}}, "por_tipo": {}}
+        ordem = {"id": "o-esc", "tipo": "alvo_por_data", "quartos": ["Q7"], "de": "2026-11-01", "ate": "2026-11-30",
+                 "percentil": 50, "passo_livre": True, "noites": [n], "escada_vendas": True,
+                 "pisos_enviados": {"Q7": 560}, "libera": ["abaixo_piso", "acima_15"], "ocupacao_max": 0.7,
+                 "frente_ocupacao": 0.5}
+
+        def rodar(mu, preco):
+            res = self.plano({"Q7": {n: row(preco, mu, mx=preco)}}, hoje, 12, anc, ordens={"o-esc": ordem})
+            return res, self.por(res).get(("Q7", n))
+        # 0 de 7 a D9 (muito atrás): a reta (p50 = R$ 616) está acima de R$ 580, e o preço segura
+        res, it = rodar("0/7", 580)
+        self.assertIsNone(it)
+        self.assertIn(self.linha(res, "Q7", n)["status"], pace.STATUS_SEM_SUBIDA)
+        self.assertIn("decisão 5", self.linha(res, "Q7", n)["segurou"])
+        # 2 de 7 (no ritmo): sobe pela escada da ordem, como antes
+        res, it = rodar("2/7", 580)
+        self.assertEqual(self.linha(res, "Q7", n)["status"], "ritmo")
+        self.assertEqual(it["pace"]["direcao"], "sobe")
+        self.assertTrue(it["motivo"].startswith("Escada de vendas"))
+
+    def test_excecoes_protecao_e_coerencia_do_recanto(self):
+        """Sobem mesmo com a noite atrás: a proteção da noite esgotada e a coerência obrigatória (Panorâmica I >=
+        Moinhos; Afrodite acima da mais cara das outras) quando a outra suíte subiu."""
+        hoje, n = date(2026, 12, 7), "2026-12-10"
+        anc = anc_semana(n, p25=900, p50=1200, p75=1500, p90=1900, mx=2200)
+        # proteção da esgotada: a noite cheia (7/7) recebe o piso de proteção, acima do preço de agora
+        res = self.plano({"VK7": {n: row(1000, "7/7")}}, hoje, 4, anc,
+                         regras={"VK7": {n: {"date": n, "min_price": "-30", "min_price_type": "percent_base"}}})
+        prot = self.por(res)[("VK7", n)]
+        self.assertTrue(prot["protecao"])
+        self.assertGreater(prot["min_price"], 1000)
+        # Recanto: a Moinhos no ritmo (3/7) sobe; a Panorâmica I atrás (1/6) segura no motor, mas a coerência a leva
+        # para cima da Moinhos; a Afrodite (pela pousada, atrás) vai acima da mais cara das outras
+        cals = {"Q7": {n: row(1500, "3/7")}, "Double": {n: row(1500, "1/6")}, "Afrodite": {n: row(1600, "0/1")}}
+        res = self.plano(cals, hoje, 4, anc)
+        it = self.por(res)
+        self.assertEqual(self.linha(res, "Double", n)["status"], "atras")
+        self.assertIn("decisão 5", self.linha(res, "Double", n)["segurou"])
+        q7 = pace.efetivo(self.cfg, "Q7", float(it[("Q7", n)]["min_price"]))
+        self.assertGreater(q7, 1500)
+        self.assertGreaterEqual(pace.efetivo(self.cfg, "Double", float(it[("Double", n)]["min_price"])), q7 - 1)
+        self.assertIn("Panorâmica I não fica abaixo da Moinhos", it[("Double", n)]["motivo"])
+        self.assertGreater(float(it[("Afrodite", n)]["min_price"]), q7)
+
+
+class TestDecisao15aRegraGComTrava(Base):
+    """Decisão 15(a): em D0 a Balcony nunca sobe; nas outras noites sobe no máximo um passo por rodada; suíte com
+    banheira no preço de proteção não serve de âncora."""
+
+    def villa(self, n, balcony=700, vk7=1500, mu_vk7="3/7", mu_vk2="2/2"):
+        return {"VK7": {n: row(vk7, mu_vk7)}, "VK2": {n: row(1500, mu_vk2)}, "Balcony": {n: row(balcony, "0/6",
+                                                                                                mx=balcony)}}
+
+    def test_d0_balcony_nunca_sobe(self):
+        n = "2026-12-10"
+        cals = self.villa(n, vk7=2000)
+        res = self.plano(cals, date(2026, 12, 10), 0, anc_semana(n))
+        self.assertNotIn(("Balcony", n), self.por(res))                 # a Regra G pedia ~R$ 1.300: segura em D0
+        self.assertEqual([t["trava"] for t in res["regra_g_travas"]], ["d0"])
+        # a King Spa 7 desce em D0 (muito atrás) e a Balcony fica: o validador aceita, com aviso da trava
+        self.assertEqual(self.por(res)[("VK7", n)]["pace"]["direcao"], "desce")
+        v = self.validar(res["itens"], date(2026, 12, 10), cals)
+        self.assertEqual(v.erros, [])
+        self.assertTrue(any("trava da Regra G" in a and "D0" in a for a in v.avisos), v.avisos)
+        # D1: a Balcony sobe, mas um passo só (pmax de D0-D3: 20%)
+        res = self.plano(cals, date(2026, 12, 9), 1, anc_semana(n))
+        b = self.por(res)[("Balcony", n)]
+        self.assertGreater(b["min_price"], 700)
+        self.assertLessEqual(b["min_price"], 700 * 1.20 + 0.01)
+        self.assertEqual(b["min_price"], b["max_price"])
+        self.assertIn("20%", b["regra_g_trava"])
+
+    def test_um_passo_por_rodada(self):
+        n = "2026-12-20"  # domingo, D10 (pmax 10%)
+        hoje = date(2026, 12, 10)
+        cals = self.villa(n, mu_vk7="2/7", mu_vk2="2/2")   # a King Spa 2 esgotada: a referência é a King Spa 7
+        res = self.plano(cals, hoje, 10, anc_semana(n))
+        b = self.por(res)[("Balcony", n)]
+        self.assertLessEqual(b["min_price"], 700 * 1.10 + 0.01)
+        self.assertGreater(b["min_price"], 700)
+        self.assertIn("10%", b["regra_g_trava"])
+        self.assertIn(pace.ORDEM_APLIQUE_TUDO, b["motivo"])
+        self.assertEqual([t["trava"] for t in res["regra_g_travas"]], ["um_passo"])
+        # o validador, com a King Spa 7 no plano (referência do plano): a Balcony abaixo da faixa com a trava no item é
+        # aviso; sem a trava, ou com a trava e descendo abaixo do preço de antes, ERRO
+        vk7 = self.por(res).get(("VK7", n)) or {"tipo": "data", "quarto": "VK7", "data": n, "min_price": 1500,
+                                                  "motivo": "teste"}
+        com = [b, vk7]
+        v = self.validar(com, hoje, cals)
+        self.assertEqual(v.erros, [])
+        self.assertTrue(any("trava da Regra G" in a for a in v.avisos), v.avisos)
+        sem = [{k: x for k, x in b.items() if k != "regra_g_trava"}, vk7]
+        self.assertTrue(any("Regra G" in e for e in self.validar(sem, hoje, cals).erros))
+        desce = [dict(b, min_price=650, max_price=650), vk7]
+        self.assertTrue(any("Regra G" in e for e in self.validar(desce, hoje, cals).erros))
+        # o plano inteiro do motor passa no validador
+        self.assertEqual(self.validar(res["itens"], hoje, cals).erros, [])
+        # perto da faixa (um passo basta): vai à faixa da Regra G, sem trava
+        cals = self.villa(n, balcony=1250, mu_vk7="2/7", mu_vk2="2/2")
+        res = self.plano(cals, hoje, 10, anc_semana(n))
+        ref = pace.efetivo(self.cfg, "VK7", float(self.por(res)[("VK7", n)]["min_price"])) \
+            if ("VK7", n) in self.por(res) else 1500.0
+        b = self.por(res).get(("Balcony", n))
+        preco_b = float(b["min_price"]) if b else 1250.0
+        self.assertNotIn("regra_g_trava", b or {})
+        self.assertTrue(0.95 * 0.9 * ref <= preco_b <= 0.9 * ref + 13.7, (preco_b, ref))
+        self.assertEqual(res["regra_g_travas"], [])
+
+    def caso_2811(self, hoje, regras=True):
+        """28/11: Balcony 29/11 (0/6 a R$ 686) com a King Spa 7 reaberta na proteção p90 (R$ 2.856) e a King Spa 2
+        esgotada. Antes da decisão 15(a), a Regra G levava a Balcony a R$ 2.464 (90% da King Spa 7)."""
+        n = "2026-11-29"
+        cals = {"VK7": {n: row(2856, "6/7", mn=2856)}, "VK2": {n: row(2400, "2/2", mn=2400)},
+                "Balcony": {n: row(686, "0/6", mx=686)}}
+        rg = {"VK7": {n: regra_protecao(self.cfg, "VK7", n, 2856)}} if regras else {}
+        anc = anc_semana(n, p25=400, p50=548, p75=800, p90=1856, mx=2400)
+        return n, cals, self.plano(cals, hoje, (date(2026, 11, 29) - hoje).days, anc, regras=rg)
+
+    def test_suite_em_protecao_nao_ancora_caso_de_28_11(self):
+        # o caso real (D1): a Balcony não vai a R$ 2.464; a King Spa 7 desce da proteção (decisão 17) e a Balcony sobe
+        # no máximo um passo
+        n, cals, res = self.caso_2811(date(2026, 11, 28))
+        b = self.por(res).get(("Balcony", n))
+        self.assertTrue(b is None or b["min_price"] <= 686 * 1.20 + 0.01, b)
+        self.assertNotEqual((b or {}).get("min_price"), 2463.8)
+        vk7 = self.por(res)[("VK7", n)]
+        self.assertLess(vk7["min_price"], 2856)
+        self.assertEqual(self.validar(res["itens"], date(2026, 11, 28), cals).erros, [])
+        # D3 (sem a decisão 17): a King Spa 7 segue na proteção e não ancora; só ela está livre: a Balcony não sobe
+        n, cals, res = self.caso_2811(date(2026, 11, 26))
+        self.assertNotIn(("VK7", n), self.por(res))
+        b = self.por(res).get(("Balcony", n))
+        self.assertTrue(b is None or b["min_price"] <= 686, b)
+        self.assertIn("ancora_em_protecao", [t["trava"] for t in res["regra_g_travas"]])
+        v = self.validar(res["itens"], date(2026, 11, 26), cals)
+        self.assertEqual([e for e in v.erros if "Regra G" in e], [])
+        # sem o motivo da proteção na regra, a King Spa 7 é âncora e a Balcony sobe (um passo, D3: 20%)
+        n, cals, res = self.caso_2811(date(2026, 11, 26), regras=False)
+        b = self.por(res)[("Balcony", n)]
+        self.assertGreater(b["min_price"], 686)
+        self.assertLessEqual(b["min_price"], 686 * 1.20 + 0.01)
+
+    def test_ancora_e_a_livre_mais_barata_fora_da_protecao(self):
+        n = "2026-12-20"
+        hoje = date(2026, 12, 10)
+        cals = {"VK7": {n: row(2800, "6/7", mn=2800)}, "VK2": {n: row(1300, "1/2")}, "Balcony": {n: row(1100, "0/6")}}
+        rg = {"VK7": {n: regra_protecao(self.cfg, "VK7", n, 2800)}}
+        res = self.plano(cals, hoje, 10, anc_semana(n), regras=rg)
+        self.assertNotIn(("VK7", n), self.por(res))                      # à frente da curva: segue na proteção
+        vk2 = pace.efetivo(self.cfg, "VK2", float(self.por(res)[("VK2", n)]["min_price"])) \
+            if ("VK2", n) in self.por(res) else 1300.0
+        b = self.por(res).get(("Balcony", n))
+        # a âncora é a King Spa 2: a Balcony fica até 90% dela, nunca perto dos 90% da King Spa 7 (R$ 2.520)
+        preco_b = float(b["min_price"]) if b else 1100.0
+        self.assertLessEqual(preco_b, 0.9 * vk2 + 13.7)
+        self.assertIn(f"R$ {vk2:.0f}", b["motivo"])
+        self.assertNotIn("ancora_em_protecao", [t["trava"] for t in res["regra_g_travas"]])
+        self.assertTrue(pace.em_protecao(rg["VK7"][n]))
+        self.assertFalse(pace.em_protecao({"reason": "Pace (ritmo: 3/7 vendidas)"}))
+        self.assertTrue(pace.em_protecao(item={"protecao": True, "motivo": "x"}))
+
+
+class TestValidadorRegraGComTrava(Base):
+    """O validador com a Regra G com trava (decisão 15a): Balcony abaixo da faixa é aviso só em D0, com a trava no item
+    ou quando o plano não mexe nem na Balcony nem na suíte de referência; descer abaixo do preço de antes é ERRO."""
+
+    def precos(self, n, balcony=700):
+        return {"VK7": {n: row(1500, "3/7")}, "VK2": {n: row(2000, "1/2")}, "Balcony": {n: row(balcony, "0/6")}}
+
+    def test_plano_que_nao_mexe_na_balcony_nem_na_referencia(self):
+        n, hoje = "2026-12-20", date(2026, 12, 10)
+        cals = self.precos(n)
+        # só a King Spa 2 (mais cara, não é a referência) no plano: aviso
+        v = self.validar([{"tipo": "data", "quarto": "VK2", "data": n, "min_price": 2100, "motivo": "teste"}], hoje, cals)
+        self.assertEqual([e for e in v.erros if "Regra G" in e], [])
+        self.assertTrue(any("não mexe na Balcony" in a for a in v.avisos), v.avisos)
+        # a King Spa 7 (a referência) no plano e a Balcony longe da faixa: ERRO, como antes
+        v = self.validar([{"tipo": "data", "quarto": "VK7", "data": n, "min_price": 1500, "motivo": "teste"}], hoje, cals)
+        self.assertTrue(any("Regra G" in e for e in v.erros))
+
+    def test_d0(self):
+        n = "2026-12-10"
+        cals = self.precos(n)
+        vk7 = {"tipo": "data", "quarto": "VK7", "data": n, "min_price": 1500, "motivo": "teste"}
+        self.assertEqual([e for e in self.validar([vk7], date(2026, 12, 10), cals).erros if "Regra G" in e], [])
+        self.assertTrue(any("Regra G" in e for e in self.validar([vk7], date(2026, 12, 9), cals).erros))   # D1: ERRO
+        # em D0, a Balcony que desce abaixo do preço de antes continua ERRO
+        balc = {"tipo": "data", "quarto": "Balcony", "data": n, "min_price": 690, "max_price": 690, "preco_antes": 760,
+                "motivo": "teste"}
+        self.assertTrue(any("Regra G" in e for e in self.validar([vk7, balc], date(2026, 12, 10),
+                                                                 self.precos(n, 760)).erros))
+
+
+class TestDecisao17NoiteReaberta(Base):
+    """Decisão 17: noite reaberta por cancelamento em D0-D2 desce do preço de proteção para a reta da escada."""
+
+    def reaberta(self, hoje, n="2026-12-10", mu="6/7", preco=2800, regras=True, anc=None):
+        """King Spa 7 esgotada que recebeu a proteção (piso R$ 2.800, teto livre) e reabriu por cancelamento (6/7)."""
+        cals = {"VK7": {n: row(preco, mu, mn=preco)}}
+        rg = {"VK7": {n: regra_protecao(self.cfg, "VK7", n, preco)}} if regras else {}
+        return self.plano(cals, hoje, (date.fromisoformat(n) - hoje).days, anc or anc_semana(n), regras=rg)
+
+    def test_d0_a_d2_desce_a_reta(self):
+        n = "2026-12-10"
+        for hoje in (date(2026, 12, 10), date(2026, 12, 9), date(2026, 12, 8)):
+            res = self.reaberta(hoje)
+            it = self.por(res)[("VK7", n)]
+            ln = self.linha(res, "VK7", n)
+            self.assertEqual(it["pace"]["direcao"], "desce")
+            self.assertEqual(it["min_price"], it["max_price"])           # o teto vai junto à reta
+            # direto à reta pela ocupação de agora (sem o limite de passo de 20% da antecedência)
+            self.assertAlmostEqual(it["min_price"], ln["alvo_enviado"], delta=1.5)
+            self.assertLess(it["min_price"], 2800 * 0.8)
+            self.assertIn("decisão 17", it["motivo"])
+            self.assertIn(pace.ORDEM_APLIQUE_TUDO, it["motivo"])
+            self.assertFalse(pace.em_protecao(item=it))                  # a regra nova deixa de ser a da proteção
+            self.assertEqual(self.validar(res["itens"], hoje, {"VK7": {n: row(2800, "6/7", mn=2800)}}).erros, [])
+        # à frente da curva (D1 e D2): antes a noite segurava a proteção; agora desce
+        self.assertEqual(self.linha(self.reaberta(date(2026, 12, 9)), "VK7", n)["status"], "frente")
+
+    def test_d3_em_diante_e_sem_protecao_nada_muda(self):
+        n = "2026-12-10"
+        res = self.reaberta(date(2026, 12, 7))                           # D3, à frente: segura a proteção
+        self.assertEqual(self.linha(res, "VK7", n)["status"], "frente")
+        self.assertNotIn(("VK7", n), self.por(res))
+        res = self.reaberta(date(2026, 12, 9), regras=False)             # D1 sem o motivo da proteção: segura
+        self.assertNotIn(("VK7", n), self.por(res))
+
+    def test_respeita_os_pisos_do_dono(self):
+        # reta abaixo do piso (mínimo do anúncio da King Spa 7): desce só até o piso
+        n = "2026-12-10"
+        anc = anc_semana(n, p25=200, p50=300, p75=400, p90=500, mx=600)
+        it = self.por(self.reaberta(date(2026, 12, 9), mu="1/7", anc=anc))[("VK7", n)]
+        self.assertEqual(it["min_price"], math.ceil(pace.pisos_enviados(self.cfg, "VK7", date(2026, 12, 10))[0]))
+
+    def test_cadencia_nao_segura_a_descida(self):
+        n = "2026-12-10"
+        self.passos = {"passos": [{"quarto": "VK7", "noite": n, "de": 2900, "para": 2800, "direcao": "desce",
+                                   "status": "frente", "vendidas": 5, "base": "quarto", "total": 7,
+                                   "gravado_em": "2026-12-09T10:00:00+00:00", "chegou_ao_canal": False}]}
+        res = pace.plano(self.cfg, anc_semana(n), {"VK7": {n: row(2800, "5/7", mn=2800)}}, date(2026, 12, 9), {},
+                         self.passos, dias=1, regra_j_ativa=False,
+                         agora=dt.datetime(2026, 12, 9, 13, 0, tzinfo=dt.timezone.utc),
+                         regras={"VK7": {n: regra_protecao(self.cfg, "VK7", n, 2800)}})
+        self.assertEqual(self.por(res)[("VK7", n)]["pace"]["direcao"], "desce")
+
+
+class TestC4LoteSuspeito(Base):
+    """C4: reserva de lote suspeito não conta como venda para SUBIR preço nem para a regra dos 80% da Balcony."""
+
+    def test_carregar_suspeitas(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            arq = os.path.join(tmp, "s.json")
+            self.assertEqual(pace.carregar_suspeitas(arq), {})          # sem o arquivo: nada muda
+            with open(arq, "w", encoding="utf-8") as f:
+                json.dump({"_doc": "x", "noites": {"VK7": {"2026-12-07": 1, "2026-12-08": "2", "2026-12-09": 0,
+                                                           "2026-12-10": "x"}, "VK2": {}}}, f)
+            self.assertEqual(pace.carregar_suspeitas(arq), {"VK7": {"2026-12-07": 1, "2026-12-08": 2}})
+        # o arquivo da skill existe, com o critério no _doc e as noites por quarto
+        with open(pace.ARQ_SUSPEITAS, encoding="utf-8") as f:
+            real = json.load(f)
+        self.assertIsInstance(real.get("noites"), dict)
+        self.assertIn("mesmo minuto", real["_doc"])
+        self.assertIn("comissão 0", real["_doc"])
+        self.assertIsInstance(pace.carregar_suspeitas(), dict)
+        self.assertEqual(pace.lote_da_noite({"VK7": {"2026-12-07": 2}}, "VK7", "2026-12-07"), 2)
+        self.assertEqual(pace.lote_da_noite(None, "VK7", "2026-12-07"), 0)
+
+    def test_lote_nao_sobe_a_escada(self):
+        hoje, n = date(2026, 12, 7), "2026-12-10"
+        anc = anc_semana(n)
+
+        def item(mu, suspeitas=None):
+            res = self.plano({"VK7": {n: row(1500, mu)}}, hoje, 4, anc, suspeitas=suspeitas)
+            return self.por(res).get(("VK7", n)), res
+        sem_lote, _ = item("3/7")
+        com_lote, res = item("4/7", {"VK7": {n: 1}})      # 4 vendidas, 1 de lote: sobe como 3 de 7
+        so_bruta, _ = item("4/7")
+        self.assertLess(sem_lote["min_price"], so_bruta["min_price"])
+        self.assertEqual(com_lote["min_price"], sem_lote["min_price"])
+        self.assertEqual(com_lote["pace"]["vendidas"], 3)                # o ledger guarda a conta sem o lote
+        self.assertIn("lote suspeito", com_lote["motivo"])
+        self.assertEqual(self.linha(res, "VK7", n)["lote_suspeito"], 1)
+        # com 2 de lote, 2 de 7 a D3 fica atrás da curva: segura (decisão 5)
+        com2, res = item("4/7", {"VK7": {n: 2}})
+        self.assertIsNone(com2)
+
+    def test_descida_e_protecao_seguem_as_brutas(self):
+        hoje, n = date(2026, 12, 7), "2026-12-10"
+        anc = anc_semana(n)
+        bruta = self.plano({"VK7": {n: row(2600, "4/7")}}, hoje, 4, anc)
+        lote = self.plano({"VK7": {n: row(2600, "4/7")}}, hoje, 4, anc, suspeitas={"VK7": {n: 3}})
+        self.assertEqual(self.por(bruta)[("VK7", n)]["pace"]["direcao"], "desce")
+        self.assertEqual(bruta["itens"], lote["itens"])                   # a descida não conta o lote como não vendido
+        # noite cheia com lote: segue esgotada (proteção pelas vendidas brutas)
+        res = self.plano({"VK7": {n: row(1000, "7/7")}}, hoje, 4, anc, suspeitas={"VK7": {n: 2}},
+                         regras={"VK7": {n: {"date": n, "min_price": "-30", "min_price_type": "percent_base"}}})
+        self.assertTrue(self.por(res)[("VK7", n)]["protecao"])
+        # sem arquivo (None), vazio ou com outra noite: o mesmo plano de hoje
+        cals = {"VK7": {n: row(1500, "4/7")}}
+        a = self.plano(cals, hoje, 4, anc)["itens"]
+        self.assertEqual(a, self.plano(cals, hoje, 4, anc, suspeitas={})["itens"])
+        self.assertEqual(a, self.plano(cals, hoje, 4, anc, suspeitas={"VK7": {"2026-12-11": 3}})["itens"])
+
+    def test_cadencia_por_venda_sem_o_lote(self):
+        """Reserva de lote não libera mais um passo para cima no mesmo dia (cadência por venda)."""
+        hoje, n = date(2026, 12, 7), "2026-12-10"
+        anc = anc_semana(n)
+        agora = dt.datetime(2026, 12, 7, 15, 0, tzinfo=dt.timezone.utc)
+        self.passos = {"passos": [{"quarto": "VK7", "noite": n, "de": 1450, "para": 1500, "direcao": "sobe",
+                                   "status": "ritmo", "vendidas": 3, "base": "quarto", "total": 7,
+                                   "gravado_em": "2026-12-07T11:00:00+00:00", "chegou_ao_canal": False}]}
+        livre = self.plano({"VK7": {n: row(1500, "4/7")}}, hoje, 4, anc, agora=agora)
+        self.assertIn(("VK7", n), self.por(livre))                       # venda nova de verdade: libera o passo
+        lote = self.plano({"VK7": {n: row(1500, "4/7")}}, hoje, 4, anc, agora=agora, suspeitas={"VK7": {n: 1}})
+        self.assertNotIn(("VK7", n), self.por(lote))
+        self.assertIn("ainda não chegou ao canal", self.linha(lote, "VK7", n)["cadencia"])
+
+    def test_regra_dos_80_sem_o_lote(self):
+        n = "2026-12-10"
+        hoje = date(2026, 12, 7)
+        cals = {"VK7": {n: row(1500, "6/7")}, "VK2": {n: row(1500, "2/2")}, "Balcony": {n: row(1300, "0/6")}}
+        res = self.plano(cals, hoje, 4, anc_semana(n), ordens=PLANO)
+        self.assertIn("regra dos 80%", self.por(res)[("Balcony", n)]["motivo"])       # 8 de 9: mercado
+        res = self.plano(cals, hoje, 4, anc_semana(n), ordens=PLANO, suspeitas={"VK7": {n: 1}})
+        b = self.por(res).get(("Balcony", n))
+        self.assertTrue(b is None or "regra dos 80%" not in b["motivo"], b)            # 7 de 9 sem o lote: Regra G
+        self.assertEqual(pace.ocupacao_pousada(self.cfg, cals, n, {"VK7": {n: 1}})["Villa"], [7, 9])
+
+    def test_plano_do_dono_degraus_sem_lote_descida_com_as_brutas(self):
+        n = "2027-01-16"  # sábado: plano do dono (fim de semana), régua sem o teto nos degraus
+        d = date.fromisoformat(n)
+        with PD.com_ordens(PLANO):
+            def pn(mu, k, suspeitas=None):
+                cals = {"VK7": {n: row(2000, mu)}}
+                return pace.plano_da_noite(self.cfg, cals, d, k, PLANO, set(), suspeitas)["VK7"]
+            # degraus de +7% pelas vendidas sem lote: 6 de 7 com 2 de lote sobe como 4 de 7
+            lote = pn("6/7", 20, {"VK7": {n: 2}})
+            self.assertEqual(lote["degraus"], pn("4/7", 20)["degraus"])
+            self.assertAlmostEqual(lote["enviado"], pn("4/7", 20)["enviado"], delta=0.01)
+            self.assertLess(lote["enviado"], pn("6/7", 20)["enviado"])
+            self.assertEqual((lote["vendidas"], lote["vendidas_liq"]), (6, 4))
+            self.assertTrue(any("lote suspeito" in x for x in lote["partes"]))
+            # descida de 10% a D5 pelas brutas: 5 de 7 (71%) não desce, mesmo com 2 de lote (3 de 7 = 43%)
+            self.assertTrue(pn("3/7", 5)["desceu"])
+            self.assertFalse(pn("5/7", 5)["desceu"])
+            com = pn("5/7", 5, {"VK7": {n: 2}})
+            self.assertFalse(com["desceu"])
+            self.assertEqual(com["degraus"], pn("3/7", 5)["degraus"])      # e os degraus seguem a conta sem lote
+            self.assertAlmostEqual(com["enviado"], pn("3/7", 20)["enviado"], delta=0.01)
+
+
+if __name__ == "__main__":
+    unittest.main()

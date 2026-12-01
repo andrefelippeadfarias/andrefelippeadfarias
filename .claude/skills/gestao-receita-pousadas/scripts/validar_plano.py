@@ -363,6 +363,7 @@ class Validador:
         self.par = cfg["parametros"]
         self.pisos: set = set()             # (curto, data) cujo valor em "finais" é piso de percentual
         self.ordem_item: dict = {}          # (curto, data) -> ordem_id do item com excecao 'dono' válida
+        self.item_data: dict = {}           # (curto, data) -> item de data do plano (Regra G com trava, decisão 15a)
         # revisão de 16/11 (3ª verificação): valor enviado do item (base × (1 + pct/100), sem arredondar) para as travas da
         # ordem que olham a noite inteira (coerência do Recanto, piso da Balcony contra a suíte com banheira)
         self.enviados: dict = {}            # (curto, data) -> enviado do piso em percent_base
@@ -446,6 +447,8 @@ class Validador:
             if not it.get("motivo"):
                 self.erro(i, it, "falta o motivo (vai para o registro)")
             if tipo == "data":
+                if it.get("data"):
+                    self.item_data[(q["curto"], str(it["data"])[:10])] = it
                 self.validar_data(i, it, q, finais)
             elif tipo == "apagar":
                 self.validar_apagar(i, it, q)
@@ -1517,7 +1520,9 @@ class Validador:
         """Regra G (dono, 07/10): a Balcony (sem banheira) fica cerca de 10% (`regra_g_desconto`) abaixo da
         suíte com banheira mais barata e livre da Villa. ERRO se ficar acima dessa suíte ou mais de 5 pontos
         abaixo do alvo (fora do feriado); aviso acima dos 90% (também no feriado, revisão de 31/10). Com percentual,
-        compara o piso; contra suíte fora do plano, vira aviso."""
+        compara o piso; contra suíte fora do plano, vira aviso. Regra G com trava (decisão 15a do dono, 30/11): a
+        Balcony abaixo da faixa em D0, com `regra_g_trava` no item ou sem item dela e da referência é aviso
+        (trava_regra_g), salvo item que desce abaixo do preço de antes."""
         desc = self.par.get("regra_g_desconto", 0.10)
         datas = {d for (k, d) in finais if k in ("Balcony", "VK7", "VK2")}
         for d in sorted(datas):
@@ -1566,6 +1571,13 @@ class Validador:
                 self.avisos.append(f"aviso Regra G {d}: Balcony {balc:.0f} abaixo do alvo {alvo:.0f} pela ordem "
                                    f"{libera_g[0]} (libera regra_g)")
                 continue
+            trava = self.trava_regra_g(d, ("Balcony", d) in finais, do_plano) if balc < alvo * 0.95 else None
+            if trava:
+                # decisão 15(a) do dono (30/11, ordem dono-2026-11-30-aplique-tudo): a trava de subida da Regra G deixa a
+                # Balcony abaixo da faixa por algumas rodadas; descer abaixo do que estava continua ERRO (trava_regra_g)
+                self.avisos.append(f"aviso Regra G {d}: Balcony {balc:.0f} abaixo do alvo {alvo:.0f} pela trava da Regra G "
+                                   f"(decisão 15a, dono-2026-11-30-aplique-tudo): {trava}")
+                continue
             msg = None
             if balc < alvo * 0.95:
                 msg = (f"Regra G {d}: Balcony {balc:.0f} mais de 5% abaixo do alvo {alvo:.0f} "
@@ -1576,6 +1588,29 @@ class Validador:
                 else:
                     self.erros.append(f"ERRO {msg}")
 
+
+    def trava_regra_g(self, d: str, balcony_no_plano: bool, ref_no_plano: bool) -> str | None:
+        """Decisão 15(a) do dono (30/11, ordem dono-2026-11-30-aplique-tudo; pace.coerencia): a Regra G sobe a Balcony
+        com trava. Por que a Balcony abaixo da faixa (mais de 5% abaixo do alvo) é aviso, não ERRO, ou None:
+          - D0 (a Balcony nunca sobe em D0), se o item dela, quando houver, não desce abaixo do preço de antes;
+          - item da Balcony com `regra_g_trava` (um passo por rodada, ou a suíte livre está no preço de proteção e não
+            ancora) que não desce abaixo do preço de antes;
+          - o plano não mexe na Balcony nem na suíte de referência (a relação entre as duas é a de hoje: a suíte em
+            proteção, que não ancora, fica sem item; a varredura da Regra G do pace decide a Balcony)."""
+        it = self.item_data.get(("Balcony", d))
+        folga = 0.01 * float(self.cfg["por_curto"]["Balcony"]["base"]) + 1
+
+        def nao_desce():
+            if it is None or it.get("min_price") in (None, "") or it.get("preco_antes") in (None, ""):
+                return it is None
+            return float(it["min_price"]) >= float(it["preco_antes"]) - folga
+        if d == self.hoje.isoformat() and nao_desce():
+            return "em D0 a Balcony nunca sobe"
+        if it is not None and it.get("regra_g_trava") and nao_desce():
+            return str(it["regra_g_trava"])
+        if not balcony_no_plano and not ref_no_plano:
+            return "o plano não mexe na Balcony nem na suíte com banheira de referência"
+        return None
 
     def vendidas_banheira_villa(self, d: str) -> tuple[int, int] | None:
         """(vendidas, unidades) das suítes com banheira da Villa na noite, pelo calendário de --precos; None sem os dois

@@ -31,12 +31,19 @@ Como decide, noite a noite (D = dias até a noite):
     Balcony na Regra G (a 90% da King Spa livre mais barata nas noites em que ela vem do plano), salvo com 80% ou mais das
     suítes com banheira da Villa vendidas (mercado do quarto sem banheira). Sem a ordem no arquivo de ordens, nada disso
     vale: nem o ramo do plano, nem o piso de fim de semana da R2, nem a faixa e o 15% da Afrodite (plano_dono.ativo).
+ 9. "Aplique tudo" do dono de 30/11 (ordem dono-2026-11-30-aplique-tudo): (decisão 5) noite atrás ou muito atrás da curva
+    não sobe pelo motor (segura; desce pelas regras de sempre; pisos duros e coerência obrigatória seguem); (decisão
+    15a) Regra G com trava: em D0 a Balcony nunca sobe, nas outras noites sobe no máximo um passo (pmax) por rodada, e a
+    suíte com banheira no preço de proteção da esgotada não serve de âncora; (decisão 17) noite reaberta por cancelamento
+    de D0 a D2 com o preço de proteção desce à reta da escada pela ocupação de agora; (C4) reserva de lote suspeito
+    (dados/reservas_suspeitas.json) não conta como venda para subir preço nem para a regra dos 80% da Balcony.
 Modo sombra (parametros.motor.modo = "sombra" ou --sombra): calcula e relata, não grava passos nem é para gravar no PriceLabs.
 
 Uso:
   python3 pace.py plano --hoje AAAA-MM-DD Q7=<rec> Double=<rec> ... [--ancora dados/ancora_mercado.json]
       [--ordens dados/ordens_dono.json] [--passos dados/passos.json] [--bloqueios bloqueios.json] [--dias 60]
       [--saida plano.json] [--md relatorio.md] [--sombra] [--noites Q7=2026-11-10..2026-11-11 ...] [--sem-registro]
+      [--suspeitas dados/reservas_suspeitas.json]
       (fora da sombra o plano grava no ledger os passos que traz: grave no PriceLabs o plano inteiro; para gravar só
       parte, use --sem-registro e depois `registrar`; na rotina leve, --noites limita os passos às noites com venda nova)
   python3 pace.py registrar --plano <itens gravados.json> [--agora AAAA-MM-DDTHH:MMZ]
@@ -68,7 +75,16 @@ from ordens import (ARQ_ORDENS, alvo_da_ordem, carregar_ordens, cobre, congelada
 import plano_dono as PD  # noqa: E402
 
 ARQ_PASSOS = PASTA_SKILL / "dados" / "passos.json"
+ARQ_SUSPEITAS = PASTA_SKILL / "dados" / "reservas_suspeitas.json"
 STATUS = ("frente", "ritmo", "atras", "muito_atras")
+# "Aplique tudo" do dono (30/11): decisões 5, 15(a) e 17 e o C4 citam esta ordem
+ORDEM_APLIQUE_TUDO = "dono-2026-11-30-aplique-tudo"
+# decisão 5: a escada só sobe noite no ritmo ou à frente da curva; nestes status o motor segura
+STATUS_SEM_SUBIDA = ("atras", "muito_atras")
+# decisão 17: noite reaberta por cancelamento de D0 a DIAS_REABERTA desce do preço de proteção à reta da escada
+DIAS_REABERTA = 2
+# início do motivo da proteção da noite esgotada (protecao_esgotada): é o `reason` da regra por data gravada
+MOTIVO_PROTECAO = "Proteção da noite esgotada"
 
 
 # ---------- parâmetros
@@ -330,14 +346,17 @@ def relativos_recanto(cfg: dict, cals: dict, out: dict, d: date, valor, vende) -
         x["limites"] = (env - tol(cfg, "Afrodite"), None)
 
 
-def plano_da_noite(cfg: dict, cals: dict, d: date, k: int, ordens: dict, bloqueios: set | None = None) -> dict:
+def plano_da_noite(cfg: dict, cals: dict, d: date, k: int, ordens: dict, bloqueios: set | None = None,
+                   suspeitas: dict | None = None) -> dict:
     """Preço do plano do dono para as suítes com banheira que ele governa na noite (fim de semana, feriado; festas só no
     Recanto), calculado de uma vez para a noite inteira: {curto: {enviado, publico, abertura, degraus, desceu, vendidas,
     total, piso_duro, motivo, limites}}; {"_sem_regua": True} quando a noite do período não tem régua (fica com o motor
     de hoje). Vendidas por suíte (como o motor: vendidas_total do calendário). Suíte esgotada também recebe o preço (é o
     da unidade que um cancelamento reabrir). Suíte com mudança manual, preço por data ou bloqueada fica fora (R5), e o
     preço dela no calendário é a referência da Panorâmica II e da Afrodite (revisão de 10/11). Panorâmica II e Afrodite:
-    relativos_recanto (o motor refaz com o preço que a Moinhos e a Panorâmica I de fato ficam)."""
+    relativos_recanto (o motor refaz com o preço que a Moinhos e a Panorâmica I de fato ficam).
+    C4 (ordem dono-2026-11-30-aplique-tudo), com `suspeitas`: os degraus de +7% contam as vendidas sem o lote suspeito
+    (`vendidas_liq`); a descida de 10% de D7 a D0 segue as vendidas brutas (a venda de lote não derruba o preço)."""
     n = d.isoformat()
     if not PD.vale(n):
         return {}
@@ -356,13 +375,33 @@ def plano_da_noite(cfg: dict, cals: dict, d: date, k: int, ordens: dict, bloquei
             return None
         return vendidas_total(r, int(cfg["por_curto"][q]["unidades"]))
 
+    def liq(q):
+        """Vendidas sem o lote suspeito (C4)."""
+        v, _ = vend(q)
+        return max(0, v - lote_da_noite(suspeitas, q, n))
+
+    def preco_pp(q, v, t, kk, **kw):
+        """PD.preco_publico com o C4: degraus de +7% pelas vendidas sem lote, descida de 10% pelas brutas."""
+        vl = max(0, v - lote_da_noite(suspeitas, q, n))
+        pp = PD.preco_publico(q, rn, tipo, vl, t, kk, **kw)
+        if pp is None or vl == v:
+            return pp
+        pb = PD.preco_publico(q, rn, tipo, v, t, kk, **kw) or {}
+        if pp.get("desceu") and not pb.get("desceu"):
+            # com as brutas a noite já passou de 60% vendido: a reserva de lote não tira a noite da descida (C4)
+            pp = dict(pp, publico=pp["publico"] / (1 - PD.DESCIDA), desceu=False)
+        return pp
+
     def montar(q, pp, extra=""):
         v, t = vend(q)
+        vl = liq(q)
         env = PD.enviado(q, rn, pp["publico"], tipo)
         piso, origem = piso_duro_do_plano(cfg, q, d)
         env_f = max(env, piso)
         pp = dict(pp, publico=env_f * PD.fator(rn, q))  # o público que o preço final dá (com os pisos)
         partes = [f"abertura R$ {pp['abertura']:.0f} público" if pp.get("abertura") else None, f"{v}/{t} vendidas"]
+        if vl < v:
+            partes.append(f"{v - vl} de lote suspeito fora da escada (C4)")
         if pp.get("degraus"):
             partes.append(f"{pp['degraus']} degrau(s) de +7%")
         if pp.get("desceu"):
@@ -370,8 +409,9 @@ def plano_da_noite(cfg: dict, cals: dict, d: date, k: int, ordens: dict, bloquei
         if extra:
             partes.append(extra)
         return {"enviado": env_f, "publico": pp["publico"], "abertura": pp.get("abertura"), "degraus": pp.get("degraus", 0),
-                "desceu": bool(pp.get("desceu")), "vendidas": v, "total": t, "piso_duro": piso, "origem_piso": origem,
-                "fator": PD.fator(rn, q), "tipo": tipo, "partes": [x for x in partes if x], "limites": None}
+                "desceu": bool(pp.get("desceu")), "vendidas": v, "vendidas_liq": vl, "total": t, "piso_duro": piso,
+                "origem_piso": origem, "fator": PD.fator(rn, q), "tipo": tipo, "partes": [x for x in partes if x],
+                "limites": None}
 
     for q in ("Q7", "Double", "Q2", "VK7", "VK2"):
         o = ordem_do_plano(ordens, q, d) if PD.governa(q, tipo) and vend(q) is not None else None
@@ -382,14 +422,13 @@ def plano_da_noite(cfg: dict, cals: dict, d: date, k: int, ordens: dict, bloquei
         # (13-14/11, decisão 1: "preços de abertura já em 13 e 14/11", tabela aprovada sem a descida) fica na abertura
         # e na escada; as demais descem de D7 a D0 com menos de 60% vendido
         marco = d - dt.timedelta(days=PD.DESCIDA_DIAS) >= data(str(o.get("data") or PD.DE))
-        pp = PD.preco_publico(q, rn, tipo, v, t, k if marco else PD.DESCIDA_DIAS + 1)
+        pp = preco_pp(q, v, t, k if marco else PD.DESCIDA_DIAS + 1)
         if pp is not None:
             out[q] = montar(q, pp)
     if PD.governa("Afrodite", tipo) and vend("Afrodite") is not None and ordem_do_plano(ordens, "Afrodite", d) \
             and not plano_fixa(cfg, ordens, "Afrodite", d, bloqueios):
         v, t = vend("Afrodite")
-        pp = PD.preco_publico("Afrodite", rn, tipo, v, t, k,
-                              publico_double=out["Double"]["publico"] if "Double" in out else None)
+        pp = preco_pp("Afrodite", v, t, k, publico_double=out["Double"]["publico"] if "Double" in out else None)
         if pp is not None:
             out["Afrodite"] = montar("Afrodite", dict(pp, degraus=0, desceu=False), "15% acima da Panorâmica I")
     relativos_recanto(cfg, cals, out, d, *referencias_recanto(cfg, cals, out, d, ordens, bloqueios))
@@ -572,14 +611,45 @@ def envios_da_coleta(cfg: dict, coleta: dict, fora: list | None = None) -> dict:
     return out
 
 
+# ---------- reservas de lote suspeito (C4, ordem dono-2026-11-30-aplique-tudo)
+def carregar_suspeitas(caminho=None) -> dict:
+    """{curto: {noite: unidades}} das reservas de lote suspeito (dados/reservas_suspeitas.json, chave `noites`; critério
+    no `_doc` do arquivo: 3 ou mais reservas do mesmo canal criadas no mesmo minuto, ou comissão 0 em reserva da Booking).
+    Arquivo opcional: sem ele, {} (o motor conta as vendidas como antes). Valor que não é inteiro positivo fica de fora."""
+    p = Path(caminho or ARQ_SUSPEITAS)
+    if not p.exists():
+        return {}
+    d = ler_json(p)
+    out: dict = {}
+    for curto, noites in ((d.get("noites") if isinstance(d, dict) else None) or {}).items():
+        for noite, n in (noites if isinstance(noites, dict) else {}).items():
+            try:
+                n = int(n)
+            except (TypeError, ValueError):
+                continue
+            if n > 0:
+                out.setdefault(str(curto), {})[str(noite)[:10]] = n
+    return out
+
+
+def lote_da_noite(suspeitas: dict | None, curto: str, noite: str) -> int:
+    """Unidades de lote suspeito do quarto na noite (0 sem arquivo ou sem a noite). Saem das vendidas das decisões de
+    SUBIDA (escada, degrau, cadência, regra dos 80% da Balcony); a proteção da esgotada e as descidas seguem as brutas."""
+    return int(((suspeitas or {}).get(curto) or {}).get(noite) or 0)
+
+
 # ---------- o plano
-def ocupacao_pousada(cfg: dict, cals: dict, noite: str) -> dict:
+def ocupacao_pousada(cfg: dict, cals: dict, noite: str, suspeitas: dict | None = None) -> dict:
+    """{pousada: [vendidas, unidades]} das suítes com banheira na noite. Com `suspeitas` (C4), sem as unidades de lote
+    suspeito: a conta das decisões de subida e da regra dos 80% da Balcony."""
     out = defaultdict(lambda: [0, 0])
     for curto, cal in cals.items():
         q = cfg["por_curto"][curto]
         r = cal.get(noite)
         if r and q.get("banheira"):
             v, t = vendidas_total(r, q["unidades"])
+            if suspeitas:
+                v = max(0, v - lote_da_noite(suspeitas, curto, noite))
             out[q["pousada"]][0] += min(v, t)
             out[q["pousada"]][1] += t
     return out
@@ -731,6 +801,15 @@ def sem_alvo(ordens: dict) -> dict:
     return {k: o for k, o in ordens.items() if o.get("tipo") != "alvo_por_data"}
 
 
+def em_protecao(regra: dict | None = None, item: dict | None = None) -> bool:
+    """O preço da noite vem da proteção da noite esgotada (protecao_esgotada: piso no p90, teto livre)? Pelo item do
+    plano, quando há um (`protecao`, ou o motivo da proteção), senão pela regra por data vigente (`reason` gravado
+    com o motivo do item). Decisões 15(a) e 17 do dono (ordem dono-2026-11-30-aplique-tudo)."""
+    if item is not None:
+        return bool(item.get("protecao")) or MOTIVO_PROTECAO in str(item.get("motivo") or "")
+    return MOTIVO_PROTECAO in str((regra or {}).get("reason") or "")
+
+
 def protecao_esgotada(cfg: dict, p: dict, anc: dict, origem: str, curto: str, d: date, r: dict, v: int, u: int,
                       regra: dict | None = None, piso_extra: float | None = None,
                       teto_regra: float | None = None) -> dict | None:
@@ -779,7 +858,7 @@ def protecao_esgotada(cfg: dict, p: dict, anc: dict, origem: str, curto: str, d:
         fonte = f"piso vigente R$ {atual_min:.0f} mantido (a proteção só sobe o piso; {fonte})"
     it = {"tipo": "data", "quarto": curto, "data": d.isoformat(), "min_price": novo_min, "max_price": mx_noite,
             "preco_antes": atual, "protecao": True,
-            "motivo": (f"Proteção da noite esgotada ({v}/{u}; Regra J desligada pelo dono em 31/10): {fonte}; teto livre")}
+            "motivo": (f"{MOTIVO_PROTECAO} ({v}/{u}; Regra J desligada pelo dono em 31/10): {fonte}; teto livre")}
     if teto_regra:
         it["max_price"] = math.floor(max(teto, it["min_price"]))
         it["motivo"] = it["motivo"].replace("teto livre", f"teto da faixa do dono R$ {it['max_price']}")
@@ -816,8 +895,10 @@ def sem_efeito(cfg: dict, itens: list[dict], cals: dict, regras: dict, apagar: s
 
 def plano(cfg: dict, ancora: dict, cals: dict, hoje: date, ordens: dict, passos: dict, bloqueios: set | None = None,
           dias: int = 60, agora: dt.datetime | None = None, regra_j_ativa: bool = True,
-          regras: dict | None = None, noites_filtro: set | None = None) -> dict:
+          regras: dict | None = None, noites_filtro: set | None = None, suspeitas: dict | None = None) -> dict:
     """Itens de preço (formato do validar_plano.py) e o diagnóstico por noite para o relatório.
+    `suspeitas`: {curto: {data: unidades}} de reserva de lote suspeito (carregar_suspeitas; C4 da ordem
+    dono-2026-11-30-aplique-tudo): fora da conta das vendidas que SOBEM o preço; None = conta como antes.
     `regras`: {curto: {data: override vigente}} (get_listing_date_overrides), usado pela proteção da noite esgotada.
     `noites_filtro`: {(quarto, data)} da rotina leve (noites com reserva nova ou cancelamento): só elas recebem passo de
     pace e proteção; os outros quartos e noites seguem nos calendários para a coerência (revisão 01/11: passo que não
@@ -827,14 +908,15 @@ def plano(cfg: dict, ancora: dict, cals: dict, hoje: date, ordens: dict, passos:
     dono só vale com a ordem dele nelas)."""
     with PD.com_ordens(ordens):
         return _plano(cfg, ancora, cals, hoje, ordens, passos, bloqueios, dias, agora, regra_j_ativa, regras,
-                      noites_filtro)
+                      noites_filtro, suspeitas)
 
 
 def _plano(cfg: dict, ancora: dict, cals: dict, hoje: date, ordens: dict, passos: dict, bloqueios: set | None,
            dias: int, agora: dt.datetime | None, regra_j_ativa: bool, regras: dict | None,
-           noites_filtro: set | None) -> dict:
+           noites_filtro: set | None, suspeitas: dict | None = None) -> dict:
     p = par_pace(cfg)
     regras = regras or {}
+    suspeitas = suspeitas or {}
     cals = preco_no_vigente(cfg, cals, regras)
     agora = agora or dt.datetime.now(dt.timezone.utc)
     bloqueios = bloqueios or set()
@@ -842,14 +924,16 @@ def _plano(cfg: dict, ancora: dict, cals: dict, hoje: date, ordens: dict, passos
     finais: dict = {}
     plano_finais: dict = {}   # (quarto, noite) -> valor efetivo do plano do dono (também sem item: coerência)
     plano_sem_regua: list = []
+    travas_g: list = []       # Regra G com trava (decisão 15a): noites em que a Balcony não subiu tudo (relatório)
     for k in range(0, dias + 1):
         d = hoje + dt.timedelta(days=k)
         noite = d.isoformat()
         tipo = tipo_noite(cfg, d)
         anc, origem = ancora_da_noite(ancora, cfg, d)
         ocup_p = ocupacao_pousada(cfg, cals, noite)
+        ocup_p_liq = ocupacao_pousada(cfg, cals, noite, suspeitas) if suspeitas else ocup_p  # C4: sem o lote
         # plano do dono de 09/11: a noite inteira de uma vez (a Panorâmica II e a Afrodite dependem das outras)
-        plano_n = plano_da_noite(cfg, cals, d, k, ordens, bloqueios)
+        plano_n = plano_da_noite(cfg, cals, d, k, ordens, bloqueios, suspeitas)
         if plano_n.pop("_sem_regua", False):
             plano_sem_regua.append(noite)
         for curto in ("Q7", "Double", "Q2", "Afrodite", "VK7", "VK2", "Balcony"):
@@ -928,141 +1012,193 @@ def _plano(cfg: dict, ancora: dict, cals: dict, hoje: date, ordens: dict, passos
                 continue
             # suítes de 1-2 unidades: ocupação das suítes com banheira da pousada (0/50/100% enganam)
             vv, tt = (v, u)
-            if u <= 2 and ocup_p[q["pousada"]][1]:
+            pela_pousada = u <= 2 and bool(ocup_p[q["pousada"]][1])
+            if pela_pousada:
                 vv, tt = ocup_p[q["pousada"]]
-            st, vend_pct, esp = status_da_noite(cfg, tipo, k, vv, tt)
+            # C4 (ordem dono-2026-11-30-aplique-tudo): reserva de lote suspeito (dados/reservas_suspeitas.json) não conta
+            # como venda para SUBIR o preço (escada, degrau, cadência); descida e proteção da esgotada seguem as brutas
+            v_liq = max(0, v - lote_da_noite(suspeitas, curto, noite))
+            vv_liq = ocup_p_liq[q["pousada"]][0] if pela_pousada else v_liq
             fp = fator_publico(cfg, q["pousada"])
-            pct = percentil_alvo(cfg, q["pousada"], st, k)
-            ao = alvo_da_ordem(ordens, curto, d)
             esc = p["escada_vendas"]
-            oc = (vv / tt) if tt else 0.0
             esc_on = bool(esc.get("ativa"))
-            escada_ordem = esc_on and bool(ao) and bool(ao.get("escada_vendas"))
-            if escada_ordem:
-                # dono 01/11 ("aumentando o valor gradualmente ... as reservas forem entrando"): a noite fica na ordem e
-                # sobe uma reta por reserva, da base do mercado (p50, piso da ordem) ao p90 e ao piso padrão do dono
-                usa_ordem = True
-                oc_esc = oc
-                vb = vendidas_base_escada(ordens, curto, d)
-                if vb and tt:
-                    # régua nova (dono 02/11): a escada parte da base do mercado e sobe só com as reservas que entraram
-                    # depois da troca; as vendidas de antes já estavam no preço (cancelamento abaixo da base: fica no p50)
-                    oc_esc = max(0, vv - vb[0]) / max(1, tt - vb[0])
-                pct = percentil_com_vendas(float(ao.get("percentil", 50)), oc_esc, float(esc.get("p_topo", 90)))
-            else:
-                # ordem do dono (01/11, base do mercado): vale para a noite fraca do quarto. Fica com o motor a noite que
-                # vende bem: `ocupacao_max` (70%) ou mais vendido, ou à frente da curva com `frente_ocupacao` (50%) ou mais
-                usa_ordem = bool(ao) and noite_fraca(ao, st, v, u)
-                if usa_ordem:
-                    pct = float(ao.get("percentil", 50))  # a base do mercado (p50), nem acima nem abaixo
-                elif esc.get("ativa"):
-                    pct = percentil_com_vendas(pct, oc, float(esc.get("p_topo", 90)))
-            alvo_pub = valor_percentil(anc, pct)
-            alvo_env = alvo_pub / fp
             idade = (hoje - data(anc.get("busca_em", hoje.isoformat()))).days
             fraco = int(anc.get("n") or 0) < p["min_n"] or idade > p["idade_max_dias"]
-            if st == "frente" and not usa_ordem:
-                alvo_env = max(alvo_env, atual)  # noite vendendo à frente da curva nunca desce: segura ou sobe (RevPAR)
-            novo = passo(cfg, atual, alvo_env, k, fraco)
-            if usa_ordem and ao.get("passo_livre") and alvo_env < atual and not escada_ordem:
-                novo = alvo_env  # ordem do dono (01/11): direto à base do mercado, sem o limite de passo diário
-            # noite que vende bem fica com os pisos padrão (ou piso_por_data): o piso da base do mercado é só da noite fraca
-            piso, origem_piso, ordem_piso = piso_com_ordem(cfg, curto, d, ordens if usa_ordem or not ao else sem_alvo(ordens))
-            # plano do dono de 09/11 (decisão 5): dia de semana de D7 a D0, o piso desce à mediana do mercado com hidro
-            # (mesmo abaixo do mínimo do anúncio; nunca abaixo do limite de segurança). Só o piso muda: a ordem F2, a
-            # escada de 01/11 e "a noite que vende bem não desce" seguem como estão
-            r3 = piso_semana_mercado(cfg, curto, d, k, ordens)
-            sem_r3 = None
-            if r3 and r3[0] < piso - 0.5:
-                sem_r3 = (piso, ordem_piso)
-                piso, ordem_piso = r3[0], r3[1]
-                origem_piso = (f"piso de mercado de D7 a D0 (plano do dono 09/11): mediana com hidro = R$ {r3[0]:.0f} "
-                               f"enviados (antes R$ {sem_r3[0]:.0f})")
-            reta = None
-            if escada_ordem:
-                pa = piso_atras_da_ordem(cfg, ao, curto, d, k, vv, vb[0] if vb else None)
-                if pa is not None and pa < piso:
-                    piso, ordem_piso = pa, ordem_piso or ao
-                    origem_atras = f"gatilho de D{int(ao.get('gatilho_dias', 7))} sem venda nova (dono 03/11): p50 com hidro"
-                else:
-                    origem_atras = None
-                # topo da rampa calculado antes (revisão de 04/11): o degrau já alcançado é medido contra a reta de cada
-                # degrau (o preço fica na reta, acima do degrau, quando entra venda depois da ordem)
-                piso_pad = max(piso_com_ordem(cfg, curto, d, sem_alvo(ordens))[0], pisos_enviados(cfg, curto, d)[0],
-                               float((ao.get("topo_enviados") or {}).get(curto) or 0))
-                dga = degrau_atras_da_ordem(cfg, ao, curto, d, k, vend_pct, esp, atual,
-                                            reta=lambda x: max(alvo_env, piso_com_vendas(x, piso_pad, oc_esc)))
-                degrau_on = False
-                if dga is not None and dga[0] < piso:
-                    piso, ordem_piso = dga[0], ordem_piso or ao
-                    degrau_on = True
-                    origem_atras = (f"descida gradual (dono 04/11): D{k}, {vend_pct:.0f}% vendido contra {esp:.0f}% esperado, "
-                                    f"{dga[1]}º degrau abaixo da faixa")
-                else:
-                    lim_v = limite_volta_degrau(cfg, ao, curto, d, k, atual, piso)
-                    if lim_v is not None:
-                        # revisão de 04/11: a noite que volta à curva depois de descer sobe aos poucos (pmax da
-                        # antecedência), não de uma vez à faixa (D3: R$ 2.800 -> 4.000 seria +43%)
-                        piso = lim_v
-                        origem_atras = f"volta à faixa depois da descida gradual: até +{pmax(cfg, k):.0f}% por vez (D{k})"
-                # topo da rampa (dono 01/11; revisão 01/11): o piso padrão do dono (R$ 500/850 no Genius 3), mesmo quando
-                # uma ordem piso_por_data da semana o suspende (senão piso = topo e a escada fica plana: King Spa 7 05/11),
-                # ou o `topo_enviados` da ordem (festas da Villa: do alvo de hoje ao preço de antes, pelas vendas)
-                # revisão de 03/11: a reta usa a mesma ocupação da escada (oc_esc: só as reservas depois de
-                # `vendidas_base`); com a ocupação inteira, a noite que entrava numa ordem nova com vendas antigas subia
-                # um passo por dia até a reta sem nenhuma venda nova (Panorâmica I 13-14/11: R$ 2.708 -> 2.979 -> 3.340)
-                reta = max(alvo_env, piso_com_vendas(piso, piso_pad, oc_esc))
-                if reta >= atual:
-                    # sobe aos poucos: no máximo o limite de passo da antecedência (pmax) por vez; cada reserva nova
-                    # libera mais um passo no mesmo dia (cadência por venda)
-                    novo = min(reta, atual * (1 + pmax(cfg, k) / 100.0))
-                elif noite_fraca(ao, st, vv, tt) or degrau_on:
-                    # revisão de 04/11: na suíte de 1-2 unidades, a ocupação da pousada (a mesma do status); com a do
-                    # quarto (0/1) a Afrodite era sempre "fraca" e caía com o Recanto à frente da curva
-                    # cancelamento, noite fraca ou descida gradual do feriado (dono 04/11: "baixar gradualmente caso a
-                    # lotação esteja abaixo da expectativa", mesmo com 70% ou mais vendido): direto à reta
-                    novo = reta
-                else:
-                    novo = atual  # a noite que já vende bem nunca desce para a reta
-                origem_piso = (f"escada de vendas da ordem {ao['id']} ({vv}/{tt} vendidas; reta R$ {reta:.0f}, piso "
-                               f"padrão R$ {piso_pad:.0f})" + (f"; {origem_atras}" if origem_atras else ""))
-            # âncora boa para reposicionar: busca própria forte, ou a régua comparável do tipo de noite no MESMO mês (a
-            # média do mês não traz contagem de hotéis e por isso conta como "fraca" no passo; o mês vizinho não serve)
-            anc_rep = (not fraco) or (bool(anc.get("comparaveis")) and "mais próximo" not in str(origem)
-                                      and idade <= p["idade_max_dias"])
-            rep = ordem_reposicao(ordens, curto, d, hoje) if anc_rep else None
-            if rep:
-                # dono 19/11 (dez-fev pela régua comparável): direto ao alvo, sem o pmax da antecedência. A escada vai à
-                # reta só para cima (a noite que vende bem nunca desce para a reta, como no passo normal); fora da
-                # escada, ao alvo do status (a noite à frente da curva já tem alvo >= atual)
+            # decisão 17 (ordem dono-2026-11-30-aplique-tudo): noite reaberta por cancelamento de D0 a D2 cujo preço
+            # vigente é o da proteção da esgotada (regra com o motivo da proteção) desce à reta da escada pela ocupação de
+            # agora, o mesmo preço que o motor daria sem a proteção (respeitando os pisos do dono); de D3 em diante, nada muda
+            reaberta = k <= DIAS_REABERTA and em_protecao(regra_n)
+
+            def decidir(v_: int, vv_: int) -> dict:
+                """O preço novo da noite com `v_` vendidas no quarto e `vv_` na base da reta (quarto ou pousada). O motor
+                chama com as vendidas brutas e, quando a noite tem lote suspeito e o preço sobe, de novo sem o lote (C4)."""
+                st, vend_pct, esp = status_da_noite(cfg, tipo, k, vv_, tt)
+                pct = percentil_alvo(cfg, q["pousada"], st, k)
+                ao = alvo_da_ordem(ordens, curto, d)
+                oc = (vv_ / tt) if tt else 0.0
+                escada_ordem = esc_on and bool(ao) and bool(ao.get("escada_vendas"))
                 if escada_ordem:
-                    if reta is not None and reta >= atual:
-                        novo = reta
+                    # dono 01/11 ("aumentando o valor gradualmente ... as reservas forem entrando"): a noite fica na ordem e
+                    # sobe uma reta por reserva, da base do mercado (p50, piso da ordem) ao p90 e ao piso padrão do dono
+                    usa_ordem = True
+                    oc_esc = oc
+                    vb = vendidas_base_escada(ordens, curto, d)
+                    if vb and tt:
+                        # régua nova (dono 02/11): a escada parte da base do mercado e sobe só com as reservas que entraram
+                        # depois da troca; as vendidas de antes já estavam no preço (cancelamento abaixo da base: fica no p50)
+                        oc_esc = max(0, vv_ - vb[0]) / max(1, tt - vb[0])
+                    pct = percentil_com_vendas(float(ao.get("percentil", 50)), oc_esc, float(esc.get("p_topo", 90)))
                 else:
-                    novo = alvo_env
-            po = (piso, ordem_piso) if ordem_piso else None
-            if sem_r3 is not None and novo >= sem_r3[0] - 0.5:
-                # o piso de mercado não decidiu a noite: o item fica com a ordem de antes (ou nenhuma)
-                po = (sem_r3[0], sem_r3[1]) if sem_r3[1] else None
-            teto_af = None
-            regra_af = False
-            if curto == "Afrodite":
-                piso_af, teto_af = regra_afrodite(cfg, cals, finais, d, hoje)
-                if piso_af > piso:  # toda noite: acima da mais cara das outras (+20%/+5%); sex/sáb também a faixa
-                    piso, regra_af = piso_af, True
-                    origem_piso = ("faixa de fim de semana da Afrodite (dono 27/10)" if teto_af
-                                   else "Afrodite acima da mais cara das outras (dono 22 e 27/10)")
-                if teto_af:
-                    novo = min(novo, max(teto_af, piso))
-            if usa_ordem and ao.get("so_desce") and novo > atual:
-                novo = atual  # ordem do dono só para baixar (01/11, Consciência Negra): nunca sobe a noite por ela
-            preso = None
-            if novo < piso:
-                novo, preso = piso, f"presa no piso ({origem_piso} = R$ {piso:.0f} enviados, público ~R$ {piso * fp:.0f}, percentil {percentil_de(piso * fp, anc):.0f})"
-            capado = novo >= teto_anuncio(cfg, curto, d) - 0.01
-            novo = min(novo, teto_anuncio(cfg, curto, d))
-            if k == 0 and novo > atual:
-                novo = atual  # hoje nunca sobe
+                    # ordem do dono (01/11, base do mercado): vale para a noite fraca do quarto. Fica com o motor a noite que
+                    # vende bem: `ocupacao_max` (70%) ou mais vendido, ou à frente da curva com `frente_ocupacao` (50%) ou mais
+                    usa_ordem = bool(ao) and noite_fraca(ao, st, v_, u)
+                    if usa_ordem:
+                        pct = float(ao.get("percentil", 50))  # a base do mercado (p50), nem acima nem abaixo
+                    elif esc.get("ativa"):
+                        pct = percentil_com_vendas(pct, oc, float(esc.get("p_topo", 90)))
+                alvo_pub = valor_percentil(anc, pct)
+                alvo_env = alvo_pub / fp
+                alvo_reta = alvo_env  # decisão 17: o alvo pela ocupação de agora, sem o "à frente nunca desce"
+                if st == "frente" and not usa_ordem and not reaberta:
+                    alvo_env = max(alvo_env, atual)  # noite vendendo à frente da curva nunca desce: segura ou sobe (RevPAR)
+                novo = passo(cfg, atual, alvo_env, k, fraco)
+                if usa_ordem and ao.get("passo_livre") and alvo_env < atual and not escada_ordem:
+                    novo = alvo_env  # ordem do dono (01/11): direto à base do mercado, sem o limite de passo diário
+                # noite que vende bem fica com os pisos padrão (ou piso_por_data): o piso da base do mercado é só da noite
+                # fraca
+                piso, origem_piso, ordem_piso = piso_com_ordem(cfg, curto, d, ordens if usa_ordem or not ao else sem_alvo(ordens))
+                # plano do dono de 09/11 (decisão 5): dia de semana de D7 a D0, o piso desce à mediana do mercado com hidro
+                # (mesmo abaixo do mínimo do anúncio; nunca abaixo do limite de segurança). Só o piso muda: a ordem F2, a
+                # escada de 01/11 e "a noite que vende bem não desce" seguem como estão
+                r3 = piso_semana_mercado(cfg, curto, d, k, ordens)
+                sem_r3 = None
+                if r3 and r3[0] < piso - 0.5:
+                    sem_r3 = (piso, ordem_piso)
+                    piso, ordem_piso = r3[0], r3[1]
+                    origem_piso = (f"piso de mercado de D7 a D0 (plano do dono 09/11): mediana com hidro = R$ {r3[0]:.0f} "
+                                   f"enviados (antes R$ {sem_r3[0]:.0f})")
+                reta = None
+                if escada_ordem:
+                    pa = piso_atras_da_ordem(cfg, ao, curto, d, k, vv_, vb[0] if vb else None)
+                    if pa is not None and pa < piso:
+                        piso, ordem_piso = pa, ordem_piso or ao
+                        origem_atras = f"gatilho de D{int(ao.get('gatilho_dias', 7))} sem venda nova (dono 03/11): p50 com hidro"
+                    else:
+                        origem_atras = None
+                    # topo da rampa calculado antes (revisão de 04/11): o degrau já alcançado é medido contra a reta de
+                    # cada degrau (o preço fica na reta, acima do degrau, quando entra venda depois da ordem)
+                    piso_pad = max(piso_com_ordem(cfg, curto, d, sem_alvo(ordens))[0], pisos_enviados(cfg, curto, d)[0],
+                                   float((ao.get("topo_enviados") or {}).get(curto) or 0))
+                    dga = degrau_atras_da_ordem(cfg, ao, curto, d, k, vend_pct, esp, atual,
+                                                reta=lambda x: max(alvo_env, piso_com_vendas(x, piso_pad, oc_esc)))
+                    degrau_on = False
+                    if dga is not None and dga[0] < piso:
+                        piso, ordem_piso = dga[0], ordem_piso or ao
+                        degrau_on = True
+                        origem_atras = (f"descida gradual (dono 04/11): D{k}, {vend_pct:.0f}% vendido contra {esp:.0f}% "
+                                        f"esperado, {dga[1]}º degrau abaixo da faixa")
+                    else:
+                        lim_v = limite_volta_degrau(cfg, ao, curto, d, k, atual, piso)
+                        if lim_v is not None:
+                            # revisão de 04/11: a noite que volta à curva depois de descer sobe aos poucos (pmax da
+                            # antecedência), não de uma vez à faixa (D3: R$ 2.800 -> 4.000 seria +43%)
+                            piso = lim_v
+                            origem_atras = f"volta à faixa depois da descida gradual: até +{pmax(cfg, k):.0f}% por vez (D{k})"
+                    # topo da rampa (dono 01/11; revisão 01/11): o piso padrão do dono (R$ 500/850 no Genius 3), mesmo
+                    # quando uma ordem piso_por_data da semana o suspende (senão piso = topo e a escada fica plana: King
+                    # Spa 7 05/11), ou o `topo_enviados` da ordem (festas da Villa: do alvo de hoje ao preço de antes, pelas
+                    # vendas). Revisão de 03/11: a reta usa a mesma ocupação da escada (oc_esc: só as reservas depois de
+                    # `vendidas_base`); com a ocupação inteira, a noite que entrava numa ordem nova com vendas antigas subia
+                    # um passo por dia até a reta sem nenhuma venda nova (Panorâmica I 13-14/11: R$ 2.708 -> 2.979 -> 3.340)
+                    reta = max(alvo_env, piso_com_vendas(piso, piso_pad, oc_esc))
+                    if reta >= atual:
+                        # sobe aos poucos: no máximo o limite de passo da antecedência (pmax) por vez; cada reserva nova
+                        # libera mais um passo no mesmo dia (cadência por venda)
+                        novo = min(reta, atual * (1 + pmax(cfg, k) / 100.0))
+                    elif noite_fraca(ao, st, vv_, tt) or degrau_on:
+                        # revisão de 04/11: na suíte de 1-2 unidades, a ocupação da pousada (a mesma do status); com a do
+                        # quarto (0/1) a Afrodite era sempre "fraca" e caía com o Recanto à frente da curva
+                        # cancelamento, noite fraca ou descida gradual do feriado (dono 04/11: "baixar gradualmente caso a
+                        # lotação esteja abaixo da expectativa", mesmo com 70% ou mais vendido): direto à reta
+                        novo = reta
+                    else:
+                        novo = atual  # a noite que já vende bem nunca desce para a reta
+                    origem_piso = (f"escada de vendas da ordem {ao['id']} ({vv_}/{tt} vendidas; reta R$ {reta:.0f}, piso "
+                                   f"padrão R$ {piso_pad:.0f})" + (f"; {origem_atras}" if origem_atras else ""))
+                # âncora boa para reposicionar: busca própria forte, ou a régua comparável do tipo de noite no MESMO mês (a
+                # média do mês não traz contagem de hotéis e por isso conta como "fraca" no passo; o mês vizinho não serve)
+                anc_rep = (not fraco) or (bool(anc.get("comparaveis")) and "mais próximo" not in str(origem)
+                                          and idade <= p["idade_max_dias"])
+                rep = ordem_reposicao(ordens, curto, d, hoje) if anc_rep else None
+                if rep:
+                    # dono 19/11 (dez-fev pela régua comparável): direto ao alvo, sem o pmax da antecedência. A escada vai
+                    # à reta só para cima (a noite que vende bem nunca desce para a reta, como no passo normal); fora da
+                    # escada, ao alvo do status (a noite à frente da curva já tem alvo >= atual)
+                    if escada_ordem:
+                        if reta is not None and reta >= atual:
+                            novo = reta
+                    else:
+                        novo = alvo_env
+                desce_reaberta = False
+                if reaberta:
+                    # decisão 17: direto à reta da escada (ou ao alvo da ocupação de agora), sem o limite de passo e sem
+                    # o "à frente nunca desce" / "a noite que vende bem não desce para a reta"; os pisos valem logo abaixo
+                    alvo_17 = reta if reta is not None else alvo_reta
+                    if alvo_17 < atual:
+                        novo, desce_reaberta = alvo_17, True
+                po = (piso, ordem_piso) if ordem_piso else None
+                if sem_r3 is not None and novo >= sem_r3[0] - 0.5:
+                    # o piso de mercado não decidiu a noite: o item fica com a ordem de antes (ou nenhuma)
+                    po = (sem_r3[0], sem_r3[1]) if sem_r3[1] else None
+                teto_af = None
+                regra_af = False
+                if curto == "Afrodite":
+                    piso_af, teto_af = regra_afrodite(cfg, cals, finais, d, hoje)
+                    if piso_af > piso:  # toda noite: acima da mais cara das outras (+20%/+5%); sex/sáb também a faixa
+                        piso, regra_af = piso_af, True
+                        origem_piso = ("faixa de fim de semana da Afrodite (dono 27/10)" if teto_af
+                                       else "Afrodite acima da mais cara das outras (dono 22 e 27/10)")
+                    if teto_af:
+                        novo = min(novo, max(teto_af, piso))
+                segurou = None
+                if st in STATUS_SEM_SUBIDA and novo > atual:
+                    # decisão 5 (ordem dono-2026-11-30-aplique-tudo): a escada só sobe noite no ritmo ou à frente da curva;
+                    # atrás ou muito atrás, o preço segura (desce pelas regras de sempre). Os pisos logo abaixo seguem
+                    # valendo: pisos do dono e de segurança e a Afrodite acima da mais cara das outras (coerência)
+                    novo = atual
+                    segurou = (f"{'muito atrás' if st == 'muito_atras' else 'atrás'} da curva: a escada não sobe "
+                               f"(decisão 5, {ORDEM_APLIQUE_TUDO})")
+                if usa_ordem and ao.get("so_desce") and novo > atual:
+                    novo = atual  # ordem do dono só para baixar (01/11, Consciência Negra): nunca sobe a noite por ela
+                preso = None
+                if novo < piso:
+                    novo, preso = piso, (f"presa no piso ({origem_piso} = R$ {piso:.0f} enviados, público ~R$ "
+                                         f"{piso * fp:.0f}, percentil {percentil_de(piso * fp, anc):.0f})")
+                capado = novo >= teto_anuncio(cfg, curto, d) - 0.01
+                novo = min(novo, teto_anuncio(cfg, curto, d))
+                if k == 0 and novo > atual:
+                    novo = atual  # hoje nunca sobe
+                if segurou and novo > atual:
+                    segurou = None  # subiu pelo piso duro (do dono, de segurança, Afrodite acima das outras), não pela escada
+                return {"st": st, "vend_pct": vend_pct, "esp": esp, "pct": pct, "ao": ao, "usa_ordem": usa_ordem,
+                        "escada_ordem": escada_ordem, "alvo_pub": alvo_pub, "alvo_env": alvo_env, "novo": novo,
+                        "piso": piso, "reta": reta, "rep": rep, "po": po, "r3": r3, "sem_r3": sem_r3, "teto_af": teto_af,
+                        "regra_af": regra_af, "preso": preso, "capado": capado, "vv": vv_, "segurou": segurou,
+                        "desce_reaberta": desce_reaberta, "lote": 0}
+
+            x = decidir(v, vv)
+            if (v_liq, vv_liq) != (v, vv) and x["novo"] > atual:
+                # C4: a subida conta só as vendidas sem o lote suspeito; sem ele o preço sobe menos (ou segura)
+                y = decidir(v_liq, vv_liq)
+                if y["novo"] < x["novo"]:
+                    if y["novo"] <= atual:
+                        y.update(novo=atual, preso=None, capado=False)  # descida pela conta sem lote não vale: segura
+                    x = dict(y, lote=v - v_liq if not pela_pousada else vv - vv_liq)
+            (st, vend_pct, esp, pct, ao, usa_ordem, escada_ordem, alvo_pub, alvo_env, novo, piso, reta, rep, po, r3,
+             sem_r3, teto_af, regra_af, preso, capado) = (
+                x[c] for c in ("st", "vend_pct", "esp", "pct", "ao", "usa_ordem", "escada_ordem", "alvo_pub", "alvo_env",
+                               "novo", "piso", "reta", "rep", "po", "r3", "sem_r3", "teto_af", "regra_af", "preso",
+                               "capado"))
             novo_cmp = efetivo(cfg, curto, novo) if escada_ordem and novo > atual else novo
             # escada (revisão 01/11): o degrau compara o valor que o PriceLabs aplica (piso arredondado para cima em 1% da
             # base); com o valor cru, o degrau de uma reserva (ex.: R$ 755 → 777, 2,9%) ficava abaixo da tolerância e sumia
@@ -1075,18 +1211,29 @@ def _plano(cfg: dict, ancora: dict, cals: dict, hoje: date, ordens: dict, passos
                      "alvo_enviado": round(alvo_env), "atual": atual, "atual_publico": round(atual * fp),
                      "percentil_atual": percentil_de(atual * fp, anc), "novo": novo_r, "direcao": direcao,
                      "preso_no_piso": preso, "ancora": origem, "ancora_fraca": fraco}
+            if x["segurou"]:
+                linha["segurou"] = x["segurou"]
+            if x["lote"]:
+                linha["lote_suspeito"] = x["lote"]
             linhas.append(linha)
             if not direcao:
                 continue
             if noites_filtro is not None and (curto, noite) not in noites_filtro:
                 linha["cadencia"] = "fora do filtro da rotina leve (--noites)"
                 continue
-            base_cont = "pousada" if (vv, tt) != (v, u) else "quarto"
-            ok, por_que = cadencia_permite(passos, curto, noite, direcao, agora, vv if esc_on else None, base_cont, tt)
+            base_cont = "pousada" if pela_pousada else "quarto"
+            # C4: a cadência por venda (reserva nova libera mais um passo para cima) conta as vendidas da decisão: sem o
+            # lote na subida, as brutas na descida (o ledger guarda a mesma conta)
+            vv_d = x["vv"]
+            reaberta_desce = x["desce_reaberta"] and direcao == "desce"
+            ok, por_que = cadencia_permite(passos, curto, noite, direcao, agora, vv_d if esc_on else None, base_cont, tt)
             if not ok and usa_ordem and ordem_nova_sem_passo(passos, curto, noite, ao, hoje):
                 ok, por_que = True, ""  # ordem nova do dono vale na hora (01/11: "1 . Sim / 2. Sim"), uma vez por noite
             if not ok and rep and ordem_nova_sem_passo(passos, curto, noite, rep, hoje):
                 ok, por_que = True, ""  # reposição do dono (19/11) vale na hora, uma vez por noite
+            if not ok and reaberta_desce:
+                # decisão 17: a noite reaberta desce na hora (uma vez: depois do item a regra deixa de ser a da proteção)
+                ok, por_que = True, ""
             if not ok:
                 linha["cadencia"] = por_que
                 continue
@@ -1094,10 +1241,16 @@ def _plano(cfg: dict, ancora: dict, cals: dict, hoje: date, ordens: dict, passos
                   "motivo": (f"Pace ({st.replace('_', ' ')}: {v}/{u} vendidas, curva {esp:.0f}% a D{k}); alvo p{pct:.0f} "
                              f"R$ {alvo_pub:.0f} público = R$ {alvo_env:.0f} enviados ({origem}); antes R$ {atual:.0f}"),
                   "pace": {"status": st, "direcao": direcao, "atual": atual, "novo": novo_r, "alvo_enviado": round(alvo_env),
-                           "vendidas": vv, "base": base_cont, "total": tt}}
+                           "vendidas": vv_d, "base": base_cont, "total": tt}}
             if escada_ordem:
-                it["motivo"] = (f"Escada de vendas (dono 01/11): {vv}/{tt} vendidas; reta R$ {reta:.0f} (p{pct:.0f} R$ "
+                it["motivo"] = (f"Escada de vendas (dono 01/11): {vv_d}/{tt} vendidas; reta R$ {reta:.0f} (p{pct:.0f} R$ "
                                 f"{alvo_pub:.0f} público); degrau até R$ {novo_r}; antes R$ {atual:.0f}")
+            if x["lote"]:
+                it["motivo"] = (it["motivo"] + f"; {x['lote']} de lote suspeito fora da conta da subida (C4, "
+                                f"{ORDEM_APLIQUE_TUDO})")[:250]
+            if reaberta_desce:
+                it["motivo"] = (f"Noite reaberta a D{k} desce da proteção à reta da escada (decisão 17, "
+                                f"{ORDEM_APLIQUE_TUDO}): " + it["motivo"])[:250]
             if direcao == "sobe":
                 # revisão de 31/10: teto solto deixava o algoritmo pular além do passo (VK7 04/11: R$ 710 → R$ 1.100+);
                 # sobe pelo piso com o teto no alvo do motor (nunca abaixo do piso novo)
@@ -1108,6 +1261,10 @@ def _plano(cfg: dict, ancora: dict, cals: dict, hoje: date, ordens: dict, passos
                 it["max_price"] = novo_r
             if usa_ordem and ao.get("passo_livre") and (direcao == "desce" or escada_ordem):
                 it["max_price"] = novo_r  # ordem do dono: preço travado no degrau (sem teto o algoritmo pula a escada)
+            if reaberta_desce:
+                # decisão 17: o teto vai junto à reta (com o teto livre da proteção e o algoritmo abaixo do piso antigo, o
+                # preço podia ficar acima da reta)
+                it["max_price"] = novo_r
             if po:
                 it["excecao"], it["ordem_id"] = "dono", po[1]["id"]
                 if po[1]["id"] == PD.ORDEM_ID and r3:
@@ -1126,10 +1283,11 @@ def _plano(cfg: dict, ancora: dict, cals: dict, hoje: date, ordens: dict, passos
             itens.append(it)
             finais[(curto, noite)] = efetivo(cfg, curto, float(it["min_price"]))
     itens = coerencia(cfg, cals, finais, itens, hoje, ordens, bloqueios, dias, ancora, noites_filtro,
-                      plano_finais=plano_finais)
+                      plano_finais=plano_finais, regras=regras, suspeitas=suspeitas, travas_g=travas_g)
     limitar_ao_maximo(cfg, itens)
     sincronizar_pace(itens, p["tolerancia"])
-    return {"hoje": hoje.isoformat(), "itens": itens, "linhas": linhas, "fora": fora, "plano_sem_regua": plano_sem_regua}
+    return {"hoje": hoje.isoformat(), "itens": itens, "linhas": linhas, "fora": fora, "plano_sem_regua": plano_sem_regua,
+            "regra_g_travas": travas_g}
 
 
 def item_do_plano(cfg: dict, p: dict, pn: dict, curto: str, d: date, k: int, r: dict, regra_n: dict | None,
@@ -1180,8 +1338,10 @@ def item_do_plano(cfg: dict, p: dict, pn: dict, curto: str, d: date, k: int, r: 
     if not no_filtro:
         linha["cadencia"] = "fora do filtro da rotina leve (--noites)"
         return None, linha
+    # C4 (ordem dono-2026-11-30-aplique-tudo): reserva de lote suspeito não libera passo para cima pela cadência por venda
+    v_cad = int(pn.get("vendidas_liq", v)) if direcao == "sobe" else v
     if direcao:
-        ok, por_que = cadencia_permite(passos, curto, noite, direcao, agora, v, "quarto", t)
+        ok, por_que = cadencia_permite(passos, curto, noite, direcao, agora, v_cad, "quarto", t)
         if not ok and not plano_no_ledger(passos, curto, noite):
             ok, por_que = True, ""  # troca de regra (plano do dono de 09/11) vale na hora, uma vez por noite
         if not ok and fora_da_ordem:
@@ -1198,7 +1358,7 @@ def item_do_plano(cfg: dict, p: dict, pn: dict, curto: str, d: date, k: int, r: 
     it = {"tipo": "data", "quarto": curto, "data": noite, "min_price": novo_r, "max_price": novo_r, "preco_antes": atual,
           "motivo": motivo[:250], "excecao": "dono", "ordem_id": PD.ORDEM_ID,
           "pace": {"status": "plano", "direcao": direcao, "atual": atual, "novo": novo_r, "alvo_enviado": round(alvo),
-                   "vendidas": v, "base": "quarto", "total": t}}
+                   "vendidas": v_cad, "base": "quarto", "total": t}}
     return it, linha
 
 
@@ -1395,7 +1555,8 @@ def ler_regras(pares: list[str]) -> dict:
 
 def coerencia(cfg: dict, cals: dict, finais: dict, itens: list[dict], hoje: date, ordens: dict,
               bloqueios: set | None = None, dias: int = 60, ancora: dict | None = None,
-              noites_filtro: set | None = None, plano_finais: dict | None = None) -> list[dict]:
+              noites_filtro: set | None = None, plano_finais: dict | None = None, regras: dict | None = None,
+              suspeitas: dict | None = None, travas_g: list | None = None) -> list[dict]:
     """Depois do motor: Panorâmica II entre Moinhos e Panorâmica I; Afrodite acima das outras (só nas noites em que o
     motor mexeu no Recanto); Balcony 10% abaixo da suíte com banheira livre (Regra G) em TODAS as noites de D0 a `dias`
     (regras.md: varredura de 60 dias; revisão de 31/10: Balcony a 99% da King Spa 7 em 14 e 17/12, noites que o motor
@@ -1404,9 +1565,17 @@ def coerencia(cfg: dict, cals: dict, finais: dict, itens: list[dict], hoje: date
     Recanto já sai coerente do plano (Q7, Double, Q2, Afrodite não são reajustados aqui); a Regra G mede a King Spa
     pelo preço do plano; com 80% ou mais das suítes com banheira da Villa vendidas, a Balcony vai ao preço de mercado do
     quarto sem banheira (decisão 4 recusada, regra nova do dono); dia de semana de D7 a D0, o piso da Panorâmica II é o
-    piso de mercado do plano (decisão 5)."""
+    piso de mercado do plano (decisão 5).
+    Regra G com trava (decisão 15a do dono, ordem dono-2026-11-30-aplique-tudo; regra_g_trava): em D0 a Balcony nunca
+    sobe; nas outras noites sobe no máximo o limite de passo da antecedência (pmax) sobre o preço atual dela, por
+    rodada; a suíte com banheira no preço de proteção da esgotada (`regras`: regra vigente com o motivo da proteção, sem
+    item novo do motor) não é âncora: vale a livre mais barata fora da proteção e, sem nenhuma, a Balcony só desce (não
+    passa de 90% da suíte). `travas_g` recebe as noites em que a trava segurou a Balcony. A regra dos 80% conta as
+    suítes com banheira sem o lote suspeito (`suspeitas`, C4)."""
     bloqueios = bloqueios or set()
     plano_finais = plano_finais or {}
+    regras = regras or {}
+    travas_g = travas_g if travas_g is not None else []
     from ordem_recanto import premio_afrodite
     esc = par_pace(cfg)["escada_vendas"]
     esc_on = bool(esc.get("ativa"))
@@ -1483,6 +1652,14 @@ def coerencia(cfg: dict, cals: dict, finais: dict, itens: list[dict], hoje: date
 
     def livre_v(k, noite):
         return livre(k, noite) and (k, noite) not in bloqueios
+
+    def protegida(k, noite):
+        # decisão 15(a): o preço da suíte na noite é o da proteção da esgotada (o item deste plano, quando há; senão a
+        # regra vigente). A noite reaberta que desceu à reta (decisão 17) ou recebeu passo do motor já não é proteção
+        it = por_chave.get((k, noite))
+        if it is not None:
+            return em_protecao(item=it)
+        return em_protecao((regras.get(k) or {}).get(noite))
 
     noites = {n for (_, n) in finais} | {n for n in (cals.get("Balcony") or {}) if 0 <= (data(n) - hoje).days <= dias}
     if noites_filtro is not None:
@@ -1594,16 +1771,52 @@ def coerencia(cfg: dict, cals: dict, finais: dict, itens: list[dict], hoje: date
                         ordem_id="dono-2026-10-22-afrodite-mais-cara")
         fer = bool(periodo_feriado(cfg, d))
         if livre_v("Balcony", noite):
-            refs = [preco(k, noite) for k in ("VK7", "VK2") if livre_v(k, noite) and preco(k, noite) is not None]
-            if balcony_no_mercado(cfg, cals, noite, d, refs, ordens, por_chave, itens, finais, desc):
+            refs_todas = [preco(k, noite) for k in ("VK7", "VK2") if livre_v(k, noite) and preco(k, noite) is not None]
+            if balcony_no_mercado(cfg, cals, noite, d, refs_todas, ordens, por_chave, itens, finais, desc, suspeitas):
                 continue
-            if refs:
+            # decisão 15(a) (ordem dono-2026-11-30-aplique-tudo): a suíte com banheira no preço de proteção da esgotada
+            # (noite reaberta por cancelamento) não é âncora da Regra G; vale a livre mais barata fora da proteção (28/11:
+            # a Balcony 29/11, 0/6 a D1, ia de R$ 686 a R$ 2.464 pela King Spa 7 na proteção p90 de R$ 2.856)
+            refs = [preco(k, noite) for k in ("VK7", "VK2") if livre_v(k, noite) and preco(k, noite) is not None
+                    and not protegida(k, noite)]
+            bb = float(cfg["por_curto"]["Balcony"]["base"])
+            kd = (d - hoje).days
+            if refs_todas and not refs:
+                # só suíte em proteção: a Balcony não sobe pela Regra G; só desce se passar de 90% dela (nunca acima da
+                # suíte, como o validador exige), sem passar do piso da própria Balcony
+                cap = math.floor(min(refs_todas) * (1 - desc))
+                atual_b = preco("Balcony", noite)
+                travas_g.append({"data": noite, "trava": "ancora_em_protecao", "atual": atual_b, "ref": min(refs_todas)})
+                if atual_b is not None and atual_b > cap + 0.01 * bb + 1 and not congelada(ordens, "Balcony", d) \
+                        and not ordens_por_data(ordens, "Balcony", d):
+                    piso_b, _, _ = piso_com_ordem(cfg, "Balcony", d, ordens)
+                    p_c = max(math.floor((cap / bb - 1) * 100 + 1e-9), math.ceil((piso_b / bb - 1) * 100 - 1e-9))
+                    novo_c = round(bb * (1 + p_c / 100), 2)
+                    mot_c = (f"Regra G com trava (decisão 15a, {ORDEM_APLIQUE_TUDO}): a suíte com banheira livre está no "
+                             f"preço de proteção (R$ {min(refs_todas):.0f}) e não ancora; a Balcony só não passa de 90% dela")
+                    it = por_chave.get(("Balcony", noite))
+                    if it is None:
+                        r = cals["Balcony"][noite]
+                        it = {"tipo": "data", "quarto": "Balcony", "data": noite, "preco_antes": float(r["price"]),
+                              "motivo": mot_c, "excecao": "dono", "ordem_id": "dono-2026-10-07-regra-g"}
+                        por_chave[("Balcony", noite)] = it
+                        itens.append(it)
+                    elif mot_c not in it["motivo"]:
+                        it["motivo"] = (it["motivo"] + "; " + mot_c)[:250]
+                    it["min_price"] = it["max_price"] = novo_c
+                    it.setdefault("excecao", "dono")
+                    it.setdefault("ordem_id", "dono-2026-10-07-regra-g")
+                    it["regra_g_trava"] = "âncora em proteção"
+                    finais[("Balcony", noite)] = float(novo_c)
+            elif refs:
                 # Regra G (dono 07/10: "diferença de 10%"): a Balcony fica entre 95% do alvo e o alvo (10% abaixo da suíte
                 # com banheira livre mais barata), como o validador exige; o passo de pace da Balcony só escolhe DENTRO
                 # dessa faixa (31/10: o motor queria a Balcony 0/6 bem abaixo, a regra do dono não deixa)
                 ref = min(refs)
-                hi = math.floor(ref * (1 - desc))
+                hi = math.floor(min(refs_todas) * (1 - desc))  # nunca acima de 90% de nenhuma suíte livre (validador)
                 lo = math.ceil(0.95 * (1 - desc) * (ref + 15)) + 1  # +15: arredondamento do percentual sobre a base
+                if ref > min(refs_todas):
+                    lo = min(lo, hi)  # a suíte em proteção mais barata que a âncora segura o teto da Balcony
                 piso_b, _, ordem_b = piso_com_ordem(cfg, "Balcony", d, ordens)
                 if ordem_b and piso_b > hi:
                     # revisão de 04/11: piso de ordem (faixa do dono) acima de 90% da suíte livre mais barata, que desceu
@@ -1633,7 +1846,6 @@ def coerencia(cfg: dict, cals: dict, finais: dict, itens: list[dict], hoje: date
                 if plano_villa:
                     base_b = hi  # fora da faixa, vai ao alvo da Regra G (90% da suíte livre mais barata), não à borda
                 # escolhe o piso em % inteiro da base (como o PriceLabs aplica) dentro de [lo, hi]
-                bb = float(cfg["por_curto"]["Balcony"]["base"])
                 p_lo = math.ceil((lo / bb - 1) * 100 - 1e-9)
                 p_hi = math.floor((hi / bb - 1) * 100 + 1e-9)
                 p_b = min(max(math.ceil((base_b / bb - 1) * 100 - 1e-9), p_lo), max(p_hi, p_lo))
@@ -1644,8 +1856,36 @@ def coerencia(cfg: dict, cals: dict, finais: dict, itens: list[dict], hoje: date
                 mot = f"Regra G: Balcony {desc:.0%} abaixo da suíte com banheira livre mais barata (R$ {ref:.0f})"
                 # noite sem item do motor: só mexe fora da faixa do validador (85,5% a 90% + um degrau de 1% da base),
                 # para não regravar a Balcony todo dia por arredondamento (31/10: 864 = 90,8% da King Spa 7 de R$ 952)
-                ok_lo, ok_hi = 0.95 * (1 - desc) * ref, ref * (1 - desc) + 0.01 * bb + 1
-                if it is None and atual_b is not None and (atual_b <= ok_hi if fer else ok_lo <= atual_b <= ok_hi):
+                ok_hi = min(refs_todas) * (1 - desc) + 0.01 * bb + 1
+                ok_lo = min(0.95 * (1 - desc) * ref, ok_hi)
+                # decisão 15(a) (ordem dono-2026-11-30-aplique-tudo): Regra G com trava de subida. Em D0 a Balcony nunca
+                # sobe; nas outras noites sobe no máximo o limite de passo da antecedência (pmax) sobre o preço atual dela,
+                # um passo por rodada. Descer segue como sempre (no feriado a Regra G nunca sobe a Balcony)
+                cur_b = float(cals["Balcony"][noite]["price"])
+                trava = None
+                segura = False
+                if not fer and novo_b > cur_b + 0.5:
+                    lim_b = cur_b if kd <= 0 else cur_b * (1 + pmax(cfg, kd) / 100.0)
+                    if novo_b > lim_b + 0.5:
+                        p_t = math.floor((lim_b / bb - 1) * 100 + 1e-9)
+                        nb = round(bb * (1 + p_t / 100), 2)
+                        if kd <= 0 or nb <= cur_b + 0.5:
+                            segura = True
+                            trava = "em D0 a Balcony nunca sobe" if kd <= 0 else "sem degrau de 1% da base até o passo"
+                        else:
+                            novo_b = nb
+                            trava = (f"sobe no máximo {pmax(cfg, kd):.0f}% por rodada a D{kd} (de R$ {cur_b:.0f} a "
+                                     f"R$ {nb:.0f}; Regra G pede R$ {bb * (1 + p_b / 100):.0f})")
+                        travas_g.append({"data": noite, "trava": "d0" if kd <= 0 else "um_passo", "atual": cur_b,
+                                         "regra_g": round(bb * (1 + p_b / 100), 2), "novo": None if segura else novo_b})
+                if segura:
+                    if it is not None and not congelada(ordens, "Balcony", d) and not ordens_por_data(ordens, "Balcony", d):
+                        # a Regra G pede subir e a trava segura: a Balcony fica no preço de agora (o passo de pace dela para
+                        # baixo a levaria mais longe da Regra G; "Balcony abaixo da Regra G" é o que o dono não quer)
+                        itens.remove(it)
+                        del por_chave[("Balcony", noite)]
+                        finais.pop(("Balcony", noite), None)
+                elif it is None and atual_b is not None and (atual_b <= ok_hi if fer else ok_lo <= atual_b <= ok_hi):
                     pass  # já na faixa da Regra G (no feriado, basta não passar dos 90%)
                 elif fer and it is not None and float(it.get("min_price") or atual_b or 0) <= hi + 1:
                     pass  # feriado: item do motor já abaixo dos 90%, a Regra G não sobe a Balcony
@@ -1663,23 +1903,29 @@ def coerencia(cfg: dict, cals: dict, finais: dict, itens: list[dict], hoje: date
                     it["min_price"] = it["max_price"] = novo_b
                     it.setdefault("excecao", "dono")
                     it.setdefault("ordem_id", "dono-2026-10-07-regra-g")
+                    if trava:
+                        # o validador aceita a Balcony abaixo da faixa da Regra G só com a trava no item (e sem descer)
+                        it["regra_g_trava"] = trava
+                        it["motivo"] = (it["motivo"] + f"; trava da Regra G (decisão 15a, {ORDEM_APLIQUE_TUDO}): "
+                                        + trava)[:250]
                     finais[("Balcony", noite)] = float(novo_b)
     return itens
 
 
 def balcony_no_mercado(cfg: dict, cals: dict, noite: str, d: date, refs: list, ordens: dict, por_chave: dict,
-                       itens: list, finais: dict, desc: float) -> bool:
+                       itens: list, finais: dict, desc: float, suspeitas: dict | None = None) -> bool:
     """Regra nova do dono (09/11, decisão 4 recusada): na noite do período com 80% ou mais das suítes com banheira da
     Villa vendidas (King Spa 7 + King Spa 2, 8 de 9), a Balcony vai ao preço de mercado do quarto sem banheira
     (plano_dono.balcony_mercado_enviado), nunca acima de 90% da suíte com banheira livre mais barata (Regra G, quando
     houver uma livre), nunca abaixo do limite de segurança nem, no feriado, de R$ 800 na vitrine. Piso = teto. True
-    quando a regra vale na noite (a Regra G não roda); False fora dela."""
+    quando a regra vale na noite (a Regra G não roda); False fora dela. C4 (ordem dono-2026-11-30-aplique-tudo): a
+    contagem dos 80% não inclui as unidades de lote suspeito (`suspeitas`)."""
     o = ordem_do_plano(ordens, "Balcony", d)
     rn = PD.noite_regua(noite) if o else None
     if not rn:
         return False
     tot = sum(int(cfg["por_curto"][k]["unidades"]) for k in PD.BANHEIRA_VILLA if k in cfg["por_curto"])
-    vend = ocupacao_pousada(cfg, cals, noite)["Villa"][0]
+    vend = ocupacao_pousada(cfg, cals, noite, suspeitas)["Villa"][0]
     if not PD.balcony_no_mercado(vend, tot):
         return False
     merc = PD.balcony_mercado_enviado(rn, rn.get("tipo", "semana"))
@@ -1738,7 +1984,8 @@ def relatorio_md(cfg: dict, res: dict, sombra: bool) -> str:
     out += ["", f"## Primeiras noites no motor (D0-D9 fora do motor: {len(fora_perto)} suíte-noites)", "",
             "| Noite | Quarto | Vend. | Curva | Status | Atual (púb., pct) | Alvo (púb.) | Novo | Obs. |", "|---|---|---|---|---|---|---|---|---|"]
     for ln in sorted(linhas, key=lambda x: (x["D"], x["quarto"]))[:16]:
-        obs = ln.get("cadencia") or (ln["preso_no_piso"] or "")[:60] or ("âncora fraca" if ln["ancora_fraca"] else "")
+        obs = (ln.get("cadencia") or (ln.get("segurou") or "")[:60] or (ln["preso_no_piso"] or "")[:60]
+               or ("âncora fraca" if ln["ancora_fraca"] else ""))
         if ln.get("plano"):
             atual_t, alvo_t = f"R$ {ln['atual']:.0f} (R$ {ln['atual_publico']})", f"plano R$ {ln['alvo_publico']}"
         else:
@@ -1759,6 +2006,22 @@ def relatorio_md(cfg: dict, res: dict, sombra: bool) -> str:
         if res.get("plano_sem_regua"):
             out.append("Noites do período SEM régua (ficaram com o motor de hoje; refaça a régua): "
                        + ", ".join(res["plano_sem_regua"]))
+    seguradas = [ln for ln in linhas if ln.get("segurou")]
+    com_lote = [ln for ln in linhas if ln.get("lote_suspeito")]
+    if seguradas or com_lote or res.get("regra_g_travas"):
+        out += ["", f"## Aplique tudo do dono de 30/11 ({ORDEM_APLIQUE_TUDO})", ""]
+        if seguradas:
+            out.append(f"- Decisão 5 (escada só sobe no ritmo ou à frente): {len(seguradas)} noites atrás da curva "
+                       "seguraram a subida; ex.: " + ", ".join(f"{x['quarto']} {x['data']}" for x in seguradas[:6]))
+        if com_lote:
+            out.append(f"- C4 (lote suspeito não sobe preço): {len(com_lote)} noites com a subida pela conta sem o lote; "
+                       "ex.: " + ", ".join(f"{x['quarto']} {x['data']} ({x['lote_suspeito']})" for x in com_lote[:6]))
+        for t in res.get("regra_g_travas") or []:
+            nome = {"d0": "D0, a Balcony não sobe", "um_passo": "um passo por rodada",
+                    "ancora_em_protecao": "suíte em proteção não ancora"}.get(t["trava"], t["trava"])
+            out.append(f"- Regra G com trava (decisão 15a) {t['data']}: {nome}"
+                       + (f"; Balcony R$ {t['atual']:.0f}" if t.get("atual") is not None else "")
+                       + (f" → R$ {t['novo']:.0f}" if t.get("novo") else ""))
     if presas:
         out += ["", "## Presas no piso (o motor queria descer e o piso não deixou)", ""]
         por = defaultdict(list)
@@ -1798,6 +2061,10 @@ def main(argv=None) -> int:
                     "Q7=2026-11-10..2026-11-12; noites da reserva, sem a de saída); os outros calendários servem à coerência")
     pl.add_argument("--sem-registro", action="store_true", help="(padrão desde 01/11: o plano nunca grava o ledger; "
                     "depois de gravar no PriceLabs, rode `pace.py registrar --plano <itens gravados>`)")
+    pl.add_argument("--suspeitas", default=str(ARQ_SUSPEITAS),
+                    help="reservas de lote suspeito {noites: {quarto: {data: unidades}}} (C4, ordem "
+                         "dono-2026-11-30-aplique-tudo): não contam como venda para subir preço nem para a regra dos 80%% "
+                         "da Balcony; arquivo opcional (sem ele, as vendidas contam como antes)")
     rg = sub.add_parser("registrar", help="grava no ledger os passos de pace de um plano JÁ gravado no PriceLabs")
     rg.add_argument("--plano", required=True)
     rg.add_argument("--passos", default=str(ARQ_PASSOS))
@@ -1882,8 +2149,12 @@ def main(argv=None) -> int:
             print(f"AVISO: a ordem {o_['id']} reposiciona até {o_['ate']}, mas o plano vai só até {fim.isoformat()} "
                   f"(--dias {a.dias}): rode com --dias {(data(o_['ate']) - hoje).days} e --regras até {o_['ate']}, "
                   "senão as noites depois do horizonte ficam só com o passo diário")
+    suspeitas = carregar_suspeitas(a.suspeitas)
+    if suspeitas:
+        print(f"C4: {sum(len(x) for x in suspeitas.values())} suíte-noites com lote suspeito ({a.suspeitas}) fora da conta "
+              "das vendidas que sobem o preço e da regra dos 80% da Balcony")
     res = plano(cfg, ancora, cals, hoje, ordens, passos, bloq, a.dias, regra_j_ativa=motor.get("regra_j_ativa", True), regras=regras,
-                noites_filtro=filtro)
+                noites_filtro=filtro, suspeitas=suspeitas)
     with PD.com_ordens(ordens):  # as mesmas ordens do plano (o plano do dono de 09/11 só vale com a ordem dele)
         alvos_jan = ((ler_json(a.janelas) or {}).get("alvos") or {}) if a.janelas else None
         itens, apagar = ajustar_tetos(cfg, res["itens"], regras, cals, hoje=hoje, janelas=alvos_jan) if regras \

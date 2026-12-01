@@ -1695,6 +1695,31 @@
    "resultado": "ok",
    "id_ms": 1796087493609,
    "registrado_em": "2026-12-01T01:11:39Z"
+  },
+  {
+   "quarto": "Q7",
+   "em": "2026-12-01T10:59:48Z",
+   "resultado": "ok",
+   "registrado_em": "2026-12-01T10:59:48Z"
+  },
+  {
+   "quarto": "Double",
+   "em": "2026-12-01T11:00:00Z",
+   "resultado": "ok",
+   "registrado_em": "2026-12-01T11:00:00Z"
+  },
+  {
+   "quarto": "Afrodite",
+   "em": "2026-12-01T11:00:13Z",
+   "resultado": "ok",
+   "registrado_em": "2026-12-01T11:00:13Z"
+  },
+  {
+   "quarto": "Q2",
+   "em": "2026-12-01T11:00:19Z",
+   "resultado": "falha",
+   "erro": "400 Beds24 temporarily unavailable or under high load",
+   "registrado_em": "2026-12-01T11:00:19Z"
   }
  ]
 }

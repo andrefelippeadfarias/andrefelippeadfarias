@@ -880,7 +880,8 @@ def plano(cfg: dict, ancora: dict, cals: dict, hoje: date, ordens: dict, passos:
           regras: dict | None = None, noites_filtro: set | None = None, suspeitas: dict | None = None) -> dict:
     """Itens de preço (formato do validar_plano.py) e o diagnóstico por noite para o relatório.
     `suspeitas`: {curto: {data: unidades}} de reserva de lote suspeito (carregar_suspeitas; C4 da ordem
-    dono-2026-11-30-aplique-tudo): fora da conta das vendidas que SOBEM o preço; None = conta como antes.
+    dono-2026-11-30-aplique-tudo): fora da conta das vendidas que SOBEM o preço, e a noite cheia só com o lote não ganha a
+    proteção da esgotada (revisão 5 de 01/12); None = conta como antes.
     `regras`: {curto: {data: override vigente}} (get_listing_date_overrides), usado pela proteção da noite esgotada.
     `noites_filtro`: {(quarto, data)} da rotina leve (noites com reserva nova ou cancelamento): só elas recebem passo de
     pace e proteção; os outros quartos e noites seguem nos calendários para a coerência (revisão 01/11: passo que não
@@ -963,7 +964,16 @@ def _plano(cfg: dict, ancora: dict, cals: dict, hoje: date, ordens: dict, passos
                     finais[(curto, noite)] = efetivo(cfg, curto, float(it["min_price"]))
                 continue
             elif esgotado(r, u):
-                if regra_j_ativa:
+                lote_e = lote_da_noite(suspeitas, curto, noite)
+                if lote_e and v - lote_e < t:
+                    # revisão 5 de 01/12 (C4, ordem dono-2026-11-30-aplique-tudo): a noite cheia só por causa do lote
+                    # suspeito não ganha a proteção da esgotada (piso no p90). Quando o lote falso é cancelado, as unidades
+                    # reabriam no preço da proteção e, de D3 em diante e à frente da curva, ficavam nele (01/12, noite
+                    # 14/12: King Spa 7 7/7 com 4 de lote, de R$ 1.110 a R$ 2.924; sem a proteção, R$ 1.221 com 3/7). Fica
+                    # o preço vigente, como em plano_da_noite (degraus pelas vendidas sem o lote)
+                    motivo_fora = (f"esgotada só com lote suspeito ({v}/{t}, {lote_e} de lote; C4): sem proteção, fica o "
+                                   "preço vigente")
+                elif regra_j_ativa:
                     motivo_fora = "esgotada: Regra J (proteção)"
                 elif anc is None:
                     motivo_fora = "esgotada sem âncora de mercado (sem piso de proteção novo)"
@@ -1001,7 +1011,8 @@ def _plano(cfg: dict, ancora: dict, cals: dict, hoje: date, ordens: dict, passos
             if pela_pousada:
                 vv, tt = ocup_p[q["pousada"]]
             # C4 (ordem dono-2026-11-30-aplique-tudo): reserva de lote suspeito (dados/reservas_suspeitas.json) não conta
-            # como venda para SUBIR o preço (escada, degrau, cadência); descida e proteção da esgotada seguem as brutas
+            # como venda para SUBIR o preço (escada, degrau, cadência); a descida segue as brutas. A noite cheia só com o
+            # lote não ganha a proteção da esgotada (revisão 5 de 01/12, acima)
             v_liq = max(0, v - lote_da_noite(suspeitas, curto, noite))
             vv_liq = ocup_p_liq[q["pousada"]][0] if pela_pousada else v_liq
             fp = fator_publico(cfg, q["pousada"])
@@ -1276,6 +1287,15 @@ def _plano(cfg: dict, ancora: dict, cals: dict, hoje: date, ordens: dict, passos
                       protegidas_g=protegidas_g)
     limitar_ao_maximo(cfg, itens)
     sincronizar_pace(itens, p["tolerancia"])
+    for it in itens:
+        # revisão 5 de 01/12: o item da Balcony leva o preço do recálculo que preco_no_vigente trocou pelo vigente
+        # (`preco_recalculo`). O preco_antes dele é o vigente; o --precos do validador traz o calendário velho (rotina
+        # leve, coleta das 07:53), mais alto quando uma rodada anterior desceu a Balcony, e o trava_regra_g lia a subida
+        # da trava como descida: "ERRO Regra G ... Balcony 1486 mais de 5% abaixo do alvo" e o plano inteiro sem gravar
+        rec = ((cals.get("Balcony") or {}).get(it.get("data")) or {}).get("preco_recalculo") \
+            if it.get("quarto") == "Balcony" and it.get("tipo") == "data" else None
+        if rec is not None:
+            it["preco_recalculo"] = float(rec)
     return {"hoje": hoje.isoformat(), "itens": itens, "linhas": linhas, "fora": fora, "plano_sem_regua": plano_sem_regua,
             "regra_g_travas": travas_g, "ancora_em_protecao": protegidas_g}
 
@@ -2154,7 +2174,8 @@ def main(argv=None) -> int:
     pl.add_argument("--suspeitas", default=str(ARQ_SUSPEITAS),
                     help="reservas de lote suspeito {noites: {quarto: {data: unidades}}} (C4, ordem "
                          "dono-2026-11-30-aplique-tudo): não contam como venda para subir preço nem para a regra dos 80%% "
-                         "da Balcony; arquivo opcional (sem ele, as vendidas contam como antes)")
+                         "da Balcony, e a noite cheia só com o lote não ganha a proteção da esgotada; arquivo opcional "
+                         "(sem ele, as vendidas contam como antes)")
     rg = sub.add_parser("registrar", help="grava no ledger os passos de pace de um plano JÁ gravado no PriceLabs")
     rg.add_argument("--plano", required=True)
     rg.add_argument("--passos", default=str(ARQ_PASSOS))

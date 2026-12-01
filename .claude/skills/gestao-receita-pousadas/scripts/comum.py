@@ -251,5 +251,6 @@ def carregar_suspeitas(caminho=None) -> dict:
 
 def lote_da_noite(suspeitas: dict | None, curto: str, noite: str) -> int:
     """Unidades de lote suspeito do quarto na noite (0 sem arquivo ou sem a noite). Saem das vendidas das decisões de
-    SUBIDA (escada, degrau, cadência, regra dos 80% da Balcony); a proteção da esgotada e as descidas seguem as brutas."""
+    SUBIDA (escada, degrau, cadência, regra dos 80% da Balcony) e da proteção da esgotada (a noite cheia só com o lote não
+    é protegida; revisão 5 de 01/12); as descidas seguem as brutas."""
     return int(((suspeitas or {}).get(curto) or {}).get(noite) or 0)

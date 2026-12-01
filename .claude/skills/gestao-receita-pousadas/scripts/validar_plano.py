@@ -369,6 +369,7 @@ class Validador:
         self.meta_precos = self.precos.pop("_meta", {}) if isinstance(self.precos, dict) else {}
         self.horas_max, self.aceitar_velho = horas_max, aceitar_velho
         self.tetos: dict = {}               # (curto, data) -> max_price
+        self.apagados: set = set()          # (curto, data) com item de apagar (Regra G com trava: o plano mexe na noite)
         self.erros: list[str] = []
         self.avisos: list[str] = []
         lim = cfg["limites_seguranca"]
@@ -471,6 +472,8 @@ class Validador:
                     self.item_data[chave_d] = juntar_item_data(self.item_data.get(chave_d), it)
                 self.validar_data(i, it, q, finais)
             elif tipo == "apagar":
+                if it.get("data"):
+                    self.apagados.add((q["curto"], str(it["data"])[:10]))
                 self.validar_apagar(i, it, q)
             elif tipo == "anuncio":
                 self.validar_anuncio(i, it, q)
@@ -703,6 +706,9 @@ class Validador:
             if teto < piso_abs:
                 self.erro(i, it, f"max_price {teto:.0f} abaixo do limite de segurança {piso_abs:.0f}")
             self.tetos[(q["curto"], d.isoformat())] = teto
+            if excecao == "dono":
+                # revisão 5 de 01/12: o item só de teto da Balcony também conta como item da ordem (regra dos 80%)
+                self.ordem_item[(q["curto"], d.isoformat())] = it.get("ordem_id")
             self.padrao_qualidade(i, it, q, d, fer, teto, excecao)
 
         ms = it.get("min_stay")
@@ -1544,9 +1550,14 @@ class Validador:
         Balcony abaixo da faixa em D0, com `regra_g_trava` no item ou sem item dela com todas as suítes com banheira
         livres no preço de proteção é aviso (trava_regra_g), salvo item que desce abaixo do preço de antes (preco_antes
         ou o calendário de --precos). Regra dos 80% (plano do dono de 09/11, sem o lote suspeito): aviso com o item da
-        Balcony da ordem do plano ou sem item dela (balcony_da_regra_80, revisão de 01/12)."""
+        Balcony da ordem do plano ou sem item dela (balcony_da_regra_80, revisão de 01/12).
+        Revisão 5 de 01/12: o valor da Balcony no plano é o menor entre o preço (piso do item ou calendário) e o teto
+        efetivo do item dela; o item só de teto (sem piso nem preço) também põe a noite na conferência. Antes, o teto que
+        derrubava a Balcony bem abaixo da Regra G ficava de fora (só o calendário contava) e passava como aviso em D0,
+        com `regra_g_trava` e pela regra dos 80% sem item."""
         desc = self.par.get("regra_g_desconto", 0.10)
-        datas = {d for (k, d) in finais if k in ("Balcony", "VK7", "VK2")}
+        datas = {d for (k, d) in finais if k in ("Balcony", "VK7", "VK2")} | \
+            {d for (k, d) in self.tetos if k == "Balcony"}
         for d in sorted(datas):
             def preco(k):
                 return finais.get((k, d), (self.precos.get((k, d)) or {}).get("preco"))
@@ -1554,13 +1565,18 @@ class Validador:
             def livre(k):
                 return (self.precos.get((k, d)) or {}).get("livres", 1) > 0
             balc = preco("Balcony")
+            teto = self.tetos.get(("Balcony", d))
+            if balc is not None and teto is not None and teto < float(balc):
+                # revisão 5 de 01/12: o teto do item segura a Balcony abaixo do preço (Balcony a R$ 1.000 no calendário
+                # com teto de R$ 700 vai a R$ 700): é esse o valor que a Regra G confere
+                balc = teto
             refs = [(preco(k), (k, d) in finais, k) for k in ("VK7", "VK2") if preco(k) is not None and livre(k)]
             if balc is None or not refs or not livre("Balcony"):
                 continue  # Balcony esgotada: Regra J (topo do mercado), fora da Regra G
+            balc = float(balc)
             fer = bool(periodo_feriado(self.cfg, data(d)))
             menor, do_plano, _ = min(refs)
             alvo = menor * (1 - desc)
-            teto = self.tetos.get(("Balcony", d))
             if teto is not None and teto > menor + 1:
                 self.erros.append(f"ERRO Regra G {d}: teto da Balcony {teto:.0f} acima da suíte com banheira mais "
                                   f"barata livre ({menor:.0f})")
@@ -1594,7 +1610,9 @@ class Validador:
                 self.avisos.append(f"aviso Regra G {d}: Balcony {balc:.0f} abaixo do alvo {alvo:.0f} pela ordem "
                                    f"{libera_g[0]} (libera regra_g)")
                 continue
-            trava = self.trava_regra_g(d, ("Balcony", d) in finais, [k for (_, _, k) in refs], balc) \
+            # revisão 5 de 01/12: o item só de teto e o apagar da Balcony na noite também são o plano mexendo nela
+            mexe_b = ("Balcony", d) in finais or ("Balcony", d) in self.tetos or ("Balcony", d) in self.apagados
+            trava = self.trava_regra_g(d, mexe_b, [k for (_, _, k) in refs], balc) \
                 if balc < alvo * 0.95 else None
             if trava:
                 # decisão 15(a) do dono (30/11, ordem dono-2026-11-30-aplique-tudo): a trava de subida da Regra G deixa a
@@ -1620,26 +1638,39 @@ class Validador:
             planejado, `balc` de validar_balcony, contra o maior entre o preco_antes do item e o calendário de --precos);
           - item da Balcony com `regra_g_trava` (um passo por rodada, ou a suíte livre está no preço de proteção e não
             ancora) que não desce abaixo do preço de antes;
-          - o plano não mexe na Balcony e TODAS as suítes com banheira livres na noite (`livres`, as referências de
+          - o plano não mexe na Balcony (`balcony_no_plano` falso: sem item de preço, de teto nem apagar dela na noite)
+            e TODAS as suítes com banheira livres na noite (`livres`, as referências de
             validar_balcony) estão no preço de proteção da esgotada: pelo item de preço de cada uma no plano (`protecao`
             ou o motivo da proteção) ou, sem ele, pela lista `ancora_em_protecao` do plano do pace (revisão de 01/12:
             antes bastava o plano não mexer na Balcony nem na referência, e qualquer item de outra King Spa transformava
             o ERRO em aviso). Revisão 3 de 01/12: antes bastava a referência (a livre mais barata) estar em proteção; com
             outra livre fora da proteção, ela é a âncora (regras.md, decisão 15a: "vale a livre mais barata fora da
             proteção") e o pace sobe a Balcony com o item da trava; plano sem esse item, fora de D0, é ERRO (07/12, noite
-            17/12: King Spa 2 reaberta na proteção a R$ 2.154, King Spa 7 livre a R$ 2.400, Balcony a R$ 700)."""
+            17/12: King Spa 2 reaberta na proteção a R$ 2.154, King Spa 7 livre a R$ 2.400, Balcony a R$ 700).
+        Revisão 5 de 01/12: `balc` já vem com o teto do item (validar_balcony); o apagar da Balcony na noite não é "sem
+        item" (o preço volta ao algoritmo, sem prova de que não desce); o calendário de --precos que o pace trocou pelo
+        preço vigente (`preco_recalculo` do item, pace.preco_no_vigente) não é o preço de antes."""
         it = self.item_data.get(("Balcony", d))
-        folga = 0.01 * float(self.cfg["por_curto"]["Balcony"]["base"]) + 1
+        bb = float(self.cfg["por_curto"]["Balcony"]["base"])
+        folga = 0.01 * bb + 1
 
         def nao_desce():
             # revisão 4 de 01/12: compara o valor que o plano dá à Balcony (`balc`, o de validar_balcony: no preço fixo é o
-            # 'preco', não o min_price) com o maior entre o preco_antes do item e o preço do calendário de --precos. Antes
-            # comparava o min_price com o preco_antes do próprio item: o fixo a R$ 700 com min_price R$ 900 passava como
-            # aviso em D0, e o item da trava com preco_antes velho (R$ 700, calendário já a R$ 900) também
+            # 'preco', não o min_price; com teto no item, o menor dos dois) com o maior entre o preco_antes do item e o
+            # preço do calendário de --precos. Antes comparava o min_price com o preco_antes do próprio item: o fixo a
+            # R$ 700 com min_price R$ 900 passava como aviso em D0, e o item da trava com preco_antes velho (R$ 700,
+            # calendário já a R$ 900) também
             if it is None:
-                return True
-            antes = [float(x) for x in (it.get("preco_antes"), (self.precos.get(("Balcony", d)) or {}).get("preco"))
-                     if x not in (None, "")]
+                return ("Balcony", d) not in self.apagados
+            cal = (self.precos.get(("Balcony", d)) or {}).get("preco")
+            rec = it.get("preco_recalculo")
+            if cal not in (None, "") and rec not in (None, "") and abs(float(cal) - float(rec)) <= 0.01 * bb:
+                # revisão 5 de 01/12: o --precos é o calendário velho que o pace já pôs no piso/teto vigente (rotina
+                # leve: recálculo das 07:53, antes da gravação da manhã); o preço de antes é o vigente, o preco_antes do
+                # item. Antes, a subida da trava de R$ 1.359 a R$ 1.486 contra o calendário a R$ 1.600 virava "desce" e
+                # ERRO (10/12, noite 20/12), com ou sem --aceitar-velho
+                cal = None
+            antes = [float(x) for x in (it.get("preco_antes"), cal) if x not in (None, "")]
             if balc is None or not antes:
                 return False
             return float(balc) >= max(antes) - folga
@@ -1675,9 +1706,14 @@ class Validador:
         "Balcony mais de 5% abaixo do alvo" (07/12, noite 10/12: King Spa 7 6/7 a R$ 1.500, King Spa 2 2/2 com item de
         proteção e Balcony 0/6 a R$ 686); em dezembro, noite com 8 de 9 suítes com banheira vendidas travava o plano
         inteiro. Com item da Balcony de outra ordem, ou sem item e abaixo do mercado (D0, que o pace segura, fica com
-        trava_regra_g), segue a Regra G."""
-        if ("Balcony", d) in finais:
+        trava_regra_g), segue a Regra G.
+        Revisão 5 de 01/12: o item só de teto da Balcony é item (vale só o da ordem do plano, como o de preço) e o apagar
+        dela na noite não é "sem item" (o preço volta ao algoritmo): antes, os dois caíam no ramo sem item e o teto abaixo
+        do mercado (R$ 640 com o mercado a R$ 678 enviados) passava como "já no mercado"."""
+        if ("Balcony", d) in finais or ("Balcony", d) in self.tetos:
             return "item" if self.ordem_item.get(("Balcony", d)) == PD.ORDEM_ID else None
+        if ("Balcony", d) in self.apagados:
+            return None
         rn = PD.noite_regua(d) if PD.ativo(d, self.ordens, "Balcony") else None
         merc = PD.balcony_mercado_enviado(rn, rn.get("tipo", "semana")) if rn else None
         if merc is None:
@@ -1710,7 +1746,8 @@ class Validador:
 def juntar_item_data(ant: dict | None, it: dict) -> dict:
     """Revisão de 01/12: dois itens de data do mesmo quarto e noite (ex.: o de preço com `regra_g_trava` e um só de
     estadia mesclado no plano) não podem apagar um ao outro em `item_data`: fica o que tem `min_price` (o último, se os
-    dois têm), com `regra_g_trava`, `min_price`, `preco_antes`, `protecao` e `motivo` do outro quando faltam nele."""
+    dois têm), com `regra_g_trava`, `min_price`, `max_price`, `preco_antes`, `preco_recalculo`, `protecao` e `motivo`
+    do outro quando faltam nele."""
     if ant is None:
         return it
 
@@ -1718,7 +1755,7 @@ def juntar_item_data(ant: dict | None, it: dict) -> dict:
         return x.get(c) not in (None, "")
     base, outro = (it, ant) if tem(it, "min_price") or not tem(ant, "min_price") else (ant, it)
     out = dict(base)
-    for c in ("regra_g_trava", "min_price", "preco_antes", "protecao", "motivo"):
+    for c in ("regra_g_trava", "min_price", "max_price", "preco_antes", "preco_recalculo", "protecao", "motivo"):
         if not tem(out, c) and tem(outro, c):
             out[c] = outro[c]
     return out

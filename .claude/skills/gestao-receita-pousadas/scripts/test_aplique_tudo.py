@@ -649,7 +649,8 @@ class TestDecisao17NoiteReaberta(Base):
 
 
 class TestC4LoteSuspeito(Base):
-    """C4: reserva de lote suspeito não conta como venda para SUBIR preço nem para a regra dos 80% da Balcony."""
+    """C4: reserva de lote suspeito não conta como venda para SUBIR preço nem para a regra dos 80% da Balcony; a noite
+    cheia só com o lote não ganha a proteção da esgotada (revisão 5 de 01/12)."""
 
     def test_carregar_suspeitas(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -688,16 +689,21 @@ class TestC4LoteSuspeito(Base):
         com2, res = item("4/7", {"VK7": {n: 2}})
         self.assertIsNone(com2)
 
-    def test_descida_e_protecao_seguem_as_brutas(self):
+    def test_descida_pelas_brutas_e_cheia_so_com_lote_sem_protecao(self):
         hoje, n = date(2026, 12, 7), "2026-12-10"
         anc = anc_semana(n)
         bruta = self.plano({"VK7": {n: row(2600, "4/7")}}, hoje, 4, anc)
         lote = self.plano({"VK7": {n: row(2600, "4/7")}}, hoje, 4, anc, suspeitas={"VK7": {n: 3}})
         self.assertEqual(self.por(bruta)[("VK7", n)]["pace"]["direcao"], "desce")
         self.assertEqual(bruta["itens"], lote["itens"])                   # a descida não conta o lote como não vendido
-        # noite cheia com lote: segue esgotada (proteção pelas vendidas brutas)
-        res = self.plano({"VK7": {n: row(1000, "7/7")}}, hoje, 4, anc, suspeitas={"VK7": {n: 2}},
-                         regras={"VK7": {n: {"date": n, "min_price": "-30", "min_price_type": "percent_base"}}})
+        # revisão 5 de 01/12: a noite cheia só com o lote (5/7 sem ele) não ganha a proteção da esgotada; fica no preço
+        # vigente, no `fora` do plano. Sem o lote, a mesma noite segue protegida (antes, as duas iam à proteção)
+        rg = {"VK7": {n: {"date": n, "min_price": "-30", "min_price_type": "percent_base"}}}
+        res = self.plano({"VK7": {n: row(1000, "7/7")}}, hoje, 4, anc, suspeitas={"VK7": {n: 2}}, regras=rg)
+        self.assertNotIn(("VK7", n), self.por(res))
+        self.assertEqual([x["motivo"] for x in res["fora"] if (x["quarto"], x["data"]) == ("VK7", n)],
+                         ["esgotada só com lote suspeito (7/7, 2 de lote; C4): sem proteção, fica o preço vigente"])
+        res = self.plano({"VK7": {n: row(1000, "7/7")}}, hoje, 4, anc, regras=rg)
         self.assertTrue(self.por(res)[("VK7", n)]["protecao"])
         # sem arquivo (None), vazio ou com outra noite: o mesmo plano de hoje
         cals = {"VK7": {n: row(1500, "4/7")}}
@@ -1117,6 +1123,222 @@ class TestRevisao4(Base):
         v = self.validar(res["itens"], date(2026, 12, 9), cals, res)
         self.assertEqual(self.erros_g(v), [])
         self.assertTrue(any("trava da Regra G" in a for a in v.avisos), v.avisos)
+
+
+class TestRevisao5(Base):
+    """Revisão 5 de 01/12 do "Aplique tudo": (1) e (3) o validador não lê a subida da trava da Regra G como descida contra
+    o calendário velho que o pace já pôs no preço vigente (pace.preco_no_vigente; o item da Balcony leva
+    `preco_recalculo`); (2) o teto e o apagar da Balcony na noite contam como o plano mexendo nela, e o valor dela no
+    plano é o menor entre o preço e o teto efetivo; (4) a noite cheia só com o lote suspeito não ganha a proteção da
+    esgotada (C4)."""
+
+    @staticmethod
+    def erros_g(v):
+        return [e for e in v.erros if "Regra G" in e]
+
+    @staticmethod
+    def erro_5(v):
+        return any("mais de 5% abaixo do alvo" in e for e in v.erros if "Regra G" in e)
+
+    @staticmethod
+    def aviso_trava(v):
+        return any("trava da Regra G" in a for a in v.avisos)
+
+    def regra_piso_teto(self, curto, n, preco, motivo="Regra G (gravada na rodada da manhã)"):
+        """Regra por data vigente com piso = teto no preço (percent_base), como a rodada anterior grava a Balcony."""
+        p = math.ceil((preco / float(self.cfg["por_curto"][curto]["base"]) - 1) * 100 - 1e-9)
+        return {"date": n, "min_price": str(p), "min_price_type": "percent_base", "max_price": str(p),
+                "max_price_type": "percent_base", "reason": motivo}
+
+    @staticmethod
+    def rodar_cli(plano, cals, hoje, horas_balcony=1.0, aceitar_velho=False):
+        """validar_plano.main com a coleta dos calendários (a Balcony com `horas_balcony` de idade) e sem lote suspeito:
+        (código de saída, texto impresso)."""
+        import io
+        from contextlib import redirect_stdout
+        import validar_plano as VP
+        agora = dt.datetime.now(dt.timezone.utc)
+        coleta = {"rooms": {q: {"last_refreshed_at": (agora - dt.timedelta(hours=horas_balcony if q == "Balcony" else 1))
+                                .isoformat(),
+                                "days": [{"date": n, "price": float(r["price"]), "min_price": float(r["min_price"]),
+                                          "multi_unit_occupancy": r["mu_occupancy"]} for n, r in cal.items()]}
+                            for q, cal in cals.items()}}
+        with tempfile.TemporaryDirectory() as tmp:
+            arqs = {}
+            for nome, dados in (("coleta", coleta), ("plano", plano), ("lote", {"noites": {}})):
+                arqs[nome] = os.path.join(tmp, nome + ".json")
+                with open(arqs[nome], "w", encoding="utf-8") as f:
+                    json.dump(dados, f, ensure_ascii=False)
+            out = io.StringIO()
+            with redirect_stdout(out):
+                cod = VP.main([arqs["plano"], "--hoje", hoje.isoformat(), "--precos", arqs["coleta"], "--suspeitas",
+                               arqs["lote"]] + (["--aceitar-velho"] if aceitar_velho else []))
+        return cod, out.getvalue()
+
+    # ---------- (1) rotina leve: o calendário da Balcony acima do preço vigente, pelo caminho da CLI
+    def test_trava_contra_o_calendario_velho_pela_cli(self):
+        """10/12 (rotina leve), noite 20/12 (D10), ordens reais: recálculo da manhã da Balcony a R$ 1.600 (0/6) e a regra
+        vigente dela com piso = teto em R$ 1.350, gravada pela rodada da manhã; King Spa 7 4/7 a R$ 1.850 (recálculo
+        novo) e King Spa 2 2/2. Antes: "ERRO Regra G 2026-12-20: Balcony 1486 mais de 5% abaixo do alvo 1838" e "NÃO
+        GRAVE", com ou sem --aceitar-velho."""
+        hoje, n = date(2026, 12, 10), "2026-12-20"
+        cals = {"VK7": {n: row(1850, "4/7")}, "VK2": {n: row(1850, "2/2")}, "Balcony": {n: row(1600, "0/6")}}
+        rg = {"Balcony": {n: self.regra_piso_teto("Balcony", n, 1350)}}
+        res = self.plano(cals, hoje, 10, anc_semana(n), ordens=ORDENS_REAIS, regras=rg,
+                         noites_filtro={("VK7", n), ("VK2", n)})
+        b = self.por(res)[("Balcony", n)]
+        self.assertAlmostEqual(b["preco_antes"], 1358.9, places=2)          # o preço vigente, não o do calendário
+        self.assertEqual(b["preco_recalculo"], 1600.0)
+        self.assertIn("10% por rodada a D10", b["regra_g_trava"])
+        self.assertGreater(b["min_price"], b["preco_antes"])
+        with PD.com_ordens(ORDENS_REAIS):
+            its, apg = pace.ajustar_tetos(self.cfg, [dict(x) for x in res["itens"]], rg, cals, hoje=hoje)
+            fica, _ = pace.sem_efeito(self.cfg, its, cals, rg, {(x["quarto"], x["data"]) for x in apg})
+        self.assertEqual(self.por({"itens": fica})[("Balcony", n)]["preco_recalculo"], 1600.0)
+        plano = {"hoje": hoje.isoformat(), "itens": fica, "ancora_em_protecao": res["ancora_em_protecao"]}
+        # calendário fresco sem --aceitar-velho, e a Balcony com 20 h (coleta das 07:53) com --aceitar-velho: só o aviso
+        for horas, velho in ((1, False), (20, True)):
+            cod, saida = self.rodar_cli(plano, cals, hoje, horas, velho)
+            self.assertEqual(cod, 0, saida)
+            self.assertNotIn("ERRO", saida)
+            self.assertIn("pela trava da Regra G", saida)
+        # sem --aceitar-velho e a Balcony com 20 h: o calendário velho segue ERRO à parte, a Regra G não
+        cod, saida = self.rodar_cli(plano, cals, hoje, 20, False)
+        self.assertNotIn("ERRO Regra G", saida)
+        self.assertIn("calendário de Balcony com 20 h", saida)
+        # o mesmo item sem preco_recalculo (à mão): o calendário de --precos é o preço de antes, ERRO como na revisão 4
+        sem_rec = [{k: x for k, x in it.items() if k != "preco_recalculo"} for it in fica]
+        cod, saida = self.rodar_cli(dict(plano, itens=sem_rec), cals, hoje)
+        self.assertEqual(cod, 1, saida)
+        self.assertIn("ERRO Regra G 2026-12-20: Balcony 1486 mais de 5% abaixo do alvo", saida)
+
+    # ---------- (3) rotina leve: a Balcony fora do filtro, com o recálculo das 07:53 e a regra gravada depois
+    def test_rotina_leve_com_o_calendario_da_manha(self):
+        """07/12, noite 17/12 (D10). Manhã: King Spa 7 R$ 1.450 (3/7), King Spa 2 R$ 1.250 (1/2), Balcony R$ 1.400
+        (0/6); o pace desce a Balcony a R$ 1.244,60 (piso = teto). Rotina leve: a King Spa 2 esgota e a King Spa 7 vende
+        (4/7), recálculo novo só delas; a Balcony fica com o calendário das 07:53 (R$ 1.400) e a regra da manhã. Antes:
+        "ERRO Regra G 2026-12-17: Balcony 1359 mais de 5% abaixo do alvo 1545" no item da trava do próprio pace."""
+        hoje, n = date(2026, 12, 7), "2026-12-17"
+        manha = {"VK7": {n: row(1450, "3/7")}, "VK2": {n: row(1250, "1/2")}, "Balcony": {n: row(1400, "0/6")}}
+        res_m = self.plano(manha, hoje, 10, anc_semana(n))
+        bm = self.por(res_m)[("Balcony", n)]
+        self.assertEqual((bm["min_price"], bm["max_price"]), (1244.6, 1244.6))
+        self.assertNotIn("preco_recalculo", bm)                              # sem --regras: nada trocado
+        self.assertEqual(self.validar(res_m["itens"], hoje, manha, res_m).erros, [])
+        rg = {"Balcony": {n: self.regra_piso_teto("Balcony", n, bm["min_price"], bm["motivo"])}}
+        tarde = {"VK7": {n: row(1583, "4/7")}, "VK2": {n: row(1375, "2/2")}, "Balcony": {n: row(1400, "0/6")}}
+        res = self.plano(tarde, hoje, 10, anc_semana(n), regras=rg, noites_filtro={("VK2", n), ("VK7", n)},
+                         agora=dt.datetime(2026, 12, 7, 16, 53, tzinfo=dt.timezone.utc))
+        b = self.por(res)[("Balcony", n)]
+        self.assertAlmostEqual(b["preco_antes"], 1244.6, places=2)
+        self.assertEqual(b["preco_recalculo"], 1400.0)
+        self.assertIn("10% por rodada a D10", b["regra_g_trava"])
+        v = self.validar(res["itens"], hoje, tarde, res)
+        self.assertEqual(v.erros, [])
+        self.assertTrue(self.aviso_trava(v), v.avisos)
+        # sem o item da Balcony (o pace a sobe com a trava), fora de D0: ERRO
+        v = self.validar([x for x in res["itens"] if x["quarto"] != "Balcony"], hoje, tarde, res)
+        self.assertTrue(self.erro_5(v), v.erros)
+        # o item da trava sem preco_recalculo, ou com o de outro recálculo (R$ 1.300 contra o calendário a R$ 1.400): o
+        # calendário conta como preço de antes e a Balcony "desce" de 1.400 a 1.359, ERRO
+        for rec in (None, 1300):
+            itens = [dict(x, preco_recalculo=rec) if x["quarto"] == "Balcony" else x for x in res["itens"]]
+            v = self.validar(itens, hoje, tarde, res)
+            self.assertTrue(self.erro_5(v), (rec, v.erros))
+            self.assertFalse(self.aviso_trava(v), v.avisos)
+        # caso (b) da revisão 4: item da trava com preco_antes velho (R$ 700) e o calendário já a R$ 900, sem
+        # preco_recalculo, ou com um que não bate com o calendário: segue ERRO
+        n = "2026-12-10"
+        cals = {"VK7": {n: row(1500, "3/7")}, "VK2": {n: row(2000, "1/2")}, "Balcony": {n: row(900, "0/6")}}
+        vk7 = {"tipo": "data", "quarto": "VK7", "data": n, "min_price": 1500, "motivo": "teste"}
+        it_b = {"tipo": "data", "quarto": "Balcony", "data": n, "min_price": 700, "max_price": 700, "preco_antes": 700,
+                "regra_g_trava": "sobe no máximo 20% por rodada a D3", "motivo": "teste"}
+        for it in (it_b, dict(it_b, preco_recalculo=1200)):
+            v = self.validar([vk7, it], date(2026, 12, 7), cals)
+            self.assertTrue(self.erro_5(v), v.erros)
+            self.assertFalse(self.aviso_trava(v), v.avisos)
+
+    # ---------- (2) o teto e o apagar da Balcony
+    def test_teto_e_apagar_da_balcony_contam_como_item(self):
+        """10/12, noite 10/12 (D0): King Spa 7 R$ 1.500 (3/7), King Spa 2 R$ 2.000 (1/2), Balcony R$ 1.000 (0/6, piso
+        R$ 700). O plano com a Balcony só com teto de R$ 700 a derruba a 47% da suíte; antes, aviso "em D0 a Balcony
+        nunca sobe" (o valor comparado era o do calendário). O mesmo item com regra_g_trava a D3 e o apagar da Balcony
+        em D0, idem."""
+        n = "2026-12-10"
+        cals = {"VK7": {n: row(1500, "3/7")}, "VK2": {n: row(2000, "1/2")}, "Balcony": {n: row(1000, "0/6", mn=700)}}
+        vk7 = {"tipo": "data", "quarto": "VK7", "data": n, "min_price": 1500, "motivo": "teste"}
+        teto = {"tipo": "data", "quarto": "Balcony", "data": n, "max_price": 700, "preco_antes": 1000, "motivo": "teste"}
+        apagar = {"tipo": "apagar", "quarto": "Balcony", "data": n, "motivo": "teste"}
+        d0, d3 = date(2026, 12, 10), date(2026, 12, 7)
+        for hoje, itens in ((d0, [vk7, teto]), (d3, [vk7, dict(teto, regra_g_trava="sobe no máximo 20% por rodada a D3")]),
+                            (d0, [vk7, apagar])):
+            v = self.validar(itens, hoje, cals)
+            self.assertTrue(self.erro_5(v), (hoje, v.erros))
+            self.assertFalse(self.aviso_trava(v), v.avisos)
+        self.assertTrue(any("Balcony 698 mais de 5%" in e for e in self.validar([vk7, teto], d0, cals).erros))
+        # o teto acima do preço da Balcony (e abaixo da suíte) não a segura: em D0, o aviso de sempre
+        v = self.validar([vk7, dict(teto, max_price=1100)], d0, cals)
+        self.assertEqual(self.erros_g(v), [])
+        self.assertTrue(any("em D0 a Balcony nunca sobe" in a for a in v.avisos), v.avisos)
+        # só o teto da Balcony no plano, com ela dentro da faixa (R$ 1.350) e teto de R$ 700 a D3: ERRO (antes, nada)
+        cals_ok = dict(cals, Balcony={n: row(1350, "0/6", mn=700)})
+        self.assertEqual(self.erros_g(self.validar([], d3, cals_ok)), [])
+        v = self.validar([dict(teto, preco_antes=1350)], d3, cals_ok)
+        self.assertTrue(self.erro_5(v), v.erros)
+
+    def test_teto_da_balcony_na_regra_dos_80(self):
+        """07/12, noite 10/12: King Spa 7 6/7 a R$ 1.500, King Spa 2 2/2 com item de proteção, Balcony a R$ 686 (piso
+        R$ 630; o mercado do quarto sem banheira é R$ 678 enviados). A Balcony só com teto de R$ 640 passava como "sem
+        item da Balcony no plano: já no mercado"; com teto, vale só o item da ordem do plano, como o de preço."""
+        n, hoje = "2026-12-10", date(2026, 12, 7)
+        cals = {"VK7": {n: row(1500, "6/7")}, "VK2": {n: row(1500, "2/2")}, "Balcony": {n: row(686, "0/6", mn=630)}}
+        vk2 = {"tipo": "data", "quarto": "VK2", "data": n, "min_price": 2154, "max_price": 5000, "protecao": True,
+               "motivo": PROTECAO}
+        teto = {"tipo": "data", "quarto": "Balcony", "data": n, "max_price": 640, "preco_antes": 686, "motivo": "teste"}
+        apagar = {"tipo": "apagar", "quarto": "Balcony", "data": n, "motivo": "teste"}
+
+        def aviso_80(v):
+            return [a for a in v.avisos if "mercado do quarto sem banheira" in a]
+        for itens in ([vk2, teto], [vk2, apagar]):
+            v = self.validar(itens, hoje, cals)
+            self.assertTrue(self.erro_5(v), v.erros)
+            self.assertEqual(aviso_80(v), [])
+        # o teto com a ordem do plano (escopo R4: 8/9 vendidas): aviso dos 80% pelo item, como o item de preço
+        v = self.validar([vk2, dict(teto, excecao="dono", ordem_id=PD.ORDEM_ID)], hoje, cals)
+        self.assertEqual(self.erros_g(v), [])
+        self.assertTrue(aviso_80(v) and not any("sem item da Balcony" in a for a in aviso_80(v)), v.avisos)
+        # sem nada da Balcony no plano: o aviso de "já no mercado", como antes
+        v = self.validar([vk2], hoje, cals)
+        self.assertEqual(self.erros_g(v), [])
+        self.assertTrue(any("sem item da Balcony" in a for a in aviso_80(v)), v.avisos)
+
+    # ---------- (4) C4: a noite cheia só com o lote não ganha a proteção da esgotada
+    def test_noite_cheia_so_com_lote_sem_protecao(self):
+        """01/12, noite 14/12 (D13): King Spa 7 7/7 a R$ 1.110, 4 delas de lote suspeito. O pace gravava a proteção (piso
+        R$ 2.924, o mesmo item que sem o lote); cancelado o lote (3/7 a D12, à frente da curva), a noite ficava em
+        R$ 2.924 sem item. Sem a proteção, o motor a leva a R$ 1.221."""
+        hoje, n = date(2026, 12, 1), "2026-12-14"
+        anc = anc_semana(n, p25=900, p50=1200, p75=1500, p90=1900, mx=2200)
+        rg = {"VK7": {n: {"date": n, "min_price": "-30", "min_price_type": "percent_base", "reason": "Pace"}}}
+        cheia = {"VK7": {n: row(1110, "7/7")}}
+        sem_lote = self.por(self.plano(cheia, hoje, 13, anc, regras=rg))[("VK7", n)]
+        self.assertTrue(sem_lote["protecao"])                                # noite cheia sem lote: protegida
+        self.assertEqual(sem_lote["min_price"], 2924)
+        res = self.plano(cheia, hoje, 13, anc, regras=rg, suspeitas={"VK7": {n: 4}})
+        self.assertNotIn(("VK7", n), self.por(res))
+        self.assertIn("esgotada só com lote suspeito (7/7, 4 de lote; C4): sem proteção",
+                      [x["motivo"] for x in res["fora"] if (x["quarto"], x["data"]) == ("VK7", n)][0])
+        # cheia mesmo sem o lote (overbooking 8/7 com 1 de lote): segue protegida
+        res = self.plano({"VK7": {n: row(1110, "8/7")}}, hoje, 13, anc, regras=rg, suspeitas={"VK7": {n: 1}})
+        self.assertTrue(self.por(res)[("VK7", n)]["protecao"])
+        # a rodada depois do cancelamento do lote (3/7, D12): sem a proteção gravada, o motor sobe da reta
+        res = self.plano({"VK7": {n: row(1110, "3/7")}}, date(2026, 12, 2), 12, anc)
+        self.assertEqual(self.linha(res, "VK7", n)["status"], "frente")
+        self.assertEqual(self.por(res)[("VK7", n)]["min_price"], 1221)
+        # com a proteção gravada (o que o pace fazia), a mesma noite ficava nos R$ 2.924
+        res = self.plano({"VK7": {n: row(2924, "3/7")}}, date(2026, 12, 2), 12, anc,
+                         regras={"VK7": {n: regra_protecao(self.cfg, "VK7", n, 2924)}})
+        self.assertNotIn(("VK7", n), self.por(res))
 
 
 if __name__ == "__main__":

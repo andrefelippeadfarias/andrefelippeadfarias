@@ -1,4 +1,38 @@
 {
  "_doc": "Reservas de lote suspeito por quarto e noite (C4 da ordem dono-2026-11-30-aplique-tudo, 'Aplique tudo' do dono em 30/11): unidades vendidas por reserva de lote suspeito na noite, {\"noites\": {\"VK7\": {\"2026-12-07\": 1, ...}, ...}} (curtos do quartos.json; uma unidade por reserva que ocupa a noite). O motor de pace (pace.py plano --suspeitas, padrão este arquivo) desconta essas unidades das vendidas que SOBEM o preço: escada de vendas (geral e da ordem), degraus do plano do dono de 09/11, cadência por venda e a regra dos 80% da Balcony. As descidas seguem as vendidas brutas (o lote não derruba o preço). A noite cheia só por causa do lote não ganha a proteção da noite esgotada (revisão 5 de 01/12): fica no preço vigente, e o cancelamento do lote falso não reabre as unidades no preço da proteção; a noite cheia mesmo sem o lote segue protegida. Critério de reserva de lote suspeito (dados/pendencias.json, booking-lote-16-reservas-20261117, booking-lote-3-reservas-20261121, villa-booking-lote5-20261129, e o registro de mudanças): 3 ou mais reservas do mesmo canal criadas no mesmo minuto no Beds24, ou comissão 0 em reserva da Booking (o padrão sozinho não prova fraude: a reserva 95652089 de 03/11 tinha comissão 0 e o hóspede fez check-in; confirmar na extranet). A skill preenche pela leitura das reservas do Beds24 na rotina e tira a noite quando o dono ou a recepção confirmar a reserva como verdadeira, ou quando ela for cancelada (o cancelamento já sai das vendidas do PriceLabs). Sem o arquivo, ou com 'noites' vazio, o motor conta as vendidas como antes.",
- "noites": {}
+ "noites": {
+  "Balcony": {
+   "2026-12-30": 1,
+   "2026-12-31": 1
+  },
+  "VK7": {
+   "2026-12-01": 2,
+   "2026-12-02": 1,
+   "2026-12-06": 1,
+   "2026-12-07": 1,
+   "2026-12-08": 1,
+   "2026-12-13": 1,
+   "2026-12-14": 3,
+   "2026-12-15": 1,
+   "2026-12-16": 2,
+   "2026-12-30": 3,
+   "2026-12-31": 3
+  },
+  "VK2": {
+   "2027-01-02": 1,
+   "2027-01-03": 1,
+   "2027-01-04": 1,
+   "2027-01-05": 1,
+   "2027-01-06": 1,
+   "2027-01-07": 1,
+   "2027-01-08": 1,
+   "2027-01-09": 1,
+   "2027-01-10": 1,
+   "2027-01-11": 1,
+   "2027-01-12": 1,
+   "2027-01-13": 1,
+   "2027-01-14": 1
+  }
+ },
+ "_fonte": "01/12/2026 (rotina completa): Beds24 lido às 10:55 UTC (reservas de 01/12 a 30/01), reservas da Booking ativas dos lotes suspeitos de 17/11 14:11 UTC (96343987-96343992), 24/11 12:13 UTC (96671794-96671796), 29/11 11:46 UTC (96923913-96923919) e a de 21/11 (96515660, King Spa 2 02→15/01). Pendências booking-lote-16-reservas-20261117, booking-lote-3-reservas-20261121 e villa-booking-lote5-20261129. O lote de 10/11 o dono confirmou como verdadeiro (fora). Noites de hoje em diante."
 }

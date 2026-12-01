@@ -1786,7 +1786,8 @@
       "tipo": "skill",
       "urgencia": 1,
       "aberta_em": "2026-12-01",
-      "texto": "Ordem dono-2026-11-30-aplique-tudo. Feito em 30/11 22:10 BRT: estadia 1 em 02, 07, 09 e 14/12 (7 quartos com vaga); Moinhos ao piso em 07-10 e 14-15/12; reposição da Villa em 07-10/12 (King Spa 7 -30%, King Spa 2 -18%, Balcony -27%); tabela do balcão (pricelabs/vendas/tabela-balcao-ate-15-12.md). Recálculo e envio feitos na Moinhos e na Panorâmica II; os outros 5 quartos na rotina de 01/12 07:53 (cota). Decisões 1 e 2 (30/11 22:20): config em quartos.json, auditor com 28 itens do Beds24 e Afrodite 24/12 no PriceLabs gravada e conferida; os 28 itens do Beds24 dependem da pendência beds24-escrita-festas-20261130. A fazer: (b) código: decisão 5 (escada só em ritmo/frente), 15(a) (Balcony em D0 nunca sobe; um passo por rodada; suíte em proteção não ancora), 17 (noite reaberta em D0-D2 desce à reta), C4 (lote não conta como venda); (c) 04/12: decisão 23 (Moinhos 11-12/12 a 1.920 se abaixo de 3 de 7); (d) 09 e 16/12: decisão 9."
+      "texto": "Ordem dono-2026-11-30-aplique-tudo. Feito em 30/11 22:10 BRT: estadia 1 em 02, 07, 09 e 14/12 (7 quartos com vaga); Moinhos ao piso em 07-10 e 14-15/12; reposição da Villa em 07-10/12 (King Spa 7 -30%, King Spa 2 -18%, Balcony -27%); tabela do balcão (pricelabs/vendas/tabela-balcao-ate-15-12.md). Recálculo e envio feitos na Moinhos e na Panorâmica II; os outros 5 quartos na rotina de 01/12 07:53 (cota). Decisões 1 e 2 (30/11 22:20): config em quartos.json, auditor com 28 itens do Beds24 e Afrodite 24/12 no PriceLabs gravada e conferida; os 28 itens do Beds24 dependem da pendência beds24-escrita-festas-20261130. A fazer: (b) código: decisão 5 (escada só em ritmo/frente), 15(a) (Balcony em D0 nunca sobe; um passo por rodada; suíte em proteção não ancora), 17 (noite reaberta em D0-D2 desce à reta), C4 (lote não conta como venda); (c) 04/12: decisão 23 (Moinhos 11-12/12 a 1.920 se abaixo de 3 de 7); (d) 09 e 16/12: decisão 9. | 01/12 ~09:05 BRT: código do motor (decisões 5, 15a, 17 e C4, precos_vigentes, teto da Balcony no feriado, aviso do passo 6) aprovado nas 4 lentes (revisão 11) e no branch principal (merge 92c849a). dados/reservas_suspeitas.json preenchido com os lotes de 17/11, 21/11, 24/11 e 29/11.",
+      "atualizado_em": "2026-12-01"
     },
     {
       "id": "beds24-escrita-festas-20261130",
@@ -1836,7 +1837,16 @@
       "responsavel": "skill",
       "urgencia": 2,
       "aberta_em": "2026-12-01",
-      "texto": "C4 da ordem dono-2026-11-30-aplique-tudo (reserva de lote suspeito não conta como venda para subir preço nem para a regra dos 80% da Balcony): o motor (pace.py plano --suspeitas) e, desde a revisão 3 de 01/12, o validador (validar_plano.py --suspeitas) leem dados/reservas_suspeitas.json. A regra dos 80% do concorrencia_hidro_vista.py (nota da Balcony, ~l.167) e do reveillon_250k.py (Balcony no mercado, ~l.634) ainda conta as unidades de lote. Levar a leitura do arquivo (comum.carregar_suspeitas e lote_da_noite) a esses dois scripts, com teste, ou registrar por que não precisa. Enquanto isso, conferir à mão a Balcony das noites com lote nesses relatórios. Achado da revisão de 01/12."
+      "texto": "C4 da ordem dono-2026-11-30-aplique-tudo (reserva de lote suspeito não conta como venda para subir preço nem para a regra dos 80% da Balcony): o motor (pace.py plano --suspeitas) e, desde a revisão 3 de 01/12, o validador (validar_plano.py --suspeitas) leem dados/reservas_suspeitas.json. A regra dos 80% do concorrencia_hidro_vista.py (nota da Balcony, ~l.167) e do reveillon_250k.py (Balcony no mercado, ~l.634) ainda conta as unidades de lote. Levar a leitura do arquivo (comum.carregar_suspeitas e lote_da_noite) a esses dois scripts, com teste, ou registrar por que não precisa. Enquanto isso, conferir à mão a Balcony das noites com lote nesses relatórios. Achado da revisão de 01/12.",
+      "atualizado_em": "2026-12-01"
+    },
+    {
+      "id": "aplique-tudo-noites-07-10-motor-20261201",
+      "responsavel": "skill",
+      "desde": "2026-12-01",
+      "urgencia": 1,
+      "atualizado_em": "2026-12-01",
+      "texto": "O motor de pace (também o novo, com C4 e decisão 5) volta a subir as noites que o dono mandou baixar no 'Aplique tudo' (Moinhos 07-10 e 14-15/12 ao piso; Villa 07-10/12 King Spa 7 -30%, King Spa 2 -18%, Balcony pela Regra G), pela escada de vendas que já existia na decisão. Em 01/12 os 18 itens foram tirados à mão. Até a correção (ordem por data para essas noites com as condições da ordem: trava de D3 do Moinhos e medição do fator da Villa depois da retirada dos planos), tirar à mão em toda rotina."
     }
   ],
   "versao": "2026-11-12T13"

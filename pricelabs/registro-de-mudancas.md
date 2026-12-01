@@ -7154,6 +7154,23 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 - **Revisão dos 12 meses (vencida):** `pricelabs/revisao-12-meses/2026-12-01.md`; faturamento inválido (leitura sem valores); fevereiro atrás do mercado pela 2ª revisão seguida nas duas pousadas (pendência `fevereiro-atras-2-revisoes-20261201`).
 - **Conferência:** pendente para a leve das 10:53 (cota de recálculo; pendência `conferir-gravacao-0112-1053`).
 
+## 01/12/2026 ~09:00-09:12 BRT — motor novo no ar (revisão 11) e correção C4 da gravação da manhã
+- **Motor de pace:** a revisão 11 foi aprovada pelas 4 lentes independentes (correções, segurança, motor e integração), sem achado a corrigir. Entraram no branch principal (merge 92c849a; 612 testes OK) as decisões 5, 15(a), 17 e C4 do "Aplique tudo", a lista `precos_vigentes` (fim do erro falso da rotina leve), o teto da Balcony no feriado (Natal) e o aviso do passo 6 (`regras_com_validade`). O apagar automático das revisões 9-10 foi desfeito.
+- **Lotes suspeitos (C4):** `dados/reservas_suspeitas.json` preenchido pelo Beds24 (reservas da Booking ativas dos lotes de 17/11, 21/11, 24/11 e 29/11): King Spa 7 em 01, 02, 06-08, 13-16 e 30-31/12; Balcony 30-31/12; King Spa 2 02-14/01.
+- **Correção da gravação das 07:53** (o motor antigo contou o lote como venda; validado com o motor novo, gravado às 09:11 e conferido na resposta):
+
+| Quarto | Noite(s) | Gravado às 07:53 → agora | Motivo |
+|---|---|---|---|
+| King Spa 7 | 02/12 (D1) | R$ 1.598 → R$ 1.436 | volta: a subida contou 1 reserva do lote |
+| King Spa 7 | 06/12 | R$ 1.907 → R$ 1.707 | escada com 5/7 (sem o lote), não 6/7 |
+| Balcony | 06/12 | R$ 686 → R$ 864 | sem o lote a noite sai da regra dos 80% (7/9); Regra G com trava de um passo (15a) |
+| Balcony | 13/12 | R$ 686 → R$ 1.130 | idem (7/9 sem o lote); Regra G, 90% da King Spa 7 a R$ 1.286 |
+| King Spa 2 | 03-14/01 (11 noites) | escada +5% e proteção R$ 2.998 → regra de antes (R$ 1.600-1.880) | lote de 21/11 (13 noites); pendência de 21/11: noites fora do motor |
+
+- Ficam como gravadas às 07:53 (o motor novo dá o mesmo valor): King Spa 7 13 e 15/12, King Spa 2 15-16/12, Balcony 15-16/12 e 04/01.
+- **Ledger:** tirados os 16 passos das noites corrigidas e registrados os 10 do plano do motor novo.
+- **Pendência nova:** `aplique-tudo-noites-07-10-motor-20261201` (o motor ainda sobe as noites de 07-10/12 que o dono baixou; tirar à mão até a ordem por data).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

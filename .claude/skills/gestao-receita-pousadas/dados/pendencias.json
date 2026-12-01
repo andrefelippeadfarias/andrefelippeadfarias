@@ -1787,6 +1787,14 @@
       "urgencia": 1,
       "aberta_em": "2026-12-01",
       "texto": "Ordem dono-2026-11-30-aplique-tudo. Feito em 30/11 22:10 BRT: estadia 1 em 02, 07, 09 e 14/12 (7 quartos com vaga); Moinhos ao piso em 07-10 e 14-15/12; reposição da Villa em 07-10/12 (King Spa 7 -30%, King Spa 2 -18%, Balcony -27%); tabela do balcão (pricelabs/vendas/tabela-balcao-ate-15-12.md). Recálculo e envio feitos na Moinhos e na Panorâmica II; os outros 5 quartos na rotina de 01/12 07:53 (cota). A fazer: (a) decisões 1 e 2 no Beds24 e no PriceLabs (Natal 23→26, 24→26, 25→27, 22→25, 24→27; Réveillon 29→01 e 27→30); (b) código: decisão 5 (escada só em ritmo/frente), 15(a) (Balcony em D0 nunca sobe; um passo por rodada; suíte em proteção não ancora), 17 (noite reaberta em D0-D2 desce à reta), C4 (lote não conta como venda); (c) 04/12: decisão 23 (Moinhos 11-12/12 a 1.920 se abaixo de 3 de 7); (d) 09 e 16/12: decisão 9."
+    },
+    {
+      "id": "c4-lote-outros-scripts-20261201",
+      "tipo": "skill",
+      "responsavel": "skill",
+      "urgencia": 2,
+      "aberta_em": "2026-12-01",
+      "texto": "C4 da ordem dono-2026-11-30-aplique-tudo (reserva de lote suspeito não conta como venda para subir preço nem para a regra dos 80% da Balcony): só o motor (pace.py plano --suspeitas) lê dados/reservas_suspeitas.json. A regra dos 80% do concorrencia_hidro_vista.py (nota da Balcony, ~l.167) e do reveillon_250k.py (Balcony no mercado, ~l.634) ainda conta as unidades de lote. Levar a leitura do arquivo (pace.carregar_suspeitas e lote_da_noite) a esses dois scripts, com teste, ou registrar por que não precisa. Enquanto isso, conferir à mão a Balcony das noites com lote nesses relatórios. Achado da revisão de 01/12."
     }
   ],
   "versao": "2026-11-12T13"

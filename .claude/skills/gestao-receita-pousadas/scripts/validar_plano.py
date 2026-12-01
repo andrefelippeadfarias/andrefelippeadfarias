@@ -93,6 +93,8 @@ from vender_janelas import checar_prova_janela, parametros as par_janelas
 
 TIPOS = {"data", "apagar", "anuncio", "personalizacao"}
 PALAVRAS_PROIBIDAS = ("ota", "oferta", "genius", "promo", "deal", "visibility")
+# início do motivo da proteção da noite esgotada (pace.protecao_esgotada, pace.MOTIVO_PROTECAO): Regra G com trava
+MOTIVO_PROTECAO = "Proteção da noite esgotada"
 CAMPOS_PRECO = ("preco", "min_price", "max_price", "check_in", "check_out")
 CAMPOS_VALOR = ("preco", "min_price", "max_price")  # o que o reason da regra por data explica (manter_reason)
 
@@ -343,8 +345,16 @@ def falta_ok_do_dono(o: dict, pt: dict) -> str | None:
 
 class Validador:
     def __init__(self, cfg: dict, hoje: date, precos: dict | None = None, horas_max: float = 6, aceitar_velho: bool = False,
-                 ordens: dict | None = None, estados: dict | None = None, estado_plano: dict | None = None):
+                 ordens: dict | None = None, estados: dict | None = None, estado_plano: dict | None = None,
+                 protegidas=None):
         self.cfg, self.hoje = cfg, hoje
+        # revisão de 01/12 (decisão 15a): suítes com banheira livres no preço de proteção da esgotada, que o pace tirou da
+        # âncora da Regra G (`ancora_em_protecao` do plano do pace.py: [{"quarto", "data"}, ...] ou [(quarto, data)])
+        self.protegidas: set = set()
+        for x in protegidas or []:
+            q_, d_ = (x.get("quarto"), x.get("data")) if isinstance(x, dict) else tuple(x)[:2]
+            if q_ and d_:
+                self.protegidas.add((str(q_), str(d_)[:10]))
         # estado das ordens com `restricoes.estado_arquivo` ({ordem_id: estado}; sem ele, o arquivo da skill) e o do plano
         # ({"estado_novo", "estado_flags"}: as flags da rodada, como fator medido e promoção, valem antes do `registrar`)
         self.estados = dict(estados or {})
@@ -448,7 +458,8 @@ class Validador:
                 self.erro(i, it, "falta o motivo (vai para o registro)")
             if tipo == "data":
                 if it.get("data"):
-                    self.item_data[(q["curto"], str(it["data"])[:10])] = it
+                    chave_d = (q["curto"], str(it["data"])[:10])
+                    self.item_data[chave_d] = juntar_item_data(self.item_data.get(chave_d), it)
                 self.validar_data(i, it, q, finais)
             elif tipo == "apagar":
                 self.validar_apagar(i, it, q)
@@ -1532,11 +1543,11 @@ class Validador:
             def livre(k):
                 return (self.precos.get((k, d)) or {}).get("livres", 1) > 0
             balc = preco("Balcony")
-            refs = [(preco(k), (k, d) in finais) for k in ("VK7", "VK2") if preco(k) is not None and livre(k)]
+            refs = [(preco(k), (k, d) in finais, k) for k in ("VK7", "VK2") if preco(k) is not None and livre(k)]
             if balc is None or not refs or not livre("Balcony"):
                 continue  # Balcony esgotada: Regra J (topo do mercado), fora da Regra G
             fer = bool(periodo_feriado(self.cfg, data(d)))
-            menor, do_plano = min(refs)
+            menor, do_plano, k_ref = min(refs)
             alvo = menor * (1 - desc)
             teto = self.tetos.get(("Balcony", d))
             if teto is not None and teto > menor + 1:
@@ -1571,7 +1582,7 @@ class Validador:
                 self.avisos.append(f"aviso Regra G {d}: Balcony {balc:.0f} abaixo do alvo {alvo:.0f} pela ordem "
                                    f"{libera_g[0]} (libera regra_g)")
                 continue
-            trava = self.trava_regra_g(d, ("Balcony", d) in finais, do_plano) if balc < alvo * 0.95 else None
+            trava = self.trava_regra_g(d, ("Balcony", d) in finais, k_ref) if balc < alvo * 0.95 else None
             if trava:
                 # decisão 15(a) do dono (30/11, ordem dono-2026-11-30-aplique-tudo): a trava de subida da Regra G deixa a
                 # Balcony abaixo da faixa por algumas rodadas; descer abaixo do que estava continua ERRO (trava_regra_g)
@@ -1589,14 +1600,16 @@ class Validador:
                     self.erros.append(f"ERRO {msg}")
 
 
-    def trava_regra_g(self, d: str, balcony_no_plano: bool, ref_no_plano: bool) -> str | None:
+    def trava_regra_g(self, d: str, balcony_no_plano: bool, ref: str) -> str | None:
         """Decisão 15(a) do dono (30/11, ordem dono-2026-11-30-aplique-tudo; pace.coerencia): a Regra G sobe a Balcony
         com trava. Por que a Balcony abaixo da faixa (mais de 5% abaixo do alvo) é aviso, não ERRO, ou None:
           - D0 (a Balcony nunca sobe em D0), se o item dela, quando houver, não desce abaixo do preço de antes;
           - item da Balcony com `regra_g_trava` (um passo por rodada, ou a suíte livre está no preço de proteção e não
             ancora) que não desce abaixo do preço de antes;
-          - o plano não mexe na Balcony nem na suíte de referência (a relação entre as duas é a de hoje: a suíte em
-            proteção, que não ancora, fica sem item; a varredura da Regra G do pace decide a Balcony)."""
+          - o plano não mexe na Balcony e a suíte de referência (`ref`, a livre mais barata) está no preço de proteção da
+            esgotada: pelo item dela no plano (`protecao` ou o motivo da proteção) ou, sem item, pela lista
+            `ancora_em_protecao` do plano do pace (revisão de 01/12: antes bastava o plano não mexer na Balcony nem na
+            referência, e qualquer item de outra King Spa transformava o ERRO em aviso)."""
         it = self.item_data.get(("Balcony", d))
         folga = 0.01 * float(self.cfg["por_curto"]["Balcony"]["base"]) + 1
 
@@ -1608,8 +1621,13 @@ class Validador:
             return "em D0 a Balcony nunca sobe"
         if it is not None and it.get("regra_g_trava") and nao_desce():
             return str(it["regra_g_trava"])
-        if not balcony_no_plano and not ref_no_plano:
-            return "o plano não mexe na Balcony nem na suíte com banheira de referência"
+        it_ref = self.item_data.get((ref, d))
+        if it_ref is not None:
+            prot = bool(it_ref.get("protecao")) or MOTIVO_PROTECAO in str(it_ref.get("motivo") or "")
+        else:
+            prot = (ref, d) in self.protegidas
+        if not balcony_no_plano and prot:
+            return f"a suíte com banheira de referência ({ref}) está no preço de proteção da esgotada e não ancora a Regra G"
         return None
 
     def vendidas_banheira_villa(self, d: str) -> tuple[int, int] | None:
@@ -1623,6 +1641,23 @@ class Validador:
             v += min(int(x["vendidas"]), int(x["total"]))
             t += int(self.cfg["por_curto"][k]["unidades"])
         return v, t
+
+
+def juntar_item_data(ant: dict | None, it: dict) -> dict:
+    """Revisão de 01/12: dois itens de data do mesmo quarto e noite (ex.: o de preço com `regra_g_trava` e um só de
+    estadia mesclado no plano) não podem apagar um ao outro em `item_data`: fica o que tem `min_price` (o último, se os
+    dois têm), com `regra_g_trava`, `min_price`, `preco_antes`, `protecao` e `motivo` do outro quando faltam nele."""
+    if ant is None:
+        return it
+
+    def tem(x, c):
+        return x.get(c) not in (None, "")
+    base, outro = (it, ant) if tem(it, "min_price") or not tem(ant, "min_price") else (ant, it)
+    out = dict(base)
+    for c in ("regra_g_trava", "min_price", "preco_antes", "protecao", "motivo"):
+        if not tem(out, c) and tem(outro, c):
+            out[c] = outro[c]
+    return out
 
 
 def precos_da_coleta(res: dict, agora: datetime | None = None) -> dict:
@@ -1731,7 +1766,8 @@ def main(argv=None) -> int:
     # o plano do Réveillon (reveillon_250k.py) leva o estado novo e as flags da rodada (fator medido, promoção): as travas
     # da ordem usam o estado em disco com essas flags, como o `registrar` vai gravar
     v = Validador(cfg, hoje, precos, horas_max=a.horas, aceitar_velho=a.aceitar_velho,
-                  estado_plano={k: plano.get(k) for k in ("estado_novo", "estado_flags")})
+                  estado_plano={k: plano.get(k) for k in ("estado_novo", "estado_flags")},
+                  protegidas=plano.get("ancora_em_protecao"))
     v.validar(plano.get("itens", []))
     for m in v.avisos:
         print(m)

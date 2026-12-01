@@ -85,6 +85,10 @@ STATUS_SEM_SUBIDA = ("atras", "muito_atras")
 DIAS_REABERTA = 2
 # início do motivo da proteção da noite esgotada (protecao_esgotada): é o `reason` da regra por data gravada
 MOTIVO_PROTECAO = "Proteção da noite esgotada"
+# revisão de 01/12: sem --regras o motor não lê o `reason` das regras vigentes e não vê a suíte no preço de proteção
+AVISO_SEM_REGRAS = ("AVISO: plano sem --regras (regras por data vigentes): o motor não detecta a suíte com banheira no "
+                    "preço de proteção da esgotada (decisão 15a: ela não ancora a Regra G da Balcony) nem a noite reaberta "
+                    "na proteção (decisão 17). Confira a Balcony e as noites reabertas antes de usar este plano")
 
 
 # ---------- parâmetros
@@ -905,7 +909,9 @@ def plano(cfg: dict, ancora: dict, cals: dict, hoje: date, ordens: dict, passos:
     seria gravado ficava no ledger e travava a cadência da noite). Nas noites do plano do dono de 09/11, a Panorâmica II
     e a Afrodite acompanham a Moinhos e a Panorâmica I do filtro (são função delas; revisão de 10/11).
     As funções sem as ordens (pisos_enviados, prêmio e faixa da Afrodite) olham as `ordens` desta chamada (o plano do
-    dono só vale com a ordem dele nelas)."""
+    dono só vale com a ordem dele nelas).
+    Devolve também `regra_g_travas` (Regra G com trava, decisão 15a: para o relatório) e `ancora_em_protecao` (suítes
+    com banheira livres no preço de proteção, fora da âncora da Regra G: vai no plano para o validador)."""
     with PD.com_ordens(ordens):
         return _plano(cfg, ancora, cals, hoje, ordens, passos, bloqueios, dias, agora, regra_j_ativa, regras,
                       noites_filtro, suspeitas)
@@ -925,6 +931,7 @@ def _plano(cfg: dict, ancora: dict, cals: dict, hoje: date, ordens: dict, passos
     plano_finais: dict = {}   # (quarto, noite) -> valor efetivo do plano do dono (também sem item: coerência)
     plano_sem_regua: list = []
     travas_g: list = []       # Regra G com trava (decisão 15a): noites em que a Balcony não subiu tudo (relatório)
+    protegidas_g: list = []   # suítes com banheira livres no preço de proteção, fora da âncora da Regra G (validador)
     for k in range(0, dias + 1):
         d = hoje + dt.timedelta(days=k)
         noite = d.isoformat()
@@ -1203,6 +1210,10 @@ def _plano(cfg: dict, ancora: dict, cals: dict, hoje: date, ordens: dict, passos
             # escada (revisão 01/11): o degrau compara o valor que o PriceLabs aplica (piso arredondado para cima em 1% da
             # base); com o valor cru, o degrau de uma reserva (ex.: R$ 755 → 777, 2,9%) ficava abaixo da tolerância e sumia
             direcao = "sobe" if novo_cmp > atual * (1 + p["tolerancia"]) else ("desce" if novo < atual * (1 - p["tolerancia"]) else None)
+            # C4 (revisão de 01/12): na subida, a conta é sempre a sem o lote suspeito, também quando o passo com e sem o lote
+            # é o mesmo (os dois no pmax, noite bem abaixo do alvo) e o motor ficou com a decisão pelas brutas: a cadência
+            # por venda e o ledger contam só as vendas de verdade (antes, a reserva de lote liberava mais um passo no dia)
+            lote_n = x["lote"] or ((vv - vv_liq) if direcao == "sobe" else 0)
             novo_r = math.ceil(novo) if direcao == "sobe" else (math.floor(novo) if direcao == "desce" else round(novo))
             if capado:
                 novo_r = math.floor(novo)  # no máximo do anúncio: o piso em % inteiro da base nunca passa dele
@@ -1213,8 +1224,8 @@ def _plano(cfg: dict, ancora: dict, cals: dict, hoje: date, ordens: dict, passos
                      "preso_no_piso": preso, "ancora": origem, "ancora_fraca": fraco}
             if x["segurou"]:
                 linha["segurou"] = x["segurou"]
-            if x["lote"]:
-                linha["lote_suspeito"] = x["lote"]
+            if lote_n:
+                linha["lote_suspeito"] = lote_n
             linhas.append(linha)
             if not direcao:
                 continue
@@ -1222,9 +1233,9 @@ def _plano(cfg: dict, ancora: dict, cals: dict, hoje: date, ordens: dict, passos
                 linha["cadencia"] = "fora do filtro da rotina leve (--noites)"
                 continue
             base_cont = "pousada" if pela_pousada else "quarto"
-            # C4: a cadência por venda (reserva nova libera mais um passo para cima) conta as vendidas da decisão: sem o
-            # lote na subida, as brutas na descida (o ledger guarda a mesma conta)
-            vv_d = x["vv"]
+            # C4: a cadência por venda (reserva nova libera mais um passo para cima) conta sem o lote na subida e as brutas
+            # na descida (o ledger guarda a mesma conta)
+            vv_d = vv_liq if direcao == "sobe" else vv
             reaberta_desce = x["desce_reaberta"] and direcao == "desce"
             ok, por_que = cadencia_permite(passos, curto, noite, direcao, agora, vv_d if esc_on else None, base_cont, tt)
             if not ok and usa_ordem and ordem_nova_sem_passo(passos, curto, noite, ao, hoje):
@@ -1245,8 +1256,8 @@ def _plano(cfg: dict, ancora: dict, cals: dict, hoje: date, ordens: dict, passos
             if escada_ordem:
                 it["motivo"] = (f"Escada de vendas (dono 01/11): {vv_d}/{tt} vendidas; reta R$ {reta:.0f} (p{pct:.0f} R$ "
                                 f"{alvo_pub:.0f} público); degrau até R$ {novo_r}; antes R$ {atual:.0f}")
-            if x["lote"]:
-                it["motivo"] = (it["motivo"] + f"; {x['lote']} de lote suspeito fora da conta da subida (C4, "
+            if lote_n:
+                it["motivo"] = (it["motivo"] + f"; {lote_n} de lote suspeito fora da conta da subida (C4, "
                                 f"{ORDEM_APLIQUE_TUDO})")[:250]
             if reaberta_desce:
                 it["motivo"] = (f"Noite reaberta a D{k} desce da proteção à reta da escada (decisão 17, "
@@ -1283,11 +1294,12 @@ def _plano(cfg: dict, ancora: dict, cals: dict, hoje: date, ordens: dict, passos
             itens.append(it)
             finais[(curto, noite)] = efetivo(cfg, curto, float(it["min_price"]))
     itens = coerencia(cfg, cals, finais, itens, hoje, ordens, bloqueios, dias, ancora, noites_filtro,
-                      plano_finais=plano_finais, regras=regras, suspeitas=suspeitas, travas_g=travas_g)
+                      plano_finais=plano_finais, regras=regras, suspeitas=suspeitas, travas_g=travas_g,
+                      protegidas_g=protegidas_g)
     limitar_ao_maximo(cfg, itens)
     sincronizar_pace(itens, p["tolerancia"])
     return {"hoje": hoje.isoformat(), "itens": itens, "linhas": linhas, "fora": fora, "plano_sem_regua": plano_sem_regua,
-            "regra_g_travas": travas_g}
+            "regra_g_travas": travas_g, "ancora_em_protecao": protegidas_g}
 
 
 def item_do_plano(cfg: dict, p: dict, pn: dict, curto: str, d: date, k: int, r: dict, regra_n: dict | None,
@@ -1556,7 +1568,8 @@ def ler_regras(pares: list[str]) -> dict:
 def coerencia(cfg: dict, cals: dict, finais: dict, itens: list[dict], hoje: date, ordens: dict,
               bloqueios: set | None = None, dias: int = 60, ancora: dict | None = None,
               noites_filtro: set | None = None, plano_finais: dict | None = None, regras: dict | None = None,
-              suspeitas: dict | None = None, travas_g: list | None = None) -> list[dict]:
+              suspeitas: dict | None = None, travas_g: list | None = None,
+              protegidas_g: list | None = None) -> list[dict]:
     """Depois do motor: Panorâmica II entre Moinhos e Panorâmica I; Afrodite acima das outras (só nas noites em que o
     motor mexeu no Recanto); Balcony 10% abaixo da suíte com banheira livre (Regra G) em TODAS as noites de D0 a `dias`
     (regras.md: varredura de 60 dias; revisão de 31/10: Balcony a 99% da King Spa 7 em 14 e 17/12, noites que o motor
@@ -1570,12 +1583,15 @@ def coerencia(cfg: dict, cals: dict, finais: dict, itens: list[dict], hoje: date
     sobe; nas outras noites sobe no máximo o limite de passo da antecedência (pmax) sobre o preço atual dela, por
     rodada; a suíte com banheira no preço de proteção da esgotada (`regras`: regra vigente com o motivo da proteção, sem
     item novo do motor) não é âncora: vale a livre mais barata fora da proteção e, sem nenhuma, a Balcony só desce (não
-    passa de 90% da suíte). `travas_g` recebe as noites em que a trava segurou a Balcony. A regra dos 80% conta as
-    suítes com banheira sem o lote suspeito (`suspeitas`, C4)."""
+    passa de 90% da suíte). `travas_g` recebe as noites em que a trava mudou a Balcony (item gravado com a trava, item
+    removido ou item da Regra G que a trava deixou de gravar); `protegidas_g`, as suítes com banheira livres no preço de
+    proteção nas noites da Regra G (o validador as lê do plano). A regra dos 80% conta as suítes com banheira sem o lote
+    suspeito (`suspeitas`, C4) e, em D0, também não sobe a Balcony."""
     bloqueios = bloqueios or set()
     plano_finais = plano_finais or {}
     regras = regras or {}
     travas_g = travas_g if travas_g is not None else []
+    protegidas_g = protegidas_g if protegidas_g is not None else []
     from ordem_recanto import premio_afrodite
     esc = par_pace(cfg)["escada_vendas"]
     esc_on = bool(esc.get("ativa"))
@@ -1649,6 +1665,32 @@ def coerencia(cfg: dict, cals: dict, finais: dict, itens: list[dict], hoje: date
         if motivo and motivo not in it["motivo"]:
             it["motivo"] = (it["motivo"] + "; " + motivo)[:250]
         finais[(k, noite)] = efetivo(cfg, k, float(it["min_price"])) if it.get("min_price") else float(atual)
+
+    def cortar_q2(noite, b, maior, lo_q2, teto_q2):
+        """Revisão de 01/12 (decisão 5, ordem dono-2026-11-30-aplique-tudo): a Panorâmica II não passa da Panorâmica I. O
+        `ajustar` só sobe o piso e corta o teto; o passo de pace da própria Panorâmica II (status pela pousada, no ritmo)
+        ficava acima da Panorâmica I que a decisão 5 segurou (atrás da curva pelo próprio quarto). O piso do item vai à
+        mais cara das duas (`maior`, no % inteiro da base, como o PriceLabs aplica), nunca abaixo do piso da Panorâmica
+        II (`lo_q2`); o teto vai junto."""
+        d = data(noite)
+        it = por_chave.get(("Q2", noite))
+        if b is None or it is None or it.get("min_price") is None or congelada(ordens, "Q2", d) \
+                or ordens_por_data(ordens, "Q2", d):
+            return
+        if efetivo(cfg, "Q2", float(it["min_price"])) <= maior + 1:
+            return
+        bq2 = float(cfg["por_curto"]["Q2"]["base"])
+        corte = math.floor(bq2 * (1 + math.floor((maior / bq2 - 1) * 100 + 1e-9) / 100))
+        novo = max(corte, math.ceil(lo_q2))
+        if novo >= float(it["min_price"]):
+            return
+        it["min_price"] = novo
+        if it.get("max_price") is not None:
+            it["max_price"] = max(novo, min(math.floor(float(it["max_price"])), math.floor(max(lo_q2, teto_q2))))
+        # na frente do motivo (o do passo de pace mais a ordem do Recanto já chegam perto dos 250 caracteres)
+        it["motivo"] = (f"Panorâmica II cortada na Panorâmica I, R$ {maior:.0f} (revisão de 01/12, decisão 5 do "
+                        f"{ORDEM_APLIQUE_TUDO}): " + it["motivo"])[:250]
+        finais[("Q2", noite)] = efetivo(cfg, "Q2", float(novo))
 
     def livre_v(k, noite):
         return livre(k, noite) and (k, noite) not in bloqueios
@@ -1758,6 +1800,7 @@ def coerencia(cfg: dict, cals: dict, finais: dict, itens: list[dict], hoje: date
                     ajustar("Q2", noite, piso=lo_q2, teto=max(lo_q2, teto_q2),
                             motivo=f"Ordem do Recanto: Panorâmica II entre Moinhos ({ma}) e Panorâmica I ({mb})",
                             ordem_id="dono-2026-10-21-ordem-recanto")
+                cortar_q2(noite, b, maior, lo_q2, teto_q2)
             outras = [preco(k, noite) for k in ("Q7", "Q2", "Double") if livre(k, noite) and preco(k, noite) is not None]
             if outras and livre("Afrodite", noite):
                 pr = premio_afrodite(cfg, d)
@@ -1772,15 +1815,21 @@ def coerencia(cfg: dict, cals: dict, finais: dict, itens: list[dict], hoje: date
         fer = bool(periodo_feriado(cfg, d))
         if livre_v("Balcony", noite):
             refs_todas = [preco(k, noite) for k in ("VK7", "VK2") if livre_v(k, noite) and preco(k, noite) is not None]
-            if balcony_no_mercado(cfg, cals, noite, d, refs_todas, ordens, por_chave, itens, finais, desc, suspeitas):
+            kd = (d - hoje).days
+            if balcony_no_mercado(cfg, cals, noite, d, refs_todas, ordens, por_chave, itens, finais, desc, suspeitas,
+                                  kd=kd, travas_g=travas_g):
                 continue
             # decisão 15(a) (ordem dono-2026-11-30-aplique-tudo): a suíte com banheira no preço de proteção da esgotada
             # (noite reaberta por cancelamento) não é âncora da Regra G; vale a livre mais barata fora da proteção (28/11:
             # a Balcony 29/11, 0/6 a D1, ia de R$ 686 a R$ 2.464 pela King Spa 7 na proteção p90 de R$ 2.856)
             refs = [preco(k, noite) for k in ("VK7", "VK2") if livre_v(k, noite) and preco(k, noite) is not None
                     and not protegida(k, noite)]
+            for k in ("VK7", "VK2"):
+                if livre_v(k, noite) and preco(k, noite) is not None and protegida(k, noite):
+                    # vai no plano (`ancora_em_protecao`): o validador só aceita a Balcony abaixo da faixa sem item dela
+                    # quando a suíte de referência dele está aqui (revisão de 01/12)
+                    protegidas_g.append({"quarto": k, "data": noite, "preco": round(float(preco(k, noite)), 2)})
             bb = float(cfg["por_curto"]["Balcony"]["base"])
-            kd = (d - hoje).days
             if refs_todas and not refs:
                 # só suíte em proteção: a Balcony não sobe pela Regra G; só desce se passar de 90% dela (nunca acima da
                 # suíte, como o validador exige), sem passar do piso da própria Balcony
@@ -1864,6 +1913,7 @@ def coerencia(cfg: dict, cals: dict, finais: dict, itens: list[dict], hoje: date
                 cur_b = float(cals["Balcony"][noite]["price"])
                 trava = None
                 segura = False
+                reg_trava = None
                 if not fer and novo_b > cur_b + 0.5:
                     lim_b = cur_b if kd <= 0 else cur_b * (1 + pmax(cfg, kd) / 100.0)
                     if novo_b > lim_b + 0.5:
@@ -1876,16 +1926,22 @@ def coerencia(cfg: dict, cals: dict, finais: dict, itens: list[dict], hoje: date
                             novo_b = nb
                             trava = (f"sobe no máximo {pmax(cfg, kd):.0f}% por rodada a D{kd} (de R$ {cur_b:.0f} a "
                                      f"R$ {nb:.0f}; Regra G pede R$ {bb * (1 + p_b / 100):.0f})")
-                        travas_g.append({"data": noite, "trava": "d0" if kd <= 0 else "um_passo", "atual": cur_b,
-                                         "regra_g": round(bb * (1 + p_b / 100), 2), "novo": None if segura else novo_b})
+                        # revisão de 01/12: vai para o relatório só quando a trava muda a Balcony (abaixo)
+                        reg_trava = {"data": noite, "trava": "d0" if kd <= 0 else "um_passo", "atual": cur_b,
+                                     "regra_g": round(bb * (1 + p_b / 100), 2), "novo": None if segura else novo_b}
+                livre_b = not congelada(ordens, "Balcony", d) and not ordens_por_data(ordens, "Balcony", d)
+                na_faixa = it is None and atual_b is not None and (atual_b <= ok_hi if fer else ok_lo <= atual_b <= ok_hi)
                 if segura:
-                    if it is not None and not congelada(ordens, "Balcony", d) and not ordens_por_data(ordens, "Balcony", d):
+                    if it is not None and livre_b:
                         # a Regra G pede subir e a trava segura: a Balcony fica no preço de agora (o passo de pace dela para
                         # baixo a levaria mais longe da Regra G; "Balcony abaixo da Regra G" é o que o dono não quer)
                         itens.remove(it)
                         del por_chave[("Balcony", noite)]
                         finais.pop(("Balcony", noite), None)
-                elif it is None and atual_b is not None and (atual_b <= ok_hi if fer else ok_lo <= atual_b <= ok_hi):
+                        travas_g.append(reg_trava)
+                    elif it is None and livre_b and not na_faixa:
+                        travas_g.append(reg_trava)  # a Regra G gravaria a subida; a trava a segura no preço de agora
+                elif na_faixa:
                     pass  # já na faixa da Regra G (no feriado, basta não passar dos 90%)
                 elif fer and it is not None and float(it.get("min_price") or atual_b or 0) <= hi + 1:
                     pass  # feriado: item do motor já abaixo dos 90%, a Regra G não sobe a Balcony
@@ -1908,18 +1964,22 @@ def coerencia(cfg: dict, cals: dict, finais: dict, itens: list[dict], hoje: date
                         it["regra_g_trava"] = trava
                         it["motivo"] = (it["motivo"] + f"; trava da Regra G (decisão 15a, {ORDEM_APLIQUE_TUDO}): "
                                         + trava)[:250]
+                        travas_g.append(reg_trava)
                     finais[("Balcony", noite)] = float(novo_b)
     return itens
 
 
 def balcony_no_mercado(cfg: dict, cals: dict, noite: str, d: date, refs: list, ordens: dict, por_chave: dict,
-                       itens: list, finais: dict, desc: float, suspeitas: dict | None = None) -> bool:
+                       itens: list, finais: dict, desc: float, suspeitas: dict | None = None, kd: int | None = None,
+                       travas_g: list | None = None) -> bool:
     """Regra nova do dono (09/11, decisão 4 recusada): na noite do período com 80% ou mais das suítes com banheira da
     Villa vendidas (King Spa 7 + King Spa 2, 8 de 9), a Balcony vai ao preço de mercado do quarto sem banheira
     (plano_dono.balcony_mercado_enviado), nunca acima de 90% da suíte com banheira livre mais barata (Regra G, quando
     houver uma livre), nunca abaixo do limite de segurança nem, no feriado, de R$ 800 na vitrine. Piso = teto. True
     quando a regra vale na noite (a Regra G não roda); False fora dela. C4 (ordem dono-2026-11-30-aplique-tudo): a
-    contagem dos 80% não inclui as unidades de lote suspeito (`suspeitas`)."""
+    contagem dos 80% não inclui as unidades de lote suspeito (`suspeitas`). Revisão de 01/12 (decisão 15a, "em D0 a
+    Balcony nunca sobe"): com `kd` = 0, a regra dos 80% também não sobe a Balcony; ela fica no preço de agora (sem o
+    passo de pace dela) e a noite vai para `travas_g`."""
     o = ordem_do_plano(ordens, "Balcony", d)
     rn = PD.noite_regua(noite) if o else None
     if not rn:
@@ -1950,6 +2010,18 @@ def balcony_no_mercado(cfg: dict, cals: dict, noite: str, d: date, refs: list, o
     if it is None and abs(atual_b - novo_b) <= folga and piso_vig is not None and abs(piso_vig - novo_b) <= folga \
             and teto_vig is not None and abs(teto_vig - novo_b) <= folga:
         return True  # já no preço de mercado
+    cur_b = float(r["price"])
+    if kd is not None and kd <= 0 and novo_b > cur_b + 0.5:
+        # revisão de 01/12 (decisão 15a do dono, ordem dono-2026-11-30-aplique-tudo: "em D0 a Balcony nunca sobe"): o
+        # mercado do quarto sem banheira acima do preço de agora não sobe a Balcony em D0; o passo de pace dela (para
+        # baixo) sai, como na Regra G com trava: a Balcony fica no preço de agora
+        if it is not None:
+            itens.remove(it)
+            del por_chave[("Balcony", noite)]
+            finais.pop(("Balcony", noite), None)
+        if travas_g is not None:
+            travas_g.append({"data": noite, "trava": "d0", "atual": cur_b, "regra_80": novo_b, "novo": None})
+        return True
     mot = (f"Balcony no mercado do quarto sem banheira (plano do dono 09/11, regra dos 80%): {vend}/{tot} vendidas nas "
            f"suítes com banheira da Villa; Regra G suspensa na noite; mercado R$ {merc * PD.fator(rn, 'Balcony'):.0f} "
            f"público = R$ {merc:.0f} enviados" + (f", até 90% da suíte livre (R$ {hi})" if hi else "")
@@ -1974,6 +2046,8 @@ def relatorio_md(cfg: dict, res: dict, sombra: bool) -> str:
         cont[ln["status"]] += 1
     presas = [ln for ln in linhas if ln["preso_no_piso"]]
     out = [f"# Motor de pace — {res['hoje']} ({'MODO SOMBRA: nada a gravar' if sombra else 'plano para gravar'})", ""]
+    if res.get("sem_regras"):
+        out += [AVISO_SEM_REGRAS, ""]
     out.append(f"Noites analisadas: {len(linhas)} (à frente {cont['frente']}, no ritmo {cont['ritmo']}, atrás {cont['atras']}, "
                f"muito atrás {cont['muito_atras']}); itens de preço: {len(itens)}; noites fora do motor: {len(fora)}; "
                f"presas no piso: {len(presas)}.")
@@ -2006,7 +2080,8 @@ def relatorio_md(cfg: dict, res: dict, sombra: bool) -> str:
         if res.get("plano_sem_regua"):
             out.append("Noites do período SEM régua (ficaram com o motor de hoje; refaça a régua): "
                        + ", ".join(res["plano_sem_regua"]))
-    seguradas = [ln for ln in linhas if ln.get("segurou")]
+    # D0 fica fora: a noite de hoje já não subiria ("hoje nunca sobe"); a decisão 5 não mudou nada nela
+    seguradas = [ln for ln in linhas if ln.get("segurou") and ln.get("D", 1) > 0]
     com_lote = [ln for ln in linhas if ln.get("lote_suspeito")]
     if seguradas or com_lote or res.get("regra_g_travas"):
         out += ["", f"## Aplique tudo do dono de 30/11 ({ORDEM_APLIQUE_TUDO})", ""]
@@ -2149,6 +2224,8 @@ def main(argv=None) -> int:
             print(f"AVISO: a ordem {o_['id']} reposiciona até {o_['ate']}, mas o plano vai só até {fim.isoformat()} "
                   f"(--dias {a.dias}): rode com --dias {(data(o_['ate']) - hoje).days} e --regras até {o_['ate']}, "
                   "senão as noites depois do horizonte ficam só com o passo diário")
+    if not regras:
+        print(AVISO_SEM_REGRAS)
     suspeitas = carregar_suspeitas(a.suspeitas)
     if suspeitas:
         print(f"C4: {sum(len(x) for x in suspeitas.values())} suíte-noites com lote suspeito ({a.suspeitas}) fora da conta "
@@ -2166,7 +2243,7 @@ def main(argv=None) -> int:
         print(f"AVISO: {r_['quarto']} {r_['data']}: a regra apagada tinha estadia {r_['regra']} e o item regrava "
               f"{r_['item']}; pode ser janela aberta (dono 16/11, 'temos que vender as janelas'): rode de novo com "
               "--janelas <rascunho>/janelas.json (o --janelas-json do calendario_12m de hoje) antes de gravar")
-    md = relatorio_md(cfg, dict(res, itens=itens), sombra)
+    md = relatorio_md(cfg, dict(res, itens=itens, sem_regras=not regras), sombra)
     if nulos:
         md += "\n## Sem efeito (já vigentes, fora do plano e do ledger)\n\n" + "".join(
             f"- {x['quarto']} {x['data']}: piso/teto R$ {x['min_price']}\n" for x in nulos)
@@ -2177,7 +2254,10 @@ def main(argv=None) -> int:
         print(f"sem efeito (já vigente): {x['quarto']} {x['data']} piso/teto R$ {x['min_price']}")
     if a.saida:
         with open(a.saida, "w", encoding="utf-8") as f:
-            json.dump({"hoje": res["hoje"], "itens": itens, "sombra": sombra}, f, ensure_ascii=False, indent=1)
+            # `ancora_em_protecao`: o validador (trava_regra_g) só aceita a Balcony abaixo da faixa da Regra G sem item
+            # dela quando a suíte de referência dele está no preço de proteção (decisão 15a; revisão de 01/12)
+            json.dump({"hoje": res["hoje"], "itens": itens, "sombra": sombra,
+                       "ancora_em_protecao": res.get("ancora_em_protecao") or []}, f, ensure_ascii=False, indent=1)
         print(f"{len(itens)} itens em {a.saida}{' (SOMBRA: não grave)' if sombra else ''}")
         sa = a.saida_apagar or re.sub(r"\.json$", "", a.saida) + "_apagar.json"
         if apagar:

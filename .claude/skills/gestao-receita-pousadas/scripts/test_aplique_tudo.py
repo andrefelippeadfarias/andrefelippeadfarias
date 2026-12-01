@@ -1341,5 +1341,144 @@ class TestRevisao5(Base):
         self.assertNotIn(("VK7", n), self.por(res))
 
 
+class TestRevisao6(Base):
+    """Revisão 6 de 01/12 do "Aplique tudo": (1) o sem_efeito compara o item com o piso e o teto da regra vigente, não
+    com os do recálculo (na rotina leve, o das 07:53, anterior à gravação da manhã); (2) C4: no empate do passo com e sem
+    o lote suspeito, fica a decisão sem o lote (status, alvo e teto do item)."""
+
+    ANC = {"p25": 900, "p50": 1200, "p75": 1500, "p90": 1900, "mx": 2200, "busca": "2026-11-30"}
+
+    def caminho_cli(self, res, regras, cals, hoje, ordens):
+        """Os itens do plano pelo caminho da CLI (pace.main): ajustar_tetos e sem_efeito, com os calendários crus."""
+        with PD.com_ordens(ordens):
+            its, apg = pace.ajustar_tetos(self.cfg, [dict(x) for x in res["itens"]], regras, cals, hoje=hoje) \
+                if regras else ([dict(x) for x in res["itens"]], [])
+            return pace.sem_efeito(self.cfg, its, cals, regras, {(x["quarto"], x["data"]) for x in apg})
+
+    # ---------- (1) sem_efeito com a regra vigente
+    def test_sem_efeito_usa_a_regra_vigente(self):
+        n = "2026-12-10"
+        rp = TestRevisao5.regra_piso_teto
+        it = {"tipo": "data", "quarto": "Balcony", "data": n, "min_price": 1562.1, "max_price": 1562.1, "motivo": "teste"}
+        rec = {"Balcony": {n: row(1562.1, "0/6", 1562.1, 1562.1)}}            # recálculo das 07:53 (regra de ontem)
+        # a regra gravada de manhã (R$ 1.422,40) é a vigente: o item muda o preço e fica (antes: "sem efeito")
+        fica, nulos = pace.sem_efeito(self.cfg, [it], rec, {"Balcony": {n: rp(self, "Balcony", n, 1422.4)}}, set())
+        self.assertEqual((fica, nulos), ([it], []))
+        # a regra vigente já no valor do item: sem efeito, como antes (com ou sem o recálculo dela)
+        for cal in (rec, {"Balcony": {n: row(1422.4, "0/6", 1422.4, 1422.4)}}, {}):
+            fica, nulos = pace.sem_efeito(self.cfg, [it], cal, {"Balcony": {n: rp(self, "Balcony", n, 1562.1)}}, set())
+            self.assertEqual((fica, nulos), ([], [it]))
+        # sem regra na noite: vale o recálculo, como antes
+        self.assertEqual(pace.sem_efeito(self.cfg, [it], rec, {}, set()), ([], [it]))
+        self.assertEqual(pace.sem_efeito(self.cfg, [it], {"Balcony": {n: row(1422.4, "0/6", 1422.4, 1422.4)}}, {},
+                                         set()), ([it], []))
+        # regra vigente só com piso no valor do item (sem teto): o teto do item é novo, fica (o recálculo não conta)
+        so_piso = {k: x for k, x in rp(self, "Balcony", n, 1562.1).items() if not k.startswith("max_price")}
+        self.assertEqual(pace.sem_efeito(self.cfg, [it], rec, {"Balcony": {n: so_piso}}, set()), ([it], []))
+
+    def test_rotina_leve_trava_da_regra_g_nao_some(self):
+        """01/12, noite 10/12 (D9), ordens reais. Ontem: Balcony com piso = teto em +23% (R$ 1.562,10). Manhã: King Spa 7
+        R$ 1.430 (6/7), King Spa 2 R$ 1.900 (0/2); o pace leva a King Spa 7 a R$ 1.574, a King Spa 2 a R$ 2.090 e desce a
+        Balcony a R$ 1.422,40 (Regra G). Rotina leve: a King Spa 7 vende a última unidade (recálculo novo só dela); King
+        Spa 2 e Balcony com o recálculo das 07:53. Antes: o item da trava da Balcony (R$ 1.422 a R$ 1.562) saía como "sem
+        efeito (já vigente)" e o validador dava "ERRO Regra G 2026-12-10: Balcony 1562 mais de 5% abaixo do alvo 1710",
+        travando o plano leve (com a proteção da King Spa 7). Em 9fa810a, sem a trava, o plano passava."""
+        hoje, n = date(2026, 12, 1), "2026-12-10"
+        anc = anc_semana(n, **self.ANC)
+        rp = TestRevisao5.regra_piso_teto
+        b = float(self.cfg["por_curto"]["Balcony"]["base"])
+        ontem = {"Balcony": {n: rp(self, "Balcony", n, round(b * 1.23, 2), "Regra G (ontem)")},
+                 "VK7": {n: {"date": n, "min_price": "-4", "min_price_type": "percent_base", "max_price": "62",
+                             "max_price_type": "percent_base", "reason": "Escada (ontem)"}}}
+        manha = {"VK7": {n: row(1430, "6/7", 1420.8, 2400)}, "VK2": {n: row(1900, "0/2", 1900, 2400)},
+                 "Balcony": {n: row(1562.1, "0/6", 1562.1, 1562.1)}}
+        agora_m = dt.datetime(2026, 12, 1, 10, 53, tzinfo=dt.timezone.utc)
+        res_m = self.plano(manha, hoje, 9, anc, ordens=ORDENS_REAIS, regras=ontem, agora=agora_m)
+        its_m, _ = self.caminho_cli(res_m, ontem, manha, hoje, ORDENS_REAIS)
+        pm = self.por({"itens": its_m})
+        self.assertEqual((pm[("VK7", n)]["min_price"], pm[("VK2", n)]["min_price"], pm[("Balcony", n)]["min_price"]),
+                         (1574, 2090, 1422.4))
+        # gravado de manhã: as regras vigentes passam a ser as dos itens (piso = teto)
+        rg = dict(ontem, **{q: {n: rp(self, q, n, float(pm[(q, n)]["min_price"]))} for q in ("VK7", "VK2", "Balcony")})
+        lo7 = round(float(self.cfg["por_curto"]["VK7"]["base"]) * (1 + float(rg["VK7"][n]["min_price"]) / 100), 2)
+        leve = dict(manha, VK7={n: row(lo7, "7/7", lo7, lo7)})
+        res = self.plano(leve, hoje, 9, anc, ordens=ORDENS_REAIS, regras=rg, noites_filtro={("VK7", n)},
+                         agora=dt.datetime(2026, 12, 1, 19, 53, tzinfo=dt.timezone.utc))
+        fica, nulos = self.caminho_cli(res, rg, leve, hoje, ORDENS_REAIS)
+        self.assertEqual(nulos, [])
+        p = self.por({"itens": fica})
+        self.assertTrue(p[("VK7", n)]["protecao"])
+        bi = p[("Balcony", n)]
+        self.assertEqual((bi["min_price"], bi["max_price"], bi["preco_recalculo"]), (1562.1, 1562.1, 1562.1))
+        self.assertAlmostEqual(bi["preco_antes"], 1422.4, places=2)
+        self.assertIn("10% por rodada a D9", bi["regra_g_trava"])
+        plano = {"hoje": hoje.isoformat(), "itens": fica, "ancora_em_protecao": res["ancora_em_protecao"]}
+        cod, saida = TestRevisao5.rodar_cli(plano, leve, hoje, 9, True)        # a Balcony com a coleta das 07:53
+        self.assertEqual(cod, 0, saida)
+        self.assertNotIn("ERRO", saida)
+        self.assertIn("pela trava da Regra G", saida)
+        # sem o item da Balcony (o que o sem_efeito fazia): ERRO, o plano leve inteiro trava
+        cod, saida = TestRevisao5.rodar_cli(dict(plano, itens=[x for x in fica if x["quarto"] != "Balcony"]), leve,
+                                            hoje, 9, True)
+        self.assertEqual(cod, 1, saida)
+        self.assertIn("ERRO Regra G 2026-12-10: Balcony 1562 mais de 5% abaixo do alvo 1710", saida)
+
+    def test_rotina_leve_regra_g_sem_trava_nao_some(self):
+        """Variante silenciosa (já em 9fa810a): 07/12, noite 17/12. Recálculo das 07:53 da Balcony a R$ 1.511,30 (regra de
+        ontem, piso = teto) e a regra da manhã a R$ 1.422,40; a King Spa 7 vende (4/7) e sobe a R$ 1.742. O item da Regra
+        G a R$ 1.511,30 saía como "sem efeito" e a Balcony ficava nos R$ 1.422 (alvo R$ 1.568)."""
+        hoje, n = date(2026, 12, 7), "2026-12-17"
+        anc = anc_semana(n, **self.ANC)
+        rp = TestRevisao5.regra_piso_teto
+        rg = {"Balcony": {n: rp(self, "Balcony", n, 1422.4)}, "VK7": {n: rp(self, "VK7", n, 1574)},
+              "VK2": {n: rp(self, "VK2", n, 2030)}}
+        lo7 = round(float(self.cfg["por_curto"]["VK7"]["base"]) * (1 + float(rg["VK7"][n]["min_price"]) / 100), 2)
+        leve = {"VK7": {n: row(lo7, "4/7", lo7, lo7)}, "VK2": {n: row(2500, "0/2")},
+                "Balcony": {n: row(1511.3, "0/6", 1511.3, 1511.3)}}
+        res = self.plano(leve, hoje, 10, anc, ordens=ORDENS_REAIS, regras=rg, noites_filtro={("VK7", n)},
+                         agora=dt.datetime(2026, 12, 7, 19, 53, tzinfo=dt.timezone.utc))
+        fica, nulos = self.caminho_cli(res, rg, leve, hoje, ORDENS_REAIS)
+        self.assertEqual(nulos, [])
+        p = self.por({"itens": fica})
+        self.assertEqual(p[("VK7", n)]["min_price"], 1742)
+        self.assertEqual((p[("Balcony", n)]["min_price"], p[("Balcony", n)]["preco_recalculo"]), (1511.3, 1511.3))
+        v = self.validar(fica, hoje, leve, res)
+        self.assertEqual(v.erros, [])
+
+    # ---------- (2) C4: empate do passo com e sem o lote
+    def test_lote_no_empate_nao_sobe_o_teto(self):
+        """King Spa 7 a R$ 1.500 com 5/7, 2 delas de lote suspeito; King Spa 2 1/2, Balcony 1/6; mercado p50 R$ 1.500 e
+        p90 R$ 2.600. O passo com e sem o lote é o mesmo, e o motor ficava com a decisão pelas brutas: teto de R$ 3.487
+        (p83, "frente") no Natal (ordens reais, D14) e na noite sem ordem de escada (D11). Tem de dar o mesmo item que as
+        mesmas 3 vendas de verdade sem lote."""
+        casos = ((date(2026, 12, 9), "2026-12-23", ORDENS_REAIS, (2565, 2729.0), "ritmo"),
+                 (date(2026, 12, 4), "2026-12-15", {}, (1651, 2974.0), "frente"))
+        for hoje, n, ordens, (mn, mx), st in casos:
+            k = (date.fromisoformat(n) - hoje).days
+            anc = anc_semana(n, p25=1100, p50=1500, p75=1900, p90=2600, mx=3200)
+            rg = {"VK7": {n: {"date": n, "min_price": "1", "min_price_type": "percent_base", "reason": "Pace"}}}
+
+            def item(mu, suspeitas):
+                cals = {"VK7": {n: row(1500, mu)}, "VK2": {n: row(1500, "1/2")}, "Balcony": {n: row(1200, "1/6")}}
+                res = self.plano(cals, hoje, k, anc, ordens=ordens, regras=rg, suspeitas=suspeitas)
+                fica, _ = self.caminho_cli(res, rg, cals, hoje, ordens)
+                v = self.validar(fica, hoje, cals, res, ordens=ORDENS_REAIS, suspeitas=suspeitas)
+                return self.por({"itens": fica})[("VK7", n)], self.linha(res, "VK7", n), v
+            gemeo, ln_g, _ = item("3/7", None)
+            lote, ln, v = item("5/7", {"VK7": {n: 2}})
+            self.assertEqual((gemeo["min_price"], gemeo["max_price"]), (mn, mx), n)
+            self.assertEqual((lote["min_price"], lote["max_price"]), (mn, mx), n)     # antes: max 3487
+            self.assertEqual(ln["status"], st)
+            self.assertEqual((ln["status"], ln["alvo_enviado"]), (ln_g["status"], ln_g["alvo_enviado"]))
+            self.assertEqual(lote["pace"]["vendidas"], 3)
+            self.assertEqual(ln["lote_suspeito"], 2)
+            self.assertIn("2 de lote suspeito fora da conta da subida", lote["motivo"])
+            self.assertEqual(v.erros, [])
+            # sem o arquivo de lote, as 5 vendidas contam (como antes): teto pelo p83
+            bruta, ln_b, _ = item("5/7", None)
+            self.assertEqual((bruta["min_price"], bruta["max_price"], ln_b["status"]), (mn, 3487.0, "frente"))
+            self.assertNotIn("lote suspeito", bruta["motivo"])
+
+
 if __name__ == "__main__":
     unittest.main()

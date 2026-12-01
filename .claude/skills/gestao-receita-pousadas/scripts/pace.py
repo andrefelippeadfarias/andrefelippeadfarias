@@ -856,7 +856,9 @@ def protecao_esgotada(cfg: dict, p: dict, anc: dict, origem: str, curto: str, d:
 def sem_efeito(cfg: dict, itens: list[dict], cals: dict, regras: dict, apagar: set) -> tuple[list[dict], list[dict]]:
     """(itens, nulos): tira o item que trava piso = teto num valor que já é o vigente (31/10: a Balcony de 04/11 desceu
     pelo pace e voltou a R$ 723,90 pela Regra G, o mesmo de antes). Gravar não muda nada e o ledger registraria um passo
-    que não houve, travando o passo verdadeiro do dia. Só vale para item com piso e teto, sem apagar nem min_stay novo."""
+    que não houve, travando o passo verdadeiro do dia. Só vale para item com piso e teto, sem apagar nem min_stay novo.
+    Com regra por data vigente na noite, o piso e o teto vigentes são os DELA (como em preco_no_vigente), não os do
+    recálculo: na rotina leve o recálculo pode ser o das 07:53, anterior à gravação da manhã (revisão 6 de 01/12)."""
     fica, nulos = [], []
     for it in itens:
         k = (it["quarto"], it["data"])
@@ -865,7 +867,13 @@ def sem_efeito(cfg: dict, itens: list[dict], cals: dict, regras: dict, apagar: s
             continue
         r = (cals.get(it["quarto"]) or {}).get(it["data"]) or {}
         rg = (regras.get(it["quarto"]) or {}).get(it["data"])
-        cur_min, cur_max = vigente(cfg, it["quarto"], r, rg, "min_price"), vigente(cfg, it["quarto"], r, rg, "max_price")
+        # revisão 6 de 01/12: com a regra vigente, o min_price/max_price do recálculo não conta (vigente() lê o recálculo
+        # primeiro). Na rotina leve, a Balcony com o recálculo das 07:53 (regra de ontem, piso = teto em R$ 1.562,10) e a
+        # regra gravada de manhã a R$ 1.422,40: o item da trava da Regra G a R$ 1.562,10 saía como "sem efeito (já
+        # vigente)", a Balcony ficava nos R$ 1.422 e o validador dava "ERRO Regra G ... Balcony 1562 mais de 5% abaixo do
+        # alvo", travando o plano leve inteiro (01/12, noite 10/12, com a proteção da King Spa 7 que acabara de esgotar)
+        r_ = {} if rg else r
+        cur_min, cur_max = vigente(cfg, it["quarto"], r_, rg, "min_price"), vigente(cfg, it["quarto"], r_, rg, "max_price")
         novo = max(efetivo(cfg, it["quarto"], float(it["min_price"])),
                    efetivo(cfg, it["quarto"], float(it["max_price"]), para_baixo=True))
         if cur_min is not None and cur_max is not None and abs(novo - cur_min) <= 1 and abs(novo - cur_max) <= 1:
@@ -1186,7 +1194,11 @@ def _plano(cfg: dict, ancora: dict, cals: dict, hoje: date, ordens: dict, passos
             if (v_liq, vv_liq) != (v, vv) and x["novo"] > atual:
                 # C4: a subida conta só as vendidas sem o lote suspeito; sem ele o preço sobe menos (ou segura)
                 y = decidir(v_liq, vv_liq)
-                if y["novo"] < x["novo"]:
+                # revisão 6 de 01/12: também no empate (o passo com e sem o lote é o mesmo: os dois no pmax ou presos no
+                # mesmo piso) fica a decisão sem o lote. Com as brutas, o status, o percentil e o teto do item (alvo_env)
+                # contavam o lote como venda: King Spa 7 5/7 com 2 de lote na noite de Natal (D14) ia com teto de
+                # R$ 3.487 (p83, "frente"), contra R$ 2.729 com as mesmas 3 vendas de verdade sem lote
+                if y["novo"] <= x["novo"]:
                     if y["novo"] <= atual:
                         y.update(novo=atual, preso=None, capado=False)  # descida pela conta sem lote não vale: segura
                     x = dict(y, lote=v - v_liq if not pela_pousada else vv - vv_liq)
@@ -1199,9 +1211,9 @@ def _plano(cfg: dict, ancora: dict, cals: dict, hoje: date, ordens: dict, passos
             # escada (revisão 01/11): o degrau compara o valor que o PriceLabs aplica (piso arredondado para cima em 1% da
             # base); com o valor cru, o degrau de uma reserva (ex.: R$ 755 → 777, 2,9%) ficava abaixo da tolerância e sumia
             direcao = "sobe" if novo_cmp > atual * (1 + p["tolerancia"]) else ("desce" if novo < atual * (1 - p["tolerancia"]) else None)
-            # C4 (revisão de 01/12): na subida, a conta é sempre a sem o lote suspeito, também quando o passo com e sem o lote
-            # é o mesmo (os dois no pmax, noite bem abaixo do alvo) e o motor ficou com a decisão pelas brutas: a cadência
-            # por venda e o ledger contam só as vendas de verdade (antes, a reserva de lote liberava mais um passo no dia)
+            # C4 (revisão de 01/12): na subida, a conta é sempre a sem o lote suspeito, também quando o motor ficou com a
+            # decisão pelas brutas (desde a revisão 6, só quando sem o lote o passo seria MAIOR): a cadência por venda e o
+            # ledger contam só as vendas de verdade (antes, a reserva de lote liberava mais um passo no dia)
             lote_n = x["lote"] or ((vv - vv_liq) if direcao == "sobe" else 0)
             novo_r = math.ceil(novo) if direcao == "sobe" else (math.floor(novo) if direcao == "desce" else round(novo))
             if capado:

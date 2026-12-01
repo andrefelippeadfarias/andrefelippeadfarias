@@ -1533,7 +1533,8 @@ class Validador:
         abaixo do alvo (fora do feriado); aviso acima dos 90% (também no feriado, revisão de 31/10). Com percentual,
         compara o piso; contra suíte fora do plano, vira aviso. Regra G com trava (decisão 15a do dono, 30/11): a
         Balcony abaixo da faixa em D0, com `regra_g_trava` no item ou sem item dela e da referência é aviso
-        (trava_regra_g), salvo item que desce abaixo do preço de antes."""
+        (trava_regra_g), salvo item que desce abaixo do preço de antes. Regra dos 80% (plano do dono de 09/11): aviso
+        com o item da Balcony da ordem do plano ou sem item dela (balcony_da_regra_80, revisão de 01/12)."""
         desc = self.par.get("regra_g_desconto", 0.10)
         datas = {d for (k, d) in finais if k in ("Balcony", "VK7", "VK2")}
         for d in sorted(datas):
@@ -1566,13 +1567,14 @@ class Validador:
             if fer:
                 continue  # no feriado a Regra G só baixa a Balcony: o piso de feriado pode deixá-la abaixo do alvo
             vend_v = self.vendidas_banheira_villa(d)
-            if balc < alvo * 0.95 and self.ordem_item.get(("Balcony", d)) == PD.ORDEM_ID and vend_v is not None \
-                    and PD.balcony_no_mercado(*vend_v):
+            regra_80 = self.balcony_da_regra_80(d, finais, balc, alvo) if balc < alvo * 0.95 and vend_v is not None \
+                and PD.balcony_no_mercado(*vend_v) else None
+            if regra_80:
                 # plano do dono de 09/11 (regra dos 80%): com 8 ou mais das 9 suítes com banheira da Villa vendidas
                 # (calendário de --precos), a Balcony vai ao mercado do quarto sem banheira; acima da suíte segue ERRO
                 self.avisos.append(f"aviso Regra G {d}: Balcony {balc:.0f} abaixo do alvo {alvo:.0f} no mercado do quarto "
                                    f"sem banheira pela ordem {PD.ORDEM_ID} ({vend_v[0]}/{vend_v[1]} vendidas nas suítes "
-                                   "com banheira da Villa)")
+                                   f"com banheira da Villa){'' if regra_80 == 'item' else '; ' + regra_80}")
                 continue
             libera_g = [o.get("id") for o in (self.ordens or {}).values()
                         if cobre(o, "Balcony", data(d)) and "regra_g" in (o.get("libera") or [])
@@ -1629,6 +1631,31 @@ class Validador:
         if not balcony_no_plano and prot:
             return f"a suíte com banheira de referência ({ref}) está no preço de proteção da esgotada e não ancora a Regra G"
         return None
+
+    def balcony_da_regra_80(self, d: str, finais: dict, balc: float, alvo: float) -> str | None:
+        """Na noite com 80% ou mais das suítes com banheira da Villa vendidas (conferido antes, pelo calendário de
+        --precos), a Balcony abaixo da faixa da Regra G é a regra dos 80% do plano do dono de 09/11 (mercado do quarto sem
+        banheira; Regra G suspensa na noite)? "item" quando o plano mexe no preço da Balcony com o item da ordem do plano
+        (`ordem_id` == PD.ORDEM_ID; escopo em escopo_plano); o texto do aviso quando o plano não mexe no preço dela, a
+        ordem do plano vale para a Balcony na noite, que está na régua (como em pace.balcony_no_mercado), e a Balcony
+        (`balc`, do calendário de --precos) não está abaixo do mercado da régua nem do `alvo` da Regra G, o menor dos dois,
+        menos a folga do % inteiro (1% da base + R$ 1: o pace nunca a deixa abaixo disso); senão None.
+        Revisão de 01/12 (2ª revisão do "Aplique tudo"): a Balcony que já estava no mercado desde uma rodada anterior não
+        ganha item (pace: "já no preço de mercado"; a CLI tira o item sem efeito) e caía em trava_regra_g e no ERRO
+        "Balcony mais de 5% abaixo do alvo" (07/12, noite 10/12: King Spa 7 6/7 a R$ 1.500, King Spa 2 2/2 com item de
+        proteção e Balcony 0/6 a R$ 686); em dezembro, noite com 8 de 9 suítes com banheira vendidas travava o plano
+        inteiro. Com item da Balcony de outra ordem, ou sem item e abaixo do mercado (D0, que o pace segura, fica com
+        trava_regra_g), segue a Regra G."""
+        if ("Balcony", d) in finais:
+            return "item" if self.ordem_item.get(("Balcony", d)) == PD.ORDEM_ID else None
+        rn = PD.noite_regua(d) if PD.ativo(d, self.ordens, "Balcony") else None
+        merc = PD.balcony_mercado_enviado(rn, rn.get("tipo", "semana")) if rn else None
+        if merc is None:
+            return None
+        folga = 0.01 * float(self.cfg["por_curto"]["Balcony"]["base"]) + 1
+        if balc < min(merc, alvo) - folga:
+            return None
+        return f"sem item da Balcony no plano: já no mercado (R$ {merc:.0f} enviados) desde uma rodada anterior"
 
     def vendidas_banheira_villa(self, d: str) -> tuple[int, int] | None:
         """(vendidas, unidades) das suítes com banheira da Villa na noite, pelo calendário de --precos; None sem os dois

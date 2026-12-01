@@ -2009,7 +2009,9 @@ def balcony_no_mercado(cfg: dict, cals: dict, noite: str, d: date, refs: list, o
     folga = 0.01 * bb + 1
     if it is None and abs(atual_b - novo_b) <= folga and piso_vig is not None and abs(piso_vig - novo_b) <= folga \
             and teto_vig is not None and abs(teto_vig - novo_b) <= folga:
-        return True  # já no preço de mercado
+        # já no preço de mercado: sem item; o validador aceita a Balcony abaixo da Regra G pela regra dos 80% sem item
+        # dela (validar_plano.balcony_da_regra_80, revisão de 01/12)
+        return True
     cur_b = float(r["price"])
     if kd is not None and kd <= 0 and novo_b > cur_b + 0.5:
         # revisão de 01/12 (decisão 15a do dono, ordem dono-2026-11-30-aplique-tudo: "em D0 a Balcony nunca sobe"): o

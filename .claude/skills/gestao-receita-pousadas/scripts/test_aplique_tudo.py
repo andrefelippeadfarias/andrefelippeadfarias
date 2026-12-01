@@ -21,6 +21,7 @@ from validar_plano import Validador, juntar_item_data
 
 ORDENS_REAIS = carregar_ordens()
 PLANO = {PD.ORDEM_ID: ORDENS_REAIS[PD.ORDEM_ID]}
+SEM_PLANO = {k: o for k, o in ORDENS_REAIS.items() if k != PD.ORDEM_ID}  # sem o plano do dono (e a regra dos 80%)
 PROTECAO = ("Proteção da noite esgotada (7/7; Regra J desligada pelo dono em 31/10): piso no p90 do mercado com hidro, "
             "R$ 1856 público = R$ 2855 enviados (busca própria); teto livre")
 
@@ -76,11 +77,12 @@ class Base(unittest.TestCase):
     def linha(res, q, n):
         return next(x for x in res["linhas"] if x["quarto"] == q and x["data"] == n)
 
-    def validar(self, itens, hoje, cals, res=None, protegidas=None):
+    def validar(self, itens, hoje, cals, res=None, protegidas=None, ordens=None):
         """O validador como na rotina: com o plano do pace (`res`), a lista `ancora_em_protecao` que vai no plano."""
         if protegidas is None and res is not None:
             protegidas = res.get("ancora_em_protecao")
-        v = Validador(self.cfg, hoje, precos_de(self.cfg, cals), ordens=ORDENS_REAIS, protegidas=protegidas)
+        v = Validador(self.cfg, hoje, precos_de(self.cfg, cals), ordens=ORDENS_REAIS if ordens is None else ordens,
+                      protegidas=protegidas)
         v.validar(itens)
         return v
 
@@ -337,10 +339,15 @@ class TestDecisao15aRegraGComTrava(Base):
         v = self.validar(res["itens"], date(2026, 11, 26), cals, res)
         self.assertEqual([e for e in v.erros if "Regra G" in e], [])
         # revisão de 01/12: um item de outra King Spa na noite (aqui, a King Spa 2) não basta para o aviso; vale a King
-        # Spa 7 na lista `ancora_em_protecao` do plano
+        # Spa 7 na lista `ancora_em_protecao` do plano. O validador com as ordens do pace deste caso (sem o plano do dono):
+        # com ele, a noite tem 8 de 9 suítes com banheira vendidas e a Balcony de R$ 686 já está no mercado do quarto sem
+        # banheira (regra dos 80%, aviso à parte; 2ª revisão de 01/12)
         vk2 = {"tipo": "data", "quarto": "VK2", "data": n, "min_price": 2500, "motivo": "teste"}
         self.assertEqual([e for e in self.validar([vk2], date(2026, 11, 26), cals, res).erros if "Regra G" in e], [])
-        self.assertTrue(any("Regra G" in e for e in self.validar([vk2], date(2026, 11, 26), cals).erros))
+        self.assertTrue(any("Regra G" in e for e in self.validar([vk2], date(2026, 11, 26), cals, ordens=SEM_PLANO).erros))
+        v = self.validar([vk2], date(2026, 11, 26), cals)
+        self.assertEqual([e for e in v.erros if "Regra G" in e], [])
+        self.assertTrue(any("mercado do quarto sem banheira" in a and "sem item da Balcony" in a for a in v.avisos))
         # sem o motivo da proteção na regra, a King Spa 7 é âncora e a Balcony sobe (um passo, D3: 20%)
         n, cals, res = self.caso_2811(date(2026, 11, 26), regras=False)
         b = self.por(res)[("Balcony", n)]
@@ -434,6 +441,109 @@ class TestValidadorRegraGComTrava(Base):
                 "motivo": "teste"}
         self.assertTrue(any("Regra G" in e for e in self.validar([vk7, balc], date(2026, 12, 10),
                                                                  self.precos(n, 760)).erros))
+
+
+class TestRegraGBalconyJaNoMercado(Base):
+    """Revisão de 01/12 (2ª revisão do "Aplique tudo"): a Balcony que já está no preço de mercado do quarto sem banheira
+    (regra dos 80% do plano do dono de 09/11, aplicada numa rodada anterior) não ganha item no plano (pace: "já no preço
+    de mercado"; a CLI tira o item sem efeito). O validador aceitava o aviso dos 80% só com o item dela e dava ERRO
+    "Balcony mais de 5% abaixo do alvo" (Regra G); em dezembro, noite com 8 de 9 suítes com banheira vendidas travaria o
+    plano inteiro."""
+    N, HOJE = "2026-12-10", date(2026, 12, 7)
+
+    def villa(self, balcony=686, mu_vk7="6/7"):
+        """King Spa 7 a R$ 1.500, King Spa 2 esgotada (2/2: item de proteção no plano) e Balcony 0/6 com piso = teto no
+        preço dela (o mercado do quarto sem banheira na noite é R$ 685,80 enviados)."""
+        n = self.N
+        return {"VK7": {n: row(1500, mu_vk7)}, "VK2": {n: row(1500, "2/2")},
+                "Balcony": {n: row(balcony, "0/6", mn=balcony, mx=balcony)}}
+
+    @staticmethod
+    def erros_g(v):
+        return [e for e in v.erros if "Regra G" in e]
+
+    def aviso_80_sem_item(self, v):
+        return any("mercado do quarto sem banheira" in a and "sem item da Balcony" in a for a in v.avisos)
+
+    def test_king_spa_2_esgotada_com_protecao_e_balcony_ja_no_mercado(self):
+        """O caso da revisão: King Spa 7 6/7 com a cadência segurando, King Spa 2 com item de proteção (R$ 2.154) e a
+        Balcony a R$ 686 com piso e teto em 686: o plano só tem o item da King Spa 2."""
+        n = self.N
+        self.passos = {"passos": [{"quarto": "VK7", "noite": n, "de": 1400, "para": 1500, "direcao": "sobe",
+                                   "status": "ritmo", "vendidas": 6, "base": "quarto", "total": 7,
+                                   "gravado_em": "2026-12-07T11:00:00+00:00", "chegou_ao_canal": False}]}
+        cals = self.villa()
+        res = self.plano(cals, self.HOJE, 4, anc_semana(n), ordens=PLANO,
+                         agora=dt.datetime(2026, 12, 7, 15, 0, tzinfo=dt.timezone.utc))
+        it = self.por(res)
+        self.assertEqual(set(it), {("VK2", n)})                            # a Balcony já está no mercado: sem item
+        self.assertTrue(it[("VK2", n)]["protecao"])
+        self.assertIn("ainda não chegou ao canal", self.linha(res, "VK7", n)["cadencia"])
+        v = self.validar(res["itens"], self.HOJE, cals, res)
+        # antes: "ERRO Regra G 2026-12-10: Balcony 686 mais de 5% abaixo do alvo 1350 (10% abaixo de 1500)"
+        self.assertEqual(self.erros_g(v), [])
+        self.assertTrue(self.aviso_80_sem_item(v), v.avisos)
+        self.assertTrue(any("8/9 vendidas" in a for a in v.avisos), v.avisos)
+
+    def test_com_item_da_king_spa_livre_e_o_caminho_da_cli(self):
+        """A King Spa 7 (a referência da Regra G) com item na mesma noite e a Balcony sem item: pelo plano do pace e pelo
+        caminho da CLI (o item da regra dos 80% igual ao vigente sai no sem_efeito)."""
+        n = self.N
+        cals = self.villa()
+        res = self.plano(cals, self.HOJE, 4, anc_semana(n), ordens=PLANO)
+        it = self.por(res)
+        self.assertIn(("VK7", n), it)                                      # a referência sobe no plano
+        self.assertNotIn(("Balcony", n), it)
+        v = self.validar(res["itens"], self.HOJE, cals, res)
+        self.assertEqual(self.erros_g(v), [])
+        self.assertTrue(self.aviso_80_sem_item(v), v.avisos)
+        # a rodada anterior: Balcony a R$ 500 vai ao mercado com o item da ordem do plano (aviso dos 80% pelo item)
+        cals0 = self.villa(balcony=500)
+        res0 = self.plano(cals0, self.HOJE, 4, anc_semana(n), ordens=PLANO)
+        b = self.por(res0)[("Balcony", n)]
+        self.assertEqual(b["ordem_id"], PD.ORDEM_ID)
+        self.assertIn("regra dos 80%", b["motivo"])
+        v = self.validar(res0["itens"], self.HOJE, cals0, res0)
+        self.assertEqual(self.erros_g(v), [])
+        self.assertFalse(self.aviso_80_sem_item(v), v.avisos)
+        # o mesmo item com o calendário já no mercado: a CLI (sem_efeito) tira o item, e o plano segue sem ERRO
+        cals = self.villa(balcony=b["min_price"])
+        fica, nulos = pace.sem_efeito(self.cfg, [dict(x) for x in res0["itens"]], cals, {}, set())
+        self.assertEqual([(x["quarto"], x["data"]) for x in nulos], [("Balcony", n)])
+        self.assertIn(("VK7", n), self.por({"itens": fica}))
+        v = self.validar(fica, self.HOJE, cals)
+        self.assertEqual(self.erros_g(v), [])
+        self.assertTrue(self.aviso_80_sem_item(v), v.avisos)
+
+    def test_sem_a_regra_dos_80_continua_erro(self):
+        """Balcony muito abaixo do alvo sem item dela: sem a regra dos 80% valer, segue ERRO da Regra G."""
+        n = self.N
+        vk2 = {"tipo": "data", "quarto": "VK2", "data": n, "min_price": 2154, "max_price": 5000, "protecao": True,
+               "motivo": PROTECAO}
+        # 7 de 9 vendidas (78%, King Spa 7 5/7): a regra dos 80% não vale
+        v = self.validar([vk2], self.HOJE, self.villa(mu_vk7="5/7"))
+        self.assertTrue(any("mais de 5% abaixo do alvo" in e for e in self.erros_g(v)), v.erros)
+        self.assertFalse(self.aviso_80_sem_item(v), v.avisos)
+        # 8 de 9, mas sem a ordem do plano do dono nas ordens: a regra dos 80% não vale
+        v = self.validar([vk2], self.HOJE, self.villa(), ordens=SEM_PLANO)
+        self.assertTrue(any("mais de 5% abaixo do alvo" in e for e in self.erros_g(v)), v.erros)
+        # 8 de 9 e sem item, mas a Balcony (R$ 500) abaixo do mercado da noite (R$ 678 enviados): não ficou no mercado
+        # numa rodada anterior (o pace a subiria com o item da ordem do plano); fora de D0, ERRO
+        v = self.validar([vk2], self.HOJE, self.villa(balcony=500))
+        self.assertTrue(any("mais de 5% abaixo do alvo" in e for e in self.erros_g(v)), v.erros)
+        self.assertFalse(self.aviso_80_sem_item(v), v.avisos)
+        # a mesma Balcony em D0 (o pace não a sobe): aviso da trava da Regra G, não da regra dos 80%
+        v = self.validar([vk2], date(2026, 12, 10), self.villa(balcony=500))
+        self.assertEqual(self.erros_g(v), [])
+        self.assertTrue(any("trava da Regra G" in a and "D0" in a for a in v.avisos), v.avisos)
+        # 8 de 9 com item da Balcony de outra ordem (Regra G, sem a trava) e a referência no plano: segue exigindo o item
+        # da ordem do plano (com a King Spa 7 fora do plano, o piso de percentual da Balcony é aviso, como sempre)
+        balc = {"tipo": "data", "quarto": "Balcony", "data": n, "min_price": 686, "max_price": 686, "preco_antes": 686,
+                "excecao": "dono", "ordem_id": "dono-2026-10-07-regra-g", "motivo": "teste"}
+        vk7 = {"tipo": "data", "quarto": "VK7", "data": n, "min_price": 1500, "motivo": "teste"}
+        v = self.validar([vk2, vk7, balc], self.HOJE, self.villa())
+        self.assertTrue(any("mais de 5% abaixo do alvo" in e for e in self.erros_g(v)), v.erros)
+        self.assertFalse(any("mercado do quarto sem banheira" in a for a in v.avisos), v.avisos)
 
 
 class TestRelatorioAplique(Base):

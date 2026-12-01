@@ -232,11 +232,25 @@ def carregar_suspeitas(caminho=None) -> dict:
     """{curto: {noite: unidades}} das reservas de lote suspeito (dados/reservas_suspeitas.json, chave `noites`; critério
     no `_doc` do arquivo: 3 ou mais reservas do mesmo canal criadas no mesmo minuto, ou comissão 0 em reserva da Booking).
     Arquivo opcional: sem ele, {} (o motor e o validador contam as vendidas como antes). Valor que não é inteiro positivo
-    fica de fora."""
+    fica de fora. Revisão 9 de 01/12: arquivo vazio (0 bytes ou só espaço) também dá {}, com aviso em stderr; JSON
+    inválido para com SystemExit citando o arquivo e o critério da C4 (antes saía um traceback de JSONDecodeError; ignorar
+    o arquivo em silêncio faria o lote voltar a contar como venda para subir preço e para a regra dos 80%)."""
     p = Path(caminho or ARQ_SUSPEITAS)
     if not p.exists():
         return {}
-    d = ler_json(p)
+    texto = p.read_text(encoding="utf-8")
+    if not texto.strip():
+        print(f"aviso: {p} vazio: nenhuma reserva de lote suspeito (C4) fora das vendidas; confira se o arquivo não foi "
+              "zerado por engano (o modelo é {\"noites\": {}})", file=sys.stderr)
+        return {}
+    try:
+        d = ler_json(p)
+    except ValueError as e:
+        raise SystemExit(f"ERRO: {p} não é JSON válido ({e}). É a lista de reservas de lote suspeito (C4 da ordem "
+                         "dono-2026-11-30-aplique-tudo: 3 ou mais reservas do mesmo canal criadas no mesmo minuto no Beds24, "
+                         "ou comissão 0 em reserva da Booking), que não contam como venda para subir preço, para a regra "
+                         "dos 80% da Balcony nem para a proteção da esgotada. Ignorar o arquivo faria o lote contar como "
+                         "venda: corrija o JSON ({\"noites\": {quarto: {data: unidades}}}) e rode de novo")
     out: dict = {}
     for curto, noites in ((d.get("noites") if isinstance(d, dict) else None) or {}).items():
         for noite, n in (noites if isinstance(noites, dict) else {}).items():

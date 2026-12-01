@@ -1603,7 +1603,10 @@ class Validador:
         Revisão 5 de 01/12: o valor da Balcony no plano é o menor entre o preço (piso do item ou calendário) e o teto
         efetivo do item dela; o item só de teto (sem piso nem preço) também põe a noite na conferência. Antes, o teto que
         derrubava a Balcony bem abaixo da Regra G ficava de fora (só o calendário contava) e passava como aviso em D0,
-        com `regra_g_trava` e pela regra dos 80% sem item."""
+        com `regra_g_trava` e pela regra dos 80% sem item.
+        Revisão 9 de 01/12: item de preço da Balcony sem teto com suíte com banheira livre fora da proteção é aviso
+        ("teto livre da Balcony acima da suíte", teto_livre_balcony), não ERRO: sem as regras por data, o validador não
+        sabe se o teto da regra fica na mescla."""
         desc = self.par.get("regra_g_desconto", 0.10)
         datas = {d for (k, d) in finais if k in ("Balcony", "VK7", "VK2")} | \
             {d for (k, d) in self.tetos if k == "Balcony"}
@@ -1634,6 +1637,9 @@ class Validador:
                 self.erros.append(f"ERRO Regra G {d}: Balcony {balc:.0f} acima da suíte com banheira mais "
                                   f"barata livre ({menor:.0f})")
                 continue
+            aviso_teto = self.teto_livre_balcony(d, [k for (_, _, k) in refs], menor)
+            if aviso_teto:
+                self.avisos.append(aviso_teto)
             folga = 0.01 * float(self.cfg["por_curto"]["Balcony"]["base"]) + 1  # percentual inteiro da base
             if balc > alvo + folga:
                 # revisão de 31/10: acima dos 90% a Balcony perde para a suíte com banheira (vale também no feriado)
@@ -1679,6 +1685,32 @@ class Validador:
                 else:
                     self.erros.append(f"ERRO {msg}")
 
+
+    def teto_livre_balcony(self, d: str, livres: list, menor: float) -> str | None:
+        """Revisão 9 de 01/12 (defesa em profundidade, só aviso): item de preço da Balcony sem teto (`max_price`) numa
+        noite com suíte com banheira livre fora do preço de proteção. Sem regra por data com teto que fique na mescla da
+        API, o teto é o máximo da noite e o PriceLabs pode levar a Balcony acima da suíte (Natal de 2026 em 25e1366: piso
+        R$ 3.842 sem teto, King Spa 2 a R$ 4.736). O pace põe o teto até 90% da suíte (coerencia, Regra G). Fica aviso, não
+        ERRO: o validador não recebe as regras por data (`--regras`) e não sabe se o teto da regra fica; o plano de
+        festas (calendario_12m) e outros mandam piso de Balcony sem teto sobre regra com teto, e barrar isso travaria
+        planos que 9fa810a e 25e1366 gravavam. Texto do aviso, ou None."""
+        it = self.item_data.get(("Balcony", d))
+        if it is None or it.get("max_price") not in (None, "") or it.get("price_type") == "fixed" \
+                or all(it.get(c) in (None, "") for c in ("min_price", "preco")):
+            return None
+
+        def protegida(k):
+            it_k = self.item_data.get((k, d))
+            if it_k is not None and any(it_k.get(c) not in (None, "") for c in CAMPOS_VALOR):
+                return bool(it_k.get("protecao")) or MOTIVO_PROTECAO in str(it_k.get("motivo") or "")
+            return (k, d) in self.protegidas
+        fora = [k for k in livres if not protegida(k)]
+        mx = maximo_da_noite(self.cfg, "Balcony", data(d))
+        if not fora or mx <= menor + 1:
+            return None
+        return (f"aviso Regra G {d}: teto livre da Balcony acima da suíte com banheira mais barata livre ({menor:.0f}): o "
+                f"item dela não tem max_price; sem regra por data com teto que fique na mescla, o teto é o máximo da noite "
+                f"(R$ {mx:.0f}). Confira a regra vigente ou ponha o teto até 90% da suíte")
 
     def trava_regra_g(self, d: str, balcony_no_plano: bool, livres: list, balc: float | None = None) -> str | None:
         """Decisão 15(a) do dono (30/11, ordem dono-2026-11-30-aplique-tudo; pace.coerencia): a Regra G sobe a Balcony

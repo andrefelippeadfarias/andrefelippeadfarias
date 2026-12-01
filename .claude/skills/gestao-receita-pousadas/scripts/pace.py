@@ -1498,6 +1498,22 @@ def precos_vigentes_do_plano(cals: dict, hoje: date, dias: int, noites: set | No
     return out
 
 
+def recalculo_fora_da_regra(vigentes: list[dict], noites_filtro: set | None) -> list[str]:
+    """Revisão 9 de 01/12 (só aviso; o comportamento não muda): na rotina leve, o quarto-noite do `--noites` tem
+    recálculo novo (SKILL.md), que já vem dentro do piso/teto da regra vigente; se preco_no_vigente ainda trocou o preço
+    dele (entrada de `precos_vigentes`), as `--regras` lidas devem estar desatualizadas (ou a gravação não pegou). A
+    entrada continua em `precos_vigentes`. Devolve as linhas de aviso, uma por quarto-noite."""
+    if noites_filtro is None:
+        return []
+    out = []
+    for x in vigentes or []:
+        if (x.get("quarto"), x.get("data")) in noites_filtro:
+            out.append(f"AVISO: {x['quarto']} {x['data']}: recálculo novo fora da regra vigente: --regras desatualizadas? "
+                       f"(o recálculo diz R$ {float(x['preco_recalculo']):.0f} e o plano usou R$ {float(x['preco']):.0f}, "
+                       "o piso/teto da regra lida; leia get_listing_date_overrides de novo e confira antes de gravar)")
+    return out
+
+
 def sincronizar_pace(itens: list[dict], tol: float) -> None:
     """Depois da coerência (ordem do Recanto, Regra G, Afrodite), o `pace` do item passa a dizer o que vai ser gravado:
     `novo` = piso final e `direcao` pelo preço de antes. Sem mudança real, o passo sai do ledger (revisão 01/11: a
@@ -1549,7 +1565,12 @@ def ajustar_tetos(cfg: dict, itens: list[dict], regras: dict, cals: dict | None 
     "alvos" do `calendario_12m --janelas-json`), a noite da janela fica, depois dos dois recálculos, com a estadia da
     janela e leva `janela` e `janela_prova` (prova lida hoje ou ontem), salvo noite órfã (a órfã vence) e item com
     chegada/saída herdada (o validador recusa máscara no item da janela: fica a estadia da regra, como antes). Sem
-    `janelas`, como antes: apagar a regra e regravar a estadia da regra desfaria a janela no PriceLabs."""
+    `janelas`, como antes: apagar a regra e regravar a estadia da regra desfaria a janela no PriceLabs.
+    Revisão 9 de 01/12 (passo 6 do SKILL.md no plano): toda noite de item cuja regra vigente tem validade
+    (`lead_time_expiry` não vazia nem 0) vai para `apagar`, mesmo sem soltar o teto (a mescla da API herdaria a validade e
+    o item nasceria morto com a noite dentro do prazo); o item herda da regra apagada tudo o que não define, menos a
+    validade: estadia, chegada e saída (como acima) e o piso e o teto dela (em R$) quando não traz min_price/max_price;
+    só não herda o teto quando o solta de propósito."""
     apagar, saida = [], []
     for it in itens:
         it = dict(it)
@@ -1579,35 +1600,57 @@ def ajustar_tetos(cfg: dict, itens: list[dict], regras: dict, cals: dict | None 
                 it["max_price"] = mx_noite
             else:
                 it.pop("max_price")
-            if reg and ((not explicito and reg.get("max_price") not in (None, "")) or reg.get("lead_time_expiry")):
-                apagar.append({"tipo": "apagar", "quarto": it["quarto"], "data": it["data"],
-                               "motivo": f"solta o teto (R$ {em_reais_pct(q, reg.get('max_price'))}) antes de regravar o piso: {it.get('motivo', '')[:120]}"})
-                for campo in ("min_stay", "check_in", "check_out"):
-                    if reg.get(campo) not in (None, "") and it.get(campo) is None:
-                        it[campo] = int(reg[campo]) if campo == "min_stay" else reg[campo]
-                co, d_ = str(it.get("check_out") or ""), data(it["data"])
-                if sexta_reaberta(cfg, it["quarto"], d_) and mascara_valida(co) and co[d_.weekday()] == "0":
-                    # dono 05/11: a regra apagada trazia a saída de sexta fechada (01/11); regrava com a sexta aberta
-                    it["check_out"] = abrir_dia(co, d_)
-                if cals is not None:
-                    novo, orfa, prova = estadia_da_noite(cfg, it["quarto"], data(it["data"]), cals.get(it["quarto"]) or {},
-                                                         it.get("min_stay"))
-                    if novo is not None:
-                        it["min_stay"] = novo
-                        if orfa and novo == 1:
-                            it.update(orfa=orfa, orfa_prova=prova)
-                d_ = data(it["data"])
-                if d_.weekday() == 5 and (it.get("min_stay") is None or int(it["min_stay"]) < 2):
-                    prova_sab = prova_sabado_orfao(cfg, it["quarto"], d_, (cals or {}).get(it["quarto"]), hoje=hoje)
-                    if prova_sab is None:
-                        it["min_stay"] = max(2, int(estadia_exigida(cfg, d_, periodo_feriado(cfg, d_)) or 2))
-                    elif it.get("min_stay") is not None:
-                        it.update(orfa="sábado", orfa_prova=prova_sab)
-                jal = janela_da_noite(janelas, cfg, it["quarto"], it["data"], hoje)
-                if jal and not it.get("orfa") and it.get("check_in") is None and it.get("check_out") is None:
-                    # dono 16/11: a janela aberta segue aberta no PriceLabs (o validador recalcula a prova)
-                    it["min_stay"] = int(jal["min_stay"])
-                    it.update(janela=jal.get("tipo") or "noite", janela_prova=jal["prova"])
+        # revisão 9 de 01/12 (passo 6 do SKILL.md, agora no plano): o item gravado sobre a regra com validade
+        # (lead_time_expiry) herda a validade na mescla da API e, com a noite dentro do prazo, nasce morto. Antes a noite
+        # só ia para `apagar` quando o teto soltava: 07/12, noite 08/12, King Spa 2 com piso = teto R$ 2.755,90 e validade
+        # 7 (vencida; o PriceLabs a R$ 1.634 do algoritmo): o item de R$ 1.961 herdava a validade e a Balcony de
+        # R$ 1.701,80 ficava acima da King Spa 2
+        validade = bool(reg) and reg.get("lead_time_expiry") not in (None, "", 0, "0")
+        if reg and ((solta and ((not explicito and reg.get("max_price") not in (None, ""))
+                                or reg.get("lead_time_expiry"))) or validade):
+            if not solta:
+                # apagar a regra não pode soltar o teto nem o piso dela: o item que não os traz herda os dois (em R$;
+                # o payload volta ao % da base). Sem a validade, que é o que sai
+                for campo in ("min_price", "max_price"):
+                    v_reg = vigente(cfg, it["quarto"], {}, reg, campo)
+                    if it.get(campo) is None and v_reg is not None:
+                        it[campo] = v_reg
+                        if campo == "max_price" and it.get("min_price") is not None:
+                            # piso do item até R$ 1 acima do teto da regra (senão o teto soltava): piso = teto
+                            it[campo] = max(v_reg, float(it["min_price"]))
+            if validade and not (solta and reg.get("max_price") not in (None, "")):
+                mot_a = (f"tira a validade ({reg.get('lead_time_expiry')} dias; a mescla a herdaria) antes de regravar a "
+                         "noite")
+            else:
+                mot_a = f"solta o teto (R$ {em_reais_pct(q, reg.get('max_price'))}) antes de regravar o piso"
+            apagar.append({"tipo": "apagar", "quarto": it["quarto"], "data": it["data"],
+                           "motivo": f"{mot_a}: {it.get('motivo', '')[:120]}"})
+            for campo in ("min_stay", "check_in", "check_out"):
+                if reg.get(campo) not in (None, "") and it.get(campo) is None:
+                    it[campo] = int(reg[campo]) if campo == "min_stay" else reg[campo]
+            co, d_ = str(it.get("check_out") or ""), data(it["data"])
+            if sexta_reaberta(cfg, it["quarto"], d_) and mascara_valida(co) and co[d_.weekday()] == "0":
+                # dono 05/11: a regra apagada trazia a saída de sexta fechada (01/11); regrava com a sexta aberta
+                it["check_out"] = abrir_dia(co, d_)
+            if cals is not None:
+                novo, orfa, prova = estadia_da_noite(cfg, it["quarto"], data(it["data"]), cals.get(it["quarto"]) or {},
+                                                     it.get("min_stay"))
+                if novo is not None:
+                    it["min_stay"] = novo
+                    if orfa and novo == 1:
+                        it.update(orfa=orfa, orfa_prova=prova)
+            d_ = data(it["data"])
+            if d_.weekday() == 5 and (it.get("min_stay") is None or int(it["min_stay"]) < 2):
+                prova_sab = prova_sabado_orfao(cfg, it["quarto"], d_, (cals or {}).get(it["quarto"]), hoje=hoje)
+                if prova_sab is None:
+                    it["min_stay"] = max(2, int(estadia_exigida(cfg, d_, periodo_feriado(cfg, d_)) or 2))
+                elif it.get("min_stay") is not None:
+                    it.update(orfa="sábado", orfa_prova=prova_sab)
+            jal = janela_da_noite(janelas, cfg, it["quarto"], it["data"], hoje)
+            if jal and not it.get("orfa") and it.get("check_in") is None and it.get("check_out") is None:
+                # dono 16/11: a janela aberta segue aberta no PriceLabs (o validador recalcula a prova)
+                it["min_stay"] = int(jal["min_stay"])
+                it.update(janela=jal.get("tipo") or "noite", janela_prova=jal["prova"])
         saida.append(it)
     return saida, apagar
 
@@ -1677,7 +1720,10 @@ def coerencia(cfg: dict, cals: dict, finais: dict, itens: list[dict], hoje: date
     passa de 90% da suíte, nem o teto do item do motor dela). `travas_g` recebe as noites em que a trava mudou a
     Balcony (item gravado com a trava, item removido ou item da Regra G que a trava deixou de gravar); `protegidas_g`,
     as suítes com banheira livres no preço de proteção nas noites da Regra G (o validador as lê do plano). A regra dos
-    80% conta as suítes com banheira sem o lote suspeito (`suspeitas`, C4) e, em D0, também não sobe a Balcony."""
+    80% conta as suítes com banheira sem o lote suspeito (`suspeitas`, C4) e, em D0, também não sobe a Balcony.
+    Revisão 9 de 01/12: no feriado, o item do motor da Balcony livre que a Regra G deixa (abaixo dos 90%, ou no piso de
+    feriado) leva o teto no % inteiro da base logo abaixo de 90% da suíte com banheira livre mais barata, nunca abaixo do
+    piso dele, também quando vem sem teto (teto_ate_90; antes ficava o teto do alvo do motor ou o livre)."""
     bloqueios = bloqueios or set()
     plano_finais = plano_finais or {}
     regras = regras or {}
@@ -1688,6 +1734,7 @@ def coerencia(cfg: dict, cals: dict, finais: dict, itens: list[dict], hoje: date
     esc_on = bool(esc.get("ativa"))
     por_chave = {(it["quarto"], it["data"]): it for it in itens}
     desc = cfg["parametros"].get("regra_g_desconto", 0.10)
+    bb = float(cfg["por_curto"]["Balcony"]["base"])
 
     def preco(k, noite):
         r = cals.get(k, {}).get(noite)
@@ -1785,6 +1832,23 @@ def coerencia(cfg: dict, cals: dict, finais: dict, itens: list[dict], hoje: date
 
     def livre_v(k, noite):
         return livre(k, noite) and (k, noite) not in bloqueios
+
+    def teto_ate_90(it, noite, cap, mot_t):
+        """Teto do item da Balcony no % inteiro da base logo abaixo de `cap` (90% da suíte com banheira livre mais
+        barata), nunca abaixo do piso do item (sem piso no item, o do calendário); também no item sem teto, para o
+        ajustar_tetos não soltá-lo (sem max_price a mescla da API deixa o teto da regra ou o algoritmo até o máximo da
+        noite). Revisão 4 de 01/12 (âncora em proteção) e revisão 9 de 01/12 (feriado). True quando mexeu no teto."""
+        p_cap = math.floor((cap / bb - 1) * 100 + 1e-9)
+        chao = it.get("min_price")
+        if chao in (None, ""):
+            chao = cals["Balcony"][noite].get("min_price") or 0
+        teto = max(round(bb * (1 + p_cap / 100), 2), float(chao))
+        if it.get("max_price") not in (None, "") and float(it["max_price"]) <= teto + 0.01:
+            return False
+        it["max_price"] = teto
+        if mot_t not in it["motivo"]:
+            it["motivo"] = (it["motivo"] + "; " + mot_t)[:250]
+        return True
 
     def protegida(k, noite):
         # decisão 15(a): o preço da suíte na noite é o da proteção da esgotada (o item deste plano, quando há; senão a
@@ -1924,7 +1988,6 @@ def coerencia(cfg: dict, cals: dict, finais: dict, itens: list[dict], hoje: date
                     # vai no plano (`ancora_em_protecao`): o validador só aceita a Balcony abaixo da faixa sem item dela
                     # quando a suíte de referência dele está aqui (revisão de 01/12)
                     protegidas_g.append({"quarto": k, "data": noite, "preco": round(float(preco(k, noite)), 2)})
-            bb = float(cfg["por_curto"]["Balcony"]["base"])
             if refs_todas and not refs:
                 # só suíte em proteção: a Balcony não sobe pela Regra G; só desce se passar de 90% dela (nunca acima da
                 # suíte, como o validador exige), sem passar do piso da própria Balcony
@@ -1933,22 +1996,18 @@ def coerencia(cfg: dict, cals: dict, finais: dict, itens: list[dict], hoje: date
                 travas_g.append({"data": noite, "trava": "ancora_em_protecao", "atual": atual_b, "ref": min(refs_todas)})
                 livre_c = not congelada(ordens, "Balcony", d) and not ordens_por_data(ordens, "Balcony", d)
                 it_c = por_chave.get(("Balcony", noite))
-                if livre_c and it_c is not None and it_c.get("max_price") is not None and float(it_c["max_price"]) > cap \
+                if livre_c and it_c is not None and (it_c.get("max_price") is None or float(it_c["max_price"]) > cap) \
                         and (atual_b is None or atual_b <= cap + 0.01 * bb + 1):
                     # revisão 4 de 01/12: a Balcony fica com o item do motor (piso até 90% da suíte), mas o teto dele vinha
                     # do alvo do motor e podia passar da suíte em proteção (a proteção da noite reaberta não se atualiza
                     # e o mercado sobe): 18/12, noite 28/12, King Spa 7 reaberta a R$ 2.154 e Balcony 5/6 com teto
                     # R$ 2.222, ERRO "teto da Balcony acima da suíte" no validador e o plano inteiro sem gravar. O teto
                     # vai ao % inteiro da base logo abaixo dos 90% da suíte, nunca abaixo do piso do item. O motivo não
-                    # diz "proteção" (o validador não avisa a subida de mais de 15% de item com proteção no motivo)
-                    p_cap = math.floor((cap / bb - 1) * 100 + 1e-9)
-                    chao_c = it_c.get("min_price")
-                    if chao_c in (None, ""):
-                        chao_c = cals["Balcony"][noite].get("min_price") or 0
-                    it_c["max_price"] = max(round(bb * (1 + p_cap / 100), 2), float(chao_c))
-                    mot_t = f"teto até 90% da suíte com banheira que não ancora (R$ {min(refs_todas):.0f}; decisão 15a)"
-                    if mot_t not in it_c["motivo"]:
-                        it_c["motivo"] = (it_c["motivo"] + "; " + mot_t)[:250]
+                    # diz "proteção" (o validador não avisa a subida de mais de 15% de item com proteção no motivo).
+                    # Revisão 9 de 01/12: também no item do motor sem teto (o "desce" só pelo piso), que deixava a
+                    # Balcony com o teto livre (até R$ 5.000 no PriceLabs, acima da suíte) sem o validador ver
+                    teto_ate_90(it_c, noite, cap, f"teto até 90% da suíte com banheira que não ancora "
+                                                  f"(R$ {min(refs_todas):.0f}; decisão 15a)")
                 if atual_b is not None and atual_b > cap + 0.01 * bb + 1 and livre_c:
                     piso_b, _, _ = piso_com_ordem(cfg, "Balcony", d, ordens)
                     p_c = max(math.floor((cap / bb - 1) * 100 + 1e-9), math.ceil((piso_b / bb - 1) * 100 - 1e-9))
@@ -2074,9 +2133,24 @@ def coerencia(cfg: dict, cals: dict, finais: dict, itens: list[dict], hoje: date
                 elif na_faixa:
                     pass  # já na faixa da Regra G (no feriado, basta não passar dos 90%)
                 elif fer and it is not None and float(it.get("min_price") or atual_b or 0) <= hi + 1:
-                    pass  # feriado: item do motor já abaixo dos 90%, a Regra G não sobe a Balcony
+                    # feriado: item do motor já abaixo dos 90%, a Regra G não sobe a Balcony. Revisão 9 de 01/12: o teto
+                    # dele também não passa dos 90% da suíte livre mais barata (`hi`). Antes ficava o teto do alvo do
+                    # motor, ou o teto livre depois do ajustar_tetos: Natal (06/12, noite 26/12; com a C4, 8/9 brutos e 1
+                    # de lote na King Spa 2 saem da regra dos 80% e caem aqui), Balcony com piso R$ 1.887 e teto R$ 3.528
+                    # e King Spa 2 a R$ 2.565: ERRO "teto da Balcony acima da suíte" e a manhã inteira sem gravar; com
+                    # os preços de Natal (noite 24/12, King Spa 2 a R$ 4.736), a Balcony ia só com piso (R$ 3.842) e
+                    # sem teto, o validador aceitava e o PriceLabs podia levá-la a R$ 5.000, acima da suíte
+                    if livre_b:
+                        teto_ate_90(it, noite, hi, f"teto até 90% da suíte com banheira livre mais barata (R$ "
+                                                   f"{min(refs_todas):.0f}; feriado, revisão 9 de 01/12)")
                 elif fer and novo_b >= (atual_b or 0) - 1:
-                    pass  # feriado: o piso de feriado não deixa baixar
+                    # feriado: o piso de feriado não deixa baixar. Revisão 9 de 01/12: com item do motor (piso acima dos
+                    # 90%, no piso de feriado), o teto dele fica no piso (nunca abaixo dele): o teto do alvo do motor ou
+                    # o livre passavam da suíte. Piso de feriado acima da própria suíte é conflito real: fica o ERRO.
+                    # O motivo não diz "Regra G" (o validador pediria calendário fresco ao item do motor por isso)
+                    if it is not None and livre_b:
+                        teto_ate_90(it, noite, hi, f"teto até 90% da suíte com banheira livre mais barata (R$ "
+                                                   f"{min(refs_todas):.0f}; feriado, revisão 9 de 01/12)")
                 elif livre("Balcony", noite) and not congelada(ordens, "Balcony", d) and not ordens_por_data(ordens, "Balcony", d):
                     if it is None:
                         r = cals["Balcony"][noite]
@@ -2377,6 +2451,13 @@ def main(argv=None) -> int:
               f"{r_['item']}; pode ser janela aberta (dono 16/11, 'temos que vender as janelas'): rode de novo com "
               "--janelas <rascunho>/janelas.json (o --janelas-json do calendario_12m de hoje) antes de gravar")
     md = relatorio_md(cfg, dict(res, itens=itens, sem_regras=not regras), sombra)
+    # revisão 9 de 01/12: rotina leve com o recálculo novo de um quarto do --noites fora da regra lida (só aviso)
+    avisos_rec = recalculo_fora_da_regra(res.get("precos_vigentes") or [], filtro)
+    for x in avisos_rec:
+        print(x)
+    if avisos_rec:
+        md += "\n## Recálculo novo fora da regra vigente (--regras desatualizadas?)\n\n" + "".join(
+            f"- {x[len('AVISO: '):]}\n" for x in avisos_rec)
     if nulos:
         md += "\n## Sem efeito (já vigentes, fora do plano e do ledger)\n\n" + "".join(
             f"- {x['quarto']} {x['data']}: piso/teto R$ {x['min_price']}\n" for x in nulos)
@@ -2393,7 +2474,8 @@ def main(argv=None) -> int:
             # validador o usa quando o --precos é esse mesmo calendário. Ao juntar com outro plano, leve as duas listas
             json.dump({"hoje": res["hoje"], "itens": itens, "sombra": sombra,
                        "ancora_em_protecao": res.get("ancora_em_protecao") or [],
-                       "precos_vigentes": res.get("precos_vigentes") or []}, f, ensure_ascii=False, indent=1)
+                       "precos_vigentes": res.get("precos_vigentes") or [],
+                       **({"avisos": avisos_rec} if avisos_rec else {})}, f, ensure_ascii=False, indent=1)
         print(f"{len(itens)} itens em {a.saida}{' (SOMBRA: não grave)' if sombra else ''}")
         sa = a.saida_apagar or re.sub(r"\.json$", "", a.saida) + "_apagar.json"
         if apagar:

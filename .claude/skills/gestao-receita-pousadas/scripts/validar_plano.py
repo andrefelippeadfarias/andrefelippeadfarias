@@ -2,6 +2,8 @@
 
 Uso:
   python3 validar_plano.py plano.json [--precos SAIDA_WORKFLOW.json] [--payload] [--fatias PASTA [--max-datas 70]]
+                           [--suspeitas dados/reservas_suspeitas.json]
+  --suspeitas: reservas de lote suspeito (C4), fora das vendidas da regra dos 80% da Balcony, como no pace.py plano
   --fatias grava o payload em chamadas de até 70 datas por quarto, com D0 e D1 em chamadas separadas
   (scripts/fatiar_payload.py; revisão de 05/11: lote de 12 meses numa chamada só é arriscado)
 
@@ -84,9 +86,9 @@ from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from functools import lru_cache
 
-from comum import (DIAS_SEMANA, aguardando_dono, carregar_quartos, data, data_de_pacote, estadia_do_dia, estadia_pacote,
-                   hoje_brt, ler_instante, ler_json, orfa_permitida, periodo_feriado, reais, regra_dia_chegada,
-                   maximo_da_noite, resultado_workflow, sexta_reaberta)
+from comum import (ARQ_SUSPEITAS, DIAS_SEMANA, aguardando_dono, carregar_quartos, carregar_suspeitas, data, data_de_pacote,
+                   estadia_do_dia, estadia_pacote, hoje_brt, ler_instante, ler_json, lote_da_noite, orfa_permitida,
+                   periodo_feriado, reais, regra_dia_chegada, maximo_da_noite, resultado_workflow, sexta_reaberta)
 from ordens import carregar_ordens, cobre, congelada, ordem_valida, ordens_por_data
 import plano_dono as PD
 from vender_janelas import checar_prova_janela, parametros as par_janelas
@@ -346,8 +348,12 @@ def falta_ok_do_dono(o: dict, pt: dict) -> str | None:
 class Validador:
     def __init__(self, cfg: dict, hoje: date, precos: dict | None = None, horas_max: float = 6, aceitar_velho: bool = False,
                  ordens: dict | None = None, estados: dict | None = None, estado_plano: dict | None = None,
-                 protegidas=None):
+                 protegidas=None, suspeitas: dict | None = None):
         self.cfg, self.hoje = cfg, hoje
+        # revisão 3 de 01/12 (C4 da ordem dono-2026-11-30-aplique-tudo): reservas de lote suspeito {curto: {data:
+        # unidades}} (comum.carregar_suspeitas; a CLI lê dados/reservas_suspeitas.json, como o pace.py). Saem das vendidas
+        # da regra dos 80% da Balcony (vendidas_banheira_villa), como no motor; sem elas, conta as vendidas brutas
+        self.suspeitas = suspeitas or {}
         # revisão de 01/12 (decisão 15a): suítes com banheira livres no preço de proteção da esgotada, que o pace tirou da
         # âncora da Regra G (`ancora_em_protecao` do plano do pace.py: [{"quarto", "data"}, ...] ou [(quarto, data)])
         self.protegidas: set = set()
@@ -410,7 +416,8 @@ class Validador:
         """Onde a ordem do plano do dono de 09/11 serve de exceção 'dono' (revisão de 10/11: tipo 'regra', quartos '*',
         10/11 a 28/02, ela liberava preço fixo, mínimo do anúncio e piso_real de feriado em qualquer quarto e noite do
         período): R1 (suíte e noite que o plano governa), R3 (dia de semana de D7 a D0 nas suítes do piso de mercado) e
-        R4 (Balcony com 80% ou mais das suítes com banheira da Villa vendidas, provado pelo calendário de --precos).
+        R4 (Balcony com 80% ou mais das suítes com banheira da Villa vendidas, provado pelo calendário de --precos, sem o
+        lote suspeito: C4, revisão 3 de 01/12).
         None dentro do escopo; senão, o texto do erro."""
         n = d.isoformat()
         if PD.governa_noite(q["curto"], n, self.cfg, self.ordens):
@@ -421,9 +428,11 @@ class Validador:
             vend = self.vendidas_banheira_villa(n)
             if vend is not None and PD.balcony_no_mercado(*vend) and PD.noite_regua(n):
                 return None
+            lote = self.lote_banheira_villa(n)
             return (f"a ordem do plano ({PD.ORDEM_ID}) só libera a Balcony com 80% ou mais das suítes com banheira da "
-                    "Villa vendidas, provado pelo calendário de --precos " + (f"({vend[0]}/{vend[1]} vendidas)" if vend
-                                                                             else "(sem --precos da King Spa 7 e 2)"))
+                    "Villa vendidas, provado pelo calendário de --precos " + (
+                        f"({vend[0]}/{vend[1]} vendidas{f', sem {lote} de lote suspeito (C4)' if lote else ''})" if vend
+                        else "(sem --precos da King Spa 7 e 2)"))
         return (f"a ordem do plano ({PD.ORDEM_ID}) não vale para {q['curto']} em {n}: só nas suítes e noites que o plano "
                 "governa (fim de semana, feriado, festas do Recanto), no piso de mercado de D7 a D0 (Moinhos, Panorâmicas, "
                 "King Spa) e na Balcony com 80% das suítes com banheira da Villa vendidas")
@@ -1532,9 +1541,10 @@ class Validador:
         suíte com banheira mais barata e livre da Villa. ERRO se ficar acima dessa suíte ou mais de 5 pontos
         abaixo do alvo (fora do feriado); aviso acima dos 90% (também no feriado, revisão de 31/10). Com percentual,
         compara o piso; contra suíte fora do plano, vira aviso. Regra G com trava (decisão 15a do dono, 30/11): a
-        Balcony abaixo da faixa em D0, com `regra_g_trava` no item ou sem item dela e da referência é aviso
-        (trava_regra_g), salvo item que desce abaixo do preço de antes. Regra dos 80% (plano do dono de 09/11): aviso
-        com o item da Balcony da ordem do plano ou sem item dela (balcony_da_regra_80, revisão de 01/12)."""
+        Balcony abaixo da faixa em D0, com `regra_g_trava` no item ou sem item dela com todas as suítes com banheira
+        livres no preço de proteção é aviso (trava_regra_g), salvo item que desce abaixo do preço de antes. Regra dos 80%
+        (plano do dono de 09/11, sem o lote suspeito): aviso com o item da Balcony da ordem do plano ou sem item dela
+        (balcony_da_regra_80, revisão de 01/12)."""
         desc = self.par.get("regra_g_desconto", 0.10)
         datas = {d for (k, d) in finais if k in ("Balcony", "VK7", "VK2")}
         for d in sorted(datas):
@@ -1548,7 +1558,7 @@ class Validador:
             if balc is None or not refs or not livre("Balcony"):
                 continue  # Balcony esgotada: Regra J (topo do mercado), fora da Regra G
             fer = bool(periodo_feriado(self.cfg, data(d)))
-            menor, do_plano, k_ref = min(refs)
+            menor, do_plano, _ = min(refs)
             alvo = menor * (1 - desc)
             teto = self.tetos.get(("Balcony", d))
             if teto is not None and teto > menor + 1:
@@ -1584,7 +1594,8 @@ class Validador:
                 self.avisos.append(f"aviso Regra G {d}: Balcony {balc:.0f} abaixo do alvo {alvo:.0f} pela ordem "
                                    f"{libera_g[0]} (libera regra_g)")
                 continue
-            trava = self.trava_regra_g(d, ("Balcony", d) in finais, k_ref) if balc < alvo * 0.95 else None
+            trava = self.trava_regra_g(d, ("Balcony", d) in finais, [k for (_, _, k) in refs]) \
+                if balc < alvo * 0.95 else None
             if trava:
                 # decisão 15(a) do dono (30/11, ordem dono-2026-11-30-aplique-tudo): a trava de subida da Regra G deixa a
                 # Balcony abaixo da faixa por algumas rodadas; descer abaixo do que estava continua ERRO (trava_regra_g)
@@ -1602,16 +1613,20 @@ class Validador:
                     self.erros.append(f"ERRO {msg}")
 
 
-    def trava_regra_g(self, d: str, balcony_no_plano: bool, ref: str) -> str | None:
+    def trava_regra_g(self, d: str, balcony_no_plano: bool, livres: list) -> str | None:
         """Decisão 15(a) do dono (30/11, ordem dono-2026-11-30-aplique-tudo; pace.coerencia): a Regra G sobe a Balcony
         com trava. Por que a Balcony abaixo da faixa (mais de 5% abaixo do alvo) é aviso, não ERRO, ou None:
           - D0 (a Balcony nunca sobe em D0), se o item dela, quando houver, não desce abaixo do preço de antes;
           - item da Balcony com `regra_g_trava` (um passo por rodada, ou a suíte livre está no preço de proteção e não
             ancora) que não desce abaixo do preço de antes;
-          - o plano não mexe na Balcony e a suíte de referência (`ref`, a livre mais barata) está no preço de proteção da
-            esgotada: pelo item dela no plano (`protecao` ou o motivo da proteção) ou, sem item, pela lista
-            `ancora_em_protecao` do plano do pace (revisão de 01/12: antes bastava o plano não mexer na Balcony nem na
-            referência, e qualquer item de outra King Spa transformava o ERRO em aviso)."""
+          - o plano não mexe na Balcony e TODAS as suítes com banheira livres na noite (`livres`, as referências de
+            validar_balcony) estão no preço de proteção da esgotada: pelo item de preço de cada uma no plano (`protecao`
+            ou o motivo da proteção) ou, sem ele, pela lista `ancora_em_protecao` do plano do pace (revisão de 01/12:
+            antes bastava o plano não mexer na Balcony nem na referência, e qualquer item de outra King Spa transformava
+            o ERRO em aviso). Revisão 3 de 01/12: antes bastava a referência (a livre mais barata) estar em proteção; com
+            outra livre fora da proteção, ela é a âncora (regras.md, decisão 15a: "vale a livre mais barata fora da
+            proteção") e o pace sobe a Balcony com o item da trava; plano sem esse item, fora de D0, é ERRO (07/12, noite
+            17/12: King Spa 2 reaberta na proteção a R$ 2.154, King Spa 7 livre a R$ 2.400, Balcony a R$ 700)."""
         it = self.item_data.get(("Balcony", d))
         folga = 0.01 * float(self.cfg["por_curto"]["Balcony"]["base"]) + 1
 
@@ -1623,13 +1638,19 @@ class Validador:
             return "em D0 a Balcony nunca sobe"
         if it is not None and it.get("regra_g_trava") and nao_desce():
             return str(it["regra_g_trava"])
-        it_ref = self.item_data.get((ref, d))
-        if it_ref is not None:
-            prot = bool(it_ref.get("protecao")) or MOTIVO_PROTECAO in str(it_ref.get("motivo") or "")
-        else:
-            prot = (ref, d) in self.protegidas
-        if not balcony_no_plano and prot:
-            return f"a suíte com banheira de referência ({ref}) está no preço de proteção da esgotada e não ancora a Regra G"
+
+        def em_protecao(k):
+            it_k = self.item_data.get((k, d))
+            if it_k is not None and any(it_k.get(c) not in (None, "") for c in CAMPOS_VALOR):
+                return bool(it_k.get("protecao")) or MOTIVO_PROTECAO in str(it_k.get("motivo") or "")
+            # sem item de preço da suíte (nenhum, ou só de estadia): o preço é o vigente, e vale a lista do pace
+            return (k, d) in self.protegidas
+        if not balcony_no_plano and livres and all(em_protecao(k) for k in livres):
+            nomes = " e ".join(livres)
+            return (f"a suíte com banheira livre ({nomes}) está no preço de proteção da esgotada e não ancora a Regra G"
+                    if len(livres) == 1 else
+                    f"as suítes com banheira livres ({nomes}) estão no preço de proteção da esgotada e não ancoram a "
+                    "Regra G")
         return None
 
     def balcony_da_regra_80(self, d: str, finais: dict, balc: float, alvo: float) -> str | None:
@@ -1658,16 +1679,23 @@ class Validador:
         return f"sem item da Balcony no plano: já no mercado (R$ {merc:.0f} enviados) desde uma rodada anterior"
 
     def vendidas_banheira_villa(self, d: str) -> tuple[int, int] | None:
-        """(vendidas, unidades) das suítes com banheira da Villa na noite, pelo calendário de --precos; None sem os dois
-        quartos no calendário (sem prova, a regra dos 80% não libera nada)."""
+        """(vendidas, unidades) das suítes com banheira da Villa na noite, pelo calendário de --precos, sem as unidades de
+        lote suspeito (`suspeitas`; C4, como pace.ocupacao_pousada no motor); None sem os dois quartos no calendário (sem
+        prova, a regra dos 80% não libera nada). Revisão 3 de 01/12: o validador contava as vendidas brutas, e o lote
+        suspeito levava a noite a 8 de 9 e liberava a Balcony sem item abaixo da Regra G (balcony_da_regra_80) na noite em
+        que o pace aplica a Regra G e sobe a Balcony (07/12, noite 10/12: King Spa 7 6/7 com 1 de lote, 7/9 sem ele)."""
         v = t = 0
         for k in PD.BANHEIRA_VILLA:
             x = self.precos.get((k, d))
             if not x or x.get("total") is None:
                 return None
-            v += min(int(x["vendidas"]), int(x["total"]))
+            v += min(max(0, int(x["vendidas"]) - lote_da_noite(self.suspeitas, k, d)), int(x["total"]))
             t += int(self.cfg["por_curto"][k]["unidades"])
         return v, t
+
+    def lote_banheira_villa(self, d: str) -> int:
+        """Unidades de lote suspeito das suítes com banheira da Villa na noite (C4; para o texto do erro de escopo_plano)."""
+        return sum(lote_da_noite(self.suspeitas, k, d) for k in PD.BANHEIRA_VILLA)
 
 
 def juntar_item_data(ant: dict | None, it: dict) -> dict:
@@ -1782,6 +1810,10 @@ def main(argv=None) -> int:
     ap.add_argument("--fatias", metavar="PASTA", help="grava o payload fatiado (fatiar_payload.py): uma chamada por arquivo, "
                                                       "até --max-datas datas por quarto, D0 e D1 em chamadas próprias")
     ap.add_argument("--max-datas", type=int, default=70, help="datas por chamada no payload fatiado (padrão 70)")
+    ap.add_argument("--suspeitas", default=str(ARQ_SUSPEITAS),
+                    help="reservas de lote suspeito {noites: {quarto: {data: unidades}}} (C4, ordem "
+                         "dono-2026-11-30-aplique-tudo; padrão dados/reservas_suspeitas.json, o mesmo do pace.py plano): "
+                         "saem das vendidas da regra dos 80%% da Balcony")
     a = ap.parse_args(argv)
     cfg = carregar_quartos()
     plano = ler_json(a.plano)
@@ -1794,7 +1826,7 @@ def main(argv=None) -> int:
     # da ordem usam o estado em disco com essas flags, como o `registrar` vai gravar
     v = Validador(cfg, hoje, precos, horas_max=a.horas, aceitar_velho=a.aceitar_velho,
                   estado_plano={k: plano.get(k) for k in ("estado_novo", "estado_flags")},
-                  protegidas=plano.get("ancora_em_protecao"))
+                  protegidas=plano.get("ancora_em_protecao"), suspeitas=carregar_suspeitas(a.suspeitas))
     v.validar(plano.get("itens", []))
     for m in v.avisos:
         print(m)

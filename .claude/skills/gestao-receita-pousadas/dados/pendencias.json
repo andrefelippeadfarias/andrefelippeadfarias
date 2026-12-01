@@ -1804,7 +1804,7 @@
       "responsavel": "skill",
       "urgencia": 2,
       "aberta_em": "2026-12-01",
-      "texto": "C4 da ordem dono-2026-11-30-aplique-tudo (reserva de lote suspeito não conta como venda para subir preço nem para a regra dos 80% da Balcony): só o motor (pace.py plano --suspeitas) lê dados/reservas_suspeitas.json. A regra dos 80% do concorrencia_hidro_vista.py (nota da Balcony, ~l.167) e do reveillon_250k.py (Balcony no mercado, ~l.634) ainda conta as unidades de lote. Levar a leitura do arquivo (pace.carregar_suspeitas e lote_da_noite) a esses dois scripts, com teste, ou registrar por que não precisa. Enquanto isso, conferir à mão a Balcony das noites com lote nesses relatórios. Achado da revisão de 01/12."
+      "texto": "C4 da ordem dono-2026-11-30-aplique-tudo (reserva de lote suspeito não conta como venda para subir preço nem para a regra dos 80% da Balcony): o motor (pace.py plano --suspeitas) e, desde a revisão 3 de 01/12, o validador (validar_plano.py --suspeitas) leem dados/reservas_suspeitas.json. A regra dos 80% do concorrencia_hidro_vista.py (nota da Balcony, ~l.167) e do reveillon_250k.py (Balcony no mercado, ~l.634) ainda conta as unidades de lote. Levar a leitura do arquivo (comum.carregar_suspeitas e lote_da_noite) a esses dois scripts, com teste, ou registrar por que não precisa. Enquanto isso, conferir à mão a Balcony das noites com lote nesses relatórios. Achado da revisão de 01/12."
     }
   ],
   "versao": "2026-11-12T13"

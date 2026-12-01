@@ -70,12 +70,13 @@ from calendario_12m import estadia_da_noite, ler_recalculo, prova_sabado_orfao  
 from validar_plano import estadia_exigida  # noqa: E402
 from comum import (PASTA_SKILL, abrir_dia, carregar_quartos, data, esgotado, hoje_brt, ler_json,  # noqa: E402
                    mascara_valida, maximo_da_noite, periodo_feriado, sexta_reaberta, vendidas_total)
+# C4 (lote suspeito): em comum.py desde a revisão 3 de 01/12, porque o validador também lê o arquivo
+from comum import ARQ_SUSPEITAS, carregar_suspeitas, lote_da_noite  # noqa: E402,F401
 from ordens import (ARQ_ORDENS, alvo_da_ordem, carregar_ordens, cobre, congelada, ordem_valida,  # noqa: E402
                     ordens_por_data, piso_da_ordem, vendidas_base_escada)
 import plano_dono as PD  # noqa: E402
 
 ARQ_PASSOS = PASTA_SKILL / "dados" / "passos.json"
-ARQ_SUSPEITAS = PASTA_SKILL / "dados" / "reservas_suspeitas.json"
 STATUS = ("frente", "ritmo", "atras", "muito_atras")
 # "Aplique tudo" do dono (30/11): decisões 5, 15(a) e 17 e o C4 citam esta ordem
 ORDEM_APLIQUE_TUDO = "dono-2026-11-30-aplique-tudo"
@@ -615,31 +616,8 @@ def envios_da_coleta(cfg: dict, coleta: dict, fora: list | None = None) -> dict:
     return out
 
 
-# ---------- reservas de lote suspeito (C4, ordem dono-2026-11-30-aplique-tudo)
-def carregar_suspeitas(caminho=None) -> dict:
-    """{curto: {noite: unidades}} das reservas de lote suspeito (dados/reservas_suspeitas.json, chave `noites`; critério
-    no `_doc` do arquivo: 3 ou mais reservas do mesmo canal criadas no mesmo minuto, ou comissão 0 em reserva da Booking).
-    Arquivo opcional: sem ele, {} (o motor conta as vendidas como antes). Valor que não é inteiro positivo fica de fora."""
-    p = Path(caminho or ARQ_SUSPEITAS)
-    if not p.exists():
-        return {}
-    d = ler_json(p)
-    out: dict = {}
-    for curto, noites in ((d.get("noites") if isinstance(d, dict) else None) or {}).items():
-        for noite, n in (noites if isinstance(noites, dict) else {}).items():
-            try:
-                n = int(n)
-            except (TypeError, ValueError):
-                continue
-            if n > 0:
-                out.setdefault(str(curto), {})[str(noite)[:10]] = n
-    return out
-
-
-def lote_da_noite(suspeitas: dict | None, curto: str, noite: str) -> int:
-    """Unidades de lote suspeito do quarto na noite (0 sem arquivo ou sem a noite). Saem das vendidas das decisões de
-    SUBIDA (escada, degrau, cadência, regra dos 80% da Balcony); a proteção da esgotada e as descidas seguem as brutas."""
-    return int(((suspeitas or {}).get(curto) or {}).get(noite) or 0)
+# ---------- reservas de lote suspeito (C4, ordem dono-2026-11-30-aplique-tudo): carregar_suspeitas e lote_da_noite
+# ficam em comum.py (revisão 3 de 01/12: o validador também desconta o lote da regra dos 80% da Balcony)
 
 
 # ---------- o plano
@@ -1917,18 +1895,36 @@ def coerencia(cfg: dict, cals: dict, finais: dict, itens: list[dict], hoje: date
                 if not fer and novo_b > cur_b + 0.5:
                     lim_b = cur_b if kd <= 0 else cur_b * (1 + pmax(cfg, kd) / 100.0)
                     if novo_b > lim_b + 0.5:
-                        p_t = math.floor((lim_b / bb - 1) * 100 + 1e-9)
+                        p_t = p_passo = math.floor((lim_b / bb - 1) * 100 + 1e-9)
+                        chao_t = None
+                        if kd > 0:
+                            # revisão 3 de 01/12: a trava limita só a subida que a Regra G pede, nunca corta abaixo do piso
+                            # da Balcony na noite (`piso_b`, já com a Regra G sobre o piso de ordem acima de 90% da suíte),
+                            # do limite de segurança nem do item do motor que já subia a noite (ao piso ou pelo passo, com
+                            # a cadência dele). Antes, 14/12 a D13 com a Balcony a R$ 686: o motor a punha presa no piso da
+                            # ordem (R$ 888) e a trava regravava R$ 749; a R$ 500 em D3, R$ 597, abaixo do limite de
+                            # segurança (ERRO no validador). Em D0 nada sobe (o motor também não sobe ao piso em D0)
+                            chaos = [(math.ceil(piso_b), "do piso da Balcony"),
+                                     (limite_seguranca(cfg, "Balcony", d), "do limite de segurança")]
+                            if it is not None and it.get("min_price") is not None and float(it["min_price"]) > cur_b + 0.5:
+                                chaos.append((float(it["min_price"]), "da subida do motor"))
+                            chao_t = max(chaos)
+                            p_t = max(p_t, math.ceil((chao_t[0] / bb - 1) * 100 - 1e-9))
                         nb = round(bb * (1 + p_t / 100), 2)
-                        if kd <= 0 or nb <= cur_b + 0.5:
+                        if p_t >= p_b:
+                            pass  # o piso (ou a subida do motor) já chega ao que a Regra G pede: sem trava
+                        elif kd <= 0 or nb <= cur_b + 0.5:
                             segura = True
                             trava = "em D0 a Balcony nunca sobe" if kd <= 0 else "sem degrau de 1% da base até o passo"
                         else:
                             novo_b = nb
-                            trava = (f"sobe no máximo {pmax(cfg, kd):.0f}% por rodada a D{kd} (de R$ {cur_b:.0f} a "
-                                     f"R$ {nb:.0f}; Regra G pede R$ {bb * (1 + p_b / 100):.0f})")
-                        # revisão de 01/12: vai para o relatório só quando a trava muda a Balcony (abaixo)
-                        reg_trava = {"data": noite, "trava": "d0" if kd <= 0 else "um_passo", "atual": cur_b,
-                                     "regra_g": round(bb * (1 + p_b / 100), 2), "novo": None if segura else novo_b}
+                            trava = (f"sobe no máximo {pmax(cfg, kd):.0f}% por rodada a D{kd}"
+                                     + (f", nunca abaixo {chao_t[1]} (R$ {chao_t[0]:.0f})" if p_t > p_passo else "")
+                                     + f" (de R$ {cur_b:.0f} a R$ {nb:.0f}; Regra G pede R$ {bb * (1 + p_b / 100):.0f})")
+                        if p_t < p_b:
+                            # revisão de 01/12: vai para o relatório só quando a trava muda a Balcony (abaixo)
+                            reg_trava = {"data": noite, "trava": "d0" if kd <= 0 else "um_passo", "atual": cur_b,
+                                         "regra_g": round(bb * (1 + p_b / 100), 2), "novo": None if segura else novo_b}
                 livre_b = not congelada(ordens, "Balcony", d) and not ordens_por_data(ordens, "Balcony", d)
                 na_faixa = it is None and atual_b is not None and (atual_b <= ok_hi if fer else ok_lo <= atual_b <= ok_hi)
                 if segura:

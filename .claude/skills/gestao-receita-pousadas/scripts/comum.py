@@ -13,6 +13,8 @@ from pathlib import Path
 PASTA_SKILL = Path(__file__).resolve().parents[1]
 RAIZ_REPO = Path(__file__).resolve().parents[4]
 ARQ_QUARTOS = PASTA_SKILL / "dados" / "quartos.json"
+# reservas de lote suspeito (C4, ordem dono-2026-11-30-aplique-tudo): lidas pelo motor (pace.py) e pelo validador
+ARQ_SUSPEITAS = PASTA_SKILL / "dados" / "reservas_suspeitas.json"
 
 # Reaproveita a leitura de calendário do programa de pacing (mesmo formato do MCP).
 sys.path.insert(0, str(RAIZ_REPO / "automacao-pricelabs"))
@@ -221,3 +223,33 @@ def vendidas_total(r: dict, unidades: int) -> tuple[int, int]:
 def esgotado(r: dict, unidades: int) -> bool:
     v, t = vendidas_total(r, unidades)
     return t > 0 and v >= t
+
+
+# ---------- reservas de lote suspeito (C4, ordem dono-2026-11-30-aplique-tudo)
+# Aqui, e não no pace.py, desde a revisão 3 de 01/12: o validador também desconta o lote da regra dos 80% da Balcony, e o
+# pace importa o validar_plano (o caminho inverso fecharia um ciclo).
+def carregar_suspeitas(caminho=None) -> dict:
+    """{curto: {noite: unidades}} das reservas de lote suspeito (dados/reservas_suspeitas.json, chave `noites`; critério
+    no `_doc` do arquivo: 3 ou mais reservas do mesmo canal criadas no mesmo minuto, ou comissão 0 em reserva da Booking).
+    Arquivo opcional: sem ele, {} (o motor e o validador contam as vendidas como antes). Valor que não é inteiro positivo
+    fica de fora."""
+    p = Path(caminho or ARQ_SUSPEITAS)
+    if not p.exists():
+        return {}
+    d = ler_json(p)
+    out: dict = {}
+    for curto, noites in ((d.get("noites") if isinstance(d, dict) else None) or {}).items():
+        for noite, n in (noites if isinstance(noites, dict) else {}).items():
+            try:
+                n = int(n)
+            except (TypeError, ValueError):
+                continue
+            if n > 0:
+                out.setdefault(str(curto), {})[str(noite)[:10]] = n
+    return out
+
+
+def lote_da_noite(suspeitas: dict | None, curto: str, noite: str) -> int:
+    """Unidades de lote suspeito do quarto na noite (0 sem arquivo ou sem a noite). Saem das vendidas das decisões de
+    SUBIDA (escada, degrau, cadência, regra dos 80% da Balcony); a proteção da esgotada e as descidas seguem as brutas."""
+    return int(((suspeitas or {}).get(curto) or {}).get(noite) or 0)

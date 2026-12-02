@@ -7234,6 +7234,23 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 - **Ledger:** `pace.py registrar` (passos do plano gravado). `marcar-envio` com o envio de 01/12 12:03.
 - **Janela da King Spa 7 em 04/12 (estadia 1 na sexta + saída no sábado):** não aberta. A saída do sábado só se abre no Beds24, que está sem credencial de escrita.
 
+## 02/12/2026 10:53 — rotina leve: venda nova na King Spa 7, cancelamento na Balcony, Panorâmica I reaberta em 04-05/12
+- **Beds24 desde 07:17 BRT:** 2 vendas novas para hoje (Afrodite 02/12, Booking, esgotou a noite; King Spa 7 02-04/12, balcão), 1 cancelamento (Balcony 06/12, Booking, às 10:45) e 1 bloqueio antigo da Panorâmica I cancelado (04-06/12, lançado por API em 01/09), que reabriu 1 unidade em 04-05/12. As outras 11 "alteradas" são edições da recepção (troca de unidade) ou reservas canceladas há dias e só tocadas hoje: sem efeito no inventário. Vigilância: só "reserva sem valor" (a leitura do Beds24 segue sem valores; pendência `beds24-leitura-sem-valores-20261201`). Abaixo do planejado: 0.
+- **Logs:** nenhuma mudança manual (a última é de 20/11). **Envio:** último às 12:03 BRT de ontem nos 7 quartos; o de hoje ainda não saiu (o de ontem saiu às 12:03).
+- **Recálculos:** King Spa 7, Balcony e Panorâmica I ok (10:57). Antes, 3 tentativas com o número curto do anúncio deram 400 "sem acesso"; era ID errado (aprendizado de 02/12) e saíram da cota.
+- **Plano do motor** (`--noites` das noites mudadas, regras de hoje de manhã mais as gravações das 08:03): 4 itens, 0 erro. **Gravados e conferidos na resposta:**
+
+| Quarto | Noite | Antes → depois | Motivo |
+|---|---|---|---|
+| King Spa 7 | 03/12 (D1) | R$ 1.569 → R$ 1.717 | escada de vendas, 3/7 com a venda nova |
+| Panorâmica II | 04 e 05/12 | R$ 2.337 → R$ 2.448 | ordem do Recanto (entre Moinhos e Panorâmica I; esgotada 2/2, plano do dono) |
+| Balcony | 06/12 | R$ 991 → R$ 1.130 | Regra G com trava de um passo (15a): a King Spa 7 livre mais barata está em R$ 1.717 |
+
+- A Panorâmica I de 04-05/12 segue em R$ 2.486 (ordem do dono por data). King Spa 7 de hoje (D0) não sobe.
+- **Ledger:** `pace.py registrar` (3 passos).
+- **Booking (segurança e vitrine):** IDs e endereços conferem nas duas. Recanto 04-06/12: R$ 1.361/noite contra R$ 2.334 da Moinhos (razão 0,58). Villa 03/12: R$ 462 contra R$ 1.384 da Balcony (razão 0,33, abaixo do alarme de 0,42): é o desconto de última hora da Booking (D0 a D3), já conhecido; a Balcony está fora do piso de R$ 500 (regras.md, só as 6 suítes com banheira).
+- **Inventário (02/12 a 31/01):** nada novo; segue a janela da King Spa 7 em 04/12, que só abre com a escrita no Beds24.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

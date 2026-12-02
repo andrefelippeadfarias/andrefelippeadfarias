@@ -7,8 +7,11 @@
   },
   "VK7": {
    "2026-12-01": 3,
-   "2026-12-02": 2,
-   "2026-12-06": 1,
+   "2026-12-02": 3,
+   "2026-12-03": 1,
+   "2026-12-04": 1,
+   "2026-12-05": 1,
+   "2026-12-06": 2,
    "2026-12-07": 3,
    "2026-12-08": 2,
    "2026-12-10": 1,
@@ -21,6 +24,7 @@
   },
   "VK2": {
    "2026-12-01": 1,
+   "2026-12-02": 1,
    "2027-01-02": 1,
    "2027-01-03": 1,
    "2027-01-04": 1,
@@ -37,5 +41,5 @@
    "2027-02-20": 1
   }
  },
- "_fonte": "01/12/2026 (rotina completa): Beds24 lido às 10:55 UTC (reservas de 01/12 a 30/01), reservas da Booking ativas dos lotes suspeitos de 17/11 14:11 UTC (96343987-96343992), 24/11 12:13 UTC (96671794-96671796), 29/11 11:46 UTC (96923913-96923919) e a de 21/11 (96515660, King Spa 2 02→15/01). Pendências booking-lote-16-reservas-20261117, booking-lote-3-reservas-20261121 e villa-booking-lote5-20261129. O lote de 10/11 o dono confirmou como verdadeiro (fora). Noites de hoje em diante. | 01/12 16:56 BRT: 6º lote (6 reservas da Booking criadas às 17:00 UTC de 01/12, 97045643-97045648): King Spa 7 01-02/12, 07/12 (2), 08/12 e 10/12; King Spa 2 01/12 e 20/02/2027."
+ "_fonte": "01/12/2026 (rotina completa): Beds24 lido às 10:55 UTC (reservas de 01/12 a 30/01), reservas da Booking ativas dos lotes suspeitos de 17/11 14:11 UTC (96343987-96343992), 24/11 12:13 UTC (96671794-96671796), 29/11 11:46 UTC (96923913-96923919) e a de 21/11 (96515660, King Spa 2 02→15/01). Pendências booking-lote-16-reservas-20261117, booking-lote-3-reservas-20261121 e villa-booking-lote5-20261129. O lote de 10/11 o dono confirmou como verdadeiro (fora). Noites de hoje em diante. | 01/12 16:56 BRT: 6º lote (6 reservas da Booking criadas às 17:00 UTC de 01/12, 97045643-97045648): King Spa 7 01-02/12, 07/12 (2), 08/12 e 10/12; King Spa 2 01/12 e 20/02/2027. | 02/12 13:56 BRT: 7º lote (3 reservas da Booking criadas às 15:11 UTC de 02/12, 97095282, 97095284 e 97095285): King Spa 7 02/12 e 03-06/12; King Spa 2 02/12."
 }

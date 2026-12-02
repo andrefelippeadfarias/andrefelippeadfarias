@@ -7251,6 +7251,11 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 - **Booking (segurança e vitrine):** IDs e endereços conferem nas duas. Recanto 04-06/12: R$ 1.361/noite contra R$ 2.334 da Moinhos (razão 0,58). Villa 03/12: R$ 462 contra R$ 1.384 da Balcony (razão 0,33, abaixo do alarme de 0,42): é o desconto de última hora da Booking (D0 a D3), já conhecido; a Balcony está fora do piso de R$ 500 (regras.md, só as 6 suítes com banheira).
 - **Inventário (02/12 a 31/01):** nada novo; segue a janela da King Spa 7 em 04/12, que só abre com a escrita no Beds24.
 
+## 02/12/2026 13:53 — rotina leve: 7º lote suspeito na Villa
+- **7º lote suspeito:** 3 reservas da Booking criadas no mesmo minuto (12:11 BRT, ids 97095282, 97095284 e 97095285), padrão dos lotes anteriores: King Spa 7 02/12 e 03→07/12; King Spa 2 02/12. Esgotam a King Spa 7 hoje e em 06/12 e a King Spa 2 hoje. Entraram em `dados/reservas_suspeitas.json` (C4: não sobem preço nem contam para a proteção) e na pendência `villa-booking-lote7-20261202`.
+- **Outras:** 2 consultas do Airbnb (King Spa 2 09-11/12; Panorâmica I 06/12), sem reserva; 9 reservas antigas alteradas (trocas da recepção, cancelamentos antigos e 1 reserva do 6º lote, 97045643, reconfirmada). Nenhuma venda real nem cancelamento novo. Abaixo do planejado: 0.
+- **Nada gravado** e nenhuma chamada ao PriceLabs ou à Booking (plano de 06/11: o lote não move preço). O plano da manhã reavalia a Regra G da Balcony em 06/12, que usava a King Spa 7 livre como referência.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

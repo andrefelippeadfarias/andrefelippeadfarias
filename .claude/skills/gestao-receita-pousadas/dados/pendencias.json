@@ -1856,6 +1856,14 @@
       "urgencia": 0,
       "atualizado_em": "2026-12-01",
       "texto": "6º lote suspeito na Villa: 6 reservas da Booking criadas no Beds24 em 01/12 às 17:00 UTC (14:00 BRT), ids 97045643 a 97045648: King Spa 7 01-02/12, 07/12 (2), 08/12, 10/12; King Spa 2 01/12 e 20/02/2027. Mesmo padrão dos lotes de 17, 21, 24 e 29/11. Confirmar na extranet da Booking e com a recepção; a skill não cancela. Já em dados/reservas_suspeitas.json (C4)."
+    },
+    {
+      "id": "villa-booking-lote7-20261202",
+      "responsavel": "dono",
+      "desde": "2026-12-02",
+      "urgencia": 0,
+      "atualizado_em": "2026-12-02",
+      "texto": "7º lote suspeito na Villa: 3 reservas da Booking criadas no Beds24 em 02/12 às 15:11 UTC (12:11 BRT), ids 97095282, 97095284 e 97095285: King Spa 7 02/12 e 03→07/12 (4 noites), King Spa 2 02/12. Mesmo padrão dos lotes de 17, 21, 24, 29/11 e 01/12. Esgotaram a King Spa 7 em 02/12 e 06/12 e a King Spa 2 em 02/12. Confirmar na extranet da Booking e com a recepção; a skill não cancela. Já em dados/reservas_suspeitas.json (C4)."
     }
   ],
   "versao": "2026-11-12T13"

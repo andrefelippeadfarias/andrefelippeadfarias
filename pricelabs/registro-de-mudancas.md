@@ -7214,6 +7214,26 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 - **Recálculos:** Moinhos ok (07:25); Panorâmica I deu 400 (Beds24 sob carga). Pela regra, parei: sem o calendário dos outros 6 quartos o motor não decide. **O plano do motor vai para a rodada das 10:53**, como em 30/11.
 - **Beds24 (desde 01/12 19:40):** novas King Spa 7 04→06/12 (Booking), King Spa 7 09/12 (Airbnb) e Moinhos 12→15/03 (Booking). Inventário de 12 meses lido.
 
+## 02/12/2026 07:53 (gravação às 08:03-08:05 BRT) — rotina completa: primeiro plano com o motor novo
+- **Recálculos:** Afrodite, Panorâmica II, King Spa 7, Balcony e King Spa 2 ok (07:54); a Panorâmica I deu 400 de novo e ficou com o recálculo de 01/12 10:54 (validado com `--aceitar-velho`). O Moinhos tinha recalculado às 07:25.
+- **Regras por data:** montadas a partir da leitura de 12 meses de 01/12 mais as gravações de 01/12, conferidas por amostra contra a leitura de hoje; os logs confirmam que não houve outras gravações.
+- **Plano do motor novo:** 20 itens, com C4 (29 suíte-noites de lote fora da conta) e decisões 5, 15(a) e 17. Tirados 11 itens das noites de 07-10/12 da ordem "Aplique tudo" (pendência `aplique-tudo-noites-07-10-motor-20261201`). Validados 9 itens e 1 apagar, 0 erro. **Gravados e conferidos na resposta:**
+
+| Quarto | Noite | Antes → depois | Motivo |
+|---|---|---|---|
+| Panorâmica II | 03/12 (D1) | teto apagado; piso R$ 3.184, teto livre | proteção: esgotou ontem (2/2, vendas reais) |
+| Panorâmica II | 08/12 | R$ 1.240-1.320 → R$ 1.336 | escada; entre Moinhos e Panorâmica I |
+| King Spa 7 | 05/12 | R$ 2.205 → R$ 2.457 | plano do dono (fds), 5/7 com a reserva nova de 04-06/12 |
+| King Spa 7 | 22/12 | R$ 1.746 → R$ 1.880 | escada, 3/7 |
+| Balcony | 05/12 | R$ 1.981 → R$ 2.210 | Regra G (90% da King Spa 7) |
+| Balcony | 06/12 | R$ 864 → R$ 991 | Regra G com trava de um passo (15a) |
+| Balcony | 14/12 | R$ 965 → R$ 1.067 | escada (reta no p50 do mercado) |
+| Balcony | 22/12 | R$ 1.511 → R$ 1.562 | escada e Regra G |
+| King Spa 2 | 22/12 | R$ 1.740 → R$ 1.803 | escada, 4/9 |
+
+- **Ledger:** `pace.py registrar` (passos do plano gravado). `marcar-envio` com o envio de 01/12 12:03.
+- **Janela da King Spa 7 em 04/12 (estadia 1 na sexta + saída no sábado):** não aberta. A saída do sábado só se abre no Beds24, que está sem credencial de escrita.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

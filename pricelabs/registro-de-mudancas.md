@@ -7256,6 +7256,12 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 - **Outras:** 2 consultas do Airbnb (King Spa 2 09-11/12; Panorâmica I 06/12), sem reserva; 9 reservas antigas alteradas (trocas da recepção, cancelamentos antigos e 1 reserva do 6º lote, 97045643, reconfirmada). Nenhuma venda real nem cancelamento novo. Abaixo do planejado: 0.
 - **Nada gravado** e nenhuma chamada ao PriceLabs ou à Booking (plano de 06/11: o lote não move preço). O plano da manhã reavalia a Regra G da Balcony em 06/12, que usava a King Spa 7 livre como referência.
 
+## 02/12/2026 16:53 — rotina leve: overbooking na King Spa 7 em 12/12
+- **Overbooking:** a reserva 96650101 (Booking, feita em 24/11, 10→13/12) foi trocada pela própria Booking da Balcony para a King Spa 7 às 16:42 BRT. A King Spa 7 já estava esgotada em 12/12 e ficou com -1 no Beds24 (os canais recebem 0, então não vende mais). Vagas em 12/12: Balcony 4, Moinhos 6, Panorâmica I 3, Panorâmica II 2. Pendência `overbooking-vk7-20261212` para o dono e a recepção; a skill não altera reservas.
+- **Efeito no inventário:** Balcony +1 em 10 e 11/12; King Spa 7 -1 em 10, 11 e 12/12.
+- **Outras:** 1 consulta e 1 consulta cancelada do Airbnb (King Spa 2 08/12), sem reserva. Abaixo do planejado: 0.
+- **Nada gravado:** troca de quarto não é venda nova nem cancelamento. 10/12 está nas noites da ordem "Aplique tudo" (filtradas à mão), e a Balcony de 11/12 (Regra G) fica para o plano da manhã com recálculo novo; a cota que sobrou fica para a conferência.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

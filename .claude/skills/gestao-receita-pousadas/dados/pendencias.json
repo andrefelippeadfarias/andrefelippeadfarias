@@ -1864,6 +1864,14 @@
       "urgencia": 0,
       "atualizado_em": "2026-12-02",
       "texto": "7º lote suspeito na Villa: 3 reservas da Booking criadas no Beds24 em 02/12 às 15:11 UTC (12:11 BRT), ids 97095282, 97095284 e 97095285: King Spa 7 02/12 e 03→07/12 (4 noites), King Spa 2 02/12. Mesmo padrão dos lotes de 17, 21, 24, 29/11 e 01/12. Esgotaram a King Spa 7 em 02/12 e 06/12 e a King Spa 2 em 02/12. Confirmar na extranet da Booking e com a recepção; a skill não cancela. Já em dados/reservas_suspeitas.json (C4)."
+    },
+    {
+      "id": "overbooking-vk7-20261212",
+      "responsavel": "dono",
+      "desde": "2026-12-02",
+      "urgencia": 0,
+      "atualizado_em": "2026-12-02",
+      "texto": "Overbooking na King Spa 7 em 12/12 (sábado): numAvail -1 no Beds24. A reserva 96650101 (Booking, feita em 24/11, 10→13/12) foi trocada pela Booking da Balcony para a King Spa 7 às 16:42 BRT de 02/12, com a King Spa 7 já esgotada no sábado. Vagas em 12/12: Balcony 4, Moinhos 6, Panorâmica I 3, Panorâmica II 2; King Spa 2 0. Recepção decide a realocação (ex.: noite de 12/12 na Balcony, o quarto reservado na origem). A skill não altera reservas."
     }
   ],
   "versao": "2026-11-12T13"

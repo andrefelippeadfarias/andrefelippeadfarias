@@ -7209,6 +7209,11 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 - **Inventário D0-D2 (Beds24):** nenhuma noite esgotou ou reabriu de forma que peça proteção. A King Spa 7 esgotada hoje é noite de hoje, com lote. A King Spa 2 de 02/12 segue com 1 livre.
 - **Nada gravado** e nenhuma chamada ao PriceLabs.
 
+## 02/12/2026 07:22 (rotina completa, pedida pelo dono) — sem calendário no PriceLabs; plano adiado para as 10:53
+- **Coleta (modo rotina, sem concorrentes; a âncora de 01/12 vale até 10 dias):** `get_listing_prices` deu LISTING_NO_DATA nos 7 quartos. Logs só com as nossas gravações; envio de 01/12 saiu às 12:03 BRT nos 7 quartos (as gravações de 01/12 chegaram aos canais).
+- **Recálculos:** Moinhos ok (07:25); Panorâmica I deu 400 (Beds24 sob carga). Pela regra, parei: sem o calendário dos outros 6 quartos o motor não decide. **O plano do motor vai para a rodada das 10:53**, como em 30/11.
+- **Beds24 (desde 01/12 19:40):** novas King Spa 7 04→06/12 (Booking), King Spa 7 09/12 (Airbnb) e Moinhos 12→15/03 (Booking). Inventário de 12 meses lido.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

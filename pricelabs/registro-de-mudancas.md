@@ -7311,6 +7311,10 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 
 - **Ledger:** `pace.py registrar` (passos do plano). **Envio:** a King Spa 2 de hoje só chega ao canal com o envio diário da tarde ou um Sync Now.
 
+## 03/12/2026 16:53 — rotina leve: nada gravado
+- **Beds24 desde 13:48 BRT:** Moinhos hoje (Booking, D0: não sobe). King Spa 7 04→06/12: reserva direta cancelada e reserva da Booking nas mesmas noites (saldo zero). King Spa 2 10/12: Airbnb cancelada (+1; noite da ordem "Aplique tudo"). 2 consultas do Airbnb. Abaixo do planejado: 0. Overbooking que segue: King Spa 7 em 12/12.
+- **Nada gravado** e nenhuma chamada ao PriceLabs ou à Booking (plano de 06/11).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

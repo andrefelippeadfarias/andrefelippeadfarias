@@ -7291,6 +7291,12 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 - **Fora:** Réveillon (receita lida R$ 0, escada parada pela linha de alarme, como em 01/12); janela da King Spa 7 em 04/12 (escrita no Beds24); busca de concorrentes (economia de tokens).
 - **Envio:** as gravações de hoje vão no próximo envio diário.
 
+## 03/12/2026 10:53 — rotina leve: overbooking da King Spa 2 resolvido, nada gravado
+- **Beds24 desde 07:48 BRT:** a reserva direta 97084244 (King Spa 2 02→04/12) foi cancelada pela recepção e a King Spa 2 de hoje voltou a 0 (fim do overbooking). Panorâmica I: Booking 05→07/12 cancelada (reabre 1 unidade em 05 e 06/12); Airbnb alterada ocupa 23-24/12. King Spa 7: venda nova da Booking em 09/12. 1 consulta do Airbnb. Overbooking que segue: King Spa 7 em 12/12.
+- **Nada gravado:** as noites da Panorâmica I (05, 06, 23 e 24/12) estão na ordem do dono por data `dono-2026-11-19-precificacao-dez-fev` e 09/12 da King Spa 7 está na ordem "Aplique tudo"; o motor não mexe nelas, então não recalculei (cota guardada).
+- **Logs:** nenhuma mudança manual. **Envio:** último às 15:37 BRT de ontem; o de hoje ainda não saiu (sai à tarde).
+- **Booking (segurança e vitrine):** IDs e endereços conferem. Recanto 04→06/12: R$ 1.342/noite contra R$ 2.334 da Moinhos (razão 0,58). Villa 09/12: R$ 549 contra R$ 927 da Balcony (razão 0,59).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

@@ -1877,9 +1877,9 @@
       "id": "overbooking-vk2-20261203",
       "responsavel": "dono",
       "desde": "2026-12-03",
-      "urgencia": 0,
+      "urgencia": 3,
       "atualizado_em": "2026-12-03",
-      "texto": "URGENTE (hoje): overbooking na King Spa 2 em 03/12 (numAvail -1 no Beds24). 3 reservas para 2 unidades: 95588803 (Booking 03→08/12, unidade 1), 97107827 (Airbnb 03→04/12, unidade 2, vendida em 02/12 17:49 BRT com vaga) e 97084244 (direta 02→04/12, hóspede já na casa, movida pela recepção da King Spa 7 para a unidade 2 da King Spa 2 em 02/12 ~22:00 BRT). King Spa 7 tem 4 vagas hoje. Recepção decide a realocação; a skill não altera reservas."
+      "texto": "URGENTE (hoje): overbooking na King Spa 2 em 03/12 (numAvail -1 no Beds24). 3 reservas para 2 unidades: 95588803 (Booking 03→08/12, unidade 1), 97107827 (Airbnb 03→04/12, unidade 2, vendida em 02/12 17:49 BRT com vaga) e 97084244 (direta 02→04/12, hóspede já na casa, movida pela recepção da King Spa 7 para a unidade 2 da King Spa 2 em 02/12 ~22:00 BRT). King Spa 7 tem 4 vagas hoje. Recepção decide a realocação; a skill não altera reservas. | 03/12 10:53: resolvido pela recepção (97084244 cancelada; King Spa 2 de hoje em 0)."
     }
   ],
   "versao": "2026-11-12T13"

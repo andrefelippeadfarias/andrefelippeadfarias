@@ -7315,6 +7315,17 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 - **Beds24 desde 13:48 BRT:** Moinhos hoje (Booking, D0: não sobe). King Spa 7 04→06/12: reserva direta cancelada e reserva da Booking nas mesmas noites (saldo zero). King Spa 2 10/12: Airbnb cancelada (+1; noite da ordem "Aplique tudo"). 2 consultas do Airbnb. Abaixo do planejado: 0. Overbooking que segue: King Spa 7 em 12/12.
 - **Nada gravado** e nenhuma chamada ao PriceLabs ou à Booking (plano de 06/11).
 
+## 03/12/2026 19:53 (gravação às 20:37-20:40 BRT) — rotina leve: Panorâmica II reabre 04-05/12
+- **Beds24 desde 16:48 BRT:** cancelamentos da Booking na Panorâmica II 04→06/12 (reabre 1 de 2 em 04 e 05/12) e na Panorâmica I 04→06/12 (+1 em 04 e 05/12; noites da ordem do dono por data, fora do motor). Venda nova da Booking na King Spa 7 em 16-18/10/2027. Abaixo do planejado: 0. Overbooking que segue: King Spa 7 em 12/12.
+- **Recálculo:** Panorâmica II ok (19:55). **Logs:** nenhuma mudança manual.
+- **Plano** (`--noites Q2=04..05/12`): 2 itens, 0 erro. **Gravados e conferidos na resposta** (o processo da sessão reiniciou no meio; 05/12 reenviada e conferida às 20:40):
+
+| Quarto | Noite | Antes → depois | Motivo |
+|---|---|---|---|
+| Panorâmica II | 04/12 (sex, D1) e 05/12 (sáb) | R$ 2.449 → R$ 2.334 | plano do dono (fds): 1/2 vendidas, -10% a D1-D2; ordem do Recanto (não abaixo da Moinhos) |
+
+- **Ledger:** `pace.py registrar`. **Envio:** chega ao canal no envio diário de amanhã ou com um Sync Now.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

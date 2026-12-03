@@ -1732,8 +1732,8 @@
       "tipo": "skill",
       "urgencia": 1,
       "aberta_em": "2026-11-30",
-      "texto": "Em 30/11 o PriceLabs recusou gravar por data em 6 quartos (Panorâmica I, Afrodite, Panorâmica II, King Spa 7, Balcony, King Spa 2) com 'Pricing data for this date isn't available yet. Please refresh the listing and try again', inclusive em 21-22/12. Nesses 6, a atualização automática da madrugada não rodou (último envio 29/11 13:12 UTC; last_refreshed_at vazio) e o recálculo pela API (10:54 BRT) devolveu o calendário mas não ficou salvo. Só o Moinhos está normal. Pendentes de gravar: Panorâmica I 21/12 R$ 1.824 e 22/12 R$ 1.645; Afrodite 21/12 R$ 2.203 e 22/12 R$ 1.990; King Spa 7 22/12 R$ 1.743; King Spa 2 22/12 R$ 1.733; Balcony 22/12 R$ 1.511. Tentar de novo na próxima rotina; se persistir, o dono abre chamado no suporte do PriceLabs. | 02/12 07:22 BRT: get_listing_prices deu LISTING_NO_DATA ('Listing data does not exist in PriceLabs') nos 7 quartos (2 tentativas cada); last_refreshed_at vazio. O recálculo restaura (Moinhos ok às 07:25); Panorâmica I deu 400 do Beds24 e parei. 2º dia seguido: se repetir, o dono abre chamado no suporte do PriceLabs (dado do calendário some de madrugada).",
-      "atualizado_em": "2026-12-02"
+      "texto": "Em 30/11 o PriceLabs recusou gravar por data em 6 quartos (Panorâmica I, Afrodite, Panorâmica II, King Spa 7, Balcony, King Spa 2) com 'Pricing data for this date isn't available yet. Please refresh the listing and try again', inclusive em 21-22/12. Nesses 6, a atualização automática da madrugada não rodou (último envio 29/11 13:12 UTC; last_refreshed_at vazio) e o recálculo pela API (10:54 BRT) devolveu o calendário mas não ficou salvo. Só o Moinhos está normal. Pendentes de gravar: Panorâmica I 21/12 R$ 1.824 e 22/12 R$ 1.645; Afrodite 21/12 R$ 2.203 e 22/12 R$ 1.990; King Spa 7 22/12 R$ 1.743; King Spa 2 22/12 R$ 1.733; Balcony 22/12 R$ 1.511. Tentar de novo na próxima rotina; se persistir, o dono abre chamado no suporte do PriceLabs. | 02/12 07:22 BRT: get_listing_prices deu LISTING_NO_DATA ('Listing data does not exist in PriceLabs') nos 7 quartos (2 tentativas cada); last_refreshed_at vazio. O recálculo restaura (Moinhos ok às 07:25); Panorâmica I deu 400 do Beds24 e parei. 2º dia seguido: se repetir, o dono abre chamado no suporte do PriceLabs (dado do calendário some de madrugada). | 03/12: 3º dia sem calendário na coleta (LISTING_NO_DATA nos 7); os recálculos da manhã devolvem o calendário. A coleta (workflow) gastou ~660 mil tokens de subagentes e só trouxe logs e envio: proposta ao dono de trocá-la por 2 leituras diretas (get_user_logs e get_listing_data) enquanto durar.",
+      "atualizado_em": "2026-12-03"
     },
     {
       "id": "decisoes-2026-11-30-execucao",
@@ -1872,6 +1872,14 @@
       "urgencia": 0,
       "atualizado_em": "2026-12-02",
       "texto": "Overbooking na King Spa 7 em 12/12 (sábado): numAvail -1 no Beds24. A reserva 96650101 (Booking, feita em 24/11, 10→13/12) foi trocada pela Booking da Balcony para a King Spa 7 às 16:42 BRT de 02/12, com a King Spa 7 já esgotada no sábado. Vagas em 12/12: Balcony 4, Moinhos 6, Panorâmica I 3, Panorâmica II 2; King Spa 2 0. Recepção decide a realocação (ex.: noite de 12/12 na Balcony, o quarto reservado na origem). A skill não altera reservas."
+    },
+    {
+      "id": "overbooking-vk2-20261203",
+      "responsavel": "dono",
+      "desde": "2026-12-03",
+      "urgencia": 0,
+      "atualizado_em": "2026-12-03",
+      "texto": "URGENTE (hoje): overbooking na King Spa 2 em 03/12 (numAvail -1 no Beds24). 3 reservas para 2 unidades: 95588803 (Booking 03→08/12, unidade 1), 97107827 (Airbnb 03→04/12, unidade 2, vendida em 02/12 17:49 BRT com vaga) e 97084244 (direta 02→04/12, hóspede já na casa, movida pela recepção da King Spa 7 para a unidade 2 da King Spa 2 em 02/12 ~22:00 BRT). King Spa 7 tem 4 vagas hoje. Recepção decide a realocação; a skill não altera reservas."
     }
   ],
   "versao": "2026-11-12T13"

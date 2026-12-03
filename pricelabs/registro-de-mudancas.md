@@ -7268,6 +7268,29 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 - **Logs:** nenhuma mudança manual. **Recálculo da King Spa 2:** falhou (resposta sem erro); pela cota, sem segunda tentativa. **Proteção de 03/12 (esgotada) não gravada:** sem calendário novo o motor não vê a noite esgotada; vai no plano das 07:53 (D0).
 - **Overbooking da King Spa 7 em 12/12:** segue com -1 no Beds24 (pendência `overbooking-vk7-20261212`).
 
+## 03/12/2026 07:53 (gravação às 08:01-08:02 BRT) — rotina completa: 2 overbookings, Natal da Villa desce, escada de 11-16/12
+- **Overbooking HOJE na King Spa 2 (03/12):** 3 reservas para 2 unidades (Booking 03→08/12; Airbnb 03→04/12, vendida ontem às 17:49 com vaga; direta 02→04/12, movida pela recepção da King Spa 7 para a King Spa 2 às 22:00 de ontem). King Spa 7 com 4 vagas hoje. Pendência `overbooking-vk2-20261203`. Segue o da King Spa 7 em 12/12 (`overbooking-vk7-20261212`).
+- **Beds24 desde 19:48 BRT:** venda real na King Spa 2 08→10/12 (Airbnb); 1 consulta do Airbnb cancelada; 2 trocas de quarto da recepção. Vigilância: só "reserva sem valor".
+- **Coleta (modo rotina, sem buscas):** 3º dia sem calendário (LISTING_NO_DATA nos 7); trouxe só logs (nenhuma mudança manual) e envio: os 7 quartos enviados às 15:37 BRT de ontem, com as gravações de 02/12. `marcar-envio`: 9 passos chegaram ao canal.
+- **Recálculos:** os 7 ok (07:57-07:58). Calendário mesclado com eles; regras por data = as de ontem mais as gravações de ontem (conferidas por amostra).
+- **Motor:** 33 itens e 2 apagar; tirados à mão os 11 de 07-10/12 (ordem "Aplique tudo") e a Panorâmica II de 07/12 (dependia da Moinhos de 07/12), com o apagar da King Spa 2 em 08/12. **Plano de 12 meses:** 60 itens de estadia; tirados os 22 de 07, 09 e 14/12 (ordem de estadia 1 na chegada de segunda e quarta até 15/12); gravados os 43 de 22/11 a 03/12/2027 (estadia pelo dia de chegada, noites novas no horizonte). Validados: 0 erro. **Gravados e conferidos na resposta (0 diferença; estadia 2 do Natal mantida):**
+
+| Quarto | Noite | Antes → depois | Motivo |
+|---|---|---|---|
+| King Spa 2 | 03/12 (D0) | piso R$ 3.099, teto livre | proteção da esgotada (com overbooking) |
+| King Spa 7 | 11/12 (sex) | R$ 2.279 → R$ 2.439 | plano do dono (fds), 4/7 vendidas |
+| King Spa 7 | 13, 15, 16/12 | R$ 1.288/1.228/1.110 → R$ 1.421/1.362/1.228 | escada de vendas (lote fora da conta) |
+| King Spa 2 | 15 e 16/12 | R$ 1.219 → R$ 1.346 | escada de vendas |
+| Balcony | 13, 15, 16/12 | R$ 1.130/1.067/1.067 → R$ 1.232/1.181/1.105 | Regra G e escada |
+| King Spa 7 | 23/12; 24-26/12 | R$ 3.552; R$ 3.670 → R$ 3.374; R$ 3.493 | pace: Natal atrás da curva (-5%) |
+| King Spa 2 | 23/12; 24-26/12 | R$ 3.874; R$ 4.089 → R$ 3.683; R$ 3.886 | pace: Natal atrás da curva (-5%) |
+| Balcony | 23/12; 24-26/12 | R$ 3.137; R$ 3.302 → R$ 2.985; R$ 3.137 | pace e Regra G (-5%) |
+| 7 quartos | 22/11 a 03/12/2027 | estadia por data | estadia pelo dia de chegada (43 noites) |
+
+- **Ledger:** `pace.py registrar` (20 passos). **Conferência por recálculo:** não feita (cota da Villa em 2/3; a resposta da API conferiu cada data).
+- **Fora:** Réveillon (receita lida R$ 0, escada parada pela linha de alarme, como em 01/12); janela da King Spa 7 em 04/12 (escrita no Beds24); busca de concorrentes (economia de tokens).
+- **Envio:** as gravações de hoje vão no próximo envio diário.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

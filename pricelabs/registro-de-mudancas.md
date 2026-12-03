@@ -7297,6 +7297,20 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 - **Logs:** nenhuma mudança manual. **Envio:** último às 15:37 BRT de ontem; o de hoje ainda não saiu (sai à tarde).
 - **Booking (segurança e vitrine):** IDs e endereços conferem. Recanto 04→06/12: R$ 1.342/noite contra R$ 2.334 da Moinhos (razão 0,58). Villa 09/12: R$ 549 contra R$ 927 da Balcony (razão 0,59).
 
+## 03/12/2026 13:53 (gravação às 13:55-14:09 BRT) — rotina leve: King Spa 2 reabre hoje, vendas na King Spa 7 (07-09/01) e na Balcony (06/12)
+- **Beds24 desde 10:48 BRT:** vendas reais: King Spa 7 07→10/01 (direta), Balcony 06/12 (Airbnb), Panorâmica I hoje (Booking, D0). Cancelamento: King Spa 7 06/12 (Booking; reabre 1 unidade). Trocas da recepção: a reserva do Airbnb de hoje passou da King Spa 2 para a King Spa 7 (a King Spa 2 de hoje reabre 1 unidade) e a do Airbnb de 08→10/12 também (King Spa 2 +1 em 08 e 09/12, noites da ordem "Aplique tudo"). Overbooking que segue: King Spa 7 em 12/12.
+- **Recálculos:** King Spa 2, King Spa 7 e Balcony ok (13:54). **Logs:** nenhuma mudança manual.
+- **Plano** (`--noites` das noites mudadas; regras = as da manhã mais as gravações das 08:01): 4 itens, 0 erro. **Gravados e conferidos na resposta** (o processo da sessão reiniciou no meio; a Balcony foi reenviada e conferida às 14:09):
+
+| Quarto | Noite | Antes → depois | Motivo |
+|---|---|---|---|
+| King Spa 2 | 03/12 (D0) | proteção R$ 3.099 → R$ 1.791 | noite reaberta hoje desce à reta da escada (decisão 17) |
+| King Spa 7 | 07/01 | R$ 1.598 → R$ 1.678 | escada de vendas, 1/7 |
+| Balcony | 06/12 | R$ 1.130 → R$ 1.346 | Regra G com trava (King Spa 7 livre a R$ 1.717) |
+| Balcony | 07/01 | R$ 1.435 → R$ 1.461 | Regra G |
+
+- **Ledger:** `pace.py registrar` (passos do plano). **Envio:** a King Spa 2 de hoje só chega ao canal com o envio diário da tarde ou um Sync Now.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

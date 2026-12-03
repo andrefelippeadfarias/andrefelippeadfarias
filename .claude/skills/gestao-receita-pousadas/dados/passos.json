@@ -27578,6 +27578,32 @@
    "total": 6,
    "gravado_em": "2026-12-03T11:03:05+00:00",
    "chegou_ao_canal": false
+  },
+  {
+   "quarto": "VK2",
+   "noite": "2026-12-03",
+   "de": 3099.0,
+   "para": 1791,
+   "direcao": "desce",
+   "status": "muito_atras",
+   "vendidas": 5,
+   "base": "pousada",
+   "total": 9,
+   "gravado_em": "2026-12-03T17:09:48+00:00",
+   "chegou_ao_canal": false
+  },
+  {
+   "quarto": "VK7",
+   "noite": "2027-01-07",
+   "de": 1598.0,
+   "para": 1678,
+   "direcao": "sobe",
+   "status": "ritmo",
+   "vendidas": 1,
+   "base": "quarto",
+   "total": 7,
+   "gravado_em": "2026-12-03T17:09:48+00:00",
+   "chegou_ao_canal": false
   }
  ]
 }

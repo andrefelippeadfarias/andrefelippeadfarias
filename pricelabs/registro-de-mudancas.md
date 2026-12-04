@@ -7429,6 +7429,19 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 
 - **Ledger:** `pace.py registrar` feito. **Envio:** 04 a 06/12 precisam de Sync Now na Villa; 07/01 vai no envio diário.
 
+## 04/12/2026 16:53 — rotina leve: Afrodite esgota 04-05/12, Panorâmica I vende
+- **Beds24 desde 13:48 BRT:** 1 nova, 1 cancelada e 4 alteradas, com valor R$ 0 (válidas pela ordem de 04/12). Saldo: Afrodite 04→06/12 (esgota 04 e 05/12) e Panorâmica I +1 em 04-05/12 (5/6 e 4/6). Uma Panorâmica II 04-05/12 entrou e saiu na mesma rodada. Recanto: 75% hoje e 69% amanhã. Overbooking que segue: King Spa 7 em 12/12.
+- **Logs:** nenhuma mudança manual. **Recálculo:** Panorâmica I e Afrodite ok (16:56). O calendário do PriceLabs ainda não mostrava a Afrodite vendida.
+- **Plano** (`--noites` 04-05/12 desses quartos): 4 itens, 1 sem efeito (Balcony 05/12). Validado: 0 erro. **Gravado e conferido na resposta** (a sessão reiniciou no meio; os dois itens que não chegaram foram reenviados e conferidos):
+
+| Quarto | Noite | Antes → depois | Motivo |
+|---|---|---|---|
+| Panorâmica I | 05/12 (D1) | R$ 2.250 → R$ 2.484 | plano do dono: 4/6 vendidas, 2 degraus de +7%, sai o −10% de D1 |
+| Panorâmica II | 05/12 (D1) | R$ 2.258 → R$ 2.334 | ordem do Recanto: entre Moinhos e Panorâmica I |
+| Afrodite | 05/12 (D1) | R$ 2.600 → R$ 2.860 | 15% acima da Panorâmica I (já vendida no Beds24) |
+
+- **Ledger:** `pace.py registrar` feito. **Envio:** 05/12 precisa de Sync Now no Recanto.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

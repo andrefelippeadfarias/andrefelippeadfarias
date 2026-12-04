@@ -2017,6 +2017,20 @@
    "resultado": "ok",
    "id_ms": 1796403389784,
    "registrado_em": "2026-12-04T16:56:36Z"
+  },
+  {
+   "quarto": "Double",
+   "em": "2026-12-04T19:56:09Z",
+   "resultado": "ok",
+   "id_ms": 1796414169688,
+   "registrado_em": "2026-12-04T19:56:13Z"
+  },
+  {
+   "quarto": "Afrodite",
+   "em": "2026-12-04T19:56:22Z",
+   "resultado": "ok",
+   "id_ms": 1796414182073,
+   "registrado_em": "2026-12-04T19:56:35Z"
   }
  ]
 }

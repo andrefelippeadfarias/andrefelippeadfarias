@@ -28254,6 +28254,45 @@
    "total": 7,
    "gravado_em": "2026-12-04T17:00:42+00:00",
    "chegou_ao_canal": false
+  },
+  {
+   "quarto": "Double",
+   "noite": "2026-12-05",
+   "de": 2250.0,
+   "para": 2484,
+   "direcao": "sobe",
+   "status": "plano",
+   "vendidas": 4,
+   "base": "quarto",
+   "total": 6,
+   "gravado_em": "2026-12-04T20:26:24+00:00",
+   "chegou_ao_canal": false
+  },
+  {
+   "quarto": "Q2",
+   "noite": "2026-12-05",
+   "de": 2258.0,
+   "para": 2334,
+   "direcao": "sobe",
+   "status": "plano",
+   "vendidas": 1,
+   "base": "quarto",
+   "total": 2,
+   "gravado_em": "2026-12-04T20:26:24+00:00",
+   "chegou_ao_canal": false
+  },
+  {
+   "quarto": "Afrodite",
+   "noite": "2026-12-05",
+   "de": 2600.0,
+   "para": 2860,
+   "direcao": "sobe",
+   "status": "plano",
+   "vendidas": 0,
+   "base": "quarto",
+   "total": 1,
+   "gravado_em": "2026-12-04T20:26:24+00:00",
+   "chegou_ao_canal": false
   }
  ]
 }

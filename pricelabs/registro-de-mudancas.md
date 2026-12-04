@@ -7392,7 +7392,7 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 | Balcony | 15 e 16/12 | R$ 1.181/1.105 → R$ 1.295/1.219 | Regra G e escada |
 | Villa (3 quartos) | Natal 23-26/12 | -5% | pace: Natal atrás da curva (passo do dia) |
 
-- **Ledger:** `pace.py registrar` (35 passos). **Envio:** vai no envio diário; 06/12 (D2) chega antes com um Sync Now.
+- **Ledger:** `pace.py registrar` (25 passos; as proteções não entram no ledger). **Envio:** vai no envio diário; 06/12 (D2) chega antes com um Sync Now.
 
 ## O que só pode ser feito na tela (passo a passo para você)
 

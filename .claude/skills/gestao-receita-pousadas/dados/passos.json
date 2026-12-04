@@ -27877,6 +27877,19 @@
    "total": 6,
    "gravado_em": "2026-12-04T11:00:01+00:00",
    "chegou_ao_canal": false
+  },
+  {
+   "quarto": "VK7",
+   "noite": "2026-12-11",
+   "de": 2205.0,
+   "para": 2547,
+   "direcao": "sobe",
+   "status": "plano",
+   "vendidas": 5,
+   "base": "quarto",
+   "total": 7,
+   "gravado_em": "2026-12-04T13:55:02+00:00",
+   "chegou_ao_canal": false
   }
  ]
 }

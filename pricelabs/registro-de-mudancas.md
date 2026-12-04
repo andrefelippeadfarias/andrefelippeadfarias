@@ -7370,6 +7370,12 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 
 - **Ledger:** `pace.py registrar`. **Envio:** as noites de 05/12 (D1) só chegam ao canal com o envio diário ou um Sync Now.
 
+## 04/12/2026 10:53 — rotina leve: King Spa 7 vende 09-11/12, Afrodite esgota 27-29/12
+- **Beds24 desde 07:48 BRT:** vendas reais do Airbnb: King Spa 7 09→12/12 e Afrodite 27→30/12 (esgota 27, 28 e 29/12; a proteção entra no plano de amanhã). 1 consulta cancelada. Overbooking que segue: King Spa 7 em 12/12.
+- **Logs:** nenhuma mudança manual. **Envio:** último às 21:49 BRT de ontem (mínimos novos já nos anúncios); o de hoje ainda não saiu.
+- **Booking (segurança e vitrine):** IDs e endereços conferem. Recanto 08/12: R$ 643 contra R$ 1.103 da Moinhos (razão 0,58; Genius 1 ~R$ 579). Villa 11→13/12: R$ 1.089/noite (razão 0,71 contra o enviado ainda no canal).
+- **Recálculo:** King Spa 7 ok (10:54). **Plano** (`--noites` 09-11/12): 3 itens; 09-10/12 fora (ordem "Aplique tudo"). **Gravado e conferido:** King Spa 7 11/12 R$ 2.205 → R$ 2.547 (plano do dono: 5/7 vendidas, sai o -10% e entram 2 degraus de +7%).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

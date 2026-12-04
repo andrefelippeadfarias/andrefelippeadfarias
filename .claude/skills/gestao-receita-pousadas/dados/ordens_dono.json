@@ -15622,6 +15622,24 @@
    "tipo": "regra",
    "libera": [],
    "nota": "Todas as reservas confirmadas contam como venda real: os lotes da Booking (lançados por canais diretos cadastrados) e as reservas diretas. Fim do C4 da ordem dono-2026-11-30-aplique-tudo (dados/reservas_suspeitas.json fica sem noites): o lote volta a subir a escada, a contar na regra dos 80% da Balcony e a dar a proteção da noite esgotada. Lote em mesmo segundo deixa de ser alerta de segurança. A skill orienta o dono em cada relatório sobre o que ele precisa fazer para a flutuação funcionar (Sync Now, overbooking, conferências)."
+  },
+  {
+   "id": "dono-2026-12-04-competitivo",
+   "data": "2026-12-04",
+   "criada_em": "2026-12-04T16:10:00Z",
+   "texto": "Então, preciso que verifique a minha lotação para os próximos 15 dias, faça uma análise de preços aí de todas as oportunidades de Campos Jordão, com as categorias no nosso perfil corretamente, para que possamos estar dentro do padrão do mercado, para que tenhamos uma lotação de ao menos 100% nesse período até o final de janeiro. Quero que os preços estejam competitivos e também alinhados com nossas metas. E me dê agora, imediatamente, um panorama das nossas reservas para os próximos 15 dias.",
+   "contexto": "Pedido do dono em 04/12 ~12:40 BRT. Busca de 04/12 (104 buscas, 13 estadias de 07/12 a 25/01) com a régua de suítes comparáveis (banheira + café). Na maioria das noites já estamos abaixo da mediana; a Panorâmica I e a Panorâmica II no fim de semana de 11-12/12 estavam acima (p72 e p60) com o Recanto a 18% em D7.",
+   "quartos": [
+    "Double",
+    "Q2"
+   ],
+   "de": "2026-12-11",
+   "ate": "2026-12-12",
+   "tipo": "regra",
+   "libera": [
+    "data"
+   ],
+   "nota": "Suíte com banheira, noite atrás do ritmo e acima da mediana da régua comparável: vai logo abaixo da mediana (público), sem furar pisos do dono nem a ordem do Recanto. Tipo regra: o motor segue tratando a noite (escada sobe com venda nova; noite atrás não sobe). Balcony fora da Regra G e estadia 1 em janeiro só com resposta do dono."
   }
  ]
 }

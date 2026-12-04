@@ -7394,6 +7394,22 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 
 - **Ledger:** `pace.py registrar` (25 passos; as proteções não entram no ledger). **Envio:** vai no envio diário; 06/12 (D2) chega antes com um Sync Now.
 
+## 04/12/2026 ~12:40-13:05 BRT — Dono: lotação dos 15 dias e análise de preços até janeiro
+- **Pedido (literal):** "Então, preciso que verifique a minha lotação para os próximos 15 dias, faça uma análise de preços aí de todas as oportunidades de Campos Jordão, com as categorias no nosso perfil corretamente, para que possamos estar dentro do padrão do mercado, para que tenhamos uma lotação de ao menos 100% nesse período até o final de janeiro. Quero que os preços estejam competitivos e também alinhados com nossas metas. E me dê agora, imediatamente, um panorama das nossas reservas para os próximos 15 dias." Ordem `dono-2026-12-04-competitivo`.
+- **Panorama 04-18/12 (Beds24):** Recanto 23%, Villa 44%, total 33%. Festas 19/12-03/01: 23%. Janeiro: 8%.
+- **Mercado:** 104 buscas da Booking (13 estadias de 07/12 a 25/01, 79 hotéis do cadastro); régua só com suítes com banheira e café (16 a 25 por estadia) em `pricelabs/pesquisa-booking/diaria-2026-12-04/ranking-suites-comparaveis.md`; âncora do motor atualizada (`dados/ancora_mercado.json`). Recanto medido na Booking: R$ 679,01 (09/12) e R$ 1.011,35 (12/01), fator 0,61-0,62.
+- **Leitura:** nossas suítes com banheira ficam no p50 ou abaixo na maioria das estadias (Moinhos p29-p44 fora das festas). Exceções: Panorâmicas em 11-12/12 (p72 e p60), Afrodite (presa pela coerência), King Spa 2 em proteção da última unidade e as festas (Natal p50-56, 29/12 p58-63, Réveillon p62; ordens próprias). Nos dias de semana de 07-10/12 o Moinhos já está no piso (Genius 1 ≈ R$ 508) e no p29-33, com o Recanto entre 0% e 25%. O PriceLabs marca essas noites como demanda normal ou baixa e recomenda abaixo do nosso piso. Ou seja, a demanda é que falta, não preço. A Balcony (sem banheira) está 0/6 em quase todas as noites e, pela Regra G, fica acima da mediana do quarto sem banheira em janeiro e em 16-19/12.
+- **Gravado e conferido na resposta (ordem `dono-2026-12-04-competitivo`, validado: 0 erro):**
+
+| Quarto | Noites | Antes → depois (enviado) | Público | Genius 1 |
+|---|---|---|---|---|
+| Panorâmica I | 11 e 12/12 | R$ 2.442 → R$ 2.294 | R$ 1.422 | R$ 1.096 |
+| Panorâmica II | 11 e 12/12 | R$ 2.369 → R$ 2.240 | R$ 1.389 | R$ 1.071 |
+
+- **Para o dono decidir (não aplicado):** Balcony pela régua do quarto sem banheira (fora da Regra G) e estadia mínima de 1 noite nos dias de semana de janeiro.
+- **Vigilância:** a Villa apareceu na Booking por R$ 524,54 em 15→16/12, o mesmo valor de 07→08/12, com a Balcony em price1 R$ 1.295 (razão 0,405, abaixo do alarme 0,42). Conferir na extranet a tarifa da Balcony em 15/12.
+- **Envio:** vai no envio diário (11-12/12 é D7-D8, não precisa de Sync Now).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

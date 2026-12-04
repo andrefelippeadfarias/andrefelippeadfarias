@@ -17,7 +17,7 @@
   "quartos": 1,
   "moeda": "BRL"
  },
- "atualizado_em": "2026-11-19",
+ "atualizado_em": "2026-12-04",
  "classe_a": [
   {
    "id": 303535,
@@ -104,123 +104,99 @@
  ],
  "periodos": [
   {
-   "sem_corte": true,
-   "rotulo": "2026-11-20→2026-11-22",
+   "sem_corte": false,
+   "rotulo": "2026-12-07→2026-12-08",
    "datas": [
-    "2026-11-20",
-    "2026-11-21"
+    "2026-12-07"
    ],
-   "mediana_a": 1940.5,
+   "mediana_a": 627.59,
    "recanto": null,
-   "n": 37,
-   "fonte": "busca diária 2026-11-19 (conector, menor quarto com café × r_hidro)"
-  },
-  {
-   "sem_corte": true,
-   "rotulo": "2026-11-22→2026-11-23",
-   "datas": [
-    "2026-11-22"
-   ],
-   "mediana_a": 667.9,
-   "recanto": 541.73,
-   "n": 63,
-   "fonte": "busca diária 2026-11-19 (conector, menor quarto com café × r_hidro)"
-  },
-  {
-   "sem_corte": true,
-   "rotulo": "2026-11-23→2026-11-24",
-   "datas": [
-    "2026-11-23"
-   ],
-   "mediana_a": 579.43,
-   "recanto": null,
-   "n": 64,
-   "fonte": "busca diária 2026-11-19 (conector, menor quarto com café × r_hidro)"
-  },
-  {
-   "sem_corte": true,
-   "rotulo": "2026-11-25→2026-11-26",
-   "datas": [
-    "2026-11-25"
-   ],
-   "mediana_a": 591.09,
-   "recanto": null,
-   "n": 65,
-   "fonte": "busca diária 2026-11-19 (conector, menor quarto com café × r_hidro)"
-  },
-  {
-   "sem_corte": true,
-   "rotulo": "2026-11-27→2026-11-29",
-   "datas": [
-    "2026-11-27",
-    "2026-11-28"
-   ],
-   "mediana_a": 1358.8,
-   "recanto": 779.49,
    "n": 61,
-   "fonte": "busca diária 2026-11-19 (conector, menor quarto com café × r_hidro)"
+   "fonte": "busca diária 2026-12-04 (conector, menor quarto com café × r_hidro)"
   },
   {
-   "sem_corte": true,
-   "rotulo": "2026-12-04→2026-12-06",
+   "sem_corte": false,
+   "rotulo": "2026-12-09→2026-12-10",
    "datas": [
-    "2026-12-04",
-    "2026-12-05"
+    "2026-12-09"
    ],
-   "mediana_a": 1381.05,
+   "mediana_a": 585.94,
    "recanto": null,
-   "n": 64,
-   "fonte": "busca diária 2026-11-19 (conector, menor quarto com café × r_hidro)"
+   "n": 61,
+   "fonte": "busca diária 2026-12-04 (conector, menor quarto com café × r_hidro)"
   },
   {
-   "sem_corte": true,
+   "sem_corte": false,
    "rotulo": "2026-12-11→2026-12-13",
    "datas": [
     "2026-12-11",
     "2026-12-12"
    ],
-   "mediana_a": 1218.73,
+   "mediana_a": 1035.32,
    "recanto": null,
-   "n": 64,
-   "fonte": "busca diária 2026-11-19 (conector, menor quarto com café × r_hidro)"
+   "n": 60,
+   "fonte": "busca diária 2026-12-04 (conector, menor quarto com café × r_hidro)"
   },
   {
-   "sem_corte": true,
+   "sem_corte": false,
+   "rotulo": "2026-12-15→2026-12-16",
+   "datas": [
+    "2026-12-15"
+   ],
+   "mediana_a": 588.51,
+   "recanto": null,
+   "n": 62,
+   "fonte": "busca diária 2026-12-04 (conector, menor quarto com café × r_hidro)"
+  },
+  {
+   "sem_corte": false,
+   "rotulo": "2026-12-18→2026-12-20",
+   "datas": [
+    "2026-12-18",
+    "2026-12-19"
+   ],
+   "mediana_a": 1040.66,
+   "recanto": null,
+   "n": 65,
+   "fonte": "busca diária 2026-12-04 (conector, menor quarto com café × r_hidro)"
+  },
+  {
+   "sem_corte": false,
    "rotulo": "2026-12-23→2026-12-25",
    "datas": [
     "2026-12-23",
     "2026-12-24"
    ],
-   "mediana_a": 1586.82,
+   "mediana_a": 1517.61,
    "recanto": null,
-   "n": 47,
-   "fonte": "busca diária 2026-11-19 (conector, menor quarto com café × r_hidro)"
+   "n": 44,
+   "fonte": "busca diária 2026-12-04 (conector, menor quarto com café × r_hidro)"
   },
   {
-   "sem_corte": true,
+   "sem_corte": false,
    "rotulo": "2026-12-25→2026-12-27",
    "datas": [
     "2026-12-25",
     "2026-12-26"
    ],
-   "mediana_a": 1489.86,
+   "mediana_a": 1483.01,
    "recanto": null,
-   "n": 47,
-   "fonte": "busca diária 2026-11-19 (conector, menor quarto com café × r_hidro)"
+   "n": 46,
+   "fonte": "busca diária 2026-12-04 (conector, menor quarto com café × r_hidro)"
   },
   {
-   "sem_corte": true,
+   "sem_corte": false,
    "rotulo": "2026-12-29→2026-12-30",
    "datas": [
     "2026-12-29"
    ],
-   "mediana_a": 991.37,
+   "mediana_a": 1072.84,
    "recanto": null,
-   "n": 48,
-   "fonte": "busca diária 2026-11-19 (conector, menor quarto com café × r_hidro)"
+   "n": 47,
+   "fonte": "busca diária 2026-12-04 (conector, menor quarto com café × r_hidro)"
   },
   {
-   "sem_corte": true,
+   "sem_corte": false,
    "rotulo": "2026-12-30→2027-01-03",
    "datas": [
     "2026-12-30",
@@ -228,10 +204,57 @@
     "2027-01-01",
     "2027-01-02"
    ],
-   "mediana_a": 2155.32,
+   "mediana_a": 2302.63,
    "recanto": null,
-   "n": 63,
-   "fonte": "busca diária 2026-11-19 (conector, menor quarto com café × r_hidro)"
+   "n": 58,
+   "fonte": "busca diária 2026-12-04 (conector, menor quarto com café × r_hidro)"
+  },
+  {
+   "sem_corte": false,
+   "rotulo": "2027-01-08→2027-01-10",
+   "datas": [
+    "2027-01-08",
+    "2027-01-09"
+   ],
+   "mediana_a": 1023.58,
+   "recanto": null,
+   "n": 64,
+   "fonte": "busca diária 2026-12-04 (conector, menor quarto com café × r_hidro)"
+  },
+  {
+   "sem_corte": false,
+   "rotulo": "2027-01-12→2027-01-13",
+   "datas": [
+    "2027-01-12"
+   ],
+   "mediana_a": 614.27,
+   "recanto": null,
+   "n": 60,
+   "fonte": "busca diária 2026-12-04 (conector, menor quarto com café × r_hidro)"
+  },
+  {
+   "sem_corte": false,
+   "rotulo": "2027-01-19→2027-01-20",
+   "datas": [
+    "2027-01-19"
+   ],
+   "mediana_a": 594.31,
+   "recanto": null,
+   "n": 60,
+   "fonte": "busca diária 2026-12-04 (conector, menor quarto com café × r_hidro)"
+  },
+  {
+   "sem_corte": false,
+   "rotulo": "2027-01-22→2027-01-25",
+   "datas": [
+    "2027-01-22",
+    "2027-01-23",
+    "2027-01-24"
+   ],
+   "mediana_a": 911.46,
+   "recanto": null,
+   "n": 65,
+   "fonte": "busca diária 2026-12-04 (conector, menor quarto com café × r_hidro)"
   }
  ],
  "ressalvas": [

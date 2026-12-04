@@ -7410,6 +7410,25 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 - **Vigilância:** a Villa apareceu na Booking por R$ 524,54 em 15→16/12, o mesmo valor de 07→08/12, com a Balcony em price1 R$ 1.295 (razão 0,405, abaixo do alarme 0,42). Conferir na extranet a tarifa da Balcony em 15/12.
 - **Envio:** vai no envio diário (11-12/12 é D7-D8, não precisa de Sync Now).
 
+## 04/12/2026 13:53 — rotina leve: King Spa 7 esgota 08/12, King Spa 2 reabre 04, 06 e 07/12
+- **Beds24 desde 10:48 BRT:** 6 novas, 6 canceladas e 7 alteradas, todas com valor R$ 0 no Beds24 (lançadas por outros canais; válidas pela ordem `dono-2026-12-04-reservas-validas`). Saldo por noite desde as 10:53:
+  - **Vendas:** King Spa 7 +1 em 04-05/12, em 08/12 (esgota, 7/7) e em 07/01; Panorâmica II +1 em 17-19/12 (esgota 18 e 19/12).
+  - **Cancelamentos:** Moinhos −1 e Panorâmica I −1 em 11-12/12 (Recanto 3/16 nessas noites); Balcony −1 em 04-05/12; King Spa 2 −1 em 04, 06 e 07/12.
+- **Vigilância:** reservas com R$ 0 e 3 cancelamentos do Airbnb em 1 h (Afrodite e Panorâmica I 17-19/12, Panorâmica I 11-12/12). Parecem trocas de quarto da recepção: os de 17-19/12 voltaram como Panorâmica II 17-19/12, também pelo Airbnb e com 3 noites. A confirmar com a recepção. Overbooking que segue: King Spa 7 em 12/12 (8 para 7).
+- **Logs:** nenhuma mudança manual. **Recálculo:** King Spa 2, King Spa 7, Balcony, Panorâmica II, Moinhos e Panorâmica I ok (13:55-13:56).
+- **Plano** (`--noites` das noites com movimento): 9 itens. Saíram 3 de 07-08/12 (ordem "Aplique tudo": Balcony pela regra dos 80% e proteção da King Spa 7 em 08/12) e o apagar correspondente. Validado: 0 erro. **Gravado e conferido na resposta:**
+
+| Quarto | Noite | Antes → depois | Motivo |
+|---|---|---|---|
+| King Spa 2 | 04/12 (D0) | R$ 2.451 → R$ 2.200 | plano do dono: −10% em D0 com menos de 60% vendido |
+| King Spa 2 | 06/12 | R$ 3.099 → R$ 1.844 | reaberta: sai da proteção para a reta da escada (7/9) |
+| King Spa 7 | 07/01 | R$ 1.687 → R$ 1.772 | escada: 2/7 vendidas |
+| Balcony | 05/12 (D1) | R$ 2.210 → R$ 1.003 | regra dos 80%: 8/9 suítes da Villa vendidas, mercado do quarto sem banheira |
+| Balcony | 06/12 | R$ 686 → R$ 864 | Regra G com trava (+20% por rodada) após a King Spa 2 reabrir |
+| Balcony | 07/01 | R$ 1.511 → R$ 1.537 | Regra G: acompanha a King Spa 7 |
+
+- **Ledger:** `pace.py registrar` feito. **Envio:** 04 a 06/12 precisam de Sync Now na Villa; 07/01 vai no envio diário.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

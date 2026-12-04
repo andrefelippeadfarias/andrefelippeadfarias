@@ -1975,6 +1975,48 @@
    "resultado": "ok",
    "id_ms": 1796392455170,
    "registrado_em": "2026-12-04T13:54:28Z"
+  },
+  {
+   "quarto": "VK2",
+   "em": "2026-12-04T16:55:20Z",
+   "resultado": "ok",
+   "id_ms": 1796403320872,
+   "registrado_em": "2026-12-04T16:55:29Z"
+  },
+  {
+   "quarto": "VK7",
+   "em": "2026-12-04T16:55:40Z",
+   "resultado": "ok",
+   "id_ms": 1796403340297,
+   "registrado_em": "2026-12-04T16:55:44Z"
+  },
+  {
+   "quarto": "Balcony",
+   "em": "2026-12-04T16:55:53Z",
+   "resultado": "ok",
+   "id_ms": 1796403353365,
+   "registrado_em": "2026-12-04T16:55:57Z"
+  },
+  {
+   "quarto": "Q2",
+   "em": "2026-12-04T16:56:06Z",
+   "resultado": "ok",
+   "id_ms": 1796403366235,
+   "registrado_em": "2026-12-04T16:56:09Z"
+  },
+  {
+   "quarto": "Q7",
+   "em": "2026-12-04T16:56:17Z",
+   "resultado": "ok",
+   "id_ms": 1796403377649,
+   "registrado_em": "2026-12-04T16:56:21Z"
+  },
+  {
+   "quarto": "Double",
+   "em": "2026-12-04T16:56:29Z",
+   "resultado": "ok",
+   "id_ms": 1796403389784,
+   "registrado_em": "2026-12-04T16:56:36Z"
   }
  ]
 }

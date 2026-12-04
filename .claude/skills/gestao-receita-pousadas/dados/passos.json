@@ -28215,6 +28215,45 @@
    "total": 9,
    "gravado_em": "2026-12-04T14:58:18+00:00",
    "chegou_ao_canal": false
+  },
+  {
+   "quarto": "VK2",
+   "noite": "2026-12-04",
+   "de": 2451.0,
+   "para": 2200,
+   "direcao": "desce",
+   "status": "plano",
+   "vendidas": 1,
+   "base": "quarto",
+   "total": 2,
+   "gravado_em": "2026-12-04T17:00:42+00:00",
+   "chegou_ao_canal": false
+  },
+  {
+   "quarto": "VK2",
+   "noite": "2026-12-06",
+   "de": 3099.0,
+   "para": 1844,
+   "direcao": "desce",
+   "status": "frente",
+   "vendidas": 7,
+   "base": "pousada",
+   "total": 9,
+   "gravado_em": "2026-12-04T17:00:42+00:00",
+   "chegou_ao_canal": false
+  },
+  {
+   "quarto": "VK7",
+   "noite": "2027-01-07",
+   "de": 1687.0,
+   "para": 1772,
+   "direcao": "sobe",
+   "status": "frente",
+   "vendidas": 2,
+   "base": "quarto",
+   "total": 7,
+   "gravado_em": "2026-12-04T17:00:42+00:00",
+   "chegou_ao_canal": false
   }
  ]
 }

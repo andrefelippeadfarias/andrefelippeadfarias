@@ -21,7 +21,7 @@
    "nome": "Queen (7)",
    "pousada": "Recanto",
    "unidades": 7,
-   "min": 1220,
+   "min": 1085,
    "base": 1173,
    "max": 5000,
    "min_referencia": 800,
@@ -42,7 +42,7 @@
    "nome": "Double",
    "pousada": "Recanto",
    "unidades": 6,
-   "min": 1220,
+   "min": 1085,
    "base": 1480,
    "max": 5000,
    "min_referencia": 900,
@@ -91,7 +91,7 @@
    "nome": "Queen (2)",
    "pousada": "Recanto",
    "unidades": 2,
-   "min": 1220,
+   "min": 1085,
    "base": 1590,
    "max": 5000,
    "min_referencia": 850,
@@ -119,7 +119,7 @@
    "nome": "Villa King Spa (7)",
    "pousada": "Villa",
    "unidades": 7,
-   "min": 944,
+   "min": 839,
    "base": 1480,
    "max": 5000,
    "min_referencia": 1000,
@@ -162,7 +162,7 @@
    "nome": "Villa King Spa (2)",
    "pousada": "Villa",
    "unidades": 2,
-   "min": 944,
+   "min": 839,
    "base": 1270,
    "max": 5000,
    "min_referencia": 900,
@@ -271,14 +271,14 @@
   "piso_feriado_real_padrao": 1000,
   "regra_g_desconto": 0.1,
   "fator_vitrine_semana": {
-   "Recanto": 0.41,
-   "Villa": 0.53,
-   "nota": "Vitrine ÷ enviado no público mais descontado (Genius 3), dono 20/10: o piso vale para todos. Recanto 0,41 (Q7 30/11: R$ 350 ÷ R$ 852, PDF do dono). Villa fica em 0,53 (medido 0,549 na VK2 em 30/11; vale o menor). A revisão de segunda recalibra só com PDF do dono ou busca equivalente logada; ao cair o fator, o piso enviado sobe."
+   "Recanto": 0.461,
+   "Villa": 0.596,
+   "nota": "03/12 (dono: \"liberei apenas o desconto para Genius 1\"; ordem dono-2026-12-03-genius-1): o mais descontado passa a ser o Genius 1 (10%) em vez do Genius 3 (20%); em cascata, a vitrine sobe 0,90 ÷ 0,80 = 1,125: Recanto 0,41 → 0,461 (piso de R$ 500 = R$ 1.085 enviados), Villa 0,53 → 0,596 (R$ 839). Estimativa pela cascata, a confirmar com PDF do dono logado como Genius. | Antes: Vitrine ÷ enviado no público mais descontado (Genius 3), dono 20/10: o piso vale para todos. Recanto 0,41 (Q7 30/11: R$ 350 ÷ R$ 852, PDF do dono). Villa fica em 0,53 (medido 0,549 na VK2 em 30/11; vale o menor). A revisão de segunda recalibra só com PDF do dono ou busca equivalente logada; ao cair o fator, o piso enviado sobe."
   },
   "fator_vitrine_fds": {
-   "Recanto": 0.425,
-   "Villa": 0.575,
-   "nota": "Vitrine Genius 3 ÷ enviado em sexta e sábado (PDF do dono, 27-28/11): Recanto 0,425 (Q7 R$ 749 ÷ R$ 1.760); Villa 0,575 (VK2 R$ 995 ÷ R$ 1.729). Dono 20/10: o piso de R$ 850 vale para todos."
+   "Recanto": 0.478,
+   "Villa": 0.647,
+   "nota": "03/12 (ordem dono-2026-12-03-genius-1): Genius 1 no lugar do Genius 3, ×1,125: Recanto 0,425 → 0,478 (piso de R$ 850 = R$ 1.778 enviados), Villa 0,575 → 0,647 (R$ 1.314). A confirmar com PDF do dono. | Antes: Vitrine Genius 3 ÷ enviado em sexta e sábado (PDF do dono, 27-28/11): Recanto 0,425 (Q7 R$ 749 ÷ R$ 1.760); Villa 0,575 (VK2 R$ 995 ÷ R$ 1.729). Dono 20/10: o piso de R$ 850 vale para todos."
   },
   "fator_canal": {
    "Recanto": {

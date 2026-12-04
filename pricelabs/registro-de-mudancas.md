@@ -7326,6 +7326,23 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 
 - **Ledger:** `pace.py registrar`. **Envio:** chega ao canal no envio diário de amanhã ou com um Sync Now.
 
+## 03/12/2026 21:35-21:41 BRT — Pedido do dono: Genius 1 no lugar do Genius 3; estratégias refeitas até 28/02
+- **Pedido (literal):** "Agora vamos fazer a revisão nos preços, pois liberei apenas o desconto para Genius 1, para conseguirmos ter um preço mais equilibrado e controlado. Refaça todas as estratégias de agora até o final de fevereiro." Ordem `dono-2026-12-03-genius-1`.
+- **Fator do preço mais descontado (vitrine), Genius 3 → Genius 1 (cascata 0,90 ÷ 0,80 = ×1,125):** semana Recanto 0,41 → 0,461 e Villa 0,53 → 0,596; sexta e sábado 0,425 → 0,478 e 0,575 → 0,647. Os valores do dono no preço final não mudam (R$ 500 domingo a quinta, R$ 850 sexta e sábado).
+- **Pisos enviados das suítes com banheira:** Recanto R$ 1.220 → R$ 1.085 (semana); Villa R$ 944 → R$ 839. De sexta e sábado vale até 28/02 o padrão de R$ 1.000 do plano de 09/11 (sem mudança).
+- **Mínimo dos anúncios (gravado às 21:38 e conferido na resposta):** Moinhos, Panorâmica I e Panorâmica II R$ 1.220 → R$ 1.085; King Spa 7 e King Spa 2 R$ 944 → R$ 839. Afrodite (R$ 1.500) e Balcony (R$ 690) sem mudança.
+- **Motor refeito de 03/12 a 28/02 (88 noites):** nenhuma noite de semana das suítes ficou "presa no piso" (só a Afrodite, pela regra de ficar acima da mais cara, a Balcony em 1 noite e os feriados); as noites estão acima do piso, ancoradas no preço público do mercado, que não muda com o Genius. Tirados à mão os itens de 07-10/12 (ordem "Aplique tudo"), os de 01/03 e a escada além de D60. Validado: 0 erro. **Gravado e conferido na resposta (21:41):**
+
+| Quarto | Noite | Antes → depois | Motivo |
+|---|---|---|---|
+| Moinhos | 08, 09, 10, 14 e 15/12 | R$ 1.232 → R$ 1.103 | decisão 13 ("ao piso"): piso novo do Genius 1; a trava de D3 com o desconto de última hora segue |
+| Balcony | 06/12 | R$ 1.346 → R$ 1.486 | Regra G (King Spa 7 livre a R$ 1.717) |
+| Balcony | 07/01 | R$ 1.460 → R$ 1.511 | escada de vendas e Regra G |
+
+- **Fica igual:** fator público (preço sem login), âncora de mercado, plano de 09/11, ordens de preço por data (19/11 e "Aplique tudo" na Villa, em % da base), padrão de R$ 1.000 e piso de feriado em valor real (`fator_real`; recalibra nas reservas novas).
+- **Skill:** `quartos.json`, `ordens_dono.json`, `regras.md`, `SKILL.md` (3º preço = Genius 1), `historico-da-skill.md`; motivo do piso no `pace.py` ("no preço final", sem "Genius 3"); suíte de testes: 612 ok.
+- **Pendência:** `genius-1-calibrar-20261203` (print/PDF logado como Genius; desconto de última hora ativo ou não).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

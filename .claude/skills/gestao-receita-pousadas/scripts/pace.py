@@ -202,7 +202,7 @@ def pisos_enviados(cfg: dict, curto: str, d: date) -> tuple[float, str]:
         else:
             chave = "piso_vitrine_fds_suites" if fds else "piso_vitrine_semana_suites"
             fat = par["fator_vitrine_fds" if fds else "fator_vitrine_semana"][q["pousada"]]
-            candidatos.append((float(lim[chave]) / fat, f"piso do dono R$ {lim[chave]} no Genius 3"))
+            candidatos.append((float(lim[chave]) / fat, f"piso do dono R$ {lim[chave]} no preço final (o mais descontado; Genius 1 desde 03/12)"))
     piso, origem = max(candidatos)
     for ex in lim.get("excecoes_dono", []) or []:
         if ex.get("quarto") == curto and data(ex["de"]) <= d <= data(ex["ate"]):

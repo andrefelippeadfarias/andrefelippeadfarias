@@ -733,3 +733,10 @@ Hora da ANÁLISE E AGENDA DIÁRIA do PriceLabs (rotina "Agenda diária PriceLabs
 - Teste `test_escada_reta_usa_vendidas_base`; 114 OK.
 - Ordens `dono-2026-11-03-recanto-fds-hidro-MMDD` (8) com `vendidas_base`; a `-1106` foi apagada e a sexta 06/11 volta às ordens de 25/10 e 01/11.
 - Pendências de código: a proteção da noite esgotada ignora o piso das ordens `alvo_por_data`; a busca diária não acha o Recanto por nome (só pelas coordenadas).
+
+## 03/12/2026 — Genius 1 no lugar do Genius 3 (pedido do dono)
+- Dono: "Agora vamos fazer a revisão nos preços, pois liberei apenas o desconto para Genius 1, para conseguirmos ter um preço mais equilibrado e controlado. Refaça todas as estratégias de agora até o final de fevereiro." Ordem `dono-2026-12-03-genius-1`.
+- `parametros.fator_vitrine_semana`: Recanto 0,41 → 0,461; Villa 0,53 → 0,596. `fator_vitrine_fds`: 0,425 → 0,478; 0,575 → 0,647 (cascata 0,90 ÷ 0,80 = 1,125; a confirmar com PDF do dono logado como Genius).
+- Pisos enviados das suítes com banheira (R$ 500/850 no preço final, valores do dono sem mudança): Recanto R$ 1.220 → R$ 1.085 (semana) e R$ 2.000 → R$ 1.778 (fds); Villa R$ 944 → R$ 839 e R$ 1.478 → R$ 1.314.
+- Mínimo do anúncio no piso novo de dia de semana (Moinhos, Panorâmica I e II R$ 1.085; King Spa 7 e 2 R$ 839). Relatório: o 3º preço passa a ser o Genius 1.
+- Não mudam: fator público (preço sem login), âncora de mercado, plano de 09/11, ordens de preço por data, padrão de qualidade de R$ 1.000 enviados e o piso de feriado em valor real (`fator_real`, medido nas reservas; a revisão semanal recalibra).

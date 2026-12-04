@@ -15578,6 +15578,30 @@
     "nao_aplicar": "Nada abaixo de R$ 500 no Genius 3 (item 12 da seção 9: não); Balcony abaixo da Regra G; Visibility Booster."
    },
    "como_desfazer": "Regravar o preço e a estadia anteriores de cada item (motivo: 'antes R$ ...'; estadia 2 na chegada de segunda e quarta)."
+  },
+  {
+   "id": "dono-2026-12-03-genius-1",
+   "data": "2026-12-03",
+   "criada_em": "2026-12-04T00:40:00Z",
+   "texto": "Agora vamos fazer a revisão nos preços, pois liberei apenas o desconto para Genius 1, para conseguirmos ter um preço mais equilibrado e controlado. Refaça todas as estratégias de agora até o final de fevereiro.",
+   "contexto": "Pedido do dono em 03/12 ~21:30 BRT. Na Booking, só o Genius 1 (10%) segue ligado; o Genius 2 e 3 (até 20%) saíram. O preço mais descontado (vitrine) sobe 12,5% para o mesmo enviado (cascata 0,90 ÷ 0,80).",
+   "quartos": [
+    "*"
+   ],
+   "de": "2026-12-03",
+   "ate": "2027-02-28",
+   "tipo": "regra",
+   "libera": [
+    "anuncio"
+   ],
+   "alvos": {
+    "Q7": 1085,
+    "Double": 1085,
+    "Q2": 1085,
+    "VK7": 839,
+    "VK2": 839
+   },
+   "nota": "Os pisos do dono no preço final (R$ 500 domingo a quinta, R$ 850 sexta e sábado, suítes com banheira) passam a ser convertidos pelo Genius 1: parametros.fator_vitrine_semana Recanto 0,461 / Villa 0,596 e fator_vitrine_fds 0,478 / 0,647 (antes 0,41/0,53 e 0,425/0,575, Genius 3). Pisos enviados: Recanto R$ 1.085 (semana) e R$ 1.778 (fds); Villa R$ 839 e R$ 1.314. Mínimo do anúncio no piso novo de dia de semana (alvos; mesma lógica da ordem dono-2026-11-09-minimo-piso-semana), dentro do limite de 15% por semana. O preço público (sem login) não muda, então a âncora de mercado, o plano de 09/11 e as ordens de preço por data seguem. O 3º preço do relatório passa a ser o Genius 1. Fator estimado pela cascata: confirmar com PDF do dono logado como Genius."
   }
  ]
 }

@@ -1880,6 +1880,14 @@
       "urgencia": 3,
       "atualizado_em": "2026-12-03",
       "texto": "URGENTE (hoje): overbooking na King Spa 2 em 03/12 (numAvail -1 no Beds24). 3 reservas para 2 unidades: 95588803 (Booking 03→08/12, unidade 1), 97107827 (Airbnb 03→04/12, unidade 2, vendida em 02/12 17:49 BRT com vaga) e 97084244 (direta 02→04/12, hóspede já na casa, movida pela recepção da King Spa 7 para a unidade 2 da King Spa 2 em 02/12 ~22:00 BRT). King Spa 7 tem 4 vagas hoje. Recepção decide a realocação; a skill não altera reservas. | 03/12 10:53: resolvido pela recepção (97084244 cancelada; King Spa 2 de hoje em 0)."
+    },
+    {
+      "id": "genius-1-calibrar-20261203",
+      "responsavel": "dono",
+      "desde": "2026-12-03",
+      "urgencia": 1,
+      "atualizado_em": "2026-12-03",
+      "texto": "Genius 1 (ordem dono-2026-12-03-genius-1): os fatores do preço mais descontado foram estimados pela cascata (Genius 3 de 20% → Genius 1 de 10%: ×1,125). Para confirmar: (1) print ou PDF da página da Booking logado como Genius (qualquer nível) numa noite de semana e numa de fim de semana das duas pousadas; (2) se o desconto de última hora (D0-D3) segue ativo, porque ele decide a trava de D3 da decisão 13 (Moinhos ao piso). O fator_real (piso de feriado em valor real) se recalibra nas reservas novas na revisão de segunda."
     }
   ],
   "versao": "2026-11-12T13"

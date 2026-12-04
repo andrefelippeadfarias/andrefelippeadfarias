@@ -27630,6 +27630,19 @@
    "total": 2,
    "gravado_em": "2026-12-03T23:40:42+00:00",
    "chegou_ao_canal": false
+  },
+  {
+   "quarto": "Balcony",
+   "noite": "2027-01-07",
+   "de": 1460.5,
+   "para": 1511.3,
+   "direcao": "sobe",
+   "status": "ritmo",
+   "vendidas": 0,
+   "base": "quarto",
+   "total": 6,
+   "gravado_em": "2026-12-04T00:41:31+00:00",
+   "chegou_ao_canal": false
   }
  ]
 }

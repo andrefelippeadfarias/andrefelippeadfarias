@@ -7348,6 +7348,28 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 - **Gravado e conferido na resposta:** Moinhos 07/12 R$ 1.232 → R$ 1.103; 08-10 e 14-15/12 seguem em R$ 1.103 com o motivo regravado sem a trava. Estadia 1 de segunda e quarta mantida.
 - **Vigilância:** razão Booking ÷ enviado abaixo de 0,42 em D0-D3 volta a ser alerta. Ordens `dono-2026-12-03-genius-1` e `dono-2026-11-30-aplique-tudo` anotadas; `regras.md` e aprendizados atualizados.
 
+## 04/12/2026 07:53 (gravação às 07:57-07:59 BRT) — rotina completa: primeira com os pisos do Genius 1
+- **Beds24 desde 19:48 BRT de ontem:** vendas reais: Panorâmica I e II 18→21/12 e 18→22/12 (Airbnb), Moinhos 06→08/01 (Booking), King Spa 7 08/12 (Airbnb) e 17→20/01 (direta), King Spa 2 10/12 (Airbnb); King Spa 7 04-05/12 +1 (cancelamento). Overbooking que segue: King Spa 7 em 12/12.
+- **Coleta (modo rotina):** voltou o calendário dos 7 quartos (fim do LISTING_NO_DATA). Logs: só as nossas gravações. **Envio:** 7 quartos às 21:49 BRT de ontem (a revisão do Genius 1 já está nos canais); `marcar-envio`: 25 passos.
+- **Recálculos:** os 7 ok (07:55-07:56; mandados juntos, não em série como pede a trava; sem erro).
+- **Motor (60 dias):** 36 itens; tirados os 11 de 07-10/12 (ordem "Aplique tudo", inclusive a Moinhos ao piso) e a Panorâmica II de 07-08/12 (dependia da Moinhos). **Plano de 12 meses:** tirados os 11 de 09 e 14/12 (estadia 1 de segunda e quarta até 15/12); gravados os 7 de 05/12/2027. Validado: 30 itens, 0 erro. Segunda rodada do motor depois do `marcar-envio`: nada novo. **Gravado e conferido na resposta (0 diferença):**
+
+| Quarto | Noite | Antes → depois | Motivo |
+|---|---|---|---|
+| Panorâmica I | 05/12 (sáb, D1) | R$ 2.486 → R$ 2.235 | plano do dono: -10% a D1 com 3/6 |
+| Panorâmica II | 05/12 (sáb, D1) | R$ 2.337 → R$ 2.258 | plano do dono e ordem do Recanto |
+| Afrodite | 05/12 (sáb, D1) | R$ 2.860 → R$ 2.600 | plano do dono: 15% acima da Panorâmica I |
+| King Spa 7 | 11/12 (sex) | R$ 2.442 → R$ 2.205 | plano do dono: -10% a D7 com 4/7 |
+| King Spa 2 | 11/12 (sex) | R$ 2.324 → R$ 2.096 | plano do dono: -10% a D7 com 0/2 |
+| Balcony | 11/12 (sex) | R$ 2.045 → R$ 1.880 | Regra G |
+| Moinhos | 06 e 07/01 | R$ 1.654 → R$ 1.748 | escada de vendas |
+| Panorâmica I e II | 06 e 07/01 | R$ 1.658/1.670 → R$ 1.761/1.749 | ordem do Recanto |
+| Afrodite | 06 e 07/01 | R$ 2.020 → R$ 2.120 | escada e 20% acima da mais cara |
+| King Spa 7, King Spa 2, Balcony | 17-19/01 | +4% a +6% | escada de vendas (venda de 17→20/01) |
+| 7 quartos | 05/12/2027 | estadia 1 (domingo) | estadia pelo dia de chegada |
+
+- **Ledger:** `pace.py registrar`. **Envio:** as noites de 05/12 (D1) só chegam ao canal com o envio diário ou um Sync Now.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

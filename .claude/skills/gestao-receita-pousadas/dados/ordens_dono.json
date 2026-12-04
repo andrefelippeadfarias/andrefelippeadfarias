@@ -15607,6 +15607,21 @@
     "respondido_em": "2026-12-03 21:45 BRT",
     "estado": "desligado"
    }
+  },
+  {
+   "id": "dono-2026-12-04-reservas-validas",
+   "data": "2026-12-04",
+   "criada_em": "2026-12-04T14:05:00Z",
+   "texto": "Então pode sempre considerar, com todas as reservas confirmadas, certinhas, pois foram lançados por outros canais diretos que temos cadastros. Até as reservas diretas você pode considerar como válidas também. Só preciso que sempre me oriente aqui para conseguirmos fazer a flutuação de preço da forma correta, conforme o planejado.",
+   "contexto": "Resposta do dono (04/12 ~11:00 BRT) à explicação dos lotes de reservas da Booking (mesmo segundo, comissão 0, planos 65710606/65711478) e das reservas diretas.",
+   "quartos": [
+    "*"
+   ],
+   "de": "2026-12-04",
+   "ate": "2099-12-31",
+   "tipo": "regra",
+   "libera": [],
+   "nota": "Todas as reservas confirmadas contam como venda real: os lotes da Booking (lançados por canais diretos cadastrados) e as reservas diretas. Fim do C4 da ordem dono-2026-11-30-aplique-tudo (dados/reservas_suspeitas.json fica sem noites): o lote volta a subir a escada, a contar na regra dos 80% da Balcony e a dar a proteção da noite esgotada. Lote em mesmo segundo deixa de ser alerta de segurança. A skill orienta o dono em cada relatório sobre o que ele precisa fazer para a flutuação funcionar (Sync Now, overbooking, conferências)."
   }
  ]
 }

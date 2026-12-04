@@ -1190,10 +1190,11 @@
       "id": "booking-lote-20261111",
       "responsavel": "dono",
       "desde": "2026-11-11",
-      "urgencia": 2,
-      "texto": "Segundo lote da Booking em 2 dias: 10 reservas criadas no Beds24 às 08:47:13-15 BRT de 11/11 (96020747 a 96020756; 9 King Spa 7 de 11/11 a 06/12 e 1 King Spa 2 21-24/02), R$ 333-603 por noite (valores antigos). Mesmo padrão do lote de 10/11, que o dono confirmou como reservas verdadeiras; tratado como venda (escada e proteção gravadas às 11:05 BRT). Conferir no extranet da Booking se estão lá; se alguma não existir, avisar para desfazer.",
+      "urgencia": 9,
+      "texto": "RESOLVIDO 04/12 (dono): reservas válidas, lançadas por canais diretos cadastrados (ordem dono-2026-12-04-reservas-validas). | Segundo lote da Booking em 2 dias: 10 reservas criadas no Beds24 às 08:47:13-15 BRT de 11/11 (96020747 a 96020756; 9 King Spa 7 de 11/11 a 06/12 e 1 King Spa 2 21-24/02), R$ 333-603 por noite (valores antigos). Mesmo padrão do lote de 10/11, que o dono confirmou como reservas verdadeiras; tratado como venda (escada e proteção gravadas às 11:05 BRT). Conferir no extranet da Booking se estão lá; se alguma não existir, avisar para desfazer.",
       "resolvido_em": "2026-11-12",
-      "resolucao": "mesclada em booking-listagem-duplicada-recanto"
+      "resolucao": "mesclada em booking-listagem-duplicada-recanto",
+      "atualizado_em": "2026-12-04"
     },
     {
       "id": "expedia-balcony-20261204-r292",
@@ -1448,8 +1449,9 @@
       "id": "booking-lote-16-reservas-20261117",
       "responsavel": "dono",
       "desde": "2026-11-17",
-      "urgencia": 0,
-      "texto": "URGENTE (segurança): 16 reservas da Booking criadas no Beds24 em 2 segundos (17/11 11:11:09-11 BRT), ids 96343979 a 96343994, todas 'confirmed', com plano de tarifa diferente do usual (Rate 65710606 / 65711478, sem 'Genius' e sem as tarifas 70358474/50068135), comissão 0 e preço baixo (King Spa 2 R$ 315-448 por noite). Criaram overbooking: King Spa 2 23/11 −4 e 24/11 −3 (2 unidades), King Spa 7 06/12 −1. Datas: King Spa 2 23-27/11 (6 reservas); King Spa 7 25-27/11, 06/12, 13-17/12, 30/12→01/01 (2, a R$ 1.533-2.051 por noite no Réveillon), 18/09/2027; Balcony 20/02/2027. Pode ser fila de reservas antigas entregue de uma vez (o Beds24 estava instável às 08:05) ou reservas falsas (dono, 03/11: 'A nossa booking .com foi invadida'). Pedido ao dono: conferir cada número na extranet (Reservas), a segurança da conta (2 etapas, usuários) e decidir o overbooking. Até a resposta: a skill não conta essas reservas para escada nem para o Réveillon da Villa (lote de 3+ no mesmo minuto já não conta na escada; o registrar do Réveillon da Villa fica suspenso) e não as usa para decidir preço. Push enviado ao dono às 13:56 BRT. | 17/11 19:53: o plano do Réveillon contou 2 pacotes novos da Villa: são as 2 reservas suspeitas da King Spa 7 30/12→01/01. O `registrar` do Réveillon NÃO foi rodado (o estado não guarda essa contagem) até o dono confirmar. | 18/11 rotina completa: noites exatas do lote (Beds24): King Spa 2 23-26/11; King Spa 7 25-26/11, 06/12, 13-16/12, 30-31/12, 18/09/2027; Balcony 20/02/2027. Ficaram fora da gravação 20 itens da Villa nessas noites (escada da King Spa 7 26/11 e 13-16/12, King Spa 2 15-16/12, proteções de esgotada, Balcony 80% e Regra G) em scratchpad r1811/plano_fora_lote.json. A escada de 07-08/12 voltou (o lote não tem noites ali). | 18/11 ~11:20: dono pediu 'todas as reservas de cada hotel para eu enviar para as recepções de cada hotel, para eles me confirmar esse status'. Listas entregues (planilhas por hotel, sem nomes de hóspedes); aguardando o retorno das recepções. | 18/11 16:16 BRT: Balcony 04→07/01/2027 pela Booking, R$ 0, criada e cancelada em 10 min (96412417): o padrão das reservas de R$ 0 da Expedia agora pela Booking. Sem efeito no inventário (cancelada). | 21/11: NOVO LOTE com o mesmo padrão: 3 reservas da Booking criadas no mesmo segundo (20/11 20:22:21-22 BRT), ids 96515659 a 96515661, todas 'confirmed', comissão 0, tarifa Rate 65710606/65711478: King Spa 7 26→27/11 (R$ 407), King Spa 2 02→15/01/2027, 13 noites (R$ 9.367), King Spa 7 02→03/10/2027 (R$ 927). As reservas normais da mesma noite chegaram 'new', com comissão e tarifa Genius. Noites da Villa 02-14/01/2027 fora do plano até a recepção confirmar."
+      "urgencia": 9,
+      "texto": "RESOLVIDO 04/12 (dono): reservas válidas, lançadas por canais diretos cadastrados (ordem dono-2026-12-04-reservas-validas). | URGENTE (segurança): 16 reservas da Booking criadas no Beds24 em 2 segundos (17/11 11:11:09-11 BRT), ids 96343979 a 96343994, todas 'confirmed', com plano de tarifa diferente do usual (Rate 65710606 / 65711478, sem 'Genius' e sem as tarifas 70358474/50068135), comissão 0 e preço baixo (King Spa 2 R$ 315-448 por noite). Criaram overbooking: King Spa 2 23/11 −4 e 24/11 −3 (2 unidades), King Spa 7 06/12 −1. Datas: King Spa 2 23-27/11 (6 reservas); King Spa 7 25-27/11, 06/12, 13-17/12, 30/12→01/01 (2, a R$ 1.533-2.051 por noite no Réveillon), 18/09/2027; Balcony 20/02/2027. Pode ser fila de reservas antigas entregue de uma vez (o Beds24 estava instável às 08:05) ou reservas falsas (dono, 03/11: 'A nossa booking .com foi invadida'). Pedido ao dono: conferir cada número na extranet (Reservas), a segurança da conta (2 etapas, usuários) e decidir o overbooking. Até a resposta: a skill não conta essas reservas para escada nem para o Réveillon da Villa (lote de 3+ no mesmo minuto já não conta na escada; o registrar do Réveillon da Villa fica suspenso) e não as usa para decidir preço. Push enviado ao dono às 13:56 BRT. | 17/11 19:53: o plano do Réveillon contou 2 pacotes novos da Villa: são as 2 reservas suspeitas da King Spa 7 30/12→01/01. O `registrar` do Réveillon NÃO foi rodado (o estado não guarda essa contagem) até o dono confirmar. | 18/11 rotina completa: noites exatas do lote (Beds24): King Spa 2 23-26/11; King Spa 7 25-26/11, 06/12, 13-16/12, 30-31/12, 18/09/2027; Balcony 20/02/2027. Ficaram fora da gravação 20 itens da Villa nessas noites (escada da King Spa 7 26/11 e 13-16/12, King Spa 2 15-16/12, proteções de esgotada, Balcony 80% e Regra G) em scratchpad r1811/plano_fora_lote.json. A escada de 07-08/12 voltou (o lote não tem noites ali). | 18/11 ~11:20: dono pediu 'todas as reservas de cada hotel para eu enviar para as recepções de cada hotel, para eles me confirmar esse status'. Listas entregues (planilhas por hotel, sem nomes de hóspedes); aguardando o retorno das recepções. | 18/11 16:16 BRT: Balcony 04→07/01/2027 pela Booking, R$ 0, criada e cancelada em 10 min (96412417): o padrão das reservas de R$ 0 da Expedia agora pela Booking. Sem efeito no inventário (cancelada). | 21/11: NOVO LOTE com o mesmo padrão: 3 reservas da Booking criadas no mesmo segundo (20/11 20:22:21-22 BRT), ids 96515659 a 96515661, todas 'confirmed', comissão 0, tarifa Rate 65710606/65711478: King Spa 7 26→27/11 (R$ 407), King Spa 2 02→15/01/2027, 13 noites (R$ 9.367), King Spa 7 02→03/10/2027 (R$ 927). As reservas normais da mesma noite chegaram 'new', com comissão e tarifa Genius. Noites da Villa 02-14/01/2027 fora do plano até a recepção confirmar.",
+      "atualizado_em": "2026-12-04"
     },
     {
       "id": "vk7-2011-reabrir-20261117",
@@ -1470,8 +1472,9 @@
       "id": "villa-itens-lote-segurados-20261118",
       "responsavel": "skill",
       "desde": "2026-11-18",
-      "urgencia": 1,
-      "texto": "Quando o dono responder sobre o lote de 16 reservas da Booking: se forem reais, rodar o pace nas noites da Villa 23-26/11, 06/12, 13-16/12 (escada, proteção, Balcony 80%/Regra G) e o registrar do Réveillon; se forem falsas, esperar o cancelamento e rodar o pace com o inventário novo. Até lá, nenhuma gravação de preço nessas noites."
+      "urgencia": 9,
+      "texto": "RESOLVIDO 04/12 (dono): reservas válidas, lançadas por canais diretos cadastrados (ordem dono-2026-12-04-reservas-validas). | Quando o dono responder sobre o lote de 16 reservas da Booking: se forem reais, rodar o pace nas noites da Villa 23-26/11, 06/12, 13-16/12 (escada, proteção, Balcony 80%/Regra G) e o registrar do Réveillon; se forem falsas, esperar o cancelamento e rodar o pace com o inventário novo. Até lá, nenhuma gravação de preço nessas noites.",
+      "atualizado_em": "2026-12-04"
     },
     {
       "id": "moinhos-2021-preco-2575-20261118",
@@ -1617,11 +1620,12 @@
       "id": "booking-lote-3-reservas-20261121",
       "responsavel": "dono",
       "desde": "2026-11-21",
-      "urgencia": 1,
-      "texto": "SEGURANÇA: 3 reservas da Booking no padrão do lote suspeito de 17/11 (mesmo segundo, 'confirmed', comissão 0, Rate 65710606/65711478): ids 96515659 (King Spa 7 26→27/11, R$ 407), 96515660 (King Spa 2 02→15/01/2027, 13 noites, R$ 9.367) e 96515661 (King Spa 7 02→03/10/2027, R$ 927). Confirmar na extranet da Booking se existem; se não, a recepção cancela no Beds24 (a skill não cancela). Enquanto isso, as noites da Villa de 02 a 14/01/2027 ficam fora do plano do motor e a órfã da King Spa 2 em 13/01 não foi aberta. | 21/11 13:53: atenção ao critério — a reserva 95652089 (King Spa 7 20/11, Booking, criada em 03/11) também tem Rate 65710606, comissão 0 e 'confirmed', e o hóspede fez check-in (alterada pela recepção). O padrão sozinho não prova fraude; o que pesa no lote de 3 é a criação no mesmo segundo e as datas estranhas (13 noites, 1 noite 11 meses à frente). Confirmar na extranet continua sendo o caminho. | 22/11 16:53: TERCEIRO LOTE no mesmo padrão — 3 reservas criadas no mesmo segundo (22/11 15:07:31-32 BRT), 'confirmed', comissão 0, Rate 65710606/65711478: 96580709 Balcony 22→24/11 (R$ 656), 96580710 King Spa 7 14→16/12 (R$ 1.088), 96580711 King Spa 7 28→30/12 (R$ 2.244). No mesmo dia, reservas antigas com o mesmo padrão foram canceladas no dia da chegada (95970801 e 95970804, King Spa 7 22/11; 96020750). Hipótese a confirmar com o dono: uma conexão/tarifa da Booking (Rate 65710606/65711478) que entrega reservas em lote e sem comissão no Beds24.",
+      "urgencia": 9,
+      "texto": "RESOLVIDO 04/12 (dono): reservas válidas, lançadas por canais diretos cadastrados (ordem dono-2026-12-04-reservas-validas). | SEGURANÇA: 3 reservas da Booking no padrão do lote suspeito de 17/11 (mesmo segundo, 'confirmed', comissão 0, Rate 65710606/65711478): ids 96515659 (King Spa 7 26→27/11, R$ 407), 96515660 (King Spa 2 02→15/01/2027, 13 noites, R$ 9.367) e 96515661 (King Spa 7 02→03/10/2027, R$ 927). Confirmar na extranet da Booking se existem; se não, a recepção cancela no Beds24 (a skill não cancela). Enquanto isso, as noites da Villa de 02 a 14/01/2027 ficam fora do plano do motor e a órfã da King Spa 2 em 13/01 não foi aberta. | 21/11 13:53: atenção ao critério — a reserva 95652089 (King Spa 7 20/11, Booking, criada em 03/11) também tem Rate 65710606, comissão 0 e 'confirmed', e o hóspede fez check-in (alterada pela recepção). O padrão sozinho não prova fraude; o que pesa no lote de 3 é a criação no mesmo segundo e as datas estranhas (13 noites, 1 noite 11 meses à frente). Confirmar na extranet continua sendo o caminho. | 22/11 16:53: TERCEIRO LOTE no mesmo padrão — 3 reservas criadas no mesmo segundo (22/11 15:07:31-32 BRT), 'confirmed', comissão 0, Rate 65710606/65711478: 96580709 Balcony 22→24/11 (R$ 656), 96580710 King Spa 7 14→16/12 (R$ 1.088), 96580711 King Spa 7 28→30/12 (R$ 2.244). No mesmo dia, reservas antigas com o mesmo padrão foram canceladas no dia da chegada (95970801 e 95970804, King Spa 7 22/11; 96020750). Hipótese a confirmar com o dono: uma conexão/tarifa da Booking (Rate 65710606/65711478) que entrega reservas em lote e sem comissão no Beds24.",
       "atualizacoes": [
         "23/11 07:53: as noites dos lotes seguem fora do motor; 38 itens do plano de hoje (Villa) não gravados por isso. A receita de novembro da Villa (R$ 153.538) inclui essas reservas."
-      ]
+      ],
+      "atualizado_em": "2026-12-04"
     },
     {
       "id": "estadia-2027-11-22-pendente",
@@ -1687,9 +1691,9 @@
     {
       "id": "villa-booking-lote5-20261129",
       "tipo": "dono",
-      "urgencia": 1,
+      "urgencia": 9,
       "aberta_em": "2026-11-30",
-      "texto": "5º lote suspeito na Villa: 10 reservas Booking criadas em 29/11 entre 11:46:49 e 11:46:51 UTC (08:46 BRT), todas com comissão 0. King Spa 7: 29/11 R$ 369; 30/11 R$ 362 e R$ 422; 30/11→02/12 R$ 1.591; 17/04/2027 R$ 1.225; 11-12/06/2027 R$ 2.479. Balcony: 29-30/11 R$ 911; 30-31/12 R$ 2.977; 26-27/03/2027 R$ 1.969. King Spa 2: 29/11 R$ 460. Mesmo padrão dos lotes de 23 e 24/11 (Booking invadida, dono 03/11). Pedir ao dono para confirmar na extranet e com a recepção. Noites fora do motor até a confirmação: King Spa 7 29/11-02/12, 17/04, 11-12/06; Balcony 29-30/11, 30-31/12, 26-27/03; King Spa 2 29/11.",
+      "texto": "RESOLVIDO 04/12 (dono): reservas válidas, lançadas por canais diretos cadastrados (ordem dono-2026-12-04-reservas-validas). | 5º lote suspeito na Villa: 10 reservas Booking criadas em 29/11 entre 11:46:49 e 11:46:51 UTC (08:46 BRT), todas com comissão 0. King Spa 7: 29/11 R$ 369; 30/11 R$ 362 e R$ 422; 30/11→02/12 R$ 1.591; 17/04/2027 R$ 1.225; 11-12/06/2027 R$ 2.479. Balcony: 29-30/11 R$ 911; 30-31/12 R$ 2.977; 26-27/03/2027 R$ 1.969. King Spa 2: 29/11 R$ 460. Mesmo padrão dos lotes de 23 e 24/11 (Booking invadida, dono 03/11). Pedir ao dono para confirmar na extranet e com a recepção. Noites fora do motor até a confirmação: King Spa 7 29/11-02/12, 17/04, 11-12/06; Balcony 29-30/11, 30-31/12, 26-27/03; King Spa 2 29/11.",
       "noites_lote": {
         "VK7": [
           "2026-11-29",
@@ -1711,7 +1715,8 @@
         "VK2": [
           "2026-11-29"
         ]
-      }
+      },
+      "atualizado_em": "2026-12-04"
     },
     {
       "id": "reservas-abaixo-20261130",
@@ -1836,10 +1841,10 @@
       "id": "c4-lote-outros-scripts-20261201",
       "tipo": "skill",
       "responsavel": "skill",
-      "urgencia": 2,
+      "urgencia": 9,
       "aberta_em": "2026-12-01",
-      "texto": "C4 da ordem dono-2026-11-30-aplique-tudo (reserva de lote suspeito não conta como venda para subir preço nem para a regra dos 80% da Balcony): o motor (pace.py plano --suspeitas) e, desde a revisão 3 de 01/12, o validador (validar_plano.py --suspeitas) leem dados/reservas_suspeitas.json. A regra dos 80% do concorrencia_hidro_vista.py (nota da Balcony, ~l.167) e do reveillon_250k.py (Balcony no mercado, ~l.634) ainda conta as unidades de lote. Levar a leitura do arquivo (comum.carregar_suspeitas e lote_da_noite) a esses dois scripts, com teste, ou registrar por que não precisa. Enquanto isso, conferir à mão a Balcony das noites com lote nesses relatórios. Achado da revisão de 01/12.",
-      "atualizado_em": "2026-12-01"
+      "texto": "RESOLVIDO 04/12 (dono): reservas válidas, lançadas por canais diretos cadastrados (ordem dono-2026-12-04-reservas-validas). | C4 da ordem dono-2026-11-30-aplique-tudo (reserva de lote suspeito não conta como venda para subir preço nem para a regra dos 80% da Balcony): o motor (pace.py plano --suspeitas) e, desde a revisão 3 de 01/12, o validador (validar_plano.py --suspeitas) leem dados/reservas_suspeitas.json. A regra dos 80% do concorrencia_hidro_vista.py (nota da Balcony, ~l.167) e do reveillon_250k.py (Balcony no mercado, ~l.634) ainda conta as unidades de lote. Levar a leitura do arquivo (comum.carregar_suspeitas e lote_da_noite) a esses dois scripts, com teste, ou registrar por que não precisa. Enquanto isso, conferir à mão a Balcony das noites com lote nesses relatórios. Achado da revisão de 01/12.",
+      "atualizado_em": "2026-12-04"
     },
     {
       "id": "aplique-tudo-noites-07-10-motor-20261201",
@@ -1853,17 +1858,17 @@
       "id": "villa-booking-lote6-20261201",
       "responsavel": "dono",
       "desde": "2026-12-01",
-      "urgencia": 0,
-      "atualizado_em": "2026-12-01",
-      "texto": "6º lote suspeito na Villa: 6 reservas da Booking criadas no Beds24 em 01/12 às 17:00 UTC (14:00 BRT), ids 97045643 a 97045648: King Spa 7 01-02/12, 07/12 (2), 08/12, 10/12; King Spa 2 01/12 e 20/02/2027. Mesmo padrão dos lotes de 17, 21, 24 e 29/11. Confirmar na extranet da Booking e com a recepção; a skill não cancela. Já em dados/reservas_suspeitas.json (C4)."
+      "urgencia": 9,
+      "atualizado_em": "2026-12-04",
+      "texto": "RESOLVIDO 04/12 (dono): reservas válidas, lançadas por canais diretos cadastrados (ordem dono-2026-12-04-reservas-validas). | 6º lote suspeito na Villa: 6 reservas da Booking criadas no Beds24 em 01/12 às 17:00 UTC (14:00 BRT), ids 97045643 a 97045648: King Spa 7 01-02/12, 07/12 (2), 08/12, 10/12; King Spa 2 01/12 e 20/02/2027. Mesmo padrão dos lotes de 17, 21, 24 e 29/11. Confirmar na extranet da Booking e com a recepção; a skill não cancela. Já em dados/reservas_suspeitas.json (C4)."
     },
     {
       "id": "villa-booking-lote7-20261202",
       "responsavel": "dono",
       "desde": "2026-12-02",
-      "urgencia": 0,
-      "atualizado_em": "2026-12-02",
-      "texto": "7º lote suspeito na Villa: 3 reservas da Booking criadas no Beds24 em 02/12 às 15:11 UTC (12:11 BRT), ids 97095282, 97095284 e 97095285: King Spa 7 02/12 e 03→07/12 (4 noites), King Spa 2 02/12. Mesmo padrão dos lotes de 17, 21, 24, 29/11 e 01/12. Esgotaram a King Spa 7 em 02/12 e 06/12 e a King Spa 2 em 02/12. Confirmar na extranet da Booking e com a recepção; a skill não cancela. Já em dados/reservas_suspeitas.json (C4)."
+      "urgencia": 9,
+      "atualizado_em": "2026-12-04",
+      "texto": "RESOLVIDO 04/12 (dono): reservas válidas, lançadas por canais diretos cadastrados (ordem dono-2026-12-04-reservas-validas). | 7º lote suspeito na Villa: 3 reservas da Booking criadas no Beds24 em 02/12 às 15:11 UTC (12:11 BRT), ids 97095282, 97095284 e 97095285: King Spa 7 02/12 e 03→07/12 (4 noites), King Spa 2 02/12. Mesmo padrão dos lotes de 17, 21, 24, 29/11 e 01/12. Esgotaram a King Spa 7 em 02/12 e 06/12 e a King Spa 2 em 02/12. Confirmar na extranet da Booking e com a recepção; a skill não cancela. Já em dados/reservas_suspeitas.json (C4)."
     },
     {
       "id": "overbooking-vk7-20261212",

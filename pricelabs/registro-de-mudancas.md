@@ -7376,6 +7376,24 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 - **Booking (segurança e vitrine):** IDs e endereços conferem. Recanto 08/12: R$ 643 contra R$ 1.103 da Moinhos (razão 0,58; Genius 1 ~R$ 579). Villa 11→13/12: R$ 1.089/noite (razão 0,71 contra o enviado ainda no canal).
 - **Recálculo:** King Spa 7 ok (10:54). **Plano** (`--noites` 09-11/12): 3 itens; 09-10/12 fora (ordem "Aplique tudo"). **Gravado e conferido:** King Spa 7 11/12 R$ 2.205 → R$ 2.547 (plano do dono: 5/7 vendidas, sai o -10% e entram 2 degraus de +7%).
 
+## 04/12/2026 ~11:05-11:58 BRT — Dono: todas as reservas são válidas (lotes e diretas)
+- **Decisão (literal):** "Então pode sempre considerar, com todas as reservas confirmadas, certinhas, pois foram lançados por outros canais diretos que temos cadastros. Até as reservas diretas você pode considerar como válidas também. Só preciso que sempre me oriente aqui para conseguirmos fazer a flutuação de preço da forma correta, conforme o planejado." Ordem `dono-2026-12-04-reservas-validas`; `dados/reservas_suspeitas.json` sem noites (fim do C4); pendências dos lotes resolvidas.
+- **Motor refeito (60 dias, contando os lotes):** 59 itens; tirados os de 07-10/12 ("Aplique tudo") e 9 que só repetiam o que já estava gravado. Validado: 0 erro. **Gravado e conferido na resposta (6 apagar + 35 itens):**
+
+| Quarto | Noites | Antes → depois | Motivo |
+|---|---|---|---|
+| King Spa 7 | 06/12 | R$ 1.717 → R$ 2.072 | escada: 6/7 vendidas |
+| King Spa 7 | 13, 15 e 16/12 | R$ 1.421/1.362/1.228 → R$ 1.569/1.510/1.362 | escada: 5-6/7 vendidas |
+| King Spa 7 | 14/12 | → piso R$ 3.086, teto livre | proteção: esgotada (7/7) |
+| King Spa 2 | 15 e 16/12 | R$ 1.346 → R$ 1.486 | escada: 5-6/9 vendidas |
+| King Spa 2 | 06, 07, 11, 12 e 14/01 | → piso R$ 3.010, teto livre | proteção: esgotadas (2/2) |
+| King Spa 2 | 03-05, 09, 10 e 13/01 | +4% a +7% | escada e plano do dono |
+| Balcony | 06, 13 e 14/12 | R$ 1.486/1.232/1.067 → R$ 686 | regra dos 80% do plano de 09/11: 8-9 das 9 suítes com banheira vendidas, Balcony no mercado do quarto sem banheira |
+| Balcony | 15 e 16/12 | R$ 1.181/1.105 → R$ 1.295/1.219 | Regra G e escada |
+| Villa (3 quartos) | Natal 23-26/12 | -5% | pace: Natal atrás da curva (passo do dia) |
+
+- **Ledger:** `pace.py registrar` (35 passos). **Envio:** vai no envio diário; 06/12 (D2) chega antes com um Sync Now.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

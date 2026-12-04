@@ -15566,7 +15566,7 @@
    ],
    "itens_aprovados": {
     "semana_1_noite": "Estadia mínima 1 na chegada de segunda e quarta de 30/11 a 15/12 nas duas pousadas (02, 07, 09 e 14/12). Sexta e sábado não mudam. Muda a ordem dono-2026-11-04-estadia-dia-chegada só nesse período.",
-    "decisao_13_moinhos": "Moinhos direto ao piso de R$ 1.220 enviado (Genius 3 R$ 500) nas noites de segunda a quinta de 07-10 e 14-15/12; domingos ficam. 01-03/12 não: estão na janela D0-D3 do desconto de última hora da Booking (Genius 3 cairia a ~R$ 263-278, abaixo do piso). Trava: se a noite chegar a D3 com o desconto ainda ativo na Booking, volta ao preço anterior (motivo do item).",
+    "decisao_13_moinhos": "Moinhos direto ao piso de R$ 1.220 enviado (Genius 3 R$ 500) nas noites de segunda a quinta de 07-10 e 14-15/12; domingos ficam. 01-03/12 não: estão na janela D0-D3 do desconto de última hora da Booking (Genius 3 cairia a ~R$ 263-278, abaixo do piso). Trava: se a noite chegar a D3 com o desconto ainda ativo na Booking, volta ao preço anterior (motivo do item). | 03/12: piso R$ 1.085 (Genius 1, ordem dono-2026-12-03-genius-1) e trava de D3 desativada: o dono desligou o desconto de última hora (\"O desconto de última hora foi desligado\").",
     "decisao_4_ordem": "Villa: primeiro o enviado novo (King Spa 7 -30% e King Spa 2 -18% sobre a base; Balcony pela Regra G, 90% da King Spa livre mais barata) em 07-10/12, King Spa 7 de 07-08/12 incluída (noites de lote); depois o dono retira os planos 432138662 e 419782010 e a skill mede o fator. 14-15/12 só depois da conferência dos lotes.",
     "6a_tabela_balcao": "Tabela mínima do balcão: público da Booking menos 10%, nunca abaixo do Genius 3 do dia nem de R$ 500 nas suítes com banheira; Balcony mínimo R$ 450; noite de domingo vendida pela tabela; abaixo do mínimo só com o sim do dono por escrito.",
     "6b_ondas": "Onda do Recanto à base já (textos na seção 6); a da Villa só depois das decisões 10 e 4.",
@@ -15601,7 +15601,12 @@
     "VK7": 839,
     "VK2": 839
    },
-   "nota": "Os pisos do dono no preço final (R$ 500 domingo a quinta, R$ 850 sexta e sábado, suítes com banheira) passam a ser convertidos pelo Genius 1: parametros.fator_vitrine_semana Recanto 0,461 / Villa 0,596 e fator_vitrine_fds 0,478 / 0,647 (antes 0,41/0,53 e 0,425/0,575, Genius 3). Pisos enviados: Recanto R$ 1.085 (semana) e R$ 1.778 (fds); Villa R$ 839 e R$ 1.314. Mínimo do anúncio no piso novo de dia de semana (alvos; mesma lógica da ordem dono-2026-11-09-minimo-piso-semana), dentro do limite de 15% por semana. O preço público (sem login) não muda, então a âncora de mercado, o plano de 09/11 e as ordens de preço por data seguem. O 3º preço do relatório passa a ser o Genius 1. Fator estimado pela cascata: confirmar com PDF do dono logado como Genius."
+   "nota": "Os pisos do dono no preço final (R$ 500 domingo a quinta, R$ 850 sexta e sábado, suítes com banheira) passam a ser convertidos pelo Genius 1: parametros.fator_vitrine_semana Recanto 0,461 / Villa 0,596 e fator_vitrine_fds 0,478 / 0,647 (antes 0,41/0,53 e 0,425/0,575, Genius 3). Pisos enviados: Recanto R$ 1.085 (semana) e R$ 1.778 (fds); Villa R$ 839 e R$ 1.314. Mínimo do anúncio no piso novo de dia de semana (alvos; mesma lógica da ordem dono-2026-11-09-minimo-piso-semana), dentro do limite de 15% por semana. O preço público (sem login) não muda, então a âncora de mercado, o plano de 09/11 e as ordens de preço por data seguem. O 3º preço do relatório passa a ser o Genius 1. Fator estimado pela cascata: confirmar com PDF do dono logado como Genius. | 03/12 21:45 BRT, dono: \"O desconto de última hora foi desligado\". Sem a trava de D3 da decisão 13 (Moinhos ao piso até D0, inclusive 07/12); razão Booking ÷ enviado baixa em D0-D3 deixa de ser explicada pelo desconto: vira alerta da vigilância.",
+   "desconto_ultima_hora": {
+    "texto_dono": "O desconto de última hora foi desligado",
+    "respondido_em": "2026-12-03 21:45 BRT",
+    "estado": "desligado"
+   }
   }
  ]
 }

@@ -7343,6 +7343,11 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 - **Skill:** `quartos.json`, `ordens_dono.json`, `regras.md`, `SKILL.md` (3º preço = Genius 1), `historico-da-skill.md`; motivo do piso no `pace.py` ("no preço final", sem "Genius 3"); suíte de testes: 612 ok.
 - **Pendência:** `genius-1-calibrar-20261203` (print/PDF logado como Genius; desconto de última hora ativo ou não).
 
+## 03/12/2026 21:43 BRT — Dono: "O desconto de última hora foi desligado"
+- **Efeito:** sai a trava de D3 da decisão 13 (Moinhos ao piso só até a noite chegar a D3 com o desconto ativo). Moinhos ao piso de R$ 1.085 (Genius 1 R$ 500) até o dia da chegada, inclusive em 07/12.
+- **Gravado e conferido na resposta:** Moinhos 07/12 R$ 1.232 → R$ 1.103; 08-10 e 14-15/12 seguem em R$ 1.103 com o motivo regravado sem a trava. Estadia 1 de segunda e quarta mantida.
+- **Vigilância:** razão Booking ÷ enviado abaixo de 0,42 em D0-D3 volta a ser alerta. Ordens `dono-2026-12-03-genius-1` e `dono-2026-11-30-aplique-tudo` anotadas; `regras.md` e aprendizados atualizados.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

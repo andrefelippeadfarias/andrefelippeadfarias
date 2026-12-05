@@ -7590,6 +7590,14 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 - **Não gravado:** Moinhos 06/12 (escada até R$ 2.450, 6/7 vendidas) e Afrodite 06/12. Subir a Moinhos obrigaria as Panorâmicas (5 livres) a subir junto, pela ordem do Recanto, a 1 dia da noite; segue a meta do dono de lotar com lucro.
 - **Ledger:** `pace.py registrar`. **Envio:** King Spa 7 de 06/12 (D1) precisa de Sync Now.
 
+## 05/12/2026 ~20:45 BRT — Dono: "Verifique se os ajustes do Airbnb na Villa já foram feitos" (só leitura)
+- **Busca pública do Airbnb** (2 adultos, sem login; 15/12, 20/12 e 12/01):
+  - **Recanto feito:** 62% do enviado, exato (Panorâmica I R$ 789,26 de R$ 1.273 em 15/12; R$ 926,90 de R$ 1.495 em 20/12). A Moinhos segue com +R$ 120 por noite.
+  - **Villa não feita:**
+    - King Spa 7: R$ 1.687 (100% do enviado) com "Oferta especial" de 20%, total R$ 1.349,60 (80%), em 12/01.
+    - "Mansão" (Balcony): 115% a 125% do enviado, com "Desconto de última hora" de 10% (15/12: R$ 1.042,87 contra R$ 927 enviado) e "Desconto para reservas antecipadas" de 10% (12/01: R$ 1.699,87 contra R$ 1.511).
+- Pendência `airbnb-repasse` atualizada.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

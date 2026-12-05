@@ -28800,6 +28800,19 @@
    "total": 6,
    "gravado_em": "2026-12-05T14:09:20+00:00",
    "chegou_ao_canal": false
+  },
+  {
+   "quarto": "Q7",
+   "noite": "2026-12-06",
+   "de": 1842.0,
+   "para": 2030,
+   "direcao": "sobe",
+   "status": "ritmo",
+   "vendidas": 5,
+   "base": "quarto",
+   "total": 7,
+   "gravado_em": "2026-12-05T17:10:57+00:00",
+   "chegou_ao_canal": false
   }
  ]
 }

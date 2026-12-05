@@ -7491,6 +7491,31 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 - **Segurança (Booking, 13→14/12):** Recanto 7562933 e Villa 14824789 com nome e endereço certos. Razão: Recanto R$ 927,54 ÷ R$ 1.466 = 0,63; Villa R$ 484,04 ÷ R$ 686 (Balcony) = 0,71 (dentro de 0,42-0,72). Logs: só as nossas gravações.
 - **Ledger:** `pace.py registrar` (37 passos). **Envio:** 06/12 (Balcony) precisa de Sync Now; o resto vai no envio diário.
 
+## 05/12/2026 13:53 — rotina leve: domingo 06/12 enche, dois overbookings novos da recepção
+- **Beds24 desde 10:48 BRT:** 3 novas (Panorâmica I 15/12, Panorâmica II 25-27/12 no Natal, King Spa 7 08/12, todas do Airbnb) e 10 alterações da recepção (estadias estendidas e trocas de quarto).
+- **Saldo por noite:**
+  - **Hoje 05/12:** Moinhos esgota (7/7) e Panorâmica II 1/2.
+  - **Domingo 06/12:** King Spa 2 esgota (2/2), Balcony 2/6.
+  - **Segunda 07/12:** King Spa 7 reabre 1 unidade.
+  - **King Spa 2 08/12** esgota.
+- **Overbooking no Beds24:**
+  - **Panorâmica I hoje (05/12), 8 para 6** (2 unidades bloqueadas sem reserva somam ao problema);
+  - **King Spa 2 na segunda 07/12, 3 para 2** (uma King Spa 7 passou para a King Spa 2);
+  - King Spa 7 em 12/12 (8 para 7), que segue.
+- **Logs:** só as nossas gravações. **Recálculo:** King Spa 2, Balcony, Moinhos e Panorâmica I ok (13:55-13:56, cada um com o `pode` imediatamente antes).
+- **Plano** (`--noites` Moinhos 06/12, Panorâmica I 15/12, King Spa 2 e Balcony 06/12): 6 itens e 1 apagar. A Panorâmica I de 15/12 ficou sem passo (atrás da curva). Validado: 0 erro. **Gravado e conferido na resposta** (a sessão reiniciou antes da gravação; os logs foram relidos e os itens gravados um a um):
+
+| Quarto | Noite | Antes → depois | Motivo |
+|---|---|---|---|
+| Moinhos | 06/12 (D1) | R$ 1.842 → R$ 2.030 | escada: 5/7 vendidas |
+| Panorâmica I | 06/12 | R$ 1.850 → R$ 2.042 | ordem do Recanto |
+| Panorâmica II | 06/12 | R$ 1.844 → R$ 2.042 | ordem do Recanto |
+| Afrodite | 06/12 | R$ 2.240 → R$ 2.480 | 20% acima da mais cara |
+| King Spa 2 | 06/12 | R$ 1.854 → piso R$ 3.037, teto livre | proteção: esgotada (apagada e recriada com estadia 1) |
+| Balcony | 06/12 | R$ 1.232 → R$ 686 | regra dos 80%: 8/9 suítes da Villa vendidas, mercado do quarto sem banheira |
+
+- **Ledger:** `pace.py registrar`. **Envio:** 06/12 (D1) precisa de Sync Now no Recanto e na Villa.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

@@ -7462,6 +7462,35 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 
 - **Ledger:** `pace.py registrar` feito. **Envio:** 06/12 é D2 e precisa de Sync Now no Recanto e na Villa.
 
+## 05/12/2026 07:53 (gravação às 08:04-11:09 BRT) — rotina completa e rotina leve das 10:53
+- **Beds24 desde 19:48 BRT de ontem:** Moinhos e Panorâmica I +1 em 05/12 (o Recanto chegou a 15/16), Afrodite 20/12 (Airbnb), Panorâmica II 08/12 (Airbnb). Os valores vêm R$ 0 porque a leitura pelo segredo de rede não traz valor (pendência `beds24-leitura-sem-valores-20261201`).
+- **Coleta (modo rotina):** logs só com as nossas gravações; envio às 21:15 BRT de ontem com os preços de domingo; `marcar-envio`: 52 passos.
+- **Recálculos:** os 7 ok (07:55-07:56, em série). O Moinhos saiu 19 s antes de a vaga abrir (4 de 3 por segundos; sem erro); daqui em diante, o `pode` vai imediatamente antes de cada chamada.
+- **Comparar (Beds24 × PriceLabs):** Panorâmica I 05/12 com 2 unidades bloqueadas sem reserva; Balcony 12/12 com 1 bloqueada; King Spa 7 12/12 em overbooking (8 para 7).
+- **Auditoria de 12 meses:**
+  - **PriceLabs:** saíram os itens de 09 e 14/12 (estadia 1 em segunda e quarta até 15/12, "Aplique tudo"); entram os 7 de 06/12/2027 (segunda, estadia 2).
+  - **Beds24:** máxima 3 em 23, 24 e 29/12 e os sábados novos do horizonte seguem sem gravar (sem credencial de escrita: pendência `beds24-escrita-festas-20261130`).
+- **Motor (60 dias):** 58 itens; saíram os 16 de 07-10/12 ("Aplique tudo"), mais os 2 apagar da King Spa 7, e a Panorâmica II de hoje (esgotada). Validado: 48 itens, 0 erro.
+- **Gravado e conferido** (8 chamadas, 0 diferença). A sessão reiniciou depois da 2ª gravação; as outras 6 foram feitas às 10:56-11:09 BRT, depois de reler os logs (nenhuma mudança manual).
+
+| Quarto | Noites | Antes → depois | Motivo |
+|---|---|---|---|
+| Balcony | 06/12 (D1) | R$ 1.029 → R$ 1.232 | Regra G com trava (+20%) |
+| King Spa 7 | 20/12, 04, 12, 17-19 e 31/01, 03/02 | +2% a +6% | escada de vendas (reta pela âncora comparável de 04/12) |
+| King Spa 2 | 17-19/01, 03/02 | +4% a +5% | escada de vendas |
+| Balcony | 20/12, 04, 07, 12, 17-19 e 31/01, 03/02 | +2% a +5% | escada e Regra G |
+| Moinhos, Panorâmicas, Afrodite | 06, 07, 12 e 19/01 | +3% a +5% | escada de vendas e ordem do Recanto |
+| Recanto e Balcony | 24/01 (aniversário de SP) | piso +5%, teto livre até o alvo | pace no ritmo (alvo p65-p69) |
+| 7 quartos | 06/12/2027 | estadia 2 (segunda) | estadia pelo dia de chegada |
+
+- **Rotina leve das 10:53 (Beds24 desde 07:48):** 6 novas e 1 alterada.
+  - **Balcony esgota hoje** (4 novas da Booking para 05/12, 6/6); King Spa 7 esgota hoje (direta).
+  - Moinhos +1 em 06 e 07/12 (Airbnb, 2 noites).
+  - **Overbooking da Panorâmica I hoje (05/12, 7 para 6):** uma reserva da Booking passou da Moinhos para a Panorâmica I. A suíte tinha 2 unidades bloqueadas sem reserva.
+  - Moinhos sem saldo de recálculo até 13:56: o passo de 06/12 fica para a próxima rotina ("não conferido: limite de recálculo").
+- **Segurança (Booking, 13→14/12):** Recanto 7562933 e Villa 14824789 com nome e endereço certos. Razão: Recanto R$ 927,54 ÷ R$ 1.466 = 0,63; Villa R$ 484,04 ÷ R$ 686 (Balcony) = 0,71 (dentro de 0,42-0,72). Logs: só as nossas gravações.
+- **Ledger:** `pace.py registrar` (37 passos). **Envio:** 06/12 (Balcony) precisa de Sync Now; o resto vai no envio diário.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

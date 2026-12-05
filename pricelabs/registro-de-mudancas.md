@@ -7533,6 +7533,22 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
   - King Spa 2 09-10/12: noites do "Aplique tudo".
   - Balcony hoje: já no preço do quarto sem banheira (R$ 1.003).
 
+## 05/12/2026 ~19:15 BRT — Dono: "Verifique se os ajustes do Airbnb já foram feitos." (só leitura)
+- **Beds24 (API, regras de preço):** nos 7 quartos, o Airbnb recebe só a tarifa 1 ("Melhor tarifa"), com multiplicador 1,0 e sem acréscimo. O desconto não está nas regras de preço do Beds24.
+- **Reservas do Airbnb de hoje** (PriceLabs): as últimas, das 12:20 e 12:57 BRT (antes da análise), ainda a 24% e 30% do enviado. Nenhuma depois disso.
+- **Busca pública do Airbnb** (2 adultos, sem login; 15/12, 16/12 e 12/01):
+
+| Anúncio | Noite | Enviado | Hóspede vê | % do enviado | Alvo |
+|---|---|---|---|---|---|
+| Panorâmica I | 15/12 | R$ 1.273 | R$ 636,50 | 50% | 62% |
+| Panorâmica II | 15/12 | R$ 1.272 | R$ 636,00 | 50% | 62% |
+| Moinhos | 15/12 | R$ 1.103 | R$ 671,50 | 61% (50% + R$ 120) | 62% |
+| Moinhos | 12/01 | R$ 1.748 | R$ 994,00 | 57% (50% + R$ 120) | 62% |
+| King Spa 7 | 12/01 | R$ 1.687 | R$ 1.349,60 (R$ 1.687 − "Oferta especial" 20%) | 80% | 65% |
+| Villa (pelos valores, a Balcony) | 12/01 | R$ 1.511 | R$ 1.699,87 (R$ 1.888,75 − 10% antecipada) | 112% | 65% |
+
+- **Leitura:** o desconto caiu de 70% para 50% no Recanto (falta chegar a 38%). Na Villa, foi além: a King Spa 7 ficou 23% acima do público da Booking, ainda com "Oferta especial", e o outro anúncio ficou acima do enviado. Pendência `airbnb-repasse` atualizada.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

@@ -2045,6 +2045,55 @@
    "resultado": "ok",
    "id_ms": 1796424990329,
    "registrado_em": "2026-12-04T22:56:42Z"
+  },
+  {
+   "quarto": "Q7",
+   "em": "2026-12-05T10:55:11Z",
+   "resultado": "ok",
+   "id_ms": 1796468111845,
+   "registrado_em": "2026-12-05T10:55:15Z"
+  },
+  {
+   "quarto": "Afrodite",
+   "em": "2026-12-05T10:55:40Z",
+   "resultado": "ok",
+   "id_ms": 1796468140761,
+   "registrado_em": "2026-12-05T10:55:44Z"
+  },
+  {
+   "quarto": "Double",
+   "em": "2026-12-05T10:55:51Z",
+   "resultado": "ok",
+   "id_ms": 1796468151707,
+   "registrado_em": "2026-12-05T10:55:55Z"
+  },
+  {
+   "quarto": "Q2",
+   "em": "2026-12-05T10:56:03Z",
+   "resultado": "ok",
+   "id_ms": 1796468163858,
+   "registrado_em": "2026-12-05T10:56:07Z"
+  },
+  {
+   "quarto": "VK7",
+   "em": "2026-12-05T10:56:14Z",
+   "resultado": "ok",
+   "id_ms": 1796468174956,
+   "registrado_em": "2026-12-05T10:56:18Z"
+  },
+  {
+   "quarto": "Balcony",
+   "em": "2026-12-05T10:56:25Z",
+   "resultado": "ok",
+   "id_ms": 1796468185798,
+   "registrado_em": "2026-12-05T10:56:29Z"
+  },
+  {
+   "quarto": "VK2",
+   "em": "2026-12-05T10:56:37Z",
+   "resultado": "ok",
+   "id_ms": 1796468197429,
+   "registrado_em": "2026-12-05T10:56:41Z"
   }
  ]
 }

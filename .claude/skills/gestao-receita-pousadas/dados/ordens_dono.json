@@ -15669,6 +15669,52 @@
     }
    },
    "nota": "Balcony 11/12: R$ 1.880 → R$ 1.689 (a estadia de sex-sáb fica na mediana do quarto sem banheira, R$ 964/noite público); 15/12: R$ 1.295 → R$ 927 (mediana R$ 550 público; mesmo valor do 'Aplique tudo' de 07-10/12). O resto do plano (gatilhos, Airbnb, canal direto, sábado) depende do dono."
+  },
+  {
+   "id": "dono-2026-12-05-tres-sins",
+   "data": "2026-12-05",
+   "criada_em": "2026-12-05T22:35:00Z",
+   "texto": "Sim para as três, pode aplicar e escrever o texto",
+   "contexto": "Resposta às 3 decisões do plano dos 10 dias (pricelabs/plano-lotar-10-dias-2026-12-05.md, seção 5): (1) Panorâmicas no meio de semana a Moinhos +5% quando o Recanto estiver com 25% ou menos a 3 dias da noite (07-10/12 e 13-15/12; substitui o 'Aplique tudo' nas Panorâmicas dessas noites); (2) sábado 12/12 com chegada aberta (1 noite) se até qua 09/12 o Recanto tiver 8 ou mais livres; (3) oferta direta em lista fechada 'Meio de semana na serra', domingo a quinta até 17/12, Moinhos R$ 650 por noite com café (2 noites R$ 1.250).",
+   "quartos": [
+    "Double",
+    "Q2"
+   ],
+   "de": "2026-12-07",
+   "ate": "2026-12-15",
+   "noites": [
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-13",
+    "2026-12-14",
+    "2026-12-15"
+   ],
+   "tipo": "regra",
+   "libera": [
+    "data"
+   ],
+   "gatilhos": {
+    "panoramicas": {
+     "recanto_vendido_max": 0.25,
+     "dias_antes_max": 3,
+     "alvo": "Moinhos x 1,05 (Panorâmica II dentro da ordem do Recanto, teto a 75% do caminho)"
+    },
+    "sabado_12_12": {
+     "decidir_em": "2026-12-09",
+     "recanto_livres_min": 8,
+     "acao": "Beds24 sem noCheckInOrCheckOut em 12/12 nas suítes do Recanto (sem credencial de escrita: recepção/dono) e min_stay 1 no PriceLabs em 12/12"
+    },
+    "oferta_direta": {
+     "ate": "2026-12-17",
+     "dias": "domingo a quinta",
+     "quarto": "Moinhos",
+     "preco_noite": 650,
+     "preco_2_noites": 1250,
+     "canal": "lista fechada (WhatsApp de clientes, Instagram melhores amigos)"
+    }
+   }
   }
  ]
 }

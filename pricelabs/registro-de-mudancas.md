@@ -7564,6 +7564,32 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
   - escada e proteção como sempre.
 - **Para o dono:** Panorâmicas a Moinhos +5% no meio de semana; sábado 12/12 aberto; oferta direta em lista fechada; Airbnb da Villa a ~60%; overbookings.
 
+## 05/12/2026 ~19:30-20:45 BRT — Dono: "Sim para as três, pode aplicar e escrever o texto" e rotina leve das 19:53
+- **Ordem `dono-2026-12-05-tres-sins`:**
+  - Panorâmicas a Moinhos +5% no meio de semana (07-10 e 13-15/12) quando o Recanto estiver com 25% ou menos a D3 ou menos;
+  - sábado 12/12 com chegada aberta se até 09/12 o Recanto tiver 8 ou mais livres;
+  - oferta direta "Meio de semana na serra" (Moinhos R$ 650 por noite; textos em `pricelabs/textos-oferta-meio-de-semana-2026-12.md`).
+- **Gravado e conferido (pedido do dono):** só 08/12 cumpria o gatilho (Recanto 3/16, D3); 07/12 está com 38%.
+  - Panorâmica I 08/12: R$ 1.495 → R$ 1.169.
+  - Panorâmica II 08/12: R$ 1.336 → R$ 1.145.
+  - Validado com o recálculo novo da Panorâmica II (19:32); 0 erro.
+- **Rotina leve 19:53 (Beds24 desde 16:48 BRT):** 9 novas, entre elas um **lote de 8 da Booking criado no mesmo segundo (19:14 BRT)**: 3 Balcony hoje, King Spa 7 em 06/12, 15-16/12 e 24/01, King Spa 2 07/12 e uma King Spa 7 em fev. Mais uma direta da recepção (Moinhos 05-08/12).
+  - **Overbooking hoje (05/12):** Balcony 9 para 6, King Spa 2 4 para 2, Moinhos 8 para 7, Panorâmica I 7 para 6 e Panorâmica II 3 para 2.
+  - **Outros overbookings:** King Spa 2 em 07/12 (4 para 2); King Spa 7 em 12/12.
+  - Pela ordem de 04/12, o lote conta como venda, mas o número de reservas acima dos quartos pede conferência com a recepção (reimportação ou lançamento repetido).
+- **Recálculo:** King Spa 7 e Moinhos ok (20:37). **Gravado e conferido:**
+
+| Quarto | Noite | Antes → depois | Motivo |
+|---|---|---|---|
+| King Spa 7 | 06/12 (D1) | R$ 2.072 → piso R$ 3.037, teto livre | proteção: esgotada (apagada e recriada, estadia 1) |
+| King Spa 7 | 15/12 | R$ 1.510 → R$ 1.662 | escada: 6/7 |
+| King Spa 7 | 16/12 | R$ 1.362 → piso R$ 3.037, teto livre | proteção: esgotada (estadia 2) |
+| King Spa 7 | 24/01 | R$ 2.057 → piso R$ 2.124, teto R$ 2.189 | pace no ritmo |
+| Balcony | 16/12 | R$ 1.219 → R$ 1.295 | Regra G (fora da janela de 10 dias) |
+
+- **Não gravado:** Moinhos 06/12 (escada até R$ 2.450, 6/7 vendidas) e Afrodite 06/12. Subir a Moinhos obrigaria as Panorâmicas (5 livres) a subir junto, pela ordem do Recanto, a 1 dia da noite; segue a meta do dono de lotar com lucro.
+- **Ledger:** `pace.py registrar`. **Envio:** King Spa 7 de 06/12 (D1) precisa de Sync Now.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

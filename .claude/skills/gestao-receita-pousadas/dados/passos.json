@@ -28293,6 +28293,32 @@
    "total": 1,
    "gravado_em": "2026-12-04T20:26:24+00:00",
    "chegou_ao_canal": false
+  },
+  {
+   "quarto": "Q2",
+   "noite": "2026-12-05",
+   "de": 2337.0,
+   "para": 2449,
+   "direcao": "sobe",
+   "status": "plano",
+   "vendidas": 2,
+   "base": "quarto",
+   "total": 2,
+   "gravado_em": "2026-12-05T00:11:53+00:00",
+   "chegou_ao_canal": false
+  },
+  {
+   "quarto": "Q7",
+   "noite": "2026-12-06",
+   "de": 1630.0,
+   "para": 1840,
+   "direcao": "sobe",
+   "status": "ritmo",
+   "vendidas": 4,
+   "base": "quarto",
+   "total": 7,
+   "gravado_em": "2026-12-05T00:11:53+00:00",
+   "chegou_ao_canal": false
   }
  ]
 }

@@ -2031,6 +2031,20 @@
    "resultado": "ok",
    "id_ms": 1796414182073,
    "registrado_em": "2026-12-04T19:56:35Z"
+  },
+  {
+   "quarto": "Q2",
+   "em": "2026-12-04T22:56:19Z",
+   "resultado": "ok",
+   "id_ms": 1796424979026,
+   "registrado_em": "2026-12-04T22:56:22Z"
+  },
+  {
+   "quarto": "Q7",
+   "em": "2026-12-04T22:56:30Z",
+   "resultado": "ok",
+   "id_ms": 1796424990329,
+   "registrado_em": "2026-12-04T22:56:42Z"
   }
  ]
 }

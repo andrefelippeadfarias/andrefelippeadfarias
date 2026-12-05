@@ -7442,6 +7442,26 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 
 - **Ledger:** `pace.py registrar` feito. **Envio:** 05/12 precisa de Sync Now no Recanto.
 
+## 04/12/2026 19:53 — rotina leve: fim de semana do Recanto enche (88% hoje, 81% amanhã)
+- **Beds24 desde 16:48 BRT:** 5 novas (1 é só consulta do Airbnb: Panorâmica I 14-15/12) e 2 canceladas, com valor R$ 0 (válidas pela ordem de 04/12). Saldo:
+  - **Vendas:** Panorâmica I +1 em 04, 05 e 06/12 (esgota em 04/12); Panorâmica II +1 em 04-05/12 (esgota); Moinhos +1 em 06/12 (4/7).
+  - **Cancelamentos:** Balcony 04-05/12 e King Spa 7 14-16/01.
+  - **Ocupação:** Recanto 14/16 hoje, 13/16 amanhã e 7/16 no domingo. Overbooking que segue: King Spa 7 em 12/12.
+- **Envio:** o envio diário já levou ao Beds24 os preços de 05/12 gravados às 16:53 (price1 da Panorâmica I R$ 2.486, da Panorâmica II R$ 2.337).
+- **Logs:** nenhuma mudança manual. **Recálculo:** Panorâmica II e Moinhos ok (19:56). A Panorâmica I e a King Spa 7 estão sem saldo até 07:55; o passo da Panorâmica I em 06/12 entrou pela ordem do Recanto, e a King Spa 7 de 14-16/01 fica para a rotina da manhã ("não conferido: limite de recálculo").
+- **Plano** (`--noites` Moinhos 06/12 e Panorâmica II 04-05/12): 8 itens, 2 sem efeito. Validado: 0 erro. **Gravado e conferido na resposta** (a sessão reiniciou duas vezes; os itens que não chegaram foram reenviados um a um e conferidos):
+
+| Quarto | Noite | Antes → depois | Motivo |
+|---|---|---|---|
+| Panorâmica II | 05/12 (D1) | R$ 2.337 → R$ 2.449 | plano do dono: 2/2 vendidas, +7% (esgotada) |
+| Moinhos | 06/12 | R$ 1.630 → R$ 1.840 | escada: 4/7 vendidas |
+| Panorâmica I | 06/12 | R$ 1.643 → R$ 1.850 | ordem do Recanto: não abaixo da Moinhos |
+| Panorâmica II | 06/12 | R$ 1.638 → R$ 1.844 | ordem do Recanto: entre as duas |
+| Afrodite | 06/12 | R$ 1.980 → R$ 2.240 | 20% acima da mais cara das outras |
+| Balcony | 06/12 | R$ 864 → R$ 1.029 | Regra G com trava (+20% por rodada) |
+
+- **Ledger:** `pace.py registrar` feito. **Envio:** 06/12 é D2 e precisa de Sync Now no Recanto e na Villa.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

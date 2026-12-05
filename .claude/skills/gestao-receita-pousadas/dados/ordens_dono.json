@@ -15640,6 +15640,35 @@
     "data"
    ],
    "nota": "Suíte com banheira, noite atrás do ritmo e acima da mediana da régua comparável: vai logo abaixo da mediana (público), sem furar pisos do dono nem a ordem do Recanto. Tipo regra: o motor segue tratando a noite (escada sobe com venda nova; noite atrás não sobe). Balcony fora da Regra G e estadia 1 em janeiro só com resposta do dono."
+  },
+  {
+   "id": "dono-2026-12-05-lotar-10-dias",
+   "data": "2026-12-05",
+   "criada_em": "2026-12-05T22:25:00Z",
+   "texto": "Tá, agora vamos criar um plano infalível para lotarmos nossa pousada nos próximos 10 dias. | Preciso que estejamos alinhados com os preços das pousadas no nosso padrão, para que tenhamos uma performance adequada com o padrão dos nossos quartos, de forma inteligente e com o objetivo sempre de lucrar mais. Aonde que eu vou",
+   "contexto": "Pedido do dono em 05/12 ~19:20 BRT (duas mensagens; a segunda chegou cortada). Plano em pricelabs/plano-lotar-10-dias-2026-12-05.md. Cada categoria no seu mercado: suítes com banheira pela régua comparável; Balcony (sem banheira) pela mediana do quarto sem banheira com café nas noites em que a Regra G a deixa acima dela.",
+   "quartos": [
+    "Balcony"
+   ],
+   "de": "2026-12-11",
+   "ate": "2026-12-15",
+   "noites": [
+    "2026-12-11",
+    "2026-12-15"
+   ],
+   "tipo": "preco_por_data",
+   "libera": [
+    "data"
+   ],
+   "precos_enviados": {
+    "2026-12-11": {
+     "Balcony": 1689
+    },
+    "2026-12-15": {
+     "Balcony": 927
+    }
+   },
+   "nota": "Balcony 11/12: R$ 1.880 → R$ 1.689 (a estadia de sex-sáb fica na mediana do quarto sem banheira, R$ 964/noite público); 15/12: R$ 1.295 → R$ 927 (mediana R$ 550 público; mesmo valor do 'Aplique tudo' de 07-10/12). O resto do plano (gatilhos, Airbnb, canal direto, sábado) depende do dono."
   }
  ]
 }

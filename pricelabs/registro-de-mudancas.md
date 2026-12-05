@@ -7549,6 +7549,21 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 
 - **Leitura:** o desconto caiu de 70% para 50% no Recanto (falta chegar a 38%). Na Villa, foi além: a King Spa 7 ficou 23% acima do público da Booking, ainda com "Oferta especial", e o outro anúncio ficou acima do enviado. Pendência `airbnb-repasse` atualizada.
 
+## 05/12/2026 ~19:20 BRT — Dono: plano para lotar os próximos 10 dias, no padrão do mercado e com lucro
+- **Pedido (literal):** "Tá, agora vamos criar um plano infalível para lotarmos nossa pousada nos próximos 10 dias." / "Preciso que estejamos alinhados com os preços das pousadas no nosso padrão, para que tenhamos uma performance adequada com o padrão dos nossos quartos, de forma inteligente e com o objetivo sempre de lucrar mais. Aonde que eu vou" (cortada). Ordem `dono-2026-12-05-lotar-10-dias`; plano em `pricelabs/plano-lotar-10-dias-2026-12-05.md`.
+- **Situação:** 193 quartos-noite livres de 310 em 06-15/12 (38%). O vazio está no Recanto e na Balcony; as suítes com hidro da Villa vendem.
+- **Gravado e conferido na resposta** (validado: 0 erro; logs só com as nossas gravações; Balcony com o recálculo de 13:55):
+
+| Quarto | Noite | Antes → depois | Motivo |
+|---|---|---|---|
+| Balcony | 11/12 | R$ 1.880 → R$ 1.689 | mediana do quarto sem banheira (pedido do dono; sai da Regra G) |
+| Balcony | 15/12 | R$ 1.295 → R$ 927 | mediana do quarto sem banheira |
+
+- **Gatilhos combinados:**
+  - fim de semana 11-12/12 em ter 08/12 (Moinhos ao p35 se o Recanto estiver abaixo de 50%) e em qui 10/12 (−10% do plano de 09/11);
+  - escada e proteção como sempre.
+- **Para o dono:** Panorâmicas a Moinhos +5% no meio de semana; sábado 12/12 aberto; oferta direta em lista fechada; Airbnb da Villa a ~60%; overbookings.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

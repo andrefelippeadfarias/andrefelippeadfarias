@@ -405,8 +405,8 @@
       "id": "airbnb-repasse",
       "responsavel": "dono",
       "desde": "2026-10-19",
-      "urgencia": 2,
-      "texto": "No Beds24, o Airbnb paga 31% (Villa) e 41% (Recanto) do preço enviado pelo PriceLabs, contra 46% a 49% na Booking (reservas de 13 a 19/10, preço do dia da reserva). Conferir no Beds24 o multiplicador/preço do canal Airbnb e as taxas; o ideal é o Airbnb ficar no nível da Booking. Histórico: 14/10 as reservas do Airbnb chegam ao PriceLabs com rental_revenue ≈ 58% do total_cost (39 futuras: R$ 33.060 contra R$ 57.052), e o faturamento do PriceLabs subconta o Airbnb em ~40% (era beds24-airbnb-revenue).",
+      "urgencia": 9,
+      "texto": "URGENTE (dono 05/12: 'estão entrando descontos no Airbnb muito altos. Qual é o desconto que temos que programar no Airbnb?'). Medido em 05/12 (15 reservas do Airbnb feitas de 30/11 a 05/12, 30 noites, PriceLabs get_pms_reservations): o hóspede do Airbnb paga 30% do preço enviado pelo PriceLabs no Recanto (exato em quase todas: Panorâmica II 08/12 R$ 396 de R$ 1.336; Afrodite 20/12 R$ 540 de R$ 1.800) e 24% na Villa (King Spa 7 08/12 R$ 249 de R$ 1.036); a taxa do Airbnb (só anfitrião) leva 18,2%, e chegam 25% e 20% do enviado. Na Booking o hóspede paga ~41% (já com Genius e ofertas). 15 das 30 noites saíram abaixo de R$ 500 (piso do dono). A razão fixa indica multiplicador na ligação Beds24→Airbnb ou promoção fixa no Airbnb, não desconto de estadia longa ou de antecedência. Alvo recomendado: preço do Airbnb = preço público da Booking (62% do enviado no Recanto, 65% na Villa), nunca abaixo do Genius 1 (46-48% e 60-65%); descontos do Airbnb (semanal, mensal, antecedência, última hora, promoções, novo anúncio, Preço Inteligente) desligados, salvo semanal de até 10% para 7+ noites. Nas 30 noites, o hóspede pagou R$ 16.207; no público da Booking seriam ~R$ 33.141 (estimativa com o price1 atual).",
       "atualizado_em": "2026-11-12"
     },
     {

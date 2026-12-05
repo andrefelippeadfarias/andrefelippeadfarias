@@ -7516,6 +7516,12 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 
 - **Ledger:** `pace.py registrar`. **Envio:** 06/12 (D1) precisa de Sync Now no Recanto e na Villa.
 
+## 05/12/2026 ~14:30 BRT — Dono: descontos altos no Airbnb (só análise)
+- **Pedido (literal):** "Então, preciso que dê uma olhada no Airbnb para mim de como isso está funcionando, pois estão entrando descontos no Airbnb muito altos. Qual é o desconto que temos que programar no Airbnb?"
+- **Medido** (PriceLabs `get_pms_reservations`, reservas feitas de 15/11 a 05/12; 15 do Airbnb com preço comparável, 30 noites): o hóspede paga 30% do enviado no Recanto e 24% na Villa, sempre na mesma proporção. A taxa do Airbnb é 18,2%, e chegam 25% e 20%. Na Booking (38 reservas), o hóspede paga ~41%. 15 das 30 noites abaixo de R$ 500. Exemplos: King Spa 7 08/12 por R$ 249 (enviado R$ 1.036); Panorâmica I 18-20/12 por R$ 482/noite (enviado ~R$ 1.890).
+- **Recomendação ao dono:** preço do Airbnb igual ao público da Booking (62% do enviado no Recanto e 65% na Villa; redução total de 38% e 35%), nunca abaixo do Genius 1. Descontos e promoções do Airbnb desligados (no máximo 10% semanal para 7+ noites). Conferir primeiro o multiplicador do canal Airbnb no Beds24. Pendência `airbnb-repasse` (urgência 9).
+- Nada gravado no PriceLabs (o preço do Airbnb sai da ligação Beds24→Airbnb e da conta do dono no Airbnb, fora do alcance da skill).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

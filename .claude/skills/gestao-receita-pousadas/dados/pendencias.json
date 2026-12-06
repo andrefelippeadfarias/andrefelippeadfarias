@@ -1893,6 +1893,13 @@
       "urgencia": 1,
       "atualizado_em": "2026-12-03",
       "texto": "Genius 1 (ordem dono-2026-12-03-genius-1): os fatores do preço mais descontado foram estimados pela cascata (Genius 3 de 20% → Genius 1 de 10%: ×1,125). Para confirmar: (1) print ou PDF da página da Booking logado como Genius (qualquer nível) numa noite de semana e numa de fim de semana das duas pousadas; (2) se o desconto de última hora (D0-D3) segue ativo, porque ele decide a trava de D3 da decisão 13 (Moinhos ao piso). O fator_real (piso de feriado em valor real) se recalibra nas reservas novas na revisão de segunda. | 03/12 21:45 BRT: item (2) respondido pelo dono: \"O desconto de última hora foi desligado\". Falta só o item (1), o print/PDF logado como Genius."
+    },
+    {
+      "id": "balcony-15-12-regra-g",
+      "responsavel": "dono",
+      "desde": "2026-12-06",
+      "urgencia": 5,
+      "texto": "Decisão do dono: na ter 15/12 a ordem dono-2026-12-05-lotar-10-dias deixa a Balcony a R$ 927 (mediana do quarto sem banheira), mas a Regra G pede ~R$ 1.474 (90% da King Spa 2 se ela subir o degrau da escada para R$ 1.635; 6/9 vendidas). O validador barra os dois juntos; em 06/12 a King Spa 2 ficou sem o degrau (R$ 1.486). Opções: (a) manter assim; (b) a Balcony de 15/12 fica fora da Regra G até 15/12 (libera regra_g na ordem), e a King Spa 2 volta a subir pela escada."
     }
   ],
   "versao": "2026-11-12T13"

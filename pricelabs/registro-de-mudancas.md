@@ -7644,6 +7644,17 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
   - King Spa 2 15/12 (Regra G, acima).
 - **Ledger:** `pace.py registrar` (20 passos). **Envio:** as Panorâmicas de hoje precisam de Sync Now no Recanto.
 
+## 06/12/2026 16:53 — rotina leve: overbooking da Panorâmica I hoje, sem gravação
+- **Beds24 desde 13:50 BRT:**
+  - **Novas:** 2 diretas da recepção na Panorâmica I a partir de hoje (1 e 2 noites).
+  - **Cancelada:** King Spa 7 10/12 (Booking; volta a 5/7).
+- **Saldo de hoje:** Moinhos esgota (7/7); **Panorâmica I com 8 reservas para 6 quartos**; Panorâmica II 0/2 e Afrodite 0/1 livres. Amanhã 07/12, Panorâmica I 3/6.
+- **Overbooking:** Panorâmica I hoje (8 para 6), King Spa 2 07/12 (3 para 2), King Spa 7 12/12 (8 para 7).
+- **Sem gravação:**
+  - Hoje (D0): Moinhos e Panorâmica I fechadas no Beds24; a proteção não muda venda.
+  - King Spa 7 10/12: noite do "Aplique tudo".
+  - Gatilho das Panorâmicas em 07/12: não dispara (Recanto 8/16, 50%).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

@@ -7752,6 +7752,14 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 - **Envio:** hoje e amanhã (D0-D1) precisam de Sync Now no Recanto.
 - **Como desfazer:** pedir "volte a Moinhos aos preços de antes de 07/12" (regravar R$ 1.103 em 07-10/12, R$ 2.135 em 11-12/12 e R$ 1.466 em 13/12).
 
+## 07/12/2026 19:53 — rotina leve: troca de quarto na Villa, sem gravação
+- **Beds24 desde 16:50 BRT:** 0 novas, 0 canceladas, 4 alteradas pela recepção.
+  - Em 09/12, uma reserva passou da King Spa 7 para a King Spa 2: VK7 4/7, VK2 2/2. A Villa com banheira segue com 6/9.
+  - A King Spa 2 de hoje continua com 3 reservas para 2 quartos.
+- **Moinhos (ordem de 07/12):** nenhuma venda nova desde os preços novos (hoje 6/7; 08-12/12 0/7; 13/12 1/7).
+- **Sem gravação:** 07-10/12 estão no "Aplique tudo"; sem chamada ao PriceLabs (plano de redução de chamadas).
+- **Overbooking:** King Spa 2 hoje (3 para 2), King Spa 7 12/12 (8 para 7).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

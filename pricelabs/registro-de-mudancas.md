@@ -7730,6 +7730,11 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 - **Plano** (`--noites` Panorâmica I 13/12 e Moinhos 11-13/12): 0 item (fim de semana no plano do dono; 13/12 atrás da curva). 07-08/12 ficam no "Aplique tudo". **Sem gravação.**
 - **Overbooking:** King Spa 2 hoje (3 para 2), King Spa 7 12/12 (8 para 7).
 
+## 07/12/2026 16:53 — rotina leve: Moinhos vende hoje, sem gravação
+- **Beds24 desde 13:50 BRT:** Moinhos hoje (Booking, 1 noite; 6/7); King Spa 7 07/01 alterada (sem mudança de saldo).
+- **Sem gravação:** hoje é D0 e está no "Aplique tudo". Sem chamada ao PriceLabs (plano de redução de chamadas).
+- **Overbooking:** King Spa 2 hoje (3 para 2), King Spa 7 12/12 (8 para 7).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

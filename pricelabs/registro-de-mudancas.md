@@ -7703,6 +7703,22 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
   - Faixas de mercado e referência hidro+vista: não refeitas (Workflow de varredura fora do método de economia de tokens; mercado diário de 04/12 em uso).
 - **Ledger:** `pace.py registrar` (10 passos). **Envio:** Panorâmicas de 10/12 (D3) no envio de hoje.
 
+## 07/12/2026 10:53 — rotina leve: Moinhos vende 11-13/12, Balcony cancela 27-28/12
+- **Beds24 desde 07:48 BRT:**
+  - **Nova:** Moinhos 11-13/12 (Booking, 3 noites).
+  - **Cancelada:** Balcony 27-28/12 (Booking, 2 noites).
+- **Logs:** só as nossas gravações. **Envio:** o diário de hoje ainda não saiu (último às 13:20 BRT de ontem); as Panorâmicas de 10/12 (D3) esperam o envio.
+- **Recálculos:** Moinhos e Balcony ok (10:54).
+- **Plano** (`--noites` Moinhos 11-13/12 e Balcony 27-28/12):
+  - Moinhos 11-12/12 fica no plano do dono de 09/11 (fim de semana), e 13/12 está atrás da curva: sem passo.
+  - Balcony 27/12: R$ 1.867 → R$ 1.803 (cancelamento desce pela reta; 0/6). 28/12 já estava no valor.
+  - Validado: 0 erro. **Gravado e conferido na resposta.**
+- **Segurança (Booking, 13→14/12):**
+  - Recanto 7562933 e Villa 14824789 com nome e endereço certos.
+  - Razão: Recanto R$ 854,97 ÷ R$ 1.466 (Moinhos) = 0,58; Villa R$ 484,04 ÷ R$ 686 (Balcony) = 0,71 (dentro de 0,42-0,72).
+- **Overbooking:** King Spa 2 hoje (3 para 2), King Spa 7 12/12 (8 para 7).
+- **Ledger:** `pace.py registrar` (1 passo).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

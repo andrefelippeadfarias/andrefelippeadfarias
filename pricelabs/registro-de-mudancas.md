@@ -7735,6 +7735,23 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 - **Sem gravação:** hoje é D0 e está no "Aplique tudo". Sem chamada ao PriceLabs (plano de redução de chamadas).
 - **Overbooking:** King Spa 2 hoje (3 para 2), King Spa 7 12/12 (8 para 7).
 
+## 07/12/2026 ~19:25 BRT — Pedido do dono: vender todas as Moinhos até domingo 13/12
+- **Pedido (literal):** "Pô, então, eu tô vendo que a gente tá com essa semana bem vazia, né? Na Recanto dos Moinhos. Preciso criar uma estratégia para que possamos vender todas as suítes, ao menos as suítes Moinhos, tá? Vamos tentar fazer com que todas as suítes Moinhos sejam vendidas de hoje até o próximo domingo. Acredito que colocamos aí na base do mercado pelo menos a R$350, um valor mínimo para dia de semana, e R$700, R$600 para final de semana. A diária de sábado e domingo, sexta e sábado, quero dizer, para conseguirmos vender todas as suítes rapidamente. Quando digo todas, digo as Moinhos, da Recanto dos Moinhos."
+- **Leitura:** "valor mínimo de diária" = o que o hóspede mais descontado paga (Genius 1), como nas ordens de 14/10 e 26/10. Fim de semana a R$ 600, o menor valor dito, pelo objetivo de vender rápido. Domingo 13/12 conta como dia de semana.
+- **Ordem `dono-2026-12-07-moinhos-semana`** (preco_por_data, libera fixo e abaixo_piso). Linha nova em `regras.md`. Acima do limite de segurança (R$ 560 enviados) e do padrão de qualidade de fim de semana (R$ 1.000).
+- **Livres na Moinhos:** hoje 1, 08 a 12/12 7 por noite, 13/12 6 (42 suíte-noites).
+- **Validado** (7 itens, 0 erro; avisos de piso de vitrine liberado pela ordem). **Gravado e conferido na resposta** (a sessão reiniciou entre as chamadas; as duas que não rodaram foram refeitas). A estadia de cada noite ficou como estava (2 em 11-12/12; 1 nas outras):
+
+| Noites | Antes (enviado) | Depois (enviado) | Público ~0,63 | Genius 1 |
+|---|---|---|---|---|
+| hoje 07/12 (D0), 08, 09, 10/12 | R$ 1.103 | R$ 762 (−35% da base) | ~R$ 480 | ~R$ 351 |
+| sex 11 e sáb 12/12 | R$ 2.135 | R$ 1.255 (+7% da base) | ~R$ 791 | ~R$ 600 |
+| dom 13/12 | R$ 1.466 | R$ 762 | ~R$ 480 | ~R$ 351 |
+
+- **Fora da ordem:** Panorâmicas, Afrodite e Villa (o dono falou só da Moinhos). Panorâmicas seguem acima da Moinhos, como manda a ordem do Recanto. Sai, só na Moinhos, o gatilho de 08/12 do plano dos 10 dias (Moinhos ao p35 em 11-12/12).
+- **Envio:** hoje e amanhã (D0-D1) precisam de Sync Now no Recanto.
+- **Como desfazer:** pedir "volte a Moinhos aos preços de antes de 07/12" (regravar R$ 1.103 em 07-10/12, R$ 2.135 em 11-12/12 e R$ 1.466 em 13/12).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

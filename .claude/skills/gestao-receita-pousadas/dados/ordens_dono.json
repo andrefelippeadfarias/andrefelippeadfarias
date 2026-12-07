@@ -15715,6 +15715,57 @@
      "canal": "lista fechada (WhatsApp de clientes, Instagram melhores amigos)"
     }
    }
+  },
+  {
+   "id": "dono-2026-12-07-moinhos-semana",
+   "data": "2026-12-07",
+   "criada_em": "2026-12-07T23:05:00Z",
+   "texto": "Pô, então, eu tô vendo que a gente tá com essa semana bem vazia, né? Na Recanto dos Moinhos. Preciso criar uma estratégia para que possamos vender todas as suítes, ao menos as suítes Moinhos, tá? Vamos tentar fazer com que todas as suítes Moinhos sejam vendidas de hoje até o próximo domingo. Acredito que colocamos aí na base do mercado pelo menos a R$350, um valor mínimo para dia de semana, e R$700, R$600 para final de semana. A diária de sábado e domingo, sexta e sábado, quero dizer, para conseguirmos vender todas as suítes rapidamente. Quando digo todas, digo as Moinhos, da Recanto dos Moinhos.",
+   "contexto": "Pedido do dono em 07/12 ~20:00 BRT. Leitura (como nas ordens de 14/10 e 26/10: 'valor mínimo de diária' = o que o hóspede mais descontado paga, hoje o Genius 1): Moinhos a R$ 350 no Genius 1 de domingo a quinta (07, 08, 09, 10 e 13/12) e R$ 600 em sexta e sábado (11-12/12; o dono disse 'R$700, R$600': fica o menor, pelo objetivo de vender rápido; sábado a R$ 700 se o dono preferir). Enviado = Genius 1 ÷ fator de vitrine (0,461 semana, 0,478 fds): R$ 762 (−35% da base) e R$ 1.255 (+7%). Preço fixo (piso = teto) para não subir pela escada enquanto vende; o motor não mexe nestas noites. Acima do limite de segurança (70% do mínimo de referência = R$ 560 enviados) e do padrão de qualidade de fim de semana (R$ 1.000 enviados). Substitui, só na Moinhos, o gatilho de 08/12 do plano dos 10 dias (Moinhos ao p35 em 11-12/12) e a decisão 13 do 'Aplique tudo' nestas noites.",
+   "quartos": [
+    "Q7"
+   ],
+   "de": "2026-12-07",
+   "ate": "2026-12-13",
+   "noites": [
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13"
+   ],
+   "tipo": "preco_por_data",
+   "libera": [
+    "data",
+    "fixo",
+    "abaixo_piso"
+   ],
+   "precos_enviados": {
+    "2026-12-07": {
+     "Q7": 762
+    },
+    "2026-12-08": {
+     "Q7": 762
+    },
+    "2026-12-09": {
+     "Q7": 762
+    },
+    "2026-12-10": {
+     "Q7": 762
+    },
+    "2026-12-11": {
+     "Q7": 1255
+    },
+    "2026-12-12": {
+     "Q7": 1255
+    },
+    "2026-12-13": {
+     "Q7": 762
+    }
+   },
+   "nota": "Genius 1 R$ 350 (público sem Genius ~R$ 480) de domingo a quinta; Genius 1 R$ 600 (público ~R$ 790) em sexta e sábado. Panorâmicas, Afrodite e Villa fora da ordem (o dono falou só da Moinhos)."
   }
  ]
 }

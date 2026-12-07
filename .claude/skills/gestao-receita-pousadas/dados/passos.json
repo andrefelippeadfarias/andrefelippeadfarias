@@ -29099,6 +29099,45 @@
    "total": 6,
    "gravado_em": "2026-12-06T18:37:38+00:00",
    "chegou_ao_canal": false
+  },
+  {
+   "quarto": "Double",
+   "noite": "2027-01-19",
+   "de": 1702.0,
+   "para": 1788,
+   "direcao": "sobe",
+   "status": "ritmo",
+   "vendidas": 1,
+   "base": "quarto",
+   "total": 6,
+   "gravado_em": "2026-12-07T00:02:10+00:00",
+   "chegou_ao_canal": false
+  },
+  {
+   "quarto": "Double",
+   "noite": "2027-01-20",
+   "de": 1658.0,
+   "para": 1741,
+   "direcao": "sobe",
+   "status": "frente",
+   "vendidas": 2,
+   "base": "quarto",
+   "total": 6,
+   "gravado_em": "2026-12-07T00:02:10+00:00",
+   "chegou_ao_canal": false
+  },
+  {
+   "quarto": "Double",
+   "noite": "2027-01-21",
+   "de": 1658.0,
+   "para": 1741,
+   "direcao": "sobe",
+   "status": "frente",
+   "vendidas": 2,
+   "base": "quarto",
+   "total": 6,
+   "gravado_em": "2026-12-07T00:02:10+00:00",
+   "chegou_ao_canal": false
   }
  ]
 }

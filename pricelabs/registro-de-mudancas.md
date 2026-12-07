@@ -7655,6 +7655,22 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
   - King Spa 7 10/12: noite do "Aplique tudo".
   - Gatilho das Panorâmicas em 07/12: não dispara (Recanto 8/16, 50%).
 
+## 06/12/2026 19:53 (gravação às 21:01 BRT) — rotina leve: Panorâmica I vende 19-21/01
+- **Beds24 desde 16:50 BRT:**
+  - **Nova:** Panorâmica I 19-21/01 (Booking, 3 noites).
+  - **Canceladas:** uma direta da Panorâmica I de hoje (o overbooking cai para 7 para 6) e uma direta da Moinhos 08/12 criada e cancelada na mesma janela (saldo 0).
+- **Logs:** só as nossas gravações. **Recálculo:** Panorâmica I ok (19:54).
+- **Plano** (`--noites Double=2027-01-19..2027-01-21`): 4 itens. Validado: 0 erro. **Gravado e conferido na resposta** (a sessão reiniciou entre as 2 chamadas; a da Afrodite foi refeita):
+
+| Quarto | Noites | Antes → depois | Motivo |
+|---|---|---|---|
+| Panorâmica I | ter 19/01 | R$ 1.702 → R$ 1.791 | escada: 1/6 |
+| Panorâmica I | 20-21/01 | R$ 1.658 → R$ 1.746 | escada: 2/6 |
+| Afrodite | 21/01 | R$ 2.020 → R$ 2.100 | 20% acima da mais cara do Recanto |
+
+- **Overbooking:** Panorâmica I hoje (7 para 6), King Spa 2 07/12 (3 para 2), King Spa 7 12/12 (8 para 7).
+- **Ledger:** `pace.py registrar` (3 passos). **Envio:** no envio diário.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

@@ -22,7 +22,7 @@
    "pousada": "Recanto",
    "unidades": 7,
    "min": 1085,
-   "base": 1173,
+   "base": 954,
    "max": 5000,
    "min_referencia": 800,
    "banheira": true,
@@ -34,7 +34,8 @@
    "regra_f": true,
    "demanda": "media",
    "fator_vitrine_fds": 0.61,
-   "demanda_nota": "média em 14/10: 15d 35% (70% da meta), 30d 22% (63%)"
+   "demanda_nota": "média em 14/10: 15d 35% (70% da meta), 30d 22% (63%)",
+   "base_antes_2026_12_08": 1173
   },
   {
    "curto": "Double",
@@ -43,7 +44,7 @@
    "pousada": "Recanto",
    "unidades": 6,
    "min": 1085,
-   "base": 1480,
+   "base": 1034,
    "max": 5000,
    "min_referencia": 900,
    "banheira": true,
@@ -55,7 +56,8 @@
    "regra_f": true,
    "demanda": "alta",
    "fator_vitrine_fds": 0.61,
-   "demanda_nota": "alta confirmada em 14/10: 7d 81%, 15d 56%, 30d 47%"
+   "demanda_nota": "alta confirmada em 14/10: 7d 81%, 15d 56%, 30d 47%",
+   "base_antes_2026_12_08": 1480
   },
   {
    "curto": "Afrodite",
@@ -64,7 +66,7 @@
    "pousada": "Recanto",
    "unidades": 1,
    "min": 1500,
-   "base": 2000,
+   "base": 1680,
    "max": 10000,
    "min_referencia": 1500,
    "banheira": true,
@@ -83,7 +85,8 @@
    ],
    "premio_minimo": 0.05,
    "premio_minimo_semana": 0.2,
-   "ordem_nota": "Dono 27/10 ('Pode ser', reposicionamento da Afrodite): de domingo a quinta fora de feriado pelo menos 20% acima da mais cara das outras três (premio_minimo_semana); sexta, sábado e feriado pelo menos 5% (premio_minimo); sexta e sábado fora de feriado na faixa alta do mercado, R$ 1.600 a R$ 1.800 na vitrine (parametros.afrodite_fds_publico). Antes, dono 22/10: 'A Suíte Afrodite tem que ser a mais cara, com valor mais alto da Recanto, pois ela é considerada super luxo.' Toda noite pelo menos 5% acima da mais cara das outras três suítes do Recanto (ordem_recanto.py). A Regra C (−30% a até 13 dias, piso R$ 1.500) só vale se a Afrodite continuar acima das outras."
+   "ordem_nota": "Dono 27/10 ('Pode ser', reposicionamento da Afrodite): de domingo a quinta fora de feriado pelo menos 20% acima da mais cara das outras três (premio_minimo_semana); sexta, sábado e feriado pelo menos 5% (premio_minimo); sexta e sábado fora de feriado na faixa alta do mercado, R$ 1.600 a R$ 1.800 na vitrine (parametros.afrodite_fds_publico). Antes, dono 22/10: 'A Suíte Afrodite tem que ser a mais cara, com valor mais alto da Recanto, pois ela é considerada super luxo.' Toda noite pelo menos 5% acima da mais cara das outras três suítes do Recanto (ordem_recanto.py). A Regra C (−30% a até 13 dias, piso R$ 1.500) só vale se a Afrodite continuar acima das outras.",
+   "base_antes_2026_12_08": 2000
   },
   {
    "curto": "Q2",
@@ -92,7 +95,7 @@
    "pousada": "Recanto",
    "unidades": 2,
    "min": 1085,
-   "base": 1590,
+   "base": 940,
    "max": 5000,
    "min_referencia": 850,
    "banheira": true,
@@ -111,7 +114,8 @@
    "ordem_nota": "Dono 21/10: 'Os valores da Suíte Panorâmica II devem sempre estar entre a Moinhos e a Panorâmica I' (Q2 entre Q7 e Double, noite a noite; scripts/ordem_recanto.py). Substitui a regra antiga de 'sem desconto' (19/10), criada quando se achava que o hóspede pagava 34% do enviado; em 21/10 achou-se que era uma tarifa fixa 50067466 na Booking; em 03/11 viu-se que foram só 2 reservas de 21/10 e que a Q2 flutua. fator_real volta a 0,42 como o resto do Recanto, para o piso de feriado da Q2 não passar o da Double.",
    "base_antes_2210": 1870,
    "base_nota": "Dono 22/10 ('Pode fazer'): base de R$ 1.870 para R$ 1.590 (1º passo); 2º passo em 29/10 para R$ 1.352 (limite de 15% por semana).",
-   "motor_nota": "Dono 03/11: 'ela deve flutuar como o planejado'. Volta ao motor de pace como os outros quartos. A 'tarifa fixa' 50067466 apareceu só em 2 reservas de 21/10 (20-22/11, R$ 412,50 e R$ 495); as demais reservas da Booking da Q2 (tarifas 60962482 e 50068135) vêm com o preço do dia (R$ 321 a R$ 1.610 por noite)."
+   "motor_nota": "Dono 03/11: 'ela deve flutuar como o planejado'. Volta ao motor de pace como os outros quartos. A 'tarifa fixa' 50067466 apareceu só em 2 reservas de 21/10 (20-22/11, R$ 412,50 e R$ 495); as demais reservas da Booking da Q2 (tarifas 60962482 e 50068135) vêm com o preço do dia (R$ 321 a R$ 1.610 por noite).",
+   "base_antes_2026_12_08": 1590
   },
   {
    "curto": "VK7",
@@ -120,7 +124,7 @@
    "pousada": "Villa",
    "unidades": 7,
    "min": 839,
-   "base": 1480,
+   "base": 945,
    "max": 5000,
    "min_referencia": 1000,
    "banheira": true,
@@ -133,7 +137,8 @@
    "demanda": "alta",
    "fator_vitrine_fds": 0.66,
    "demanda_desde": "2026-10-14",
-   "demanda_nota": "candidata em 13/10 (rotina leve), confirmada na rotina completa de 14/10: 7d 88%, 15d 56%, 30d 47%"
+   "demanda_nota": "candidata em 13/10 (rotina leve), confirmada na rotina completa de 14/10: 7d 88%, 15d 56%, 30d 47%",
+   "base_antes_2026_12_08": 1480
   },
   {
    "curto": "Balcony",
@@ -142,7 +147,7 @@
    "pousada": "Villa",
    "unidades": 6,
    "min": 690,
-   "base": 1270,
+   "base": 582,
    "max": 5000,
    "min_referencia": 900,
    "banheira": false,
@@ -154,7 +159,8 @@
    "regra_f": false,
    "demanda": "baixa",
    "fator_vitrine_fds": 0.66,
-   "demanda_nota": "baixa em 14/10: 15d 24% (48% da meta)"
+   "demanda_nota": "baixa em 14/10: 15d 24% (48% da meta)",
+   "base_antes_2026_12_08": 1270
   },
   {
    "curto": "VK2",
@@ -163,7 +169,7 @@
    "pousada": "Villa",
    "unidades": 2,
    "min": 839,
-   "base": 1270,
+   "base": 901,
    "max": 5000,
    "min_referencia": 900,
    "banheira": true,
@@ -175,7 +181,8 @@
    "regra_f": true,
    "demanda": "alta",
    "fator_vitrine_fds": 0.66,
-   "demanda_nota": "15/10: alta confirmada na segunda rotina completa seguida (15d 70%, 30d 50%; 14/10 15d 70%, 30d 50%)."
+   "demanda_nota": "15/10: alta confirmada na segunda rotina completa seguida (15d 70%, 30d 50%; 14/10 15d 70%, 30d 50%).",
+   "base_antes_2026_12_08": 1270
   }
  ],
  "referencia_semanal": {
@@ -777,5 +784,6 @@
   "pedido": "revisão semanal de segunda",
   "Recanto": "livro de outubro R$ 144 mil (rental_revenue + reservas sem valor pelo total_cost, noites por no_of_days) no dia 19; ritmo 70%: realista R$ 99 mil, meta do dono R$ 154 mil -> padrão; ocupação na meta só em 30d",
   "Villa": "livro de outubro R$ 113 mil; ritmo 70%: realista R$ 92 mil, meta do dono R$ 105 mil -> preco pela receita, mas a trava de lotação segura em padrão (ocupação fora da meta em 7, 15 e 30 dias)"
- }
+ },
+ "nota_base_2026_12_08": "Dono mudou a base dos 7 quartos pela tela em 08/12 entre 16:03 e 16:27 BRT (logs base_price, multicalendar). Antes: Q7 1173, Double 1480, Afrodite 2000, Q2 1590, VK7 1480, Balcony 1270, VK2 1270. Decisão dele sobre as regras por data (em % da base): 'Cair, mas proteger picos' (ordem dono-2026-12-08-nova-base)."
 }

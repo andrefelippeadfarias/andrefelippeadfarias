@@ -15843,6 +15843,24 @@
    },
    "como_aplicar": "Em cada rotina (leve e completa) até a noite: conte as vendidas do Recanto na noite pelo inventário do Beds24 (16 unidades); se o degrau da tabela mudou (venda sobe, cancelamento desce), troque precos_enviados e degrau_atual desta noite pelos valores do degrau e grave Q7, Double e Q2 (piso = teto, excecao 'dono', este ordem_id). Um degrau por noite por rotina. Afrodite (esgotada): se reabrir, vai a 15% acima da Panorâmica I do degrau, nunca abaixo do mínimo dela (R$ 1.500), com item desta ordem.",
    "nota": "Genius 1 (logado): Moinhos ~R$ 478, Panorâmica II ~R$ 612, Panorâmica I ~R$ 660 por noite (fator 0,478). Público sem login: R$ 607 / R$ 777 / R$ 838 + 13,3% de taxas."
+  },
+  {
+   "id": "dono-2026-12-08-nova-base",
+   "data": "2026-12-08",
+   "criada_em": "2026-12-08T19:45:00Z",
+   "texto": "Maravilha, eu refiz rapidamente todas as configurações lá do Labs. Então dá uma olhadinha em tudo, tá? [...] Resposta à pergunta sobre as regras por data que caíram com a nova base: \"Cair, mas proteger picos\" (deixo as noites comuns caírem junto com a base, só subindo de volta o que ficou abaixo dos seus pisos e do limite de segurança, e restauro em reais Natal, Réveillon, Carnaval, julho e feriados).",
+   "contexto": "Bases novas pela tela (08/12 16:03-16:27 BRT): Q7 1173→954, Double 1480→1034, Afrodite 2000→1680, Q2 1590→940, VK7 1480→945, Balcony 1270→582, VK2 1270→901. As regras por data são % da base e caíram junto (×0,46 a ×0,84). Aplicação: (1) noites comuns ficam no % de antes sobre a base nova, subindo só ao piso exigido da noite (mínimo do anúncio, 70% do mínimo de referência, pisos do dono de semana/fim de semana e padrão de qualidade), nunca acima do valor em reais de antes; (2) noites de feriado (quartos.json → feriados) e todo julho de 2027 voltam ao valor em reais de antes (piso, teto e preço); (3) noites das ordens do dono com preço em reais vigentes voltam ao preço da ordem.",
+   "quartos": [
+    "*"
+   ],
+   "de": "2026-12-08",
+   "ate": "2027-12-31",
+   "tipo": "regra",
+   "libera": [
+    "data",
+    "fixo"
+   ],
+   "protegidos": "feriados de quartos.json (início a fim) + 2027-07-01 a 2027-07-31 + ordens preco_por_data vigentes"
   }
  ]
 }

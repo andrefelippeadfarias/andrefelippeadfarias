@@ -7853,6 +7853,32 @@ Fatores: público 0,607 (medido na colagem: R$ 762 para R$ 1.255), taxas +13,3%,
 
 **Substitui nas noites 11-12/12:** Moinhos da ordem de 07/12 (R$ 1.255), gatilho de 08/12 das Panorâmicas e gatilho D1 de 10/12 (−10%) da ordem de 05/12 no Recanto. Domingo 13/12 fica como está (Moinhos R$ 762; Panorâmicas pela ordem de 05/12, decisão em 10/12).
 
+## 08/12/2026 ~16:30-19:30 BRT — nova base do dono pela tela; proteção das regras por data ("Cair, mas proteger picos")
+
+**O que o dono fez (logs `base_price`, multicalendar, 16:03-16:27 BRT):** Moinhos 1.173→954, Panorâmica I 1.480→1.034, Afrodite 2.000→1.680, Panorâmica II 1.590→940, King Spa 7 1.480→945, Balcony 1.270→582 (passou por 954 da ajuda de base), King Spa 2 1.270→901. Mínimos e máximos dos anúncios não mudaram (agora o mínimo fica acima da base na Moinhos, na Panorâmica II e na Balcony). Mensagem: "eu refiz rapidamente todas as configurações lá do Labs. Então dá uma olhadinha em tudo [...] Faça o planejamento [...] de 2 anos".
+
+**Efeito medido (19:29 UTC):** as 2.263 regras por data (até 31/12/2027) são % da base e caíram junto: ×0,81 Moinhos, ×0,70 Panorâmica I, ×0,84 Afrodite, ×0,59 Panorâmica II, ×0,64 King Spa 7, ×0,46 Balcony, ×0,71 King Spa 2. Ex.: Réveillon 31/12 King Spa 7 R$ 4.988 → R$ 3.185; Balcony R$ 4.483 → R$ 2.054; Natal 24/12 Panorâmica II R$ 3.116 → R$ 1.842. Cerca de 950 noites abaixo dos pisos do dono (R$ 500/850 no Genius 1, padrão de R$ 1.000) e a Balcony abaixo do limite de segurança (R$ 630). Nada tinha sido enviado aos canais (último envio 14:01 BRT).
+
+**Decisão do dono (pergunta com 3 opções):** "Cair, mas proteger picos". Ordem `dono-2026-12-08-nova-base`; `quartos.json` → `base` com os valores novos.
+
+**Plano (validador: 0 erro; 1.772 noites em 41 chamadas; gravação em andamento, conferida chamada a chamada; resultado na entrada seguinte):**
+
+| Quarto | Feriados/julho em reais | Ordens em reais | Subiu ao piso | Coerência do Recanto | Regra G |
+|---|---|---|---|---|---|
+| Moinhos | 79 | 6 | 260 | 0 | 0 |
+| Panorâmica I | 71 | 2 | 203 | 44 | 0 |
+| Panorâmica II | 79 | 2 | 256 | 44 | 0 |
+| Afrodite | 40 | 0 | 18 | 6 | 0 |
+| King Spa 7 | 49 | 0 | 56 | 0 | 0 |
+| King Spa 2 | 69 | 0 | 187 | 0 | 0 |
+| Balcony | 30 | 2 | 38 | 0 | 372 |
+
+- Feriados = `quartos.json` → `feriados` (Natal, Réveillon, aniversário de SP, Carnaval, Páscoa, Tiradentes, Corpus Christi, Namorados, 9 de Julho, 7 de Setembro, 12 de Outubro, Finados, 15 de Novembro, Natal e Réveillon 2027) e julho/2027 inteiro: piso, teto e preço voltam ao valor em reais de antes.
+- Noite comum: fica no % de antes sobre a base nova; sobe só ao piso exigido (semana R$ 1.085 Recanto / R$ 839 Villa; sexta e sábado R$ 1.778 / R$ 1.314, salvo noite que já estava abaixo por ordem, que volta ao valor de antes; Balcony R$ 690), nunca acima do valor em reais de antes. Noites que caem livres (acima do piso): Moinhos 44, Panorâmica I 34, Panorâmica II 8, Afrodite 206, King Spa 7 162, King Spa 2 97.
+- Ordens em reais: Moinhos R$ 762 (08-10 e 13/12) e R$ 1.000 (11-12/12); Panorâmicas R$ 1.380 e R$ 1.280 (11-12/12); Balcony R$ 1.689 (11/12) e R$ 927 (15/12).
+- Balcony pela Regra G (85,5-90% da suíte com banheira livre mais barata da Villa, com o piso dela como referência) em 372 noites.
+- **Fora da gravação:** King Spa 7, King Spa 2 e Balcony em 01-02/01 (fim de semana do Réveillon): o % inteiro da base nova não acerta o valor exato da ordem do Réveillon (R$ 4.988 / R$ 4.991); ficam para o `reveillon_250k.py` na rotina de 09/12 (pendência `reveillon-fds-villa-nova-base`).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

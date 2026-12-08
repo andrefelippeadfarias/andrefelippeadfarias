@@ -1907,6 +1907,13 @@
       "desde": "2026-12-08",
       "urgencia": 5,
       "texto": "Até a noite de 12/12, em toda rotina: contar as vendidas do Recanto (16) em 11/12 e 12/12 pelo inventário do Beds24 e aplicar o degrau da ordem dono-2026-12-08-recanto-fds-concorrentes (0-7: 1.000/1.280/1.380; 8-9: 1.080/1.380/1.490; 10-11: 1.160/1.485/1.600; 12+: 1.250/1.600/1.725 em Moinhos/Panorâmica II/Panorâmica I); atualizar precos_enviados e degrau_atual na ordem, validar e gravar. Afrodite reaberta: Panorâmica I do degrau +15%, mínimo R$ 1.500. Fechar em 13/12."
+    },
+    {
+      "id": "reveillon-fds-villa-nova-base",
+      "responsavel": "skill",
+      "desde": "2026-12-08",
+      "urgencia": 5,
+      "texto": "Rotina de 09/12 07:53: rodar o reveillon_250k.py plano com a base nova (quartos.json) e regravar King Spa 7, King Spa 2 e Balcony em 01-02/01 (ficaram fora da proteção de 08/12: o % inteiro da base nova não chega ao valor exato da ordem dono-2026-11-16-reveillon-250k, R$ 4.988 e R$ 4.991). Hoje estão a R$ 3.185 (King Spa 7), R$ 3.541 (King Spa 2) e R$ 2.054 (Balcony)."
     }
   ],
   "versao": "2026-11-12T13"

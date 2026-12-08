@@ -7760,6 +7760,27 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 - **Sem gravação:** 07-10/12 estão no "Aplique tudo"; sem chamada ao PriceLabs (plano de redução de chamadas).
 - **Overbooking:** King Spa 2 hoje (3 para 2), King Spa 7 12/12 (8 para 7).
 
+## 08/12/2026 ~00:30 BRT — Pedido do dono: previsão de faturamento de dezembro (só análise)
+- **Pedido (literal):** "Dá uma olhadinha e me passa qual é a previsão de faturamento para esse mês agora. Indicado hotel e qual é o que já temos reservado e as projeções do que podemos conseguir fazer ainda com esse mês, caso consigamos bater pelo menos uma lotação de 50, 60, 70 e 80%."
+- **Fonte:** PriceLabs `get_pms_reservations` (estadias de 15/11 a 05/01, 666 registros, 374 ativos). Valor = `rental_revenue` (sem ele, `total_cost`), antes da comissão da Booking e sem extras, como em `metas_faturamento.json`. 7 cópias de reservas trocadas de quarto contadas uma vez. As noites de 08-31/12 batem com o Beds24 (Recanto 79, Villa 129).
+
+| | Recanto (496 noites no mês) | Villa (465) | Total |
+|---|---|---|---|
+| Realizado 01-07/12 | R$ 48.288 (64 noites) | R$ 31.307 (65) | R$ 79.595 |
+| Reservado 08-31/12 | R$ 62.673 (79) | R$ 95.412 (129) | R$ 158.085 |
+| **Garantido hoje** | **R$ 110.962** (29%, diária R$ 776) | **R$ 126.719** (42%, diária R$ 653) | **R$ 237.681** |
+| No ritmo das últimas 2 semanas | ~R$ 124 mil | ~R$ 141 mil | ~R$ 265 mil |
+| 50% no mês | R$ 191.673 (+105 noites) | R$ 153.203 (+38) | R$ 344.876 |
+| 60% | R$ 229.799 (+155) | R$ 185.190 (+85) | R$ 414.989 |
+| 70% | R$ 267.925 (+204) | R$ 217.177 (+132) | R$ 485.102 |
+| 80% | R$ 306.051 (+254 de 305 livres) | R$ 249.164 (+178 de 231) | R$ 555.215 |
+| Mínimo do dono (dez.) | R$ 350.000 | R$ 300.000 | R$ 650.000 |
+
+- **Projeção:** noites extras vendidas na proporção das livres por tipo de noite, cada uma na diária já praticada em dezembro naquele tipo (Recanto: semana R$ 727, fds R$ 738, Natal R$ 1.074, entre festas R$ 479, Réveillon R$ 1.154; Villa: R$ 480, R$ 626, R$ 944, R$ 951, R$ 1.318). Diária esperada das noites livres: Recanto R$ 769, Villa R$ 688.
+- **Ritmo:** de 24/11 a 07/12 entraram 35 noites do resto do mês no Recanto (25 canceladas) e 28 na Villa (15 canceladas).
+- **Pelo total pago pelo hóspede** (`total_cost`): garantido R$ 127.151 no Recanto e R$ 139.402 na Villa.
+- Nada gravado.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

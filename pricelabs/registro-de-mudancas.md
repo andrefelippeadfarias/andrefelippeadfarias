@@ -7916,6 +7916,7 @@ Fatores: público 0,607 (medido na colagem: R$ 762 para R$ 1.255), taxas +13,3%,
   - Grupo direto confirmado, lançado às 18:45 BRT no mesmo minuto: Panorâmica II ×2 e Panorâmica I ×3, 10→13/12. Conta como venda (ordem `dono-2026-12-04-reservas-validas`).
   - Booking: Moinhos 11→13/12, Balcony 11→13/12, King Spa 7 11→14/03/2027. Direta: King Spa 2 15→18/12.
   - Todas com R$ 0 na leitura do Beds24 (pendência `beds24-leitura-sem-valores`; os 9 alertas de "reserva sem valor" vêm daí). Lista abaixo do planejado: 0.
+- **Dono confirmou o grupo** (08/12, depois do relatório das 19:53): "O grupo é verdadeiro, pode manter". Segue contando como venda; nada muda no degrau.
 - **Overbooking:** King Spa 7 em 12/12 segue 8 para 7.
 - **Recanto 11 e 12/12: 10 de 16 vendidas** (Moinhos 2/7, Panorâmica I 5/6, Panorâmica II 2/2, Afrodite 1/1). Ordem `dono-2026-12-08-recanto-fds-concorrentes`: a tabela pede o degrau 2; um degrau por rotina, gravado o **degrau 1**: Moinhos R$ 1.088, Panorâmica II R$ 1.382, Panorâmica I R$ 1.499 enviados (piso = teto, estadia 2), antes R$ 1.002 / 1.288 / 1.386. Validador 0 erro; logs sem mudança manual; 3 chamadas conferidas.
 - **Passos de pace das outras noites vendidas** (Panorâmica I e II 10/12, Balcony 12/12, King Spa 2 15-17/12) ficam para a rotina das 07:53: recalcular agora gastaria a 3ª vaga de 24 h de cada quarto e a rotina completa ficaria sem recálculo (vagas reabrem 07:56-07:57 BRT). Panorâmica II 10/12 esgotou (proteção p90 na manhã, D2).

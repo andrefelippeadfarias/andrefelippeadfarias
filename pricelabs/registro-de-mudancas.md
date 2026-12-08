@@ -7894,6 +7894,12 @@ Fatores: público 0,607 (medido na colagem: R$ 762 para R$ 1.255), taxas +13,3%,
 
 **Envio aos canais:** os canais ainda mostram o envio das 14:01 BRT (preços de antes da base nova). Recomendo o Sync Now agora: leva o Recanto mais barato do fim de semana 11-12/12 (pedido de hoje) e as faixas novas. Exposição do Réveillon da Villa com o preço caído (01-02/01): pequena, porque a chegada de 31/12, 01/01 e 02/01 está fechada (só a estadia 30/12→03/01 da King Spa 2 pegaria as duas noites); a rotina das 07:53 regrava.
 
+## 08/12/2026 ~18:05 BRT — piso de sexta e sábado do Recanto onde ele tinha sumido (2027 e 2028)
+
+**Achado:** o piso de fim de semana do anúncio (grupo, 150% da base) caiu com a base nova: Moinhos R$ 1.431, Panorâmica I R$ 1.551, Panorâmica II R$ 1.410, abaixo do seu piso de sexta e sábado (R$ 850 no Genius 1 = R$ 1.778 enviados). Onde não havia regra por data com piso, a noite estava a esse valor: 66 sextas e sábados da Panorâmica I de março a dezembro de 2027 e todos os fins de semana de 2028 nas três suítes (42 de 43 abaixo de R$ 1.778 na Panorâmica I). A Villa não tem o problema (King Spa 7 R$ 1.418 e King Spa 2 R$ 1.352 no piso de fds do anúncio, acima de R$ 1.314).
+
+**Gravado (validador: 195 noites, 0 erro; 85 avisos de subida acima de 15%, esperados na volta ao piso; logs sem mudança manual depois da troca de base):** piso de R$ 1.778 e estadia de 2 noites em 109 noites da Panorâmica I (66 em 2027 + 43 de 01/01 a 27/05/2028), 43 da Moinhos e 43 da Panorâmica II (01/01 a 27/05/2028; 31/05/2028 é o limite do calendário do PriceLabs). Em % da base nova: +72% Panorâmica I, +87% Moinhos, +90% Panorâmica II. 4 chamadas conferidas, sem diferença. Os feriados de 2028 (Carnaval, Páscoa, Tiradentes, 1º de Maio) ficam com este piso até entrarem em `quartos.json` com o piso de feriado, depois do plano de 24 meses revisado.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

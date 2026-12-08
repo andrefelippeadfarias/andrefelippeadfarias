@@ -7884,6 +7884,16 @@ Fatores: público 0,607 (medido na colagem: R$ 762 para R$ 1.255), taxas +13,3%,
 - Moinhos vendidas (de 7): 08/12 2, 09/12 1, 10/12 0, 11-12/12 1, 13/12 1. Noites da Moinhos sob ordem do dono (preço fixo): o cancelamento não muda preço.
 - Sem chamada nova ao PriceLabs nesta rotina: a gravação da proteção da nova base segue (10 de 41 chamadas conferidas até 16:55 BRT, sem diferença).
 
+## 08/12/2026 ~17:00-18:00 BRT — proteção da nova base concluída; Balcony em faixa flutuante (Regra G)
+
+**Proteção ("Cair, mas proteger picos"):** 1.772 noites gravadas e conferidas chamada a chamada, sem diferença: 1.517 pelo workflow (41 chamadas) e 255 da King Spa 2 em 5 chamadas, gravadas depois da autorização do dono ("Pode gravar a King Spa 2"; a primeira tentativa tinha sido recusada na tela e parei para perguntar). Recálculo para conferir: Moinhos, Panorâmicas I e II às 15:45 BRT; King Spa 7, King Spa 2 e Balcony às 17:36 BRT (cota: 2 de 3 nas 24 h em todos, Afrodite 1 de 3).
+
+**Balcony (ordem `dono-2026-12-08-balcony-flutua`: "A balcony é para você ajustar e depois deixar ela flutuar sozinha quando atender os critérios"):** 248 noites de 09/12/2026 a 28/12/2027 (235 de domingo a quinta e 13 sextas/sábados comuns) saíram do preço fixo e foram para uma faixa: piso 85,5% e teto 90% da King Spa livre mais barata da noite. Enviado: piso R$ 718 a R$ 1.272 e teto R$ 755 a R$ 1.338 (em % da base nova R$ 582: +24%/+29% em 202 noites, maior nas noites em que a King Spa está mais cara). Validador: 0 erro contra o calendário recalculado das 17:36. 5 chamadas (até 17:58 BRT), conferidas: as 248 noites com o piso e o teto enviados e a estadia mínima mantida.
+- Ficam fixos (90% da King Spa, Regra G): D0, feriados (a King Spa também está fixa no valor de feriado, R$ 2.580; Balcony R$ 2.308) e o fim de semana do Réveillon (01-02/01, pendência `reveillon-fds-villa-nova-base`, rotina de 09/12). Noites de ordens com preço em reais seguem as ordens.
+- O motor ainda grava a Balcony com piso = teto na Regra G: até ele mudar, a rotina troca esse item pela faixa antes de gravar (pendência `balcony-flutua-motor`; regra em `regras.md`, linha de 08/12 ~17:30).
+
+**Envio aos canais:** os canais ainda mostram o envio das 14:01 BRT (preços de antes da base nova). Recomendo o Sync Now agora: leva o Recanto mais barato do fim de semana 11-12/12 (pedido de hoje) e as faixas novas. Exposição do Réveillon da Villa com o preço caído (01-02/01): pequena, porque a chegada de 31/12, 01/01 e 02/01 está fechada (só a estadia 30/12→03/01 da King Spa 2 pegaria as duas noites); a rotina das 07:53 regrava.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

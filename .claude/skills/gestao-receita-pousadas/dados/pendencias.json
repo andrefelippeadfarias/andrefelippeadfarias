@@ -1914,6 +1914,13 @@
       "desde": "2026-12-08",
       "urgencia": 5,
       "texto": "Rotina de 09/12 07:53: rodar o reveillon_250k.py plano com a base nova (quartos.json) e regravar King Spa 7, King Spa 2 e Balcony em 01-02/01 (ficaram fora da proteção de 08/12: o % inteiro da base nova não chega ao valor exato da ordem dono-2026-11-16-reveillon-250k, R$ 4.988 e R$ 4.991). Hoje estão a R$ 3.185 (King Spa 7), R$ 3.541 (King Spa 2) e R$ 2.054 (Balcony)."
+    },
+    {
+      "id": "balcony-flutua-motor",
+      "responsavel": "skill",
+      "desde": "2026-12-08",
+      "urgencia": 5,
+      "texto": "Ordem dono-2026-12-08-balcony-flutua (\"A balcony é para você ajustar e depois deixar ela flutuar sozinha quando atender os critérios\"): em 08/12 a Balcony passou a faixa (piso 85,5% e teto 90% da King Spa livre mais barata) em 248 noites de 09/12/2026 a 28/12/2027. O motor (pace.py, ramo da Regra G) ainda grava a Balcony com piso = teto (it['min_price'] = it['max_price'] = novo_b). Até mudar o motor: em toda rotina que gravar a Balcony, trocar no plano o item da Regra G (fora de D0, feriado e ordem com preço em reais) por piso = % inteiro da base logo acima de 85,5% e teto = % inteiro logo abaixo de 90% da King Spa livre mais barata, nunca abaixo de R$ 690; validar antes de gravar. Depois: mudar o pace.py para escrever a faixa, com teste."
     }
   ],
   "versao": "2026-11-12T13"

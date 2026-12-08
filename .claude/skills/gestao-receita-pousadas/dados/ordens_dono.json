@@ -15861,6 +15861,22 @@
     "fixo"
    ],
    "protegidos": "feriados de quartos.json (início a fim) + 2027-07-01 a 2027-07-31 + ordens preco_por_data vigentes"
+  },
+  {
+   "id": "dono-2026-12-08-balcony-flutua",
+   "data": "2026-12-08",
+   "criada_em": "2026-12-08T20:45:00Z",
+   "texto": "A balcony é para você ajustar e depois deixar ela flutuar sozinha quando atender os critérios",
+   "contexto": "Dito durante a proteção da nova base, quando a Balcony tinha sido gravada com preço fixo (piso = teto) a 90% da suíte com banheira livre mais barata da Villa (Regra G) em 372 noites. Leitura: a Balcony não fica em preço fixo; a skill ajusta piso e teto para dentro da Regra G (piso 85,5%, nunca abaixo do mínimo do anúncio R$ 690; teto 90% da King Spa livre mais barata) e o PriceLabs flutua entre eles. Ordens do dono com preço em reais (11 e 15/12) e o Réveillon seguem as próprias ordens.",
+   "quartos": [
+    "Balcony"
+   ],
+   "de": "2026-12-08",
+   "ate": "2027-12-31",
+   "tipo": "regra",
+   "libera": [
+    "data"
+   ]
   }
  ]
 }

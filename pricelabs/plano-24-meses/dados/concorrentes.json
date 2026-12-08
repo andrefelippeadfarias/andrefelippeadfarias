@@ -1,0 +1,1359 @@
+{
+ "gerado_em": "2026-12-08 (BRT)",
+ "tarefa": "Concorrentes para o plano de 24 meses (somente leitura)",
+ "fonte": "Conector oficial da Booking (accommodations_search_headless, 50 resultados por consulta; accommodations_room_search em 3 hotéis), sem login (preço público, sem Genius), 2 adultos, 1 quarto, BRL, pt-br, user_country br.",
+ "metodo": {
+  "universo": "Busca por coordenadas do centro do Capivari (-22,7288; -45,5797), raio 3 km, nota mínima 9, café da manhã incluído. Para cada data: 1 busca sem faixa de preço, 2 a 5 buscas por faixa de preço por noite (a Booking mostra o quarto daquela faixa e relaxa o filtro quando faltam opções) e 1 busca com HOT_TUB_JACUZZI. União por hotel com o MENOR preço por noite visto (quarto mais barato com café). Excluídos: Recanto, Villa, itens fora de 3 km e notas abaixo de 9 (a busca com hidro relaxa o filtro de nota e por isso só entram dela hotéis com nota 9+ conhecida ou já presentes no universo).",
+  "hidro": "hidro_no_quarto_confirmado = hotéis do cadastro pricelabs/pesquisa-booking/concorrentes.json (77 hotéis com banheira de hidromassagem no quarto confirmada). O preço é o do quarto mais barato com café; a estimativa do quarto com hidro multiplica por r_hidro 1,252 (calibração de 19/11). classe_a = 12 hotéis de dados/concorrentes_hidro_vista.json (hidro + vista confirmadas).",
+  "nossos": "Recanto e Villa pela busca por nome (hotel_names) com café. Onde o Recanto não volta, refeita a estadia compatível com as regras dele (sábado fechado para chegada e saída; mínimo 2 no pico de julho).",
+  "percentil": "% dos concorrentes do conjunto com preço por noite abaixo do nosso.",
+  "cautelas": [
+   "O número de opções é um piso: cada consulta traz no máximo 50 e a união de 4 a 7 consultas por data ficou entre 42 e 95 hotéis; em feriados a busca relaxa os filtros (todas as faixas devolvem a mesma lista), sinal de que o conjunto 9+ disponível acabou.",
+   "Datas de 2027 estão a 2-13 meses: parte dos hotéis ainda não carregou tarifa de pico (sobretudo Réveillon 2027/28) e o preço tende a subir.",
+   "Preço da vitrine sem login; o hóspede logado Genius vê menos. A comparação é justa entre nós e eles porque é a mesma vitrine.",
+   "A base dos 7 quartos mudou hoje entre 16:03 e 16:27; se a Booking ainda não recebeu o envio novo, o preço do Recanto e da Villa pode estar defasado."
+  ]
+ },
+ "colagem_dono_11_13_12_2026": {
+  "fonte": "pricelabs/pesquisa-booking/colagem-2026-12-08-fds-11-13.json (filtros: café + banheira de hidromassagem; sem login)",
+  "aviso_booking": "94% dos lugares indisponíveis com os filtros (83 encontradas)",
+  "todos_41_noite": {
+   "p25": 823,
+   "mediana": 1049,
+   "p75": 1198,
+   "min": 500,
+   "max": 1860
+  },
+  "nota9_ate3km_25_noite": {
+   "p25": 978,
+   "mediana": 1086,
+   "p75": 1475,
+   "min": 644,
+   "max": 1860
+  },
+  "nota9_ate3km_quarto_hidro_15_noite": {
+   "p25": 961,
+   "mediana": 1080,
+   "p75": 1318
+  },
+  "recanto": {
+   "noite": 863.5,
+   "percentil_9mais": 12.0,
+   "percentil_todos": 29.3,
+   "riscado_total": 2146,
+   "total": 1727,
+   "desconto_riscado": 0.195,
+   "unidades_ao_preco": 7
+  }
+ },
+ "datas_2027": [
+  {
+   "id": "abr13",
+   "rotulo": "Dia de semana de baixa (ter 13/04/2027, 1 noite)",
+   "checkin": "2027-04-13",
+   "checkout": "2027-04-14",
+   "noites": 1,
+   "opcoes_disponiveis_9mais_ate3km_com_cafe": 86,
+   "preco_noite_9mais_ate3km": {
+    "n": 86,
+    "p25": 366.84,
+    "mediana": 463.41,
+    "p75": 863.4,
+    "min": 153.09,
+    "max": 12824.99
+   },
+   "preco_noite_9mais_ate3km_so_pousadas_hoteis": {
+    "n": 81,
+    "p25": 366.79,
+    "mediana": 463.13,
+    "p75": 888.0,
+    "min": 153.09,
+    "max": 12824.99
+   },
+   "hidro_no_quarto_confirmado_menor_quarto_com_cafe": {
+    "n": 34,
+    "p25": 376.57,
+    "mediana": 519.56,
+    "p75": 965.24,
+    "min": 183.6,
+    "max": 1520.0
+   },
+   "hidro_estimativa_do_quarto_com_hidro_x1252": {
+    "n": 34,
+    "p25": 471.47,
+    "mediana": 650.48,
+    "p75": 1208.48,
+    "min": 229.87,
+    "max": 1903.04
+   },
+   "classe_a_hidro_e_vista": {
+    "n": 6,
+    "p25": 513.26,
+    "mediana": 979.89,
+    "p75": 1254.57,
+    "min": 368.0,
+    "max": 1520.0
+   },
+   "multiplicador_vs_fds_comum_mar": 0.71,
+   "multiplicador_hidro_vs_fds_comum_mar": 0.67,
+   "multiplicador_vs_semana_baixa_abr": 1.0,
+   "recanto": {
+    "apareceu_na_busca": true,
+    "noite": 486.84,
+    "percentil_9mais": 53.5,
+    "percentil_hidro_conf": 47.1,
+    "noite_sem_filtro_cafe": 461.21
+   },
+   "villa": {
+    "noite": 463.4,
+    "percentil_9mais": 50.0,
+    "percentil_hidro_conf": 44.1,
+    "nota_booking": 8.3,
+    "obs": "Villa tem nota 8,3 (241 avaliações, 3 estrelas, 2,6 km) e não entra no filtro 9+; posição calculada contra o conjunto 9+ só como referência"
+   },
+   "nossos_obs": "busca hotel_names sem filtro de refeição; Villa nota 8.3 (241 aval., 3 estrelas, 2,6 km); Recanto sem nota no conector",
+   "top10_mais_caros": [
+    [
+     "Pousada Pinheiro Real",
+     12824.99,
+     9.1
+    ],
+    [
+     "Guest House Família",
+     2700.0,
+     9.7
+    ],
+    [
+     "Ort Hotel",
+     2047.1,
+     9.5
+    ],
+    [
+     "Hotel Boutique QUEBRA-NOZ",
+     1944.0,
+     9
+    ],
+    [
+     "Villa Amistà Pousada Boutique",
+     1554.95,
+     9.6
+    ],
+    [
+     "L.A.H. Hostellerie",
+     1520.0,
+     9.8
+    ],
+    [
+     "Chateau La Villette",
+     1459.54,
+     9.5
+    ],
+    [
+     "Pousada Murano",
+     1335.29,
+     9.7
+    ],
+    [
+     "Hotel Le Renard - Campos do Jordao",
+     1331.0,
+     9.3
+    ],
+    [
+     "Alma Hotel",
+     1317.18,
+     9
+    ]
+   ],
+   "consultas": [
+    "abr13__cafe_451_600.json",
+    "abr13__cafe_451_750.json",
+    "abr13__cafe_601_750.json",
+    "abr13__cafe_751_1100.json",
+    "abr13__cafe_hidro.json",
+    "abr13__cafe_max450.json",
+    "abr13__cafe_min1101.json",
+    "abr13__cafe_min451.json",
+    "abr13__cafe_min751.json"
+   ]
+  },
+  {
+   "id": "mar05",
+   "rotulo": "Fim de semana comum (sex 05 a dom 07/03/2027, 2 noites)",
+   "checkin": "2027-03-05",
+   "checkout": "2027-03-07",
+   "noites": 2,
+   "opcoes_disponiveis_9mais_ate3km_com_cafe": 95,
+   "preco_noite_9mais_ate3km": {
+    "n": 95,
+    "p25": 498.4,
+    "mediana": 650.0,
+    "p75": 1003.42,
+    "min": 295.0,
+    "max": 12824.99
+   },
+   "preco_noite_9mais_ate3km_so_pousadas_hoteis": {
+    "n": 90,
+    "p25": 505.91,
+    "mediana": 663.58,
+    "p75": 1003.91,
+    "min": 295.0,
+    "max": 12824.99
+   },
+   "hidro_no_quarto_confirmado_menor_quarto_com_cafe": {
+    "n": 37,
+    "p25": 578.55,
+    "mediana": 780.0,
+    "p75": 1189.48,
+    "min": 308.0,
+    "max": 1855.0
+   },
+   "hidro_estimativa_do_quarto_com_hidro_x1252": {
+    "n": 37,
+    "p25": 724.34,
+    "mediana": 976.56,
+    "p75": 1489.23,
+    "min": 385.62,
+    "max": 2322.46
+   },
+   "classe_a_hidro_e_vista": {
+    "n": 6,
+    "p25": 738.5,
+    "mediana": 1045.06,
+    "p75": 1509.33,
+    "min": 628.0,
+    "max": 1855.0
+   },
+   "multiplicador_vs_fds_comum_mar": 1.0,
+   "multiplicador_hidro_vs_fds_comum_mar": 1.0,
+   "multiplicador_vs_semana_baixa_abr": 1.4,
+   "recanto": {
+    "apareceu_na_busca": true,
+    "noite": 750.85,
+    "percentil_9mais": 62.1,
+    "percentil_hidro_conf": 48.6
+   },
+   "villa": {
+    "noite": 615.99,
+    "percentil_9mais": 42.1,
+    "percentil_hidro_conf": 29.7,
+    "nota_booking": 8.3,
+    "obs": "Villa tem nota 8,3 (241 avaliações, 3 estrelas, 2,6 km) e não entra no filtro 9+; posição calculada contra o conjunto 9+ só como referência"
+   },
+   "nossos_obs": "hotel_names com café",
+   "top10_mais_caros": [
+    [
+     "Pousada Pinheiro Real",
+     12824.99,
+     9.1
+    ],
+    [
+     "Guest House Família",
+     5400.0,
+     9.7
+    ],
+    [
+     "Ort Hotel",
+     2707.1,
+     9.5
+    ],
+    [
+     "06- Chale com piscina privativa Monte Lo",
+     2700.0,
+     9.7
+    ],
+    [
+     "Hotel Boutique QUEBRA-NOZ",
+     2268.0,
+     9
+    ],
+    [
+     "Villa Amistà Pousada Boutique",
+     1932.7,
+     9.6
+    ],
+    [
+     "Hotel Vila Inglesa",
+     1894.11,
+     9.5
+    ],
+    [
+     "L.A.H. Hostellerie",
+     1855.0,
+     9.8
+    ],
+    [
+     "Pousada D'Biagy Premium",
+     1715.35,
+     9.2
+    ],
+    [
+     "Secreto Boutique Hotel",
+     1615.95,
+     9.2
+    ]
+   ],
+   "consultas": [
+    "mar05__cafe_601_1000.json",
+    "mar05__cafe_hidro.json",
+    "mar05__cafe_livre.json",
+    "mar05__cafe_max600.json",
+    "mar05__cafe_min1001.json"
+   ]
+  },
+  {
+   "id": "carnaval",
+   "rotulo": "Carnaval (sáb 06 a seg 08/02/2027, 2 noites)",
+   "checkin": "2027-02-06",
+   "checkout": "2027-02-08",
+   "noites": 2,
+   "opcoes_disponiveis_9mais_ate3km_com_cafe": 52,
+   "preco_noite_9mais_ate3km": {
+    "n": 52,
+    "p25": 787.57,
+    "mediana": 1063.68,
+    "p75": 1397.58,
+    "min": 420.0,
+    "max": 12824.99
+   },
+   "preco_noite_9mais_ate3km_so_pousadas_hoteis": {
+    "n": 45,
+    "p25": 792.0,
+    "mediana": 1054.92,
+    "p75": 1336.34,
+    "min": 429.4,
+    "max": 12824.99
+   },
+   "hidro_no_quarto_confirmado_menor_quarto_com_cafe": {
+    "n": 17,
+    "p25": 869.4,
+    "mediana": 1113.75,
+    "p75": 1412.05,
+    "min": 698.06,
+    "max": 2010.64
+   },
+   "hidro_estimativa_do_quarto_com_hidro_x1252": {
+    "n": 17,
+    "p25": 1088.49,
+    "mediana": 1394.41,
+    "p75": 1767.89,
+    "min": 873.97,
+    "max": 2517.32
+   },
+   "classe_a_hidro_e_vista": {
+    "n": 3,
+    "p25": 792.0,
+    "mediana": 1450.0,
+    "p75": 1690.0,
+    "min": 792.0,
+    "max": 1690.0
+   },
+   "multiplicador_vs_fds_comum_mar": 1.64,
+   "multiplicador_hidro_vs_fds_comum_mar": 1.43,
+   "multiplicador_vs_semana_baixa_abr": 2.3,
+   "recanto": {
+    "apareceu_na_busca": false,
+    "noite": null,
+    "percentil_9mais": null,
+    "percentil_hidro_conf": null,
+    "estadia_alternativa": {
+     "checkin": "2027-02-05",
+     "checkout": "2027-02-08",
+     "noites": 3,
+     "total": 2174.45,
+     "noite": 724.82,
+     "obs": "sex-seg 3 noites (sábado fechado para chegada/saída no Recanto)",
+     "percentil_9mais": 19.2,
+     "percentil_hidro_conf": 11.8
+    }
+   },
+   "villa": {
+    "noite": 1252.14,
+    "percentil_9mais": 65.4,
+    "percentil_hidro_conf": 64.7,
+    "nota_booking": 8.3,
+    "obs": "Villa tem nota 8,3 (241 avaliações, 3 estrelas, 2,6 km) e não entra no filtro 9+; posição calculada contra o conjunto 9+ só como referência"
+   },
+   "nossos_obs": "hotel_names com café: Recanto não retornou (indisponível para sáb-seg 2 noites; provável estadia mínima/regra de chegada)",
+   "top10_mais_caros": [
+    [
+     "Pousada Pinheiro Real",
+     12824.99,
+     9.1
+    ],
+    [
+     "Guest House Família",
+     5400.0,
+     9.7
+    ],
+    [
+     "Hotel Boutique QUEBRA-NOZ",
+     3240.0,
+     9
+    ],
+    [
+     "06- Chale com piscina privativa Monte Lo",
+     2700.0,
+     9.7
+    ],
+    [
+     "Villa Amistà Pousada Boutique",
+     2321.75,
+     9.6
+    ],
+    [
+     "Champet Boutique Hotel",
+     2010.64,
+     null
+    ],
+    [
+     "Pousada Vilage Inn Campos do Jordão",
+     1754.5,
+     9.3
+    ],
+    [
+     "L.A.H. Hostellerie",
+     1690.0,
+     9.8
+    ],
+    [
+     "Ti Voglio Bene",
+     1562.4,
+     9.2
+    ],
+    [
+     "Pousada Dreams",
+     1550.0,
+     null
+    ]
+   ],
+   "consultas": [
+    "carnaval__cafe_901_1400.json",
+    "carnaval__cafe_hidro.json",
+    "carnaval__cafe_livre.json",
+    "carnaval__cafe_max900.json",
+    "carnaval__cafe_min1401.json"
+   ]
+  },
+  {
+   "id": "corpus",
+   "rotulo": "Corpus Christi (qui 27 a sáb 29/05/2027, 2 noites)",
+   "checkin": "2027-05-27",
+   "checkout": "2027-05-29",
+   "noites": 2,
+   "opcoes_disponiveis_9mais_ate3km_com_cafe": 44,
+   "preco_noite_9mais_ate3km": {
+    "n": 44,
+    "p25": 967.12,
+    "mediana": 1221.0,
+    "p75": 1890.5,
+    "min": 310.0,
+    "max": 19574.99
+   },
+   "preco_noite_9mais_ate3km_so_pousadas_hoteis": {
+    "n": 32,
+    "p25": 977.67,
+    "mediana": 1279.95,
+    "p75": 1793.53,
+    "min": 310.0,
+    "max": 19574.99
+   },
+   "hidro_no_quarto_confirmado_menor_quarto_com_cafe": {
+    "n": 12,
+    "p25": 1164.38,
+    "mediana": 1404.79,
+    "p75": 1651.56,
+    "min": 632.5,
+    "max": 1954.22
+   },
+   "hidro_estimativa_do_quarto_com_hidro_x1252": {
+    "n": 12,
+    "p25": 1457.8,
+    "mediana": 1758.79,
+    "p75": 2067.75,
+    "min": 791.89,
+    "max": 2446.68
+   },
+   "classe_a_hidro_e_vista": {
+    "n": 4,
+    "p25": 926.49,
+    "mediana": 1481.74,
+    "p75": 1954.25,
+    "min": 632.5,
+    "max": 2000.0
+   },
+   "multiplicador_vs_fds_comum_mar": 1.88,
+   "multiplicador_hidro_vs_fds_comum_mar": 1.8,
+   "multiplicador_vs_semana_baixa_abr": 2.63,
+   "recanto": {
+    "apareceu_na_busca": false,
+    "noite": null,
+    "percentil_9mais": null,
+    "percentil_hidro_conf": null,
+    "estadia_alternativa": {
+     "checkin": "2027-05-27",
+     "checkout": "2027-05-30",
+     "noites": 3,
+     "total": 2827.4,
+     "noite": 942.47,
+     "obs": "qui-dom 3 noites (saída no sábado fechada)",
+     "percentil_9mais": 22.7,
+     "percentil_hidro_conf": 8.3
+    }
+   },
+   "villa": {
+    "noite": 1459.27,
+    "percentil_9mais": 59.1,
+    "percentil_hidro_conf": 50.0,
+    "nota_booking": 8.3,
+    "obs": "Villa tem nota 8,3 (241 avaliações, 3 estrelas, 2,6 km) e não entra no filtro 9+; posição calculada contra o conjunto 9+ só como referência"
+   },
+   "nossos_obs": "hotel_names com café: Recanto não retornou para qui-sáb 2 noites",
+   "top10_mais_caros": [
+    [
+     "Pousada do Sino - 2 min do Capivari",
+     19574.99,
+     null
+    ],
+    [
+     "Pousada Pinheiro Real",
+     12824.99,
+     9.1
+    ],
+    [
+     "Ort Hotel",
+     5178.8,
+     9.5
+    ],
+    [
+     "Casa e Vista privilegiadas no Alto do Ca",
+     4495.5,
+     10
+    ],
+    [
+     "Casa temporada Campos do Jordão",
+     2800.0,
+     9.9
+    ],
+    [
+     "BHaus Campos do Jordão Gaudi - Grand Lof",
+     2410.65,
+     9.7
+    ],
+    [
+     "La Brume Pousada",
+     2400.0,
+     null
+    ],
+    [
+     "Le Suisse Elegance Hotel",
+     2004.73,
+     9.1
+    ],
+    [
+     "Chalé Villa Nature",
+     2000.0,
+     9.4
+    ],
+    [
+     "Champet Boutique Hotel",
+     1954.22,
+     null
+    ]
+   ],
+   "consultas": [
+    "corpus__cafe_901_1400.json",
+    "corpus__cafe_hidro.json",
+    "corpus__cafe_livre.json",
+    "corpus__cafe_max900.json",
+    "corpus__cafe_min1401.json"
+   ]
+  },
+  {
+   "id": "julfds",
+   "rotulo": "Fim de semana de pico de julho (sex 16 a dom 18/07/2027, 2 noites; cobre o fds 17-18/07)",
+   "checkin": "2027-07-16",
+   "checkout": "2027-07-18",
+   "noites": 2,
+   "opcoes_disponiveis_9mais_ate3km_com_cafe": 67,
+   "preco_noite_9mais_ate3km": {
+    "n": 67,
+    "p25": 805.0,
+    "mediana": 1208.28,
+    "p75": 1468.68,
+    "min": 198.0,
+    "max": 12824.99
+   },
+   "preco_noite_9mais_ate3km_so_pousadas_hoteis": {
+    "n": 60,
+    "p25": 963.17,
+    "mediana": 1240.48,
+    "p75": 1510.57,
+    "min": 615.86,
+    "max": 12824.99
+   },
+   "hidro_no_quarto_confirmado_menor_quarto_com_cafe": {
+    "n": 26,
+    "p25": 1233.2,
+    "mediana": 1383.15,
+    "p75": 1829.0,
+    "min": 698.06,
+    "max": 2636.98
+   },
+   "hidro_estimativa_do_quarto_com_hidro_x1252": {
+    "n": 26,
+    "p25": 1543.97,
+    "mediana": 1731.71,
+    "p75": 2289.91,
+    "min": 873.97,
+    "max": 3301.5
+   },
+   "classe_a_hidro_e_vista": {
+    "n": 6,
+    "p25": 1346.17,
+    "mediana": 1469.42,
+    "p75": 1723.53,
+    "min": 990.65,
+    "max": 2204.0
+   },
+   "multiplicador_vs_fds_comum_mar": 1.86,
+   "multiplicador_hidro_vs_fds_comum_mar": 1.77,
+   "multiplicador_vs_semana_baixa_abr": 2.61,
+   "recanto": {
+    "apareceu_na_busca": true,
+    "noite": 961.46,
+    "percentil_9mais": 31.3,
+    "percentil_hidro_conf": 7.7,
+    "busca_por_nome": {
+     "noite": 1014.87,
+     "percentil_9mais": 35.8,
+     "percentil_hidro_conf": 15.4
+    }
+   },
+   "villa": {
+    "noite": 970.8,
+    "percentil_9mais": 32.8,
+    "percentil_hidro_conf": 11.5,
+    "nota_booking": 8.3,
+    "obs": "Villa tem nota 8,3 (241 avaliações, 3 estrelas, 2,6 km) e não entra no filtro 9+; posição calculada contra o conjunto 9+ só como referência"
+   },
+   "nossos_obs": "hotel_names com café",
+   "top10_mais_caros": [
+    [
+     "Pousada Pinheiro Real",
+     12824.99,
+     9.1
+    ],
+    [
+     "Hotel Boutique QUEBRA-NOZ",
+     3456.0,
+     9
+    ],
+    [
+     "Chateau La Villette",
+     2636.98,
+     9.5
+    ],
+    [
+     "Hotel Vila Inglesa",
+     2594.7,
+     9.5
+    ],
+    [
+     "Villa Amistà Pousada Boutique",
+     2365.68,
+     9.6
+    ],
+    [
+     "L.A.H. Hostellerie",
+     2204.0,
+     9.8
+    ],
+    [
+     "Altitude Lodge",
+     1916.62,
+     null
+    ],
+    [
+     "Hotel Le Renard - Campos do Jordao",
+     1901.9,
+     9.3
+    ],
+    [
+     "Pousada Villa Capivary Campos do Jordão",
+     1890.19,
+     null
+    ],
+    [
+     "Casa Regaleira Hotel Boutique",
+     1860.0,
+     9.8
+    ]
+   ],
+   "consultas": [
+    "julfds__cafe_hidro.json",
+    "julfds__cafe_livre.json",
+    "julfds__cafe_max1000.json",
+    "julfds__cafe_min1001.json"
+   ]
+  },
+  {
+   "id": "julsem",
+   "rotulo": "Dia de semana de julho (ter 13/07/2027, 1 noite)",
+   "checkin": "2027-07-13",
+   "checkout": "2027-07-14",
+   "noites": 1,
+   "opcoes_disponiveis_9mais_ate3km_com_cafe": 62,
+   "preco_noite_9mais_ate3km": {
+    "n": 62,
+    "p25": 547.92,
+    "mediana": 732.99,
+    "p75": 1009.11,
+    "min": 295.0,
+    "max": 12824.99
+   },
+   "preco_noite_9mais_ate3km_so_pousadas_hoteis": {
+    "n": 61,
+    "p25": 570.77,
+    "mediana": 750.0,
+    "p75": 1023.15,
+    "min": 295.0,
+    "max": 12824.99
+   },
+   "hidro_no_quarto_confirmado_menor_quarto_com_cafe": {
+    "n": 28,
+    "p25": 588.65,
+    "mediana": 757.0,
+    "p75": 1125.83,
+    "min": 398.01,
+    "max": 1870.55
+   },
+   "hidro_estimativa_do_quarto_com_hidro_x1252": {
+    "n": 28,
+    "p25": 737.0,
+    "mediana": 947.76,
+    "p75": 1409.54,
+    "min": 498.31,
+    "max": 2341.93
+   },
+   "classe_a_hidro_e_vista": {
+    "n": 6,
+    "p25": 576.98,
+    "mediana": 980.56,
+    "p75": 1354.86,
+    "min": 512.74,
+    "max": 1870.55
+   },
+   "multiplicador_vs_fds_comum_mar": 1.13,
+   "multiplicador_hidro_vs_fds_comum_mar": 0.97,
+   "multiplicador_vs_semana_baixa_abr": 1.58,
+   "recanto": {
+    "apareceu_na_busca": false,
+    "noite": null,
+    "percentil_9mais": null,
+    "percentil_hidro_conf": null,
+    "estadia_alternativa": {
+     "checkin": "2027-07-13",
+     "checkout": "2027-07-15",
+     "noites": 2,
+     "total": 1701.43,
+     "noite": 850.72,
+     "obs": "ter-qui 2 noites (pico de julho com mínimo 2)",
+     "percentil_9mais": 66.1,
+     "percentil_hidro_conf": 60.7
+    }
+   },
+   "villa": {
+    "noite": 1228.98,
+    "percentil_9mais": 85.5,
+    "percentil_hidro_conf": 85.7,
+    "nota_booking": 8.3,
+    "obs": "Villa tem nota 8,3 (241 avaliações, 3 estrelas, 2,6 km) e não entra no filtro 9+; posição calculada contra o conjunto 9+ só como referência"
+   },
+   "nossos_obs": "hotel_names com café: Recanto não retornou para terça 1 noite (provável estadia mínima de 2 noites em julho)",
+   "top10_mais_caros": [
+    [
+     "Pousada Pinheiro Real",
+     12824.99,
+     9.1
+    ],
+    [
+     "Hotel Boutique QUEBRA-NOZ",
+     2052.0,
+     9
+    ],
+    [
+     "Hotel Vila Inglesa",
+     1950.3,
+     9.5
+    ],
+    [
+     "L.A.H. Hostellerie",
+     1870.55,
+     9.8
+    ],
+    [
+     "Chateau La Villette",
+     1741.63,
+     9.5
+    ],
+    [
+     "Villa Amistà Pousada Boutique",
+     1736.92,
+     9.6
+    ],
+    [
+     "Hotel Le Renard - Campos do Jordao",
+     1540.0,
+     9.3
+    ],
+    [
+     "Secreto Boutique Hotel",
+     1406.11,
+     9.2
+    ],
+    [
+     "Pousadinha Campos Possuimos Gerador Ener",
+     1246.0,
+     null
+    ],
+    [
+     "Pousada das Lavandas",
+     1201.12,
+     9.7
+    ]
+   ],
+   "consultas": [
+    "julsem__cafe_hidro.json",
+    "julsem__cafe_livre.json",
+    "julsem__cafe_max700.json",
+    "julsem__cafe_min701.json"
+   ]
+  },
+  {
+   "id": "out12",
+   "rotulo": "Feriado de 12/10 (sáb 09 a ter 12/10/2027, 3 noites)",
+   "checkin": "2027-10-09",
+   "checkout": "2027-10-12",
+   "noites": 3,
+   "opcoes_disponiveis_9mais_ate3km_com_cafe": 49,
+   "preco_noite_9mais_ate3km": {
+    "n": 49,
+    "p25": 646.0,
+    "mediana": 900.0,
+    "p75": 1351.08,
+    "min": 290.4,
+    "max": 12149.99
+   },
+   "preco_noite_9mais_ate3km_so_pousadas_hoteis": {
+    "n": 45,
+    "p25": 708.0,
+    "mediana": 910.0,
+    "p75": 1373.8,
+    "min": 290.4,
+    "max": 12149.99
+   },
+   "hidro_no_quarto_confirmado_menor_quarto_com_cafe": {
+    "n": 21,
+    "p25": 807.5,
+    "mediana": 1170.0,
+    "p75": 1408.45,
+    "min": 453.89,
+    "max": 2987.0
+   },
+   "hidro_estimativa_do_quarto_com_hidro_x1252": {
+    "n": 21,
+    "p25": 1010.99,
+    "mediana": 1464.84,
+    "p75": 1763.38,
+    "min": 568.27,
+    "max": 3739.72
+   },
+   "classe_a_hidro_e_vista": {
+    "n": 6,
+    "p25": 715.2,
+    "mediana": 1117.25,
+    "p75": 1478.72,
+    "min": 458.33,
+    "max": 1729.0
+   },
+   "multiplicador_vs_fds_comum_mar": 1.38,
+   "multiplicador_hidro_vs_fds_comum_mar": 1.5,
+   "multiplicador_vs_semana_baixa_abr": 1.94,
+   "recanto": {
+    "apareceu_na_busca": false,
+    "noite": null,
+    "percentil_9mais": null,
+    "percentil_hidro_conf": null,
+    "estadia_alternativa": {
+     "checkin": "2027-10-08",
+     "checkout": "2027-10-12",
+     "noites": 4,
+     "total": 3520.21,
+     "noite": 880.05,
+     "obs": "sex-ter 4 noites (chegada no sábado fechada)",
+     "percentil_9mais": 49.0,
+     "percentil_hidro_conf": 42.9
+    }
+   },
+   "villa": {
+    "noite": 957.45,
+    "percentil_9mais": 55.1,
+    "percentil_hidro_conf": 47.6,
+    "nota_booking": 8.3,
+    "obs": "Villa tem nota 8,3 (241 avaliações, 3 estrelas, 2,6 km) e não entra no filtro 9+; posição calculada contra o conjunto 9+ só como referência"
+   },
+   "nossos_obs": "hotel_names com café: Recanto não retornou para sáb-ter 3 noites",
+   "top10_mais_caros": [
+    [
+     "Pousada Pinheiro Real",
+     12149.99,
+     9.1
+    ],
+    [
+     "Hotel Savoy Excellence",
+     2987.0,
+     9.5
+    ],
+    [
+     "Champet Boutique Hotel",
+     1823.34,
+     null
+    ],
+    [
+     "Villa Amistà Pousada Boutique",
+     1805.95,
+     9.6
+    ],
+    [
+     "L.A.H. Hostellerie",
+     1729.0,
+     9.8
+    ],
+    [
+     "Pousada Murano",
+     1546.79,
+     9.7
+    ],
+    [
+     "Le Suisse Elegance Hotel",
+     1486.64,
+     9.1
+    ],
+    [
+     "Pousada Nacional Inn Campos do Jordão",
+     1432.89,
+     9.1
+    ],
+    [
+     "Pousada Victoria Villa Campos do Jordão",
+     1409.26,
+     9.3
+    ],
+    [
+     "Euro Suit Campos do Jordão - 950 m da Vi",
+     1408.45,
+     9
+    ]
+   ],
+   "consultas": [
+    "out12__cafe_hidro.json",
+    "out12__cafe_livre.json",
+    "out12__cafe_max900.json",
+    "out12__cafe_min901.json"
+   ]
+  },
+  {
+   "id": "reveillon",
+   "rotulo": "Réveillon 2027/28 (qui 30/12/2027 a sáb 01/01/2028, 2 noites)",
+   "checkin": "2027-12-30",
+   "checkout": "2028-01-01",
+   "noites": 2,
+   "opcoes_disponiveis_9mais_ate3km_com_cafe": 42,
+   "preco_noite_9mais_ate3km": {
+    "n": 42,
+    "p25": 623.93,
+    "mediana": 1009.8,
+    "p75": 1701.12,
+    "min": 153.0,
+    "max": 12149.99
+   },
+   "preco_noite_9mais_ate3km_so_pousadas_hoteis": {
+    "n": 24,
+    "p25": 843.75,
+    "mediana": 1312.35,
+    "p75": 1813.16,
+    "min": 360.0,
+    "max": 12149.99
+   },
+   "hidro_no_quarto_confirmado_menor_quarto_com_cafe": {
+    "n": 7,
+    "p25": 1259.66,
+    "mediana": 1533.09,
+    "p75": 2152.35,
+    "min": 690.0,
+    "max": 2628.53
+   },
+   "hidro_estimativa_do_quarto_com_hidro_x1252": {
+    "n": 7,
+    "p25": 1577.1,
+    "mediana": 1919.43,
+    "p75": 2694.74,
+    "min": 863.88,
+    "max": 3290.92
+   },
+   "classe_a_hidro_e_vista": {
+    "n": 1,
+    "p25": 784.61,
+    "mediana": 784.61,
+    "p75": 784.61,
+    "min": 784.61,
+    "max": 784.61
+   },
+   "multiplicador_vs_fds_comum_mar": 1.55,
+   "multiplicador_hidro_vs_fds_comum_mar": 1.97,
+   "multiplicador_vs_semana_baixa_abr": 2.18,
+   "recanto": {
+    "apareceu_na_busca": false,
+    "noite": null,
+    "percentil_9mais": null,
+    "percentil_hidro_conf": null,
+    "estadia_alternativa": {
+     "checkin": "2027-12-30",
+     "checkout": "2028-01-02",
+     "noites": 3,
+     "total": 2728.16,
+     "noite": 909.39,
+     "obs": "qui-dom 3 noites (01/01/2028 é sábado: saída fechada)",
+     "percentil_9mais": 42.9,
+     "percentil_hidro_conf": 14.3
+    }
+   },
+   "villa": {
+    "noite": 1472.31,
+    "percentil_9mais": 69.0,
+    "percentil_hidro_conf": 42.9,
+    "nota_booking": 8.3,
+    "obs": "Villa tem nota 8,3 (241 avaliações, 3 estrelas, 2,6 km) e não entra no filtro 9+; posição calculada contra o conjunto 9+ só como referência"
+   },
+   "nossos_obs": "hotel_names com café: Recanto não retornou para qui-sáb 2 noites",
+   "top10_mais_caros": [
+    [
+     "Pousada Pinheiro Real",
+     12149.99,
+     9.1
+    ],
+    [
+     "Casa para 9 pessoas no Capivari, 4 min a",
+     4200.0,
+     null
+    ],
+    [
+     "Apartamento Duplex Alto do Capivari",
+     3060.0,
+     9.2
+    ],
+    [
+     "Champet Boutique Hotel",
+     2628.53,
+     null
+    ],
+    [
+     "Le Suisse Elegance Hotel",
+     2628.53,
+     9.1
+    ],
+    [
+     "Hotel Solar d'Izabel",
+     2572.11,
+     null
+    ],
+    [
+     "Casa Garten By Hospeda em Campos",
+     2405.43,
+     null
+    ],
+    [
+     "Conforto em Campos",
+     1978.0,
+     9.8
+    ],
+    [
+     "LAUF Pousada Casa de Campos Mountain",
+     1870.17,
+     null
+    ],
+    [
+     "LAUF Pousada Casa de Campos Guesthouse",
+     1794.16,
+     null
+    ]
+   ],
+   "consultas": [
+    "reveillon__cafe_hidro.json",
+    "reveillon__cafe_livre.json",
+    "reveillon__cafe_max1500.json",
+    "reveillon__cafe_min1501.json"
+   ]
+  }
+ ],
+ "estadia_longa_feriados": {
+  "reveillon3n": {
+   "n_9mais": 41,
+   "novos_vs_2noites": 16,
+   "hidro_conf_n": 10,
+   "hidro_med": 1605.43,
+   "p25": 990.0,
+   "mediana": 1346.4,
+   "p75": 1955.26,
+   "novos_ex": [
+    "Villa du Chocolat",
+    "Casa Regaleira Hotel Boutique",
+    "Pousada Constellation Lodge",
+    "Pousada Hortelã Bella Vista",
+    "Pousada Hortelã Village",
+    "Pousada Hortelã",
+    "Hotel Savoy Excellence",
+    "Hotel Nevada",
+    "Altitude Lodge",
+    "Pousada das Hortênsias"
+   ],
+   "recanto_noite": 909.39,
+   "recanto_pct_9mais": 19.5,
+   "recanto_pct_hidro": 0.0,
+   "villa_noite": 725.07,
+   "villa_pct_9mais": 14.6,
+   "estadia": "2027-12-30→2028-01-02 (3 noites)"
+  },
+  "carnaval4n": {
+   "n_9mais": 49,
+   "novos_vs_2noites": 31,
+   "hidro_conf_n": 24,
+   "hidro_med": 1077.66,
+   "p25": 851.74,
+   "mediana": 1033.5,
+   "p75": 1280.0,
+   "novos_ex": [
+    "Pousada Hortelã",
+    "Pousada Recanto Ninho Verde Chalés",
+    "Pousada das Lavandas",
+    "Pousada Casa Pinha em Campos do Jor",
+    "Casarão da Ducha hotel concept",
+    "Pousada Hortelã Bella Vista",
+    "Casa Três Rios - Campos do Jordão",
+    "Villa du Chocolat",
+    "Pousada Atalaia Premium",
+    "Pousada Chateau Colinas"
+   ],
+   "recanto_noite": 724.82,
+   "recanto_pct_9mais": 14.3,
+   "recanto_pct_hidro": 4.2,
+   "estadia": "2027-02-05→2027-02-09 (4 noites)"
+  }
+ },
+ "ausencias_hidro_em_picos": {
+  "doc": "Dos 46 hotéis com hidro no quarto que aparecem no fim de semana comum de março ou na semana de abril, quantos somem na busca de 2 noites do pico (esgotado, estadia mínima maior ou tarifa ainda não aberta).",
+  "por_data": {
+   "julsem": {
+    "presentes": 30,
+    "ausentes": 16,
+    "pct_ausentes": 34.8,
+    "exemplos_ausentes": [
+     "ANC Montanha - 7 minutos do Capivari",
+     "Alma Hotel",
+     "Caminho das Pedras Pousada de Charme",
+     "Casa Regaleira Hotel Boutique",
+     "Kaliman Pousada Campos do Jordão",
+     "Pousada Blue Village by Concavus",
+     "Pousada D'Biagy Premium",
+     "Pousada D'Biagy Raízes",
+     "Pousada Dom Alfredo José",
+     "Pousada Itália Moderna",
+     "Pousada La Sierra",
+     "Pousada Luis XV"
+    ]
+   },
+   "julfds": {
+    "presentes": 29,
+    "ausentes": 17,
+    "pct_ausentes": 37.0,
+    "exemplos_ausentes": [
+     "ANC Montanha - 7 minutos do Capivari",
+     "Alma Hotel",
+     "Caminho das Pedras Pousada de Charme",
+     "Hotel Chateau",
+     "Pousada Blue Village by Concavus",
+     "Pousada Cantinho da Serra",
+     "Pousada Chateau Elegance",
+     "Pousada D'Biagy Premium",
+     "Pousada D'Biagy Raízes",
+     "Pousada Dom Alfredo José",
+     "Pousada Itália Moderna",
+     "Pousada La Sierra"
+    ]
+   },
+   "carnaval": {
+    "presentes": 17,
+    "ausentes": 29,
+    "pct_ausentes": 63.0,
+    "exemplos_ausentes": [
+     "Alma Hotel",
+     "Casa Regaleira Hotel Boutique",
+     "Casa Três Rios - Campos do Jordão",
+     "Chateau La Villette",
+     "DOM Hotel",
+     "Hotel Ascona",
+     "Hotel Chateau",
+     "Hotel Le Renard - Campos do Jordao",
+     "Hotel Savoy Excellence",
+     "Matsubara Pousada",
+     "Pousada Big Bear",
+     "Pousada Blue Village by Concavus"
+    ]
+   },
+   "corpus": {
+    "presentes": 12,
+    "ausentes": 34,
+    "pct_ausentes": 73.9,
+    "exemplos_ausentes": [
+     "Alma Hotel",
+     "Caminho das Pedras Pousada de Charme",
+     "Casa Regaleira Hotel Boutique",
+     "Casa Três Rios - Campos do Jordão",
+     "Chateau La Villette",
+     "DOM Hotel",
+     "Hotel Ascona",
+     "Hotel Chateau",
+     "Hotel Le Renard - Campos do Jordao",
+     "Hotel Savoy Excellence",
+     "Kaliman Pousada Campos do Jordão",
+     "Matsubara Pousada"
+    ]
+   },
+   "out12": {
+    "presentes": 21,
+    "ausentes": 25,
+    "pct_ausentes": 54.3,
+    "exemplos_ausentes": [
+     "ANC Montanha - 7 minutos do Capivari",
+     "Alma Hotel",
+     "Caminho das Pedras Pousada de Charme",
+     "Casa Três Rios - Campos do Jordão",
+     "Chateau La Villette",
+     "DOM Hotel",
+     "Hotel Ascona",
+     "Hotel Le Renard - Campos do Jordao",
+     "Kaliman Pousada Campos do Jordão",
+     "Matsubara Pousada",
+     "Pousada Araucária Village",
+     "Pousada Big Bear"
+    ]
+   },
+   "reveillon": {
+    "presentes": 6,
+    "ausentes": 40,
+    "pct_ausentes": 87.0,
+    "exemplos_ausentes": [
+     "ANC Montanha - 7 minutos do Capivari",
+     "Alma Hotel",
+     "Araucária Lodge - 800 metros do Capivari",
+     "Caminho das Pedras Pousada de Charme",
+     "Casa Regaleira Hotel Boutique",
+     "Casa Três Rios - Campos do Jordão",
+     "Chateau La Villette",
+     "DOM Hotel",
+     "Hotel Ascona",
+     "Hotel Chateau",
+     "Hotel Le Renard - Campos do Jordao",
+     "Hotel Savoy Excellence"
+    ]
+   }
+  }
+ },
+ "pace_concorrentes_vs_24nov": {
+  "doc": "Mesmos hotéis e mesmas estadias medidos em 24/11 (pricelabs/pesquisa-booking/faixas-2026-11/fx*) e hoje. Razão = hoje ÷ 24/11 por hotel (mediana).",
+  "por_data": {
+   "mar05": {
+    "n_pares": 41,
+    "mediana_ratio_hoje_vs_24nov": 1.0,
+    "med_24nov": 684.45,
+    "med_hoje": 675.06,
+    "n_24nov_disp": 56
+   },
+   "abr13": {
+    "n_pares": 38,
+    "mediana_ratio_hoje_vs_24nov": 1.0,
+    "med_24nov": 416.28,
+    "med_hoje": 411.59,
+    "n_24nov_disp": 48
+   },
+   "julsem": {
+    "n_pares": 26,
+    "mediana_ratio_hoje_vs_24nov": 1.0,
+    "med_24nov": 684.18,
+    "med_hoje": 711.79,
+    "n_24nov_disp": 32
+   },
+   "julfds": {
+    "n_pares": 26,
+    "mediana_ratio_hoje_vs_24nov": 1.0,
+    "med_24nov": 1283.12,
+    "med_hoje": 1267.75,
+    "n_24nov_disp": 35
+   }
+  }
+ },
+ "estrategias_visiveis": [
+  {
+   "tema": "Estadia mínima em feriado",
+   "evidencia": "Carnaval: a estadia de 4 noites (05→09/02) traz 31 hotéis 9+ que não aparecem para sáb→seg (2 noites); Réveillon: 30/12→02/01 (3 noites) traz 16 que não aparecem para 30/12→01/01. Nos picos de 2 noites somem 54% (12/10) a 87% (Réveillon) dos hotéis com hidro presentes em datas comuns.",
+   "leitura": "O mercado vende pacote de 3-4 noites no Carnaval e 3+ no Réveillon; 2 noites de feriado é oferta escassa."
+  },
+  {
+   "tema": "Cancelamento grátis x não reembolsável",
+   "evidencia": "Pousada das Lavandas (fds 16-18/07/2027): tarifa não reembolsável 10% abaixo da flexível (R$ 2.767,66 x R$ 3.075,17 no quarto com hidro), cancelamento grátis até 14 dias antes. Champet (Réveillon 2027/28): só tarifa flexível, cancelamento grátis até 7 dias antes (23/12), sem desconto por não reembolsável. L.A.H. (Carnaval): só sobrou tarifa não reembolsável, com manobrista incluído no pacote.",
+   "leitura": "Desconto de ~10% para não reembolsável em datas comuns; no pico os hotéis de topo cobram cheio e alguns só vendem não reembolsável."
+  },
+  {
+   "tema": "Escassez exibida",
+   "evidencia": "availability_count de 1 a 3 por tipo de quarto (Lavandas julho, Champet Réveillon, L.A.H. Carnaval com 1 quarto restante).",
+   "leitura": "Concorrentes liberam poucas unidades por tarifa; a Booking mostra \"últimas unidades\"."
+  },
+  {
+   "tema": "Preço de pico do topo",
+   "evidencia": "Champet Réveillon 2027/28: quarto Master com hidro R$ 8.402 por 2 noites (R$ 4.201/noite), Suíte Imperial R$ 11.842; L.A.H. Carnaval R$ 1.690/noite; Lavandas julho R$ 1.384 a R$ 1.766/noite no quarto com hidro.",
+   "leitura": "O teto do mercado com hidro no pico vai de R$ 1.700 a R$ 4.200/noite."
+  },
+  {
+   "tema": "Preço estático no longo prazo",
+   "evidencia": "Para 4 estadias de 2027 medidas em 24/11 e hoje, a mediana da razão por hotel é 1,00 (26 a 41 hotéis por data).",
+   "leitura": "Os concorrentes publicam tabela sazonal e não mexem no longo prazo; o ajuste fica para perto da data. Espaço para nós subirmos cedo nos picos sem perder posição."
+  },
+  {
+   "tema": "Preço riscado (desconto exibido)",
+   "evidencia": "Colagem do dono 11-13/12: Recanto com riscado R$ 2.146 → R$ 1.727 (−19,5%). O conector não traz o riscado dos concorrentes. Referência anterior (mercado.md, PDFs de out-nov): concorrentes com 15% a 19,5% de desconto na mediana, Recanto com 46% a 50%.",
+   "leitura": "O riscado do Recanto voltou à faixa do mercado (~20%) na colagem de hoje."
+  },
+  {
+   "tema": "Oferta de Fim de Ano e parcelamento",
+   "evidencia": "Não aparecem no conector (nem no resultado da busca nem na busca de quartos).",
+   "leitura": "Lacuna: só a colagem ou o PDF do dono mostram esses selos."
+  }
+ ],
+ "lacunas": [
+  "Selos \"Oferta de Fim de Ano\", \"Oferta por tempo limitado\", parcelamento e preço riscado dos concorrentes não vêm no conector.",
+  "Estadia mínima exata de cada concorrente não é informada; foi inferida pelo sumiço na busca de 2 noites e pelo reaparecimento em 3-4 noites.",
+  "Nota de parte dos hotéis vem vazia no conector (inclusive o Recanto); eles entram por terem passado no filtro de nota 9.",
+  "O conector devolve no máximo 50 por consulta e relaxa os filtros; o total de opções é um piso.",
+  "Réveillon 2027/28 está a 13 meses: muitos hotéis ainda não abriram tarifa; a mediana medida (R$ 1.010 em 2 noites; R$ 1.346 em 3 noites) subestima o pico real (Réveillon 2026/27 medido em 04/12: R$ 2.303/noite em 4 noites)."
+ ],
+ "implicacoes_para_o_plano": [
+  "Picos subprecificados no Recanto (vitrine sem login): Carnaval R$ 725/noite (p19 do 9+, p12 do hidro; na estadia de 4 noites p14 do 9+ e p4 do hidro), Corpus R$ 942 (p23; p8 hidro), fds de julho R$ 961-1.015 (p31-36; p8-15 hidro), Réveillon 2027/28 R$ 909 (p43 em 2 noites, p20 em 3 noites; abaixo de todos os hidro da busca de 3 noites). Alvo mínimo sugerido na vitrine = mediana do hidro confirmado (quarto mais barato com café): Carnaval ~R$ 1.080-1.110, Corpus ~R$ 1.400, fds de julho ~R$ 1.380, 12/10 ~R$ 1.170, Réveillon ~R$ 1.530-1.600 (sobe quando o mercado abrir tarifa). Em envio do PriceLabs, dividir pelo fator de vitrine (0,59 no Recanto, 0,53 na Villa).",
+  "Datas comuns já estão na mediana: semana de abril R$ 487 (p53) e fds de março R$ 751 (p62; p49 hidro).",
+  "Dia de semana de julho: Recanto R$ 851 (p66) e Villa R$ 1.229 (p85; mercado 9+ R$ 733): a Villa, com nota 8,3, está cara no meio de semana de julho.",
+  "Villa (nota 8,3) fica entre p33 e p69 do conjunto 9+ nos picos e p42-p50 em datas comuns; com nota abaixo de 9 ela concorre com um preço que, para o hóspede, é de hotel 9+.",
+  "Regra do sábado fechado: o Recanto some das buscas de 2 noites com chegada ou saída no sábado (Carnaval sáb-seg, Corpus qui-sáb, 12/10 sáb-ter, Réveillon qui-sáb/01-01-2028), que são as combinações mais buscadas; a Villa aparece nessas mesmas buscas (restrição de sábado da Villa em 2027 parece não estar aplicada: conferir no Beds24).",
+  "Anomalia da Villa no Réveillon 2027/28: 3 noites (30/12→02/01) custam R$ 2.175,20 no total e 2 noites (30/12→01/01) R$ 2.944,62; provável quarto diferente (Balcony) ou estadia por tamanho; conferir.",
+  "Concorrentes não mexem no preço de 2027 há 2 semanas (razão 1,00): dá para posicionar cedo nos picos sem medo de ficar sozinho, revisando a 60-90 dias.",
+  "Estratégia de tarifas a copiar: não reembolsável ~10% abaixo da flexível em data comum; no pico só tarifa cheia ou só não reembolsável; cancelamento grátis até 7-14 dias antes; pacotes de 3-4 noites no Carnaval e 3 no Réveillon."
+ ]
+}

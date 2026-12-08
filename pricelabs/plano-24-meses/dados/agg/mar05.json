@@ -1,0 +1,345 @@
+{
+ "rotulo": "mar05",
+ "checkin": "2027-03-05",
+ "checkout": "2027-03-07",
+ "noites": 2,
+ "consultas": [
+  "mar05__cafe_601_1000.json",
+  "mar05__cafe_hidro.json",
+  "mar05__cafe_livre.json",
+  "mar05__cafe_max600.json",
+  "mar05__cafe_min1001.json"
+ ],
+ "opcoes_9mais_3km": 95,
+ "preco_noite_9mais_3km": {
+  "n": 95,
+  "p25": 498.4,
+  "mediana": 650.0,
+  "p75": 1003.42,
+  "min": 295.0,
+  "max": 12824.99
+ },
+ "preco_noite_9mais_3km_pousadas_hoteis": {
+  "n": 90,
+  "p25": 505.91,
+  "mediana": 663.58,
+  "p75": 1003.91,
+  "min": 295.0,
+  "max": 12824.99
+ },
+ "hidro_no_quarto_confirmado": {
+  "n": 37,
+  "p25": 578.55,
+  "mediana": 780.0,
+  "p75": 1189.48,
+  "min": 308.0,
+  "max": 1855.0
+ },
+ "hidro_no_quarto_estimado_quarto_hidro": {
+  "n": 37,
+  "p25": 724.34,
+  "mediana": 976.56,
+  "p75": 1489.23,
+  "min": 385.62,
+  "max": 2322.46
+ },
+ "hidro_qualquer_sinal": {
+  "n": 58,
+  "p25": 529.6,
+  "mediana": 679.75,
+  "p75": 1046.1,
+  "min": 296.99,
+  "max": 2700.0
+ },
+ "classe_a_hidro_vista": {
+  "n": 6,
+  "p25": 738.5,
+  "mediana": 1045.06,
+  "p75": 1509.33,
+  "min": 628.0,
+  "max": 1855.0
+ },
+ "recanto_noite": 750.85,
+ "recanto_percentil_9mais": 62.1,
+ "recanto_percentil_hidro_conf": 48.6,
+ "recanto_aparece_na_busca_9mais": true,
+ "villa_noite": 615.99,
+ "villa_percentil_9mais": 42.1,
+ "villa_percentil_hidro_conf": 29.7,
+ "top10_mais_caros": [
+  [
+   "Pousada Pinheiro Real",
+   12824.99,
+   9.1
+  ],
+  [
+   "Guest House Família",
+   5400.0,
+   9.7
+  ],
+  [
+   "Ort Hotel",
+   2707.1,
+   9.5
+  ],
+  [
+   "06- Chale com piscina privativa Monte Lo",
+   2700.0,
+   9.7
+  ],
+  [
+   "Hotel Boutique QUEBRA-NOZ",
+   2268.0,
+   9
+  ],
+  [
+   "Villa Amistà Pousada Boutique",
+   1932.7,
+   9.6
+  ],
+  [
+   "Hotel Vila Inglesa",
+   1894.11,
+   9.5
+  ],
+  [
+   "L.A.H. Hostellerie",
+   1855.0,
+   9.8
+  ],
+  [
+   "Pousada D'Biagy Premium",
+   1715.35,
+   9.2
+  ],
+  [
+   "Secreto Boutique Hotel",
+   1615.95,
+   9.2
+  ]
+ ],
+ "hidro_confirmados_lista": [
+  [
+   "ANC Montanha - 7 minutos do Capivari",
+   308.0,
+   9.4,
+   1.39
+  ],
+  [
+   "Euro Suit Campos do Jordão - 950 m da Vi",
+   382.5,
+   9,
+   0.55
+  ],
+  [
+   "Pousada Dom Alfredo José",
+   434.7,
+   null,
+   2.2
+  ],
+  [
+   "Pousada La Sierra",
+   449.0,
+   null,
+   0.57
+  ],
+  [
+   "Pousada Victoria Villa Campos do Jordão",
+   470.56,
+   9.3,
+   0.75
+  ],
+  [
+   "Araucária Lodge - 800 metros do Capivari",
+   496.8,
+   9.2,
+   1.95
+  ],
+  [
+   "Pousada Benevento",
+   505.99,
+   null,
+   0.72
+  ],
+  [
+   "Pousada Chateau Elegance",
+   543.38,
+   null,
+   0.73
+  ],
+  [
+   "Hotel Chateau",
+   559.49,
+   9.1,
+   1.14
+  ],
+  [
+   "Vila de Charme Suítes",
+   578.55,
+   9.3,
+   1.33
+  ],
+  [
+   "Hotel Solar d'Izabel",
+   606.06,
+   null,
+   2.05
+  ],
+  [
+   "Pousada Big Bear",
+   621.59,
+   null,
+   1.85
+  ],
+  [
+   "Matsubara Pousada",
+   628.0,
+   null,
+   0.92
+  ],
+  [
+   "Kaliman Pousada Campos do Jordão",
+   635.16,
+   null,
+   0.8
+  ],
+  [
+   "Caminho das Pedras Pousada de Charme",
+   635.45,
+   9.1,
+   1.61
+  ],
+  [
+   "Pousada Hortelã Village",
+   675.06,
+   9.6,
+   1.99
+  ],
+  [
+   "DOM Hotel",
+   684.45,
+   9.3,
+   1.38
+  ],
+  [
+   "Pousada Vila Tio Lé",
+   750.0,
+   null,
+   1.21
+  ],
+  [
+   "Villa du Chocolat",
+   780.0,
+   9.3,
+   2.69
+  ],
+  [
+   "Pousada Casa Pinha em Campos do Jordão",
+   794.11,
+   9.6,
+   2.23
+  ],
+  [
+   "Champet Boutique Hotel",
+   808.08,
+   null,
+   1.93
+  ],
+  [
+   "Casa Três Rios - Campos do Jordão",
+   816.08,
+   9.5,
+   1.95
+  ],
+  [
+   "Pousada Ville Le Mont - Campos do Jordao",
+   835.65,
+   null,
+   1.29
+  ],
+  [
+   "Pousada das Lavandas",
+   900.63,
+   9.7,
+   0.44
+  ],
+  [
+   "Ti Voglio Bene",
+   1004.4,
+   9.2,
+   2.43
+  ],
+  [
+   "Pousada Villa Capivary Campos do Jordão",
+   1060.0,
+   null,
+   1.55
+  ],
+  [
+   "Pousada Casa Redonda",
+   1170.0,
+   9.2,
+   2.47
+  ],
+  [
+   "Pousada Murano",
+   1189.48,
+   9.7,
+   2.21
+  ],
+  [
+   "Pousada Itália Moderna",
+   1253.5,
+   9.2,
+   0.57
+  ],
+  [
+   "Casa Regaleira Hotel Boutique",
+   1260.0,
+   9.8,
+   2.16
+  ],
+  [
+   "Hotel Savoy Excellence",
+   1283.0,
+   9.5,
+   0.09
+  ],
+  [
+   "Pousada Luis XV",
+   1335.69,
+   9.4,
+   1.65
+  ],
+  [
+   "Pousada D'Biagy Raízes",
+   1506.21,
+   9.6,
+   1.15
+  ],
+  [
+   "Chateau La Villette",
+   1563.79,
+   9.5,
+   0.38
+  ],
+  [
+   "Secreto Boutique Hotel",
+   1615.95,
+   9.2,
+   1.46
+  ],
+  [
+   "Pousada D'Biagy Premium",
+   1715.35,
+   9.2,
+   1.18
+  ],
+  [
+   "L.A.H. Hostellerie",
+   1855.0,
+   9.8,
+   1.33
+  ]
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "reveillon3n": {
+  "n_9mais": 41,
+  "novos_vs_2noites": 16,
+  "hidro_conf_n": 10,
+  "hidro_med": 1605.43,
+  "p25": 990.0,
+  "mediana": 1346.4,
+  "p75": 1955.26,
+  "novos_ex": [
+   "Villa du Chocolat",
+   "Casa Regaleira Hotel Boutique",
+   "Pousada Constellation Lodge",
+   "Pousada Hortelã Bella Vista",
+   "Pousada Hortelã Village",
+   "Pousada Hortelã",
+   "Hotel Savoy Excellence",
+   "Hotel Nevada",
+   "Altitude Lodge",
+   "Pousada das Hortênsias"
+  ]
+ },
+ "carnaval4n": {
+  "n_9mais": 49,
+  "novos_vs_2noites": 31,
+  "hidro_conf_n": 24,
+  "hidro_med": 1077.66,
+  "p25": 851.74,
+  "mediana": 1033.5,
+  "p75": 1280.0,
+  "novos_ex": [
+   "Pousada Hortelã",
+   "Pousada Recanto Ninho Verde Chalés",
+   "Pousada das Lavandas",
+   "Pousada Casa Pinha em Campos do Jor",
+   "Casarão da Ducha hotel concept",
+   "Pousada Hortelã Bella Vista",
+   "Casa Três Rios - Campos do Jordão",
+   "Villa du Chocolat",
+   "Pousada Atalaia Premium",
+   "Pousada Chateau Colinas"
+  ]
+ }
+}

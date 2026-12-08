@@ -1,0 +1,205 @@
+{
+ "rotulo": "corpus",
+ "checkin": "2027-05-27",
+ "checkout": "2027-05-29",
+ "noites": 2,
+ "consultas": [
+  "corpus__cafe_901_1400.json",
+  "corpus__cafe_hidro.json",
+  "corpus__cafe_livre.json",
+  "corpus__cafe_max900.json",
+  "corpus__cafe_min1401.json"
+ ],
+ "opcoes_9mais_3km": 44,
+ "preco_noite_9mais_3km": {
+  "n": 44,
+  "p25": 967.12,
+  "mediana": 1221.0,
+  "p75": 1890.5,
+  "min": 310.0,
+  "max": 19574.99
+ },
+ "preco_noite_9mais_3km_pousadas_hoteis": {
+  "n": 32,
+  "p25": 977.67,
+  "mediana": 1279.95,
+  "p75": 1793.53,
+  "min": 310.0,
+  "max": 19574.99
+ },
+ "hidro_no_quarto_confirmado": {
+  "n": 12,
+  "p25": 1164.38,
+  "mediana": 1404.79,
+  "p75": 1651.56,
+  "min": 632.5,
+  "max": 1954.22
+ },
+ "hidro_no_quarto_estimado_quarto_hidro": {
+  "n": 12,
+  "p25": 1457.8,
+  "mediana": 1758.79,
+  "p75": 2067.75,
+  "min": 791.89,
+  "max": 2446.68
+ },
+ "hidro_qualquer_sinal": {
+  "n": 39,
+  "p25": 981.24,
+  "mediana": 1300.19,
+  "p75": 1946.61,
+  "min": 310.0,
+  "max": 19574.99
+ },
+ "classe_a_hidro_vista": {
+  "n": 4,
+  "p25": 926.49,
+  "mediana": 1481.74,
+  "p75": 1954.25,
+  "min": 632.5,
+  "max": 2000.0
+ },
+ "recanto_noite": null,
+ "recanto_percentil_9mais": null,
+ "recanto_percentil_hidro_conf": null,
+ "recanto_aparece_na_busca_9mais": false,
+ "villa_noite": 1459.27,
+ "villa_percentil_9mais": 59.1,
+ "villa_percentil_hidro_conf": 50.0,
+ "top10_mais_caros": [
+  [
+   "Pousada do Sino - 2 min do Capivari",
+   19574.99,
+   null
+  ],
+  [
+   "Pousada Pinheiro Real",
+   12824.99,
+   9.1
+  ],
+  [
+   "Ort Hotel",
+   5178.8,
+   9.5
+  ],
+  [
+   "Casa e Vista privilegiadas no Alto do Ca",
+   4495.5,
+   10
+  ],
+  [
+   "Casa temporada Campos do Jordão",
+   2800.0,
+   9.9
+  ],
+  [
+   "BHaus Campos do Jordão Gaudi - Grand Lof",
+   2410.65,
+   9.7
+  ],
+  [
+   "La Brume Pousada",
+   2400.0,
+   null
+  ],
+  [
+   "Le Suisse Elegance Hotel",
+   2004.73,
+   9.1
+  ],
+  [
+   "Chalé Villa Nature",
+   2000.0,
+   9.4
+  ],
+  [
+   "Champet Boutique Hotel",
+   1954.22,
+   null
+  ]
+ ],
+ "hidro_confirmados_lista": [
+  [
+   "Pousada Cafe Poesia",
+   632.5,
+   null,
+   1.86
+  ],
+  [
+   "Pousada Araucária Village",
+   983.74,
+   null,
+   1.17
+  ],
+  [
+   "ANC Montanha - 7 minutos do Capivari",
+   1147.5,
+   9.4,
+   1.39
+  ],
+  [
+   "Pousada Casa Redonda",
+   1170.0,
+   9.2,
+   2.47
+  ],
+  [
+   "Araucária Lodge - 800 metros do Capivari",
+   1242.0,
+   9.2,
+   1.95
+  ],
+  [
+   "Euro Suit Campos do Jordão - 950 m da Vi",
+   1300.19,
+   9,
+   0.55
+  ],
+  [
+   "Pousada Chateau Elegance",
+   1509.38,
+   null,
+   0.73
+  ],
+  [
+   "Hotel Solar d'Izabel",
+   1566.57,
+   null,
+   2.05
+  ],
+  [
+   "Pousada Vila Tio Lé",
+   1650.0,
+   null,
+   1.21
+  ],
+  [
+   "Pousada Victoria Villa Campos do Jordão",
+   1656.23,
+   9.3,
+   0.75
+  ],
+  [
+   "L.A.H. Hostellerie",
+   1939.0,
+   9.8,
+   1.33
+  ],
+  [
+   "Champet Boutique Hotel",
+   1954.22,
+   null,
+   1.93
+  ]
+ ],
+ "recanto_alt": {
+  "checkin": "2027-05-27",
+  "checkout": "2027-05-30",
+  "noites": 3,
+  "total": 2827.4,
+  "noite": 942.47,
+  "obs": "qui-dom 3 noites (saída no sábado fechada)",
+  "percentil_9mais": 22.7,
+  "percentil_hidro_conf": 8.3
+ }
+}

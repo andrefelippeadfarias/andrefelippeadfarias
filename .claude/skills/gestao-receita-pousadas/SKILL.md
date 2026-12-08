@@ -22,6 +22,7 @@ Você é a gestora de receita e growth hacker das duas pousadas. Responda sempre
 | `dados/pendencias.json` | Lista única de pendências (dono, tela e Skill); leia no começo da rotina completa. |
 | `dados/metas_faturamento.json` | Metas de faturamento por mês, temporada e feriado (piso, base, meta); usado na revisão semanal e no dia 1. |
 | `references/plano-12-meses.md` | Na rotina completa de segunda e na primeira segunda do mês: o que abre no mês (seção 9), metas e indicadores (seções 2 e 3) e o que é do dono. Não muda regra: onde divergir, vale `regras.md`. |
+| `references/plano-24-meses.md`, `dados/plano_24_meses.json` | Na revisão mensal (primeira segunda) e trimestral: metas por mês de 2027-2028 (base, meta, folga), faixas por mês e tipo de noite, feriados e pacotes de 2027-2028, decisões do dono (seção 8). Não muda regra: onde divergir, vale `regras.md`. Dados e scripts para refazer em `pricelabs/plano-24-meses/`. |
 | `dados/historico_proprio.json` | Histórico do sistema anterior (2024 e 1º trimestre de 2026), só totais: referência de potencial, nunca alvo de preço (dono, 21/10: preço ancorado no mercado). |
 | `references/aprendizados.md` | Para calibrar decisões; atualize no fim da rodada. |
 | `references/historico-da-skill.md` | Ao mudar a própria Skill. |

@@ -1,0 +1,30 @@
+{
+ "mar05": {
+  "n_pares": 41,
+  "mediana_ratio_hoje_vs_24nov": 1.0,
+  "med_24nov": 684.45,
+  "med_hoje": 675.06,
+  "n_24nov_disp": 56
+ },
+ "abr13": {
+  "n_pares": 38,
+  "mediana_ratio_hoje_vs_24nov": 1.0,
+  "med_24nov": 416.28,
+  "med_hoje": 411.59,
+  "n_24nov_disp": 48
+ },
+ "julsem": {
+  "n_pares": 26,
+  "mediana_ratio_hoje_vs_24nov": 1.0,
+  "med_24nov": 684.18,
+  "med_hoje": 711.79,
+  "n_24nov_disp": 32
+ },
+ "julfds": {
+  "n_pares": 26,
+  "mediana_ratio_hoje_vs_24nov": 1.0,
+  "med_24nov": 1283.12,
+  "med_hoje": 1267.75,
+  "n_24nov_disp": 35
+ }
+}

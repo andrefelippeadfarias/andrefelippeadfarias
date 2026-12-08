@@ -1,0 +1,174 @@
+{
+ "rotulo": "reveillon",
+ "checkin": "2027-12-30",
+ "checkout": "2028-01-01",
+ "noites": 2,
+ "consultas": [
+  "reveillon__cafe_hidro.json",
+  "reveillon__cafe_livre.json",
+  "reveillon__cafe_max1500.json",
+  "reveillon__cafe_min1501.json"
+ ],
+ "opcoes_9mais_3km": 42,
+ "preco_noite_9mais_3km": {
+  "n": 42,
+  "p25": 623.93,
+  "mediana": 1009.8,
+  "p75": 1701.12,
+  "min": 153.0,
+  "max": 12149.99
+ },
+ "preco_noite_9mais_3km_pousadas_hoteis": {
+  "n": 24,
+  "p25": 843.75,
+  "mediana": 1312.35,
+  "p75": 1813.16,
+  "min": 360.0,
+  "max": 12149.99
+ },
+ "hidro_no_quarto_confirmado": {
+  "n": 7,
+  "p25": 1259.66,
+  "mediana": 1533.09,
+  "p75": 2152.35,
+  "min": 690.0,
+  "max": 2628.53
+ },
+ "hidro_no_quarto_estimado_quarto_hidro": {
+  "n": 7,
+  "p25": 1577.1,
+  "mediana": 1919.43,
+  "p75": 2694.74,
+  "min": 863.88,
+  "max": 3290.92
+ },
+ "hidro_qualquer_sinal": {
+  "n": 41,
+  "p25": 621.91,
+  "mediana": 990.0,
+  "p75": 1606.72,
+  "min": 153.0,
+  "max": 12149.99
+ },
+ "classe_a_hidro_vista": {
+  "n": 1,
+  "p25": 784.61,
+  "mediana": 784.61,
+  "p75": 784.61,
+  "min": 784.61,
+  "max": 784.61
+ },
+ "recanto_noite": null,
+ "recanto_percentil_9mais": null,
+ "recanto_percentil_hidro_conf": null,
+ "recanto_aparece_na_busca_9mais": false,
+ "villa_noite": 1472.31,
+ "villa_percentil_9mais": 69.0,
+ "villa_percentil_hidro_conf": 42.9,
+ "top10_mais_caros": [
+  [
+   "Pousada Pinheiro Real",
+   12149.99,
+   9.1
+  ],
+  [
+   "Casa para 9 pessoas no Capivari, 4 min a",
+   4200.0,
+   null
+  ],
+  [
+   "Apartamento Duplex Alto do Capivari",
+   3060.0,
+   9.2
+  ],
+  [
+   "Champet Boutique Hotel",
+   2628.53,
+   null
+  ],
+  [
+   "Le Suisse Elegance Hotel",
+   2628.53,
+   9.1
+  ],
+  [
+   "Hotel Solar d'Izabel",
+   2572.11,
+   null
+  ],
+  [
+   "Casa Garten By Hospeda em Campos",
+   2405.43,
+   null
+  ],
+  [
+   "Conforto em Campos",
+   1978.0,
+   9.8
+  ],
+  [
+   "LAUF Pousada Casa de Campos Mountain",
+   1870.17,
+   null
+  ],
+  [
+   "LAUF Pousada Casa de Campos Guesthouse",
+   1794.16,
+   null
+  ]
+ ],
+ "hidro_confirmados_lista": [
+  [
+   "Pousada Di Oliva",
+   690.0,
+   null,
+   2.04
+  ],
+  [
+   "Pousada Casa Redonda",
+   1170.0,
+   9.2,
+   2.47
+  ],
+  [
+   "Euro Suit Campos do Jordão - 950 m da Vi",
+   1349.33,
+   9,
+   0.55
+  ],
+  [
+   "VELINN Pousada Chateau do Luar Prime",
+   1533.09,
+   null,
+   2.65
+  ],
+  [
+   "Pousada Victoria Villa Campos do Jordão",
+   1732.58,
+   9.3,
+   0.75
+  ],
+  [
+   "Hotel Solar d'Izabel",
+   2572.11,
+   null,
+   2.05
+  ],
+  [
+   "Champet Boutique Hotel",
+   2628.53,
+   null,
+   1.93
+  ]
+ ],
+ "recanto_alt": {
+  "checkin": "2027-12-30",
+  "checkout": "2028-01-02",
+  "noites": 3,
+  "total": 2728.16,
+  "noite": 909.39,
+  "obs": "qui-dom 3 noites (01/01/2028 é sábado: saída fechada)",
+  "percentil_9mais": 42.9,
+  "percentil_hidro_conf": 14.3
+ }
+}

@@ -1,0 +1,216 @@
+===== v2:8e341524f6928e786af3ce3c4b5bd70c3b8d6fbf5744ccdb1dbfd5d039948bab
+{
+ "veredito": "O plano ainda não está pronto para ser pré-configurado: tem erros concretos de conformidade. Conferi por script as 539 faixas e os 41 eventos do JSON, e o resultado é este.\n\n**O que está certo:**\n- **Pisos de R$ 500/850 no Genius 1:** valem como trava em todos os quartos com banheira (Recanto R$ 1.085 / R$ 1.778, Villa R$ 839 / R$ 1.314 a partir de mar/27). De dez/26 a fev/27, o padrão de R$ 1.000 segue o plano de 09/11, decisão 2.\n- **Limite de segurança:** nenhum valor fica abaixo de 70% do mínimo de referência.\n- **Teto do anúncio:** nenhum teto passa de R$ 5.000 fora da Afrodite.\n- **Panorâmica II:** fica sempre entre a Moinhos e a Panorâmica I.\n- **Estadia pelo dia de chegada:** segue a regra do dono (seg/qua/sex/sáb 2; dom/ter/qui 1; órfã 1 fora de pacote; última hora não libera).\n- **Sábados de 2027-2028:** as datas estão certas (25/12/27, 01/01/28, 23/12/28 e 30/12/28 caem no sábado).\n\n**O que falha:**\n- **Regra G da Balcony:** o piso fica em R$ 690 nos 24 meses.\n- **Carnaval 2027:** a terça 09/02 perde o piso de feriado.\n- **Dezembro de 2026 e a Afrodite:** o plano contradiz ordens vigentes (Natal flexível, Natal em dois passos, Réveillon 250k) e a volta da faixa da Afrodite depois de 28/02/2027.\n- **Datas de 2028 e pacotes:** estadia de feriado reduzida para 1 noite sem ordem do dono, e versões de pacote que não batem entre si.\n- **Proibições do dono:** a tarifa não reembolsável e a meta do Airbnb esbarram nelas.\n- **Proposta de órfã no PriceLabs:** pode soltar 1 noite dentro de pacote.\n\nCorrigir os itens de gravidade alta e média antes de cadastrar qualquer coisa em quartos.json, sazonalidade.json ou no PriceLabs. Os scripts de conferência ficaram em /tmp/claude-0/-home-user-andrefelippeadfarias/02bd5933-6de8-57dc-9e2b-aeb0b12a4913/scratchpad/plan2a/pesquisa/revisao_conformidade/ (chk1.py e chk2.py).",
+ "problemas": [
+  {
+   "gravidade": "alta",
+   "onde": "plano_24_meses.json → faixas (Balcony, tipos sem/fds/fds_pico, 52 linhas) e pisos_enviados.Balcony; plano_24_meses.md seção 3 'Os outros quartos' (Balcony jul/27: 690 / 1.810 / 2.880) e a definição de 'Piso = trava dura'",
+   "problema": "O piso da Balcony fica em R$ 690 em todos os meses. Pela Regra G e pela ordem dono-2026-12-08-balcony-flutua, o piso é 85,5% da King Spa livre mais barata, nunca abaixo de R$ 690. No fim de semana de mar/27 em diante, o piso de R$ 690 é 52,5% da King Spa no piso (R$ 1.314). Isso abre exatamente a distância de preço que o dono recusou em 09/11 (decisão 4). A definição de 'piso' do plano não inclui a Regra G.",
+   "correcao": "Piso da Balcony = maior entre R$ 690 e 0,855 × a King Spa livre mais barata da noite. Nas faixas, no mínimo 0,855 × o piso da King Spa: R$ 717 de domingo a quinta, R$ 855 de sexta e sábado em dez/26-fev/27 e R$ 1.123 de sexta e sábado de mar/27 em diante. Abaixo disso só na noite da regra dos 80%: mercado do quarto sem banheira, nunca acima da Regra G nem abaixo de R$ 630 ou do piso de feriado. Nos feriados, segue o piso de vitrine. Incluir a Regra G na definição de piso da seção 3."
+  },
+  {
+   "gravidade": "alta",
+   "onde": "plano_24_meses.md seção 4 (Carnaval 2027 '05/02 a 08/02/27', nota 'o calendário tira a terça 9/2'); JSON estadias.feriados e eventos (Carnaval 2027 05-08/02); feriados_2028 Carnaval 2028 (25-28/02) contra datas_2028 (25-29/02)",
+   "problema": "quartos.json (Carnaval 05-09/02/2027, piso_real R$ 1.000) e sazonalidade.json (05-09/02, estadia 3) incluem a terça 09/02. O plano tira essa noite do feriado, e ela passa a ser precificada como terça comum (piso R$ 1.085 enviados, cerca de R$ 456 no bolso com fator_real 0,42). Isso fica abaixo do piso de feriado de segurança de R$ 800, que a skill não pode romper (regras.md seção 2; quartos.json → piso_feriado_real_seguranca). A justificativa também é falsa: mudancas_calendario_2027 mantém 09/02 como Carnaval (só baixa o nível para 'média'). Em 2028 o JSON se contradiz: 29/02 está fora em feriados_2028 e dentro em datas_2028.",
+   "correcao": "Manter 09/02/2027 e 29/02/2028 no feriado, com piso de no mínimo R$ 800 no bolso (R$ 1.905 no Recanto e R$ 2.051 nas King Spa), como em quartos.json. Tirar a noite só com decisão do dono, listada na seção 8. Alinhar feriados_2028 e datas_2028."
+  },
+  {
+   "gravidade": "media",
+   "onde": "plano_24_meses.md seção 3, tabela 'Feriados, eventos e pacotes': 'Réveillon (véspera 29/12) | 29/12/26 | 2' e 'Réveillon 2026/27 (30→01 / 30→03, ordem 250k) | 30/12 a 02/01/27 | 3'; seção 4, pacotes ('2 a 4')",
+   "problema": "Estadias erradas para o Réveillon vigente. Em quartos.json e nas ordens dono-2026-11-03-festas-pacotes e dono-2026-11-30-reveillon-29-01, a véspera de 29/12/2026 tem mínimo 1 e máximo 3 (vende 29→30, 28→30, 29→01 e 27→30). Já a ordem dono-2026-11-16-reveillon-250k põe mínimo 2 em 30 e 31/12 (o pacote 30→01 tem 2 noites) e 3 só em 01-02/01 até o portão abrir. Com 3 no bloco inteiro, o pacote 30→01 do dono fica impossível. O próprio plano se contradiz: '3' numa tabela e '2 a 4' na outra.",
+   "correcao": "Véspera 29/12/2026: mínima 1, máxima 3. 30-31/12: mínima 2. 01-02/01: mínima 3 até o portão do 01→03 e 2 depois. Citar as três ordens."
+  },
+  {
+   "gravidade": "media",
+   "onde": "plano_24_meses.md seção 3 (tabelas da Moinhos e da King Spa 7, coluna Pacote de dez/26 e jan/27; evento 'Réveillon 2026/27 … ordem 250k'); JSON eventos[3]",
+   "problema": "A linha tem o rótulo 'ordem 250k', mas traz preços que contradizem a ordem dono-2026-11-16-reveillon-250k. O plano mostra Moinhos 2.381 / 3.780 / 5.000, King Spa 7 3.120 / 4.590, Afrodite 4.610 e Balcony 2.740. A ordem tem alvos de Moinhos 4.974, Panorâmica II 4.977, Panorâmica I 4.988, Afrodite 6.700, King Spa 7 4.988, King Spa 2 4.991 e Balcony 4.483, máximo do anúncio de R$ 6.000 (Afrodite R$ 8.000) e a trava 'preco_so_pela_ordem' nas 4 noites.",
+   "correcao": "Na faixa do Réveillon 2026/27, mostrar os valores e a escada/descida da ordem 250k (ou só a referência à ordem), sem faixa própria. O teto de R$ 5.000 vale fora dessas 4 noites."
+  },
+  {
+   "gravidade": "media",
+   "onde": "plano_24_meses.md seção 4 (pacote 'Natal 2026 … vigente (ordem do dono de 03/11)') e seção 3 (evento 'Natal 2026 (23→25, ordem vigente)': Moinhos 2.381 / 2.381 / 4.320, Panorâmica I 2.490, Afrodite 2.860); JSON pacotes[0] e eventos[0]",
+   "problema": "A descrição do Natal 2026 está velha e omite duas ordens vigentes. (1) dono-2026-11-30-natal-flexivel: 23→25, 23→26, 24→26 e 25→27, mais os colaterais aprovados 22→25 e 24→27; máximo 3 em 23-24/12; 24/12 com entrada aberta e saída fechada. (2) dono-2026-11-30-natal-recanto-dois-passos: o 1º passo é AMANHÃ, 09/12 (com menos de 8 de 16 vendidas: Moinhos 2.450, Panorâmicas 2.900, Afrodite 3.335); o 2º é em 16/12 (Moinhos e Panorâmica II 1.905, Panorâmica I 2.000, Afrodite 2.300 = R$ 800 líquidos). O 'piso 2.381' do plano contradiz o 2º passo do dono.",
+   "correcao": "Descrever o Natal 2026 pelas ordens de 30/11 (flexível e dois passos), sem faixa própria, e incluir o passo de 09/12 na seção 1 ('agora estamos atrás')."
+  },
+  {
+   "gravidade": "media",
+   "onde": "Pacotes de Natal 2027 e 2028: md seção 4 (tabela de pacotes e 'Natal 2027 | 24/12 a 25/12/27'), seção 3 ('Natal 2027 (23→25) 23/12 a 24/12/27'), seção 8 D-4; JSON feriados_2028 (Natal 2027 nota; Natal 2028 estadia 2) e pacotes",
+   "problema": "Há três versões do Natal 2027. (a) Pacote 23→25 com o sábado 25/12 aberto, ou 24→26. (b) A nota de feriados_2028 diz chegadas 23 ou 24, saídas 26 ou 27 e sábado 25/12 fechado. (c) O feriado começa em 24/12, mas o pacote usa a noite de 23/12, que fica sem piso nem estadia de feriado. A proposta também ignora o formato flexível que o dono aprovou em 30/11. No Natal 2028, o pacote 22→25 é de 3 noites, mas o feriado tem estadia 2, e assim 22→24 (fora do pacote) passa a vender. Abrir a saída no sábado 25/12/2027 exige ordem nova do dono (Regra H, 'exceção só com nova ordem').",
+   "correcao": "Uma versão só por ano, como proposta ao dono. Sugestão para 2027: o formato flexível de 30/11, ajustado ao sábado (23→26, 24→26, 24→27, 23→27), com o sábado 25/12 fechado, salvo ordem expressa. Incluir 23/12 no feriado se ele fizer parte do pacote. No Natal 2028, estadia 3 em 22/12 se o pacote for 22→25, ou só 24→26."
+  },
+  {
+   "gravidade": "media",
+   "onde": "plano_24_meses.json → feriados_2028 (Proclamação da República 2028, estadia_minima 1) e estadias.feriados (Tiradentes 2027 e Proclamação 2028 = 1); md seção 4 e seção 8 D-5",
+   "problema": "O próprio plano diz que 'reduzir estadia de feriado é só com o dono' e que pela regras.md os feriados mantêm 2 noites, mas grava estadia 1 na Proclamação de 2028 já no formato de quartos.json, pronto para cadastrar. Além disso, a D-5 ('tratar como noite comum… e estadia 1') contradiz a estadia pelo dia de chegada: como noite comum, a quarta (21/04/2027 e 15/11/2028) tem mínimo 2. Só a terça tem 1. O Tiradentes 2027 tem 1 hoje só porque o calendário de sazonalidade, que vale para feriado, pede 1.",
+   "correcao": "Proclamação 2028: estadia 2 (ou sem o campo, com o calendário em 2) até o dono decidir. Na D-5: 'como noite comum, terça 1 e quarta 2, piso de R$ 500 no Genius 1, ou seja, tirar o feriado de quartos.json'. Também registrar que o Tiradentes 2027 já está com 1 pelo calendário."
+  },
+  {
+   "gravidade": "media",
+   "onde": "plano_24_meses.md seção 3 ('Afrodite: Panorâmica I × 1,15 em sex, sáb') e seção 5 (piso de fim de semana: 'percent_min … 70 na Afrodite'); JSON relacoes_entre_quartos.Afrodite e faixas da Afrodite fds",
+   "problema": "A regra da Afrodite de 15% acima da Panorâmica I é a decisão 7 do plano de 09/11, que vale só até 28/02/2027 (regras.md 4f: 'Fora do período valem as regras anteriores até nova ordem'). De 01/03/2027 em diante volta a regra do dono de 27/10: fim de semana fora de feriado de R$ 1.600 a R$ 1.800 na vitrine, com horizonte de 95 dias (parametros.afrodite_fds_publico). Mesmo assim, o plano usa ×1,15 nos 24 meses, com alvo de fim de semana de R$ 1.970 a R$ 2.360 enviados (cerca de R$ 1.180 a R$ 1.420 na vitrine) em 19 meses. Ao mesmo tempo, a seção 5 propõe um piso de fim de semana no PriceLabs de 1.500 × 1,70 = R$ 2.550, acima do alvo do próprio plano nesses meses.",
+   "correcao": "Levar ao dono (seção 8) se a decisão 7 continua depois de 28/02/2027. Se não continuar, faixas de fim de semana da Afrodite nos próximos 95 dias de no mínimo R$ 1.600 ÷ fator público. Em qualquer caso, alinhar o percent_min da Afrodite com as faixas (ou não usar percent_min nela)."
+  },
+  {
+   "gravidade": "media",
+   "onde": "plano_24_meses.md seção 5, prioridade 1 'Estadia mínima nos anúncios' ('órfã de 1 noite, no grupo e nos 4 anúncios… É o que segura a Regra A em 2028')",
+   "problema": "No PriceLabs, a regra de órfã sobrescreve a estadia por data. Isso já foi observado em regras.md ('o dia órfão do PriceLabs solta também noite de feriado'), e o dono só aceitou fora de pacote. A opção 'Do not overwrite date override' (disable_dso_overwrite / dso_enforce) exige liberação do PriceLabs. Pôr órfã 1 em todos os anúncios, incluindo a Afrodite, e usar isso como base de 2028 pode mandar 1 noite para noites de pacote de Natal e Réveillon (o dono disse 'nunca em pacote'). Além disso, a órfã do PriceLabs é a lacuna entre duas reservas, não 'a noite seguinte esgotada' da regra do dono.",
+   "correcao": "Antes de gravar, pedir ao suporte a opção de não sobrescrever a regra por data, ou limitar a regra de órfã com janelas que excluam os pacotes. Manter as noites de pacote protegidas por estadia mínima e máxima no Beds24 e auditar no calendario_12m. Escrever 'estadia pelo dia de chegada', não 'Regra A'."
+  },
+  {
+   "gravidade": "media",
+   "onde": "plano_24_meses.md seção 6 (linha Booking: 'tarifa não reembolsável 8-10% abaixo da flexível… meta cancelamento 32% → 22%') e seção 8 D-7",
+   "problema": "Tarifa não reembolsável com desconto é desconto de OTA ou plano de tarifa da Booking. Isso está na lista do que é proibido sempre (regras.md seção 1; limites_seguranca.proibido: 'descontos de OTA', 'ofertas da Booking'). O plano coloca isso entre as 'Ações' com meta. Ela também se soma ao Genius 1: o preço mais descontado cai cerca de 10%, e os pisos de R$ 500/850 em enviado teriam de subir (cerca de R$ 1.085 → 1.205 e R$ 1.778 → 1.975 no Recanto). Os fatores e a receita da meta (0,60/0,64; realização 0,52/0,50) não levam isso em conta.",
+   "correcao": "Tirar das ações e da meta. Deixar só na seção 8, marcado como 'proibido para a skill; só o dono, na extranet'. Exigir antes a nova medição do fator de vitrine e o recálculo dos pisos enviados."
+  },
+  {
+   "gravidade": "media",
+   "onde": "plano_24_meses.md seção 6, linha 'Airbnb e Expedia' ('Airbnb da Villa sem diária abaixo de R$ 450 líquida')",
+   "problema": "Os pisos do dono são de preço final 'nas plataformas' (R$ 500 de domingo a quinta e R$ 850 de sexta e sábado nas suítes com banheira; limites_seguranca). A meta de R$ 450 líquidos em qualquer dia fica abaixo do piso de fim de semana e cria uma régua diferente da do dono. Com fator_canal do Airbnb na Villa de 0,31, um enviado de R$ 1.314 rende cerca de R$ 407.",
+   "correcao": "Exprimir a meta do Airbnb como preço final nas suítes com banheira de pelo menos R$ 500 (domingo a quinta) e R$ 850 (sexta e sábado), com a Balcony fora. Corrigir o repasse antes de usar o Airbnb na meta."
+  },
+  {
+   "gravidade": "baixa",
+   "onde": "plano_24_meses.md seção 5, linhas 'Ordem do Recanto na configuração' e 'Base abaixo do mínimo'",
+   "problema": "As duas propostas de base se contradizem. Uma põe a Panorâmica II entre R$ 990 e R$ 1.000. A outra põe 'base ≈ mínimo × 1,05-1,10' na Moinhos, nas duas Panorâmicas e na Balcony, o que dá R$ 1.139-1.194 nas três suítes do Recanto. A segunda proposta também passa do limite de ±15% por semana (limites_seguranca.variacao_semanal_base_min): Moinhos +19-25% e Balcony +25-30% sobre a base de hoje, se a skill executar.",
+   "correcao": "Uma proposta só, com Moinhos < Panorâmica II < Panorâmica I. Mudança feita pelo dono, ou em passos de até 15% por semana contra referencia_semanal, com ordem expressa."
+  },
+  {
+   "gravidade": "baixa",
+   "onde": "plano_24_meses.json → faixas da Afrodite, dom-qui (alvo jun/28 1.760 e out/28 1.510; tetos de jan/27, abr/27, jul/27, ago/27, set/27, fev/28, mar/28, jun/28 e jul/28)",
+   "problema": "O arredondamento deixa a Afrodite entre 19,6% e 19,9% acima da Panorâmica I, abaixo dos 20% do dono (premio_minimo_semana). Exemplo: jun/28, 1.760 contra 1.470 × 1,20 = 1.764.",
+   "correcao": "Arredondar a Afrodite para cima (múltiplo de 10) depois de aplicar 1,20 de domingo a quinta e 1,05 de sexta, sábado e feriado."
+  },
+  {
+   "gravidade": "baixa",
+   "onde": "plano_24_meses.json → faixas da Balcony (cerca de 25 tetos com razão de 0,901 a 0,906; alvo de mar/27 sem 710)",
+   "problema": "O teto da Balcony passa de 90% da King Spa livre mais barata (o teto da Regra G). Exemplo: mar/28 sem, teto de 1.160 contra 0,90 × 1.280 = 1.152. O alvo de mar/27 sem (710) fica abaixo de 85,5% de 839 (717).",
+   "correcao": "Teto arredondado para baixo e piso/alvo arredondados para cima, dentro de 85,5% a 90%."
+  },
+  {
+   "gravidade": "baixa",
+   "onde": "plano_24_meses.json → estadias.temporada e periodos_2028 ('Pico de julho 2028 (9 a 29/7)', estadia 2 todos os dias)",
+   "problema": "O pico de julho de 2028, estimado, ocupa 21 dias e sobe para 2 noites 9 chegadas de domingo, terça e quinta acima da regra do dia. O precedente de 2027 (11-25/07, 15 dias) veio de ordem do dono de 01/11, e o calendário escolar de 2028 ainda não saiu.",
+   "correcao": "Limitar ao período de férias confirmado (ou a 15 dias, como em 2027) e confirmar com o dono. Até lá vale a regra do dia."
+  },
+  {
+   "gravidade": "baixa",
+   "onde": "plano_24_meses.md seção 3, 'Leituras importantes' (só dez/26-fev/27 subordinados às ordens)",
+   "problema": "A ordem de hoje (dono-2026-12-08-nova-base, até 31/12/2027) devolve ao valor em reais de antes (piso, teto e preço) os feriados de quartos.json e todo julho de 2027. As faixas do plano para os feriados de 2027 e para julho de 2027 não dizem que ficam abaixo dessa ordem.",
+   "correcao": "Marcar os feriados de 2027 e julho de 2027 como 'valor protegido pela ordem de 08/12'. As faixas do plano só entram nessas noites com decisão do dono ou depois da revisão trimestral."
+  }
+ ]
+}
+===== v2:48b775a152f8d9d5c2118b4223fff0b4a6d61daf6b1377b0ea2c84a31829b72e
+{
+ "problemas": [
+  {
+   "gravidade": "alta",
+   "onde": "plano_24_meses.md §2 \"Como foram feitas\" (linha 30) e metas_mensais[*].ocupacao_por_tipo_meta (sem/fds) de 2027 e 2028; origem: sintese_scripts/modelo.py, função mkt() (linhas 270-279), que lê mercado.json → futuro_mensal[mês].ocupacao_mercado.S12.semana/fds.ly_final",
+   "problema": "A base de ocupação do mercado por dom-qui e sex-sáb é o LY diário alinhado por dia da semana (−364 dias). Essa base inclui as noites de feriado de 2026: Carnaval 13-17/02, Páscoa 02-04/04, Tiradentes 18-20/04, Corpus 03-06/06, 9 de Julho 08-11/07, 7/9, 12/10, Finados e Consciência Negra. O próprio mercado.json → notas_metodo avisa que feriados móveis e fixos devem ser comparados por evento, não pelo LY diário. Ao mesmo tempo, o índice 1,45/1,35 foi medido contra o mercado sem feriados: em desempenho.json → vs_mercado, o fds do mercado em set/out/nov-26 é 47,8/37,0/48,7. Esses valores batem com a série diária limpa, enquanto o plano usa 53,8/47,3/58,8. Os feriados de 2027-28 ainda entram de novo como 'fer' a 58-90%, então a demanda de feriado é contada duas vezes. Exemplos do Recanto: fds de nov/27 com meta de 82,4% (pela base limpa: 48,7×1,35 = 65,7%), out/27 64,8% contra 50%, abr/27 78,8% contra ~60%. O dom-qui de fev/27 sai de uma base de 25,7%, mas sem o Carnaval de 2026 a base é 17,9%. Só fev/27 do Recanto fica ~R$ 26 mil (15%) acima. Estimativa total: ~R$ 150-165 mil por pousada por ano, ~R$ 310 mil (≈6%) em 2027 e outro tanto em 2028. Usei a diária da Moinhos/King Spa 7, então o efeito real é um pouco maior.",
+   "correcao": "Recalcular a base de mercado dom-qui e sex-sáb sem as noites de feriado, véspera e evento de 2026 (mercado_realizado_recanto.json, filtrando as noites de feriado de 2026), que é a mesma base em que o índice foi medido. A alternativa é medir o índice contra a base com feriados, mas nunca misturar as duas. Refazer meta, base, folga, anual e as listas de meses abaixo do mínimo. Com esta correção e a do item 3, a meta de 2027 cai para ~R$ 4,9 milhões (≈84% do mínimo) e a de 2028 para ~R$ 5,4 milhões (≈93%)."
+  },
+  {
+   "gravidade": "alta",
+   "onde": "plano_24_meses.md Resumo item (2)-(3) (linhas 9 e 30) e metas_mensais de 2027-28; modelo.py linhas 308-330 (a elasticidade ELAST só entra quando faixa.presa_no_piso)",
+   "problema": "A meta mantém o índice de ocupação de set-nov/26 (1,45 dom-qui e 1,30-1,35 fds) e ao mesmo tempo sobe a diária recebida 40-75%. Esse índice foi conseguido vendendo abaixo do mercado. Contra o S12 (mercado.json), o realizado de set-nov/26 tem, no Recanto, índice de ocupação de 1,46-1,63, de diária de 0,72-0,88 e de RevPAR de 1,17-1,29; na Villa, RevPAR de 1,04-1,19. O plano para set-nov/27 mantém a ocupação (Recanto 1,42-1,62) com índice de diária de 1,18-1,24, o que dá RevPAR de 1,67-1,98 no Recanto e 1,34-1,59 na Villa. Em 2028, fev, abr, set e nov do Recanto ficam com RevPAR de 2,01-2,14 contra o mercado de 2026, acima do indice_maximo 2,0 de metas_faturamento.json. O caso do fds: realizado do Recanto de 58-75% a R$ 626-792; o plano põe 65-82% com o piso sozinho já em R$ 925 recebidos (1.778 × 0,52). O modelo não tem nenhuma elasticidade fora das noites presas no piso. A evidência mais recente vai contra a premissa: depois dos pisos do Genius 1, o índice de dez/26 está em 0,99 e o de jan/27 em 0,68, e o MPI da Moinhos nos próximos 30 dias é 0,51. Set/27 e out/27 do Recanto ficam 24-38% acima do 'realista' do próprio dono (217 e 178 mil).",
+   "correcao": "Pôr na meta uma resposta de ocupação ao preço também fora do piso. Exemplo: índice de ocupação × (índice de diária do plano ÷ índice de diária de set-nov)^−e, com e de 0,5 a 1,0, calibrado pelo ritmo de dez/26 a jan/27 depois de 03/12. Outra saída é limitar o índice de RevPAR ao medido (1,2-1,3 no Recanto e 1,1-1,2 na Villa) mais o valor explícito das alavancas. Mostrar o índice de RevPAR implícito em cada mês na tabela da seção 2."
+  },
+  {
+   "gravidade": "alta",
+   "onde": "plano_24_meses.json → faixas (tipo fer/pac) e metas_mensais.adr_enviada_alvo; plano_24_meses.md §3 tabela Moinhos (dez/27 e dez/28) e linha 246; modelo.py linhas 226-233 ('evento de referência do mês = o de maior âncora') e linha 315 (faixa_lookup por mês e tipo)",
+   "problema": "Cada mês tem uma única faixa fer e uma única faixa pac, tirada do evento de maior âncora, e o modelo aplica esse alvo a todas as noites desse tipo no mês. Assim, o Natal 2027 (23-24/12) e o Natal 2028 (22-24/12) entram com o alvo do Réveillon: Moinhos a R$ 3.780 e R$ 4.390, quando a tabela de eventos dá R$ 2.381 e R$ 2.670. Pelo mesmo motivo, o CBQ (15-18/09/27) e o L'Étape entram ao preço do 7 de Setembro (R$ 2.560 contra R$ 2.210 e R$ 2.030), e Proclamação e Consciência de 2028 ao preço de Finados. A diária enviada do Recanto bate com a faixa única: dez/27 1.995 (cálculo por evento: 1.842), dez/28 2.335 (2.082), set/27 1.888 (1.797). A receita superestimada (com a ocupação por evento: Natal 65%, Réveillon 90%) fica em ~R$ 38 mil no Recanto e ~R$ 25 mil na Villa em 2027, e ~R$ 58 mil e ~R$ 28 mil em 2028. Por mês: dez/28 do Recanto −R$ 30 mil (−9%), set/27 da Villa −R$ 18 mil (−9%), dez/27 do Recanto −R$ 16 mil. Na operação, a faixa 'pac' de dez/28 (alvo R$ 4.390, 6 noites) aplicada ao Natal 2028 pede preço de Réveillon.",
+   "correcao": "Precificar cada noite fer/pac pelo alvo do próprio evento (eventos[*].faixas), não pela faixa do mês. Gerar faixas por evento ou dividir fer/pac por evento dentro do mês e refazer as metas mensais. Na tabela da Moinhos e da King Spa 7, listar Natal e Réveillon em linhas separadas no mês de dezembro."
+  },
+  {
+   "gravidade": "media",
+   "onde": "plano_24_meses.md §3 'Os outros quartos' (Afrodite: '× 1,15 em sex, sáb') e faixas Afrodite/fds; §5 prioridade 1 (percent_min 70 na Afrodite); configuracao.json → recomendacoes_concretas",
+   "problema": "As faixas de fim de semana da Afrodite (fora de feriado) não respeitam a ordem do dono em regras.md (linhas 154 e 281): sexta e sábado fora de feriado entre R$ 1.600 e 1.800 na vitrine, piso e teto, ou seja ~R$ 2.667-3.000 enviados (÷0,60), ou R$ 2.712-3.051 pelo fator de 0,59 da regra. No plano, a Afrodite fds tem piso R$ 1.500-1.867 e alvo R$ 1.970-2.240 de fev a mai e de ago a nov/27 (vitrine ~R$ 1.180-1.340, abaixo do piso do dono). O teto chega a R$ 5.280 em jul/27, acima dos R$ 1.800 de teto em até 95 dias. A proposta da seção 5, percent_min 70, dá R$ 2.550 (1.500 × 1,70), também abaixo do piso da regra.",
+   "correcao": "Nas faixas da Afrodite em sex-sáb fora de feriado, usar piso de R$ 1.600 ÷ fator público e teto de R$ 1.800 ÷ fator público (até 95 dias), com a regra dos +5% sobre a mais cara como mínimo. Trocar o percent_min da Afrodite para ~78-81 (R$ 2.670-2.715) ou deixar o piso de fds com as regras por data. Refazer a receita da Afrodite, que sobe um pouco."
+  },
+  {
+   "gravidade": "media",
+   "onde": "plano_24_meses.json → pisos_enviados (feriado 2.381/1.905 no Recanto e 2.564/2.051 na Villa), faixas e eventos com presa_no_piso; md §3 linhas 251-252 e §5 linhas 390-391; modelo.py linha 140 (piso_feriado usa quartos.json fator_real 0,42/0,39) e linha 21 (F_REAL já assume o Genius 1)",
+   "problema": "O plano não usa o mesmo fator nos dois lugares. A seção 5 diz que o fator_real sobe com o Genius 1 para ~0,47/0,44, e o F_REAL da receita (0,52/0,50) já embute esse ganho. Mesmo assim, todos os pisos de feriado do plano saem do fator antigo: R$ 1.000 no bolso = 2.381 no Recanto (com 0,4725 seriam ~2.116) e 2.564 na Villa (com 0,439, ~2.278); R$ 800 = 1.905 e 2.051 (seriam ~1.693 e ~1.822). Por isso a King Spa aparece 'presa no piso' em 16 meses de feriado. A tese de que a Villa fica mais cara que o Recanto nos feriados (~R$ 1.640 públicos) e a proposta de baixar a Villa para R$ 800 no bolso foram calculadas com esse piso velho. Com o fator novo, o piso da Villa fica em ~R$ 1.458 públicos, perto da mediana com hidro no 12/10 (R$ 1.465).",
+   "correcao": "Recalcular os pisos de feriado (e o da Balcony, hoje R$ 1.887/1.510 por 0,53) com o fator do Genius 1, ou então manter o fator antigo também no F_REAL. Refazer as marcas de presa_no_piso e reavaliar a proposta de R$ 800 na Villa depois da troca de fator."
+  },
+  {
+   "gravidade": "media",
+   "onde": "plano_24_meses.json → premissas.fator_publico.Villa = 0,64 contra quartos.json → parametros.fator_vitrine_fds.Villa = 0,647 e fator_vitrine_semana.Villa = 0,596; pisos_enviados.Villa.sex_sab = 1.314; md §5 (percent_min 57 na King Spa)",
+   "problema": "Os fatores da Villa não fecham entre si. O preço do Genius 1 (vitrine) não pode ficar acima do preço público sem login, mas o plano usa público = 0,64 × enviado e piso de fds = R$ 850 ÷ 0,647 = R$ 1.314. Com o público em 0,64, o piso de R$ 1.314 aparece a R$ 841 sem login e a ~R$ 757 no Genius 1, abaixo dos R$ 850 do dono. Ou o piso de fds da Villa está ~11% baixo (deveria ser ~R$ 1.476 = 850 ÷ (0,64 × 0,90)), ou o fator público de 0,64 está baixo, e aí todos os alvos da Villa, que são público ÷ 0,64, estão altos.",
+   "correcao": "Medir de novo a vitrine do Genius 1 e o preço público da Villa na mesma data e no mesmo quarto. Fixar um par de fatores coerente (vitrine ≤ público × 0,90) e refazer o piso de fds, o percent_min (~76 se o público for mesmo 0,64) e as faixas da Villa."
+  },
+  {
+   "gravidade": "media",
+   "onde": "plano_24_meses.md Resumo (linha 11: 'A meta de dez/26 e jan/27 já usa o ritmo real'), linha 479 e metas_mensais 2026-12/2027-01; modelo.py linhas 336-360",
+   "problema": "As metas de dez/26 e jan/27 não seguem o ritmo real. Saem da projeção 'aditiva com índice' do desempenho.json, que aplica à retomada do mercado o índice de set-nov (Recanto 1,55; Villa 1,41). No Recanto, jan/27 ainda leva +10%: 189 mil × 1,10 = 208 mil. O ritmo medido hoje é outro: índice de 0,99 em dez/26 (Natal 0,49) e de 0,68 em jan/27 no Recanto. A projeção pelo ritmo (multiplicativa) dá R$ 147 mil em dez/26 e R$ 118,5 mil em jan/27 no Recanto. A meta de jan/27 fica 76% acima do ritmo medido e é a mais otimista das projeções, não um corte.",
+   "correcao": "Trocar o texto para 'projeção aditiva com o índice de set-nov' e registrar a premissa de que o índice volta de 0,68 para 1,55. Ou ancorar a meta na projeção multiplicativa mais o efeito estimado das ações (campanha e preço), com teto explícito."
+  },
+  {
+   "gravidade": "media",
+   "onde": "plano_24_meses.json → feriados_2028 e periodos_2028; md §4 'Datas de 2028 a cadastrar' (linha 346: 'validado') e §5 prioridade 3",
+   "problema": "A validação de 1 noite por período só vale dentro da lista nova. Aplicada aos arquivos da skill, ela gera duplicidade. O periodos_2028 começa em 30/12/2027, mas sazonalidade.json já tem 'Réveillon 2027/2028' de 29/12 a 31/12/2027, e mudancas_calendario_2027 só mexe no dia 29/12; as noites de 30 e 31/12/2027 ficam em dois períodos. O feriados_2028 repete o 'Natal 2027' (24-25/12), que já está em quartos.json, e põe 'Réveillon 2027/28' de 30/12 a 01/01 por cima do 'Réveillon' de 29-31/12/2027 que existe lá.",
+   "correcao": "Marcar essas entradas como substituição, não acréscimo: trocar o período de 29-31/12/2027 do sazonalidade.json pelos de 29/12 e 30/12-01/01, tirar o Natal 2027 do feriados_2028 (ou marcá-lo como substitui) e validar a cobertura depois de juntar tudo nos arquivos reais."
+  },
+  {
+   "gravidade": "baixa",
+   "onde": "plano_24_meses.md §1 linha 26 ('Melhores quartos')",
+   "problema": "Os números não batem com desempenho.json → quartos_realizado_set_nov_2026. A Panorâmica I fez 67% (o texto diz 68%), a Afrodite 61,5% (68%), a King Spa 2 75,3% (85%) e a Moinhos 44,1% (45%).",
+   "correcao": "Panorâmica I 67% a R$ 643; Afrodite 62%; King Spa 2 75%; King Spa 7 74%; Moinhos 44%; Balcony 25%."
+  },
+  {
+   "gravidade": "baixa",
+   "onde": "plano_24_meses.md §9 linha 478 (risco de oferta)",
+   "problema": "O texto diz que, se a ocupação do mercado cair mais 3-5 pontos, a meta de 2028 cai ~5%. Refazendo com as próprias premissas (índice 1,35-1,45 sobre as noites dom-qui e fds de 2028), −3 pontos tiram ~R$ 293 mil (5,0%) e −5 pontos tiram ~R$ 480 mil (8,3%).",
+   "correcao": "Escrever 'cai 5% a 8%'."
+  },
+  {
+   "gravidade": "baixa",
+   "onde": "plano_24_meses.md §3 linha 174 e modelo.py linha 172 ('o mercado fechou o Natal de 2026 em 53-62%')",
+   "problema": "O Natal de 2026 ainda não aconteceu (hoje é 08/12/2026). Os 53/62% citados em mercado.json → resumo são do Natal de 2025, da lista de feriados dos últimos 12 meses.",
+   "correcao": "Trocar para 'Natal de 2025 em 53-62%'."
+  },
+  {
+   "gravidade": "baixa",
+   "onde": "plano_24_meses.md §3 tabela de eventos, linhas 261-262",
+   "problema": "A estadia do Réveillon de 2026 diverge da configuração vigente. A véspera 29/12/26 aparece com estadia 2, mas quartos.json tem 1 e a ordem 250k vende 29→30. O Réveillon 2026/27 aparece com 3, mas quartos.json tem 2 e o próprio quadro de pacotes (linha 340) diz '2 a 4', com 30→01 de 2 noites.",
+   "correcao": "Usar estadia 1 na véspera 29/12/26 e 2 no Réveillon 2026/27, como em quartos.json e na ordem."
+  },
+  {
+   "gravidade": "baixa",
+   "onde": "plano_24_meses.json → feriados_2028 e periodos_2028 (Natal 2028 com estadia_minima 2) contra md §4 quadro de pacotes (linha 343) e D-4",
+   "problema": "O pacote proposto é 22→25/12/2028 (3 noites), mas o cadastro sugerido põe estadia 2 de 22 a 24/12, o que deixa vender 22→24 e não segura o pacote. Já a alternativa 24→26 usa a noite de 25/12, que fica fora do feriado e do pacote no cadastro e no modelo.",
+   "correcao": "Pôr estadia 3 na chegada de 22/12 e decidir se a noite de 25/12/2028 entra como pacote ou feriado (com preço e nível de Natal)."
+  },
+  {
+   "gravidade": "baixa",
+   "onde": "metas_mensais jun/jul de 2027 e 2028 → ocupacao_por_tipo_meta (fer contra fds) e modelo.py linhas 312-317",
+   "problema": "As noites de evento e feriado do inverno ficam com ocupação menor que as noites comuns. Em jul/27 do Recanto: fer 82,6% (9 de Julho e Festival, pelo nível 'alta' a 76%), fds comum 95,9% e dom-qui 85,1%. Em jun/27: fer 85,5% contra fds 95,9%. Em jul/28: fer 78,7%. Em 2026, 9-11/07 e os Namorados ficaram entre as noites mais cheias do mercado (88-96%). O efeito na receita é pequeno, porque o preço dessas noites é maior, mas a ordem das ocupações está invertida.",
+   "correcao": "Usar para fer/evento o maior entre o nível do calendário e a ocupação do fds do mesmo mês."
+  },
+  {
+   "gravidade": "baixa",
+   "onde": "modelo.py linha 198 (p50 do Réveillon fixo em 2.100) e md §3 tabela de eventos (Réveillon 2026/27 e 2027/28 a R$ 2.100)",
+   "problema": "A mediana pública do Réveillon está escrita à mão e fica acima do que foi medido na Booking em concorrentes.json: hidro × 1,252 dá R$ 1.919 em 2 noites e ~R$ 2.010 em 3 noites. Os alvos de pacote ficam ~5-9% mais altos sem que o ajuste esteja documentado.",
+   "correcao": "Usar a medição (R$ 1.919-2.010) ou registrar o ajuste ('o mercado ainda não abriu tarifa'), com a revisão a D-120."
+  },
+  {
+   "gravidade": "baixa",
+   "onde": "premissas.fator_publico.Recanto = 0,60 (md §3 linha 135)",
+   "problema": "Na pesquisa de hoje, o preço público do Recanto com café dividido pelo menor enviado do PriceLabs (lp_*.json de 08/12) dá 0,607-0,624 em 7 datas de 2027, quase sempre 0,624. Com 0,60, todos os alvos enviados do Recanto ficam ~4% acima do percentil pretendido.",
+   "correcao": "Recalibrar para ~0,62, ou explicar por que 0,60 vence a medição de hoje."
+  },
+  {
+   "gravidade": "baixa",
+   "onde": "plano_24_meses.md Resumo linha 9 ('p8 a p23 dos hotéis com hidro')",
+   "problema": "O intervalo mistura dois conjuntos. Contra os hotéis com hidro, o Recanto está em p0-p15 (Carnaval p12 e p4 em 4 noites, Corpus p8, fds de julho p8-15, Réveillon p14 e p0 em 3 noites). O p19-p23 é contra o conjunto 9+.",
+   "correcao": "Escrever 'p0-p15 dos hotéis com hidro (p19-p43 do conjunto 9+)'."
+  },
+  {
+   "gravidade": "baixa",
+   "onde": "plano_24_meses.md §2, tabela Recanto 2027, out/27 (coluna Meta ÷ mínimo)",
+   "problema": "O arredondamento está errado: 245.200 ÷ 220.000 = 111,5%, e o texto mostra 112%.",
+   "correcao": "Escrever 111%."
+  }
+ ],
+ "veredito": "A aritmética fecha. Em todos os meses, receita = ocupação × diária × 16 ou 15 unidades × noites do mês, com erro abaixo de 0,2%, nos cenários meta, base e folga. Os totais anuais, o % do mínimo e as listas de meses abaixo do mínimo estão certos, e o texto bate com o JSON nas tabelas de metas, faixas e eventos. O calendário de 2028 também está correto: Carnaval em 28-29/02 (Cinzas 1/3), Paixão em 14/04, Páscoa em 16/04, Corpus Christi em 15/06; Tiradentes na sexta; 7/9, 12/10 e Finados na quinta; Proclamação na quarta; Consciência Negra e Natal na segunda; 1/1/2028 no sábado; eleições em 1/10 e 29/10. As noites de 2028 estão cobertas uma única vez. O problema está nas premissas que geram as metas, que saem infladas. (1) A base de ocupação do mercado inclui os feriados de 2026, mas o índice foi medido sem eles, então a demanda de feriado é contada duas vezes: ~R$ 300 mil por ano (≈6%). (2) Todas as noites de feriado e pacote do mês recebem o preço do evento mais caro: ~R$ 63 mil em 2027 e ~R$ 86 mil em 2028, com o Natal pago a preço de Réveillon. Só com essas duas correções, a meta de 2027 cai de R$ 5,27 milhões para ~R$ 4,9 milhões (≈84% do mínimo) e a de 2028 para ~R$ 5,4 milhões (≈93%). (3) Falta elasticidade: o plano mantém o índice de ocupação de set-nov com diária 40-75% maior, o que dá um índice de RevPAR de 1,7-2,0 contra 1,2-1,3 medido, e o ritmo de dez/26 a jan/27 depois dos pisos (índice 0,99 e 0,68) já vai contra essa premissa. Também há fatores incoerentes (piso de feriado com o fator antigo e fator público da Villa abaixo do fator de vitrine do Genius 1), uma faixa da Afrodite fora da ordem do dono e alguns números e estadias que não batem com a fonte. Dá para usar como estrutura e calendário, mas as metas mensais precisam ser refeitas antes de virarem referência de cobrança."
+}

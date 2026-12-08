@@ -1,0 +1,283 @@
+{
+ "rotulo": "julfds",
+ "checkin": "2027-07-16",
+ "checkout": "2027-07-18",
+ "noites": 2,
+ "consultas": [
+  "julfds__cafe_hidro.json",
+  "julfds__cafe_livre.json",
+  "julfds__cafe_max1000.json",
+  "julfds__cafe_min1001.json"
+ ],
+ "opcoes_9mais_3km": 67,
+ "preco_noite_9mais_3km": {
+  "n": 67,
+  "p25": 805.0,
+  "mediana": 1208.28,
+  "p75": 1468.68,
+  "min": 198.0,
+  "max": 12824.99
+ },
+ "preco_noite_9mais_3km_pousadas_hoteis": {
+  "n": 60,
+  "p25": 963.17,
+  "mediana": 1240.48,
+  "p75": 1510.57,
+  "min": 615.86,
+  "max": 12824.99
+ },
+ "hidro_no_quarto_confirmado": {
+  "n": 26,
+  "p25": 1233.2,
+  "mediana": 1383.15,
+  "p75": 1829.0,
+  "min": 698.06,
+  "max": 2636.98
+ },
+ "hidro_no_quarto_estimado_quarto_hidro": {
+  "n": 26,
+  "p25": 1543.97,
+  "mediana": 1731.71,
+  "p75": 2289.91,
+  "min": 873.97,
+  "max": 3301.5
+ },
+ "hidro_qualquer_sinal": {
+  "n": 48,
+  "p25": 780.71,
+  "mediana": 1226.45,
+  "p75": 1458.38,
+  "min": 198.0,
+  "max": 3456.0
+ },
+ "classe_a_hidro_vista": {
+  "n": 6,
+  "p25": 1346.17,
+  "mediana": 1469.42,
+  "p75": 1723.53,
+  "min": 990.65,
+  "max": 2204.0
+ },
+ "recanto_noite": 961.46,
+ "recanto_percentil_9mais": 31.3,
+ "recanto_percentil_hidro_conf": 7.7,
+ "recanto_aparece_na_busca_9mais": true,
+ "villa_noite": 970.8,
+ "villa_percentil_9mais": 32.8,
+ "villa_percentil_hidro_conf": 11.5,
+ "top10_mais_caros": [
+  [
+   "Pousada Pinheiro Real",
+   12824.99,
+   9.1
+  ],
+  [
+   "Hotel Boutique QUEBRA-NOZ",
+   3456.0,
+   9
+  ],
+  [
+   "Chateau La Villette",
+   2636.98,
+   9.5
+  ],
+  [
+   "Hotel Vila Inglesa",
+   2594.7,
+   9.5
+  ],
+  [
+   "Villa Amistà Pousada Boutique",
+   2365.68,
+   9.6
+  ],
+  [
+   "L.A.H. Hostellerie",
+   2204.0,
+   9.8
+  ],
+  [
+   "Altitude Lodge",
+   1916.62,
+   null
+  ],
+  [
+   "Hotel Le Renard - Campos do Jordao",
+   1901.9,
+   9.3
+  ],
+  [
+   "Pousada Villa Capivary Campos do Jordão",
+   1890.19,
+   null
+  ],
+  [
+   "Casa Regaleira Hotel Boutique",
+   1860.0,
+   9.8
+  ]
+ ],
+ "hidro_confirmados_lista": [
+  [
+   "Pousada Araucária Village",
+   698.06,
+   null,
+   1.17
+  ],
+  [
+   "Pousada Benevento",
+   946.26,
+   null,
+   0.72
+  ],
+  [
+   "Pousada Casa Pinha em Campos do Jordão",
+   966.7,
+   9.6,
+   2.23
+  ],
+  [
+   "Euro Suit Campos do Jordão - 950 m da Vi",
+   984.21,
+   9,
+   0.55
+  ],
+  [
+   "Pousada Casa Redonda",
+   1170.0,
+   9.2,
+   2.47
+  ],
+  [
+   "Pousada Ville Le Mont - Campos do Jordao",
+   1179.0,
+   null,
+   1.29
+  ],
+  [
+   "Pousada Victoria Villa Campos do Jordão",
+   1230.27,
+   9.3,
+   0.75
+  ],
+  [
+   "Araucária Lodge - 800 metros do Capivari",
+   1242.0,
+   9.2,
+   1.95
+  ],
+  [
+   "Villa du Chocolat",
+   1293.5,
+   9.3,
+   2.69
+  ],
+  [
+   "Pousada das Lavandas",
+   1324.23,
+   9.7,
+   0.44
+  ],
+  [
+   "Casa Três Rios - Campos do Jordão",
+   1326.78,
+   9.5,
+   1.95
+  ],
+  [
+   "Pousada Vila Tio Lé",
+   1350.0,
+   null,
+   1.21
+  ],
+  [
+   "Pousada Hortelã Village",
+   1354.31,
+   9.6,
+   1.99
+  ],
+  [
+   "Matsubara Pousada",
+   1412.0,
+   null,
+   0.92
+  ],
+  [
+   "Hotel Solar d'Izabel",
+   1448.72,
+   null,
+   2.05
+  ],
+  [
+   "Kaliman Pousada Campos do Jordão",
+   1487.36,
+   null,
+   0.8
+  ],
+  [
+   "DOM Hotel",
+   1526.85,
+   9.3,
+   1.38
+  ],
+  [
+   "Hotel Savoy Excellence",
+   1763.0,
+   9.5,
+   0.09
+  ],
+  [
+   "Secreto Boutique Hotel",
+   1789.09,
+   9.2,
+   1.46
+  ],
+  [
+   "Champet Boutique Hotel",
+   1842.3,
+   null,
+   1.93
+  ],
+  [
+   "Pousada Big Bear",
+   1855.35,
+   null,
+   1.85
+  ],
+  [
+   "Casa Regaleira Hotel Boutique",
+   1860.0,
+   9.8,
+   2.16
+  ],
+  [
+   "Pousada Villa Capivary Campos do Jordão",
+   1890.19,
+   null,
+   1.55
+  ],
+  [
+   "Hotel Le Renard - Campos do Jordao",
+   1901.9,
+   9.3,
+   2.17
+  ],
+  [
+   "L.A.H. Hostellerie",
+   2204.0,
+   9.8,
+   1.33
+  ],
+  [
+   "Chateau La Villette",
+   2636.98,
+   9.5,
+   0.38
+  ]
+ ],
+ "recanto_hotel_names": {
+  "noite": 1014.87,
+  "percentil_9mais": 35.8,
+  "percentil_hidro_conf": 15.4
+ }
+}

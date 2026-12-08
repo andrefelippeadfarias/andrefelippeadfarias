@@ -1,0 +1,116 @@
+{
+ "julsem": {
+  "presentes": 30,
+  "ausentes": 16,
+  "pct_ausentes": 34.8,
+  "exemplos_ausentes": [
+   "ANC Montanha - 7 minutos do Capivari",
+   "Alma Hotel",
+   "Caminho das Pedras Pousada de Charme",
+   "Casa Regaleira Hotel Boutique",
+   "Kaliman Pousada Campos do Jordão",
+   "Pousada Blue Village by Concavus",
+   "Pousada D'Biagy Premium",
+   "Pousada D'Biagy Raízes",
+   "Pousada Dom Alfredo José",
+   "Pousada Itália Moderna",
+   "Pousada La Sierra",
+   "Pousada Luis XV"
+  ]
+ },
+ "julfds": {
+  "presentes": 29,
+  "ausentes": 17,
+  "pct_ausentes": 37.0,
+  "exemplos_ausentes": [
+   "ANC Montanha - 7 minutos do Capivari",
+   "Alma Hotel",
+   "Caminho das Pedras Pousada de Charme",
+   "Hotel Chateau",
+   "Pousada Blue Village by Concavus",
+   "Pousada Cantinho da Serra",
+   "Pousada Chateau Elegance",
+   "Pousada D'Biagy Premium",
+   "Pousada D'Biagy Raízes",
+   "Pousada Dom Alfredo José",
+   "Pousada Itália Moderna",
+   "Pousada La Sierra"
+  ]
+ },
+ "carnaval": {
+  "presentes": 17,
+  "ausentes": 29,
+  "pct_ausentes": 63.0,
+  "exemplos_ausentes": [
+   "Alma Hotel",
+   "Casa Regaleira Hotel Boutique",
+   "Casa Três Rios - Campos do Jordão",
+   "Chateau La Villette",
+   "DOM Hotel",
+   "Hotel Ascona",
+   "Hotel Chateau",
+   "Hotel Le Renard - Campos do Jordao",
+   "Hotel Savoy Excellence",
+   "Matsubara Pousada",
+   "Pousada Big Bear",
+   "Pousada Blue Village by Concavus"
+  ]
+ },
+ "corpus": {
+  "presentes": 12,
+  "ausentes": 34,
+  "pct_ausentes": 73.9,
+  "exemplos_ausentes": [
+   "Alma Hotel",
+   "Caminho das Pedras Pousada de Charme",
+   "Casa Regaleira Hotel Boutique",
+   "Casa Três Rios - Campos do Jordão",
+   "Chateau La Villette",
+   "DOM Hotel",
+   "Hotel Ascona",
+   "Hotel Chateau",
+   "Hotel Le Renard - Campos do Jordao",
+   "Hotel Savoy Excellence",
+   "Kaliman Pousada Campos do Jordão",
+   "Matsubara Pousada"
+  ]
+ },
+ "out12": {
+  "presentes": 21,
+  "ausentes": 25,
+  "pct_ausentes": 54.3,
+  "exemplos_ausentes": [
+   "ANC Montanha - 7 minutos do Capivari",
+   "Alma Hotel",
+   "Caminho das Pedras Pousada de Charme",
+   "Casa Três Rios - Campos do Jordão",
+   "Chateau La Villette",
+   "DOM Hotel",
+   "Hotel Ascona",
+   "Hotel Le Renard - Campos do Jordao",
+   "Kaliman Pousada Campos do Jordão",
+   "Matsubara Pousada",
+   "Pousada Araucária Village",
+   "Pousada Big Bear"
+  ]
+ },
+ "reveillon": {
+  "presentes": 6,
+  "ausentes": 40,
+  "pct_ausentes": 87.0,
+  "exemplos_ausentes": [
+   "ANC Montanha - 7 minutos do Capivari",
+   "Alma Hotel",
+   "Araucária Lodge - 800 metros do Capivari",
+   "Caminho das Pedras Pousada de Charme",
+   "Casa Regaleira Hotel Boutique",
+   "Casa Três Rios - Campos do Jordão",
+   "Chateau La Villette",
+   "DOM Hotel",
+   "Hotel Ascona",
+   "Hotel Chateau",
+   "Hotel Le Renard - Campos do Jordao",
+   "Hotel Savoy Excellence"
+  ]
+ }
+}

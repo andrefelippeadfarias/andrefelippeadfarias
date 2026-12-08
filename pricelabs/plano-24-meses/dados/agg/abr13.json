@@ -1,0 +1,331 @@
+{
+ "rotulo": "abr13",
+ "checkin": "2027-04-13",
+ "checkout": "2027-04-14",
+ "noites": 1,
+ "consultas": [
+  "abr13__cafe_451_600.json",
+  "abr13__cafe_451_750.json",
+  "abr13__cafe_601_750.json",
+  "abr13__cafe_751_1100.json",
+  "abr13__cafe_hidro.json",
+  "abr13__cafe_max450.json",
+  "abr13__cafe_min1101.json",
+  "abr13__cafe_min451.json",
+  "abr13__cafe_min751.json"
+ ],
+ "opcoes_9mais_3km": 86,
+ "preco_noite_9mais_3km": {
+  "n": 86,
+  "p25": 366.84,
+  "mediana": 463.41,
+  "p75": 863.4,
+  "min": 153.09,
+  "max": 12824.99
+ },
+ "preco_noite_9mais_3km_pousadas_hoteis": {
+  "n": 81,
+  "p25": 366.79,
+  "mediana": 463.13,
+  "p75": 888.0,
+  "min": 153.09,
+  "max": 12824.99
+ },
+ "hidro_no_quarto_confirmado": {
+  "n": 34,
+  "p25": 376.57,
+  "mediana": 519.56,
+  "p75": 965.24,
+  "min": 183.6,
+  "max": 1520.0
+ },
+ "hidro_no_quarto_estimado_quarto_hidro": {
+  "n": 34,
+  "p25": 471.47,
+  "mediana": 650.48,
+  "p75": 1208.48,
+  "min": 229.87,
+  "max": 1903.04
+ },
+ "hidro_qualquer_sinal": {
+  "n": 50,
+  "p25": 353.63,
+  "mediana": 444.0,
+  "p75": 779.46,
+  "min": 153.09,
+  "max": 1944.0
+ },
+ "classe_a_hidro_vista": {
+  "n": 6,
+  "p25": 513.26,
+  "mediana": 979.89,
+  "p75": 1254.57,
+  "min": 368.0,
+  "max": 1520.0
+ },
+ "recanto_noite": 486.84,
+ "recanto_percentil_9mais": 53.5,
+ "recanto_percentil_hidro_conf": 47.1,
+ "recanto_aparece_na_busca_9mais": true,
+ "villa_noite": 463.4,
+ "villa_percentil_9mais": 50.0,
+ "villa_percentil_hidro_conf": 44.1,
+ "top10_mais_caros": [
+  [
+   "Pousada Pinheiro Real",
+   12824.99,
+   9.1
+  ],
+  [
+   "Guest House Família",
+   2700.0,
+   9.7
+  ],
+  [
+   "Ort Hotel",
+   2047.1,
+   9.5
+  ],
+  [
+   "Hotel Boutique QUEBRA-NOZ",
+   1944.0,
+   9
+  ],
+  [
+   "Villa Amistà Pousada Boutique",
+   1554.95,
+   9.6
+  ],
+  [
+   "L.A.H. Hostellerie",
+   1520.0,
+   9.8
+  ],
+  [
+   "Chateau La Villette",
+   1459.54,
+   9.5
+  ],
+  [
+   "Pousada Murano",
+   1335.29,
+   9.7
+  ],
+  [
+   "Hotel Le Renard - Campos do Jordao",
+   1331.0,
+   9.3
+  ],
+  [
+   "Alma Hotel",
+   1317.18,
+   9
+  ]
+ ],
+ "hidro_confirmados_lista": [
+  [
+   "ANC Montanha - 7 minutos do Capivari",
+   183.6,
+   9.4,
+   1.39
+  ],
+  [
+   "Pousada Benevento",
+   263.29,
+   null,
+   0.72
+  ],
+  [
+   "Euro Suit Campos do Jordão - 950 m da Vi",
+   269.7,
+   9,
+   0.55
+  ],
+  [
+   "Pousada Chateau Elegance",
+   322.0,
+   null,
+   0.73
+  ],
+  [
+   "Kaliman Pousada Campos do Jordão",
+   359.89,
+   null,
+   0.8
+  ],
+  [
+   "Matsubara Pousada",
+   368.0,
+   null,
+   0.92
+  ],
+  [
+   "Pousada Dom Alfredo José",
+   368.0,
+   null,
+   2.2
+  ],
+  [
+   "DOM Hotel",
+   368.55,
+   9.3,
+   1.38
+  ],
+  [
+   "Pousada Vila Tio Lé",
+   375.0,
+   null,
+   1.21
+  ],
+  [
+   "Hotel Solar d'Izabel",
+   381.29,
+   null,
+   2.05
+  ],
+  [
+   "Pousada Hortelã Village",
+   385.6,
+   9.6,
+   1.99
+  ],
+  [
+   "Araucária Lodge - 800 metros do Capivari",
+   405.0,
+   9.2,
+   1.95
+  ],
+  [
+   "Pousada Ville Le Mont - Campos do Jordao",
+   418.17,
+   null,
+   1.29
+  ],
+  [
+   "Pousada Victoria Villa Campos do Jordão",
+   428.45,
+   9.3,
+   0.75
+  ],
+  [
+   "Vila de Charme Suítes",
+   462.84,
+   9.3,
+   1.33
+  ],
+  [
+   "Casa Três Rios - Campos do Jordão",
+   473.85,
+   9.5,
+   1.95
+  ],
+  [
+   "Hotel Chateau",
+   519.11,
+   9.1,
+   1.14
+  ],
+  [
+   "Villa du Chocolat",
+   520.0,
+   9.3,
+   2.69
+  ],
+  [
+   "Pousada Casa Pinha em Campos do Jordão",
+   530.16,
+   9.6,
+   2.23
+  ],
+  [
+   "Ti Voglio Bene",
+   558.0,
+   9.2,
+   2.43
+  ],
+  [
+   "Champet Boutique Hotel",
+   605.15,
+   null,
+   1.93
+  ],
+  [
+   "Caminho das Pedras Pousada de Charme",
+   684.75,
+   9.1,
+   1.61
+  ],
+  [
+   "Pousada Big Bear",
+   690.84,
+   null,
+   1.85
+  ],
+  [
+   "Pousada Villa Capivary Campos do Jordão",
+   840.0,
+   null,
+   1.55
+  ],
+  [
+   "Pousada das Lavandas",
+   947.38,
+   9.7,
+   0.44
+  ],
+  [
+   "Pousada Luis XV",
+   971.19,
+   9.4,
+   1.65
+  ],
+  [
+   "Secreto Boutique Hotel",
+   1012.4,
+   9.2,
+   1.46
+  ],
+  [
+   "Hotel Savoy Excellence",
+   1047.0,
+   9.5,
+   0.09
+  ],
+  [
+   "Pousada Casa Redonda",
+   1170.0,
+   9.2,
+   2.47
+  ],
+  [
+   "Alma Hotel",
+   1317.18,
+   9,
+   1.9
+  ],
+  [
+   "Hotel Le Renard - Campos do Jordao",
+   1331.0,
+   9.3,
+   2.17
+  ],
+  [
+   "Pousada Murano",
+   1335.29,
+   9.7,
+   2.21
+  ],
+  [
+   "Chateau La Villette",
+   1459.54,
+   9.5,
+   0.38
+  ],
+  [
+   "L.A.H. Hostellerie",
+   1520.0,
+   9.8,
+   1.33
+  ]
+ ]
+}

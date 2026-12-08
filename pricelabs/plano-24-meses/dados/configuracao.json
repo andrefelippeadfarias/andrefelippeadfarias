@@ -1,0 +1,1331 @@
+{
+ "gerado_em": "2026-12-08 ~17:10 BRT",
+ "fonte": "PriceLabs MCP, somente leitura: get_groups, get_listing_data, get_customizations (listing x7 com toggled_on false e true; group 124405 false e true; account beds24 false e true), get_customization_profiles, get_user_logs (listing, group, account), get_listing_health_and_recommendations x7, get_available_nudges, get_customization_schema (referência). Nada foi gravado.",
+ "brutos": "config_raw/ (nesta pasta): cust_*_false.json, listing_data.json, health.json, logs_listing_*.json (e-mail e IP removidos)",
+ "hierarquia": {
+  "conta_beds24": "vazia (nenhuma personalização no nível conta)",
+  "grupo_124405_Recanto_dos_Moinhos": {
+   "nivel": "anúncio (sobrescreve o grupo)",
+   "sazonalidade": "recommended",
+   "ultima_hora": "none",
+   "antecedencia_longa_far_out": "recommended",
+   "dia_da_semana": "desligado",
+   "fator_demanda": "recommended / compset custom / mostly_hotel",
+   "perfil_sazonal_proprio": "desligado",
+   "ocupacao_OBA": "market driven (recommended)",
+   "booking_recency": "default",
+   "preco_minimo_fds": "50% percent_base (150% da base)",
+   "estadia_minima": {
+    "update_minstay": true,
+    "market_driven": {
+     "type": "short_term",
+     "min_weekday": 1,
+     "min_weekend": 2,
+     "lowest_orphan": 1
+    }
+   },
+   "desconto_semanal_mensal": "desligados",
+   "taxa_pessoa_extra": "desligada",
+   "efetivo": {
+    "seasonality": "Recommended",
+    "last_minute": "No Discount",
+    "far_out": "Market Driven (Balanced)",
+    "demand": "Recommended; Hotel compsets: Selected in Hotel Data tab; Mostly Hotel",
+    "oba": "Market Driven",
+    "booking_factor": "Gradual discount 5% (15d) to 15% (45d), next 30 days",
+    "min_weekend": "50% premium of base price",
+    "min_stay": "PriceLabs Recommended (Short-Term): weekday 1, weekend 2, orphan 1",
+    "dow": "None"
+   }
+  },
+  "anuncios_com_personalizacao_propria": [
+   "Q7",
+   "Afrodite",
+   "Q2",
+   "Balcony"
+  ],
+  "anuncios_que_herdam_o_grupo": [
+   "Double",
+   "VK7",
+   "VK2"
+  ],
+  "perfis_salvos": {
+   "minstay": [],
+   "pricing": [],
+   "checkincheckout": [],
+   "oba": []
+  },
+  "nudges_pendentes": []
+ },
+ "anuncios": {
+  "Q7": {
+   "id": "350362___722805",
+   "pousada": "Recanto",
+   "min": 1085,
+   "base": 954,
+   "max": 5000,
+   "base_antes_hoje": 1173,
+   "variacao_base_pct": -18.7,
+   "minimo_maior_que_base": true,
+   "min_sobre_base": 1.137,
+   "piso_fds_pricelabs_150pct_base": 1431,
+   "piso_fds_antes_hoje": 1760,
+   "piso_fds_vitrine_genius1": 684,
+   "piso_dono_fds_enviado": 1778,
+   "falta_para_piso_dono_fds": 347,
+   "minimo_vitrine_genius1_semana": 500,
+   "ocupacao": {
+    "7d": "14 %",
+    "mercado_7d": "22 %",
+    "30d": "14 %",
+    "mercado_30d": "27 %",
+    "45d": "12 %",
+    "mercado_45d": "21 %"
+   },
+   "push_enabled": true,
+   "ultimo_envio_utc": "2026-12-08T19:30:20.000Z",
+   "base_recomendada_pricelabs": "Unavailable",
+   "saude": {
+    "cor": "Red",
+    "texto": "Your listing needs attention.",
+    "mercado_dez_jan_fev": [
+     [
+      "December(High Season)",
+      "Market 29%, own 14.0%",
+      "LY 41%",
+      "0-2 days"
+     ],
+     [
+      "January(Shoulder)",
+      "Market 11%, own 7.0%",
+      "LY 34%",
+      "0-12 days"
+     ],
+     [
+      "February(Low)",
+      "Market 5%, own 3.0%",
+      "LY 26%",
+      "1-12 days"
+     ]
+    ],
+    "recomendacoes_pricelabs": {}
+   },
+   "personalizacoes": {
+    "nivel": "anúncio (sobrescreve o grupo)",
+    "sazonalidade": "aggressive",
+    "ultima_hora": "aggressive",
+    "antecedencia_longa_far_out": "aggressive",
+    "dia_da_semana": "desligado",
+    "fator_demanda": "aggressive / compset recommended / mostly_hotel",
+    "perfil_sazonal_proprio": "desligado",
+    "ocupacao_OBA": [
+     {
+      "start_day": 0,
+      "end_day": 15,
+      "factors": [
+       {
+        "occupancy": 10,
+        "adjustment": -30
+       },
+       {
+        "occupancy": 20,
+        "adjustment": -25
+       },
+       {
+        "occupancy": 30,
+        "adjustment": -20
+       },
+       {
+        "occupancy": 40,
+        "adjustment": -20
+       },
+       {
+        "occupancy": 50,
+        "adjustment": -15
+       },
+       {
+        "occupancy": 60,
+        "adjustment": -10
+       },
+       {
+        "occupancy": 70,
+        "adjustment": -5
+       },
+       {
+        "occupancy": 80,
+        "adjustment": -5
+       },
+       {
+        "occupancy": 100,
+        "adjustment": 0
+       }
+      ]
+     },
+     {
+      "start_day": 16,
+      "end_day": 30,
+      "factors": [
+       {
+        "occupancy": 10,
+        "adjustment": -20
+       },
+       {
+        "occupancy": 20,
+        "adjustment": -20
+       },
+       {
+        "occupancy": 30,
+        "adjustment": -15
+       },
+       {
+        "occupancy": 40,
+        "adjustment": -10
+       },
+       {
+        "occupancy": 50,
+        "adjustment": 0
+       },
+       {
+        "occupancy": 60,
+        "adjustment": 0
+       },
+       {
+        "occupancy": 70,
+        "adjustment": 0
+       },
+       {
+        "occupancy": 80,
+        "adjustment": 5
+       },
+       {
+        "occupancy": 100,
+        "adjustment": 10
+       }
+      ]
+     },
+     {
+      "start_day": 31,
+      "end_day": 60,
+      "factors": [
+       {
+        "occupancy": 10,
+        "adjustment": -15
+       },
+       {
+        "occupancy": 20,
+        "adjustment": -10
+       },
+       {
+        "occupancy": 30,
+        "adjustment": -10
+       },
+       {
+        "occupancy": 40,
+        "adjustment": -5
+       },
+       {
+        "occupancy": 50,
+        "adjustment": 0
+       },
+       {
+        "occupancy": 60,
+        "adjustment": 0
+       },
+       {
+        "occupancy": 70,
+        "adjustment": 5
+       },
+       {
+        "occupancy": 80,
+        "adjustment": 10
+       },
+       {
+        "occupancy": 100,
+        "adjustment": 20
+       }
+      ]
+     }
+    ],
+    "booking_recency": "default",
+    "preco_minimo_fds": "50% percent_base (150% da base)",
+    "estadia_minima": {
+     "update_minstay": true,
+     "market_driven": {
+      "type": "short_term",
+      "min_weekday": 1,
+      "min_weekend": 1,
+      "lowest_orphan": 2
+     }
+    },
+    "desconto_semanal_mensal": "desligados",
+    "taxa_pessoa_extra": "desligada",
+    "efetivo": {
+     "last_minute": "Market Driven (Aggressive): 37% discount same day, reduces to 0% after 12 days",
+     "far_out": "Market Driven (Aggressive): premium from 60 days out, up to 20% over next 119 days, constant 20% from 179 days",
+     "demand": "Aggressive; Hotel compsets: PriceLabs Default; Mostly Hotel",
+     "oba": "Aggressive (custom table)",
+     "booking_factor": "Gradual discount 5% (no bookings 15d) to 15% (no bookings 45d), next 30 days",
+     "min_weekend": "50% premium of base price",
+     "min_stay": "PriceLabs Recommended (Short-Term): weekday 1, weekend 1, orphan 2",
+     "dow": "None",
+     "seasonality": "Aggressive"
+    }
+   }
+  },
+  "Double": {
+   "id": "350362___722806",
+   "pousada": "Recanto",
+   "min": 1085,
+   "base": 1034,
+   "max": 5000,
+   "base_antes_hoje": 1480,
+   "variacao_base_pct": -30.1,
+   "minimo_maior_que_base": true,
+   "min_sobre_base": 1.049,
+   "piso_fds_pricelabs_150pct_base": 1551,
+   "piso_fds_antes_hoje": 2220,
+   "piso_fds_vitrine_genius1": 741,
+   "piso_dono_fds_enviado": 1778,
+   "falta_para_piso_dono_fds": 227,
+   "minimo_vitrine_genius1_semana": 500,
+   "ocupacao": {
+    "7d": "24 %",
+    "mercado_7d": "22 %",
+    "30d": "26 %",
+    "mercado_30d": "27 %",
+    "45d": "19 %",
+    "mercado_45d": "21 %"
+   },
+   "push_enabled": true,
+   "ultimo_envio_utc": "2026-12-08T19:30:20.000Z",
+   "base_recomendada_pricelabs": "Unavailable",
+   "saude": {
+    "cor": "Yellow",
+    "texto": "Your listing is catching up",
+    "mercado_dez_jan_fev": [
+     [
+      "December(Shoulder Season)",
+      "Market 29%, own 27.0%",
+      "LY 37%",
+      "0-2 days"
+     ],
+     [
+      "January(Shoulder)",
+      "Market 10%, own 8.0%",
+      "LY 33%",
+      "0-10 days"
+     ],
+     [
+      "February(Low)",
+      "Market 4%, own 5.0%",
+      "LY 29%",
+      "1-10 days"
+     ]
+    ],
+    "recomendacoes_pricelabs": {
+     "blocked_dates": "4 blocked dates; consider opening",
+     "last_minute_part": "Current LM factor (0% in last 1 days) conservative; market recommended up to 28% discount over last 11 days"
+    }
+   },
+   "personalizacoes": {
+    "nivel": "grupo 124405 (herdado; sem personalização no anúncio)",
+    "sazonalidade": "recommended",
+    "ultima_hora": "none",
+    "antecedencia_longa_far_out": "recommended",
+    "dia_da_semana": "desligado",
+    "fator_demanda": "recommended / compset custom / mostly_hotel",
+    "perfil_sazonal_proprio": "desligado",
+    "ocupacao_OBA": "market driven (recommended)",
+    "booking_recency": "default",
+    "preco_minimo_fds": "50% percent_base (150% da base)",
+    "estadia_minima": {
+     "update_minstay": true,
+     "market_driven": {
+      "type": "short_term",
+      "min_weekday": 1,
+      "min_weekend": 2,
+      "lowest_orphan": 1
+     }
+    },
+    "desconto_semanal_mensal": "desligados",
+    "taxa_pessoa_extra": "desligada",
+    "efetivo": {
+     "seasonality": "Recommended",
+     "last_minute": "No Discount",
+     "far_out": "Market Driven (Balanced)",
+     "demand": "Recommended; Hotel compsets: Selected in Hotel Data tab; Mostly Hotel",
+     "oba": "Market Driven",
+     "booking_factor": "Gradual discount 5% (15d) to 15% (45d), next 30 days",
+     "min_weekend": "50% premium of base price",
+     "min_stay": "PriceLabs Recommended (Short-Term): weekday 1, weekend 2, orphan 1",
+     "dow": "None"
+    }
+   }
+  },
+  "Afrodite": {
+   "id": "350362___722807",
+   "pousada": "Recanto",
+   "min": 1500,
+   "base": 1680,
+   "max": 10000,
+   "base_antes_hoje": 2000,
+   "variacao_base_pct": -16.0,
+   "minimo_maior_que_base": false,
+   "min_sobre_base": 0.893,
+   "piso_fds_pricelabs_150pct_base": 2520,
+   "piso_fds_antes_hoje": 3000,
+   "piso_fds_vitrine_genius1": 1205,
+   "piso_dono_fds_enviado": 1778,
+   "falta_para_piso_dono_fds": 0,
+   "minimo_vitrine_genius1_semana": 692,
+   "ocupacao": {
+    "7d": "57 %",
+    "mercado_7d": "22 %",
+    "30d": "43 %",
+    "mercado_30d": "27 %",
+    "45d": "42 %",
+    "mercado_45d": "21 %"
+   },
+   "push_enabled": true,
+   "ultimo_envio_utc": "2026-12-08T19:30:21.000Z",
+   "base_recomendada_pricelabs": "Unavailable",
+   "saude": {
+    "cor": "Blue",
+    "texto": "Your listing is outperforming the market.",
+    "mercado_dez_jan_fev": [
+     [
+      "December(High Season)",
+      "Market 29%, own 42.0%",
+      "LY 41%",
+      "0-2 days"
+     ],
+     [
+      "January(Shoulder)",
+      "Market 11%, own 29.0%",
+      "LY 34%",
+      "0-12 days"
+     ],
+     [
+      "February(Low)",
+      "Market 5%, own 0.0%",
+      "LY 26%",
+      "1-12 days"
+     ]
+    ],
+    "recomendacoes_pricelabs": {}
+   },
+   "personalizacoes": {
+    "nivel": "anúncio (sobrescreve o grupo)",
+    "sazonalidade": "conservative",
+    "ultima_hora": "aggressive",
+    "antecedencia_longa_far_out": "recommended",
+    "dia_da_semana": "desligado",
+    "fator_demanda": "recommended / compset recommended / mostly_hotel",
+    "perfil_sazonal_proprio": "desligado",
+    "ocupacao_OBA": [
+     {
+      "start_day": 0,
+      "end_day": 3,
+      "factors": [
+       {
+        "occupancy": 100,
+        "adjustment": -35
+       }
+      ]
+     },
+     {
+      "start_day": 4,
+      "end_day": 7,
+      "factors": [
+       {
+        "occupancy": 100,
+        "adjustment": -25
+       }
+      ]
+     },
+     {
+      "start_day": 8,
+      "end_day": 14,
+      "factors": [
+       {
+        "occupancy": 100,
+        "adjustment": -15
+       }
+      ]
+     },
+     {
+      "start_day": 15,
+      "end_day": 30,
+      "factors": [
+       {
+        "occupancy": 100,
+        "adjustment": -5
+       }
+      ]
+     }
+    ],
+    "booking_recency": "default",
+    "preco_minimo_fds": "50% percent_base (150% da base)",
+    "estadia_minima": "DESLIGADA no anúncio (update_minstay false)",
+    "desconto_semanal_mensal": "desligados",
+    "taxa_pessoa_extra": "desligada",
+    "efetivo": {
+     "seasonality": "Conservative",
+     "last_minute": "Market Driven (Aggressive): 37% same day, reduces to 0% after 12 days",
+     "far_out": "Market Driven (Balanced): from 60 days, up to 16% over 119 days, constant 16% from 179 days",
+     "demand": "Recommended; Hotel compsets: PriceLabs Default; Mostly Hotel",
+     "oba": "Step Last-Min Discount",
+     "booking_factor": "Gradual discount 5% (15d) to 15% (45d), next 30 days",
+     "min_weekend": "50% premium of base price",
+     "min_stay": "None",
+     "dow": "None"
+    }
+   }
+  },
+  "Q2": {
+   "id": "350362___722808",
+   "pousada": "Recanto",
+   "min": 1085,
+   "base": 940,
+   "max": 5000,
+   "base_antes_hoje": 1590,
+   "variacao_base_pct": -40.9,
+   "minimo_maior_que_base": true,
+   "min_sobre_base": 1.154,
+   "piso_fds_pricelabs_150pct_base": 1410,
+   "piso_fds_antes_hoje": 2385,
+   "piso_fds_vitrine_genius1": 674,
+   "piso_dono_fds_enviado": 1778,
+   "falta_para_piso_dono_fds": 368,
+   "minimo_vitrine_genius1_semana": 500,
+   "ocupacao": {
+    "7d": "7 %",
+    "mercado_7d": "22 %",
+    "30d": "22 %",
+    "mercado_30d": "27 %",
+    "45d": "14 %",
+    "mercado_45d": "21 %"
+   },
+   "push_enabled": true,
+   "ultimo_envio_utc": "2026-12-08T19:30:34.000Z",
+   "base_recomendada_pricelabs": "Unavailable",
+   "saude": {
+    "cor": "Yellow",
+    "texto": "Your listing is catching up",
+    "mercado_dez_jan_fev": [
+     [
+      "December(Shoulder Season)",
+      "Market 29%, own 23.0%",
+      "LY 37%",
+      "0-2 days"
+     ],
+     [
+      "January(Shoulder)",
+      "Market 10%, own 3.0%",
+      "LY 33%",
+      "0-10 days"
+     ],
+     [
+      "February(Low)",
+      "Market 4%, own 0.0%",
+      "LY 29%",
+      "1-10 days"
+     ]
+    ],
+    "recomendacoes_pricelabs": {}
+   },
+   "personalizacoes": {
+    "nivel": "anúncio (sobrescreve o grupo)",
+    "sazonalidade": "conservative",
+    "ultima_hora": "aggressive",
+    "antecedencia_longa_far_out": "conservative",
+    "dia_da_semana": "desligado",
+    "fator_demanda": "recommended / compset recommended / mostly_hotel",
+    "perfil_sazonal_proprio": "desligado",
+    "ocupacao_OBA": [
+     {
+      "start_day": 0,
+      "end_day": 15,
+      "factors": [
+       {
+        "occupancy": 10,
+        "adjustment": -30
+       },
+       {
+        "occupancy": 20,
+        "adjustment": -25
+       },
+       {
+        "occupancy": 30,
+        "adjustment": -20
+       },
+       {
+        "occupancy": 40,
+        "adjustment": -20
+       },
+       {
+        "occupancy": 50,
+        "adjustment": -15
+       },
+       {
+        "occupancy": 60,
+        "adjustment": -10
+       },
+       {
+        "occupancy": 70,
+        "adjustment": -5
+       },
+       {
+        "occupancy": 80,
+        "adjustment": -5
+       },
+       {
+        "occupancy": 100,
+        "adjustment": 0
+       }
+      ]
+     },
+     {
+      "start_day": 16,
+      "end_day": 30,
+      "factors": [
+       {
+        "occupancy": 10,
+        "adjustment": -20
+       },
+       {
+        "occupancy": 20,
+        "adjustment": -20
+       },
+       {
+        "occupancy": 30,
+        "adjustment": -15
+       },
+       {
+        "occupancy": 40,
+        "adjustment": -10
+       },
+       {
+        "occupancy": 50,
+        "adjustment": 0
+       },
+       {
+        "occupancy": 60,
+        "adjustment": 0
+       },
+       {
+        "occupancy": 70,
+        "adjustment": 0
+       },
+       {
+        "occupancy": 80,
+        "adjustment": 5
+       },
+       {
+        "occupancy": 100,
+        "adjustment": 10
+       }
+      ]
+     },
+     {
+      "start_day": 31,
+      "end_day": 60,
+      "factors": [
+       {
+        "occupancy": 10,
+        "adjustment": -15
+       },
+       {
+        "occupancy": 20,
+        "adjustment": -10
+       },
+       {
+        "occupancy": 30,
+        "adjustment": -10
+       },
+       {
+        "occupancy": 40,
+        "adjustment": -5
+       },
+       {
+        "occupancy": 50,
+        "adjustment": 0
+       },
+       {
+        "occupancy": 60,
+        "adjustment": 0
+       },
+       {
+        "occupancy": 70,
+        "adjustment": 5
+       },
+       {
+        "occupancy": 80,
+        "adjustment": 10
+       },
+       {
+        "occupancy": 100,
+        "adjustment": 20
+       }
+      ]
+     }
+    ],
+    "booking_recency": "default",
+    "preco_minimo_fds": "50% percent_base (150% da base)",
+    "estadia_minima": {
+     "update_minstay": true,
+     "market_driven": {
+      "type": "short_term",
+      "min_weekday": 1,
+      "min_weekend": 1
+     }
+    },
+    "desconto_semanal_mensal": "desligados",
+    "taxa_pessoa_extra": "desligada",
+    "efetivo": {
+     "seasonality": "Conservative",
+     "last_minute": "Market Driven (Aggressive): 37% same day, reduces to 0% after 12 days",
+     "far_out": "Market Driven (Conservative): from 60 days, up to 11% over 119 days, constant 11% from 179 days",
+     "demand": "Recommended; Hotel compsets: PriceLabs Default; Mostly Hotel",
+     "oba": "Aggressive (custom table, igual a Q7)",
+     "booking_factor": "Gradual discount 5% (15d) to 15% (45d), next 30 days",
+     "min_weekend": "50% premium of base price",
+     "min_stay": "PriceLabs Recommended (Short-Term): weekday 1, weekend 1, orphan -",
+     "dow": "None"
+    }
+   }
+  },
+  "VK7": {
+   "id": "350364___722813",
+   "pousada": "Villa",
+   "min": 839,
+   "base": 945,
+   "max": 5000,
+   "base_antes_hoje": 1480,
+   "variacao_base_pct": -36.1,
+   "minimo_maior_que_base": false,
+   "min_sobre_base": 0.888,
+   "piso_fds_pricelabs_150pct_base": 1418,
+   "piso_fds_antes_hoje": 2220,
+   "piso_fds_vitrine_genius1": 917,
+   "piso_dono_fds_enviado": 1314,
+   "falta_para_piso_dono_fds": 0,
+   "minimo_vitrine_genius1_semana": 500,
+   "ocupacao": {
+    "7d": "86 %",
+    "mercado_7d": "23 %",
+    "30d": "49 %",
+    "mercado_30d": "27 %",
+    "45d": "36 %",
+    "mercado_45d": "21 %"
+   },
+   "push_enabled": true,
+   "ultimo_envio_utc": "2026-12-08T19:30:19.000Z",
+   "base_recomendada_pricelabs": "Unavailable",
+   "saude": {
+    "cor": "Blue",
+    "texto": "Your listing is outperforming the market.",
+    "mercado_dez_jan_fev": [
+     [
+      "December(High Season)",
+      "Market 31%, own 56.0%",
+      "LY 48%",
+      "0-6 days"
+     ],
+     [
+      "January(Shoulder)",
+      "Market 11%, own 11.0%",
+      "LY 42%",
+      "1-18 days"
+     ],
+     [
+      "February(Low)",
+      "Market 4%, own 2.0%",
+      "LY 32%",
+      "2-13 days"
+     ]
+    ],
+    "recomendacoes_pricelabs": {
+     "blocked_dates": "4 blocked dates; consider opening",
+     "last_minute_part": "Current LM (0% in last 1 days) conservative; market recommended up to 27% over last 13 days"
+    }
+   },
+   "personalizacoes": {
+    "nivel": "grupo 124405 (herdado; sem personalização no anúncio)",
+    "sazonalidade": "recommended",
+    "ultima_hora": "none",
+    "antecedencia_longa_far_out": "recommended",
+    "dia_da_semana": "desligado",
+    "fator_demanda": "recommended / compset custom / mostly_hotel",
+    "perfil_sazonal_proprio": "desligado",
+    "ocupacao_OBA": "market driven (recommended)",
+    "booking_recency": "default",
+    "preco_minimo_fds": "50% percent_base (150% da base)",
+    "estadia_minima": {
+     "update_minstay": true,
+     "market_driven": {
+      "type": "short_term",
+      "min_weekday": 1,
+      "min_weekend": 2,
+      "lowest_orphan": 1
+     }
+    },
+    "desconto_semanal_mensal": "desligados",
+    "taxa_pessoa_extra": "desligada",
+    "efetivo": {
+     "seasonality": "Recommended",
+     "last_minute": "No Discount",
+     "far_out": "Market Driven (Balanced)",
+     "demand": "Recommended; Hotel compsets: Selected in Hotel Data tab; Mostly Hotel",
+     "oba": "Market Driven",
+     "booking_factor": "Gradual discount 5% (15d) to 15% (45d), next 30 days",
+     "min_weekend": "50% premium of base price",
+     "min_stay": "PriceLabs Recommended (Short-Term): weekday 1, weekend 2, orphan 1",
+     "dow": "None"
+    }
+   }
+  },
+  "Balcony": {
+   "id": "350364___722814",
+   "pousada": "Villa",
+   "min": 690,
+   "base": 582,
+   "max": 5000,
+   "base_antes_hoje": 1270,
+   "variacao_base_pct": -54.2,
+   "minimo_maior_que_base": true,
+   "min_sobre_base": 1.186,
+   "piso_fds_pricelabs_150pct_base": 873,
+   "piso_fds_antes_hoje": 1905,
+   "piso_fds_vitrine_genius1": 565,
+   "piso_dono_fds_enviado": null,
+   "falta_para_piso_dono_fds": null,
+   "minimo_vitrine_genius1_semana": 411,
+   "ocupacao": {
+    "7d": "7 %",
+    "mercado_7d": "23 %",
+    "30d": "9 %",
+    "mercado_30d": "27 %",
+    "45d": "6 %",
+    "mercado_45d": "21 %"
+   },
+   "push_enabled": true,
+   "ultimo_envio_utc": "2026-12-08T19:30:20.000Z",
+   "base_recomendada_pricelabs": "Unavailable",
+   "saude": {
+    "cor": "Red",
+    "texto": "Your listing needs attention.",
+    "mercado_dez_jan_fev": [
+     [
+      "December(High Season)",
+      "Market 31%, own 10.0%",
+      "LY 48%",
+      "0-6 days"
+     ],
+     [
+      "January(Shoulder)",
+      "Market 11%, own 1.0%",
+      "LY 42%",
+      "1-18 days"
+     ],
+     [
+      "February(Low)",
+      "Market 4%, own 3.0%",
+      "LY 32%",
+      "2-13 days"
+     ]
+    ],
+    "recomendacoes_pricelabs": {}
+   },
+   "personalizacoes": {
+    "nivel": "anúncio (sobrescreve o grupo)",
+    "sazonalidade": "aggressive",
+    "ultima_hora": "aggressive",
+    "antecedencia_longa_far_out": "aggressive",
+    "dia_da_semana": "desligado",
+    "fator_demanda": "aggressive / compset recommended / mostly_hotel",
+    "perfil_sazonal_proprio": "desligado",
+    "ocupacao_OBA": [
+     {
+      "start_day": 0,
+      "end_day": 15,
+      "factors": [
+       {
+        "occupancy": 10,
+        "adjustment": -35
+       },
+       {
+        "occupancy": 20,
+        "adjustment": -30
+       },
+       {
+        "occupancy": 30,
+        "adjustment": -25
+       },
+       {
+        "occupancy": 40,
+        "adjustment": -25
+       },
+       {
+        "occupancy": 50,
+        "adjustment": -20
+       },
+       {
+        "occupancy": 60,
+        "adjustment": -15
+       },
+       {
+        "occupancy": 70,
+        "adjustment": -10
+       },
+       {
+        "occupancy": 80,
+        "adjustment": -10
+       },
+       {
+        "occupancy": 100,
+        "adjustment": 0
+       }
+      ]
+     },
+     {
+      "start_day": 16,
+      "end_day": 30,
+      "factors": [
+       {
+        "occupancy": 10,
+        "adjustment": -25
+       },
+       {
+        "occupancy": 20,
+        "adjustment": -25
+       },
+       {
+        "occupancy": 30,
+        "adjustment": -20
+       },
+       {
+        "occupancy": 40,
+        "adjustment": -15
+       },
+       {
+        "occupancy": 50,
+        "adjustment": 0
+       },
+       {
+        "occupancy": 60,
+        "adjustment": 0
+       },
+       {
+        "occupancy": 70,
+        "adjustment": 0
+       },
+       {
+        "occupancy": 80,
+        "adjustment": 0
+       },
+       {
+        "occupancy": 100,
+        "adjustment": 0
+       }
+      ]
+     },
+     {
+      "start_day": 31,
+      "end_day": 60,
+      "factors": [
+       {
+        "occupancy": 10,
+        "adjustment": -20
+       },
+       {
+        "occupancy": 20,
+        "adjustment": -15
+       },
+       {
+        "occupancy": 30,
+        "adjustment": -15
+       },
+       {
+        "occupancy": 40,
+        "adjustment": -10
+       },
+       {
+        "occupancy": 50,
+        "adjustment": 0
+       },
+       {
+        "occupancy": 60,
+        "adjustment": 0
+       },
+       {
+        "occupancy": 70,
+        "adjustment": 0
+       },
+       {
+        "occupancy": 80,
+        "adjustment": 0
+       },
+       {
+        "occupancy": 100,
+        "adjustment": 0
+       }
+      ]
+     }
+    ],
+    "booking_recency": "default",
+    "preco_minimo_fds": "50% percent_base (150% da base)",
+    "estadia_minima": {
+     "update_minstay": true,
+     "market_driven": {
+      "type": "short_term",
+      "min_weekday": 1,
+      "min_weekend": 1,
+      "lowest_orphan": 2
+     }
+    },
+    "desconto_semanal_mensal": "desligados",
+    "taxa_pessoa_extra": "desligada",
+    "efetivo": {
+     "seasonality": "Aggressive",
+     "last_minute": "Market Driven (Aggressive): 36% same day, reduces to 0% after 13 days",
+     "far_out": "Market Driven (Aggressive): from 60 days, up to 20% over 109 days, constant 20% from 169 days",
+     "demand": "Aggressive; Hotel compsets: PriceLabs Default; Mostly Hotel",
+     "oba": "Super Aggressive Discounting",
+     "booking_factor": "Gradual discount 5% (15d) to 15% (45d), next 30 days",
+     "min_weekend": "50% premium of base price",
+     "min_stay": "PriceLabs Recommended (Short-Term): weekday 1, weekend 1, orphan 2",
+     "dow": "None"
+    }
+   }
+  },
+  "VK2": {
+   "id": "350364___722815",
+   "pousada": "Villa",
+   "min": 839,
+   "base": 901,
+   "max": 5000,
+   "base_antes_hoje": 1270,
+   "variacao_base_pct": -29.1,
+   "minimo_maior_que_base": false,
+   "min_sobre_base": 0.931,
+   "piso_fds_pricelabs_150pct_base": 1352,
+   "piso_fds_antes_hoje": 1905,
+   "piso_fds_vitrine_genius1": 875,
+   "piso_dono_fds_enviado": 1314,
+   "falta_para_piso_dono_fds": 0,
+   "minimo_vitrine_genius1_semana": 500,
+   "ocupacao": {
+    "7d": "86 %",
+    "mercado_7d": "23 %",
+    "30d": "43 %",
+    "mercado_30d": "27 %",
+    "45d": "46 %",
+    "mercado_45d": "21 %"
+   },
+   "push_enabled": true,
+   "ultimo_envio_utc": "2026-12-08T19:30:19.000Z",
+   "base_recomendada_pricelabs": "Unavailable",
+   "saude": {
+    "cor": "Blue",
+    "texto": "Your listing is outperforming the market.",
+    "mercado_dez_jan_fev": [
+     [
+      "December(High Season)",
+      "Market 31%, own 42.0%",
+      "LY 48%",
+      "0-6 days"
+     ],
+     [
+      "January(Shoulder)",
+      "Market 11%, own 35.0%",
+      "LY 42%",
+      "1-18 days"
+     ],
+     [
+      "February(Low)",
+      "Market 4%, own 12.0%",
+      "LY 32%",
+      "2-13 days"
+     ]
+    ],
+    "recomendacoes_pricelabs": {
+     "last_minute_part": "Current LM (0% in last 1 days) conservative; market recommended up to 27% over last 13 days"
+    }
+   },
+   "personalizacoes": {
+    "nivel": "grupo 124405 (herdado; sem personalização no anúncio)",
+    "sazonalidade": "recommended",
+    "ultima_hora": "none",
+    "antecedencia_longa_far_out": "recommended",
+    "dia_da_semana": "desligado",
+    "fator_demanda": "recommended / compset custom / mostly_hotel",
+    "perfil_sazonal_proprio": "desligado",
+    "ocupacao_OBA": "market driven (recommended)",
+    "booking_recency": "default",
+    "preco_minimo_fds": "50% percent_base (150% da base)",
+    "estadia_minima": {
+     "update_minstay": true,
+     "market_driven": {
+      "type": "short_term",
+      "min_weekday": 1,
+      "min_weekend": 2,
+      "lowest_orphan": 1
+     }
+    },
+    "desconto_semanal_mensal": "desligados",
+    "taxa_pessoa_extra": "desligada",
+    "efetivo": {
+     "seasonality": "Recommended",
+     "last_minute": "No Discount",
+     "far_out": "Market Driven (Balanced)",
+     "demand": "Recommended; Hotel compsets: Selected in Hotel Data tab; Mostly Hotel",
+     "oba": "Market Driven",
+     "booking_factor": "Gradual discount 5% (15d) to 15% (45d), next 30 days",
+     "min_weekend": "50% premium of base price",
+     "min_stay": "PriceLabs Recommended (Short-Term): weekday 1, weekend 2, orphan 1",
+     "dow": "None"
+    }
+   }
+  }
+ },
+ "mudancas_hoje": {
+  "base_do_anuncio_pelo_log": [
+   {
+    "hora_brt": "16:03",
+    "quarto": "Balcony",
+    "de": 1270,
+    "para": 954,
+    "origem": "bph-market (sugestão de base do PriceLabs)"
+   },
+   {
+    "hora_brt": "16:04",
+    "quarto": "Q7",
+    "de": 1173,
+    "para": 581,
+    "origem": "multicalendar"
+   },
+   {
+    "hora_brt": "16:05",
+    "quarto": "Q7",
+    "de": 581,
+    "para": 954,
+    "origem": "multicalendar"
+   },
+   {
+    "hora_brt": "16:07",
+    "quarto": "Double",
+    "de": 1480,
+    "para": 1034,
+    "origem": "multicalendar"
+   },
+   {
+    "hora_brt": "16:09",
+    "quarto": "Afrodite",
+    "de": 2000,
+    "para": 938,
+    "origem": "multicalendar"
+   },
+   {
+    "hora_brt": "16:23",
+    "quarto": "VK7",
+    "de": 1480,
+    "para": 945,
+    "origem": "multicalendar"
+   },
+   {
+    "hora_brt": "16:23",
+    "quarto": "Balcony",
+    "de": 954,
+    "para": 582,
+    "origem": "multicalendar"
+   },
+   {
+    "hora_brt": "16:27",
+    "quarto": "VK2",
+    "de": 1270,
+    "para": 901,
+    "origem": "multicalendar"
+   },
+   {
+    "hora_brt": "16:27",
+    "quarto": "Afrodite",
+    "de": 938,
+    "para": 1680,
+    "origem": "multicalendar"
+   },
+   {
+    "hora_brt": "16:27",
+    "quarto": "Q2",
+    "de": 1590,
+    "para": 940,
+    "origem": "multicalendar"
+   }
+  ],
+  "base_resumo": "Q7 1173→954 (−18,7%), Double 1480→1034 (−30,1%), Afrodite 2000→1680 (−16,0%), Q2 1590→940 (−40,9%), VK7 1480→945 (−36,1%), Balcony 1270→582 (−54,2%), VK2 1270→901 (−29,1%). Todas acima do limite de ±15%/semana da skill (o dono pode; a skill não). Q7 e Afrodite passaram por valores intermediários (581 e 938) antes do valor final.",
+  "minimo_e_maximo": "Sem mudança hoje nem em dezembro (último min_price pela tela em 15/10; os mínimos 1085/839/1500/690 são os do Genius 1, gravados pela skill em 03/12). Máximos 5000 (Afrodite 10000) iguais.",
+  "personalizacoes": "O log do PriceLabs não registra personalizações; comparação com o último estado conhecido nos arquivos do repositório (snapshot 25/09, registro de 09/11): GRUPO igual ao conhecido (sazonalidade e demanda Recommended, última hora none, far out recommended, OBA market driven, piso de fds 150% da base, estadia PriceLabs Recommended 1/2/órfã 1). NOVO no nível anúncio: Q7 (tudo aggressive + OBA aggressive próprio + estadia 1/1/órfã 2), Q2 (sazonalidade conservative, última hora aggressive, far out conservative, OBA aggressive próprio, estadia 1/1), Afrodite (sazonalidade conservative, última hora aggressive, OBA 'Step Last-Min' −35/−25/−15/−5%, estadia DESLIGADA). Balcony VOLTOU ao conjunto anterior a 09/11 (sazonalidade, última hora, far out e demanda aggressive; OBA 'Super Aggressive' idêntico ao arquivo personalizacoes-balcony-antes-2026-11-09.json; mais piso de fds 150% e estadia 1/1/órfã 2), desfazendo a ordem dono-2026-11-09-balcony-personalizacao. Double, VK7 e VK2 sem personalização própria (herdam o grupo).",
+  "regras_por_data_api_hoje": "Gravações por data via API (rotinas/proteção da skill): 7 às 13:29-13:32 BRT (os 7 quartos), 3 às 15:50 BRT (Q7, Q2, Double) e 14 às 16:43-16:55 BRT (Q7, Double, Q2) — depois da troca de base. Nenhuma remoção hoje.",
+  "grupo_e_conta_logs": "Nenhum registro hoje (log_type group e account vazios)."
+ },
+ "avaliacao_por_personalizacao": [
+  {
+   "item": "Base abaixo do mínimo (Q7 954<1085, Double 1034<1085, Q2 940<1085, Balcony 582<690)",
+   "regra_dono": "Piso R$ 500 no Genius 1 de domingo a quinta = mínimo do anúncio (1085 Recanto, 839 Villa); flutuação natural do PriceLabs acima do piso (14/10).",
+   "efeito": "Preço = max(mínimo, base × fatores). Com base abaixo do mínimo, o PriceLabs só sai do piso quando os fatores somados passam de +14% (Q7), +5% (Double), +15% (Q2) e +19% (Balcony); com última hora, OBA e booking recency com desconto, os dias de semana ficam colados no mínimo e esses descontos não têm efeito nos dias de semana. Não fere o piso; reduz a flutuação para cima que o dono pediu. ATENÇÃO: a Double também está com mínimo > base (o pedido citou só Q7, Q2 e Balcony).",
+   "conflito": "Ordem do Recanto: base Q2 940 < base Q7 954, invertendo a ordem Moinhos ≤ Panorâmica II ≤ Panorâmica I (dono 21/10). Q2 vira a mais barata do Recanto sempre que não houver regra por data.",
+   "recomendacao": "Levar ao dono (base só com ordem dele): (1) Q2 com base entre Q7 e Double (ex.: R$ 990-1.000) para o algoritmo respeitar a ordem sozinho; (2) se o objetivo é flutuar acima do piso, base ≥ mínimo (Q7 ≥ 1.085; Double ≥ 1.085; Balcony ≥ 690); se o objetivo é baixar o fim de semana, o caminho certo é o piso de fds (abaixo), não a base. Atualizar quartos.json → referencia_semanal com a ordem dono-2026-12-08-nova-base para o validador não barrar o limite de 15%."
+  },
+  {
+   "item": "Preço mínimo de fim de semana (todos: 50% percent_base = 150% da base)",
+   "regra_dono": "Sexta e sábado das suítes com banheira: R$ 850 no Genius 1 = R$ 1.778 enviados no Recanto e R$ 1.314 na Villa; padrão de qualidade R$ 1.000 enviados.",
+   "efeito": "Q7 R$ 1.431 (Genius 1 R$ 684), Double R$ 1.551 (R$ 741), Q2 R$ 1.410 (R$ 674): ABAIXO do piso do dono por R$ 347, R$ 227 e R$ 368. Afrodite R$ 2.520, VK7 R$ 1.418, VK2 R$ 1.352 (folga de só R$ 38): ok. Padrão de R$ 1.000 respeitado em todas. Antes da troca de base só a Q7 (R$ 1.760) ficava abaixo; agora 3 quartos, e todo fim de semana sem regra por data (inclusive 2028, fora do horizonte das regras por data) cai abaixo do piso.",
+   "conflito": "SIM (Q7, Double, Q2). Também a última hora aggressive da Q7 e da Q2 desce até esse piso de fds nas sextas e sábados de D0 a D12.",
+   "recomendacao": "Trocar o tipo para percent_min (em percentual, independente da base): Q7, Double e Q2 = 64 (1.085 × 1,64 = R$ 1.779); Afrodite = 70 (1.500 × 1,70 = R$ 2.550, ~R$ 1.607 no público, dentro da faixa R$ 1.600-1.800 e ≥ 5% acima das outras); VK7 e VK2 = 57 (839 × 1,57 = R$ 1.317); Balcony pode ficar em 50% percent_base (R$ 873; sem piso do dono). Double, VK7 e VK2 exigem personalização no anúncio só dessa chave (Recanto e Villa têm pisos diferentes no mesmo grupo). Preço fixo por data do dono (ordens com abaixo_piso de 07 e 08/12) continua passando por cima."
+  },
+  {
+   "item": "Última hora (grupo none; Q7, Q2, Afrodite e Balcony aggressive: −37% no dia, até 0% em 12 dias; Balcony −36% até 13 dias)",
+   "regra_dono": "Regra I: D0-D3, até 20% abaixo do mínimo, travada em 70% do mínimo de referência e nunca abaixo do piso de R$ 500/850 nas suítes com banheira; Q2 e Afrodite ficam FORA da Regra I. Descontos de OTA proibidos (não se aplicam aqui; o desconto de última hora da Booking foi desligado em 03/12).",
+   "efeito": "Nos dias de semana o mínimo segura (sem dano). Nas sextas e sábados desce até o piso de fds de 150% da base, que hoje está abaixo do piso do dono (Q7 e Q2). A janela de 12-13 dias é bem maior que a Regra I (D0-D3). Na Afrodite empilha com o OBA step (−35% em D0-D3) e leva o preço ao mínimo R$ 1.500, o que pode deixá-la menos de 20% acima da Double (regra de 27/10).",
+   "conflito": "SIM: Afrodite e Q2 (excluídas da Regra I); Q7 e Q2 nos fins de semana enquanto o piso de fds estiver abaixo do do dono.",
+   "recomendacao": "Afrodite: last_min_factor_type none (ligado). Q2: none (fora da Regra I) ou no máximo recommended, para ficar entre Q7 (aggressive) e Double (none). Q7 e Balcony: manter aggressive só depois de corrigir o piso de fds (percent_min); é coerente com os pedidos do dono de 07 e 08/12 ('mais agressivos'). As recomendações de saúde do PriceLabs para Double, VK7 e VK2 ('até 27-28% em 11-13 dias') NÃO devem ser seguidas: VK7 e VK2 estão acima do mercado (Blue) e o none do grupo é proposital (a skill faz a última hora por data)."
+  },
+  {
+   "item": "Ajuste por ocupação (grupo market driven; Q7 e Q2 tabela aggressive −30%..+20%; Balcony 'Super Aggressive' −35%..0%; Afrodite 'Step Last-Min' −35/−25/−15/−5% sem olhar ocupação)",
+   "regra_dono": "Metas de ocupação 7d 70%, 15d 50%, 30d 35%, 45d 25%; motor de pace da skill grava % por data sobre o recomendado.",
+   "efeito": "O % por data da skill incide sobre o recomendado JÁ descontado por OBA, última hora e booking recency: os percentuais gravados antes passam a dar preços menores (efeito em cascata). Com mínimo > base, os descontos param no piso. O step da Afrodite desliga a lógica de ocupação e dá −35% fixo a 0-3 dias num quarto que está acima do mercado (dez 42% × 29%; jan 29% × 11%).",
+   "conflito": "Afrodite (posição 'super luxo', mais cara do Recanto). Ordem Q2 entre Q7 e Double (Q2 com a mesma tabela da Q7 mas base menor).",
+   "recomendacao": "Afrodite: OBA recommended (market driven) ou zero (payload sem ajuste: start_day 0, end_day 15, factors [{occupancy 10, adjustment 0}]). Q7, Q2, Balcony: manter se o dono quiser agressividade, mas a rotina precisa recalcular os percentuais por data com o recomendado novo (alvo em reais) e o motor de pace deve evitar cortar de novo o que o OBA já cortou. Double, VK7, VK2: market driven do grupo, ok."
+  },
+  {
+   "item": "Sazonalidade (grupo recommended; Q7 e Balcony aggressive; Q2 e Afrodite conservative)",
+   "regra_dono": "Calendário de demanda (sazonalidade.json até 31/12/2027) aplicado por data; ordem do Recanto; Regra G (Balcony abaixo das suítes com banheira).",
+   "efeito": "Aggressive amplifica picos (julho, dezembro) e vales; nos vales o mínimo segura. Tipos diferentes dentro do Recanto fazem a ordem variar com a estação: no pico a Q7 (aggressive) passa a Q2 (conservative). Na Villa, a Balcony aggressive já ficou ACIMA das suítes com banheira em picos (registro de out/2026: Réveillon R$ 4.750 × R$ 3.052), motivo da ordem de 09/11.",
+   "conflito": "Ordem Q7 ≤ Q2 ≤ Double ≤ Afrodite; Regra G nos picos e no longo prazo (2028 sem regras por data).",
+   "recomendacao": "Um tipo só para as 4 do Recanto (sugestão: aggressive em todas, porque a baixa fica presa no piso e a alta captura julho e fim de ano; ou recommended em todas, como o grupo) e a ordem pela base. Balcony: se ficar aggressive (decisão do dono hoje), a rotina precisa aplicar a Regra G por data nos picos; perguntar ao dono se a volta ao aggressive foi intencional."
+  },
+  {
+   "item": "Antecedência longa / far out (grupo recommended ~16%; Q7 e Balcony aggressive 20%; Afrodite recommended 16%; Q2 conservative 11%)",
+   "regra_dono": "Sem regra direta; ordem do Recanto e Regra G.",
+   "efeito": "A partir de 60 dias o preço sobe até +11/16/20% (179 dias em diante; Balcony 169). Com as bases de hoje: Q7 954×1,20 = R$ 1.145; Q2 940×1,11 = R$ 1.043; Double 1.034×1,16 = R$ 1.199 → Q2 abaixo da Q7 em todo o longo prazo.",
+   "conflito": "SIM, ordem do Recanto no horizonte longo (2027-2028, onde as regras por data são poucas).",
+   "recomendacao": "Mesmo tipo para Q7 e Q2 (aggressive) com base da Q2 ≥ Q7; Afrodite e Double podem ficar em recommended. Balcony: recommended (como em 09/11) para não passar a VK2/VK7 no longo prazo."
+  },
+  {
+   "item": "Fator de demanda (grupo recommended + compset 'Selected in Hotel Data tab'; Q7 e Balcony aggressive; Q2 e Afrodite recommended; todos os anúncios com compset 'PriceLabs Default')",
+   "regra_dono": "Âncora de mercado nos concorrentes hidro+vista (seção 5).",
+   "efeito": "Os 4 anúncios com personalização própria perderam o conjunto de hotéis escolhido no grupo e usam o padrão do PriceLabs.",
+   "conflito": "Parcial (coerência com a pesquisa de concorrentes).",
+   "recomendacao": "hotel_compset_type custom (Selected in Hotel Data tab) nos 4 anúncios com personalização própria; manter hotel_wt mostly_hotel."
+  },
+  {
+   "item": "Booking recency (default em todos: −5% sem reserva há 15 dias até −15% há 45 dias, próximos 30 dias)",
+   "regra_dono": "Pisos do dono; Afrodite mais cara.",
+   "efeito": "Mais um desconto em cascata; preso no mínimo nos dias de semana; na Afrodite (1 unidade) 15 dias sem reserva é normal na baixa e dispara o desconto.",
+   "conflito": "Leve (Afrodite).",
+   "recomendacao": "Afrodite: booking_factor none. Demais: manter default."
+  },
+  {
+   "item": "Dia da semana (desligado em grupo e anúncios)",
+   "regra_dono": "Pisos diferentes para dom-qui (R$ 500) e sex-sáb (R$ 850); sábado fechado (vende sex+sáb).",
+   "efeito": "O algoritmo usa o padrão de dia da semana do mercado; os pisos fazem o resto.",
+   "conflito": "Não.",
+   "recomendacao": "Manter desligado; o piso de fds em percent_min cobre a diferença de fim de semana."
+  },
+  {
+   "item": "Estadia mínima (grupo PriceLabs Recommended 1 semana / 2 fds / órfã 1; Q7 e Balcony 1/1/órfã 2; Q2 1/1; Afrodite DESLIGADA)",
+   "regra_dono": "Regra A pelo dia de chegada: dom, ter, qui 1; seg, qua, sex 2; sábado 2 e fechado (Regra H); noite órfã libera 1; feriados e pacotes com estadia própria.",
+   "efeito": "Onde não há regra por data (2028 inteiro e qualquer data sem item), Q7, Q2 e Balcony mandam 1 noite na sexta e no sábado (fere Regra A/H) e a Q7/Balcony exigem 2 na órfã (fere 'libera órfã'). O modo Recommended do grupo pode subir sozinho (sem máximo). Afrodite com estadia desligada: o PriceLabs deixa de enviar estadia mínima dela ao Beds24 (as regras por data de estadia da Afrodite no PriceLabs não chegam ao Beds24; vale o que estiver no Beds24).",
+   "conflito": "SIM (Q7, Q2, Balcony; risco na Afrodite).",
+   "recomendacao": "Regras próprias em vez de Recommended, nos 7 (grupo + anúncios com personalização): update_minstay true, min_stay_mode day_of_week, default [{min_stay_dow: {mon 2, tue 1, wed 2, thu 1, fri 2, sat 2, sun 1}}], orphan [{gap_start 1, gap_end 1, booking_window_start 0, booking_window_end 999, min_stay_weekday 1, min_stay_weekend 1}]. Isso reproduz a Regra A sem depender de item por data e vale também em 2028. Afrodite: religar a estadia (mesma regra). Feriados e pacotes seguem por data."
+  },
+  {
+   "item": "Perfil sazonal próprio (desligado) e perfis salvos (nenhum)",
+   "regra_dono": "Calendário de demanda até 31/12/2027 (sazonalidade.json).",
+   "efeito": "Toda a sazonalidade do dono depende de regras por data em percent_base, que caíram junto com a base hoje (Q2 −40,9%, Balcony −54,2%).",
+   "conflito": "Indireto (proteção dos picos depende de regravar em reais).",
+   "recomendacao": "Para o plano de 24 meses: avaliar um perfil sazonal (pricing profile) com o calendário 2027-2028 em %, reduzindo regras por data; e um perfil de estadia (minstay profile) com a Regra A, aplicado aos 7."
+  },
+  {
+   "item": "Desconto semanal/mensal e taxa por pessoa extra (desligados)",
+   "regra_dono": "Descontos de OTA proibidos de mexer.",
+   "efeito": "Nenhum desconto de estadia longa é enviado.",
+   "conflito": "Não.",
+   "recomendacao": "Manter desligados."
+  }
+ ],
+ "conflitos_prioritarios": [
+  "1. Piso de fim de semana abaixo do piso do dono (R$ 850 Genius 1 = R$ 1.778 enviados) em Q7 (R$ 1.431), Double (R$ 1.551) e Q2 (R$ 1.410) em toda sexta/sábado sem regra por data; a última hora aggressive da Q7 e da Q2 desce até ele.",
+  "2. Regras por data em percent_base caíram junto com a base (Q7 −18,7%, Double −30,1%, Afrodite −16%, Q2 −40,9%, VK7 −36,1%, Balcony −54,2%, VK2 −29,1%): pisos por data podem ter ficado abaixo do mínimo/piso do dono e os picos (Natal, Réveillon, Carnaval, julho, feriados) caíram — ordem dono-2026-12-08-nova-base ('cair, mas proteger picos').",
+  "3. Afrodite com desconto empilhado (última hora aggressive −37% + OBA step −35% + booking recency) sendo a suíte que mais vende acima do mercado e que deve ser sempre a mais cara do Recanto e fora da Regra I.",
+  "4. Ordem do Recanto quebrada na configuração: base Q2 (940) < Q7 (954); far out Q2 11% < Q7 20%; sazonalidade Q2 conservative × Q7 aggressive.",
+  "5. Estadia mínima no nível anúncio: fds 1 noite em Q7, Q2 e Balcony (Regra A/H pedem 2), órfã 2 em Q7 e Balcony (dono: órfã libera 1), Afrodite com estadia desligada.",
+  "6. Base abaixo do mínimo em Q7, Double, Q2 e Balcony: dias de semana colados no piso, sem flutuação para cima e com os descontos inertes.",
+  "7. Balcony voltou ao conjunto aggressive que a ordem de 09/11 tinha trocado pelo do grupo (risco de passar as suítes com banheira em picos e no longo prazo).",
+  "8. Anúncios com personalização própria usam o compset 'PriceLabs Default' em vez do conjunto de hotéis escolhido no grupo."
+ ],
+ "recomendacoes_concretas": [
+  {
+   "prioridade": 1,
+   "o_que": "min_weekend_price no nível anúncio, tipo percent_min",
+   "valores": {
+    "Q7": 64,
+    "Double": 64,
+    "Q2": 64,
+    "Afrodite": 70,
+    "VK7": 57,
+    "VK2": 57,
+    "Balcony": "manter 50 percent_base (R$ 873)"
+   },
+   "por_que": "Piso de R$ 850 no Genius 1 independente da base (R$ 1.779 Recanto, R$ 1.317 Villa, Afrodite R$ 2.550); em percentual, como o dono pede.",
+   "como_desfazer": "min_weekend_price_on true, 50, percent_base"
+  },
+  {
+   "prioridade": 1,
+   "o_que": "Conferir e regravar os pisos por data que caíram com a base (dias de semana ≥ 1085/839, fds ≥ 1778/1314, feriados ≥ padrão e piso de feriado) e restaurar picos em reais",
+   "por_que": "Ordem dono-2026-12-08-nova-base; percent_base acompanha a base."
+  },
+  {
+   "prioridade": 2,
+   "o_que": "Afrodite: last_minute none (ligado), OBA recommended ou zero, booking_factor none, min_stay religado",
+   "por_que": "Fora da Regra I, mais cara do Recanto (+20% semana, +5% fds), acima do mercado (Blue)."
+  },
+  {
+   "prioridade": 2,
+   "o_que": "Estadia mínima com regras próprias por dia da semana (mon 2, tue 1, wed 2, thu 1, fri 2, sat 2, sun 1) e órfã 1 noite, no grupo e nos 4 anúncios com personalização própria",
+   "por_que": "Reproduz Regra A/H sem item por data; necessário para 2028 (fora do horizonte das regras por data) e evita o Recommended subir sozinho."
+  },
+  {
+   "prioridade": 3,
+   "o_que": "Q2: base entre Q7 e Double (ex.: R$ 990-1.000; ordem do dono), far out igual ao da Q7, última hora none ou recommended, sazonalidade igual à das outras do Recanto",
+   "por_que": "Ordem Moinhos ≤ Panorâmica II ≤ Panorâmica I sem precisar de correção diária."
+  },
+  {
+   "prioridade": 3,
+   "o_que": "Demand factor: hotel_compset_type custom nos anúncios Q7, Q2, Afrodite e Balcony",
+   "por_que": "Usar o conjunto de concorrentes curado."
+  },
+  {
+   "prioridade": 3,
+   "o_que": "Perguntar ao dono: (a) a volta da Balcony ao aggressive foi intencional (desfaz a ordem de 09/11)? (b) base abaixo do mínimo é intencional? (c) quer a mesma agressividade (sazonalidade/far out) nas 4 do Recanto?",
+   "por_que": "Mudanças do próprio dono; a skill não reverte sem ordem."
+  },
+  {
+   "prioridade": 4,
+   "o_que": "Plano de 24 meses: perfil sazonal (pricing profile) e perfil de estadia (minstay profile) para 2027-2028; manter dia da semana, descontos semanais/mensais e taxa extra desligados",
+   "por_que": "Menos regras por data e configuração que se sustenta sozinha depois de 31/12/2027."
+  },
+  {
+   "prioridade": 4,
+   "o_que": "Não seguir as recomendações de saúde do PriceLabs de última hora (Double, VK7, VK2) nem 'abrir as 4 datas bloqueadas' (Double, VK7) sem conferir o motivo do bloqueio",
+   "por_que": "VK7/VK2 acima do mercado; bloqueios podem ser do dono."
+  }
+ ],
+ "lacunas": [
+  "O log do PriceLabs não registra mudanças de personalização: 'o que mudou hoje' nas personalizações é inferido contra o último estado conhecido no repositório (snapshot 25/09 e registro de 09/11); para Q7, Q2 e Afrodite não há registro anterior de personalização própria.",
+  "A API não mostra suavização, dias órfãos da tela, preço de dia órfão, check-in/check-out nem 'Safety Minimum Price'.",
+  "base_recomendada_pricelabs 'Unavailable' nos 7 anúncios.",
+  "Efeito exato da estadia desligada da Afrodite sobre o envio ao Beds24 não foi testado (só leitura).",
+  "Não foram lidos os preços por data (get_listing_prices) para medir quantas noites ficaram no mínimo; isso cabe à coleta de preços."
+ ]
+}

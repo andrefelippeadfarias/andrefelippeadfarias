@@ -1,0 +1,235 @@
+{
+ "rotulo": "carnaval",
+ "checkin": "2027-02-06",
+ "checkout": "2027-02-08",
+ "noites": 2,
+ "consultas": [
+  "carnaval__cafe_901_1400.json",
+  "carnaval__cafe_hidro.json",
+  "carnaval__cafe_livre.json",
+  "carnaval__cafe_max900.json",
+  "carnaval__cafe_min1401.json"
+ ],
+ "opcoes_9mais_3km": 52,
+ "preco_noite_9mais_3km": {
+  "n": 52,
+  "p25": 787.57,
+  "mediana": 1063.68,
+  "p75": 1397.58,
+  "min": 420.0,
+  "max": 12824.99
+ },
+ "preco_noite_9mais_3km_pousadas_hoteis": {
+  "n": 45,
+  "p25": 792.0,
+  "mediana": 1054.92,
+  "p75": 1336.34,
+  "min": 429.4,
+  "max": 12824.99
+ },
+ "hidro_no_quarto_confirmado": {
+  "n": 17,
+  "p25": 869.4,
+  "mediana": 1113.75,
+  "p75": 1412.05,
+  "min": 698.06,
+  "max": 2010.64
+ },
+ "hidro_no_quarto_estimado_quarto_hidro": {
+  "n": 17,
+  "p25": 1088.49,
+  "mediana": 1394.41,
+  "p75": 1767.89,
+  "min": 873.97,
+  "max": 2517.32
+ },
+ "hidro_qualquer_sinal": {
+  "n": 41,
+  "p25": 790.5,
+  "mediana": 1072.44,
+  "p75": 1450.0,
+  "min": 420.0,
+  "max": 12824.99
+ },
+ "classe_a_hidro_vista": {
+  "n": 3,
+  "p25": 792.0,
+  "mediana": 1450.0,
+  "p75": 1690.0,
+  "min": 792.0,
+  "max": 1690.0
+ },
+ "recanto_noite": null,
+ "recanto_percentil_9mais": null,
+ "recanto_percentil_hidro_conf": null,
+ "recanto_aparece_na_busca_9mais": false,
+ "villa_noite": 1252.14,
+ "villa_percentil_9mais": 65.4,
+ "villa_percentil_hidro_conf": 64.7,
+ "top10_mais_caros": [
+  [
+   "Pousada Pinheiro Real",
+   12824.99,
+   9.1
+  ],
+  [
+   "Guest House Família",
+   5400.0,
+   9.7
+  ],
+  [
+   "Hotel Boutique QUEBRA-NOZ",
+   3240.0,
+   9
+  ],
+  [
+   "06- Chale com piscina privativa Monte Lo",
+   2700.0,
+   9.7
+  ],
+  [
+   "Villa Amistà Pousada Boutique",
+   2321.75,
+   9.6
+  ],
+  [
+   "Champet Boutique Hotel",
+   2010.64,
+   null
+  ],
+  [
+   "Pousada Vilage Inn Campos do Jordão",
+   1754.5,
+   9.3
+  ],
+  [
+   "L.A.H. Hostellerie",
+   1690.0,
+   9.8
+  ],
+  [
+   "Ti Voglio Bene",
+   1562.4,
+   9.2
+  ],
+  [
+   "Pousada Dreams",
+   1550.0,
+   null
+  ]
+ ],
+ "hidro_confirmados_lista": [
+  [
+   "Pousada Araucária Village",
+   698.06,
+   null,
+   1.17
+  ],
+  [
+   "Pousada La Sierra",
+   699.0,
+   null,
+   0.57
+  ],
+  [
+   "ANC Montanha - 7 minutos do Capivari",
+   790.5,
+   9.4,
+   1.39
+  ],
+  [
+   "Pousada Benevento",
+   808.74,
+   null,
+   0.72
+  ],
+  [
+   "Araucária Lodge - 800 metros do Capivari",
+   869.4,
+   9.2,
+   1.95
+  ],
+  [
+   "Caminho das Pedras Pousada de Charme",
+   971.1,
+   9.1,
+   1.61
+  ],
+  [
+   "Euro Suit Campos do Jordão - 950 m da Vi",
+   991.01,
+   9,
+   0.55
+  ],
+  [
+   "Pousada Cantinho da Serra",
+   1072.44,
+   null,
+   2.44
+  ],
+  [
+   "Pousada Vila Tio Lé",
+   1113.75,
+   null,
+   1.21
+  ],
+  [
+   "Pousada Victoria Villa Campos do Jordão",
+   1113.86,
+   9.3,
+   0.75
+  ],
+  [
+   "Pousada Chateau Elegance",
+   1207.5,
+   null,
+   0.73
+  ],
+  [
+   "Hotel Solar d'Izabel",
+   1336.34,
+   null,
+   2.05
+  ],
+  [
+   "Chateau Campos do Jordão - Flats Premium",
+   1412.05,
+   9.3,
+   1.02
+  ],
+  [
+   "Kaliman Pousada Campos do Jordão",
+   1544.91,
+   null,
+   0.8
+  ],
+  [
+   "Ti Voglio Bene",
+   1562.4,
+   9.2,
+   2.43
+  ],
+  [
+   "L.A.H. Hostellerie",
+   1690.0,
+   9.8,
+   1.33
+  ],
+  [
+   "Champet Boutique Hotel",
+   2010.64,
+   null,
+   1.93
+  ]
+ ],
+ "recanto_alt": {
+  "checkin": "2027-02-05",
+  "checkout": "2027-02-08",
+  "noites": 3,
+  "total": 2174.45,
+  "noite": 724.82,
+  "obs": "sex-seg 3 noites (sábado fechado para chegada/saída no Recanto)",
+  "percentil_9mais": 19.2,
+  "percentil_hidro_conf": 11.8
+ }
+}

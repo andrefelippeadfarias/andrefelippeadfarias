@@ -740,3 +740,8 @@ Hora da ANÁLISE E AGENDA DIÁRIA do PriceLabs (rotina "Agenda diária PriceLabs
 - Pisos enviados das suítes com banheira (R$ 500/850 no preço final, valores do dono sem mudança): Recanto R$ 1.220 → R$ 1.085 (semana) e R$ 2.000 → R$ 1.778 (fds); Villa R$ 944 → R$ 839 e R$ 1.478 → R$ 1.314.
 - Mínimo do anúncio no piso novo de dia de semana (Moinhos, Panorâmica I e II R$ 1.085; King Spa 7 e 2 R$ 839). Relatório: o 3º preço passa a ser o Genius 1.
 - Não mudam: fator público (preço sem login), âncora de mercado, plano de 09/11, ordens de preço por data, padrão de qualidade de R$ 1.000 enviados e o piso de feriado em valor real (`fator_real`, medido nas reservas; a revisão semanal recalibra).
+
+## 08/12/2026 — Plano de 24 meses (pedido do dono)
+- Dono: "Faça o planejamento dos próximos 365 dias. Na verdade, faça de 2 anos [...] Compare nossos concorrentes, verifique as estratégias, índice de lotação [...]".
+- Novo `references/plano-24-meses.md` (versão 3, depois de duas rodadas de revisão independente) e `dados/plano_24_meses.json`; linha nova na tabela de arquivos do SKILL.md. Dados e scripts em `pricelabs/plano-24-meses/`.
+- Não muda regra. Cadastro de 2028 em `quartos.json`/`sazonalidade.json` e mudanças de personalização só depois do ok do dono (seções 5 e 8 do plano).

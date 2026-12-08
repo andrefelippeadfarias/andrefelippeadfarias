@@ -7900,6 +7900,16 @@ Fatores: público 0,607 (medido na colagem: R$ 762 para R$ 1.255), taxas +13,3%,
 
 **Gravado (validador: 195 noites, 0 erro; 85 avisos de subida acima de 15%, esperados na volta ao piso; logs sem mudança manual depois da troca de base):** piso de R$ 1.778 e estadia de 2 noites em 109 noites da Panorâmica I (66 em 2027 + 43 de 01/01 a 27/05/2028), 43 da Moinhos e 43 da Panorâmica II (01/01 a 27/05/2028; 31/05/2028 é o limite do calendário do PriceLabs). Em % da base nova: +72% Panorâmica I, +87% Moinhos, +90% Panorâmica II. 4 chamadas conferidas, sem diferença. Os feriados de 2028 (Carnaval, Páscoa, Tiradentes, 1º de Maio) ficam com este piso até entrarem em `quartos.json` com o piso de feriado, depois do plano de 24 meses revisado.
 
+## 08/12/2026 ~19:10 BRT — plano de 24 meses (dez/2026 a dez/2028), versão 3
+
+**Pedido do dono:** "Faça o planejamento [...] de 2 anos, tá? Para deixarmos tudo já pré-configurado e adequado para atingirmos todos os nossos objetivos [...]".
+
+**Entregue:** `.claude/skills/gestao-receita-pousadas/references/plano-24-meses.md` (dados em `dados/plano_24_meses.json`; pesquisa e scripts em `pricelabs/plano-24-meses/`). Metas (base / meta / folga): 2027 R$ 4,00 / 4,58 / 5,10 milhões (meta 78% da soma dos mínimos do dono); 2028 R$ 4,39 / 4,99 / 5,51 milhões (85%). Recanto 2027 R$ 2,46 mi (75%), Villa R$ 2,12 mi (83%).
+
+**Revisão:** a versão 1 (R$ 5,27 mi em 2027) não passou em duas revisões independentes (feriados contados duas vezes, sem elasticidade, Natal a preço de Réveillon, Balcony com piso de R$ 690, terça do Carnaval fora do feriado, Afrodite e pacotes contra ordens vigentes, tarifa não reembolsável proibida). A versão 2 corrigiu e foi revisada de novo; a 3 fechou os achados (limite do índice de RevPAR no melhor mês de set-nov × 1,03, régua do dono lado a lado, D-13 e D-14); conferência final: aritmética, md × JSON, pisos, Regra G e cadastro de 2028 contra os arquivos reais sem falha.
+
+**Nada gravado pelo plano.** O cadastro de 2028 (feriados, períodos, pacotes) e as mudanças de personalização esperam o ok do dono (pendências `plano-24-meses-decisoes` e `plano-24-meses-skill`).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

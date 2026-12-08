@@ -1,0 +1,300 @@
+{
+ "rotulo": "julsem",
+ "checkin": "2027-07-13",
+ "checkout": "2027-07-14",
+ "noites": 1,
+ "consultas": [
+  "julsem__cafe_hidro.json",
+  "julsem__cafe_livre.json",
+  "julsem__cafe_max700.json",
+  "julsem__cafe_min701.json"
+ ],
+ "opcoes_9mais_3km": 62,
+ "preco_noite_9mais_3km": {
+  "n": 62,
+  "p25": 547.92,
+  "mediana": 732.99,
+  "p75": 1009.11,
+  "min": 295.0,
+  "max": 12824.99
+ },
+ "preco_noite_9mais_3km_pousadas_hoteis": {
+  "n": 61,
+  "p25": 570.77,
+  "mediana": 750.0,
+  "p75": 1023.15,
+  "min": 295.0,
+  "max": 12824.99
+ },
+ "hidro_no_quarto_confirmado": {
+  "n": 28,
+  "p25": 588.65,
+  "mediana": 757.0,
+  "p75": 1125.83,
+  "min": 398.01,
+  "max": 1870.55
+ },
+ "hidro_no_quarto_estimado_quarto_hidro": {
+  "n": 28,
+  "p25": 737.0,
+  "mediana": 947.76,
+  "p75": 1409.54,
+  "min": 498.31,
+  "max": 2341.93
+ },
+ "hidro_qualquer_sinal": {
+  "n": 49,
+  "p25": 515.97,
+  "mediana": 658.34,
+  "p75": 914.85,
+  "min": 295.0,
+  "max": 2052.0
+ },
+ "classe_a_hidro_vista": {
+  "n": 6,
+  "p25": 576.98,
+  "mediana": 980.56,
+  "p75": 1354.86,
+  "min": 512.74,
+  "max": 1870.55
+ },
+ "recanto_noite": null,
+ "recanto_percentil_9mais": null,
+ "recanto_percentil_hidro_conf": null,
+ "recanto_aparece_na_busca_9mais": false,
+ "villa_noite": 1228.98,
+ "villa_percentil_9mais": 85.5,
+ "villa_percentil_hidro_conf": 85.7,
+ "top10_mais_caros": [
+  [
+   "Pousada Pinheiro Real",
+   12824.99,
+   9.1
+  ],
+  [
+   "Hotel Boutique QUEBRA-NOZ",
+   2052.0,
+   9
+  ],
+  [
+   "Hotel Vila Inglesa",
+   1950.3,
+   9.5
+  ],
+  [
+   "L.A.H. Hostellerie",
+   1870.55,
+   9.8
+  ],
+  [
+   "Chateau La Villette",
+   1741.63,
+   9.5
+  ],
+  [
+   "Villa Amistà Pousada Boutique",
+   1736.92,
+   9.6
+  ],
+  [
+   "Hotel Le Renard - Campos do Jordao",
+   1540.0,
+   9.3
+  ],
+  [
+   "Secreto Boutique Hotel",
+   1406.11,
+   9.2
+  ],
+  [
+   "Pousadinha Campos Possuimos Gerador Ener",
+   1246.0,
+   null
+  ],
+  [
+   "Pousada das Lavandas",
+   1201.12,
+   9.7
+  ]
+ ],
+ "hidro_confirmados_lista": [
+  [
+   "Pousada Araucária Village",
+   398.01,
+   null,
+   1.17
+  ],
+  [
+   "Pousada Benevento",
+   496.49,
+   null,
+   0.72
+  ],
+  [
+   "VELINN Pousada Chateau do Luar Prime",
+   503.01,
+   null,
+   2.65
+  ],
+  [
+   "DOM Hotel",
+   515.97,
+   9.3,
+   1.38
+  ],
+  [
+   "Araucária Lodge - 800 metros do Capivari",
+   540.0,
+   9.2,
+   1.95
+  ],
+  [
+   "Pousada Casa Pinha em Campos do Jordão",
+   570.77,
+   9.6,
+   2.23
+  ],
+  [
+   "Pousada Victoria Villa Campos do Jordão",
+   575.86,
+   9.3,
+   0.75
+  ],
+  [
+   "Pousada Cantinho da Serra",
+   592.92,
+   null,
+   2.44
+  ],
+  [
+   "Casa Três Rios - Campos do Jordão",
+   616.01,
+   9.5,
+   1.95
+  ],
+  [
+   "Pousada Chateau Elegance",
+   644.0,
+   null,
+   0.73
+  ],
+  [
+   "Pousada Ville Le Mont - Campos do Jordao",
+   648.0,
+   null,
+   1.29
+  ],
+  [
+   "Pousada Hortelã Village",
+   705.37,
+   9.6,
+   1.99
+  ],
+  [
+   "Pousada Vila Tio Lé",
+   750.0,
+   null,
+   1.21
+  ],
+  [
+   "Villa du Chocolat",
+   754.0,
+   9.3,
+   2.69
+  ],
+  [
+   "Matsubara Pousada",
+   760.0,
+   null,
+   0.92
+  ],
+  [
+   "Hotel Chateau",
+   807.5,
+   9.1,
+   1.14
+  ],
+  [
+   "Hotel Solar d'Izabel",
+   829.92,
+   null,
+   2.05
+  ],
+  [
+   "Pousada Big Bear",
+   914.85,
+   null,
+   1.85
+  ],
+  [
+   "Hotel Savoy Excellence",
+   967.0,
+   9.5,
+   0.09
+  ],
+  [
+   "Euro Suit Campos do Jordão - 950 m da Vi",
+   1054.51,
+   9,
+   0.55
+  ],
+  [
+   "Champet Boutique Hotel",
+   1111.11,
+   null,
+   1.93
+  ],
+  [
+   "Pousada Casa Redonda",
+   1170.0,
+   9.2,
+   2.47
+  ],
+  [
+   "Pousada Villa Capivary Campos do Jordão",
+   1200.0,
+   null,
+   1.55
+  ],
+  [
+   "Pousada das Lavandas",
+   1201.12,
+   9.7,
+   0.44
+  ],
+  [
+   "Secreto Boutique Hotel",
+   1406.11,
+   9.2,
+   1.46
+  ],
+  [
+   "Hotel Le Renard - Campos do Jordao",
+   1540.0,
+   9.3,
+   2.17
+  ],
+  [
+   "Chateau La Villette",
+   1741.63,
+   9.5,
+   0.38
+  ],
+  [
+   "L.A.H. Hostellerie",
+   1870.55,
+   9.8,
+   1.33
+  ]
+ ],
+ "recanto_alt": {
+  "checkin": "2027-07-13",
+  "checkout": "2027-07-15",
+  "noites": 2,
+  "total": 1701.43,
+  "noite": 850.72,
+  "obs": "ter-qui 2 noites (pico de julho com mínimo 2)",
+  "percentil_9mais": 66.1,
+  "percentil_hidro_conf": 60.7
+ }
+}

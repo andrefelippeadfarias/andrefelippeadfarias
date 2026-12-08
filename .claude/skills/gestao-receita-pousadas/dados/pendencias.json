@@ -1921,6 +1921,20 @@
       "desde": "2026-12-08",
       "urgencia": 5,
       "texto": "Ordem dono-2026-12-08-balcony-flutua (\"A balcony é para você ajustar e depois deixar ela flutuar sozinha quando atender os critérios\"): em 08/12 a Balcony passou a faixa (piso 85,5% e teto 90% da King Spa livre mais barata) em 248 noites de 09/12/2026 a 28/12/2027. O motor (pace.py, ramo da Regra G) ainda grava a Balcony com piso = teto (it['min_price'] = it['max_price'] = novo_b). Até mudar o motor: em toda rotina que gravar a Balcony, trocar no plano o item da Regra G (fora de D0, feriado e ordem com preço em reais) por piso = % inteiro da base logo acima de 85,5% e teto = % inteiro logo abaixo de 90% da King Spa livre mais barata, nunca abaixo de R$ 690; validar antes de gravar. Depois: mudar o pace.py para escrever a faixa, com teste."
+    },
+    {
+      "id": "plano-24-meses-decisoes",
+      "responsavel": "dono",
+      "desde": "2026-12-08",
+      "urgencia": 4,
+      "texto": "Plano de 24 meses (references/plano-24-meses.md, seção 8): decisões D-1 a D-14. As que mudam o cadastro: D-4 (Natal e Réveillon 2027 e 2028: uma proposta por ano e as estadias que ainda vendem fora do pacote), D-5 (feriados de quarta), D-6 (terça do Carnaval), D-10 (pico de julho 2028), D-14 (régua de preço de 01/03/2027: sem resposta vale a régua de 04/11). Seção 5: recomendações de personalização (piso de fds do anúncio a partir de 01/03/2027, Afrodite, estadia nos anúncios, Panorâmica II a R$ 995, conjunto da Balcony) só com o ok do dono. Pedido curto: ok para cadastrar os feriados de 2028 com as regras de hoje (sem os pacotes)."
+    },
+    {
+      "id": "plano-24-meses-skill",
+      "responsavel": "skill",
+      "desde": "2026-12-08",
+      "urgencia": 3,
+      "texto": "Plano de 24 meses: (1) revisão de segunda 14/12: medir no mesmo quarto e na mesma data o preço sem login e o Genius 1 da Villa (fator público 0,64 contra vitrine 0,647 não fecham) e o fator_real com o Genius 1 (~0,47/0,44; baixa o piso de feriado enviado sem mudar os R$ 1.000 no bolso); (2) revisão de 04/01: calibrar a elasticidade só com noites comuns e refazer as metas (pricelabs/plano-24-meses/README.md); (3) com o ok do dono, cadastrar feriados_2028 e periodos_2028 (com as substituições de dez/2027) e gravar no PriceLabs, até 31/05/2028, o piso de feriado e a estadia de Aniversário de SP, Carnaval, Páscoa, Tiradentes e 1º de Maio de 2028 e a Regra G da Balcony em 2028."
     }
   ],
   "versao": "2026-11-12T13"

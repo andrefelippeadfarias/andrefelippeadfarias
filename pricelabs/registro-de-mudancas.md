@@ -7879,6 +7879,11 @@ Fatores: público 0,607 (medido na colagem: R$ 762 para R$ 1.255), taxas +13,3%,
 - Balcony pela Regra G (85,5-90% da suíte com banheira livre mais barata da Villa, com o piso dela como referência) em 372 noites.
 - **Fora da gravação:** King Spa 7, King Spa 2 e Balcony em 01-02/01 (fim de semana do Réveillon): o % inteiro da base nova não acerta o valor exato da ordem do Réveillon (R$ 4.988 / R$ 4.991); ficam para o `reveillon_250k.py` na rotina de 09/12 (pendência `reveillon-fds-villa-nova-base`).
 
+## 08/12/2026 16:53 — rotina leve: 2 cancelamentos, sem gravação nova (proteção da nova base em andamento)
+- Beds24 desde 16:50 UTC: 0 novas, 2 canceladas (Moinhos 09/12, 1 noite, Booking; Panorâmica I 07-08/12, direta), 3 alteradas (King Spa 7 09/12 Airbnb; King Spa 2 07/12 Booking, duas) com valor R$ 0 na leitura do Beds24 (pendência `beds24-leitura-sem-valores`; os 3 alertas de "reserva sem valor" vêm daí).
+- Moinhos vendidas (de 7): 08/12 2, 09/12 1, 10/12 0, 11-12/12 1, 13/12 1. Noites da Moinhos sob ordem do dono (preço fixo): o cancelamento não muda preço.
+- Sem chamada nova ao PriceLabs nesta rotina: a gravação da proteção da nova base segue (10 de 41 chamadas conferidas até 16:55 BRT, sem diferença).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

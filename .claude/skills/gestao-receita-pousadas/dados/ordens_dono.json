@@ -15766,6 +15766,83 @@
     }
    },
    "nota": "Genius 1 R$ 350 (público sem Genius ~R$ 480) de domingo a quinta; Genius 1 R$ 600 (público ~R$ 790) em sexta e sábado. Panorâmicas, Afrodite e Villa fora da ordem (o dono falou só da Moinhos)."
+  },
+  {
+   "id": "dono-2026-12-08-recanto-fds-concorrentes",
+   "data": "2026-12-08",
+   "criada_em": "2026-12-08T18:50:00Z",
+   "texto": "Preciso baixar mais o valor da recanto para esse final de semana . De todas as Suites . Pois estamos com a lotação muito baixa .\nFaça uma analise de nossos concorrentes para que possamos fazer um preço na base dos concorrentes e ir aumentando de acordo com a lotação melhorando para esse final de semana , respeitando as regras de preço .\n\nVamos ser mais agracivos",
+   "contexto": "Pedido do dono em 08/12 ~15:30 BRT, com a busca da Booking colada (11→13/12, 2 adultos, café + hidro, sem login; pricelabs/pesquisa-booking/colagem-2026-12-08-fds-11-13.json). Recanto em 11 e 12/12: 4 de 16 vendidas (25%): Moinhos 1/7, Panorâmica I 2/6, Panorâmica II 0/2, Afrodite 1/1. Régua (preço por noite com taxas, sem Genius): concorrentes com nota 9 ou mais, até 3 km e hidro no quarto (15): mínimo R$ 754, p25 R$ 961, mediana R$ 1.080; todos os 46: p25 R$ 825, mediana R$ 1.062. Nosso preço por noite com taxas = enviado × 0,688 (vitrine 0,607 medida na colagem: R$ 762 para R$ 1.255 enviados, + 13,3% de impostos e taxas). Antes: Moinhos R$ 864 (enviado 1.255), Panorâmica II R$ 1.280 (1.860), Panorâmica I R$ 1.415 (2.057). Degrau 0 ('na base dos concorrentes'): Moinhos no padrão de qualidade de fim de semana (R$ 1.000 enviados = R$ 688 com taxas, abaixo do concorrente bom mais barato, R$ 754; não desce mais porque o padrão é limite de segurança que só o dono muda), Panorâmica I logo abaixo do p25 da régua (R$ 1.380 = R$ 949), Panorâmica II entre as duas, dentro do teto de 75% do caminho (R$ 1.280 = R$ 881). Preço fixo (piso = teto). Abaixo do piso de vitrine de fim de semana (R$ 850 no Genius 1 = R$ 1.778 enviados), liberado por esta ordem como na de 07/12. Substitui, nas noites 11 e 12/12: a Moinhos da ordem dono-2026-12-07-moinhos-semana (R$ 1.255), o gatilho de 08/12 das Panorâmicas e o gatilho D1 de 10/12 (−10%) da ordem dono-2026-12-05-lotar-10-dias no Recanto. Sábado 12/12 segue fechado para chegada/saída até a decisão de 09/12 da ordem dono-2026-12-05-tres-sins.",
+   "quartos": [
+    "Q7",
+    "Double",
+    "Q2",
+    "Afrodite"
+   ],
+   "de": "2026-12-11",
+   "ate": "2026-12-12",
+   "noites": [
+    "2026-12-11",
+    "2026-12-12"
+   ],
+   "tipo": "preco_por_data",
+   "libera": [
+    "data",
+    "fixo",
+    "abaixo_piso"
+   ],
+   "precos_enviados": {
+    "2026-12-11": {
+     "Q7": 1000,
+     "Double": 1380,
+     "Q2": 1280
+    },
+    "2026-12-12": {
+     "Q7": 1000,
+     "Double": 1380,
+     "Q2": 1280
+    }
+   },
+   "degraus": [
+    {
+     "degrau": 0,
+     "recanto_vendidas_min": 0,
+     "Q7": 1000,
+     "Q2": 1280,
+     "Double": 1380,
+     "nota": "até 7 de 16 (menos de 50%)"
+    },
+    {
+     "degrau": 1,
+     "recanto_vendidas_min": 8,
+     "Q7": 1080,
+     "Q2": 1380,
+     "Double": 1490,
+     "nota": "8-9 de 16 (+8%)"
+    },
+    {
+     "degrau": 2,
+     "recanto_vendidas_min": 10,
+     "Q7": 1160,
+     "Q2": 1485,
+     "Double": 1600,
+     "nota": "10-11 de 16 (+16%)"
+    },
+    {
+     "degrau": 3,
+     "recanto_vendidas_min": 12,
+     "Q7": 1250,
+     "Q2": 1600,
+     "Double": 1725,
+     "nota": "12 ou mais de 16 (+25%); nunca acima do preço de antes da ordem (1.255 / 1.860 / 2.057)"
+    }
+   ],
+   "degrau_atual": {
+    "2026-12-11": 0,
+    "2026-12-12": 0
+   },
+   "como_aplicar": "Em cada rotina (leve e completa) até a noite: conte as vendidas do Recanto na noite pelo inventário do Beds24 (16 unidades); se o degrau da tabela mudou (venda sobe, cancelamento desce), troque precos_enviados e degrau_atual desta noite pelos valores do degrau e grave Q7, Double e Q2 (piso = teto, excecao 'dono', este ordem_id). Um degrau por noite por rotina. Afrodite (esgotada): se reabrir, vai a 15% acima da Panorâmica I do degrau, nunca abaixo do mínimo dela (R$ 1.500), com item desta ordem.",
+   "nota": "Genius 1 (logado): Moinhos ~R$ 478, Panorâmica II ~R$ 612, Panorâmica I ~R$ 660 por noite (fator 0,478). Público sem login: R$ 607 / R$ 777 / R$ 838 + 13,3% de taxas."
   }
  ]
 }

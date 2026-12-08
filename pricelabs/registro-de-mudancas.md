@@ -7823,6 +7823,36 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 - **Moinhos (ordem de 07/12), vendidas de 7:** 08/12 2, 09/12 1, 10/12 0, 11-12/12 1, 13/12 1.
 - **Sem chamada ao PriceLabs** (plano de redução de chamadas). **Overbooking:** King Spa 7 12/12 (8 para 7).
 
+## 08/12/2026 ~15:50 BRT — pedido do dono: Recanto mais barato no fim de semana 11-12/12, na base dos concorrentes, subindo com a lotação
+
+**Pedido (literal):** "Preciso baixar mais o valor da recanto para esse final de semana. De todas as Suites. Pois estamos com a lotação muito baixa. Faça uma analise de nossos concorrentes para que possamos fazer um preço na base dos concorrentes e ir aumentando de acordo com a lotação melhorando para esse final de semana, respeitando as regras de preço. Vamos ser mais agracivos" — com o texto da busca da Booking (11→13/12, 2 adultos, café + hidro, sem login). Ordem `dono-2026-12-08-recanto-fds-concorrentes`.
+
+**Situação (Beds24, 18:42 UTC):** Recanto 4 de 16 vendidas em 11/12 e em 12/12 (25%): Moinhos 1/7, Panorâmica I 2/6, Panorâmica II 0/2, Afrodite 1/1 (esgotada). Logs do PriceLabs desde 16:38 UTC: só as gravações da skill (sem mudança manual). Recálculo de Moinhos, Panorâmica I e II às 18:45 UTC (cota: 2 de 3 em cada).
+
+**Concorrentes (busca colada; preço por noite com impostos e taxas, sem Genius; `pricelabs/pesquisa-booking/colagem-2026-12-08-fds-11-13.json`):**
+
+| Grupo | n | Mínimo | p25 | Mediana | p75 |
+|---|---|---|---|---|---|
+| Todos | 46 | R$ 500 | R$ 825 | R$ 1.062 | R$ 1.338 |
+| Nota 9+ até 3 km | 26 | R$ 644 | R$ 979 | R$ 1.108 | R$ 1.468 |
+| Nota 9+, até 3 km, hidro no quarto | 15 | R$ 754 | R$ 961 | R$ 1.080 | R$ 1.318 |
+
+Mais baratos do grupo bom: Alpes Azul R$ 754 (9,5), Jardon R$ 823 (9,1), Solar d'Izabel R$ 927 (9,5), Vila Tio Lé R$ 945 (9,2), Casa Redonda R$ 978 (9,2). A Booking avisa que 94% das acomodações com esses filtros estão indisponíveis nessas datas.
+
+**Gravado (preço fixo, piso = teto, em % da base; conferido na resposta, 6 de 6 iguais):**
+
+| Suíte | Noites | Enviado | Público (com taxas) | Genius 1 |
+|---|---|---|---|---|
+| Moinhos | 11-12/12 | R$ 1.255 → **R$ 1.009** (−14%) | R$ 762 (864) → **R$ 612 (694)** | R$ 600 → **R$ 482** |
+| Panorâmica II | 11-12/12 | R$ 1.860 → **R$ 1.288** (−19%) | R$ 1.129 (1.280) → **R$ 782 (886)** | R$ 889 → **R$ 616** |
+| Panorâmica I | 11-12/12 | R$ 2.057 → **R$ 1.391** (−6%) | R$ 1.249 (1.415) → **R$ 844 (957)** | R$ 983 → **R$ 665** |
+
+Fatores: público 0,607 (medido na colagem: R$ 762 para R$ 1.255), taxas +13,3%, Genius 1 0,478. Estadia 2 nas duas noites (sábado segue fechado no Beds24). Validador: 0 erro, 0 aviso. A Moinhos não desce abaixo de R$ 1.000 enviados (padrão de qualidade de fim de semana, limite que só o dono muda); o piso de vitrine de fim de semana (R$ 1.778) fica liberado pela ordem.
+
+**Escada pela lotação do Recanto na noite (16 unidades), aplicada em toda rotina até 12/12 (pendência `recanto-fds-11-12-degraus`):** 0-7 vendidas: degrau 0 (acima); 8-9: +8% (1.080 / 1.380 / 1.490); 10-11: +16% (1.160 / 1.485 / 1.600); 12+: +25% (1.250 / 1.600 / 1.725), em Moinhos / Panorâmica II / Panorâmica I. Cancelamento desce. Afrodite, se reabrir: Panorâmica I do degrau +15%, mínimo R$ 1.500.
+
+**Substitui nas noites 11-12/12:** Moinhos da ordem de 07/12 (R$ 1.255), gatilho de 08/12 das Panorâmicas e gatilho D1 de 10/12 (−10%) da ordem de 05/12 no Recanto. Domingo 13/12 fica como está (Moinhos R$ 762; Panorâmicas pela ordem de 05/12, decisão em 10/12).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

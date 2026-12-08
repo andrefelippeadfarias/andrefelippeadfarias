@@ -2325,6 +2325,27 @@
    "resultado": "ok",
    "id_ms": 1796727469757,
    "registrado_em": "2026-12-08T10:58:00Z"
+  },
+  {
+   "quarto": "Q7",
+   "em": "2026-12-08T18:45:29Z",
+   "resultado": "ok",
+   "id_ms": 1796755529891,
+   "registrado_em": "2026-12-08T18:45:34Z"
+  },
+  {
+   "quarto": "Double",
+   "em": "2026-12-08T18:45:43Z",
+   "resultado": "ok",
+   "id_ms": 1796755543129,
+   "registrado_em": "2026-12-08T18:45:47Z"
+  },
+  {
+   "quarto": "Q2",
+   "em": "2026-12-08T18:45:54Z",
+   "resultado": "ok",
+   "id_ms": 1796755554511,
+   "registrado_em": "2026-12-08T18:45:58Z"
   }
  ]
 }

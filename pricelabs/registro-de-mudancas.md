@@ -7781,6 +7781,43 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 - **Pelo total pago pelo hóspede** (`total_cost`): garantido R$ 127.151 no Recanto e R$ 139.402 na Villa.
 - Nada gravado.
 
+## 08/12/2026 07:53 e 10:53 (gravação às 13:28-13:32 BRT) — rotina completa e rotina leve: gatilho do fim de semana 11-12/12
+- **Beds24 desde 19:50 de ontem** (primeiras vendas da Moinhos com os preços da ordem de 07/12):
+  - Moinhos 08-09/12 (Booking, 2 noites) e Moinhos 11-12/12 (Booking, 2 noites);
+  - às 10:53: Moinhos hoje +1 (Booking; 2/7); Afrodite 18-19/12 (direta; esgota); Panorâmica I 02/04/2027 (Booking);
+  - canceladas: Panorâmica I hoje (Booking) e Moinhos 20-22/12 (Booking).
+- **Logs:** só as nossas gravações.
+- **Envio:** último às 20:40 BRT de ontem. Levou os preços da Moinhos: o Beds24 já mostra R$ 762 e R$ 1.255.
+- **Recálculos:** 7 ok às 07:56-07:57.
+- **Comparar:**
+  - overbooking só na King Spa 7 12/12 (8 para 7);
+  - Balcony 12/12 com 1 unidade bloqueada sem reserva.
+- **Auditoria de 12 meses:**
+  - entra 09/12/2027 (quinta, estadia 1);
+  - o PriceLabs tirou a estadia 2 de 18 sábados da Panorâmica II (12/12 a 27/11/2027) e a estadia 3 do feriado de 05/02 na Afrodite e na Balcony; regravadas;
+  - a segunda 14/12 segue fora ("Aplique tudo").
+- **Gatilho do plano dos 10 dias (ter 08/12, D3 do fim de semana):** Recanto 4/16 (25%) em 11-12/12, abaixo de 50%. A Moinhos já está na ordem de 07/12 (R$ 1.255).
+  - Panorâmica I logo acima do p35 (R$ 1.950 × 1,05 = R$ 2.048, +39% da base);
+  - Panorâmica II na ordem do Recanto (teto a 75% entre Moinhos e Panorâmica I: R$ 1.850, +17%).
+- **Motor:** 29 itens. Saíram os de 08-10/12 ("Aplique tudo"), com 4 apagar, e a King Spa 2 15/12 (pendência `balcony-15-12-regra-g`). Validado: 51 itens, 0 erro. **Gravado e conferido na resposta** (7 chamadas, 0 diferença):
+
+| Quarto | Noites | Antes → depois (enviado) | Motivo |
+|---|---|---|---|
+| Panorâmica I | sex 11 e sáb 12/12 | R$ 2.294 → R$ 2.057 | gatilho do plano dos 10 dias |
+| Panorâmica II | sex 11 e sáb 12/12 | R$ 2.242 → R$ 1.860 | ordem do Recanto, com a Moinhos a R$ 1.255 |
+| King Spa 7 | dom 13/12 | R$ 1.806 → R$ 2.087 | escada: 6/7 |
+| King Spa 2 | 16/12 | R$ 1.638 → R$ 1.803 | escada: 7/9 |
+| Balcony | 16/12 | R$ 1.422 → R$ 1.562 | Regra G |
+| Natal (King Spa 7, King Spa 2, Balcony) | 23-26/12 | −10% (ex.: King Spa 7 25-26/12 R$ 3.004 → R$ 2.708) | pace muito atrás |
+| Balcony | 24/12 | R$ 2.984 → R$ 2.692 | pace no ritmo (4/6), teto a 90% da suíte livre |
+| Panorâmica I | 19-21/01 | +4% a +5% | escada |
+| Panorâmica II, Afrodite | 19 e 21/01 | ordem do Recanto | coerência com a Panorâmica I |
+| King Spa 7, Balcony | 04/02 | +4% e +5% | escada e Regra G |
+| Panorâmica II | 18 sábados; Afrodite e Balcony 05/02 | estadia 2; estadia 3 | regra explícita |
+| 7 quartos | 09/12/2027 | estadia 1 (quinta) | estadia pelo dia de chegada |
+
+- **Ledger:** `pace.py registrar` (16 passos). **Envio:** Panorâmicas de 11-12/12 (D3) no envio de hoje; o diário ainda não saiu às 13:30.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

@@ -7818,6 +7818,11 @@ Sem reserva nova na lista do PriceLabs depois de 10:52 BRT. Beds24 segue 401 (to
 
 - **Ledger:** `pace.py registrar` (16 passos). **Envio:** Panorâmicas de 11-12/12 (D3) no envio de hoje; o diário ainda não saiu às 13:30.
 
+## 08/12/2026 13:53 — rotina leve: sem movimento novo, sem gravação
+- **Beds24 desde 10:50 BRT:** 0 novas. A Panorâmica I de hoje (Booking) foi cancelada e já estava contada às 10:53; a King Spa 7 14/12 foi alterada sem mudar o saldo.
+- **Moinhos (ordem de 07/12), vendidas de 7:** 08/12 2, 09/12 1, 10/12 0, 11-12/12 1, 13/12 1.
+- **Sem chamada ao PriceLabs** (plano de redução de chamadas). **Overbooking:** King Spa 7 12/12 (8 para 7).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

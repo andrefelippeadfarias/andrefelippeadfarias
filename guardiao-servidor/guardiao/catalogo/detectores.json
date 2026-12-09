@@ -789,21 +789,23 @@
    "entidade": "sistema",
    "outras_entidades": ["ip", "processo", "arquivo", "usuario", "servico"],
    "fatos": [
-    {"fato": "processo", "campos": ["cmdline", "comm"]},
-    {"fato": "ssh_falha", "campos": ["usuario"]},
-    {"fato": "sudo_uso", "campos": ["comando", "pasta"]},
+    {"fato": "processo", "campos": ["comm", "cmdline"]},
     {"fato": "agendamento", "campos": ["comando"]},
     {"fato": "unidade_systemd", "campos": ["exec_start"]},
     {"fato": "upload_suspeito", "campos": ["nome"]},
+    {"fato": "ssh_falha", "campos": ["usuario"]},
+    {"fato": "sudo_uso", "campos": ["comando", "pasta"]},
     {"fato": "web_ip", "campos": ["caminho", "agente"]},
-    {"fato": "audit_exec_web", "campos": ["comando", "comm"]}
+    {"fato": "audit_isca", "campos": ["comm"]},
+    {"fato": "audit_exec_web", "campos": ["comm", "comando"]},
+    {"fato": "audit_sensivel", "campos": ["comm"]}
    ],
    "usa_base": false,
    "absoluta": true,
    "pergunta": null,
    "config": [],
    "acoes": ["alertar"],
-   "resposta": "Cancela a pergunta ao modelo sobre aquele dado, agrava o evento de origem e alerta. A entidade é a do dono do texto; o `detalhe` de sistema é o nome do padrão (higiene.padrao_de_injecao)."
+   "resposta": "Lê todos os campos hostis do catálogo de fatos. Cancela a pergunta ao modelo sobre aquele dado, agrava o evento de origem e alerta. A entidade é a do dono do texto; o `detalhe` de sistema é o nome do padrão (higiene.padrao_de_injecao)."
   },
   {
    "id": "DAU-01",

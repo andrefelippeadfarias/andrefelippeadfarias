@@ -117,20 +117,21 @@ class TestTabelas(unittest.TestCase):
                                  "--all", "--format=json"),
             "wp_plugins_lista": ("--path=/var/www/x", "--skip-plugins", "--skip-themes", "plugin", "list",
                                  "--fields=name,version,update_version,status", "--format=json"),
-            "yr_arquivo": ("scan", "--output-format", "ndjson", "--threads", "1", "--cpu-limit", "50", "--timeout",
-                           "300", "/opt/guardiao/x", "/var/www/x"),
-            "yr_lista": ("scan", "--output-format", "ndjson", "--threads", "1", "--cpu-limit", "50", "--timeout",
-                         "300", "--scan-list", "/opt/guardiao/x", "/dev/stdin"),
+            "yr_arquivo": ("scan", "--output-format", "ndjson", "--threads", "1", "--timeout", "300",
+                           "/opt/guardiao/x", "/var/www/x"),
+            "yr_lista": ("scan", "--output-format", "ndjson", "--threads", "1", "--timeout", "300", "--scan-list",
+                         "/opt/guardiao/x", "/var/lib/guardiao/x"),
             "ssh_audit": ("-j", "-p", "443", "127.0.0.1"),
             "needrestart": ("-b",),
             "systemd_seguranca": ("security", "--json=short", "--no-pager", "ssh.service"),
+            "systemd_seguranca_texto": ("security", "--no-pager", "ssh.service"),
             "dpkg_verificar": ("--verify",),
             "docker_ids": ("ps", "-q"),
             "docker_inspecionar": ("inspect", "0123456789ab"),
             "redis_ping": ("-h", "127.0.0.1", "PING"),
             "psql_hba": ("-XAt", "-c",
-                         "select type,database,user_name,address,auth_method,error from pg_hba_file_rules"),
-            "mysql_usuarios": ("-B", "-N", "-e", "select user,host,plugin from mysql.user"),
+                         "select type,database,user_name,address,netmask,auth_method,error from pg_hba_file_rules"),
+            "mysql_usuarios": ("-B", "-N", "-e", "select user,host,plugin,authentication_string='' from mysql.user"),
             "borg_arquivos": ("list", "--json", "--last", "1", "/mnt/x"),
             "lynis_auditoria": ("audit", "system", "--cronjob", "--report-file", "/var/lib/guardiao/lynis-report.dat",
                                 "--log-file", "/var/lib/guardiao/lynis.log"),
@@ -152,13 +153,19 @@ class TestTabelas(unittest.TestCase):
         for chave in ("isca", "sensivel", "exec_web"):
             simples = montar_argv(LEITURAS[f"ausearch_{chave}"], {})
             incremental = montar_argv(LEITURAS[f"ausearch_{chave}_incremental"], {})
-            self.assertEqual(simples[-4:], ("-k", f"guardiao_{chave}", "--format", "csv"))
+            self.assertEqual(simples, ("--input-logs", "-k", f"guardiao_{chave}", "--format", "raw"))
             self.assertNotIn("--checkpoint", simples)
             self.assertEqual(incremental[-2:], ("--checkpoint", f"/var/lib/guardiao/ausearch-{chave}.ponto"))
 
     def test_detalhes_que_protegem(self):
         self.assertTrue(LEITURAS["dpkg_verificar"].prioridade_baixa and LEITURAS["find_suid"].prioridade_baixa)
         self.assertTrue(LEITURAS["lynis_auditoria"].prioridade_baixa)
+        for nome in ("yr_arquivo", "yr_lista"):  # o yr não tem --cpu-limit: a contenção é o nice e uma thread
+            self.assertTrue(LEITURAS[nome].prioridade_baixa)
+            self.assertNotIn("--cpu-limit", LEITURAS[nome].argv)
+        self.assertFalse(any(c.entrada for c in LEITURAS.values()))  # leitura nenhuma recebe entrada padrão
+        self.assertFalse(any("authentication_string from" in e or ",authentication_string," in e
+                             for e in LEITURAS["mysql_usuarios"].argv))  # o hash da senha nunca é pedido
         self.assertIn("-xdev", LEITURAS["find_suid"].argv)
         self.assertTrue(all(LEITURAS[n].como_usuario for n in ("wp_nucleo", "wp_plugins_somas", "wp_plugins_lista")))
         self.assertIn("Debug::NoLocking=true", LEITURAS["apt_atualizaveis"].argv)
@@ -321,16 +328,12 @@ class TestParametros(unittest.TestCase):
         with self.assertRaises(ParametroInvalido):
             preparar_entrada(LEITURAS["who"], "qualquer coisa")
         self.assertIsNone(preparar_entrada(LEITURAS["who"], None))
-        lista = LEITURAS["yr_lista"]
-        self.assertEqual(preparar_entrada(lista, "/var/www/a.php\n/var/www/b c.php\n\n"),
-                         b"/var/www/a.php\n/var/www/b c.php\n")
-        for ruim in (None, "", b"/var/www/a.php", "var/www/a.php", "/var/www/a.php\n-x", "/var/www/../etc/shadow",
-                     "/var/www/a\x00.php", "/var/www/a.php\n\n/var/www/b.php", "/" + "a" * sistema.MAX_ENTRADA):
+        script = EFEITOS["nft_aplicar"]
+        self.assertEqual(preparar_entrada(script, "add table inet guardiao\n"), b"add table inet guardiao\n")
+        for ruim in (None, "", b"add table inet guardiao", 7, "flush\x00ruleset", "a" * (sistema.MAX_ENTRADA + 1)):
             with self.subTest(entrada=str(ruim)[:30]):
                 with self.assertRaises(ParametroInvalido):
-                    preparar_entrada(lista, ruim)
-        self.assertEqual(preparar_entrada(EFEITOS["nft_aplicar"], "add table inet guardiao\n"),
-                         b"add table inet guardiao\n")
+                    preparar_entrada(script, ruim)
 
     def test_inicio_do_stat_com_nome_hostil(self):
         real = (AMOSTRAS / "proc" / "comm-com-espaco-e-parenteses" / "stat.txt").read_text(encoding="utf-8")
@@ -381,7 +384,7 @@ class TestLeitorComandos(BaseSimulada):
         with self.assertRaises(ParametroInvalido):
             self.leitor.rodar("systemctl_mostrar", unidade="--help")
         with self.assertRaises(ParametroInvalido):
-            self.leitor.rodar("who", entrada="texto")
+            self.leitor.rodar("who", entrada="texto")  # leitura não tem entrada padrão: vira parâmetro desconhecido
         self.assertEqual(self.sim.chamadas, [])
 
     def test_codigo_aceito_tempo_esgotado_e_corte(self):
@@ -399,12 +402,18 @@ class TestLeitorComandos(BaseSimulada):
         grande = self.leitor.rodar("who")
         self.assertEqual((grande.truncada, grande.ok, len(grande.saida)), (True, False, LEITURAS["who"].max_bytes))
 
-    def test_lista_de_arquivos_vai_pela_entrada_padrao(self):
+    def test_lista_de_arquivos_do_yr_e_um_arquivo_na_pasta_do_guardiao(self):
         self.sim.programar("yr_lista", "")
-        self.leitor.rodar("yr_lista", entrada="/var/www/a.php\n/var/www/b.php", regras="/opt/guardiao/regras.yar")
+        self.leitor.rodar("yr_lista", regras="/opt/guardiao/regras.yar", lista="/var/lib/guardiao/yr-lista.txt")
         chamada = self.sim.comandos("yr_lista")[0]
-        self.assertEqual(chamada.entrada, b"/var/www/a.php\n/var/www/b.php\n")
-        self.assertEqual(chamada.args, {"regras": "/opt/guardiao/regras.yar"})
+        self.assertIsNone(chamada.entrada)
+        self.assertEqual(chamada.args, {"regras": "/opt/guardiao/regras.yar",
+                                        "lista": "/var/lib/guardiao/yr-lista.txt"})
+        for fora in ("/tmp/lista.txt", "/var/www/lista.txt", "/var/lib/guardiao/../../etc/passwd", "/dev/stdin"):
+            with self.subTest(lista=fora):
+                with self.assertRaises(ParametroInvalido):
+                    self.leitor.rodar("yr_lista", regras="/opt/guardiao/regras.yar", lista=fora)
+        self.assertEqual(len(self.sim.comandos("yr_lista")), 1)
 
     def test_leitor_nao_expoe_o_sistema(self):
         self.assertTrue(all(nome.startswith("_") for nome in vars(self.leitor)))
@@ -956,7 +965,7 @@ class TestSimulador(BaseSimulada):
         with self.assertRaises(ParametroInvalido):
             self.sim.executar(LEITURAS["who"], {}, b"entrada")
         with self.assertRaises(ParametroInvalido):
-            self.sim.executar(LEITURAS["yr_lista"], {"regras": "/opt/guardiao/r.yar"})
+            self.sim.executar(EFEITOS["nft_aplicar"], {})  # efeito com script exige a entrada
         self.assertEqual(self.sim.chamadas, [])
 
     def test_processos_falsos(self):
@@ -970,8 +979,11 @@ class TestSimulador(BaseSimulada):
         self.assertEqual(parado.estado, "parado")
         self.sim.sinalizar(51, 11, signal.SIGCONT, BOOT_ID)
         self.assertEqual(parado.estado, "morto")
-        with self.assertRaises(EfeitoNegado):
-            self.sim.sinalizar(1, 0, signal.SIGKILL, BOOT_ID)
+        self.sim.processo(os.getpid(), 12)
+        for protegido in (1, os.getpid()):  # como no real: nem o init, nem o próprio guardião
+            with self.assertRaises(EfeitoNegado):
+                self.sim.sinalizar(protegido, 12, signal.SIGKILL, BOOT_ID)
+        self.assertEqual(self.sim.processos[os.getpid()].sinais, [])
 
     def test_falhas_programadas(self):
         self.sim.processo(60, 5)
@@ -1034,7 +1046,7 @@ REAIS = {c.nome: c for c in (
     _real("eco", "/bin/echo", argv=("{palavra}",), parametros={"palavra": Parametro("nome")}),
     _real("mostrar", "/usr/bin/printf", argv=("[%s]", "{arquivo}"),
           parametros={"arquivo": Parametro("caminho", prefixos=("/tmp",))}),
-    _real("gato", "/bin/cat", entrada="caminhos", max_bytes=1024 * 1024),
+    _real("gato", "/bin/cat", entrada="validada", max_bytes=1024 * 1024),
     _real("gato_mudo", "/bin/cat"),
     _real("ambiente", "/usr/bin/env", ambiente=(("BORG_BASE_DIR", "/var/lib/guardiao/borg"),)),
     _real("onde", "/bin/pwd"),
@@ -1126,7 +1138,7 @@ class TestSistemaReal(unittest.TestCase):
         self.assertEqual(self.rodar("gato", entrada=b"").saida, "")
 
     def test_processo_que_nao_le_a_entrada_nao_trava(self):
-        surdo = _real("surdo", "/bin/true", entrada="caminhos")
+        surdo = _real("surdo", "/bin/true", entrada="validada")
         self.assertTrue(self.sistema.executar(surdo, {}, b"/a\n" * 100000).ok)
 
     def test_prioridade_baixa(self):
@@ -1248,6 +1260,43 @@ class TestNotificarSystemd(unittest.TestCase):
 # ---------------------------------------------------------------------------
 # Arquitetura dos três módulos de infraestrutura
 # ---------------------------------------------------------------------------
+
+class TestDocumentacao(unittest.TestCase):
+    """docs/infra.md é a referência dos outros agentes: não pode ficar para trás das tabelas."""
+
+    @classmethod
+    def setUpClass(cls):
+        texto = (PACOTE.parent / "docs" / "infra.md").read_text(encoding="utf-8")
+        cls.texto = texto
+        cls.linhas = {linha.split("`")[1]: linha for linha in texto.splitlines() if linha.startswith("| `")}
+
+    def test_toda_leitura_tem_linha_com_comando_e_parametros(self):
+        for nome, comando in LEITURAS.items():
+            with self.subTest(leitura=nome):
+                linha = self.linhas.get(nome, "")
+                colunas = [coluna.strip() for coluna in linha.split("|")]
+                self.assertEqual(len(colunas), 7, "linha da tabela ausente ou malformada")
+                self.assertTrue(colunas[2].startswith("`" + comando.binarios[0].rsplit("/", 1)[1]))
+                for parametro in comando.parametros:
+                    self.assertIn(f"`{parametro}` ({comando.parametros[parametro].tipo}", linha)
+                for codigo in comando.codigos_ok:
+                    self.assertTrue(codigo == 0 or f" {codigo}" in colunas[5], f"código {codigo}")
+        self.assertIn(f"({len(LEITURAS)} comandos)", self.texto)
+
+    def test_todo_efeito_tem_linha_com_a_classe(self):
+        for nome, efeito in EFEITOS.items():
+            with self.subTest(efeito=nome):
+                self.assertIn(f"| `{nome}` | {efeito.classe} |", self.linhas.get(nome, ""))
+
+    def test_assinaturas_publicas_citadas(self):
+        for classe in (Leitor, Efeitos, Sistema, SistemaSimulado):
+            for nome, membro in vars(classe).items():
+                if not nome.startswith("_") and inspect.isfunction(membro):
+                    with self.subTest(metodo=f"{classe.__name__}.{nome}"):
+                        self.assertRegex(self.texto, rf"\b{nome}\b")
+        for tipo in sistema.VALIDADORES:
+            self.assertIn(f"| `{tipo}` |", self.texto)
+
 
 class TestArquitetura(unittest.TestCase):
     MODULOS = ("sistema.py", "rede.py", "estado.py")

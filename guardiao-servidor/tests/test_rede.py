@@ -20,12 +20,14 @@ import traceback
 import unittest
 import urllib.error
 import urllib.request
+from pathlib import Path
 from unittest import mock
 
 from guardiao import rede
 from guardiao.rede import ROTAS, Rede, RedeErro, base_ollama
 from tests.simulador_rede import Pedido, ToqueReal, TransporteSimulado, barrar_real, rota_de
 
+RAIZ = Path(__file__).resolve().parent.parent
 CANARIO = "7123456789:" + "AAHcanario_NAO_pode_vazar-0123456789"
 UUID_CANARIO = "0f8e7d6c-5b4a-4c3d-9e2f-1a0b9c8d7e6f"
 SEGREDOS = {"telegram": CANARIO, "batimento": UUID_CANARIO}
@@ -84,6 +86,16 @@ class TestRotas(BaseRede):
             ROTAS["nova"] = ROTAS["ollama_versao"]
         self.assertTrue(all(nome == rota.nome and rota.tempo_s > 0 and rota.max_bytes > 0
                             for nome, rota in ROTAS.items()))
+
+    def test_toda_rota_esta_na_documentacao(self):
+        texto = (RAIZ / "docs" / "infra.md").read_text(encoding="utf-8")
+        linhas = {linha.split("`")[1]: linha for linha in texto.splitlines() if linha.startswith("| `")}
+        for nome, rota in ROTAS.items():
+            with self.subTest(rota=nome):
+                self.assertIn(f"{rota.metodo} `", linhas.get(nome, ""))
+                self.assertIn(rota.caminho + "`", linhas.get(nome, ""))
+        for tipo in rede.TIPOS:
+            self.assertIn(f"`{tipo}`", texto)
 
     def test_so_https_fora_do_ollama(self):
         self.assertEqual(dict(rede._BASES), {"telegram": "https://api.telegram.org", "batimento": "https://hc-ping.com",

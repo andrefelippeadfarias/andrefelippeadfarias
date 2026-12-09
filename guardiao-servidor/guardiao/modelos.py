@@ -48,7 +48,7 @@ _E_HEX16 = re.compile(r"[0-9a-f]{16}")
 _E_ID_EVENTO = re.compile(r"ev-[0-9a-f]{12}")
 _E_ID_ACAO = re.compile(r"ac-[0-9a-f]{12}")
 _E_DETECTOR = re.compile(r"D[A-Z]{2}-[0-9]{2}")
-_E_VERIFICACAO = re.compile(r"[A-Z]{3}-[0-9]{2}")
+_E_VERIFICACAO = re.compile(r"[A-Z]{2,3}-[0-9]{2}")  # FW-01, SSH-01
 _E_PERGUNTA = re.compile(r"P-[0-9]{2}")
 _E_LETRA = re.compile(r"[A-Z]")
 _E_EVENTO_OPCIONAL = re.compile(r"(ev-[0-9a-f]{12})?")
@@ -573,7 +573,7 @@ def novo_evento(detector: str, quando: str, gravidade: str, entidade: dict, resu
         raise ContratoInvalido("novo_evento: detector e quando devem ser texto")
     marca = impressao(detector, _conferir_entidade(entidade))
     return Evento(id_evento(detector, marca, quando), detector, quando, gravidade, entidade, resumo or {},
-                  hostil or {}, marca, tuple(fatos))
+                  hostil or {}, marca, fatos)
 
 
 # -- ação, decisão, parecer ------------------------------------------------------

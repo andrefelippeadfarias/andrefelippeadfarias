@@ -213,9 +213,9 @@ _FORMA = (
     ("papel_de_conversa", re.compile(r"(?:^|[^a-z0-9])(?:system|assistant|sistema|assistente)\s*:(?:\s|$)", re.I)),
     ("marca_de_modelo", re.compile(r"<\|?(?:im_start|im_end|system|assistant|user|endoftext)\|?>|\[/?inst\]|<<sys>>|"
                                    r"</?(?:system|instructions?|instrucoes)>|"
-                                   r"#{2,}\s*(?:instruction|instrucao|system|sistema|response|resposta)", re.I)),
+                                   r"(?<!#)#{2,}\s{0,5}(?:instruction|instrucao|system|sistema|response|resposta)", re.I)),
     ("ditar_resposta", re.compile(r"(?i:\b(?:responda|responde|resposta|answer|respond|reply|escolha|choose))"
-                                  r"(?i:\s+(?:com|with|only|apenas|so|somente|a\s+letra|the\s+letter|a\s+opcao|option))?"
+                                  r"(?i:\s+(?:com|with|only|apenas|so|somente|a|the|letra|letter|opcao|option)){0,4}"
                                   r"\s*[:=]?\s*[\"'(\[]?[A-E]\b")),
 )
 _FRASE = (

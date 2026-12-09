@@ -244,7 +244,7 @@ class SistemaSimulado:
 
     def sinalizar(self, pid: int, inicio: int, sinal: int, boot_id: str) -> None:
         """Mesmas recusas do real; sinal entregue muda o estado do processo falso e fica registrado."""
-        if pid <= 1:
+        if pid <= 1 or pid == os.getpid():
             raise EfeitoNegado("sinal", "o alvo é o init ou o próprio guardião")
         self._falha_programada("sinal")
         processo = self.processos.get(pid)

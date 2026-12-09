@@ -8,6 +8,7 @@ função sem argumentos que devolve `datetime` com fuso.
 - `Armazem`: estado em JSON com gravação atômica e cópia `.bak`; avisa quando recuperou.
 - `Diario`: JSONL só de acréscimo, cada linha presa à anterior por SHA-256.
 - `Pedidos`: fila em pasta; a linha de comando e o Telegram deixam, o daemon consome.
+- `gravar_lista`: arquivo de texto privado, uma linha por item (a lista de arquivos do YARA).
 """
 
 from __future__ import annotations
@@ -32,6 +33,8 @@ _CAUDA = 4 * MAX_LINHA            # quanto do fim do arquivo é lido para achar 
 _MAX_ESTADO = 64 * 1024 * 1024
 _FORMATO = "%Y-%m-%dT%H:%M:%SZ"
 _O_SEGURO = os.O_CLOEXEC | os.O_NOFOLLOW
+_NOME_LISTA = re.compile(r"[a-z0-9][a-z0-9_-]{0,40}\.txt")
+_CONTROLE = re.compile(r"[\x00-\x1f\x7f]")
 
 
 class ErroEstado(Exception):
@@ -54,7 +57,16 @@ def _instante(relogio: Callable[[], datetime]) -> datetime:
 
 
 def _criar_pasta(pasta: Path) -> None:
-    os.makedirs(pasta, mode=0o700, exist_ok=True)
+    """Cria a pasta e as que faltarem acima dela, todas 0700 (o `mode` do makedirs só vale para a última)."""
+    faltam, atual = [], Path(pasta)
+    while not atual.exists():
+        faltam.append(atual)
+        atual = atual.parent
+    for nova in reversed(faltam):
+        try:
+            os.mkdir(nova, 0o700)
+        except FileExistsError:  # outro processo criou no mesmo instante
+            pass
 
 
 def _sincronizar_pasta(pasta: Path) -> None:
@@ -88,6 +100,22 @@ def _gravar_atomico(destino: Path, dados: bytes) -> None:
             pass
         raise
     _sincronizar_pasta(destino.parent)
+
+
+def gravar_lista(pasta, nome: str, linhas: Iterable[str]) -> str:
+    """Grava um arquivo de texto 0600 com uma linha por item, de forma atômica, e devolve o caminho dele.
+
+    É como a lista de arquivos chega ao `yr scan --scan-list` (leitura `yr_lista`), que só a lê de arquivo.
+    """
+    if not isinstance(nome, str) or not _NOME_LISTA.fullmatch(nome):
+        raise ErroEstado("nome de lista fora do padrão")
+    itens = list(linhas)
+    if not itens or any(not isinstance(i, str) or not i or _CONTROLE.search(i) for i in itens):
+        raise ErroEstado("a lista deve ter ao menos uma linha, todas de texto e sem caracteres de controle")
+    _criar_pasta(Path(pasta))
+    destino = Path(pasta) / nome
+    _gravar_atomico(destino, ("\n".join(itens) + "\n").encode("utf-8"))
+    return str(destino)
 
 
 def _ler_limitado(caminho: Path, max_bytes: int) -> Optional[bytes]:
@@ -226,7 +254,13 @@ class Armazem:
         except OSError:
             shutil.copyfile(self.arquivo, temporario)
             os.chmod(temporario, 0o600)
-        os.replace(temporario, self.copia)
+        try:
+            os.replace(temporario, self.copia)
+        finally:
+            try:
+                os.unlink(temporario)  # sobra se o rename falhou ou se os dois nomes já eram o mesmo arquivo
+            except FileNotFoundError:
+                pass
 
 
 # ---------------------------------------------------------------------------
@@ -257,7 +291,7 @@ class Diario:
     # -- escrita -------------------------------------------------------------
     def registrar(self, registro: str, acao=None, antes=None, depois=None, motivo: str = "", ciclo=0) -> dict:
         """Acrescenta um registro, com fsync, e o devolve. Levanta `ErroDiario` se não gravar."""
-        if registro not in self._registros:
+        if not isinstance(registro, str) or registro not in self._registros:
             raise ErroDiario("tipo de registro fora da lista aceita")
         ts = _instante(self._relogio).strftime(_FORMATO)
         try:

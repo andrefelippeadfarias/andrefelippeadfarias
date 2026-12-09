@@ -1,0 +1,38 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://guardiao.invalid/schemas/diario.schema.json",
+ "title": "Registro do diário",
+ "description": "Uma linha do diário (JSONL só de acréscimo). `anterior` é o SHA-256 da linha de cima; no primeiro registro, 64 zeros. Campo hostil nunca entra aqui: use modelos.para_diario.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["seq", "ts", "ciclo", "registro", "acao", "antes", "depois", "motivo", "anterior"],
+ "properties": {
+  "seq": {"type": "integer", "minimum": 1},
+  "ts": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+  "ciclo": {"type": "integer", "minimum": 0, "description": "número do ciclo do vigia; 0 fora de ciclo"},
+  "registro": {
+   "type": "string",
+   "enum": [
+    "intencao",
+    "feito",
+    "falhou",
+    "incerto",
+    "divergente",
+    "desfeito",
+    "expirado",
+    "reaplicado",
+    "negado",
+    "faria",
+    "disjuntor",
+    "retomada",
+    "modo",
+    "base_aprovada"
+   ]
+  },
+  "acao": {"type": ["object", "null"], "description": "a Acao (para_dict) a que o registro se refere, ou nulo"},
+  "antes": {"description": "estado antes do efeito; qualquer JSON sem texto hostil"},
+  "depois": {"description": "estado depois do efeito; qualquer JSON sem texto hostil"},
+  "motivo": {"type": "string"},
+  "anterior": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+ }
+}

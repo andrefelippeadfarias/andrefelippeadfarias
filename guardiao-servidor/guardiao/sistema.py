@@ -39,7 +39,7 @@ PREFIXO_BAIXA = (("/usr/bin/nice", "-n", "19"), ("/usr/bin/ionice", "-c3"))
 PASTA_DADOS = "/var/lib/guardiao"
 PASTA_QUARENTENA = PASTA_DADOS + "/quarentena"
 CLASSES = ("leitura", "aplicar", "desfazer")
-ENTRADAS = ("", "caminhos", "validada")  # sem entrada; lista de caminhos; script com validador registrado
+ENTRADAS = ("", "validada")  # sem entrada padrão; ou script, que só passa com validador registrado em Efeitos
 MAX_ENTRADA = MEBI
 _MAX_ERRO = 64 * 1024
 _MAX_LINKS = 40
@@ -352,13 +352,6 @@ def preparar_entrada(comando: Comando, entrada) -> Optional[bytes]:
         return None
     if not isinstance(entrada, str) or not entrada or len(entrada) > MAX_ENTRADA or "\x00" in entrada:
         raise ParametroInvalido(f"{comando.nome}: exige entrada em texto, não vazia, de até {MAX_ENTRADA} caracteres")
-    if comando.entrada == "caminhos":
-        qualquer = Parametro("caminho", prefixos=("/",))
-        try:
-            linhas = [_v_caminho(qualquer, linha) for linha in entrada.strip("\n").split("\n")]
-        except ValueError as e:
-            raise ParametroInvalido(f"{comando.nome}: a entrada deve ter um caminho absoluto por linha ({e})") from None
-        entrada = "\n".join(linhas) + "\n"
     return entrada.encode("utf-8")
 
 
@@ -400,7 +393,7 @@ _CERTIFICADO = Parametro("caminho", prefixos=("/etc/letsencrypt", "/etc/ssl", "/
                                               "/usr/local/share/ca-certificates", "/opt", "/srv", "/home"))
 _REPOSITORIO = Parametro("caminho", prefixos=("/mnt", "/media", "/srv", "/backup", "/backups", "/var/backups",
                                               "/var/lib", "/home", "/opt", "/data", "/root"))
-_YR = ("scan", "--output-format", "ndjson", "--threads", "1", "--cpu-limit", "50", "--timeout", "300")
+_YR = ("scan", "--output-format", "ndjson", "--threads", "1", "--timeout", "300")
 _WP = {"site": _SITE, "usuario": _USUARIO_P}
 _AUSEARCH = _bin("ausearch", "/usr/sbin", "/sbin")
 
@@ -411,7 +404,7 @@ def _ler(nome: str, binarios: tuple, *argv: str, **opcoes) -> Comando:
 
 def _ausearch(chave: str, incremental: bool = False) -> Comando:
     """Busca no auditd por uma das três chaves do guardião. O ponto de retomada fica em arquivo fixo."""
-    argv = ("--input-logs", "-k", f"guardiao_{chave}", "--format", "csv")
+    argv = ("--input-logs", "-k", f"guardiao_{chave}", "--format", "raw")
     if incremental:
         argv += ("--checkpoint", f"{PASTA_DADOS}/ausearch-{chave}.ponto")
     return _ler(f"ausearch_{chave}" + ("_incremental" if incremental else ""), _AUSEARCH, *argv,
@@ -423,8 +416,8 @@ def _indexar(leitura: bool, *itens) -> Mapping:
     for item in itens:
         if item.nome in tabela or (item.classe == "leitura") != leitura:
             raise ValueError(f"entrada repetida ou na tabela errada: {item.nome}")
-        if leitura and item.entrada == "validada":
-            raise ValueError(f"leitura não leva script: {item.nome}")
+        if leitura and item.entrada:
+            raise ValueError(f"leitura não leva entrada padrão: {item.nome}")
         tabela[item.nome] = item
     return MappingProxyType(tabela)
 
@@ -492,6 +485,8 @@ LEITURAS: Mapping[str, Comando] = _indexar(
     # SYSTEMD
     # Unidades, temporizadores, relógio e nota de exposição. is-active e
     # is-enabled respondem pelo código: os de "inativo" e "desabilitado" são aceitos.
+    # systemd_seguranca (JSON) traz só os itens; a nota geral só sai no texto
+    # ("→ Overall exposure level for ssh.service: 9.4 UNSAFE"): systemd_seguranca_texto.
     # -----------------------------------------------------------------------
     _ler("systemctl_unidades", _bin("systemctl", *_USR), "list-units", "--all", "--plain", "--no-legend",
          "--no-pager", "--type=service,socket,timer,path", max_bytes=2 * MEBI),
@@ -507,12 +502,17 @@ LEITURAS: Mapping[str, Comando] = _indexar(
     _ler("timedatectl", _bin("timedatectl", *_USR), "show"),
     _ler("systemd_seguranca", _bin("systemd-analyze", *_USR), "security", "--json=short", "--no-pager", "{unidade}",
          parametros={"unidade": _UNIDADE_P}, tempo_s=30),
+    _ler("systemd_seguranca_texto", _bin("systemd-analyze", *_USR), "security", "--no-pager", "{unidade}",
+         parametros={"unidade": _UNIDADE_P}, tempo_s=30),
 
     # -----------------------------------------------------------------------
     # JOURNALD
     # Sempre JSON e sempre a partir de um cursor. O filtro é por campo que o
     # próprio journald preenche; a conferência de _UID e _EXE é do coletor.
     # journal_cursor devolve a última entrada (só para tirar o __CURSOR dela).
+    # Cursor bem formado mas que não existe mais (outro boot, diário girado)
+    # NÃO dá erro: o journalctl devolve o diário inteiro. O teto de bytes corta,
+    # e o coletor descarta o que for mais antigo que a última entrada já vista.
     # -----------------------------------------------------------------------
     _ler("journal_cursor", _bin("journalctl", *_USR), "-o", "json", "--no-pager", "-n", "1",
          "--output-fields=_BOOT_ID"),
@@ -545,21 +545,27 @@ LEITURAS: Mapping[str, Comando] = _indexar(
 
     # -----------------------------------------------------------------------
     # BANCOS
-    # Consultas fixas do Anexo G. O psql roda como a conta do banco (em geral
-    # `postgres`), passada em `usuario`; o mysql roda como root pelo socket local.
+    # Consultas fixas do Anexo G, com as duas colunas que a captura real mostrou
+    # faltar: `netmask` no PostgreSQL (o endereço vem sem máscara) e, no MySQL,
+    # um booleano de senha vazia (nunca o hash). O psql roda como a conta do
+    # banco (em geral `postgres`), passada em `usuario`; como root dá código 2.
+    # O mysql roda como root pelo socket local. NOAUTH do redis sai com código 0.
     # -----------------------------------------------------------------------
     _ler("redis_ping", _bin("redis-cli", *_USR, "/usr/local/bin"), "-h", "127.0.0.1", "PING",
          codigos_ok=(0, 1), tempo_s=5),
     _ler("psql_hba", _bin("psql", *_USR), "-XAt", "-c",
-         "select type,database,user_name,address,auth_method,error from pg_hba_file_rules",
+         "select type,database,user_name,address,netmask,auth_method,error from pg_hba_file_rules",
          parametros={"usuario": _USUARIO_P}, como_usuario=True),
     _ler("mysql_usuarios", _bin("mysql", *_USR) + _bin("mariadb", *_USR), "-B", "-N", "-e",
-         "select user,host,plugin from mysql.user"),
+         "select user,host,plugin,authentication_string='' from mysql.user"),
 
     # -----------------------------------------------------------------------
     # AUDITD
-    # Só as três chaves do guardião. Código 1 é "nada encontrado". As versões
-    # incrementais gravam o ponto de retomada em /var/lib/guardiao.
+    # Só as três chaves do guardião, no formato bruto (um registro por linha:
+    # type=SYSCALL ... pid= ... exe= ... key=). O CSV do Anexo G não traz a
+    # chave, o PID nem os argumentos. Código 1 é "nada encontrado". As versões
+    # incrementais gravam o ponto de retomada em /var/lib/guardiao; o
+    # --checkpoint NÃO foi confirmado na captura (devolveu vazio na 1ª chamada).
     # -----------------------------------------------------------------------
     _ausearch("isca"),
     _ausearch("sensivel"),
@@ -612,13 +618,16 @@ LEITURAS: Mapping[str, Comando] = _indexar(
 
     # -----------------------------------------------------------------------
     # YARA
-    # yr_lista recebe a lista de arquivos pela entrada padrão (um caminho
-    # absoluto por linha), lida pelo yr em /dev/stdin.
+    # Sem --cpu-limit, que o yr não tem (código 2): a contenção é o nice e uma
+    # thread só. yr_lista lê um arquivo de texto com um caminho por linha, que
+    # o adaptador grava antes em /var/lib/guardiao. Arquivo que não casa também
+    # gera linha ("rules":[]); arquivo inexistente dá erro em stderr e código 0.
     # -----------------------------------------------------------------------
     _ler("yr_arquivo", _bin("yr", *_LOCAL), *_YR, "{regras}", "{arquivo}",
-         parametros={"regras": _REGRAS, "arquivo": _SUSPEITO}, tempo_s=330),
-    _ler("yr_lista", _bin("yr", *_LOCAL), *_YR, "--scan-list", "{regras}", "/dev/stdin",
-         parametros={"regras": _REGRAS}, entrada="caminhos", tempo_s=900, max_bytes=4 * MEBI),
+         parametros={"regras": _REGRAS, "arquivo": _SUSPEITO}, prioridade_baixa=True, tempo_s=330),
+    _ler("yr_lista", _bin("yr", *_LOCAL), *_YR, "--scan-list", "{regras}", "{lista}",
+         parametros={"regras": _REGRAS, "lista": Parametro("caminho", prefixos=(PASTA_DADOS,))},
+         prioridade_baixa=True, tempo_s=900, max_bytes=4 * MEBI),
 
     # -----------------------------------------------------------------------
     # BACKUP
@@ -1013,12 +1022,11 @@ class Leitor:
         self._sistema = sistema
         self._raiz = str(raiz)
 
-    def rodar(self, nome: str, entrada: Optional[str] = None, **args) -> Saida:
+    def rodar(self, nome: str, **args) -> Saida:
         comando = LEITURAS.get(nome) if isinstance(nome, str) else None
         if comando is None:
             raise ComandoNegado(f"leitura fora da tabela: {_rotulo(nome)}")
-        valores = validar_parametros(comando, args)
-        return self._sistema.executar(comando, valores, preparar_entrada(comando, entrada))
+        return self._sistema.executar(comando, validar_parametros(comando, args))
 
     @contextmanager
     def _abrir(self, caminho: str, seguir_link: bool, modo: int = _O_LER) -> Iterator[int]:

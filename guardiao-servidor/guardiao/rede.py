@@ -128,6 +128,8 @@ def base_ollama(url) -> str:
         try:
             partes = urllib.parse.urlsplit(url)
             porta = partes.port
+            if "%" in (partes.hostname or ""):
+                raise ValueError("zona IPv6 é texto livre")
             ip = ipaddress.ip_address(partes.hostname or "")
         except ValueError:
             ip = None

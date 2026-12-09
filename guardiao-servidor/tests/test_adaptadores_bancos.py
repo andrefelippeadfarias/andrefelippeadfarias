@@ -183,3 +183,10 @@ class TestAdaptadorDesligado(Base):
         c = bancos.coletar(self.amb.leitor, self.cfg, self.agora)
         self.assertEqual(c.fatos[0].dados["estado"], "desligado")
         self.assertEqual(self.sim.comandos(), [])
+
+
+class TestZonaIPv6(Base):
+    def test_zona_vale_para_a_rede(self):
+        self.assertTrue(bancos._de_rede("host", "::1%$(id)", None))
+        self.assertTrue(bancos._de_rede("host", "::1", "ffff:ffff::%x;y"))
+        self.assertFalse(bancos._de_rede("host", "::1", None))

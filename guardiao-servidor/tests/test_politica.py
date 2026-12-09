@@ -444,6 +444,19 @@ class TestExecutavelProtegidoPorCaminho(_BasePolitica):
         self.assertEqual(self.regra_de("congelar_processo", uid=0, exe="/usr/sbin/cron", em_conteiner=True),
                          "processo_do_root")
 
+    def test_campo_do_coletor_nao_vale_com_unidade_do_host(self):
+        """REV5-02: com unidade que não é de contêiner, em_conteiner do coletor não tira a proteção."""
+        for unidade in ("lxcfs.service", "docker-registry-mirror.service", "machine-qemu.scope", "docker.service"):
+            with self.subTest(unidade=unidade):
+                self.assertEqual(self.regra_de("congelar_processo", uid=1000, exe="/usr/sbin/cron",
+                                               em_conteiner=True, unidade=unidade), "processo_protegido")
+        for unidade in (None, "docker-0123abcd.scope"):
+            with self.subTest(unidade=unidade):
+                self.assertNotEqual(self.regra_de("congelar_processo", uid=1000, exe="/usr/sbin/cron",
+                                                  em_conteiner=True, unidade=unidade), "processo_protegido")
+        self.assertEqual(self.regra_de("congelar_processo", uid=0, exe="/usr/sbin/cron", em_conteiner=True,
+                                       unidade="docker-0123abcd.scope"), "processo_do_root")
+
     def test_root_e_unidade_continuam(self):
         self.assertEqual(self.regra_de("congelar_processo", uid=0, exe="/tmp/sshd"), "processo_do_root")
         self.assertEqual(self.regra_de("congelar_processo", uid=1000, exe="/tmp/x", unidade="ssh.service"),

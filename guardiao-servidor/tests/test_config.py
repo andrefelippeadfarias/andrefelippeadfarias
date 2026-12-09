@@ -495,3 +495,12 @@ class TestCarregar(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestZonaIPv6(Base):
+    def test_zona_no_config_e_erro(self):
+        for caminho in ("administradores.ips", "essenciais.dns", "essenciais.extras", "web.cdn_redes"):
+            for valor in ("fe80::1%$(id)", "2001:db8::%x;y/64", "fe80::1%eth0"):
+                with self.subTest(caminho=caminho, valor=valor):
+                    achados = problemas(aninhar(caminho, [valor]))
+                    self.assertTrue(any(caminho in p for p in achados), achados)

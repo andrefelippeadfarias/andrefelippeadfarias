@@ -198,7 +198,10 @@ ESPERADO_GUA_12 = "todo IP de administradores.ips coberto pela lista de permiss√
 
 
 def _rede(texto):
-    return ipaddress.ip_network(str(texto).strip(), strict=False)
+    texto = str(texto).strip()
+    if "%" in texto:
+        raise ValueError("rede n√£o tem zona IPv6")  # o texto depois do `%` seria livre
+    return ipaddress.ip_network(texto, strict=False)
 
 
 def _coberto(admin, permitidos):

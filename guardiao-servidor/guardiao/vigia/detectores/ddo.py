@@ -111,6 +111,8 @@ def _publicada(texto):
 
 
 def _para_o_mundo(ip: str) -> bool:
+    if "%" in ip:
+        return False  # zona IPv6 é texto livre: não vira IP
     try:
         endereco = ipaddress.ip_address(ip)
     except ValueError:

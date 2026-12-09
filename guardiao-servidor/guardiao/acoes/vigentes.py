@@ -21,6 +21,8 @@ NUNCA_VIGENTES = ("encerrar_processo", "encerrar_sessao", "alertar", "coletar_ev
 
 
 def _ip(texto):
+    if isinstance(texto, str) and "%" in texto:
+        return None  # zona IPv6 é texto livre: não vira IP
     try:
         return ipaddress.ip_address(texto)
     except (TypeError, ValueError):

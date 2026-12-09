@@ -203,3 +203,14 @@ class TestCli(Base):
         cli._cmd_acoes(amb, types.SimpleNamespace(n=50), saida, None)
         self.assertNotIn("\x1b", saida.getvalue())
         self.assertNotIn("‮", saida.getvalue())
+
+    def test_acoes_motivo_sem_controle(self):
+        for carga in CONTROLE:
+            self.amb.diario.registrar("feito", motivo=f"x{carga}z")
+        saida = io.StringIO()
+        self.assertEqual(cli._cmd_acoes(self.amb, types.SimpleNamespace(n=len(CONTROLE)), saida, None), 0)
+        texto = saida.getvalue()
+        self.assertEqual(texto.count("\n"), len(CONTROLE))
+        for c in ("\x1b", "\x00", "\r", "‮"):
+            self.assertNotIn(c, texto)
+        self.assertEqual(texto.count("x"), len(CONTROLE))

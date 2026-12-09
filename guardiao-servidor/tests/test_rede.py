@@ -680,3 +680,10 @@ class TestLoopbackReal(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestZonaIPv6(unittest.TestCase):
+    def test_ollama_com_zona_e_recusado(self):
+        for url in ("http://[::1%25$(id)]:11434", "http://[::1%eth0]:11434"):
+            with self.subTest(url=url), self.assertRaises(RedeErro):
+                base_ollama(url)

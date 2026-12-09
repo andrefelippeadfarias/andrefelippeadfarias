@@ -141,3 +141,11 @@ class TestVigentes(Base):
         self.avancar(60)
         itens = v.vigentes(self.amb.diario.ultimos(5000), self.amb.relogio())
         self.assertEqual(itens[0]["restam_s"], 3540)
+
+
+class TestZonaIPv6(Base):
+    def test_zona_nao_vira_ip(self):
+        self.assertIsNone(v._ip("fe80::1%$(id)"))
+        self.assertIsNone(v._ip("2001:db8::%x;y/64"))
+        self.assertFalse(v._mesmo_ip("bloquear_ip", "fe80::1%$(id)", "fe80::2"))
+        self.assertTrue(v._mesmo_ip("bloquear_ip", "fe80::1", "fe80::2"))

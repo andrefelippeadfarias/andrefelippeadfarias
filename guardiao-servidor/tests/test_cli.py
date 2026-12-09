@@ -924,3 +924,13 @@ class TestConfigQuebrado(BaseCli):
         self.assertTrue(texto.rstrip().endswith(
             "Trancado para fora? sudo guardiao soltar-tudo funciona mesmo com o config quebrado."))
         real.assert_not_called()
+
+
+class TestAcoesMotivoLimpo(BaseCli):
+    def test_motivo_sem_esc_nem_bidi(self):
+        self.amb.diario.registrar("feito", motivo="x\x1b[2Jy\u202ez")
+        _codigo, texto = self.rodar("acoes")
+        self.assertNotIn("\x1b", texto)
+        self.assertNotIn("\u202e", texto)
+        self.assertIn("x", texto)
+        self.assertIn("z", texto)

@@ -133,3 +133,11 @@ class TestDdo03(_Comum):
     def test_limpo(self):
         self.assertEqual(self.rodar("DDO-03", self.fotografia(self.ct(publicadas=["tcp/127.0.0.1/5432"]))), [])
         self.assertEqual(self.rodar("DDO-03", self.fotografia(vazios=("conteiner",))), [])
+
+
+class TestZonaIPv6(Base):
+    def test_zona_nao_vira_ip(self):
+        self.assertFalse(ddo._para_o_mundo("2600::1%$(id)"))
+        self.assertFalse(ddo._para_o_mundo("fe80::1%$(id)"))
+        self.assertFalse(ddo._para_o_mundo("2001:db8::%x;y/64"))
+        self.assertTrue(ddo._para_o_mundo("2600::1"))

@@ -276,3 +276,10 @@ class TestDac07SemWeb(_Comum):
         with self.assertRaises(modelos.ContratoInvalido):
             modelos.montar_alvo(ev[0], "bloquear_ip")
         self.assertTrue(modelos.montar_alvo(ev[0], "encerrar_sessao"))
+
+
+class TestZonaIPv6(Base):
+    def test_zona_nao_vira_ip_nem_rede(self):
+        self.assertFalse(dac._ip_admin("fe80::1%$(id)", ["fe80::/64"], set()))
+        self.assertFalse(dac._ip_admin("2001:db8::1", ["2001:db8::%x;y/64"], set()))
+        self.assertTrue(dac._ip_admin("2001:db8::1", ["2001:db8::/64"], set()))

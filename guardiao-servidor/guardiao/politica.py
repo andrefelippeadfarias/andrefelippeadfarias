@@ -131,6 +131,19 @@ def _em_conteiner(unidade) -> bool:
     return isinstance(unidade, str) and _CONTEINER.fullmatch(unidade) is not None
 
 
+def _processo_de_conteiner(dados) -> bool:
+    """Contêiner só pela unidade estrita ou, sem unidade, pelo campo do coletor (REV5-02).
+
+    O campo em_conteiner do coletor casa pedaços do cgroup ("lxcfs.service" também dá True);
+    por isso só vale quando não há unidade do systemd (Docker com driver cgroupfs).
+    Processo com unidade que não casa a expressão estrita é do host.
+    """
+    unidade = dados.get("unidade")
+    if unidade:
+        return _em_conteiner(unidade)
+    return dados.get("em_conteiner") is True
+
+
 def _dentro_de_upload(caminho, cfg) -> bool:
     real = _real(caminho)
     if real is None or ".." in real.split("/"):
@@ -227,8 +240,7 @@ def _regra_processos(acao, s, cat):
     unidade = dados.get("unidade")
     if unidade and unidade in unidades:
         return "processo_protegido"
-    conteiner = dados.get("em_conteiner") is True or _em_conteiner(unidade)
-    if not conteiner and _exe_protegido(dados.get("exe"), s.cfg):
+    if not _processo_de_conteiner(dados) and _exe_protegido(dados.get("exe"), s.cfg):
         return "processo_protegido"
     return None
 

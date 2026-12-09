@@ -48,6 +48,8 @@ def _de_rede(tipo: str, endereco, mascara) -> bool:
         return False
     if endereco == "samehost":
         return False
+    if "%" in endereco or "%" in str(mascara or ""):
+        return True  # zona IPv6 é texto livre: trata como o que não se entende (vale para a rede)
     try:
         prefixo = ""
         if mascara:

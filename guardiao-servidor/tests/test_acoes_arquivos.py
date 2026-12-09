@@ -326,6 +326,36 @@ class TestRecusaDoDestino(BaseArquivos):
             self.assertEqual(self.motivo(acao=acao), "o sistema recusou mover (FileNotFoundError)")
 
 
+    def test_pasta_da_quarentena_sumida_nao_e_do_alvo(self):
+        """REV5-03: a pasta da quarentena sumida é defeito do guardião, não do alvo."""
+        acao = self.acao()
+        leitura = self.amb.leitor.estado
+
+        def sem_pasta(caminho, *a, **k):
+            if caminho == arquivos.PASTA_QUARENTENA:
+                raise FileNotFoundError(errno.ENOENT, "x")
+            return leitura(caminho, *a, **k)
+        with mock.patch.object(self.amb.leitor, "estado", side_effect=sem_pasta):
+            self.assertFalse(arquivos._destino_sadio(self.amb, arquivos.destino_de(acao)))
+            with mock.patch("guardiao.sistema.Efeitos.mover", side_effect=FileNotFoundError(errno.ENOENT, "x")):
+                self.assertFalse(self.motivo(acao=acao).startswith("alvo: "))
+
+    def test_destino_sadio_separa_pasta_e_destino(self):
+        acao = self.acao()
+        destino = arquivos.destino_de(acao)
+        os.makedirs(self.pasta_quarentena(), exist_ok=True)
+        self.assertTrue(arquivos._destino_sadio(self.amb, destino))
+        leitura = self.amb.leitor.estado
+
+        def destino_negado(caminho, *a, **k):
+            if caminho == destino:
+                raise PermissionError(errno.EACCES, "x")
+            return leitura(caminho, *a, **k)
+        with mock.patch.object(self.amb.leitor, "estado", side_effect=destino_negado):
+            self.assertFalse(arquivos._destino_sadio(self.amb, destino))
+        os.makedirs(self.sim.caminho(destino), exist_ok=True)
+        self.assertFalse(arquivos._destino_sadio(self.amb, destino))
+
 class TestNomesComControle(BaseArquivos):
     """F3: webshell com controle no nome do arquivo vai para a quarentena e volta idêntica."""
 

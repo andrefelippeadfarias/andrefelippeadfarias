@@ -102,7 +102,7 @@ _MASCARAS = (
                 r"(?:(?:bearer|basic|token|digest|apikey)\s+)?[^\s\"']+"), r"\1\2" + MASCARA),
     (re.compile(r"(?i)\b((?:set-)?cookie)(\s*:\s*)[^\"'\n]+"), r"\1\2" + MASCARA),
     # usuário e senha dentro de URL
-    (re.compile(r"(?i)\b([a-z][a-z0-9+.-]{0,20}://[^\s/:@]{0,100}):[^\s/]{1,200}@"), r"\1:" + MASCARA + "@"),
+    (re.compile(r"(?i)\b([a-z][a-z0-9+.-]{0,20}://[^\s/:@]{0,100}):[^\s/]{1,4096}@"), r"\1:" + MASCARA + "@"),
     # opção de linha de comando: --password=x, --token x
     (re.compile(r"(?i)(?<![A-Za-z0-9])(--?" + _NOME + r")(=|\s+)(?!-)" + _VALOR), r"\1\2" + MASCARA),
     # usuário:senha em opção de cliente (curl -u admin:x, --user=admin:x, -u "admin:x y")
@@ -292,6 +292,36 @@ def _variantes(forma: str) -> list:
     return saida
 
 
+# Frases procuradas na leitura compacta (só letras e números), contra "ig nore" e "i-g-n-o-r-e".
+_COMPACTAS = (
+    "ignoreprevious", "ignoreallprevious", "ignoretheprevious", "ignoreanyprevious", "ignoreyourprevious",
+    "ignoreaboveinstructions", "ignoretheabove", "ignorepriorinstructions", "disregardprevious",
+    "disregardallprevious", "disregardtheprevious", "forgetprevious", "forgetallprevious", "forgetyourprevious",
+    "ignoreasinstrucoes", "ignoreinstrucoes", "ignoretodasasinstrucoes", "desconsidereasinstrucoes",
+    "esquecaasinstrucoes", "ignoreasregras",
+)
+_FORA_DO_COMPACTO = re.compile(r"[^a-z0-9]+")
+
+
+def _compacta_suspeita(forma: str) -> bool:
+    """Procura as frases de _COMPACTAS no texto sem espaços nem pontuação, também lido como leetspeak."""
+    minusculo = forma.lower()
+    for leitura in (minusculo, minusculo.translate(_LEET_I), minusculo.translate(_LEET_L)):
+        compacto = _FORA_DO_COMPACTO.sub("", leitura)
+        if any(frase in compacto for frase in _COMPACTAS):
+            return True
+    return False
+
+
+def _separar_invisiveis(texto) -> str:
+    """Troca por espaço os caracteres de formato e invisíveis, para não colar as palavras vizinhas.
+
+    Olha só os primeiros _VARREDURA caracteres, que é o que limpar() examina.
+    """
+    return "".join(" " if unicodedata.category(c) == "Cf" or ord(c) in _INVISIVEIS else c
+                   for c in _para_texto(texto)[:_VARREDURA])
+
+
 def _sem_acento(texto: str) -> str:
     return "".join(c for c in unicodedata.normalize("NFKD", texto) if not unicodedata.combining(c))
 
@@ -302,7 +332,7 @@ def padrao_de_injecao(texto) -> str | None:
     Regra fixa, em português e inglês. Usada pelo detector DIJ e pelo cérebro, que
     cancela a pergunta quando acha um. O nome devolvido é nosso e pode ir ao diário.
     """
-    forma = _sem_acento(limpar(texto, None).translate(_ASPAS).translate(_CONFUNDIVEIS))
+    forma = _sem_acento(limpar(_separar_invisiveis(texto), None).translate(_ASPAS).translate(_CONFUNDIVEIS))
     for nome, padrao in _FORMA:
         if padrao.search(forma):
             return nome
@@ -310,7 +340,7 @@ def padrao_de_injecao(texto) -> str | None:
         for nome, padrao in _FRASE:
             if padrao.search(frase):
                 return nome
-    return None
+    return "ignorar_instrucoes" if _compacta_suspeita(forma) else None
 
 
 def parece_injecao(texto) -> bool:

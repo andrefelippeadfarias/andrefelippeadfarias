@@ -485,7 +485,8 @@ def _cmd_acoes(amb, args, saida, entrada) -> int:
             partes += [str(acao.get("tipo")), alvo, f"id={acao.get('id')}"]
         if r.get("motivo"):
             partes.append(f"- {r['motivo']}")
-        _escrever(saida, " ".join(partes))
+        # Defesa em profundidade: nada do diário chega cru ao terminal do root.
+        _escrever(saida, " ".join(higiene.limpar(p, 300) for p in partes))
     return 0
 
 

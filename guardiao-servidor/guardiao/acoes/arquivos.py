@@ -57,6 +57,9 @@ def _destino_sadio(amb, destino: str) -> bool:
     try:
         if amb.leitor.estado(PASTA_QUARENTENA).tipo != "pasta":
             return False
+    except Exception:  # noqa: BLE001 - pasta sumida ou ilegível é defeito do guardião (REV5-03)
+        return False
+    try:
         amb.leitor.estado(destino)
     except FileNotFoundError:
         return True

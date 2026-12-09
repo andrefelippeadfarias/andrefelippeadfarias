@@ -237,3 +237,11 @@ class TestEnsaioCitado(Base):
         self.assertTrue(ensaios)
         for p in ensaios:
             self.assertIn("guardiao ensaio --confirmar", p)
+
+
+class TestZonaIPv6(Base):
+    def test_rede_com_zona_e_invalida(self):
+        for texto in ("fe80::1%$(id)", "2001:db8::%x;y/64"):
+            with self.assertRaises(ValueError):
+                gua._rede(texto)
+        self.assertEqual(str(gua._rede(" 198.51.100.7/24 ")), "198.51.100.0/24")

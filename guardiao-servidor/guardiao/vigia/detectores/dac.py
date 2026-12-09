@@ -119,11 +119,15 @@ def detectar_dac_03(foto, cfg, agora, ctx) -> list:
 def _ip_admin(ip: str, redes, aprendidos) -> bool:
     if ip in aprendidos:
         return True
+    if "%" in ip:
+        return False  # zona IPv6 é texto livre: não vira IP
     try:
         endereco = ipaddress.ip_address(ip)
     except ValueError:
         return False
     for rede in redes:
+        if "%" in str(rede):
+            continue  # rede não tem zona
         try:
             if endereco in ipaddress.ip_network(rede, strict=False):
                 return True

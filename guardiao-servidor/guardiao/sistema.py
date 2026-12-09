@@ -433,11 +433,14 @@ LEITURAS: Mapping[str, Comando] = _indexar(
     True,
     # -----------------------------------------------------------------------
     # REDE
-    # Sockets, endereços e rotas. As duas chamadas do ss têm as mesmas colunas
-    # (Netid, State, Recv-Q, Send-Q, Local, Peer, processo e extras de -e).
+    # Sockets, endereços e rotas. ss_escutando traz Netid, State, Recv-Q,
+    # Send-Q, Local, Peer, processo e os extras de -e (uid, ino, sk, cgroup).
+    # ss_conexoes filtra por estado e só TCP, então NÃO traz Netid nem State:
+    # Recv-Q, Send-Q, Local, Peer, processo. Formatos conferidos em
+    # tests/amostras/reais/iproute2 (ss-escuta-estendido e ss-estabelecidas).
     # -----------------------------------------------------------------------
-    _ler("ss_escutando", _bin("ss", *_ADM), "-H", "-n", "-l", "-t", "-u", "-p", "-e"),
-    _ler("ss_conexoes", _bin("ss", *_ADM), "-H", "-n", "-t", "-u", "-p", "-e", max_bytes=4 * MEBI),
+    _ler("ss_escutando", _bin("ss", *_ADM), "-H", "-l", "-n", "-t", "-u", "-p", "-e"),
+    _ler("ss_conexoes", _bin("ss", *_ADM), "-H", "-n", "-t", "-p", "state", "established", max_bytes=4 * MEBI),
     _ler("ip_enderecos", _bin("ip", *_ADM), "-j", "addr", "show"),
     _ler("ip_rotas", _bin("ip", *_ADM), "-j", "-{familia}", "route", "show",
          parametros={"familia": Parametro("enum", opcoes=("4", "6"))}),
@@ -455,11 +458,12 @@ LEITURAS: Mapping[str, Comando] = _indexar(
     # -----------------------------------------------------------------------
     # SSH
     # Configuração efetiva e algoritmos. O ssh-audit abre uma conexão ao SSH
-    # local; código 3 (não conectou) não é aceito.
+    # local e responde pelo código: 0 limpo, 2 avisos, 3 falhas (o caso comum,
+    # com o JSON completo). Código 1 é "não conectou" e não é aceito.
     # -----------------------------------------------------------------------
     _ler("sshd_efetivo", _bin("sshd", "/usr/sbin", "/sbin"), "-T"),
     _ler("ssh_audit", _bin("ssh-audit", *_LOCAL), "-j", "-p", "{porta}", "127.0.0.1",
-         parametros={"porta": _PORTA}, codigos_ok=(0, 1, 2), tempo_s=60),
+         parametros={"porta": _PORTA}, codigos_ok=(0, 2, 3), tempo_s=60),
 
     # -----------------------------------------------------------------------
     # FIREWALL
@@ -720,9 +724,10 @@ def _partes(caminho: str) -> list:
 def _resolver(raiz: str, caminho: str, seguir_link: bool) -> Iterator[tuple]:
     """Anda da raiz até o pai do alvo, componente por componente, e entrega (fd do pai, nome).
 
-    Nunca sai da raiz: sem `seguir_link`, qualquer link no caminho é recusado; com ele, o
+    Nunca sai da raiz: sem `seguir_link`, link em pasta do caminho é recusado; com ele, o
     link é resolvido aqui mesmo (alvo absoluto recomeça da raiz, '..' não passa dela). O
-    último componente não é aberto: quem chama abre com O_NOFOLLOW.
+    último componente não é aberto nem seguido sem `seguir_link`: quem chama usa O_NOFOLLOW
+    ou lstat, e é assim que `estado` e `link` conseguem olhar o próprio link.
     """
     if not isinstance(caminho, str) or not caminho.startswith("/") or "\x00" in caminho:
         raise CaminhoRecusado(errno.EINVAL, "caminho deve ser absoluto")
@@ -738,7 +743,13 @@ def _resolver(raiz: str, caminho: str, seguir_link: bool) -> Iterator[tuple]:
                 if len(pilha) > 1:
                     os.close(pilha.pop())
                 continue
-            if stat.S_ISLNK(os.stat(parte, dir_fd=pilha[-1], follow_symlinks=False).st_mode):
+            try:
+                e_link = stat.S_ISLNK(os.stat(parte, dir_fd=pilha[-1], follow_symlinks=False).st_mode)
+            except FileNotFoundError:
+                if fila:
+                    raise
+                e_link = False  # o último componente pode não existir ainda (destino de `mover`)
+            if e_link and (seguir_link or fila):
                 saltos += 1
                 if not seguir_link or saltos > _MAX_LINKS:
                     raise CaminhoRecusado(errno.ELOOP, "há link no caminho e ele não é seguido")

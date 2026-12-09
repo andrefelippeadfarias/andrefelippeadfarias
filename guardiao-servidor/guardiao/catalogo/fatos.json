@@ -1,0 +1,1840 @@
+{
+ "versao": 1,
+ "descricao": "Tipos de fato do guardião. Fonte da verdade de modelos.validar_fato.",
+ "coletores": [
+  "maquina",
+  "rede_local",
+  "processos",
+  "sessoes",
+  "contas",
+  "ssh",
+  "agendamentos",
+  "arquivos",
+  "firewall",
+  "pacotes",
+  "servicos",
+  "ollama",
+  "diario_sistema",
+  "web_logs"
+ ],
+ "adaptadores": ["auditd", "lynis", "crowdsec", "fail2ban", "wpcli", "yarax", "ssh_audit", "backup", "reputacao", "batimento", "docker", "bancos"],
+ "outros_produtores": ["guardiao"],
+ "cadencias": {
+  "rapida": "a cada 10 s",
+  "media": "a cada 60 s",
+  "lenta": "a cada 15 min",
+  "diaria": "uma vez por dia",
+  "noturna": "de madrugada, na unidade guardiao-noturno"
+ },
+ "naturezas": {
+  "estado": "o fato descreve como a coisa está agora; `quando` é o instante da coleta e a lista do tipo é sempre completa",
+  "evento": "o fato descreve algo que aconteceu; `quando` é o instante do acontecido e a lista traz só o que é novo desde a coleta anterior"
+ },
+ "tipos_de_campo": ["str", "int", "float", "bool", "lista_str", "lista_int", "dict"],
+ "regras_de_campo": {
+  "obrigatorio": "o campo tem de estar em `dados`",
+  "nulo": "o campo aceita null (não foi possível saber, ou não se aplica)",
+  "valores": "lista fechada de textos aceitos",
+  "minimo e maximo": "em int, a faixa do valor; em str, o tamanho (padrão: de 1 a 2000 caracteres); em lista, valem para cada item",
+  "hostis": "campos escritos por terceiros: texto livre de até 8192 caracteres, fora do diário (Fato.sem_hostis)"
+ },
+ "formatos": {
+  "caminho": "caminho absoluto codificado por higiene.caminho_seguro",
+  "instante": "AAAA-MM-DDTHH:MM:SSZ (tempo.iso)",
+  "ip": "IP na forma de higiene.ip_canonico",
+  "duracao": "nome da lista tempo.DURACOES",
+  "modo": "permissões em 4 dígitos octais, ex.: 0644",
+  "sha256": "64 dígitos hexadecimais minúsculos"
+ },
+ "tipos": [
+  {
+   "tipo": "maquina",
+   "coletor": "maquina",
+   "natureza": "estado",
+   "cadencia": "media",
+   "unico": true,
+   "chave": "maquina",
+   "descricao": "Identidade e saúde geral da máquina.",
+   "campos": {
+    "boot_id": {
+     "tipo": "str",
+     "obrigatorio": true,
+     "nulo": false,
+     "minimo": 8,
+     "maximo": 64,
+     "descricao": "/proc/sys/kernel/random/boot_id; o mesmo de Fotografia.boot_id"
+    },
+    "hostname": {"tipo": "str", "obrigatorio": true, "nulo": false, "maximo": 255},
+    "kernel": {"tipo": "str", "obrigatorio": true, "nulo": false, "descricao": "versão do kernel em uso (uname -r)"},
+    "arquitetura": {"tipo": "str", "obrigatorio": true, "nulo": false, "descricao": "ex.: x86_64, aarch64"},
+    "distro_id": {"tipo": "str", "obrigatorio": true, "nulo": false, "descricao": "ID de /etc/os-release em minúsculas: ubuntu, debian"},
+    "distro_versao": {"tipo": "str", "obrigatorio": true, "nulo": false, "descricao": "VERSION_ID de /etc/os-release, ex.: 24.04"},
+    "distro_nome": {"tipo": "str", "obrigatorio": true, "nulo": false, "descricao": "PRETTY_NAME de /etc/os-release"},
+    "boot_em": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "instante", "descricao": "instante em que a máquina ligou"},
+    "ligado_s": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0, "descricao": "segundos desde que ligou"},
+    "cpus": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 1},
+    "carga_1m": {"tipo": "float", "obrigatorio": true, "nulo": false, "descricao": "média de carga de 1 minuto"},
+    "mem_total_kb": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "mem_disponivel_kb": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "swap_total_kb": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "swap_livre_kb": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "reinicio_pendente": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "existe /run/reboot-required"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "relogio",
+   "coletor": "maquina",
+   "natureza": "estado",
+   "cadencia": "lenta",
+   "unico": true,
+   "chave": "relogio",
+   "descricao": "Relógio e sincronização de hora (timedatectl).",
+   "campos": {
+    "sincronizado": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "NTPSynchronized"},
+    "ntp_ligado": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "NTP ligado no systemd"},
+    "fuso": {"tipo": "str", "obrigatorio": true, "nulo": false, "descricao": "fuso configurado, ex.: America/Sao_Paulo"},
+    "servico": {
+     "tipo": "str",
+     "obrigatorio": true,
+     "nulo": true,
+     "descricao": "unidade de sincronização ativa (systemd-timesyncd.service, chrony.service); nulo se nenhuma"
+    }
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "disco",
+   "coletor": "maquina",
+   "natureza": "estado",
+   "cadencia": "media",
+   "unico": false,
+   "chave": "ponto de montagem (caminho codificado)",
+   "descricao": "Uso de cada sistema de arquivos real montado (sem tmpfs, proc e afins).",
+   "campos": {
+    "montagem": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "caminho"},
+    "dispositivo": {"tipo": "str", "obrigatorio": true, "nulo": false},
+    "tipo_fs": {"tipo": "str", "obrigatorio": true, "nulo": false},
+    "total_kb": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "livre_kb": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0, "descricao": "livre para usuário comum"},
+    "uso_pct": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0, "maximo": 100},
+    "inodes_uso_pct": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0, "maximo": 100},
+    "somente_leitura": {"tipo": "bool", "obrigatorio": true, "nulo": false}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "montagem",
+   "coletor": "maquina",
+   "natureza": "estado",
+   "cadencia": "lenta",
+   "unico": false,
+   "chave": "caminho consultado",
+   "descricao": "Opções de montagem das pastas graváveis por todos.",
+   "chaves_fixas": ["/tmp", "/var/tmp", "/dev/shm"],
+   "chaves_fechadas": true,
+   "campos": {
+    "caminho": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "caminho"},
+    "separada": {
+     "tipo": "bool",
+     "obrigatorio": true,
+     "nulo": false,
+     "descricao": "a pasta é um ponto de montagem próprio; se não for, as opções são as do sistema de arquivos que a contém"
+    },
+    "tipo_fs": {"tipo": "str", "obrigatorio": true, "nulo": true},
+    "opcoes": {"tipo": "lista_str", "obrigatorio": true, "nulo": false, "descricao": "opções como aparecem em /proc/self/mounts"},
+    "noexec": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "nosuid": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "nodev": {"tipo": "bool", "obrigatorio": true, "nulo": false}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "sysctl",
+   "coletor": "maquina",
+   "natureza": "estado",
+   "cadencia": "lenta",
+   "unico": false,
+   "chave": "nome do sysctl com pontos",
+   "descricao": "Valor de um sysctl lido de /proc/sys. Sysctl que não existe neste kernel não gera fato.",
+   "chaves_fixas": [
+    "kernel.randomize_va_space",
+    "kernel.kptr_restrict",
+    "kernel.dmesg_restrict",
+    "kernel.yama.ptrace_scope",
+    "kernel.unprivileged_bpf_disabled",
+    "kernel.perf_event_paranoid",
+    "kernel.sysrq",
+    "fs.protected_symlinks",
+    "fs.protected_hardlinks",
+    "fs.protected_fifos",
+    "fs.protected_regular",
+    "fs.suid_dumpable",
+    "net.ipv4.tcp_syncookies",
+    "net.ipv4.conf.all.rp_filter",
+    "net.ipv4.conf.default.rp_filter",
+    "net.ipv4.conf.all.accept_redirects",
+    "net.ipv4.conf.default.accept_redirects",
+    "net.ipv6.conf.all.accept_redirects",
+    "net.ipv6.conf.default.accept_redirects",
+    "net.ipv4.conf.all.secure_redirects",
+    "net.ipv4.conf.all.send_redirects",
+    "net.ipv4.conf.default.send_redirects",
+    "net.ipv4.conf.all.accept_source_route",
+    "net.ipv6.conf.all.accept_source_route",
+    "net.ipv4.conf.all.log_martians",
+    "net.ipv4.icmp_echo_ignore_broadcasts",
+    "net.ipv4.ip_forward",
+    "net.ipv6.conf.all.forwarding",
+    "net.ipv6.bindv6only"
+   ],
+   "chaves_fechadas": true,
+   "campos": {
+    "nome": {"tipo": "str", "obrigatorio": true, "nulo": false},
+    "valor": {"tipo": "str", "obrigatorio": true, "nulo": false, "descricao": "conteúdo do arquivo, sem a quebra de linha final"},
+    "inteiro": {
+     "tipo": "int",
+     "obrigatorio": true,
+     "nulo": true,
+     "minimo": -2147483648,
+     "descricao": "o valor como número quando ele é um inteiro só; nulo nos demais"
+    }
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "escuta",
+   "coletor": "rede_local",
+   "natureza": "estado",
+   "cadencia": "rapida",
+   "unico": false,
+   "chave": "<proto>/<endereco>/<porta>, ex.: tcp/0.0.0.0/22",
+   "descricao": "Socket em escuta (ss). O curinga `::` também atende IPv4 quando net.ipv6.bindv6only é 0.",
+   "campos": {
+    "proto": {"tipo": "str", "obrigatorio": true, "nulo": false, "valores": ["tcp", "udp"]},
+    "endereco": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "ip", "descricao": "endereço local na forma canônica; curinga 0.0.0.0 ou ::"},
+    "porta": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 1, "maximo": 65535},
+    "alcance": {
+     "tipo": "str",
+     "obrigatorio": true,
+     "nulo": false,
+     "valores": ["loopback", "privada", "publica", "todas"],
+     "descricao": "higiene.alcance(endereco); porta pública é alcance em higiene.ALCANCES_PUBLICOS"
+    },
+    "pid": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 1, "descricao": "dono do socket; nulo se o ss não mostrou"},
+    "inicio": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0, "descricao": "hora de início do pid em ticks (campo 22 de /proc/pid/stat)"},
+    "exe": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "caminho", "descricao": "destino de /proc/pid/exe"},
+    "unidade": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "unidade do systemd do pid"},
+    "uid": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "interface",
+   "coletor": "rede_local",
+   "natureza": "estado",
+   "cadencia": "lenta",
+   "unico": false,
+   "chave": "nome da interface",
+   "descricao": "Interface de rede e seus endereços (ip -j addr).",
+   "campos": {
+    "nome": {"tipo": "str", "obrigatorio": true, "nulo": false},
+    "ativa": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "operstate UP ou UNKNOWN"},
+    "loopback": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "enderecos": {"tipo": "lista_str", "obrigatorio": true, "nulo": false, "descricao": "IPs próprios na forma canônica, sem máscara"},
+    "redes": {"tipo": "lista_str", "obrigatorio": true, "nulo": false, "descricao": "rede de cada endereço em CIDR canônico"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "rota_padrao",
+   "coletor": "rede_local",
+   "natureza": "estado",
+   "cadencia": "lenta",
+   "unico": false,
+   "chave": "ipv4 ou ipv6",
+   "descricao": "Rota padrão por família (ip -j route).",
+   "chaves_fixas": ["ipv4", "ipv6"],
+   "chaves_fechadas": true,
+   "campos": {
+    "familia": {"tipo": "str", "obrigatorio": true, "nulo": false, "valores": ["ipv4", "ipv6"]},
+    "gateway": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "ip"},
+    "interface": {"tipo": "str", "obrigatorio": true, "nulo": false}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "dns",
+   "coletor": "rede_local",
+   "natureza": "estado",
+   "cadencia": "lenta",
+   "unico": true,
+   "chave": "dns",
+   "descricao": "Servidores DNS em uso.",
+   "campos": {
+    "servidores": {
+     "tipo": "lista_str",
+     "obrigatorio": true,
+     "nulo": false,
+     "descricao": "IPs canônicos; com systemd-resolved, os servidores de verdade e não 127.0.0.53"
+    },
+    "origem": {"tipo": "str", "obrigatorio": true, "nulo": false, "valores": ["resolv_conf", "systemd_resolved"]}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "conexao_saida",
+   "coletor": "rede_local",
+   "natureza": "estado",
+   "cadencia": "rapida",
+   "unico": false,
+   "chave": "<pid>/<proto>/<ip_remoto>/<porta_remota>",
+   "descricao": "Conexões estabelecidas que partiram desta máquina (porta local fora das que escutam), somadas por processo e destino.",
+   "campos": {
+    "pid": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 1},
+    "inicio": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0},
+    "exe": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "caminho"},
+    "proto": {"tipo": "str", "obrigatorio": true, "nulo": false, "valores": ["tcp", "udp"]},
+    "ip_remoto": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "ip"},
+    "porta_remota": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 1, "maximo": 65535},
+    "alcance_remoto": {"tipo": "str", "obrigatorio": true, "nulo": false, "valores": ["loopback", "privada", "publica", "todas"]},
+    "conexoes": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 1, "descricao": "quantas conexões deste processo para este destino"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "processo",
+   "coletor": "processos",
+   "natureza": "estado",
+   "cadencia": "rapida",
+   "unico": false,
+   "chave": "<pid>-<inicio>, ex.: 4211-1893345",
+   "descricao": "Um processo, lido de /proc. A identidade é (pid, inicio, boot_id) mais `exe`; nunca `comm` nem `cmdline`.",
+   "campos": {
+    "pid": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 1},
+    "ppid": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "inicio": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0, "descricao": "hora de início em ticks desde o boot (campo 22 de /proc/pid/stat)"},
+    "uid": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0, "descricao": "uid real"},
+    "euid": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0, "descricao": "uid efetivo"},
+    "usuario": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "nome da conta do uid real; nulo se não existe em /etc/passwd"},
+    "exe": {
+     "tipo": "str",
+     "obrigatorio": true,
+     "nulo": true,
+     "formato": "caminho",
+     "descricao": "destino de /proc/pid/exe sem o sufixo ' (deleted)'; nulo em thread de kernel, binário em memória ou sem permissão"
+    },
+    "exe_apagado": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "o link termina em ' (deleted)'"},
+    "exe_em_memoria": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "o link aponta para memfd: ou /dev/shm"},
+    "comm": {"tipo": "str", "obrigatorio": true, "nulo": false, "maximo": 64, "descricao": "nome curto de /proc/pid/comm; o processo escolhe"},
+    "cmdline": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "argumentos unidos por espaço, até modelos.LIMITE_HOSTIL; nulo se vazio"},
+    "cwd": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "caminho"},
+    "unidade": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "unidade do systemd tirada do cgroup, ex.: nginx.service"},
+    "cgroup": {"tipo": "str", "obrigatorio": true, "nulo": true, "maximo": 500, "descricao": "caminho do cgroup v2"},
+    "em_conteiner": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "o cgroup é de contêiner (docker, containerd, lxc)"},
+    "fd0": {
+     "tipo": "str",
+     "obrigatorio": true,
+     "nulo": false,
+     "valores": ["terminal", "socket", "arquivo", "pipe", "nulo", "outro", "fechado", "desconhecido"],
+     "descricao": "para onde aponta a entrada padrão"
+    },
+    "fd1": {
+     "tipo": "str",
+     "obrigatorio": true,
+     "nulo": false,
+     "valores": ["terminal", "socket", "arquivo", "pipe", "nulo", "outro", "fechado", "desconhecido"]
+    },
+    "fd2": {
+     "tipo": "str",
+     "obrigatorio": true,
+     "nulo": false,
+     "valores": ["terminal", "socket", "arquivo", "pipe", "nulo", "outro", "fechado", "desconhecido"]
+    },
+    "thread_de_kernel": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "marca PF_KTHREAD no campo 9 de /proc/pid/stat; não depende do nome"},
+    "estado": {
+     "tipo": "str",
+     "obrigatorio": true,
+     "nulo": false,
+     "valores": ["R", "S", "D", "T", "t", "Z", "X", "I", "?"],
+     "descricao": "letra do campo 3 de /proc/pid/stat; T é parado (congelado)"
+    },
+    "cpu_ticks": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0, "descricao": "utime + stime"},
+    "cpu_pct": {"tipo": "float", "obrigatorio": true, "nulo": true, "descricao": "uso de CPU desde a coleta anterior, em % de um núcleo; nulo na primeira vez"},
+    "mem_kb": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0, "descricao": "memória residente"}
+   },
+   "hostis": ["comm", "cmdline"]
+  },
+  {
+   "tipo": "sessao",
+   "coletor": "sessoes",
+   "natureza": "estado",
+   "cadencia": "media",
+   "unico": false,
+   "chave": "id da sessão no loginctl",
+   "descricao": "Sessão de login aberta (loginctl).",
+   "campos": {
+    "id": {"tipo": "str", "obrigatorio": true, "nulo": false, "maximo": 40},
+    "usuario": {"tipo": "str", "obrigatorio": true, "nulo": false},
+    "uid": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "terminal": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "tty ou pts; nulo se não tem"},
+    "ip_origem": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "ip", "descricao": "nulo em sessão local"},
+    "remota": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "tipo": {"tipo": "str", "obrigatorio": true, "nulo": false, "descricao": "Type do loginctl: tty, x11, wayland, unspecified"},
+    "servico": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "Service do loginctl: sshd, login, cron"},
+    "classe": {"tipo": "str", "obrigatorio": true, "nulo": false, "descricao": "Class do loginctl: user, greeter, background"},
+    "estado": {"tipo": "str", "obrigatorio": true, "nulo": false, "descricao": "State do loginctl: online, active, closing"},
+    "desde": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "instante"},
+    "lider_pid": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 1, "descricao": "processo líder da sessão"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "usuario",
+   "coletor": "contas",
+   "natureza": "estado",
+   "cadencia": "media",
+   "unico": false,
+   "chave": "nome da conta",
+   "descricao": "Conta de /etc/passwd com o estado da senha. O hash nunca sai do coletor.",
+   "campos": {
+    "nome": {"tipo": "str", "obrigatorio": true, "nulo": false, "maximo": 64},
+    "uid": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "gid": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "shell": {"tipo": "str", "obrigatorio": true, "nulo": false, "descricao": "campo de shell como está no passwd"},
+    "home": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "caminho"},
+    "home_modo": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "modo", "descricao": "permissões da pasta home; nulo se ela não existe"},
+    "shell_de_login": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "o shell permite login (não é nologin, false nem vazio inválido)"},
+    "de_sistema": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "uid abaixo de 1000 ou 65534 para cima"},
+    "senha_estado": {
+     "tipo": "str",
+     "obrigatorio": true,
+     "nulo": false,
+     "valores": ["travada", "vazia", "definida", "desconhecido"],
+     "descricao": "travada: começa com ! ou *; desconhecido: shadow ilegível"
+    },
+    "senha_algoritmo": {
+     "tipo": "str",
+     "obrigatorio": true,
+     "nulo": true,
+     "valores": ["yescrypt", "gost_yescrypt", "sha512", "sha256", "bcrypt", "md5", "des", "outro"],
+     "descricao": "só com senha_estado definida"
+    },
+    "senha_dias": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0, "descricao": "dias desde a última troca de senha"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "grupo_privilegiado",
+   "coletor": "contas",
+   "natureza": "estado",
+   "cadencia": "media",
+   "unico": false,
+   "chave": "nome do grupo",
+   "descricao": "Grupo que dá poder de administração, com todos os membros (inclusive quem o tem como grupo primário). Só grupos que existem geram fato.",
+   "chaves_fixas": ["root", "sudo", "admin", "wheel", "adm", "shadow", "disk", "docker", "lxd", "libvirt"],
+   "chaves_fechadas": false,
+   "campos": {
+    "nome": {"tipo": "str", "obrigatorio": true, "nulo": false},
+    "gid": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "membros": {"tipo": "lista_str", "obrigatorio": true, "nulo": false, "descricao": "nomes das contas, em ordem alfabética"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "sudo_regra",
+   "coletor": "contas",
+   "natureza": "estado",
+   "cadencia": "media",
+   "unico": false,
+   "chave": "16 hex de modelos.chave_de(...) sobre (arquivo, quem, como, comandos, nopasswd)",
+   "descricao": "Regra de /etc/sudoers e /etc/sudoers.d.",
+   "campos": {
+    "arquivo": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "caminho"},
+    "linha": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 1},
+    "quem": {"tipo": "str", "obrigatorio": true, "nulo": false, "descricao": "usuário, %grupo ou apelido"},
+    "como": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "usuário de destino (runas); nulo se não declarado"},
+    "comandos": {"tipo": "str", "obrigatorio": true, "nulo": false, "maximo": 500, "descricao": "lista de comandos como escrita, limpa"},
+    "nopasswd": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "tudo": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "os comandos são ALL"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "ssh_servico",
+   "coletor": "ssh",
+   "natureza": "estado",
+   "cadencia": "lenta",
+   "unico": true,
+   "chave": "ssh_servico",
+   "descricao": "Estado do servidor SSH e as portas em que ele atende de verdade.",
+   "campos": {
+    "ativo": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "unidade": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "ssh.service, sshd.service ou ssh.socket"},
+    "por_soquete": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "ativado por ssh.socket: a porta real vem do ss, não do sshd -T"},
+    "portas": {"tipo": "lista_int", "obrigatorio": true, "nulo": false, "descricao": "portas TCP efetivas"},
+    "enderecos": {"tipo": "lista_str", "obrigatorio": true, "nulo": false, "descricao": "endereços de escuta, forma canônica"},
+    "versao": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "ex.: OpenSSH_9.6p1"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "sshd_opcao",
+   "coletor": "ssh",
+   "natureza": "estado",
+   "cadencia": "lenta",
+   "unico": false,
+   "chave": "nome da opção em minúsculas, ex.: permitrootlogin",
+   "descricao": "Opção efetiva do sshd (`sshd -T`), uma por nome.",
+   "campos": {
+    "nome": {"tipo": "str", "obrigatorio": true, "nulo": false},
+    "valor": {"tipo": "str", "obrigatorio": true, "nulo": false, "minimo": 0, "descricao": "valor da primeira linha da opção, como o sshd escreve"},
+    "valores": {
+     "tipo": "lista_str",
+     "obrigatorio": true,
+     "nulo": false,
+     "descricao": "valor de cada linha quando a opção se repete (port, hostkey, listenaddress); ao menos um"
+    }
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "chave_autorizada",
+   "coletor": "ssh",
+   "natureza": "estado",
+   "cadencia": "media",
+   "unico": false,
+   "chave": "<usuario>/<impressao>",
+   "descricao": "Chave pública aceita para login. Só a impressão digital; o arquivo é lido sem seguir link.",
+   "campos": {
+    "usuario": {"tipo": "str", "obrigatorio": true, "nulo": false},
+    "arquivo": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "caminho"},
+    "impressao": {"tipo": "str", "obrigatorio": true, "nulo": false, "minimo": 20, "maximo": 120, "descricao": "SHA256:... como em ssh-keygen -l"},
+    "tipo": {"tipo": "str", "obrigatorio": true, "nulo": false, "descricao": "ssh-ed25519, ssh-rsa, ecdsa-sha2-nistp256, sk-..."},
+    "bits": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0},
+    "opcoes": {
+     "tipo": "lista_str",
+     "obrigatorio": true,
+     "nulo": false,
+     "descricao": "só os nomes das opções da linha (command, from, no-pty); nunca os valores"
+    },
+    "modo": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "modo", "descricao": "permissões do arquivo"},
+    "dono_uid": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0, "descricao": "dono do arquivo"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "chave_servidor",
+   "coletor": "ssh",
+   "natureza": "estado",
+   "cadencia": "lenta",
+   "unico": false,
+   "chave": "caminho da chave privada",
+   "descricao": "Chave privada do servidor SSH (/etc/ssh/ssh_host_*_key): só metadados.",
+   "campos": {
+    "caminho": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "caminho"},
+    "tipo": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "rsa, ecdsa, ed25519"},
+    "bits": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0},
+    "modo": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "modo"},
+    "uid": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "gid": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "agendamento",
+   "coletor": "agendamentos",
+   "natureza": "estado",
+   "cadencia": "media",
+   "unico": false,
+   "chave": "16 hex de modelos.chave_de(...) sobre (origem, arquivo, usuario, horario, comando ou sha256)",
+   "descricao": "Tarefa agendada por cron, anacron ou at. Linha alterada tem chave nova: aparece como agendamento novo.",
+   "campos": {
+    "origem": {
+     "tipo": "str",
+     "obrigatorio": true,
+     "nulo": false,
+     "valores": ["crontab_sistema", "cron_d", "cron_periodico", "crontab_usuario", "anacron", "at"],
+     "descricao": "cron_periodico: script em /etc/cron.hourly, daily, weekly ou monthly"
+    },
+    "arquivo": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "caminho"},
+    "usuario": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "conta que executa"},
+    "horario": {"tipo": "str", "obrigatorio": true, "nulo": true, "maximo": 100, "descricao": "expressão do cron, @reboot ou instante do at, limpo"},
+    "comando": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "linha de comando; em cron_periodico, nulo"},
+    "sha256": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "sha256", "descricao": "soma do script, só em cron_periodico"}
+   },
+   "hostis": ["comando"]
+  },
+  {
+   "tipo": "unidade_systemd",
+   "coletor": "agendamentos",
+   "natureza": "estado",
+   "cadencia": "media",
+   "unico": false,
+   "chave": "nome da unidade, ex.: foo.service",
+   "descricao": "Arquivo de unidade do systemd dos tipos que executam algo (service, timer, socket, path).",
+   "campos": {
+    "nome": {"tipo": "str", "obrigatorio": true, "nulo": false},
+    "tipo": {"tipo": "str", "obrigatorio": true, "nulo": false, "valores": ["service", "timer", "socket", "path"]},
+    "caminho": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "caminho", "descricao": "FragmentPath"},
+    "origem": {
+     "tipo": "str",
+     "obrigatorio": true,
+     "nulo": false,
+     "valores": ["etc", "run", "usr", "outro"],
+     "descricao": "de onde vem o arquivo: /etc/systemd, /run/systemd, /usr/lib/systemd ou /lib/systemd"
+    },
+    "estado_arquivo": {"tipo": "str", "obrigatorio": true, "nulo": false, "descricao": "UnitFileState: enabled, disabled, static, masked, generated, transient"},
+    "habilitada": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "ativa": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "exec_start": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "ExecStart como escrito"},
+    "usuario": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "User= da unidade; nulo é root"},
+    "dispara": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "unidade acionada (timers, sockets e paths)"},
+    "modo": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "modo"},
+    "uid": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0},
+    "sha256": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "sha256"},
+    "modificado_em": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "instante"}
+   },
+   "hostis": ["exec_start"]
+  },
+  {
+   "tipo": "arquivo_inicializacao",
+   "coletor": "agendamentos",
+   "natureza": "estado",
+   "cadencia": "media",
+   "unico": false,
+   "chave": "caminho do arquivo",
+   "descricao": "Arquivo executado na partida do sistema ou de um shell. Só os que existem geram fato.",
+   "campos": {
+    "caminho": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "caminho"},
+    "classe": {
+     "tipo": "str",
+     "obrigatorio": true,
+     "nulo": false,
+     "valores": ["rc_local", "shell_sistema", "shell_usuario", "ld_preload", "ssh_rc", "outro"],
+     "descricao": "shell_sistema: /etc/profile, /etc/profile.d, /etc/bash.bashrc, /etc/environment; ld_preload: /etc/ld.so.preload"
+    },
+    "usuario": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "dono do home, nos arquivos de usuário"},
+    "sha256": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "sha256"},
+    "tamanho": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "modo": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "modo"},
+    "uid": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "executavel": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "modificado_em": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "instante"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "arquivo_critico",
+   "coletor": "arquivos",
+   "natureza": "estado",
+   "cadencia": "media",
+   "unico": false,
+   "chave": "caminho",
+   "descricao": "Arquivo ou pasta que não deve mudar sem o dono saber. Item da lista que não existe gera fato com existe=false.",
+   "campos": {
+    "caminho": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "caminho"},
+    "existe": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "papel": {
+     "tipo": "str",
+     "obrigatorio": true,
+     "nulo": false,
+     "valores": ["contas", "sudo", "ssh", "agendamento", "pam", "rede", "guardiao", "ollama", "extra"]
+    },
+    "tipo": {"tipo": "str", "obrigatorio": true, "nulo": true, "valores": ["arquivo", "pasta", "link", "outro"]},
+    "sha256": {
+     "tipo": "str",
+     "obrigatorio": true,
+     "nulo": true,
+     "formato": "sha256",
+     "descricao": "soma do conteúdo; em pasta, soma da lista ordenada de nomes, modos e somas do que há dentro"
+    },
+    "modo": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "modo"},
+    "uid": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0},
+    "gid": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0},
+    "tamanho": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0},
+    "modificado_em": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "instante"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "suid",
+   "coletor": "arquivos",
+   "natureza": "estado",
+   "cadencia": "diaria",
+   "unico": false,
+   "chave": "caminho",
+   "descricao": "Arquivo com bit SUID ou SGID.",
+   "campos": {
+    "caminho": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "caminho"},
+    "modo": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "modo"},
+    "uid": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "gid": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "suid": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "sgid": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "de_pacote": {"tipo": "bool", "obrigatorio": true, "nulo": true, "descricao": "pertence a um pacote instalado (dpkg -S)"},
+    "sha256": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "sha256"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "upload_suspeito",
+   "coletor": "arquivos",
+   "natureza": "estado",
+   "cadencia": "lenta",
+   "unico": false,
+   "chave": "caminho",
+   "descricao": "Arquivo em pasta de upload que não deveria estar lá: executável, PHP, script ou binário. Só arquivo regular, sem seguir link.",
+   "campos": {
+    "pasta": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "caminho", "descricao": "a pasta de upload do config que o contém"},
+    "caminho": {
+     "tipo": "str",
+     "obrigatorio": true,
+     "nulo": false,
+     "formato": "caminho",
+     "descricao": "identidade do arquivo; ao mostrar ao dono, trate como texto do invasor"
+    },
+    "nome": {"tipo": "str", "obrigatorio": true, "nulo": false, "descricao": "nome do arquivo como enviado"},
+    "classe": {
+     "tipo": "str",
+     "obrigatorio": true,
+     "nulo": false,
+     "valores": ["php", "script", "elf", "htaccess", "executavel"],
+     "descricao": "php: extensão PHP ou conteúdo que começa com <?php; script: começa com #!"
+    },
+    "executavel": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "tem bit de execução"},
+    "tamanho": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "uid": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "modo": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "modo"},
+    "modificado_em": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "instante"},
+    "sha256": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "sha256", "descricao": "até o tamanho máximo da quarentena"}
+   },
+   "hostis": ["nome"]
+  },
+  {
+   "tipo": "arquivo_log",
+   "coletor": "arquivos",
+   "natureza": "estado",
+   "cadencia": "media",
+   "unico": false,
+   "chave": "caminho",
+   "descricao": "Tamanho e inode de um arquivo de log, para notar log que encolheu.",
+   "campos": {
+    "caminho": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "caminho"},
+    "tamanho": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "inode": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "modo": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "modo"},
+    "uid": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "gid": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "modificado_em": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "instante"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "web_exposto",
+   "coletor": "arquivos",
+   "natureza": "estado",
+   "cadencia": "lenta",
+   "unico": false,
+   "chave": "caminho",
+   "descricao": "Arquivo sensível dentro da raiz de um site.",
+   "campos": {
+    "site": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "caminho"},
+    "caminho": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "caminho"},
+    "classe": {
+     "tipo": "str",
+     "obrigatorio": true,
+     "nulo": false,
+     "valores": ["env", "git", "copia_config", "dump_sql", "chave_privada", "phpinfo", "outro"],
+     "descricao": "copia_config: cópias de wp-config.php e afins (.bak, .old, ~)"
+    },
+    "tamanho": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "modo": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "modo"},
+    "uid": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "legivel_por_outros": {"tipo": "bool", "obrigatorio": true, "nulo": false}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "wp_config",
+   "coletor": "arquivos",
+   "natureza": "estado",
+   "cadencia": "lenta",
+   "unico": false,
+   "chave": "caminho",
+   "descricao": "wp-config.php de um site. O coletor lê só as duas constantes; nunca as senhas.",
+   "campos": {
+    "site": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "caminho"},
+    "caminho": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "caminho"},
+    "modo": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "modo"},
+    "uid": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "gid": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "legivel_por_outros": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "edicao_desligada": {"tipo": "bool", "obrigatorio": true, "nulo": true, "descricao": "DISALLOW_FILE_EDIT verdadeiro; nulo se não deu para ler"},
+    "depuracao_ligada": {"tipo": "bool", "obrigatorio": true, "nulo": true, "descricao": "WP_DEBUG verdadeiro"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "certificado",
+   "coletor": "arquivos",
+   "natureza": "estado",
+   "cadencia": "diaria",
+   "unico": false,
+   "chave": "caminho do certificado",
+   "descricao": "Certificado TLS em uso (openssl x509).",
+   "campos": {
+    "caminho": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "caminho"},
+    "sujeito": {"tipo": "str", "obrigatorio": true, "nulo": false, "maximo": 500},
+    "emissor": {"tipo": "str", "obrigatorio": true, "nulo": false, "maximo": 500},
+    "nomes": {"tipo": "lista_str", "obrigatorio": true, "nulo": false, "descricao": "nomes alternativos (SAN)"},
+    "inicio": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "instante"},
+    "fim": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "instante"},
+    "dias_restantes": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": -36500, "descricao": "negativo se já venceu"},
+    "autoassinado": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "chave_caminho": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "caminho", "descricao": "chave privada ao lado do certificado"},
+    "chave_modo": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "modo"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "firewall",
+   "coletor": "firewall",
+   "natureza": "estado",
+   "cadencia": "lenta",
+   "unico": true,
+   "chave": "firewall",
+   "descricao": "Firewall do sistema. O guardião só lê; nunca altera o ufw.",
+   "campos": {
+    "ufw_instalado": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "ufw_ativo": {"tipo": "bool", "obrigatorio": true, "nulo": true},
+    "ufw_entrada": {"tipo": "str", "obrigatorio": true, "nulo": true, "valores": ["deny", "reject", "allow"], "descricao": "política padrão de entrada"},
+    "ufw_saida": {"tipo": "str", "obrigatorio": true, "nulo": true, "valores": ["deny", "reject", "allow"]},
+    "ufw_registro": {"tipo": "bool", "obrigatorio": true, "nulo": true, "descricao": "logging ligado"},
+    "ufw_ipv6": {"tipo": "bool", "obrigatorio": true, "nulo": true, "descricao": "IPV6=yes em /etc/default/ufw"},
+    "nft_disponivel": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "o comando nft respondeu"},
+    "tabelas": {"tipo": "lista_str", "obrigatorio": true, "nulo": false, "descricao": "tabelas do nftables, cada uma como '<familia> <nome>'"},
+    "entrada_padrao": {
+     "tipo": "str",
+     "obrigatorio": true,
+     "nulo": false,
+     "valores": ["descarta", "aceita", "desconhecida"],
+     "descricao": "política efetiva de entrada vista no kernel"
+    }
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "ufw_regra",
+   "coletor": "firewall",
+   "natureza": "estado",
+   "cadencia": "lenta",
+   "unico": false,
+   "chave": "16 hex de modelos.chave_de(...) sobre a linha da regra",
+   "descricao": "Regra do ufw (`ufw status verbose`).",
+   "campos": {
+    "para": {"tipo": "str", "obrigatorio": true, "nulo": false, "descricao": "destino como o ufw mostra, ex.: 22/tcp"},
+    "acao": {"tipo": "str", "obrigatorio": true, "nulo": false, "valores": ["allow", "deny", "reject", "limit"]},
+    "direcao": {"tipo": "str", "obrigatorio": true, "nulo": false, "valores": ["in", "out", "fwd"]},
+    "de": {"tipo": "str", "obrigatorio": true, "nulo": false, "descricao": "origem como o ufw mostra, ex.: Anywhere"},
+    "qualquer_origem": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "portas": {"tipo": "lista_str", "obrigatorio": true, "nulo": false, "descricao": "cada porta ou faixa (60000:61000); vazia quer dizer todas"},
+    "proto": {"tipo": "str", "obrigatorio": true, "nulo": false, "valores": ["tcp", "udp", "qualquer"]},
+    "interface": {"tipo": "str", "obrigatorio": true, "nulo": true},
+    "ipv6": {"tipo": "bool", "obrigatorio": true, "nulo": false}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "tabela_guardiao",
+   "coletor": "firewall",
+   "natureza": "estado",
+   "cadencia": "rapida",
+   "unico": true,
+   "chave": "tabela_guardiao",
+   "descricao": "A tabela `inet guardiao` do Anexo A.",
+   "campos": {
+    "presente": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "cadeias": {"tipo": "lista_str", "obrigatorio": true, "nulo": false},
+    "conjuntos": {"tipo": "lista_str", "obrigatorio": true, "nulo": false},
+    "regras": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "elementos": {"tipo": "dict", "obrigatorio": true, "nulo": false, "descricao": "quantidade de elementos por conjunto: {nome: inteiro}"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "nft_elemento",
+   "coletor": "firewall",
+   "natureza": "estado",
+   "cadencia": "media",
+   "unico": false,
+   "chave": "<conjunto>/<elemento>",
+   "descricao": "Elemento com prazo nos conjuntos de bloqueio da tabela do guardião.",
+   "campos": {
+    "conjunto": {
+     "tipo": "str",
+     "obrigatorio": true,
+     "nulo": false,
+     "valores": ["banidos4", "banidos6", "saida4", "saida6", "portas_tcp", "portas_udp", "isolamento"]
+    },
+    "elemento": {"tipo": "str", "obrigatorio": true, "nulo": false, "descricao": "IP, porta ou protocolo, como o nft mostra"},
+    "prazo_s": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0, "descricao": "prazo com que foi inserido"},
+    "restante_s": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0, "descricao": "tempo que falta"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "pacotes",
+   "coletor": "pacotes",
+   "natureza": "estado",
+   "cadencia": "diaria",
+   "unico": true,
+   "chave": "pacotes",
+   "descricao": "Resumo de atualizações (apt, needrestart).",
+   "campos": {
+    "pendentes": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "pendentes_seguranca": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "lista_seguranca": {"tipo": "lista_str", "obrigatorio": true, "nulo": false, "descricao": "nomes dos pacotes com atualização de segurança (até 50)"},
+    "automaticas_instaladas": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "pacote unattended-upgrades instalado"},
+    "automaticas_ligadas": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "APT::Periodic::Update-Package-Lists e Unattended-Upgrade diferentes de 0"},
+    "idade_lista_h": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0, "descricao": "horas desde o último apt update bem-sucedido"},
+    "reinicio_pendente": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "existe /run/reboot-required"},
+    "needrestart": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "needrestart instalado e respondeu"},
+    "kernel_pendente": {"tipo": "bool", "obrigatorio": true, "nulo": true, "descricao": "KSTA 2 ou 3; nulo sem needrestart ou com KSTA 0 (não detectado)"},
+    "servicos_pendentes": {"tipo": "lista_str", "obrigatorio": true, "nulo": false, "descricao": "unidades que precisam reiniciar (NEEDRESTART-SVC)"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "pacote",
+   "coletor": "pacotes",
+   "natureza": "estado",
+   "cadencia": "diaria",
+   "unico": false,
+   "chave": "nome do pacote",
+   "descricao": "Presença e versão dos pacotes que interessam ao checklist.",
+   "campos": {
+    "nome": {"tipo": "str", "obrigatorio": true, "nulo": false},
+    "instalado": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "versao": {"tipo": "str", "obrigatorio": true, "nulo": true}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "pacote_alterado",
+   "coletor": "pacotes",
+   "natureza": "estado",
+   "cadencia": "noturna",
+   "unico": false,
+   "chave": "caminho",
+   "descricao": "Arquivo de pacote que difere do original (`dpkg --verify`), fora os de configuração. Sinal, não prova.",
+   "campos": {
+    "caminho": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "caminho"},
+    "pacote": {"tipo": "str", "obrigatorio": true, "nulo": true},
+    "marcas": {"tipo": "str", "obrigatorio": true, "nulo": false, "minimo": 9, "maximo": 9, "descricao": "os 9 caracteres do dpkg --verify"},
+    "soma_difere": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "marca 5 presente"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "servico",
+   "coletor": "servicos",
+   "natureza": "estado",
+   "cadencia": "media",
+   "unico": false,
+   "chave": "nome da unidade, ex.: nginx.service",
+   "descricao": "Estado de execução de uma unidade de serviço carregada.",
+   "campos": {
+    "nome": {"tipo": "str", "obrigatorio": true, "nulo": false},
+    "carga": {"tipo": "str", "obrigatorio": true, "nulo": false, "descricao": "LoadState: loaded, not-found, masked"},
+    "estado": {"tipo": "str", "obrigatorio": true, "nulo": false, "descricao": "ActiveState: active, inactive, failed, activating"},
+    "sub": {"tipo": "str", "obrigatorio": true, "nulo": false, "descricao": "SubState: running, exited, dead"},
+    "habilitada": {"tipo": "bool", "obrigatorio": true, "nulo": true},
+    "falhou": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "pid": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 1, "descricao": "MainPID; nulo se não há"},
+    "usuario": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "User=; nulo é root"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "servico_exposicao",
+   "coletor": "servicos",
+   "natureza": "estado",
+   "cadencia": "diaria",
+   "unico": false,
+   "chave": "nome da unidade",
+   "descricao": "Nota do `systemd-analyze security` (0 é o mais fechado, 10 o mais exposto).",
+   "campos": {
+    "nome": {"tipo": "str", "obrigatorio": true, "nulo": false},
+    "nota": {"tipo": "float", "obrigatorio": true, "nulo": false},
+    "classificacao": {"tipo": "str", "obrigatorio": true, "nulo": false, "descricao": "OK, MEDIUM, EXPOSED ou UNSAFE"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "protecao",
+   "coletor": "servicos",
+   "natureza": "estado",
+   "cadencia": "media",
+   "unico": false,
+   "chave": "nome fixo da proteção",
+   "descricao": "Uma proteção do sistema está instalada e ativa? Sempre um fato por nome da lista.",
+   "chaves_fixas": ["apparmor", "auditd", "crowdsec", "crowdsec_bloqueador", "fail2ban", "unattended_upgrades", "journald", "cron", "logrotate", "sincronia_relogio"],
+   "chaves_fechadas": true,
+   "campos": {
+    "nome": {
+     "tipo": "str",
+     "obrigatorio": true,
+     "nulo": false,
+     "valores": [
+      "apparmor",
+      "auditd",
+      "crowdsec",
+      "crowdsec_bloqueador",
+      "fail2ban",
+      "unattended_upgrades",
+      "journald",
+      "cron",
+      "logrotate",
+      "sincronia_relogio"
+     ]
+    },
+    "instalada": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "ativa": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "habilitada": {"tipo": "bool", "obrigatorio": true, "nulo": true},
+    "unidade": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "unidade do systemd conferida"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "apparmor",
+   "coletor": "servicos",
+   "natureza": "estado",
+   "cadencia": "lenta",
+   "unico": true,
+   "chave": "apparmor",
+   "descricao": "AppArmor (`aa-status --json`).",
+   "campos": {
+    "disponivel": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "o comando respondeu"},
+    "ativo": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "perfis_impostos": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "perfis_reclamar": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "processos_confinados": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "processos_sem_perfil": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0, "descricao": "processos com perfil definido, mas rodando sem confinamento"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "ollama",
+   "coletor": "ollama",
+   "natureza": "estado",
+   "cadencia": "lenta",
+   "unico": true,
+   "chave": "ollama",
+   "descricao": "O servidor Ollama local.",
+   "campos": {
+    "instalado": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "ativo": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "unidade ativa"},
+    "responde": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "a API em loopback respondeu"},
+    "versao": {"tipo": "str", "obrigatorio": true, "nulo": true},
+    "enderecos": {"tipo": "lista_str", "obrigatorio": true, "nulo": false, "descricao": "endereços em que o processo escuta, forma canônica"},
+    "porta": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 1, "maximo": 65535},
+    "alcance": {
+     "tipo": "str",
+     "obrigatorio": true,
+     "nulo": true,
+     "valores": ["loopback", "privada", "publica", "todas"],
+     "descricao": "o mais aberto entre os endereços de escuta"
+    },
+    "uid": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0, "descricao": "uid do processo"},
+    "unidade": {"tipo": "str", "obrigatorio": true, "nulo": true},
+    "variaveis": {"tipo": "dict", "obrigatorio": true, "nulo": false, "descricao": "variáveis OLLAMA_* da unidade: {nome: valor}"},
+    "exe": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "caminho"},
+    "exe_sha256": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "sha256"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "ollama_modelo",
+   "coletor": "ollama",
+   "natureza": "estado",
+   "cadencia": "lenta",
+   "unico": false,
+   "chave": "nome do modelo, ex.: qwen3:4b",
+   "descricao": "Modelo instalado no Ollama.",
+   "campos": {
+    "nome": {"tipo": "str", "obrigatorio": true, "nulo": false},
+    "digest": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "sha256", "descricao": "impressão digital do modelo (64 hex, sem prefixo)"},
+    "tamanho": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0, "descricao": "bytes"},
+    "carregado": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "está na memória agora"},
+    "modificado_em": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "instante"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "ssh_falha",
+   "coletor": "diario_sistema",
+   "natureza": "evento",
+   "cadencia": "rapida",
+   "unico": false,
+   "chave": "16 hex de modelos.chave_de(...) sobre o cursor da entrada do journald",
+   "descricao": "Linha do sshd de tentativa recusada ou conexão que não chegou a entrar. Só entradas de origem confiável; IP tirado do fim da linha.",
+   "campos": {
+    "classe": {
+     "tipo": "str",
+     "obrigatorio": true,
+     "nulo": false,
+     "valores": ["senha_errada", "chave_recusada", "usuario_invalido", "negado", "desistiu", "excesso", "protocolo", "tempo_esgotado"],
+     "descricao": "senha_errada: Failed password; chave_recusada: Failed publickey; usuario_invalido: Invalid user; negado: recusado por regra (AllowUsers, root); desistiu: conexão fechada antes de autenticar, com usuário; excesso: tentativas demais; protocolo: lixo, banner ou negociação; tempo_esgotado: não autenticou a tempo"
+    },
+    "usuario": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "usuário tentado"},
+    "usuario_existe": {"tipo": "bool", "obrigatorio": true, "nulo": true, "descricao": "falso quando o sshd disse invalid user; nulo se a linha não diz"},
+    "ip": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "ip"},
+    "porta": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 1, "maximo": 65535, "descricao": "porta de origem"},
+    "metodo": {"tipo": "str", "obrigatorio": true, "nulo": false, "valores": ["senha", "chave", "nenhum", "outro"]},
+    "pid": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 1, "descricao": "pid do sshd que escreveu; agrupa as linhas de uma mesma conexão"}
+   },
+   "hostis": ["usuario"]
+  },
+  {
+   "tipo": "ssh_entrada",
+   "coletor": "diario_sistema",
+   "natureza": "evento",
+   "cadencia": "rapida",
+   "unico": false,
+   "chave": "16 hex de modelos.chave_de(...) sobre o cursor da entrada do journald",
+   "descricao": "Login aceito pelo sshd (linha Accepted).",
+   "campos": {
+    "usuario": {"tipo": "str", "obrigatorio": true, "nulo": false, "descricao": "conta que entrou"},
+    "ip": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "ip"},
+    "porta": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 1, "maximo": 65535},
+    "metodo": {"tipo": "str", "obrigatorio": true, "nulo": false, "valores": ["senha", "chave", "outro"]},
+    "impressao_chave": {"tipo": "str", "obrigatorio": true, "nulo": true, "maximo": 120, "descricao": "SHA256:... da chave usada"},
+    "tipo_chave": {"tipo": "str", "obrigatorio": true, "nulo": true},
+    "pid": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 1}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "sudo_uso",
+   "coletor": "diario_sistema",
+   "natureza": "evento",
+   "cadencia": "rapida",
+   "unico": false,
+   "chave": "16 hex de modelos.chave_de(...) sobre o cursor da entrada do journald",
+   "descricao": "Uso ou tentativa de sudo.",
+   "campos": {
+    "usuario": {"tipo": "str", "obrigatorio": true, "nulo": false, "descricao": "conta que chamou o sudo"},
+    "como": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "USER= de destino"},
+    "comando": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "COMMAND="},
+    "pasta": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "PWD="},
+    "terminal": {"tipo": "str", "obrigatorio": true, "nulo": true},
+    "sucesso": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "classe": {"tipo": "str", "obrigatorio": true, "nulo": false, "valores": ["ok", "senha_errada", "nao_autorizado", "outro"]},
+    "pid": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 1}
+   },
+   "hostis": ["comando", "pasta"]
+  },
+  {
+   "tipo": "sessao_evento",
+   "coletor": "diario_sistema",
+   "natureza": "evento",
+   "cadencia": "rapida",
+   "unico": false,
+   "chave": "16 hex de modelos.chave_de(...) sobre o cursor da entrada do journald",
+   "descricao": "Sessão aberta ou fechada (pam_unix).",
+   "campos": {
+    "acao": {"tipo": "str", "obrigatorio": true, "nulo": false, "valores": ["aberta", "fechada"]},
+    "usuario": {"tipo": "str", "obrigatorio": true, "nulo": false},
+    "servico": {"tipo": "str", "obrigatorio": true, "nulo": false, "descricao": "serviço do PAM: sshd, sudo, su, cron, login, systemd-user"},
+    "por": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "conta que abriu a sessão, quando a linha diz"},
+    "pid": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 1}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "reinicio",
+   "coletor": "diario_sistema",
+   "natureza": "evento",
+   "cadencia": "rapida",
+   "unico": false,
+   "chave": "boot_id do novo boot",
+   "descricao": "O boot das entradas do journald mudou desde a última leitura.",
+   "campos": {
+    "boot_id": {"tipo": "str", "obrigatorio": true, "nulo": false, "minimo": 8, "maximo": 64},
+    "boot_anterior": {"tipo": "str", "obrigatorio": true, "nulo": true, "maximo": 64}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "journal_estado",
+   "coletor": "diario_sistema",
+   "natureza": "estado",
+   "cadencia": "rapida",
+   "unico": true,
+   "chave": "journal_estado",
+   "descricao": "Como foi a leitura do journald neste ciclo.",
+   "campos": {
+    "lidas": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "aceitas": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0, "descricao": "entradas de origem confiável que viraram fato"},
+    "recusadas": {
+     "tipo": "int",
+     "obrigatorio": true,
+     "nulo": false,
+     "minimo": 0,
+     "descricao": "entradas com cara de sshd ou sudo, mas de origem não confiável (forjadas)"
+    },
+    "descartadas": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0, "descricao": "entradas além do teto de linhas do ciclo"},
+    "intervalo_s": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0, "descricao": "segundos cobertos por esta leitura"},
+    "cursor_perdido": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "o cursor salvo não valeu e a leitura recomeçou"},
+    "persistente": {"tipo": "bool", "obrigatorio": true, "nulo": true, "descricao": "o journal grava em disco (/var/log/journal)"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "web_ip",
+   "coletor": "web_logs",
+   "natureza": "evento",
+   "cadencia": "rapida",
+   "unico": false,
+   "chave": "<ip>/<epoch do fim da janela>",
+   "descricao": "Atividade de um IP nos logs de acesso, somada numa janela. Só IPs acima do mínimo do coletor. Nunca usa X-Forwarded-For.",
+   "campos": {
+    "ip": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "ip"},
+    "janela_s": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 1},
+    "inicio": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "instante"},
+    "fim": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "instante"},
+    "total": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "s2xx": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "s3xx": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "s4xx": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "s5xx": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "negados": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0, "descricao": "respostas 401 e 403"},
+    "nao_encontrados": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0, "descricao": "respostas 404"},
+    "wp_login": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0, "descricao": "pedidos a wp-login.php"},
+    "xmlrpc": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0, "descricao": "pedidos a xmlrpc.php"},
+    "posts": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0, "descricao": "pedidos POST"},
+    "caminhos_distintos": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "caminho": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "caminho mais pedido com erro"},
+    "agente": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "último agente (User-Agent)"}
+   },
+   "hostis": ["caminho", "agente"]
+  },
+  {
+   "tipo": "web_log",
+   "coletor": "web_logs",
+   "natureza": "estado",
+   "cadencia": "rapida",
+   "unico": false,
+   "chave": "caminho do log",
+   "descricao": "Como foi a leitura de um log de acesso neste ciclo.",
+   "campos": {
+    "caminho": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "caminho"},
+    "inode": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "tamanho": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "posicao": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0, "descricao": "até onde já foi lido"},
+    "linhas": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "invalidas": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "descartadas": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "rotacionou": {"tipo": "bool", "obrigatorio": true, "nulo": false}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "auditd",
+   "coletor": "auditd",
+   "natureza": "estado",
+   "cadencia": "media",
+   "unico": true,
+   "chave": "auditd",
+   "descricao": "Estado do auditd e das regras do guardião.",
+   "campos": {
+    "estado": {
+     "tipo": "str",
+     "obrigatorio": true,
+     "nulo": false,
+     "valores": ["ok", "ausente", "desligado", "erro"],
+     "descricao": "ok: instalada e funcionando; ausente: não instalada; desligado: instalada e parada, ou desligada no config; erro: o comando falhou"
+    },
+    "versao": {"tipo": "str", "obrigatorio": true, "nulo": true},
+    "habilitado": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0, "maximo": 2, "descricao": "enabled do `auditctl -s`: 0, 1 ou 2 (travado)"},
+    "regras": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0},
+    "regras_guardiao": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0, "descricao": "regras com chave guardiao_*"},
+    "chaves": {
+     "tipo": "lista_str",
+     "obrigatorio": true,
+     "nulo": false,
+     "descricao": "chaves do guardião carregadas: guardiao_isca, guardiao_sensivel, guardiao_exec_web"
+    },
+    "perdidos": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0, "descricao": "eventos perdidos pelo kernel (lost)"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "audit_isca",
+   "coletor": "auditd",
+   "natureza": "evento",
+   "cadencia": "rapida",
+   "unico": false,
+   "chave": "16 hex de modelos.chave_de(...) sobre (data, hora, serie)",
+   "descricao": "Um arquivo-isca foi lido (chave guardiao_isca).",
+   "campos": {
+    "caminho": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "caminho", "descricao": "a isca"},
+    "serie": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0, "descricao": "número de série do evento no auditd"},
+    "sucesso": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "usuario": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "conta (uid efetivo) que agiu"},
+    "uid": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0},
+    "auid": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0, "descricao": "uid de login original; nulo quando não definido"},
+    "pid": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 1},
+    "ppid": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0},
+    "exe": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "caminho"},
+    "comm": {"tipo": "str", "obrigatorio": true, "nulo": true, "maximo": 64}
+   },
+   "hostis": ["comm"]
+  },
+  {
+   "tipo": "audit_exec_web",
+   "coletor": "auditd",
+   "natureza": "evento",
+   "cadencia": "rapida",
+   "unico": false,
+   "chave": "16 hex de modelos.chave_de(...) sobre (data, hora, serie)",
+   "descricao": "Um usuário web executou um programa (chave guardiao_exec_web). Pega processo de vida curta.",
+   "campos": {
+    "serie": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0, "descricao": "número de série do evento no auditd"},
+    "sucesso": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "usuario": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "conta (uid efetivo) que agiu"},
+    "uid": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0},
+    "auid": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0, "descricao": "uid de login original; nulo quando não definido"},
+    "pid": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 1},
+    "ppid": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0},
+    "exe": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "caminho"},
+    "comm": {"tipo": "str", "obrigatorio": true, "nulo": true, "maximo": 64},
+    "comando": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "linha de comando, quando o registro traz"},
+    "pasta": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "caminho"}
+   },
+   "hostis": ["comm", "comando"]
+  },
+  {
+   "tipo": "audit_sensivel",
+   "coletor": "auditd",
+   "natureza": "evento",
+   "cadencia": "rapida",
+   "unico": false,
+   "chave": "16 hex de modelos.chave_de(...) sobre (data, hora, serie)",
+   "descricao": "Um arquivo sensível foi alterado (chave guardiao_sensivel).",
+   "campos": {
+    "caminho": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "caminho"},
+    "operacao": {"tipo": "str", "obrigatorio": true, "nulo": true, "maximo": 80, "descricao": "ação como o ausearch descreve, ex.: opened-file"},
+    "serie": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0, "descricao": "número de série do evento no auditd"},
+    "sucesso": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "usuario": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "conta (uid efetivo) que agiu"},
+    "uid": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0},
+    "auid": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0, "descricao": "uid de login original; nulo quando não definido"},
+    "pid": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 1},
+    "ppid": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0},
+    "exe": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "caminho"},
+    "comm": {"tipo": "str", "obrigatorio": true, "nulo": true, "maximo": 64}
+   },
+   "hostis": ["comm"]
+  },
+  {
+   "tipo": "lynis",
+   "coletor": "lynis",
+   "natureza": "estado",
+   "cadencia": "noturna",
+   "unico": true,
+   "chave": "lynis",
+   "descricao": "Última auditoria do Lynis.",
+   "campos": {
+    "estado": {
+     "tipo": "str",
+     "obrigatorio": true,
+     "nulo": false,
+     "valores": ["ok", "ausente", "desligado", "erro"],
+     "descricao": "ok: instalada e funcionando; ausente: não instalada; desligado: instalada e parada, ou desligada no config; erro: o comando falhou"
+    },
+    "versao": {"tipo": "str", "obrigatorio": true, "nulo": true},
+    "executado_em": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "instante"},
+    "indice": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0, "maximo": 100, "descricao": "hardening_index"},
+    "avisos": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0},
+    "sugestoes": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0},
+    "testes": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "lynis_achado",
+   "coletor": "lynis",
+   "natureza": "estado",
+   "cadencia": "noturna",
+   "unico": false,
+   "chave": "16 hex de modelos.chave_de(...) sobre (classe, teste, texto)",
+   "descricao": "Aviso ou sugestão do relatório do Lynis.",
+   "campos": {
+    "classe": {"tipo": "str", "obrigatorio": true, "nulo": false, "valores": ["aviso", "sugestao"]},
+    "teste": {"tipo": "str", "obrigatorio": true, "nulo": false, "maximo": 40, "descricao": "id do teste, ex.: SSH-7408"},
+    "texto": {"tipo": "str", "obrigatorio": true, "nulo": false, "maximo": 500},
+    "detalhe": {"tipo": "str", "obrigatorio": true, "nulo": true, "maximo": 500}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "crowdsec",
+   "coletor": "crowdsec",
+   "natureza": "estado",
+   "cadencia": "media",
+   "unico": true,
+   "chave": "crowdsec",
+   "descricao": "Estado do CrowdSec e do bloqueador dele.",
+   "campos": {
+    "estado": {
+     "tipo": "str",
+     "obrigatorio": true,
+     "nulo": false,
+     "valores": ["ok", "ausente", "desligado", "erro"],
+     "descricao": "ok: instalada e funcionando; ausente: não instalada; desligado: instalada e parada, ou desligada no config; erro: o comando falhou"
+    },
+    "versao": {"tipo": "str", "obrigatorio": true, "nulo": true},
+    "bloqueadores": {"tipo": "lista_str", "obrigatorio": true, "nulo": false, "descricao": "nomes dos bloqueadores registrados"},
+    "bloqueador_ativo": {"tipo": "bool", "obrigatorio": true, "nulo": true, "descricao": "algum bloqueador falou com o CrowdSec há pouco"},
+    "decisoes": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0},
+    "alertas_1h": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0},
+    "permitidos": {"tipo": "lista_str", "obrigatorio": true, "nulo": true, "descricao": "IPs e redes das listas de permissão; nulo se não deu para ler"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "crowdsec_decisao",
+   "coletor": "crowdsec",
+   "natureza": "estado",
+   "cadencia": "media",
+   "unico": false,
+   "chave": "id da decisão",
+   "descricao": "Decisão ativa do CrowdSec.",
+   "campos": {
+    "id": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "valor": {"tipo": "str", "obrigatorio": true, "nulo": false, "descricao": "IP ou rede na forma canônica"},
+    "escopo": {"tipo": "str", "obrigatorio": true, "nulo": false, "valores": ["ip", "rede", "outro"]},
+    "tipo": {"tipo": "str", "obrigatorio": true, "nulo": false, "descricao": "ban, captcha"},
+    "origem": {"tipo": "str", "obrigatorio": true, "nulo": false, "descricao": "crowdsec, cscli, CAPI, lists"},
+    "cenario": {"tipo": "str", "obrigatorio": true, "nulo": false, "minimo": 0, "maximo": 200},
+    "restante_s": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "fail2ban",
+   "coletor": "fail2ban",
+   "natureza": "estado",
+   "cadencia": "media",
+   "unico": true,
+   "chave": "fail2ban",
+   "descricao": "Estado do fail2ban (só leitura).",
+   "campos": {
+    "estado": {
+     "tipo": "str",
+     "obrigatorio": true,
+     "nulo": false,
+     "valores": ["ok", "ausente", "desligado", "erro"],
+     "descricao": "ok: instalada e funcionando; ausente: não instalada; desligado: instalada e parada, ou desligada no config; erro: o comando falhou"
+    },
+    "versao": {"tipo": "str", "obrigatorio": true, "nulo": true},
+    "jaulas": {"tipo": "lista_str", "obrigatorio": true, "nulo": false}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "fail2ban_jaula",
+   "coletor": "fail2ban",
+   "natureza": "estado",
+   "cadencia": "media",
+   "unico": false,
+   "chave": "nome da jaula",
+   "descricao": "Uma jaula do fail2ban.",
+   "campos": {
+    "nome": {"tipo": "str", "obrigatorio": true, "nulo": false},
+    "falhas_atuais": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "falhas_total": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "banidos_atuais": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "banidos_total": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "ips": {"tipo": "lista_str", "obrigatorio": true, "nulo": false, "descricao": "IPs banidos agora, forma canônica"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "wpcli",
+   "coletor": "wpcli",
+   "natureza": "estado",
+   "cadencia": "noturna",
+   "unico": true,
+   "chave": "wpcli",
+   "descricao": "Estado do wp-cli.",
+   "campos": {
+    "estado": {
+     "tipo": "str",
+     "obrigatorio": true,
+     "nulo": false,
+     "valores": ["ok", "ausente", "desligado", "erro"],
+     "descricao": "ok: instalada e funcionando; ausente: não instalada; desligado: instalada e parada, ou desligada no config; erro: o comando falhou"
+    },
+    "versao": {"tipo": "str", "obrigatorio": true, "nulo": true},
+    "sites": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0, "descricao": "sites conferidos"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "wp_site",
+   "coletor": "wpcli",
+   "natureza": "estado",
+   "cadencia": "noturna",
+   "unico": false,
+   "chave": "caminho do site",
+   "descricao": "Resultado da conferência de um site WordPress.",
+   "campos": {
+    "caminho": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "caminho"},
+    "usuario": {"tipo": "str", "obrigatorio": true, "nulo": false, "descricao": "conta do site, com a qual o wp-cli rodou"},
+    "verificado": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "a conferência rodou até o fim"},
+    "erro": {"tipo": "str", "obrigatorio": true, "nulo": true, "maximo": 200, "descricao": "motivo curto quando não rodou"},
+    "versao": {"tipo": "str", "obrigatorio": true, "nulo": true},
+    "nucleo_ok": {"tipo": "bool", "obrigatorio": true, "nulo": true},
+    "alterados": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "estranhos": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "plugins": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "plugins_desatualizados": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "plugins_alterados": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "plugins_sem_soma": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "wp_arquivo",
+   "coletor": "wpcli",
+   "natureza": "estado",
+   "cadencia": "noturna",
+   "unico": false,
+   "chave": "caminho absoluto do arquivo",
+   "descricao": "Arquivo do WordPress que não confere com a soma oficial ou que não deveria existir.",
+   "campos": {
+    "site": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "caminho"},
+    "caminho": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "caminho"},
+    "classe": {"tipo": "str", "obrigatorio": true, "nulo": false, "valores": ["alterado", "estranho"]},
+    "origem": {"tipo": "str", "obrigatorio": true, "nulo": false, "valores": ["nucleo", "plugin"]},
+    "plugin": {"tipo": "str", "obrigatorio": true, "nulo": true}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "wp_plugin",
+   "coletor": "wpcli",
+   "natureza": "estado",
+   "cadencia": "noturna",
+   "unico": false,
+   "chave": "<16 hex de modelos.chave_de(site)>/<nome>",
+   "descricao": "Plugin de um site WordPress.",
+   "campos": {
+    "site": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "caminho"},
+    "nome": {"tipo": "str", "obrigatorio": true, "nulo": false, "maximo": 200},
+    "versao": {"tipo": "str", "obrigatorio": true, "nulo": true},
+    "atualizacao": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "versão disponível; nulo se está em dia"},
+    "estado": {"tipo": "str", "obrigatorio": true, "nulo": false, "descricao": "active, inactive, must-use, dropin"},
+    "soma": {
+     "tipo": "str",
+     "obrigatorio": true,
+     "nulo": false,
+     "valores": ["ok", "alterado", "sem_soma", "nao_verificado"],
+     "descricao": "sem_soma: plugin pago ou fora do repositório; não é alarme"
+    }
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "yarax",
+   "coletor": "yarax",
+   "natureza": "estado",
+   "cadencia": "noturna",
+   "unico": true,
+   "chave": "yarax",
+   "descricao": "Estado do YARA-X e da última varredura.",
+   "campos": {
+    "estado": {
+     "tipo": "str",
+     "obrigatorio": true,
+     "nulo": false,
+     "valores": ["ok", "ausente", "desligado", "erro"],
+     "descricao": "ok: instalada e funcionando; ausente: não instalada; desligado: instalada e parada, ou desligada no config; erro: o comando falhou"
+    },
+    "versao": {"tipo": "str", "obrigatorio": true, "nulo": true},
+    "regras": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0},
+    "varridos": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0},
+    "executado_em": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "instante"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "yara_achado",
+   "coletor": "yarax",
+   "natureza": "estado",
+   "cadencia": "noturna",
+   "unico": false,
+   "chave": "16 hex de modelos.chave_de(...) sobre (arquivo, regra)",
+   "descricao": "Arquivo que casou com uma regra de webshell.",
+   "campos": {
+    "arquivo": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "caminho"},
+    "regra": {"tipo": "str", "obrigatorio": true, "nulo": false, "maximo": 200},
+    "espaco": {"tipo": "str", "obrigatorio": true, "nulo": true, "maximo": 200, "descricao": "namespace da regra"},
+    "marcas": {"tipo": "lista_str", "obrigatorio": true, "nulo": false}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "ssh_audit",
+   "coletor": "ssh_audit",
+   "natureza": "estado",
+   "cadencia": "diaria",
+   "unico": true,
+   "chave": "ssh_audit",
+   "descricao": "Algoritmos fracos que o ssh-audit mandou remover (nível crítico).",
+   "campos": {
+    "estado": {
+     "tipo": "str",
+     "obrigatorio": true,
+     "nulo": false,
+     "valores": ["ok", "ausente", "desligado", "erro"],
+     "descricao": "ok: instalada e funcionando; ausente: não instalada; desligado: instalada e parada, ou desligada no config; erro: o comando falhou"
+    },
+    "versao": {"tipo": "str", "obrigatorio": true, "nulo": true},
+    "porta": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 1, "maximo": 65535},
+    "programa": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "software do banner"},
+    "fracos_kex": {"tipo": "lista_str", "obrigatorio": true, "nulo": false, "descricao": "troca de chaves"},
+    "fracos_chave": {"tipo": "lista_str", "obrigatorio": true, "nulo": false, "descricao": "chave do servidor"},
+    "fracos_cifra": {"tipo": "lista_str", "obrigatorio": true, "nulo": false},
+    "fracos_mac": {"tipo": "lista_str", "obrigatorio": true, "nulo": false},
+    "cves": {"tipo": "lista_str", "obrigatorio": true, "nulo": false}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "backup",
+   "coletor": "backup",
+   "natureza": "estado",
+   "cadencia": "lenta",
+   "unico": true,
+   "chave": "backup",
+   "descricao": "Idade do último backup (restic ou borg).",
+   "campos": {
+    "estado": {
+     "tipo": "str",
+     "obrigatorio": true,
+     "nulo": false,
+     "valores": ["ok", "ausente", "desligado", "erro"],
+     "descricao": "ok: instalada e funcionando; ausente: não instalada; desligado: instalada e parada, ou desligada no config; erro: o comando falhou"
+    },
+    "ferramenta": {"tipo": "str", "obrigatorio": true, "nulo": false, "valores": ["restic", "borg", "nenhuma"]},
+    "ultimo": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "instante"},
+    "idade_h": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0},
+    "copias": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0, "descricao": "cópias no repositório, quando a consulta diz"},
+    "remoto": {"tipo": "bool", "obrigatorio": true, "nulo": true, "descricao": "o repositório fica fora deste servidor"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "reputacao",
+   "coletor": "reputacao",
+   "natureza": "estado",
+   "cadencia": "diaria",
+   "unico": true,
+   "chave": "reputacao",
+   "descricao": "Lista Spamhaus DROP.",
+   "campos": {
+    "estado": {
+     "tipo": "str",
+     "obrigatorio": true,
+     "nulo": false,
+     "valores": ["ok", "ausente", "desligado", "erro"],
+     "descricao": "ok: instalada e funcionando; ausente: não instalada; desligado: instalada e parada, ou desligada no config; erro: o comando falhou"
+    },
+    "atualizada_em": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "instante"},
+    "idade_h": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0},
+    "redes_v4": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0},
+    "redes_v6": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0},
+    "carregada": {"tipo": "bool", "obrigatorio": true, "nulo": true, "descricao": "os conjuntos reputacao4 e reputacao6 estão na tabela"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "batimento",
+   "coletor": "batimento",
+   "natureza": "estado",
+   "cadencia": "media",
+   "unico": true,
+   "chave": "batimento",
+   "descricao": "Aviso de queda (healthchecks.io).",
+   "campos": {
+    "estado": {
+     "tipo": "str",
+     "obrigatorio": true,
+     "nulo": false,
+     "valores": ["ok", "ausente", "desligado", "erro"],
+     "descricao": "ok: instalada e funcionando; ausente: não instalada; desligado: instalada e parada, ou desligada no config; erro: o comando falhou"
+    },
+    "ultimo_sinal": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "instante"},
+    "ultimo_ok": {"tipo": "bool", "obrigatorio": true, "nulo": true},
+    "falhas_seguidas": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "docker",
+   "coletor": "docker",
+   "natureza": "estado",
+   "cadencia": "media",
+   "unico": true,
+   "chave": "docker",
+   "descricao": "Estado do Docker.",
+   "campos": {
+    "estado": {
+     "tipo": "str",
+     "obrigatorio": true,
+     "nulo": false,
+     "valores": ["ok", "ausente", "desligado", "erro"],
+     "descricao": "ok: instalada e funcionando; ausente: não instalada; desligado: instalada e parada, ou desligada no config; erro: o comando falhou"
+    },
+    "versao": {"tipo": "str", "obrigatorio": true, "nulo": true},
+    "conteineres": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0, "descricao": "contêineres rodando"},
+    "soquete_modo": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "modo", "descricao": "permissões de /var/run/docker.sock"},
+    "soquete_gid": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0},
+    "api_tcp": {"tipo": "bool", "obrigatorio": true, "nulo": true, "descricao": "o dockerd escuta em TCP"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "conteiner",
+   "coletor": "docker",
+   "natureza": "estado",
+   "cadencia": "media",
+   "unico": false,
+   "chave": "12 primeiros hex do id",
+   "descricao": "Contêiner em execução (`docker inspect`).",
+   "campos": {
+    "id": {"tipo": "str", "obrigatorio": true, "nulo": false, "minimo": 64, "maximo": 64, "descricao": "id completo, 64 hex"},
+    "nome": {"tipo": "str", "obrigatorio": true, "nulo": false},
+    "imagem": {"tipo": "str", "obrigatorio": true, "nulo": false, "maximo": 500},
+    "rodando": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "privilegiado": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "capacidades": {"tipo": "lista_str", "obrigatorio": true, "nulo": false, "descricao": "CapAdd"},
+    "modo_pid": {"tipo": "str", "obrigatorio": true, "nulo": false, "minimo": 0, "descricao": "PidMode; 'host' é o perigoso"},
+    "modo_rede": {"tipo": "str", "obrigatorio": true, "nulo": false, "minimo": 0, "descricao": "NetworkMode"},
+    "montagens": {"tipo": "lista_str", "obrigatorio": true, "nulo": false, "descricao": "cada uma como '<origem>:<destino>:<rw|ro>'"},
+    "docker_sock": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "monta o docker.sock"},
+    "publicadas": {
+     "tipo": "lista_str",
+     "obrigatorio": true,
+     "nulo": false,
+     "descricao": "portas publicadas, cada uma como '<proto>/<ip do host>/<porta do host>' (mesma forma da chave de `escuta`); IP vazio vira 0.0.0.0"
+    },
+    "opcoes_seguranca": {"tipo": "lista_str", "obrigatorio": true, "nulo": false, "descricao": "SecurityOpt"},
+    "usuario": {"tipo": "str", "obrigatorio": true, "nulo": false, "minimo": 0, "descricao": "Config.User; vazio é root"},
+    "somente_leitura": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "ReadonlyRootfs"},
+    "criado_em": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "instante"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "bancos",
+   "coletor": "bancos",
+   "natureza": "estado",
+   "cadencia": "lenta",
+   "unico": true,
+   "chave": "bancos",
+   "descricao": "O que o adaptador conseguiu consultar em cada banco.",
+   "campos": {
+    "estado": {
+     "tipo": "str",
+     "obrigatorio": true,
+     "nulo": false,
+     "valores": ["ok", "ausente", "desligado", "erro"],
+     "descricao": "ok: instalada e funcionando; ausente: não instalada; desligado: instalada e parada, ou desligada no config; erro: o comando falhou"
+    },
+    "redis": {"tipo": "str", "obrigatorio": true, "nulo": false, "valores": ["ok", "ausente", "desligado", "erro"]},
+    "postgres": {"tipo": "str", "obrigatorio": true, "nulo": false, "valores": ["ok", "ausente", "desligado", "erro"]},
+    "mysql": {"tipo": "str", "obrigatorio": true, "nulo": false, "valores": ["ok", "ausente", "desligado", "erro"]}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "redis",
+   "coletor": "bancos",
+   "natureza": "estado",
+   "cadencia": "lenta",
+   "unico": false,
+   "chave": "<endereco>/<porta>",
+   "descricao": "Instância do Redis consultada com PING, sem senha.",
+   "campos": {
+    "endereco": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "ip"},
+    "porta": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 1, "maximo": 65535},
+    "responde": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "exige_senha": {"tipo": "bool", "obrigatorio": true, "nulo": true, "descricao": "NOAUTH quer dizer que tem senha (verdadeiro); PONG quer dizer que não tem"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "pg_hba_regra",
+   "coletor": "bancos",
+   "natureza": "estado",
+   "cadencia": "lenta",
+   "unico": false,
+   "chave": "16 hex de modelos.chave_de(...) sobre a regra",
+   "descricao": "Regra de autenticação do PostgreSQL (pg_hba_file_rules).",
+   "campos": {
+    "tipo": {"tipo": "str", "obrigatorio": true, "nulo": false, "descricao": "local, host, hostssl, hostnossl"},
+    "banco": {"tipo": "str", "obrigatorio": true, "nulo": false, "maximo": 500},
+    "usuario": {"tipo": "str", "obrigatorio": true, "nulo": false, "maximo": 500},
+    "endereco": {"tipo": "str", "obrigatorio": true, "nulo": true},
+    "metodo": {"tipo": "str", "obrigatorio": true, "nulo": false, "descricao": "trust, peer, scram-sha-256, md5"},
+    "confia": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "método trust"},
+    "de_rede": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "vale para conexões de rede que não são de loopback"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "mysql_conta",
+   "coletor": "bancos",
+   "natureza": "estado",
+   "cadencia": "lenta",
+   "unico": false,
+   "chave": "16 hex de modelos.chave_de(...) sobre (usuario, host)",
+   "descricao": "Conta do MySQL ou MariaDB.",
+   "campos": {
+    "usuario": {"tipo": "str", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "host": {"tipo": "str", "obrigatorio": true, "nulo": false},
+    "plugin": {"tipo": "str", "obrigatorio": true, "nulo": true},
+    "sem_senha": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "qualquer_host": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "host é %"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "guardiao",
+   "coletor": "guardiao",
+   "natureza": "estado",
+   "cadencia": "rapida",
+   "unico": true,
+   "chave": "guardiao",
+   "descricao": "Estado do próprio guardião, montado pelo laço principal (não por coletor).",
+   "campos": {
+    "versao": {"tipo": "str", "obrigatorio": true, "nulo": false},
+    "modo": {"tipo": "str", "obrigatorio": true, "nulo": false, "valores": ["parado", "observar", "contencao", "proteger"]},
+    "base_aprovada": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "base_aprovada_em": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "instante"},
+    "telegram_testado": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "ensaio_feito": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "modelo_avaliado": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "cerebro_ligado": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "disjuntor": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "em contenção por disjuntor"},
+    "firewall_capaz": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "capacidades.firewall: há nft e módulos do kernel"}
+   },
+   "hostis": []
+  }
+ ]
+}

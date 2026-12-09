@@ -37,7 +37,7 @@ GRAVIDADE_IRREVERSIVEL = "alta"
 CATALOGOS = {"fatos": ("tipos", "tipo"), "detectores": ("detectores", "id"), "acoes": ("acoes", "tipo"),
              "perguntas": ("perguntas", "id"), "verificacoes": ("verificacoes", "id")}
 TIPOS_DE_CAMPO = ("str", "int", "float", "bool", "lista_str", "lista_int", "dict")
-FORMATOS = ("caminho", "instante", "ip", "duracao")
+FORMATOS = ("caminho", "instante", "ip", "duracao", "modo", "sha256")
 
 LIMITE_HOSTIL = 8192    # caracteres de um campo hostil
 LIMITE_CHAVE = higiene.TAMANHO_MAX_CAMINHO + 112  # uma chave pode conter um caminho codificado
@@ -54,19 +54,23 @@ _E_LETRA = re.compile(r"[A-Z]")
 _E_EVENTO_OPCIONAL = re.compile(r"(ev-[0-9a-f]{12})?")
 _E_AVISO = re.compile(r"[a-z0-9_.-]{0,80}")
 _E_REGRA = re.compile(r"[a-z][a-z0-9_]{1,59}")
+_E_MODO = re.compile(r"[0-7]{4}")
+_E_SHA256 = re.compile(r"[0-9a-f]{64}")
 
-_TEXTO = {"tipo": "str", "minimo": 1}
+_TEXTO = {"tipo": "str", "minimo": 1, "maximo": 255}
+# `detalhe` distingue dois achados sobre a mesma coisa (duas chaves novas do mesmo usuário): entra na impressão.
+_DETALHE = {"tipo": "str", "minimo": 1, "maximo": 255, "obrigatorio": False}
 # Forma exata de `Evento.entidade` por tipo (além da chave "tipo"). O alvo das ações usa os mesmos campos.
 ENTIDADES = {
     "ip": {"ip": {"tipo": "str", "formato": "ip"}},
     "processo": {"pid": {"tipo": "int", "minimo": 1}, "inicio": {"tipo": "int", "minimo": 0}, "boot_id": _TEXTO},
-    "arquivo": {"caminho": {"tipo": "str", "formato": "caminho"}},
-    "usuario": {"nome": _TEXTO},
+    "arquivo": {"caminho": {"tipo": "str", "formato": "caminho"}, "detalhe": _DETALHE},
+    "usuario": {"nome": _TEXTO, "detalhe": _DETALHE},
     "porta": {"proto": {"tipo": "str", "valores": ["tcp", "udp"]},
               "porta": {"tipo": "int", "minimo": 1, "maximo": 65535}},
-    "servico": {"nome": _TEXTO},
-    "conteiner": {"id": _TEXTO},
-    "sistema": {"item": _TEXTO},
+    "servico": {"nome": _TEXTO, "detalhe": _DETALHE},
+    "conteiner": {"id": _TEXTO, "detalhe": _DETALHE},
+    "sistema": {"item": _TEXTO, "detalhe": _DETALHE},
 }
 
 
@@ -204,6 +208,11 @@ def impressao(detector: str, entidade) -> str:
     return _resumo_sha(detector, entidade)[:16]
 
 
+def chave_de(*partes) -> str:
+    """16 hex derivados do conteúdo: chave de fato sem nome natural (linha de cron, regra de sudo, entrada de log)."""
+    return _resumo_sha(*partes)[:16]
+
+
 def id_evento(detector: str, impressao_: str, quando: str) -> str:
     return "ev-" + _resumo_sha(detector, impressao_, quando)[:12]
 
@@ -312,10 +321,14 @@ def _problema_de_texto(item: str, espec) -> str | None:
         return None if higiene.ip_canonico(item) == item else "esperado IP na forma canônica (higiene.ip_canonico)"
     if formato == "duracao":
         return None if tempo.duracao_valida(item) else "esperada duração da lista fixa (tempo.DURACOES)"
+    if formato == "modo":
+        return None if _E_MODO.fullmatch(item) else "esperadas permissões em 4 dígitos octais, ex.: 0644"
+    if formato == "sha256":
+        return None if _E_SHA256.fullmatch(item) else "esperada soma sha256 em 64 hex minúsculos"
     if "valores" in espec and item not in espec["valores"]:
         return f"esperado um de {', '.join(espec['valores'])}"
-    if len(item) < espec.get("minimo", 0):
-        return "texto vazio"
+    if len(item) < espec.get("minimo", 1):  # texto vazio só onde o catálogo diz `minimo: 0`; sem valor é nulo
+        return "texto vazio ou curto demais"
     if not higiene.texto_seguro(item, espec.get("maximo", higiene.LIMITE_SEGURO)):
         return "texto longo demais ou com caractere de controle ou invisível"
     return None

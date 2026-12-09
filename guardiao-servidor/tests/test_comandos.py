@@ -166,10 +166,10 @@ class TestAcoes(Comum):
         self.assertEqual(self.nft.elementos, {})
 
     def test_trava_nega(self):
-        # a política ainda nega qualquer comando com ação em parado (regra modo_parado)
+        # em parado a política nega o que não é desfazer do dono (regra modo_parado)
         self.amb.arquivo_parar.touch()
-        texto = self.atender("desbloquear", {"ip": "203.0.113.9"})
-        self.assertEqual(texto, "desbloquear: a trava negou (modo_parado)")
+        texto = self.atender("isolar", {"minutos": 1})
+        self.assertEqual(texto, "isolar por 1 min: a trava negou (modo_parado)")
         self.assertEqual(self.registros()[-1], "negado")
 
     def test_contencao_faz_so_o_que_desfaz(self):
@@ -235,7 +235,7 @@ class TestDesfazerDoDono(Comum):
         self.assertEqual(self.de_rede(), [])
 
     def test_soltar_tudo_em_todo_modo(self):
-        for modo in ("observar", "contencao", "proteger"):
+        for modo in ("observar", "parado", "contencao", "proteger"):
             with self.subTest(modo=modo):
                 self.setUp()
                 self.bloqueio_valendo(modo)
@@ -245,7 +245,7 @@ class TestDesfazerDoDono(Comum):
                 self.conferir_solto(antes)
 
     def test_desbloquear_em_todo_modo(self):
-        for modo in ("observar", "contencao", "proteger"):
+        for modo in ("observar", "parado", "contencao", "proteger"):
             with self.subTest(modo=modo):
                 self.setUp()
                 self.bloqueio_valendo(modo)

@@ -430,7 +430,7 @@
    "config": ["protegidos.unidades", "protegidos.executaveis"],
    "acoes": ["coletar_evidencias", "congelar_processo", "alertar", "encerrar_processo", "quarentena_arquivo", "bloquear_saida"],
    "alvos": {"coletar_evidencias": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "congelar_processo": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "encerrar_processo": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "quarentena_arquivo": {"caminho": "resumo.exe"}, "bloquear_saida": {"ip": "resumo.ip_remoto"}},
-   "resposta": "Na hora: guardar evidências, congelar e alertar. Se virar crítica: encerrar, pôr o binário em quarentena (se estiver em pasta permitida) e bloquear a saída para o destino. Alta: fica congelado até o dono decidir."
+   "resposta": "Na hora: guardar evidências, congelar e alertar. Se virar crítica: encerrar, pôr o binário em quarentena (se estiver em pasta permitida) e bloquear a saída para o destino. Alta: fica congelado pelo prazo (1 hora, de fábrica) ou até o dono decidir antes."
   },
   {
    "id": "DPR-02",
@@ -472,7 +472,7 @@
    "config": ["protegidos.unidades", "protegidos.executaveis", "web.usuarios_web"],
    "acoes": ["coletar_evidencias", "congelar_processo", "alertar", "encerrar_processo", "quarentena_arquivo", "bloquear_saida"],
    "alvos": {"coletar_evidencias": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "congelar_processo": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "encerrar_processo": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "quarentena_arquivo": {"caminho": "resumo.exe"}, "bloquear_saida": {"ip": "resumo.ip_remoto"}},
-   "resposta": "Na hora: guardar evidências, congelar e alertar. Se virar crítica: encerrar, pôr o binário em quarentena (se estiver em pasta permitida) e bloquear a saída para o destino. Alta: fica congelado até o dono decidir. Processo de pacote recém-atualizado não conta. Binário apagado sem outro sinal, fora da conta do site, é só alerta."
+   "resposta": "Na hora: guardar evidências, congelar e alertar. Se virar crítica: encerrar, pôr o binário em quarentena (se estiver em pasta permitida) e bloquear a saída para o destino. Alta: fica congelado pelo prazo (1 hora, de fábrica) ou até o dono decidir antes. Processo de pacote recém-atualizado não conta. Binário apagado sem outro sinal, fora da conta do site, é só alerta."
   },
   {
    "id": "DPR-03",
@@ -514,7 +514,7 @@
    "config": [],
    "acoes": ["coletar_evidencias", "congelar_processo", "alertar", "encerrar_processo", "quarentena_arquivo", "bloquear_saida"],
    "alvos": {"coletar_evidencias": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "congelar_processo": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "encerrar_processo": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "quarentena_arquivo": {"caminho": "resumo.exe"}, "bloquear_saida": {"ip": "resumo.ip_remoto"}},
-   "resposta": "Na hora: guardar evidências, congelar e alertar. Se virar crítica: encerrar, pôr o binário em quarentena (se estiver em pasta permitida) e bloquear a saída para o destino. Alta: fica congelado até o dono decidir."
+   "resposta": "Na hora: guardar evidências, congelar e alertar. Se virar crítica: encerrar, pôr o binário em quarentena (se estiver em pasta permitida) e bloquear a saída para o destino. Alta: fica congelado pelo prazo (1 hora, de fábrica) ou até o dono decidir antes."
   },
   {
    "id": "DPR-04",
@@ -556,7 +556,7 @@
    "config": [],
    "acoes": ["coletar_evidencias", "congelar_processo", "alertar", "encerrar_processo", "quarentena_arquivo", "bloquear_saida"],
    "alvos": {"coletar_evidencias": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "congelar_processo": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "encerrar_processo": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "quarentena_arquivo": {"caminho": "resumo.exe"}, "bloquear_saida": {"ip": "resumo.ip_remoto"}},
-   "resposta": "Na hora: guardar evidências, congelar e alertar. Se virar crítica: encerrar, pôr o binário em quarentena (se estiver em pasta permitida) e bloquear a saída para o destino. Alta: fica congelado até o dono decidir."
+   "resposta": "Na hora: guardar evidências, congelar e alertar. Se virar crítica: encerrar, pôr o binário em quarentena (se estiver em pasta permitida) e bloquear a saída para o destino. Alta: fica congelado pelo prazo (1 hora, de fábrica) ou até o dono decidir antes."
   },
   {
    "id": "DPR-05",
@@ -598,7 +598,7 @@
    "config": [],
    "acoes": ["coletar_evidencias", "congelar_processo", "alertar", "encerrar_processo", "quarentena_arquivo", "bloquear_saida"],
    "alvos": {"coletar_evidencias": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "congelar_processo": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "encerrar_processo": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "quarentena_arquivo": {"caminho": "resumo.exe"}, "bloquear_saida": {"ip": "resumo.ip_remoto"}},
-   "resposta": "Na hora: guardar evidências, congelar e alertar. Se virar crítica: encerrar, pôr o binário em quarentena (se estiver em pasta permitida) e bloquear a saída para o destino. Alta: fica congelado até o dono decidir."
+   "resposta": "Na hora: guardar evidências, congelar e alertar. Se virar crítica: encerrar, pôr o binário em quarentena (se estiver em pasta permitida) e bloquear a saída para o destino. Alta: fica congelado pelo prazo (1 hora, de fábrica) ou até o dono decidir antes."
   },
   {
    "id": "DPR-06",
@@ -640,7 +640,7 @@
    "config": ["web.usuarios_web", "web.comandos_aceitos"],
    "acoes": ["coletar_evidencias", "congelar_processo", "alertar", "encerrar_processo", "quarentena_arquivo", "bloquear_saida"],
    "alvos": {"coletar_evidencias": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "congelar_processo": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "encerrar_processo": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "quarentena_arquivo": {"caminho": "resumo.exe"}, "bloquear_saida": {"ip": "resumo.ip_remoto"}},
-   "resposta": "Na hora: guardar evidências, congelar e alertar. Se virar crítica: encerrar, pôr o binário em quarentena (se estiver em pasta permitida) e bloquear a saída para o destino. Alta: fica congelado até o dono decidir."
+   "resposta": "Na hora: guardar evidências, congelar e alertar. Se virar crítica: encerrar, pôr o binário em quarentena (se estiver em pasta permitida) e bloquear a saída para o destino. Alta: fica congelado pelo prazo (1 hora, de fábrica) ou até o dono decidir antes."
   },
   {
    "id": "DIN-01",

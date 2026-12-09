@@ -561,3 +561,12 @@ class TestIsolarTeto(Comum):
         i = self.acao("isolar_servidor", {}, {"minutos": 60})
         self.assertEqual(fw.isolar_servidor(self.amb, i), "feito")
         self.assertEqual(self.nft.elementos[("isolamento", "ipv4")], 600)
+
+
+class TestTabelaAusenteUnica(Base):
+    def test_acoes_usam_o_criterio_do_coletor(self):
+        """A condição 'tabela ausente' tem um dono só: o coletor. As ações não guardam cópia."""
+        from guardiao.acoes import firewall as acoes_fw
+        from guardiao.coletores import firewall as coletor_fw
+        self.assertIs(acoes_fw.tabela_ausente, coletor_fw.tabela_ausente)
+        self.assertFalse(hasattr(acoes_fw, "_tabela_ausente"))

@@ -281,7 +281,8 @@ class TestCongeladoPorPrazo(BaseProcessos):
                 self.assertEqual(self.sim.processos[4242].estado, "vivo")
                 self.assertNotIn(self.congelar.id, self.ids())
                 self.assertEqual(self.executor.soltos_por_prazo,
-                                 [{"id": self.congelar.id, "pid": 4242, "resultado": "desfeito"}])
+                                 [{"id": self.congelar.id, "pid": 4242, "resultado": "desfeito",
+                                   "tentativa": 1, "desistiu": False}])
                 self.assertEqual(self.executor.conciliar(), [])
                 self.assertEqual(self.executor.soltos_por_prazo, [])
 
@@ -310,6 +311,58 @@ class TestCongeladoPorPrazo(BaseProcessos):
         self.assertEqual(self.diario()[-1]["motivo"], "processo já não existe")
         self.assertEqual(self.executor.soltos_por_prazo[0]["resultado"], "expirado")
         self.assertEqual(self.executor.conciliar(), [])
+
+    def falhar_ao_soltar(self, vezes):
+        """Troca o desfazer do congelamento por um que falha `vezes` vezes e depois funciona."""
+        executar, desfazer = self.executor.acoes["congelar_processo"]
+        chamadas = []
+
+        def instavel(amb, acao, **extras):
+            chamadas.append(acao.id)
+            if len(chamadas) <= vezes:
+                raise OSError("sinal não foi")
+            return desfazer(amb, acao, **extras)
+        self.executor.acoes["congelar_processo"] = (executar, instavel)
+        return chamadas
+
+    def test_sinal_de_continuar_que_falha_tenta_de_novo(self):
+        """R-03: SIGCONT que falha não larga o processo parado; tenta de novo no próximo conciliar."""
+        self.falhar_ao_soltar(2)
+        self.avancar(61 * 60)
+        itens = []
+        for _ in range(3):
+            self.executor.conciliar()
+            itens += self.executor.soltos_por_prazo
+        self.assertEqual([(i["tentativa"], i["resultado"], i["desistiu"]) for i in itens],
+                         [(1, "falhou", False), (2, "falhou", False), (3, "desfeito", False)])
+        self.assertEqual(self.sim.processos[4242].estado, "vivo")
+        ultimos = [r for r in self.diario() if isinstance(r.get("acao"), dict)
+                   and r["acao"].get("id") == self.congelar.id]
+        self.assertEqual(ultimos[-1]["registro"], "desfeito")
+        self.executor.conciliar()
+        self.assertEqual(self.executor.soltos_por_prazo, [])
+
+    def test_sinal_de_continuar_desiste_na_quinta(self):
+        chamadas = self.falhar_ao_soltar(100)
+        self.avancar(61 * 60)
+        for n in range(1, 6):
+            self.executor.conciliar()
+            item, = self.executor.soltos_por_prazo
+            self.assertEqual((item["tentativa"], item["resultado"], item["desistiu"]), (n, "falhou", n == 5))
+        self.assertEqual(len(chamadas), 5)
+        self.executor.conciliar()
+        self.assertEqual(self.executor.soltos_por_prazo, [])
+        self.assertEqual(len(chamadas), 5)  # não mandou mais nenhum sinal
+
+    def test_congelamento_que_falhou_ao_congelar_nunca_e_solto(self):
+        chamadas = self.falhar_ao_soltar(100)
+        nunca = dict(self.congelar.para_dict(), id="ac-00000000f00f")
+        self.amb.diario.registrar("falhou", acao=nunca)
+        self.avancar(61 * 60)
+        for _ in range(3):
+            self.executor.conciliar()
+            self.assertNotIn("ac-00000000f00f", [i["id"] for i in self.executor.soltos_por_prazo])
+        self.assertEqual(chamadas.count("ac-00000000f00f"), 0)
 
     def test_congelamento_antigo_sem_duracao_ainda_se_desfaz(self):
         antigo = dict(self.congelar.para_dict(), parametros={}, id="ac-00000000a1b2")

@@ -63,21 +63,28 @@ class TestTexto(Base):
         cong = modelos.nova_acao("congelar_processo", {"pid": 4242, "inicio": 99, "boot_id": "b00t"},
                                  {"duracao": "1h"}, ev.id, "regra", tempo.iso(self.agora))
         t = mensagens.texto("dpr", ev, None, [(cong, "feito")], self.cfg)
-        self.assertIn("Volta a rodar sozinho quando o prazo vence (1 hora)", t)
+        self.assertIn("Volta a rodar sozinho quando o prazo vence (1 hora, de fábrica; ajuste em congelamento.prazo)", t)
         self.assertNotIn("..", t)
 
     def test_descongelado_por_prazo(self):
         t = mensagens.descongelado_por_prazo("ac-0123456789ab", 4242, "desfeito")
         self.assertIn("4242 voltou a rodar", t)
-        self.assertIn("prazo de 1 hora", t)
-        self.assertIn("não vai congelá-lo de novo sozinho", t)
-        self.assertIn("/encerrar ac-0123456789ab", t)
-        self.assertIn("sudo kill 4242", t)
+        self.assertIn("O prazo do congelamento venceu", t)
+        self.assertNotIn("1 hora", t)  # o prazo é configurável
+        self.assertIn("só volta a congelá-lo sozinho se aparecer prova mais forte (evento crítico)", t)
+        self.assertIn("Para encerrar: sudo kill 4242", t)
         self.assertNotIn("-CONT", t)
         for resultado in ("falhou", "divergente", "incerto"):
-            t = mensagens.descongelado_por_prazo("ac-0123456789ab", 4242, resultado)
+            t = mensagens.descongelado_por_prazo("ac-0123456789ab", 4242, resultado, tentativa=2)
             self.assertIn("Não foi possível descongelar", t)
+            self.assertIn("vai tentar de novo", t)
+            self.assertNotIn("desistiu", t)
+            self.assertNotIn("1 hora", t)
             self.assertIn("sudo kill -CONT 4242", t)
+        t = mensagens.descongelado_por_prazo("ac-0123456789ab", 4242, "falhou", tentativa=5, desistiu=True)
+        self.assertIn("desistiu depois de 5 tentativas", t)
+        self.assertNotIn("vai tentar de novo", t)
+        self.assertIn("sudo kill -CONT 4242", t)
         t = mensagens.descongelado_por_prazo("ac-0123456789ab", 4242, "expirado")
         self.assertIn("já não existe", t)
         # pid estranho não entra no texto

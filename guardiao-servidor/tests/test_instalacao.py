@@ -142,6 +142,12 @@ class TestUnidades(unittest.TestCase):
         texto = (INSTALACAO / "guardiao.service").read_text(encoding="utf-8")
         self.assertRegex(texto, r"#[^\n]*\n(#[^\n]*\n)*PrivateTmp=no")  # comentário explicando
 
+    def test_partida_tem_prazo_maior_que_a_espera_da_trava(self):
+        # a partida pode esperar até 60 s pela trava; o padrão de 90 s do systemd é curto demais
+        texto = (INSTALACAO / "guardiao.service").read_text(encoding="utf-8")
+        self.assertIn("TimeoutStartSec=3min", linhas("guardiao.service"))
+        self.assertRegex(texto, r"WatchdogSec=180\n#[^\n]*\nTimeoutStartSec=3min\n")
+
     def test_memory_deny_write_execute_so_na_unidade_de_falha(self):
         # FAL-02: a proteção é herdada pelo yr e pelo php do wp-cli e os quebra
         for nome in ("guardiao.service", "guardiao-noturno.service"):

@@ -87,7 +87,7 @@ O guardião age sozinho. As travas existem para ele não derrubar o próprio ser
 | Bloquear IP (1 h, depois 24 h, depois 7 dias) | Expira sozinho no kernel; `/desbloquear IP` |
 | Fechar porta nova ou serviço que virou público (até 24 h) | Expira sozinho |
 | Bloquear saída para um destino (junto com encerramento de processo) | Expira sozinho |
-| Congelar processo suspeito | `/liberar ID` |
+| Congelar processo suspeito (por prazo: 1 h de fábrica, ajustável em `congelamento.prazo`) | Volta a rodar sozinho quando o prazo vence; antes disso, `/liberar ID` |
 | Encerrar processo (só de usuário comum, com evidência guardada) | Não volta; o binário fica preservado |
 | Encerrar sessão de conta de serviço | Não volta |
 | Pôr arquivo em quarentena (pastas de upload) | `guardiao desfazer ID` |
@@ -446,7 +446,7 @@ Exemplo de roteiro (binário em pasta temporária):
 2. Na hora: coletar evidências, congelar o processo, avisar.
 3. Regra agravante: conexão de saída ativa, socket no lugar do terminal ou padrão de minerador. Vira crítica sem cérebro.
 4. Ainda alta: pergunta P-01 em duas leituras trocadas. C nas duas vira crítica.
-5. Crítica: encerrar, pôr o binário em quarentena, bloquear a saída para o destino. Alta: fica congelado até o dono decidir.
+5. Crítica: encerrar, pôr o binário em quarentena, bloquear a saída para o destino. Alta: fica congelado pelo prazo (1 hora, de fábrica) ou até o dono decidir antes.
 
 **Ações (11 automáticas, 2 do dono).** `bloquear_ip`, `desbloquear_ip`, `fechar_porta`, `bloquear_saida`, `congelar_processo`, `encerrar_processo`, `encerrar_sessao`, `quarentena_arquivo`, `coletar_evidencias`, `alertar`, `recriar_tabela`; `isolar_servidor` e `soltar_tudo` só por comando do dono.
 

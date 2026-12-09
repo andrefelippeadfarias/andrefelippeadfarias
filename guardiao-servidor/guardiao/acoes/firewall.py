@@ -12,6 +12,7 @@ import re
 
 from guardiao import principal, tempo
 from guardiao.acoes import vigentes as vig
+from guardiao.coletores.firewall import tabela_ausente
 from guardiao.sistema import EfeitoNegado
 
 MAX_SCRIPT = 1024 * 1024
@@ -321,12 +322,6 @@ def _aplicar_elementos(amb, acao, pares, segundos: int) -> str:
     return _registrar(amb, "feito", acao, "", depois)
 
 
-def _tabela_ausente(saida) -> bool:
-    """Mesmo critério do coletor (`tabela_guardiao` com `presente` falso): nft ausente, ou código 1 sem saída."""
-    return bool(saida.ausente or (saida.codigo == 1 and not saida.esgotou and not saida.truncada
-                                  and not saida.saida.strip()))
-
-
 def _remover_elementos(amb, acao, pares, efeito_final: str, em_qualquer_modo: bool = False) -> str:
     """Tira os elementos por `nft_desfazer`; ausente (ou tabela ausente) já conta como removido."""
     amb.diario.registrar("intencao", acao=acao.para_dict(), motivo="desfazer")
@@ -339,7 +334,7 @@ def _remover_elementos(amb, acao, pares, efeito_final: str, em_qualquer_modo: bo
         return _registrar(amb, "faria", acao, e.motivo[:200])
     if s.ausente or s.esgotou:
         return _registrar(amb, "falhou", acao, _falha_do_nft(s))
-    if not s.ok and _tabela_ausente(amb.leitor.rodar("nft_guardiao")):
+    if not s.ok and tabela_ausente(amb.leitor.rodar("nft_guardiao")):
         return _registrar(amb, efeito_final, acao, "tabela ausente: nada a remover",
                           {"elementos": [f"{c} {e}" for c, e in pares]})
     achados = _presenca(amb, pares)
@@ -393,7 +388,7 @@ def desbloquear_ip(amb, acao, em_qualquer_modo: bool = False) -> str:
                                             em_qualquer_modo=em_qualquer_modo or acao.origem == "dono")
         if presentes:
             s = efeitos.rodar("nft_desfazer", entrada="\n".join(linha_remocao(c, e) for c, e in presentes) + "\n")
-            if not s.ok and not s.ausente and not s.esgotou and _tabela_ausente(amb.leitor.rodar("nft_guardiao")):
+            if not s.ok and not s.ausente and not s.esgotou and tabela_ausente(amb.leitor.rodar("nft_guardiao")):
                 presentes = []  # a tabela sumiu no meio: nada mais a tirar
             elif not s.ok:
                 return _registrar(amb, "falhou", acao, _falha_do_nft(s))
@@ -435,7 +430,7 @@ def soltar_tudo(amb, acao, em_qualquer_modo: bool = False) -> str:
                                       ).rodar("nft_desfazer", entrada=script)
     except EfeitoNegado as e:
         return _registrar(amb, "faria", acao, e.motivo[:200])
-    if not s.ok and not s.ausente and not s.esgotou and _tabela_ausente(amb.leitor.rodar("nft_guardiao")):
+    if not s.ok and not s.ausente and not s.esgotou and tabela_ausente(amb.leitor.rodar("nft_guardiao")):
         return _registrar(amb, "feito", acao, "tabela ausente: nada a esvaziar", {"esvaziados": []})
     if not s.ok:
         return _registrar(amb, "falhou", acao, _falha_do_nft(s))

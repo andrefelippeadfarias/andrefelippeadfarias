@@ -819,12 +819,36 @@ PASSOS_FINAIS = ("Se ainda estiver trancado para fora: sudo nft delete table ine
                  "Depois de consertar o config, rode de novo: sudo guardiao soltar-tudo")
 
 
+LIMITE_CONFIG_EMERGENCIA = 1024 * 1024
+
+
+def _config_de_emergencia(caminho):
+    """Config de fábrica, mas com a pasta de dados do arquivo quebrado, se ela for legível e segura."""
+    try:
+        bruto = Path(caminho).read_bytes()
+        if len(bruto) > LIMITE_CONFIG_EMERGENCIA:
+            return config.padrao()
+        dados = json.loads(bruto.decode("utf-8"))
+    except Exception:  # noqa: BLE001 - arquivo ilegível: fica a pasta de fábrica
+        return config.padrao()
+    secao = dados.get("dados") if isinstance(dados, dict) else None
+    pasta = secao.get("pasta") if isinstance(secao, dict) else None
+    if not isinstance(pasta, str) or not pasta.startswith("/") or ".." in pasta:
+        return config.padrao()
+    try:
+        return config.validar({"dados": {"pasta": pasta}})
+    except Exception:  # noqa: BLE001 - pasta recusada pela validação
+        return config.padrao()
+
+
 def _soltar_tudo_de_fabrica(args, saida, entrada) -> int:
     """Saída de emergência com o config quebrado: solta os bloqueios com as configurações de fábrica."""
     _escrever(saida, "Config inválido: vou usar as configurações de fábrica só para soltar os bloqueios.")
     codigo = 0
+    cfg = _config_de_emergencia(args.config)
+    _escrever(saida, f"Pasta de dados usada: {cfg['dados']['pasta']}")
     try:
-        amb = princ.ambiente_real(config.padrao())
+        amb = princ.ambiente_real(cfg)
     except Exception as e:  # noqa: BLE001 - nem o ambiente de fábrica deu para montar
         _escrever(saida, f"não consegui preparar o guardião ({type(e).__name__})")
         codigo = 1

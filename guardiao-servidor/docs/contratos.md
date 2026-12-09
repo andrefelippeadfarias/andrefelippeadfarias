@@ -210,6 +210,7 @@ Tudo é opcional; o padrão vale quando a chave falta. Regras cruzadas: prazos d
 | `quarentena.tamanho_max_mb` | integer | 1 a 50 | `50` |
 | `quarentena.teto_hora` | integer | 1 a 60 | `20` |
 | `isolamento.max_min` | integer | 1 a 60 | `60` |
+| `congelamento.prazo` | string | 15min, 30min, 1h, 2h, 6h, 12h, 24h; por quanto tempo um processo fica congelado antes de voltar a rodar sozinho | `"1h"` |
 | `dados.pasta` | string | `^/[A-Za-z0-9._@%+=:,~/ -]{0,1023}$` | `"/var/lib/guardiao"` |
 | `vigia.rapida_s` | integer | 5 a 60 | `10` |
 | `vigia.media_s` | integer | 30 a 600 | `60` |

@@ -95,6 +95,7 @@ def _lista(item, maximo, descricao, padrao=(), minimo=0):
 
 _PORTA = _int(None, 1, 65535, "porta")
 _DURACOES = tuple(tempo.DURACOES)
+PRAZOS_CONGELAMENTO = ("15min", "30min", "1h", "2h", "6h", "12h", "24h")
 _ATE_24H = tuple(d for d in _DURACOES if tempo.DURACOES[d] <= tempo.DURACOES[PRIMEIRO_BLOQUEIO_MAX])
 
 ESPEC = {
@@ -207,6 +208,10 @@ ESPEC = {
     },
     "isolamento": {
         "max_min": _int(60, 1, 60, "Duração máxima de um /isolar, em minutos."),
+    },
+    "congelamento": {
+        "prazo": _enum("1h", PRAZOS_CONGELAMENTO,
+                       "Por quanto tempo um processo fica congelado antes de voltar a rodar sozinho."),
     },
     "dados": {
         "pasta": _texto("caminho", "/var/lib/guardiao", "Pasta de dados; as subpastas têm nome fixo (config.SUBPASTAS)."),

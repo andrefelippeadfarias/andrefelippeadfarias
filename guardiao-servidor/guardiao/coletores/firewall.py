@@ -227,10 +227,19 @@ def _coletar_regras(c: Coleta, ufw: dict) -> None:
         c.fato("ufw_regra", chave, dados)
 
 
+def tabela_ausente(saida) -> bool:
+    """A tabela do guardião não existe: nft ausente, ou `nft list table` com código 1 e sem saída.
+
+    Tempo esgotado ou saída truncada não contam: aí não se sabe. Usada também por `acoes.firewall`.
+    """
+    return bool(saida.ausente or (saida.codigo == 1 and not saida.esgotou and not saida.truncada
+                                  and not saida.saida.strip()))
+
+
 def _coletar_tabela(c: Coleta, leitor) -> None:
     s = leitor.rodar("nft_guardiao")
     tipos = ("tabela_guardiao", "nft_elemento")
-    if s.ausente or (s.codigo == 1 and not s.esgotou and not s.truncada and not s.saida.strip()):
+    if tabela_ausente(s):
         tabela = {"cadeias": [], "conjuntos": [], "regras": 0, "elementos": {}}
         presente = False
     elif motivo(s):

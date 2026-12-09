@@ -1,6 +1,7 @@
 """Testes da política (a trava final antes de qualquer efeito)."""
 from __future__ import annotations
 
+import copy
 import ipaddress
 import random
 
@@ -83,7 +84,7 @@ class TestPolitica(Base):
         self.assertEqual(liberado.liberados, frozenset({(4242, 99, BOOT_ID)}))
         self.assertEqual(politica.montar_situacao(self.cfg, "proteger", self.agora).liberados, frozenset())
         for origem in ("regra", "regra+cerebro"):
-            parecer = politica.avaliar(self.proc_acao("congelar_processo", 4242, 99, origem), liberado, self.dec())
+            parecer = politica.avaliar(self.proc_acao("congelar_processo", 4242, 99, origem), liberado, self.dec("alta"))
             self.assertEqual((parecer.permitida, parecer.regra), (False, "ja_liberado"), origem)
         self.assertTrue(politica.avaliar(self.proc_acao("congelar_processo", 4242, 99, "dono"), liberado).permitida)
         # encerrar_processo do mesmo alvo segue as regras de antes
@@ -93,6 +94,24 @@ class TestPolitica(Base):
                                               liberados=[(4242, 99, BOOT_ID)])
             acao = self.proc_acao("encerrar_processo", 4242, 99)
             self.assertEqual(politica.avaliar(acao, antes, self.dec()), politica.avaliar(acao, depois, self.dec()))
+
+    def test_ja_liberado_cede_a_prova_critica(self):
+        # R-02: processo solto pelo prazo não fica imune se surgir prova crítica depois
+        liberado = politica.montar_situacao(self.cfg, "proteger", self.agora, self.foto,
+                                            evidencias=[(4242, 99, BOOT_ID)], liberados=[(4242, 99, BOOT_ID)])
+        congela = self.proc_acao("congelar_processo", 4242, 99)
+        p = politica.avaliar(congela, liberado, self.dec("alta"))
+        self.assertEqual((p.permitida, p.regra), (False, "ja_liberado"))
+        p = politica.avaliar(congela, liberado, None)
+        self.assertEqual((p.permitida, p.regra), (False, "ja_liberado"))
+        p = politica.avaliar(congela, liberado, self.dec("critica"))
+        self.assertEqual((p.permitida, p.regra), (True, "permitida"))
+        p = politica.avaliar(self.proc_acao("congelar_processo", 4242, 99, "dono"), liberado)
+        self.assertEqual((p.permitida, p.regra), (True, "permitida"))
+        # root continua protegido mesmo com prova crítica
+        root = politica.montar_situacao(self.cfg, "proteger", self.agora, self.foto, liberados=[(777, 7, BOOT_ID)])
+        p = politica.avaliar(self.proc_acao("congelar_processo", 777, 7), root, self.dec("critica"))
+        self.assertEqual((p.permitida, p.regra), (False, "processo_do_root"))
 
     def proc_acao(self, tipo, pid, inicio, origem="regra", boot=BOOT_ID):
         return self.acao(tipo, {"pid": pid, "inicio": inicio, "boot_id": boot},
@@ -118,7 +137,21 @@ class TestPolitica(Base):
     # -- modos e ordem -----------------------------------------------------------------
     def test_modo_parado_ganha_de_tudo(self):
         self.nega("modo_parado", self.bloq("127.0.0.1"), modo="parado")
-        self.nega("modo_parado", self.acao("soltar_tudo", origem="dono"), modo="parado")
+        self.nega("modo_parado", self.acao("isolar_servidor", parametros={"minutos": 10}, origem="dono"), modo="parado")
+        self.nega("modo_parado", self.bloq("45.33.32.156", origem="dono"), modo="parado")
+        self.nega("modo_parado", self.acao("soltar_tudo", origem="dono"), modo="desconhecido")
+
+    def test_parado_deixa_o_dono_desfazer(self):
+        # R-01: o dono trancado para fora consegue soltar mesmo com o guardião parado
+        soltar = self.acao("soltar_tudo", origem="dono")
+        desbloq = self.acao("desbloquear_ip", {"ip": "45.33.32.156"}, origem="dono")
+        self.passa(soltar, modo="parado")
+        self.passa(desbloq, modo="parado")
+        self.nega("modo_parado", self.acao("desbloquear_ip", {"ip": "45.33.32.156"}), modo="parado")
+        # soltar_tudo não aceita origem regra no contrato; força para provar que a trava também nega
+        forjada = copy.copy(soltar)
+        object.__setattr__(forjada, "origem", "regra")
+        self.nega("modo_parado", forjada, modo="parado")
         self.nega("modo_parado", self.bloq("45.33.32.156"), modo="desconhecido")
 
     def test_modo_contencao(self):

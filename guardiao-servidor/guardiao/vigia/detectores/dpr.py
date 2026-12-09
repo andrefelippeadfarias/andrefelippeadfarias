@@ -22,7 +22,7 @@ PASTAS_DE_PACOTE = ("/usr/", "/bin/", "/sbin/", "/lib/", "/lib64/", "/opt/")
 SHELLS = frozenset({"sh", "bash", "dash", "zsh", "ksh", "mksh", "csh", "tcsh", "fish", "ash", "busybox"})
 FERRAMENTAS_DE_REDE = frozenset({"nc", "ncat", "netcat", "nc.openbsd", "nc.traditional", "socat", "curl", "wget",
                                  "telnet", "nmap", "ssh"})
-SERVIDORES_WEB = ("php-fpm", "apache2", "nginx", "httpd", "lsphp", "php-cgi", "lighttpd", "caddy")
+SERVIDORES_WEB = aceitos.SERVIDORES_WEB
 _NIVEIS_ACIMA = 8
 PADROES_MINERADOR = ("stratum+tcp", "stratum+ssl", "stratum2+tcp", "xmrig", "minerd", "cpuminer", "--donate-level",
                      "nicehash", "nanopool", "minexmr", "supportxmr", "moneroocean", "2miners", "hashvault",
@@ -40,12 +40,7 @@ def _nome_do_exe(dados: dict) -> str:
     return (dados.get("comm") or "").lower()
 
 
-def _web(nome: str) -> bool:
-    """Servidor web pelo nome do executável ou da unidade (php8.3-fpm, php-fpm8.3, apache2, nginx...)."""
-    nome = (nome or "").lower()
-    if nome.startswith(SERVIDORES_WEB):
-        return True
-    return nome.startswith("php") and nome.endswith("-fpm")
+_web = aceitos.servidor_web  # apelido antigo
 
 
 def _entre_colchetes(texto) -> bool:
@@ -64,6 +59,7 @@ class _Analise:
         for c in foto.de("conexao_saida"):
             self.saidas.setdefault(c.dados["pid"], []).append(c)
         self.usuarios_web = set(cfg["web"]["usuarios_web"])
+        self.pastas_upload = tuple(cfg["web"].get("pastas_upload", ()))
         self.comandos_aceitos = tuple(cfg["web"].get("comandos_aceitos", ()))
         self.unidades_protegidas = set(cfg["protegidos"]["unidades"])
         self.exes_protegidos = {higiene.caminho_seguro(x) for x in cfg["protegidos"]["executaveis"]}
@@ -84,7 +80,8 @@ class _Analise:
         # cmdline vem com os argumentos unidos por espaço (coletores/processos.py)
         if aceitos.comando_aceito(cmdline, self.comandos_aceitos):
             return False
-        return nome in SHELLS or nome in FERRAMENTAS_DE_REDE or aceitos.interpretador_suspeito(nome, cmdline)
+        return (nome in SHELLS or nome in FERRAMENTAS_DE_REDE
+                or aceitos.interpretador_suspeito(nome, cmdline, self.pastas_upload))
 
     def sinais(self, p) -> list:
         d = p.dados
@@ -126,10 +123,7 @@ class _Analise:
 
     @staticmethod
     def unidade_web(d) -> bool:
-        unidade = d.get("unidade") or ""
-        if not unidade.endswith(".service"):
-            return False
-        return _web(unidade[:-len(".service")])
+        return aceitos.unidade_web(d.get("unidade"))
 
     def gravidade(self, id_detector: str, p, sinais: list) -> str:
         """DPR-02 com só o binário apagado, fora da conta do site: só alerta (programa do dono atualizado)."""

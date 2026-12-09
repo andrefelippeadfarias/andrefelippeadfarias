@@ -219,6 +219,57 @@ class TestDau02UsoNormal(_Comum):
         self.assertEqual(self.qtd(self.exec_web(exe="/usr/bin/dash", comando=self.SENDMAIL), cfg=cfg), 1)
 
 
+class TestDau02LinhagemWeb(_Comum):
+    """Regressão R-04: a linhagem web vale mais que o auid de login."""
+    CONFIG = {**_Comum.CONFIG, "web": {"usuarios_web": ["www-data"], "comandos_aceitos": ["/usr/sbin/sendmail"]}}
+
+    def qtd(self, *fatos):
+        return len(dau.DETECTORES["DAU-02"](self.fotografia(*fatos), self.cfg, self.agora, Contexto()))
+
+    def fpm(self):
+        return self.proc(pid=300, exe="/usr/sbin/php-fpm8.3", ppid=1)
+
+    def test_php_fpm_iniciado_a_mao_nao_esconde_shell(self):
+        self.assertEqual(self.qtd(self.exec_web(exe="/usr/bin/dash", auid=1000, ppid=300, comando="sh -c id"),
+                                  self.fpm()), 1)
+
+    def test_wp_cli_por_sudo_vivo_nao_conta(self):
+        sudo = self.proc(pid=310, exe="/usr/bin/sudo", ppid=200)
+        self.assertEqual(self.qtd(self.exec_web(exe="/usr/bin/php8.3", auid=1000, ppid=310,
+                                                comando="php /usr/local/bin/wp plugin update --all"), sudo), 0)
+
+    def test_cron_vivo_nao_conta(self):
+        cron = self.proc(pid=320, exe="/usr/sbin/cron", ppid=1)
+        self.assertEqual(self.qtd(self.exec_web(exe="/usr/bin/dash", auid=33, ppid=320,
+                                                comando="sh -c php /var/www/wp-cron.php"), cron), 0)
+
+    def test_nc_na_unidade_do_fpm_conta_mesmo_com_ppid_1(self):
+        vivo = self.proc(pid=4300, exe="/usr/bin/nc", ppid=1, unidade="php8.3-fpm.service")
+        self.assertEqual(self.qtd(self.exec_web(exe="/usr/bin/nc", ppid=1, comando="nc -e sh x 1"), vivo), 1)
+
+    def test_servico_proprio_com_ppid_1_nao_conta(self):
+        vivo = self.proc(pid=4300, exe="/usr/bin/dash", ppid=1, unidade="app.service")
+        self.assertEqual(self.qtd(self.exec_web(exe="/usr/bin/dash", ppid=1, comando="sh -c exec gunicorn app"),
+                                  vivo), 0)
+
+    def test_sendmail_simples_filho_do_fpm_nao_conta(self):
+        self.assertEqual(self.qtd(self.exec_web(exe="/usr/bin/dash", ppid=300,
+                                                comando="sh -c /usr/sbin/sendmail -t -i"), self.fpm()), 0)
+
+    def test_sendmail_com_opcao_de_log_filho_do_fpm_conta(self):
+        self.assertEqual(self.qtd(self.exec_web(exe="/usr/bin/dash", ppid=300,
+                                                comando="sh -c /usr/sbin/sendmail -X/var/www/html/s.php"),
+                                  self.fpm()), 1)
+
+    def test_linhagem_sem_processos_coletados(self):
+        self.assertFalse(dau._linhagem_web(self.fotografia(vazios=("processo",)), {"pid": 1, "ppid": 300}))
+
+    def test_linhagem_com_laco_nao_trava(self):
+        a = self.proc(pid=10, exe="/usr/bin/bash", ppid=11)
+        b = self.proc(pid=11, exe="/usr/bin/bash", ppid=10)
+        self.assertFalse(dau._linhagem_web(self.fotografia(a, b), {"pid": 99, "ppid": 10}))
+
+
 class TestAceitos(Base):
     ACEITOS = ("/usr/sbin/sendmail",)
 
@@ -237,6 +288,62 @@ class TestAceitos(Base):
             self.assertFalse(aceitos.comando_aceito(c, self.ACEITOS), repr(c))
         self.assertFalse(aceitos.comando_aceito("sh -c /usr/sbin/sendmail", ()))
         self.assertFalse(aceitos.comando_aceito("sh -c /usr/xsbin/sendmail", ("/usr/.sbin/sendmail",)))
+
+    def test_sendmail_lista_fechada(self):
+        b = "sh -c /usr/sbin/sendmail"
+        for c in (b + " -t -i", b + " -t -i -fcontato@site.com.br", b + " -t -i -f contato@site.com.br", b + " -oi -t"):
+            self.assertTrue(aceitos.comando_aceito(c, self.ACEITOS), c)
+        for resto in (" -X/var/www/html/s.php", " -C/tmp/x", " -oQ/tmp", " -be", " -bh", " -d", " ../../x",
+                      " -t -f", " -f a@b -X/tmp/l"):
+            self.assertFalse(aceitos.comando_aceito(b + resto, self.ACEITOS), resto)
+
+    def test_outro_programa_recusa_subir_pasta(self):
+        self.assertTrue(aceitos.comando_aceito("sh -c /usr/bin/convert a.jpg b.png", ("/usr/bin/convert",)))
+        self.assertFalse(aceitos.comando_aceito("sh -c /usr/bin/convert ../../etc/x b.png", ("/usr/bin/convert",)))
+
+    def test_interpretador_opcoes_juntas_e_entrada_padrao(self):
+        sim = (("python3", "python3 -Ic import os"), ("perl", "perl -we x"), ("perl", "perl -ne x"),
+               ("python3", "python3 -"), ("python3", "python3"), ("php", "php -nr x"), ("ruby", "ruby -rsocket -e x"))
+        nao = (("python3", "python3 /usr/bin/gunicorn app:app"), ("php", "php /var/www/artisan queue:work"),
+               ("php", "php -dmemory_limit=512M artisan queue:work"), ("php", "php -c /etc/php/8.3/cli/php.ini artisan"),
+               ("python3", "python3 -u /srv/app/run.py"), ("python3", "python3 -m gunicorn app"),
+               ("python3", "python3 --version"), ("perl", "perl /usr/bin/munin-run x"))
+        for nome, cmd in sim:
+            self.assertTrue(aceitos.interpretador_suspeito(nome, cmd), cmd)
+        for nome, cmd in nao:
+            self.assertFalse(aceitos.interpretador_suspeito(nome, cmd), cmd)
+        up = ("/var/www/site/wp-content/uploads",)
+        cmd = "python3.11 /var/www/site/wp-content/uploads/s.py"
+        self.assertTrue(aceitos.interpretador_suspeito("python3.11", cmd, up))
+        self.assertFalse(aceitos.interpretador_suspeito("python3.11", cmd))
+
+    def test_php_opcoes_de_codigo_e_caminhos_especiais(self):
+        sim = (("php", "php -B x"), ("php", "php -R x"), ("php", "php -E x"), ("php", "php -F x"), ("php", "php -a"),
+               ("php", "php -nF x"), ("python3", "python3 /dev/stdin"), ("python3", "python3 /proc/self/fd/0"),
+               ("python3", "python3 /dev/fd/63"), ("perl", "perl /dev/stdin"))
+        # N-03: arquivo comum fora de pasta temporaria/upload e -m nao contam (cobertos por outros detectores).
+        nao = (("php", "php -f /var/www/site/index.php"), ("php", "php -e /var/www/site/a.php"),
+               ("python3", "python3 /var/www/html/x.py"), ("python3", "python3 -m gunicorn app"))
+        for nome, cmd in sim:
+            self.assertTrue(aceitos.interpretador_suspeito(nome, cmd), cmd)
+        for nome, cmd in nao:
+            self.assertFalse(aceitos.interpretador_suspeito(nome, cmd), cmd)
+
+    def test_sendmail_email_estrito(self):
+        b = "sh -c /usr/sbin/sendmail"
+        for c in (b + " -f -t@x", b + " -f a@..b", b + " -f a..b@x", b + " -t  -i"):
+            self.assertFalse(aceitos.comando_aceito(c, self.ACEITOS), c)
+        self.assertFalse(aceitos._args_sendmail(["-t", "", "-i"]))
+        self.assertFalse(aceitos._args_sendmail([""]))
+        self.assertTrue(aceitos.comando_aceito(b + " -t -i -f contato@site.com.br", self.ACEITOS))
+        # Espaco no fim: a linha passa por strip, entao vira a forma sem argumentos, que continua aceita.
+        self.assertTrue(aceitos.comando_aceito(b + " ", self.ACEITOS))
+
+    def test_servidor_web_e_unidade(self):
+        self.assertTrue(aceitos.servidor_web("php-fpm8.3"))
+        self.assertTrue(aceitos.unidade_web("php8.3-fpm.service"))
+        self.assertFalse(aceitos.unidade_web("app.service"))
+        self.assertFalse(aceitos.unidade_web(None))
 
     def test_interpretador_suspeito(self):
         sim = (("python3.12", "python3 -c import os"), ("php8.3", "php -r system(1);"), ("perl", "perl -e x"),

@@ -423,6 +423,18 @@
    "additionalProperties": false,
    "properties": {"max_min": {"type": "integer", "minimum": 1, "maximum": 60, "default": 60, "description": "Duração máxima de um /isolar, em minutos."}}
   },
+  "congelamento": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "prazo": {
+     "type": "string",
+     "enum": ["15min", "30min", "1h", "2h", "6h", "12h", "24h"],
+     "default": "1h",
+     "description": "Por quanto tempo um processo fica congelado antes de voltar a rodar sozinho."
+    }
+   }
+  },
   "dados": {
    "type": "object",
    "additionalProperties": false,

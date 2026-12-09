@@ -398,10 +398,6 @@ class TestSaidaDeEmergencia(BaseDia):
         self.g.encerrar()
         return len(self.nft.scripts)
 
-    # Falha hoje por causa de guardiao/politica.py (_regra_modo): em "parado" a política nega o
-    # soltar_tudo do dono ("modo_parado"). Quando a regra abrir exceção para o desfazer do dono,
-    # este teste passa a dar "unexpected success": aí é só tirar o expectedFailure.
-    @unittest.expectedFailure
     def test_soltar_tudo_e_retomar(self):
         scripts = self.preparar()
         self.atender("soltar_tudo")
@@ -423,6 +419,101 @@ class TestSaidaDeEmergencia(BaseDia):
         self.assertIn(IP_ATAQUE, "\n".join(self.nft.scripts[scripts:]))
         self.assertIn(("banidos4", IP_ATAQUE), self.nft.elementos)
         self.assertEqual(len(self.registros("reaplicado", "bloquear_ip")), 1)
+
+
+class TestCongelamentoPonta(BaseDia):
+    """Congelamento de ponta a ponta: binário apagado só alerta, crítico recongela, prazo do config."""
+
+    def processo_apagado(self, pid=6100, inicio=4100):
+        base = f"/proc/{pid}"
+        self.sim.arquivo(base + "/stat", dia._stat(pid, inicio, "S"))
+        self.sim.arquivo(base + "/status", "Uid:\t1000\t1000\t1000\t1000\nVmRSS:\t 42 kB\n")
+        self.sim.arquivo(base + "/cmdline", f"/srv/app/bin/servico\x00{self.CANARIO}\x00".encode())
+        self.sim.arquivo(base + "/comm", "servico\n")
+        self.sim.arquivo(base + "/cgroup", "0::/system.slice/app.service\n")
+        self.sim.link(base + "/exe", "/srv/app/bin/servico (deleted)")
+        self.sim.link(base + "/cwd", "/srv/app")
+        for fd in ("0", "1", "2"):
+            self.sim.link(f"{base}/fd/{fd}", "/dev/null")
+        self.sim.processo(pid, inicio)
+
+    def test_binario_apagado_de_usuario_comum_so_alerta(self):
+        self.CANARIO = "CANARIOapag01"
+        self.proteger()
+        self.guardiao()
+        self.ciclo()
+        antes = len(dia.mensagens_enviadas(self))
+        self.processo_apagado()
+        r = self.ciclo()
+        eventos = [x["depois"] for x in self.g.eventos.ultimos(50) if x["registro"] == "evento"]
+        self.assertEqual([(e["detector"], e["gravidade"]) for e in eventos], [("DPR-02", "media")])
+        self.assertIn(("alertar", "feito"), self.acoes(r))
+        self.assertNotIn("congelar_processo", [a for a, _r in self.acoes(r)])
+        self.assertEqual(self.registros("feito", "congelar_processo"), [])
+        self.assertEqual(self.sim.processos[6100].estado, "vivo")
+        self.assertGreater(len(dia.mensagens_enviadas(self)), antes)
+
+    def isca_lida(self, pid, exe, serie):
+        """Texto bruto do ausearch com uma leitura da isca pelo processo `pid` (série `serie`)."""
+        linhas = self.amostra("reais/auditd/ausearch-isca-bruto.txt").decode().split("\n")
+        antigo = "\n".join(l for l in linhas if ":557)" not in l)
+        evento = "\n".join(l for l in linhas if ":557)" in l)
+        evento = (evento.replace(":557)", f":{serie})").replace("pid=22456", f"pid={pid}")
+                  .replace('exe="/usr/bin/head"', f'exe="{exe}"').replace("1796779074.334", "1796779999.000"))
+        return antigo, antigo + "\n" + evento + "\n"
+
+    def programar_auditd(self, isca):
+        self.sim.programar("auditctl_estado", self.amostra("reais/auditd/auditctl-s.txt").decode())
+        self.sim.programar("auditctl_regras", self.amostra("reais/auditd/auditctl-l.txt").decode())
+        self.sim.programar("ausearch_isca", isca)
+        self.sim.programar("ausearch_sensivel", "", codigo=1)
+        self.sim.programar("ausearch_exec_web", "", codigo=1)
+
+    def test_critico_recongela_depois_do_prazo(self):
+        self.CANARIO = "CANARIOcrit01"
+        antigo, com_isca = self.isca_lida(5555, "/tmp/.x/sh", 900)
+        self.programar_auditd(antigo)
+        self.proteger()
+        self.guardiao()
+        self.ciclo()
+        dia.processo_suspeito(self, 5555, f"/tmp/.x/sh -c {self.CANARIO}", socket=False)
+        r = self.ciclo()
+        self.assertIn(("congelar_processo", "feito"), self.acoes(r))
+        self.assertEqual(self.sim.processos[5555].estado, "parado")
+        for _ in range(62):  # passa o prazo de 1 hora: o processo é solto
+            self.ciclo(60)
+        self.assertEqual(self.sim.processos[5555].estado, "vivo")
+        self.assertEqual(len(self.registros("desfeito", "congelar_processo")), 1)
+        self.programar_auditd(com_isca)  # agora o mesmo processo lê a isca: crítico
+        r = self.ciclo()
+        eventos = [x["depois"] for x in self.g.eventos.ultimos(50) if x["registro"] == "evento"]
+        self.assertIn(("DAU-01", "critica"), [(e["detector"], e["gravidade"]) for e in eventos])
+        self.assertIn(("congelar_processo", "feito"), self.acoes(r))
+        self.assertEqual(len(self.registros("feito", "congelar_processo")), 2)
+        self.assertEqual(self.sim.processos[5555].estado, "parado")
+
+
+class TestPrazoDoConfig(BaseDia):
+    """congelamento.prazo "15min": o congelamento sai com 15 minutos e é solto aos 16."""
+
+    CONFIG = {**BaseDia.CONFIG, "congelamento": {"prazo": "15min"}}
+
+    def test_prazo_de_15_minutos(self):
+        self.CANARIO = "CANARIOprz01"
+        self.proteger()
+        self.guardiao()
+        self.ciclo()
+        dia.processo_suspeito(self, 5555, f"/tmp/.x/sh -c {self.CANARIO}", socket=False)
+        r = self.ciclo()
+        self.assertIn(("congelar_processo", "feito"), self.acoes(r))
+        (feito,) = self.registros("feito", "congelar_processo")
+        self.assertEqual(feito["acao"]["parametros"]["duracao"], "15min")
+        for _ in range(14):
+            self.ciclo(60)
+        self.assertEqual(self.sim.processos[5555].estado, "parado")  # aos 14 minutos ainda não
+        self.ciclo(120)  # 16 minutos
+        self.assertEqual(self.sim.processos[5555].estado, "vivo")
+        self.assertEqual(len(self.registros("desfeito", "congelar_processo")), 1)
 
 
 class TestDiaSimuladoReinicio(BaseDia):

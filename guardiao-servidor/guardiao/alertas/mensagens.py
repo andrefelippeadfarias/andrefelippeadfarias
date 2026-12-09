@@ -200,23 +200,27 @@ def sem_bloqueio(acao) -> str:
                   "O ataque pode continuar. Confira o servidor e o firewall o quanto antes.")
 
 
-def descongelado_por_prazo(id_acao, pid, resultado) -> str:
+def descongelado_por_prazo(id_acao, pid, resultado, tentativa=1, desistiu=False) -> str:
     """Aviso de que o prazo do congelamento venceu e o guardião mandou o processo continuar."""
     numero = str(pid) if isinstance(pid, int) and not isinstance(pid, bool) and pid > 0 else "PID"
     ident = _fora(id_acao) if id_acao else "ID"
     if resultado == "desfeito":
         return cortar(
-            f"O processo {numero} voltou a rodar.\n"
-            "O prazo de 1 hora do congelamento venceu.\n"
-            "O guardião não vai congelá-lo de novo sozinho.\n"
-            f"Se for mesmo uma ameaça: /encerrar {ident} só vale enquanto ele está congelado. "
-            f"Olhe o alerta original e, se for o caso, rode: sudo kill {numero}")
+            f"O prazo do congelamento venceu. O processo {numero} voltou a rodar.\n"
+            "O guardião só volta a congelá-lo sozinho se aparecer prova mais forte (evento crítico).\n"
+            f"Se for mesmo uma ameaça, olhe o alerta original. Para encerrar: sudo kill {numero}\n"
+            f"Ação: {ident}")
     if resultado == "expirado":
-        return cortar(f"O prazo de 1 hora do congelamento do processo {numero} venceu.\n"
+        return cortar(f"O prazo do congelamento do processo {numero} venceu.\n"
                       "O processo já não existe. Não há nada a fazer.")
+    if desistiu:
+        seguinte = "O guardião desistiu depois de 5 tentativas. O processo pode continuar parado."
+    else:
+        seguinte = "O guardião vai tentar de novo daqui a pouco."
     return cortar(
-        f"O prazo de 1 hora do congelamento do processo {numero} venceu.\n"
+        f"O prazo do congelamento do processo {numero} venceu.\n"
         "Não foi possível descongelar o processo.\n"
+        f"{seguinte}\n"
         f"Se ele ainda existe e deve voltar a rodar, rode: sudo kill -CONT {numero}\n"
         f"Ação: {ident}")
 

@@ -153,6 +153,9 @@
   "isolamento": {
     "max_min": 60
   },
+  "congelamento": {
+    "prazo": "1h"
+  },
   "dados": {
     "pasta": "/var/lib/guardiao"
   },

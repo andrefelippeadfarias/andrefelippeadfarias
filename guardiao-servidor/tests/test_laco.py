@@ -726,6 +726,63 @@ class TestCongeladoPorPrazo(BaseLaco):
         self.assertIn("ja_liberado", json.dumps(negados[-1], ensure_ascii=False))
         self.assertGreater(sum(TITULO_DPR in t for t in self.enviadas()), alertas)
 
+    def test_prazo_vence_e_evento_volta_no_mesmo_ciclo(self):
+        """O conciliar roda antes da decisão: não recongela o processo que o prazo acabou de soltar."""
+        self.telegram_ok()
+        self.programar_processo()
+        self.g.ciclo()
+        self.assertEqual(self.p.estado, "parado")
+        alertas = sum(TITULO_DPR in t for t in self.enviadas())
+        id_congelar = self.registros("feito", "congelar_processo")[0]["acao"]["id"]
+        self.avancar(3700)
+        self.sincronizar()
+        self.programar_processo()  # no MESMO ciclo em que o prazo vence, o detector dispara de novo
+        r = self.g.ciclo()
+        self.assertEqual(self.p.estado, "vivo")
+        self.assertIn(("congelar_processo", "negado"), [x[1:] for x in r["acoes"]])
+        self.assertEqual(len(self.registros("feito", "congelar_processo")), 1)
+        negados = self.registros("negado", "congelar_processo")
+        self.assertIn("ja_liberado", json.dumps(negados[-1], ensure_ascii=False))
+        self.assertNotIn("congelar_processo", [i["acao"].get("tipo") for i in self.g.executor.ativas()])
+        from guardiao.alertas import mensagens
+        self.assertIn(mensagens.descongelado_por_prazo(id_congelar, 4242, "desfeito"), self.enviadas())
+        self.assertGreater(sum(TITULO_DPR in t for t in self.enviadas()), alertas)
+
+
+class TestAvisarSoltos(BaseLaco):
+    """Só avisa sucesso, a primeira falha e a desistência; passa tentativa e desistiu."""
+
+    def test_filtra_tentativas(self):
+        from guardiao.alertas import mensagens
+        avisos = []
+        self.g._avisar = lambda texto, urgente=False: avisos.append(texto)
+        self.g.executor.soltos_por_prazo = [
+            {"id": "a1", "pid": 11, "resultado": "desfeito", "tentativa": 3, "desistiu": False},
+            {"id": "a2", "pid": 12, "resultado": "expirado", "tentativa": 2, "desistiu": False},
+            {"id": "a3", "pid": 13, "resultado": "falhou", "tentativa": 1, "desistiu": False},
+            {"id": "a4", "pid": 14, "resultado": "falhou", "tentativa": 2, "desistiu": False},
+            {"id": "a5", "pid": 15, "resultado": "incerto", "tentativa": 4, "desistiu": False},
+            {"id": "a6", "pid": 16, "resultado": "falhou", "tentativa": 5, "desistiu": True},
+        ]
+        self.g._avisar_soltos()
+        self.assertEqual(avisos, [
+            mensagens.descongelado_por_prazo("a1", 11, "desfeito", 3, False),
+            mensagens.descongelado_por_prazo("a2", 12, "expirado", 2, False),
+            mensagens.descongelado_por_prazo("a3", 13, "falhou", 1, False),
+            mensagens.descongelado_por_prazo("a6", 16, "falhou", 5, True),
+        ])
+        self.assertIn("desistiu", avisos[-1])
+
+    def test_conciliar_com_defeito_nao_impede_eventos(self):
+        self.g._ciclo = {"_novos": [], "eventos": [], "falhas": {}, "acoes": []}
+        tratados = []
+        self.g.tratar = tratados.append
+        self.g._ciclo["_novos"] = [mock.Mock(id="e1", gravidade="alta")]
+        with mock.patch.object(self.g.executor, "conciliar", side_effect=RuntimeError):
+            self.g._passo_decisao()
+        self.assertEqual(len(tratados), 1)
+        self.assertEqual(self.g._ciclo["falhas"].get("decisao"), "RuntimeError")
+
 
 class TestEsperaTrava(BaseLaco):
     """TRA-02: o serviço espera a trava de um comando curto em vez de sair com 3 na hora."""

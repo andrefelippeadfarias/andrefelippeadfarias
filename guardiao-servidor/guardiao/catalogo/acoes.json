@@ -147,7 +147,7 @@
    },
    "parametros": {"duracao": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "duracao", "descricao": "nome de tempo.DURACOES"}},
    "reversivel": true,
-   "desfaz": "Volta a rodar sozinho quando o prazo vence (1 hora). Antes disso: /liberar ID ou `guardiao desfazer ID`. Para encerrar de vez: /encerrar ID.",
+   "desfaz": "Volta a rodar sozinho quando o prazo vence (1 hora, de fábrica; ajuste em congelamento.prazo). Antes disso: /liberar ID ou `guardiao desfazer ID`. Para encerrar de vez: /encerrar ID.",
    "prazo_padrao": "1h",
    "prazo_teto": "24h",
    "escalada": [],

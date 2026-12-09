@@ -223,3 +223,16 @@ class TestTabelaGuardiao(_Base):
         self.addCleanup(setattr, firewall, "MAX_ELEMENTOS", orig)
         self.sim.programar("nft_guardiao", self.txt(NFT + "list-table.json"))
         self.assertIn("tabela_guardiao", self.coletar(tipos=("tabela_guardiao",)).erros)
+
+    def test_tabela_ausente(self):
+        """Critério único da tabela ausente, usado pelo coletor e pelas ações de firewall."""
+        from guardiao.sistema import Saida
+        self.assertTrue(firewall.tabela_ausente(Saida(1, "", "No such file or directory")))
+        self.assertTrue(firewall.tabela_ausente(Saida(1, "  \n", "")))
+        self.assertTrue(firewall.tabela_ausente(Saida(-1, "", "", ausente=True)))
+        self.assertFalse(firewall.tabela_ausente(Saida(0, '{"nftables": []}', "", ok=True)))
+        self.assertFalse(firewall.tabela_ausente(Saida(-1, "", "", esgotou=True)))
+        self.assertFalse(firewall.tabela_ausente(Saida(1, "", "", esgotou=True)))
+        self.assertFalse(firewall.tabela_ausente(Saida(1, "", "", truncada=True)))
+        self.assertFalse(firewall.tabela_ausente(Saida(1, "algo", "")))
+        self.assertFalse(firewall.tabela_ausente(Saida(2, "", "")))

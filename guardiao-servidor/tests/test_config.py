@@ -208,6 +208,14 @@ class TestFaixas(Base):
         self.assertVale("ollama.uid", 998)
         self.assertRecusa("ollama.uid", 0)
 
+    def test_prazo_do_congelamento(self):
+        self.assertEqual(config.validar({}).congelamento.prazo, "1h")
+        for nome in ("15min", "30min", "1h", "2h", "6h", "12h", "24h"):
+            self.assertVale("congelamento.prazo", nome)
+        self.assertEqual(config.validar({"congelamento": {"prazo": "24h"}}).congelamento.prazo, "24h")
+        for ruim in ("7d", "48h", 60, "", "5min"):
+            self.assertRecusa("congelamento.prazo", ruim)
+
     def test_comandos_aceitos_do_web(self):
         self.assertEqual(list(config.validar({}).web.comandos_aceitos), ["/usr/sbin/sendmail"])
         self.assertVale("web.comandos_aceitos", [])

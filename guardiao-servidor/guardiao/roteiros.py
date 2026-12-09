@@ -5,7 +5,7 @@ respostas já recebidas, sobe a gravidade no máximo um degrau e nunca a desce.
 """
 from __future__ import annotations
 
-from guardiao import higiene, modelos
+from guardiao import higiene, modelos, tempo
 
 # Pergunta -> campos de Evento.hostil que ela julga, na ordem de preferência.
 _DADO_DA_PERGUNTA = {"P-01": ("cmdline", "comando"), "P-03": ("amostra",)}
@@ -107,6 +107,12 @@ def _parametros(tipo: str, detector_id: str, gravidade_final: str, cfg, anterior
             if bloqueio.get(chave):
                 degraus[i] = bloqueio[chave]
         return {"duracao": degraus[min(max(int(anteriores), 0), 2)]}
+    if tipo == "congelar_processo":
+        prazo = _secao(cfg, "congelamento").get("prazo")
+        teto = catalogada.get("prazo_teto")
+        if tempo.duracao_valida(prazo) and tempo.duracao_valida(teto) \
+                and tempo.segundos(prazo) <= tempo.segundos(teto):
+            return {"duracao": prazo}
     return {"duracao": catalogada["prazo_padrao"]}
 
 

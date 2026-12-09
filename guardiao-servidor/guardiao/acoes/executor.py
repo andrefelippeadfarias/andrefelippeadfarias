@@ -17,6 +17,8 @@ LIDOS_DO_DIARIO = 20000
 LIBERADOS_DIAS = 30  # com 5000, sob ataque, os bloqueios de 7 dias sumiam em dois dias
 FALHAS_PARA_DISJUNTOR = 2
 HORA_S = 3600
+TENTATIVAS_DE_SOLTAR = 5  # SIGCONT que falha no prazo vencido: tenta de novo até 5 vezes
+FALHAS_AO_SOLTAR = ("falhou", "incerto", "divergente")
 
 
 def registrar_alerta(amb, acao) -> str:
@@ -146,13 +148,16 @@ class Executor:
         """Grava 'expirado' para o que venceu e ainda consta como feito (o kernel já tirou).
 
         Congelamento vencido é diferente: o kernel não solta sozinho. Manda o processo continuar
-        (desfazer, em qualquer modo) e anota em `soltos_por_prazo`.
+        (desfazer, em qualquer modo) e anota em `soltos_por_prazo`. Se o SIGCONT falhou antes
+        (último registro falhou/incerto/divergente depois de um ATIVO), tenta de novo a cada
+        conciliar, até TENTATIVAS_DE_SOLTAR vezes. Tudo contado do diário.
         """
         self.soltos_por_prazo = []
         agora = self.amb.relogio()
         ultimo: dict = {}
         acoes: dict = {}
         primeiro: dict = {}
+        falhas: dict = {}  # registros seguidos não ATIVOS desde o último ATIVO
         for reg in self._registros():
             acao = reg.get("acao")
             if reg.get("registro") not in vig.RESULTADOS or not isinstance(acao, dict) \
@@ -162,23 +167,32 @@ class Executor:
             ultimo[ident], acoes[ident] = reg["registro"], acao
             if reg["registro"] in vig.ATIVOS:
                 primeiro.setdefault(ident, tempo.ler(reg.get("ts")))
+                falhas[ident] = 0
+            elif ident in falhas:
+                falhas[ident] += 1
         vencidas = []
         for ident, registro in ultimo.items():
-            if registro not in vig.ATIVOS or primeiro.get(ident) is None:
+            if primeiro.get(ident) is None:
                 continue
+            repetir = registro in FALHAS_AO_SOLTAR and acoes[ident].get("tipo") == "congelar_processo" \
+                and ident in falhas
+            if registro not in vig.ATIVOS and not repetir:
+                continue
+            if repetir and falhas[ident] >= TENTATIVAS_DE_SOLTAR:
+                continue  # já desistiu antes
             try:
                 prazo = vig.prazo_s(acoes[ident])
             except ValueError:
                 continue
             if prazo is not None and tempo.restante(primeiro[ident], prazo, agora) <= 0:
                 if acoes[ident].get("tipo") == "congelar_processo":
-                    self._soltar_congelado(acoes[ident])
+                    self._soltar_congelado(acoes[ident], falhas[ident] + 1 if repetir else 1)
                 else:
                     self.amb.diario.registrar("expirado", acao=acoes[ident], motivo="prazo vencido")
                 vencidas.append(ident)
         return vencidas
 
-    def _soltar_congelado(self, dados: dict) -> None:
+    def _soltar_congelado(self, dados: dict, tentativa: int = 1) -> None:
         """SIGCONT no congelamento vencido; se o processo já não existe, só grava 'expirado'."""
         alvo = dados.get("alvo") if isinstance(dados.get("alvo"), dict) else {}
         pid = alvo.get("pid")
@@ -197,7 +211,9 @@ class Executor:
             if resultado not in vig.RESULTADOS or resultado in vig.ATIVOS:
                 # 'faria' ou algo inesperado: não deixa a ação vigente para sempre
                 self.amb.diario.registrar("expirado", acao=dados, motivo="prazo vencido")
-        self.soltos_por_prazo.append({"id": dados.get("id"), "pid": pid, "resultado": resultado})
+        desistiu = resultado in FALHAS_AO_SOLTAR and tentativa >= TENTATIVAS_DE_SOLTAR
+        self.soltos_por_prazo.append({"id": dados.get("id"), "pid": pid, "resultado": resultado,
+                                      "tentativa": tentativa, "desistiu": desistiu})
 
     def reaplicar(self, evento_id: str) -> str:
         """Recria a tabela com o tempo restante e marca cada ação de rede vigente como 'reaplicado'."""

@@ -29,20 +29,52 @@ def _nome(dados: dict) -> str:
     return (dados.get("comm") or "").lower()
 
 
-def _ferramenta(dados: dict) -> bool:
+_NIVEIS_ACIMA = 8
+
+
+def _ferramenta(dados: dict, pastas_upload=()) -> bool:
     nome = _nome(dados)
     return (nome in SHELLS or nome in FERRAMENTAS_DE_REDE
-            or aceitos.interpretador_suspeito(nome, dados.get("comando")))
+            or aceitos.interpretador_suspeito(nome, dados.get("comando"), pastas_upload))
 
 
-def _uso_normal(dados: dict, comandos_aceitos) -> bool:
-    """Sessão de login ou cron (auid com dono), serviço do systemd (ppid 1) ou programa aceito por `sh -c`."""
+def _linhagem_web(foto, dados: dict) -> bool:
+    """O próprio processo roda na unidade do servidor web, ou um ancestral vivo é o servidor web."""
+    if not foto.coletado("processo"):
+        return False
+    por_pid = {}
+    for p in sorted(foto.de("processo"), key=lambda x: x.chave):
+        por_pid.setdefault(p.dados["pid"], p)
+    pid = dados.get("pid")
+    proprio = por_pid.get(pid) if pid is not None else None
+    if proprio is not None and aceitos.unidade_web(proprio.dados.get("unidade")):
+        return True
+    vistos = {pid}
+    ppid = dados.get("ppid")
+    for _ in range(_NIVEIS_ACIMA):
+        pai = por_pid.get(ppid) if ppid is not None else None
+        if pai is None or pai.dados["pid"] in vistos:
+            return False
+        if aceitos.servidor_web(_nome(pai.dados)):
+            return True
+        vistos.add(pai.dados["pid"])
+        ppid = pai.dados.get("ppid")
+    return False
+
+
+def _uso_normal(dados: dict, comandos_aceitos, linhagem_web: bool) -> bool:
+    """Programa aceito por `sh -c`; fora da linhagem web, sessão de login ou cron (auid com dono) ou serviço (ppid 1).
+
+    A linhagem web vale mais que o auid: servidor web iniciado à mão herda o auid do administrador.
+    """
+    if _nome(dados) in SHELLS and aceitos.comando_aceito(dados.get("comando"), comandos_aceitos):
+        return True
+    if linhagem_web:
+        return False
     auid = dados.get("auid")
     if isinstance(auid, int) and not isinstance(auid, bool) and auid != _SEM_DONO:
         return True
-    if dados.get("ppid") == 1:
-        return True
-    return _nome(dados) in SHELLS and aceitos.comando_aceito(dados.get("comando"), comandos_aceitos)
+    return dados.get("ppid") == 1
 
 
 def _processo_vivo(foto, dados: dict):
@@ -148,14 +180,15 @@ def detectar_dau_02(foto, cfg, agora, ctx) -> list:
         return []
     usuarios_web = set(cfg["web"]["usuarios_web"])
     comandos_aceitos = tuple(cfg["web"].get("comandos_aceitos", ()))
+    pastas_upload = tuple(cfg["web"].get("pastas_upload", ()))
     grupos: dict = {}
     for f in foto.de("audit_exec_web"):
         d = f.dados
         if d.get("usuario") and d["usuario"] not in usuarios_web:
             continue
-        if _uso_normal(d, comandos_aceitos):
+        if _uso_normal(d, comandos_aceitos, _linhagem_web(foto, d)):
             continue
-        if not _ferramenta(d):
+        if not _ferramenta(d, pastas_upload):
             continue
         vivo = _processo_vivo(foto, d)
         resumo = {**_resumo_auditd(d), "sinais": _sinais(d, vivo, True), "vivo": vivo is not None}

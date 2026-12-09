@@ -1,6 +1,6 @@
 """Coletor de persistência agendada: `agendamento`, `unidade_systemd` e `arquivo_inicializacao`.
 
-Cron (sistema, cron.d, pastas periódicas, anacron, crontab de cada usuário com shell), at,
+Cron (sistema, cron.d, pastas periódicas, anacron, crontab de cada usuário, inclusive sem shell), at,
 unidades do systemd escritas pelo administrador (/etc e /run) mais os temporizadores ativos
 de outras pastas, e os arquivos que rodam no login ou na partida. A linha de comando do cron
 e o ExecStart são texto de terceiros: só vão no campo hostil. Link nunca é seguido.
@@ -123,6 +123,34 @@ def _contas_com_shell(leitor) -> list:
     return [c for c in contas if c["shell"] not in _SHELLS_SEM_LOGIN and c["home"].startswith("/")]
 
 
+_SPOOL_CRON = "/var/spool/cron/crontabs"
+MAX_DONOS = 200
+
+
+def _spool_cron(leitor):
+    """Nomes válidos no spool do cron, ou None se a pasta não existe ou não pôde ser lida."""
+    try:
+        if leitor.estado(_SPOOL_CRON).tipo != "pasta":
+            return None
+        return {n for n in leitor.listar(_SPOOL_CRON, MAX_LISTA) if _USUARIO.fullmatch(n)}
+    except (OSError, ValueError, sistema.CaminhoRecusado):
+        return None
+
+
+def _donos_de_crontab(leitor, cfg) -> list:
+    """Contas cujo crontab é consultado, inclusive as de shell sem login (www-data roda cron igual)."""
+    spool = _spool_cron(leitor)
+    # A pasta do spool é a verdade sobre quem tem crontab: se foi lida, só esses nomes viram
+    # "crontab -l -u"; a união com passwd e usuarios_web só vale quando a pasta não pôde ser lida.
+    if spool is not None:
+        nomes = spool
+    else:
+        nomes = {c["nome"] for c in _analisar_passwd(leitor.ler_texto("/etc/passwd", MAX_ARQUIVO))}
+        web = ((cfg or {}).get("web") or {}).get("usuarios_web") or ()
+        nomes.update(n for n in web if isinstance(n, str))
+    return sorted(n for n in nomes if _USUARIO.fullmatch(n))[:MAX_DONOS]
+
+
 def _instante(est) -> str:
     return tempo.iso(tempo.de_epoch(est.mtime))
 
@@ -169,7 +197,7 @@ def _ler_opcional(leitor, caminho: str):
         return None
 
 
-def _agendamentos(c: Coleta, leitor) -> None:
+def _agendamentos(c: Coleta, leitor, cfg=None) -> None:
     vistos: set = set()
     texto = _ler_opcional(leitor, "/etc/crontab")
     if texto is not None:
@@ -198,10 +226,8 @@ def _agendamentos(c: Coleta, leitor) -> None:
     if texto is not None:
         for e in _analisar_anacrontab(texto):
             _novo_agendamento(c, vistos, "anacron", "/etc/anacrontab", "root", e["horario"], e["comando"], extra=e["id"])
-    for conta in _contas_com_shell(leitor):
-        if not _USUARIO.fullmatch(conta["nome"]):
-            continue
-        s = leitor.rodar("crontab_usuario", usuario=conta["nome"])
+    for nome in _donos_de_crontab(leitor, cfg):
+        s = leitor.rodar("crontab_usuario", usuario=nome)
         if s.ausente:
             break  # sem cron instalado não há crontab de usuário
         if motivo(s):
@@ -209,7 +235,7 @@ def _agendamentos(c: Coleta, leitor) -> None:
         if s.codigo != 0:
             continue  # "no crontab for ..."
         for e in _analisar_crontab(s.saida, False):
-            _novo_agendamento(c, vistos, "crontab_usuario", None, conta["nome"], e["horario"], e["comando"])
+            _novo_agendamento(c, vistos, "crontab_usuario", None, nome, e["horario"], e["comando"])
     s = leitor.rodar("atq")
     if not s.ausente:
         if motivo(s):
@@ -336,7 +362,7 @@ def coletar(leitor, cfg, agora, tipos=None, memoria=None, rede=None) -> Coleta:
     c = Coleta(TIPOS, tipos, agora)
     if c.quer("agendamento"):
         try:
-            _agendamentos(c, leitor)
+            _agendamentos(c, leitor, cfg)
         except _ERROS as e:
             c.erro("agendamento", _motivo_seguro(e, "falha ao ler os agendamentos"))
     if c.quer("unidade_systemd"):

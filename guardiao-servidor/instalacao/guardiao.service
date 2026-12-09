@@ -14,6 +14,8 @@ StartLimitBurst=5
 Type=notify
 NotifyAccess=main
 WatchdogSec=180
+# a partida pode esperar ate 60 s um comando do dono terminar
+TimeoutStartSec=3min
 Restart=always
 RestartSec=5
 ExecStart=/usr/bin/python3 -E -s -B -m guardiao --config /etc/guardiao/config.json vigiar

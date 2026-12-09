@@ -208,6 +208,18 @@ class TestRoteiros(Base):
         cfg = self.montar_config({"web": {"bloqueio_automatico": True}})
         self.assertEqual(self.tipos(self.decidir(ev, cfg=cfg)), ["bloquear_ip", "alertar"])
 
+    def test_congelar_usa_o_prazo_da_config(self):
+        ev = self.evento("DPR-01")
+        congelar = lambda dec: next(a for a in dec.acoes if a.tipo == "congelar_processo")  # noqa: E731
+        cfg = self.montar_config({"congelamento": {"prazo": "6h"}})
+        self.assertEqual(congelar(self.decidir(ev, cfg=cfg)).parametros["duracao"], "6h")
+        self.assertEqual(congelar(self.decidir(ev)).parametros["duracao"], "1h")
+        # sem a seção, ou com valor fora da lista ou acima do teto do catálogo: prazo padrão
+        for bruto in ({}, {"congelamento": {}}, {"congelamento": {"prazo": "7d"}},
+                      {"congelamento": {"prazo": "48h"}}):
+            with self.subTest(bruto=bruto):
+                self.assertEqual(congelar(roteiros.decidir(ev, bruto, self.agora)).parametros["duracao"], "1h")
+
     def test_fechar_porta_usa_prazo_padrao(self):
         dec = self.decidir(self.evento("DPO-01"))
         self.assertEqual(dict(dec.acoes[0].parametros), {"duracao": "24h"})

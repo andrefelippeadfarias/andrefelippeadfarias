@@ -367,6 +367,15 @@ class Guardiao:
     # 5. decisão e ação
     def _passo_decisao(self) -> None:
         eventos = sorted(self._ciclo["_novos"], key=lambda e: -modelos.indice(e.gravidade))
+        if eventos:
+            # Solta antes o que venceu: o mesmo evento pode voltar no ciclo em que o prazo vence.
+            try:
+                self.executor.conciliar()
+                self._avisar_soltos()
+            except ErroDiario:
+                raise
+            except Exception as e:  # noqa: BLE001 - os eventos são tratados mesmo assim
+                self._ciclo["falhas"]["decisao"] = type(e).__name__
         for evento in eventos:
             self._ciclo["eventos"].append(evento.id)
             try:
@@ -500,7 +509,15 @@ class Guardiao:
 
     def _avisar_soltos(self) -> None:
         for item in list(getattr(self.executor, "soltos_por_prazo", None) or ()):
-            self._avisar(mensagens.descongelado_por_prazo(item.get("id"), item.get("pid"), item.get("resultado")))
+            if not isinstance(item, dict):
+                continue
+            tentativa = item.get("tentativa", 1)
+            desistiu = bool(item.get("desistiu"))
+            resultado = item.get("resultado")
+            # Tentativas 2 a 4 que falham não geram mensagem: o dono já sabe da primeira.
+            if resultado in ("desfeito", "expirado") or tentativa == 1 or desistiu:
+                self._avisar(mensagens.descongelado_por_prazo(item.get("id"), item.get("pid"), resultado,
+                                                              tentativa, desistiu))
 
     def _resumo_diario(self) -> None:
         agora = self._ciclo["_agora"]

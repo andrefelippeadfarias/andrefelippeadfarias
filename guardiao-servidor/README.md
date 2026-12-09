@@ -30,7 +30,7 @@ Uma IA pequena, que roda no próprio servidor (Ollama), só dá segunda opinião
 - **Ele não vê tudo.** Coisas muito rápidas e a leitura de dados por quem já entrou podem passar.
 - **A IA pequena erra.** Por isso ela nunca decide sozinha e nunca "perdoa" o que uma regra condenou.
 - **Vai haver bloqueio errado de vez em quando:** um IP legítimo por até 1 hora, um arquivo na quarentena (uma pasta separada e segura), um programa encerrado. Quase tudo se desfaz com um comando. Programa encerrado não volta.
-- **Programa suspeito volta a rodar depois de 1 hora** se não foi confirmado como ameaça. O congelamento tem prazo; o guardião avisa e continua alertando.
+- **Programa suspeito volta a rodar depois de 1 hora** se não foi confirmado como ameaça. O congelamento tem prazo, ajustável no config (`congelamento.prazo`, de 15 minutos a 24 horas). O guardião avisa e continua alertando. Só congela o mesmo programa de novo se aparecer prova mais forte. Com o guardião desligado, ninguém descongela.
 - **Se o servidor já estava invadido na instalação**, ele pode aprender o invasor como "normal".
 - **Servidor desligado não avisa.** Se o resumo diário não chegar, desconfie.
 - **Não substitui** backup fora do servidor, atualização do sistema, chave SSH forte, o firewall do painel do provedor nem CDN. Não segura ataque de enxurrada de tráfego (DDoS).

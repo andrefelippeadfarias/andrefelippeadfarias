@@ -206,6 +206,22 @@ class TestDPR(Base):
                          cmdline="bash -i")
         self.assertEqual(self.pids("DPR-06", apache, sh, bash), [332])
 
+    def test_dpr06_sendmail_com_opcao_de_log_conta(self):
+        sh = self.proc(301, ppid=300, exe="/usr/bin/dash", comm="sh", uid=33, usuario="www-data",
+                       cmdline="sh -c /usr/sbin/sendmail -X/var/www/html/s.php")
+        self.assertEqual(self.pids("DPR-06", self.php_fpm(), sh), [301])
+
+    def test_dpr06_python_em_pasta_de_upload_conta(self):
+        self.cfg = {**self.cfg, "web": {**self.cfg["web"], "pastas_upload": ["/var/www/site/wp-content/uploads"]}}
+        py = self.proc(302, ppid=300, exe="/usr/bin/python3.11", comm="python3", uid=33, usuario="www-data",
+                       cmdline="python3.11 /var/www/site/wp-content/uploads/s.py")
+        self.assertEqual(self.pids("DPR-06", self.php_fpm(), py), [302])
+
+    def test_dpr06_perl_com_opcoes_juntas_conta(self):
+        pl = self.proc(303, ppid=300, exe="/usr/bin/perl", comm="perl", uid=33, usuario="www-data",
+                       cmdline="perl -we system")
+        self.assertEqual(self.pids("DPR-06", self.php_fpm(), pl), [303])
+
     def test_dpr06_gunicorn_do_site_nao_conta(self):
         py = self.proc(340, ppid=1, exe="/usr/bin/python3.12", comm="python3", uid=33, usuario="www-data",
                        cmdline="python3 /usr/bin/gunicorn app:app", unidade="app.service")

@@ -889,6 +889,26 @@ class TestConfigQuebrado(BaseCli):
         self.assertNotIn(("banidos4", "81.2.69.160"), self.nft.elementos)
         self.assertTrue(any((r.get("acao") or {}).get("tipo") == "soltar_tudo" for r in self.diario()))
 
+    def test_pasta_de_dados_do_config_quebrado(self):
+        self.ruim.write_text('{"modo_inicial": "furioso", "dados": {"pasta": "/srv/guardiao-dados"}}')
+        codigo, texto, real = self.principal("soltar-tudo")
+        self.assertEqual(codigo, 0)
+        self.assertEqual(real.call_args.args[0]["dados"]["pasta"], "/srv/guardiao-dados")
+        self.assertIn("Pasta de dados usada: /srv/guardiao-dados", texto)
+
+    def test_config_que_nem_e_json_usa_a_pasta_de_fabrica(self):
+        self.ruim.write_text("isto não é json {")
+        codigo, texto, real = self.principal("soltar-tudo")
+        self.assertEqual(codigo, 0)
+        self.assertEqual(real.call_args.args[0], config.padrao())
+        self.assertIn("Pasta de dados usada: /var/lib/guardiao", texto)
+
+    def test_pasta_insegura_usa_a_de_fabrica(self):
+        for pasta in ("relativa/dados", "/srv/../etc", 7):
+            self.ruim.write_text(json.dumps({"modo_inicial": "furioso", "dados": {"pasta": pasta}}))
+            codigo, texto, real = self.principal("soltar-tudo")
+            self.assertEqual(real.call_args.args[0]["dados"]["pasta"], "/var/lib/guardiao")
+
     def test_sem_ambiente_de_fabrica(self):
         saida = io.StringIO()
         with mock.patch.object(cli.princ, "ambiente_real", side_effect=PermissionError):

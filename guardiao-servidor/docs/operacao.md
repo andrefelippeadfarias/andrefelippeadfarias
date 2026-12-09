@@ -116,6 +116,10 @@ sudo find / -xdev -perm -4000 -newer /etc/hostname 2>/dev/null
 
 **O que ele já fez:** congelou o programa (ele fica parado, sem morrer, por até 1 hora). Se ficou crítico, encerrou, guardou o arquivo na quarentena e bloqueou a conexão de saída. Nunca mexe em programa do root.
 
+**Sobre o congelamento:** de fábrica dura 1 hora. Você muda o prazo no config, em `congelamento.prazo`. Valores aceitos: `"15min"`, `"30min"`, `"1h"`, `"2h"`, `"6h"`, `"12h"` ou `"24h"`. Vencido o prazo, o programa volta a rodar sozinho e o guardião avisa no Telegram. Depois de solto (por você ou pelo prazo), o guardião só congela o mesmo programa de novo se aparecer prova mais forte, como a leitura de um arquivo-isca. Enquanto isso, ele continua alertando. Se não conseguir descongelar, ele tenta de novo até 5 vezes e avisa com o comando `sudo kill -CONT PID`. Com o guardião desligado, ninguém descongela.
+
+**Quero mais segurança ou menos parada?** Prazo curto: o site volta mais rápido de um engano, mas um programa suspeito também volta mais cedo. Prazo de 24 horas: o contrário. Mudou o config, siga "Mudei o config, e agora?".
+
 **Confira:**
 
 ```
@@ -275,7 +279,13 @@ Se for um programa que o seu site usa de verdade (por exemplo `/usr/bin/convert`
 
 Nunca acrescente `sh`, `bash`, `curl`, `wget`, `python`, `perl`, `php` ou `nc`. São o que um invasor usa.
 
+Para o envio de e-mail (`/usr/sbin/sendmail`) só as opções normais do PHP são aceitas: `-t`, `-i`, `-oi` e `-f` com o remetente. Qualquer outra opção continua gerando alerta.
+
+Um programa que você acrescentar à lista roda com qualquer argumento simples sem alarme. Então acrescente só o que o seu site usa de verdade. Nunca acrescente programa que executa outros programas.
+
 O que você roda numa sessão de login (por exemplo `sudo -u www-data wp ...`) e as tarefas do cron não disparam esse alerta.
+
+Limite honesto: uma tarefa agendada (cron) da conta do site também não dispara esse alerta. Quem denuncia agendamento novo é o alerta DPE (coisas que rodam sozinhas).
 
 ### O guardião caiu
 
@@ -300,7 +310,7 @@ Para desfazer:
 |---|---|
 | Bloquear IP | `sudo guardiao desbloquear IP` ou `/desbloquear IP`. Vence sozinho. |
 | Fechar porta, bloquear saída | `sudo guardiao desfazer ID`. Vence sozinho. |
-| Congelar processo | `/liberar ID` ou `sudo guardiao desfazer ID`. Vence sozinho em 1 hora: o programa volta a rodar, o guardião avisa e não o congela de novo sozinho (continua alertando). Com o guardião desligado ninguém descongela: use `sudo guardiao desfazer ID` ou `sudo kill -CONT PID`. |
+| Congelar processo | `/liberar ID` ou `sudo guardiao desfazer ID`. Vence sozinho no prazo (1 hora de fábrica, `congelamento.prazo` no config): o programa volta a rodar e o guardião avisa. Só congela o mesmo programa de novo se aparecer prova mais forte (continua alertando). Com o guardião desligado ninguém descongela: use `sudo guardiao desfazer ID` ou `sudo kill -CONT PID`. |
 | Quarentena de arquivo | `sudo guardiao desfazer ID` (volta idêntico) |
 | Isolar servidor | `/soltar_tudo`. Vence sozinho. |
 | Encerrar processo ou sessão | Não volta. O arquivo do programa fica guardado. |

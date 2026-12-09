@@ -2422,6 +2422,13 @@
    "em": "2026-12-09T13:55:15Z",
    "resultado": "ok",
    "registrado_em": "2026-12-09T13:55:15Z"
+  },
+  {
+   "quarto": "VK2",
+   "em": "2026-12-09T16:56:56Z",
+   "resultado": "falha",
+   "erro": "400: We're temporarily unable to fetch data from Beds24 due to rate limits on their side",
+   "registrado_em": "2026-12-09T16:56:56Z"
   }
  ]
 }

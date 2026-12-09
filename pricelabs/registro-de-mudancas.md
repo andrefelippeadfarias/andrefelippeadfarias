@@ -7988,6 +7988,24 @@ Pergunta ao dono no relatório.
 
 **Beds24:** a auditoria de D0 a D60 achou 38 correções, 18 delas urgentes entre 09 e 23/12. Entre elas estão o sábado 12/12 de Double e Q2 sem o fechamento de entrada e saída e a estadia máxima 3 dos pacotes de Natal. Nada aplicado: falta a credencial de escrita. As demais correções da auditoria de PriceLabs eram do recálculo de antes das gravações da manhã e já estão gravadas.
 
+## 09/12/2026 13:53 BRT — rotina leve: overbooking da King Spa 2 hoje; recálculo recusado (Beds24 no limite), sem gravação
+
+**Leitura (Beds24 desde 10:48 BRT):**
+- 4 novas: Panorâmica I 28-30/12 (Booking), King Spa 2 11/12 (Booking), King Spa 7 08-10/01 (Booking) e uma consulta do Airbnb na Moinhos para 11-14/12. A consulta não ocupa unidade: o Recanto segue com 12 de 16 vendidas em 11-12/12.
+- 1 cancelada: Moinhos 13/12.
+- 8 alteradas, quase todas reservas do Airbnb de 08/12 mudando de status.
+- Vigia: só "reserva sem valor" (limite conhecido da leitura). Nenhuma reserva abaixo do planejado.
+
+**Overbooking:**
+- **King Spa 2 em 09/12 (hoje, D0):** disponibilidade -1, com 3 reservas para 2 unidades: Booking 5357513432 e 6720112049 (07→10/12) e Airbnb HM2PRNYWQ2 (Beds24 97111775, 08→10/12, unidade 3, alterada hoje às 13:20 BRT). O 10/12 está em 0.
+- **King Spa 7 em 12/12:** segue em -1, com 8 reservas. A Booking 6110403671 (Beds24 95127119, 11→15/12) está sem unidade atribuída.
+
+**Recálculo:** o da King Spa 2 voltou com 400 ("temporarily unable to fetch data from Beds24 due to rate limits"), e ficou registrado na cota como falha. Pela trava, nenhuma outra tentativa nesta rodada. King Spa 2 em 11/12, King Spa 7 em 08-09/01 e Panorâmica I em 28-29/12: não conferido (limite de recálculo). O passo da escada dessas vendas fica para a rotina das 16:53, quando houver vaga (King Spa 2 e 7 a partir das 17:36 BRT, Panorâmica I a partir das 15:45 BRT). Nada gravado no PriceLabs.
+
+**Réveillon (venda da Panorâmica I até 30/12):** `reveillon_250k.py` sem item de preço (escada parada pela linha de alarme). As órfãs repetem as exceções 1 da King Spa 7 e da Balcony (saída em 31/12), que dependem do Beds24 com escrita.
+
+**Beds24 (D0 a D60):** a auditoria achou 39 correções, 19 delas urgentes. É uma a mais que às 10:53: no sábado 12/12, a King Spa 7 e a King Spa 2 passaram de "sem entrada" para entrada aberta e estadia 1. Isso foi mudado no Beds24 depois das 10:53, provavelmente na recepção, ao mexer nas reservas. As duas estão sem vaga nessa noite. Nada aplicado: falta a credencial de escrita.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

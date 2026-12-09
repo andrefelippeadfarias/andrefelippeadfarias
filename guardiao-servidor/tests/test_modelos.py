@@ -454,6 +454,39 @@ class TestResposta(unittest.TestCase):
             m.para_diario({"a": 1})
 
 
+class TestMontarAlvo(unittest.TestCase):
+    """Regressão do achado C1 (fundação): o alvo de toda ação sai do evento pela regra `alvos` do catálogo."""
+
+    PROC = {"tipo": "processo", "pid": 42, "inicio": 900, "boot_id": "b1"}
+
+    def test_processo_quarentena_e_saida_vem_do_resumo(self):
+        ev = m.novo_evento("DPR-01", AGORA, "alta", self.PROC,
+                           resumo={"exe": "/tmp/x", "ip_remoto": "203.0.113.9"})
+        self.assertEqual(m.montar_alvo(ev, "quarentena_arquivo"), {"caminho": "/tmp/x"})
+        self.assertEqual(m.montar_alvo(ev, "bloquear_saida"), {"ip": "203.0.113.9"})
+        alvo = m.montar_alvo(ev, "encerrar_processo")
+        self.assertEqual(alvo, {"pid": 42, "inicio": 900, "boot_id": "b1"})
+        m.nova_acao("encerrar_processo", alvo, None, ev.id, "regra", AGORA)
+        self.assertEqual(m.montar_alvo(ev, "alertar"), {})
+
+    def test_sessao_em_conta_de_servico(self):
+        ev = m.novo_evento("DAC-07", AGORA, "alta", {"tipo": "usuario", "nome": "www-data"},
+                           resumo={"sessao": "12", "usuario": "www-data", "ip_origem": "203.0.113.7"})
+        alvo = m.montar_alvo(ev, "encerrar_sessao")
+        self.assertEqual(alvo, {"sessao": "12", "usuario": "www-data"})
+        m.nova_acao("encerrar_sessao", alvo, None, ev.id, "regra", AGORA)
+        self.assertEqual(m.montar_alvo(ev, "bloquear_ip"), {"ip": "203.0.113.7"})
+
+    def test_recusa_campo_ausente_e_acao_nao_pedida(self):
+        ev = m.novo_evento("DPR-01", AGORA, "alta", self.PROC)
+        with self.assertRaises(ContratoInvalido):
+            m.montar_alvo(ev, "quarentena_arquivo")
+        with self.assertRaises(ContratoInvalido):
+            m.montar_alvo(ev, "bloquear_ip")
+        with self.assertRaises(ContratoInvalido):
+            m.montar_alvo({"detector": "DPR-01"}, "alertar")
+
+
 class TestCatalogos(unittest.TestCase):
     def test_carrega_com_cache_e_somente_leitura(self):
         fatos = m.catalogo("fatos")

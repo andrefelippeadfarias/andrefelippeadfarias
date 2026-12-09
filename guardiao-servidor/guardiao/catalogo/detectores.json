@@ -11,6 +11,7 @@
   "pergunta": "pergunta fechada que pode agravar o evento; nulo: o cérebro não participa",
   "config": "chaves do config que a regra usa",
   "acoes": "tipos de ação que a resposta padrão pode pedir (a política ainda decide cada uma)",
+  "alvos": "como montar o alvo de cada ação que tem alvo: {acao: {campo_do_alvo: \"entidade.<campo>\" (entidade principal do detector) ou \"resumo.<campo>\" (Evento.resumo)}}; modelos.montar_alvo aplica",
   "resposta": "resposta padrão, em palavras"
  },
  "grupos": {
@@ -43,6 +44,7 @@
    "pergunta": null,
    "config": ["ssh.limiar_falhas", "ssh.janela_s", "bloqueio.primeiro"],
    "acoes": ["bloquear_ip"],
+   "alvos": {"bloquear_ip": {"ip": "entidade.ip"}},
    "resposta": "Bloquear o IP (1 h, depois 24 h, depois 7 dias). Entra no resumo diário, sem alerta na hora."
   },
   {
@@ -59,6 +61,7 @@
    "pergunta": null,
    "config": ["ssh.limiar_distribuida", "ssh.janela_s"],
    "acoes": ["alertar"],
+   "alvos": {},
    "resposta": "Alerta com a recomendação de tirar o SSH da internet aberta. Não bloqueia: são origens demais e poucas tentativas de cada."
   },
   {
@@ -75,6 +78,7 @@
    "pergunta": null,
    "config": ["ssh.limiar_falhas", "ssh.janela_s"],
    "acoes": ["bloquear_ip", "alertar"],
+   "alvos": {"bloquear_ip": {"ip": "entidade.ip"}},
    "resposta": "Alerta na hora e bloqueio do IP; a política nega se for IP de administrador."
   },
   {
@@ -91,6 +95,7 @@
    "pergunta": null,
    "config": ["administradores.ips", "administradores.usuarios", "administradores.aprender_por_chave"],
    "acoes": ["alertar"],
+   "alvos": {},
    "resposta": "Alerta. Login com chave ensina o IP como de administrador pelo prazo do config."
   },
   {
@@ -107,6 +112,7 @@
    "pergunta": null,
    "config": [],
    "acoes": ["alertar"],
+   "alvos": {},
    "resposta": "Alerta na hora com o passo a passo para desligar o login de root por senha. Sessão de root nunca é encerrada."
   },
   {
@@ -123,6 +129,7 @@
    "pergunta": null,
    "config": [],
    "acoes": ["alertar"],
+   "alvos": {},
    "resposta": "Alerta."
   },
   {
@@ -142,6 +149,7 @@
    "pergunta": null,
    "config": ["web.usuarios_web"],
    "acoes": ["encerrar_sessao", "bloquear_ip", "alertar"],
+   "alvos": {"encerrar_sessao": {"sessao": "resumo.sessao", "usuario": "resumo.usuario"}, "bloquear_ip": {"ip": "resumo.ip_origem"}},
    "resposta": "Encerrar a sessão, bloquear o IP de origem se for remota e alertar."
   },
   {
@@ -158,6 +166,7 @@
    "pergunta": null,
    "config": ["ssh.portas"],
    "acoes": ["fechar_porta", "alertar"],
+   "alvos": {"fechar_porta": {"proto": "entidade.proto", "porta": "entidade.porta"}},
    "resposta": "Fechar a porta por 24 h e alertar. Nunca as portas do SSH."
   },
   {
@@ -174,6 +183,7 @@
    "pergunta": null,
    "config": [],
    "acoes": ["fechar_porta", "alertar"],
+   "alvos": {"fechar_porta": {"proto": "entidade.proto", "porta": "entidade.porta"}},
    "resposta": "Fechar a porta por 24 h e alertar."
   },
   {
@@ -190,6 +200,7 @@
    "pergunta": null,
    "config": [],
    "acoes": ["alertar"],
+   "alvos": {},
    "resposta": "Alerta com passo a passo."
   },
   {
@@ -206,6 +217,7 @@
    "pergunta": null,
    "config": [],
    "acoes": ["alertar"],
+   "alvos": {},
    "resposta": "Alerta na hora com passo a passo."
   },
   {
@@ -222,6 +234,7 @@
    "pergunta": null,
    "config": [],
    "acoes": ["alertar"],
+   "alvos": {},
    "resposta": "Alerta com passo a passo. O `detalhe` da entidade é o grupo ou a regra."
   },
   {
@@ -238,6 +251,7 @@
    "pergunta": null,
    "config": [],
    "acoes": ["alertar"],
+   "alvos": {},
    "resposta": "Alerta com passo a passo."
   },
   {
@@ -254,6 +268,7 @@
    "pergunta": null,
    "config": [],
    "acoes": ["alertar"],
+   "alvos": {},
    "resposta": "Alerta com passo a passo para remover. O `detalhe` da entidade é a impressão da chave."
   },
   {
@@ -270,6 +285,7 @@
    "pergunta": null,
    "config": [],
    "acoes": ["alertar"],
+   "alvos": {},
    "resposta": "Alerta; mais grave se a mudança enfraquece (senha ou root liberados). O `detalhe` da entidade é a opção."
   },
   {
@@ -286,6 +302,7 @@
    "pergunta": "P-01",
    "config": [],
    "acoes": ["alertar"],
+   "alvos": {},
    "resposta": "Alerta; a pergunta P-01 sobre o comando pode agravar. O `detalhe` da entidade é a chave do fato."
   },
   {
@@ -302,6 +319,7 @@
    "pergunta": "P-01",
    "config": [],
    "acoes": ["alertar"],
+   "alvos": {},
    "resposta": "Alerta; a pergunta P-01 sobre o ExecStart pode agravar."
   },
   {
@@ -318,6 +336,7 @@
    "pergunta": null,
    "config": [],
    "acoes": ["alertar"],
+   "alvos": {},
    "resposta": "Alerta. /etc/ld.so.preload com conteúdo é sempre grave."
   },
   {
@@ -334,6 +353,7 @@
    "pergunta": null,
    "config": [],
    "acoes": ["alertar"],
+   "alvos": {},
    "resposta": "Alerta com o que mudou (conteúdo, dono ou permissão). Os arquivos do próprio guardião são do DIN-05."
   },
   {
@@ -350,6 +370,7 @@
    "pergunta": null,
    "config": [],
    "acoes": ["alertar"],
+   "alvos": {},
    "resposta": "Alerta com passo a passo."
   },
   {
@@ -366,6 +387,7 @@
    "pergunta": null,
    "config": [],
    "acoes": ["alertar"],
+   "alvos": {},
    "resposta": "Alerta: mesmo inode e tamanho menor é sinal de log apagado."
   },
   {
@@ -407,6 +429,7 @@
    "pergunta": "P-01",
    "config": ["protegidos.unidades", "protegidos.executaveis"],
    "acoes": ["coletar_evidencias", "congelar_processo", "alertar", "encerrar_processo", "quarentena_arquivo", "bloquear_saida"],
+   "alvos": {"coletar_evidencias": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "congelar_processo": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "encerrar_processo": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "quarentena_arquivo": {"caminho": "resumo.exe"}, "bloquear_saida": {"ip": "resumo.ip_remoto"}},
    "resposta": "Na hora: guardar evidências, congelar e alertar. Se virar crítica: encerrar, pôr o binário em quarentena (se estiver em pasta permitida) e bloquear a saída para o destino. Alta: fica congelado até o dono decidir."
   },
   {
@@ -448,6 +471,7 @@
    "pergunta": "P-01",
    "config": ["protegidos.unidades", "protegidos.executaveis"],
    "acoes": ["coletar_evidencias", "congelar_processo", "alertar", "encerrar_processo", "quarentena_arquivo", "bloquear_saida"],
+   "alvos": {"coletar_evidencias": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "congelar_processo": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "encerrar_processo": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "quarentena_arquivo": {"caminho": "resumo.exe"}, "bloquear_saida": {"ip": "resumo.ip_remoto"}},
    "resposta": "Na hora: guardar evidências, congelar e alertar. Se virar crítica: encerrar, pôr o binário em quarentena (se estiver em pasta permitida) e bloquear a saída para o destino. Alta: fica congelado até o dono decidir. Processo de pacote recém-atualizado não conta."
   },
   {
@@ -489,6 +513,7 @@
    "pergunta": null,
    "config": [],
    "acoes": ["coletar_evidencias", "congelar_processo", "alertar", "encerrar_processo", "quarentena_arquivo", "bloquear_saida"],
+   "alvos": {"coletar_evidencias": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "congelar_processo": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "encerrar_processo": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "quarentena_arquivo": {"caminho": "resumo.exe"}, "bloquear_saida": {"ip": "resumo.ip_remoto"}},
    "resposta": "Na hora: guardar evidências, congelar e alertar. Se virar crítica: encerrar, pôr o binário em quarentena (se estiver em pasta permitida) e bloquear a saída para o destino. Alta: fica congelado até o dono decidir."
   },
   {
@@ -530,6 +555,7 @@
    "pergunta": "P-01",
    "config": [],
    "acoes": ["coletar_evidencias", "congelar_processo", "alertar", "encerrar_processo", "quarentena_arquivo", "bloquear_saida"],
+   "alvos": {"coletar_evidencias": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "congelar_processo": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "encerrar_processo": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "quarentena_arquivo": {"caminho": "resumo.exe"}, "bloquear_saida": {"ip": "resumo.ip_remoto"}},
    "resposta": "Na hora: guardar evidências, congelar e alertar. Se virar crítica: encerrar, pôr o binário em quarentena (se estiver em pasta permitida) e bloquear a saída para o destino. Alta: fica congelado até o dono decidir."
   },
   {
@@ -571,6 +597,7 @@
    "pergunta": "P-01",
    "config": [],
    "acoes": ["coletar_evidencias", "congelar_processo", "alertar", "encerrar_processo", "quarentena_arquivo", "bloquear_saida"],
+   "alvos": {"coletar_evidencias": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "congelar_processo": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "encerrar_processo": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "quarentena_arquivo": {"caminho": "resumo.exe"}, "bloquear_saida": {"ip": "resumo.ip_remoto"}},
    "resposta": "Na hora: guardar evidências, congelar e alertar. Se virar crítica: encerrar, pôr o binário em quarentena (se estiver em pasta permitida) e bloquear a saída para o destino. Alta: fica congelado até o dono decidir."
   },
   {
@@ -612,6 +639,7 @@
    "pergunta": "P-01",
    "config": ["web.usuarios_web"],
    "acoes": ["coletar_evidencias", "congelar_processo", "alertar", "encerrar_processo", "quarentena_arquivo", "bloquear_saida"],
+   "alvos": {"coletar_evidencias": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "congelar_processo": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "encerrar_processo": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "quarentena_arquivo": {"caminho": "resumo.exe"}, "bloquear_saida": {"ip": "resumo.ip_remoto"}},
    "resposta": "Na hora: guardar evidências, congelar e alertar. Se virar crítica: encerrar, pôr o binário em quarentena (se estiver em pasta permitida) e bloquear a saída para o destino. Alta: fica congelado até o dono decidir."
   },
   {
@@ -628,6 +656,7 @@
    "pergunta": null,
    "config": [],
    "acoes": ["alertar"],
+   "alvos": {},
    "resposta": "Alerta com passo a passo. O guardião não religa o ufw."
   },
   {
@@ -644,6 +673,7 @@
    "pergunta": null,
    "config": [],
    "acoes": ["recriar_tabela", "alertar"],
+   "alvos": {},
    "resposta": "Recriar a tabela, reaplicar os bloqueios com o tempo restante e alertar."
   },
   {
@@ -660,6 +690,7 @@
    "pergunta": null,
    "config": [],
    "acoes": ["alertar"],
+   "alvos": {},
    "resposta": "Alerta com passo a passo. CrowdSec e auditd são do DFE-02."
   },
   {
@@ -679,6 +710,7 @@
    "pergunta": null,
    "config": ["ollama.modelo", "ollama.digest", "ollama.uid"],
    "acoes": ["alertar"],
+   "alvos": {},
    "resposta": "O cérebro desliga até nova avaliação (vale a regra fixa) e sai um alerta."
   },
   {
@@ -695,6 +727,7 @@
    "pergunta": null,
    "config": [],
    "acoes": ["alertar"],
+   "alvos": {},
    "resposta": "Alerta na hora. Só os itens de papel `guardiao`."
   },
   {
@@ -714,6 +747,7 @@
    "pergunta": null,
    "config": ["registros.enxurrada_por_min", "registros.max_linhas_ciclo"],
    "acoes": ["alertar"],
+   "alvos": {},
    "resposta": "Alerta: volume acima do teto pode esconder um ataque. Entradas forjadas (recusadas) também contam."
   },
   {
@@ -730,6 +764,7 @@
    "pergunta": null,
    "config": ["disco.uso_max_pct"],
    "acoes": ["alertar"],
+   "alvos": {},
    "resposta": "Alerta. Sem espaço o diário não grava e o guardião entra em contenção. O `detalhe` é a montagem."
   },
   {
@@ -746,6 +781,7 @@
    "pergunta": null,
    "config": [],
    "acoes": ["recriar_tabela", "alertar"],
+   "alvos": {},
    "resposta": "Recriar a tabela e reaplicar só o tempo restante de cada bloqueio; aviso no resumo."
   },
   {
@@ -762,6 +798,7 @@
    "pergunta": "P-03",
    "config": ["web.pastas_upload", "quarentena.tamanho_max_mb"],
    "acoes": ["quarentena_arquivo", "alertar"],
+   "alvos": {"quarentena_arquivo": {"caminho": "entidade.caminho"}},
    "resposta": "Quarentena e alerta; a pergunta P-03 sobre o começo do arquivo pode agravar. O alerta lembra de atualizar o plugin."
   },
   {
@@ -778,6 +815,7 @@
    "pergunta": null,
    "config": ["web.bloqueio_automatico", "web.limiar_erros", "web.janela_s"],
    "acoes": ["bloquear_ip", "alertar"],
+   "alvos": {"bloquear_ip": {"ip": "entidade.ip"}},
    "resposta": "Alerta; bloqueio do IP só com web.bloqueio_automatico ligado."
   },
   {
@@ -805,6 +843,7 @@
    "pergunta": null,
    "config": [],
    "acoes": ["alertar"],
+   "alvos": {},
    "resposta": "Lê todos os campos hostis do catálogo de fatos. Cancela a pergunta ao modelo sobre aquele dado, agrava o evento de origem e alerta. A entidade é a do dono do texto; o `detalhe` de sistema é o nome do padrão (higiene.padrao_de_injecao)."
   },
   {
@@ -824,6 +863,7 @@
    "pergunta": null,
    "config": ["iscas.arquivos"],
    "acoes": ["coletar_evidencias", "congelar_processo", "alertar"],
+   "alvos": {"coletar_evidencias": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "congelar_processo": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}},
    "resposta": "Congelar o processo se ainda existir, guardar evidências e alertar na hora. Sem processo vivo, a entidade é o arquivo."
   },
   {
@@ -843,6 +883,7 @@
    "pergunta": "P-01",
    "config": ["web.usuarios_web"],
    "acoes": ["coletar_evidencias", "congelar_processo", "alertar"],
+   "alvos": {"coletar_evidencias": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "congelar_processo": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}},
    "resposta": "Alerta; congela se o processo ainda existir. A pergunta P-01 sobre o comando pode agravar."
   },
   {
@@ -859,6 +900,7 @@
    "pergunta": null,
    "config": [],
    "acoes": ["alertar"],
+   "alvos": {},
    "resposta": "Alerta dizendo quem alterou e com qual programa."
   },
   {
@@ -875,6 +917,7 @@
    "pergunta": null,
    "config": ["administradores.ips"],
    "acoes": ["desbloquear_ip", "alertar"],
+   "alvos": {"desbloquear_ip": {"ip": "entidade.ip"}},
    "resposta": "Desfazer o banimento na hora e alertar."
   },
   {
@@ -891,6 +934,7 @@
    "pergunta": null,
    "config": [],
    "acoes": ["alertar"],
+   "alvos": {},
    "resposta": "Alerta com passo a passo para religar."
   },
   {
@@ -907,6 +951,7 @@
    "pergunta": null,
    "config": [],
    "acoes": ["alertar"],
+   "alvos": {},
    "resposta": "Alerta só com o que mudou desde a execução anterior. O `detalhe` é o id do teste."
   },
   {
@@ -923,6 +968,7 @@
    "pergunta": "P-03",
    "config": ["web.sites_wordpress", "web.pastas_upload"],
    "acoes": ["quarentena_arquivo", "alertar"],
+   "alvos": {"quarentena_arquivo": {"caminho": "entidade.caminho"}},
    "resposta": "Alerta; quarentena só se o arquivo estiver em pasta de upload do config. A pergunta P-03 pode agravar."
   },
   {
@@ -939,6 +985,7 @@
    "pergunta": null,
    "config": ["web.pastas_upload"],
    "acoes": ["quarentena_arquivo", "alertar"],
+   "alvos": {"quarentena_arquivo": {"caminho": "entidade.caminho"}},
    "resposta": "Alerta na hora; quarentena só se o arquivo estiver em pasta de upload do config. O `detalhe` é a regra."
   },
   {
@@ -955,6 +1002,7 @@
    "pergunta": null,
    "config": ["backup.idade_max_h"],
    "acoes": ["alertar"],
+   "alvos": {},
    "resposta": "Alerta."
   },
   {
@@ -971,6 +1019,7 @@
    "pergunta": null,
    "config": ["docker.privilegiados_permitidos"],
    "acoes": ["alertar"],
+   "alvos": {},
    "resposta": "Alerta com passo a passo."
   },
   {
@@ -987,6 +1036,7 @@
    "pergunta": null,
    "config": ["docker.sock_permitido"],
    "acoes": ["alertar"],
+   "alvos": {},
    "resposta": "Alerta com passo a passo."
   },
   {
@@ -1003,6 +1053,7 @@
    "pergunta": null,
    "config": [],
    "acoes": ["fechar_porta", "alertar"],
+   "alvos": {"fechar_porta": {"proto": "entidade.proto", "porta": "entidade.porta"}},
    "resposta": "Fechar a porta por 24 h e alertar."
   }
  ]

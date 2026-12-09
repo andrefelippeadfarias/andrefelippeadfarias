@@ -26,6 +26,7 @@ PRIMEIRO_BLOQUEIO_MAX = "24h"
 SUBPASTAS = ("quarentena", "evidencias", "pedidos", "amostras", "relatorios")
 # Pastas que nunca podem ser "pasta de upload": a quarentena move arquivos de dentro delas.
 PASTAS_PROIBIDAS = ("/etc", "/usr", "/bin", "/sbin", "/lib", "/lib64", "/boot", "/proc", "/sys", "/dev", "/run", "/root",
+                    "/var/lib", "/var/log", "/var/spool", "/var/backups", "/var/cache", "/var/mail",
                     "/var/lib/guardiao", "/opt/guardiao")
 ADAPTADORES = {"auditd": True, "lynis": True, "crowdsec": True, "fail2ban": True, "wpcli": True, "yarax": True,
                "ssh_audit": True, "docker": True, "bancos": True, "backup": False, "reputacao": False, "batimento": False}
@@ -54,7 +55,7 @@ _FORMATO = {
     "modelo": "esperado nome de modelo do Ollama, ex.: qwen3:4b",
     "digest": "esperado vazio ou 64 dígitos hexadecimais minúsculos",
     "repositorio": "esperado repositório sem espaços",
-    "url_loopback": "o Ollama só pode ficar em loopback: use http://127.0.0.1:11434 ou http://[::1]:11434",
+    "url_loopback": "o Ollama só pode ficar em loopback e em porta de 1024 a 65535: use http://127.0.0.1:11434 ou http://[::1]:11434",
     "ip": "não é um endereço IP válido",
     "rede": f"esperado IP ou prefixo de /{PREFIXO_MIN_V4} a /32 (IPv4) ou de /{PREFIXO_MIN_V6} a /128 (IPv6)",
 }
@@ -287,7 +288,7 @@ def _url_loopback(valor: str, onde: str, problemas: list):
     except ValueError:
         ip = None
     porta = int(partes.group(3)) if partes and partes.group(3) else 11434
-    if ip is None or not ip.is_loopback or not 1 <= porta <= 65535:
+    if ip is None or not ip.is_loopback or not 1024 <= porta <= 65535:
         problemas.append(f"{onde}: {_FORMATO['url_loopback']}")
         return None
     return valor.rstrip("/")

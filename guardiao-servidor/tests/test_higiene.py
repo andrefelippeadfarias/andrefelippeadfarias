@@ -106,6 +106,16 @@ class TestMascararSegredos(unittest.TestCase):
         self.assertEqual(higiene.mascarar_segredos("mkdir -p /tmp/a"), "mkdir -p /tmp/a")
         self.assertEqual(higiene.mascarar_segredos("mysql -u root -p banco"), "mysql -u root -p ***")
 
+    def test_usuario_e_senha_em_opcao_e_senha_entre_aspas(self):
+        """Regressão do achado H1: curl -u usuario:senha e senha entre aspas com espaço."""
+        self.assertSemSegredo("curl -u admin:S3gr3d0Forte http://x", fica=("admin", "http://x"))
+        self.assertSemSegredo("curl --user=admin:S3gr3d0Forte http://x", fica=("admin", "http://x"))
+        self.assertSemSegredo('curl -u "admin:S3gr3d0 Forte" http://x', segredo="Forte", fica=("admin", "http://x"))
+        self.assertSemSegredo('mysql -u root -p"S3gr3d0 Forte" banco', segredo="Forte", fica=("banco",))
+        self.assertSemSegredo("sshpass -p 'S3gr3d0 Forte' ssh x", segredo="Forte", fica=("ssh x",))
+        self.assertEqual(higiene.mascarar_segredos("ps -u root"), "ps -u root")
+        self.assertEqual(higiene.mascarar_segredos("curl -u admin http://x"), "curl -u admin http://x")
+
     def test_formatos_conhecidos_de_token(self):
         for token in ("123456789:AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsaw_", "AKIAIOSFODNN7EXAMPLE",
                       "ghp_abcdefghijklmnopqrstuvwxyz0123456789", "xoxb-1234567890-abcdefghij",
@@ -123,7 +133,7 @@ class TestMascararSegredos(unittest.TestCase):
 
     def test_texto_hostil_nao_faz_a_expressao_demorar(self):
         for texto in ("a" * 50000 + "=", "--" + "password" * 5000, "://" + ":" * 30000 + "@", "x-api-key:" + " " * 30000,
-                      ("token " * 8000)):
+                      ("token " * 8000), "curl -u " + "a" * 30000, 'mysql -p"' + "x" * 30000):
             inicio = time.perf_counter()
             higiene.mascarar_segredos(texto)
             self.assertLess(time.perf_counter() - inicio, 3.0)
@@ -331,6 +341,13 @@ class TestIp(unittest.TestCase):
         self.assertEqual(higiene.rede_canonica("203.0.113.7/24", estrita=False), "203.0.113.0/24")
         for ruim in ("203.0.113.0/33", "rede", "", None, 5, "1" * 80):
             self.assertIsNone(higiene.rede_canonica(ruim))
+
+    def test_rede_ipv4_mapeada_vira_ipv4(self):
+        """Regressão do achado C1 (config): ::ffff:10.0.0.1 nunca casaria com o tráfego IPv4 real."""
+        self.assertEqual(higiene.rede_canonica("::ffff:10.0.0.1"), "10.0.0.1/32")
+        self.assertEqual(higiene.rede_canonica("::ffff:10.0.0.0/120"), "10.0.0.0/24")
+        self.assertIsNone(higiene.rede_canonica("::fffe:0:0/95"))
+        self.assertIsNone(higiene.rede_canonica("::/0"))
 
     def test_alcance(self):
         casos = {"127.0.0.1": "loopback", "127.5.5.5": "loopback", "::1": "loopback", "0.0.0.0": "todas", "::": "todas",

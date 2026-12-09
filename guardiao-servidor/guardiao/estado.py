@@ -67,6 +67,11 @@ def _criar_pasta(pasta: Path) -> None:
             os.mkdir(nova, 0o700)
         except FileExistsError:  # outro processo criou no mesmo instante
             pass
+    st = os.lstat(pasta)
+    if not stat.S_ISDIR(st.st_mode) or st.st_uid != os.geteuid():
+        raise ErroEstado(f"{pasta}: não é pasta própria (link, arquivo ou de outro dono)")
+    if stat.S_IMODE(st.st_mode) & 0o077:
+        os.chmod(pasta, 0o700)  # lstat acima garantiu pasta de verdade, não link
 
 
 def _sincronizar_pasta(pasta: Path) -> None:
@@ -282,6 +287,7 @@ class Diario:
         _criar_pasta(self.pasta)
         self.nome = nome
         self.arquivo = self.pasta / f"{nome}.jsonl"
+        self.ancora = self.pasta / f"{nome}.ancora"
         self._antigo = re.compile(re.escape(nome) + r"-([0-9]{6})\.jsonl")
         self._registros = frozenset(registros)
         self._relogio = relogio
@@ -341,8 +347,48 @@ class Diario:
         antigos = self._antigos()
         proximo = int(self._antigo.fullmatch(antigos[-1].name).group(1)) + 1 if antigos else 1
         os.rename(self.arquivo, self.pasta / f"{self.nome}-{proximo:06d}.jsonl")
-        for velho in antigos[:max(0, len(antigos) + 1 - self._manter)]:
+        apagar = antigos[:max(0, len(antigos) + 1 - self._manter)]
+        if apagar:
+            # Antes de apagar, guarda onde a cadeia passa a começar: sem isso, cortar o início não se nota.
+            restantes = self._antigos()[len(apagar):]
+            primeiro = self._primeiro(restantes[0]) if restantes else None
+            if primeiro is not None:
+                self._gravar_ancora({"seq": primeiro["seq"], "anterior": primeiro["anterior"]})
+        for velho in apagar:
             velho.unlink()
+
+    def _gravar_ancora(self, ancora: dict) -> None:
+        temporario = self.pasta / f".{self.nome}.ancora.tmp"
+        try:
+            os.unlink(temporario)
+        except FileNotFoundError:
+            pass
+        fd = os.open(temporario, os.O_WRONLY | os.O_CREAT | os.O_EXCL | _O_SEGURO, 0o600)
+        try:
+            _escrever(fd, _json(ancora).encode("utf-8"))
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+        os.replace(temporario, self.ancora)
+        _sincronizar_pasta(self.pasta)
+
+    def _ler_ancora(self) -> Optional[dict]:
+        try:
+            fd = os.open(self.ancora, os.O_RDONLY | _O_SEGURO)
+        except FileNotFoundError:
+            return None
+        with os.fdopen(fd, "rb") as f:
+            bruto = f.read(4096)
+        try:
+            dados = json.loads(bruto.decode("utf-8"))
+        except ValueError:
+            return {}
+        ok = isinstance(dados, dict) and type(dados.get("seq")) is int and isinstance(dados.get("anterior"), str)
+        return dados if ok else {}
+
+    def _primeiro(self, caminho: Path) -> Optional[dict]:
+        linhas = self._linhas(caminho)[0]
+        return self._registro(linhas[0]) if linhas else None
 
     # -- leitura -------------------------------------------------------------
     def _antigos(self) -> list:
@@ -354,7 +400,7 @@ class Diario:
     @staticmethod
     def _linhas(caminho: Path, cauda: int = 0) -> tuple:
         """(linhas brutas, se o arquivo termina em quebra de linha). Com `cauda`, só o fim do arquivo."""
-        with open(caminho, "rb") as f:
+        with os.fdopen(os.open(caminho, os.O_RDONLY | _O_SEGURO), "rb") as f:
             tamanho = f.seek(0, os.SEEK_END)
             comeco = max(0, tamanho - cauda) if cauda else 0
             f.seek(comeco)
@@ -418,10 +464,23 @@ class Diario:
         problemas = []
         seq = resumo = None   # da linha de cima; seq fica None depois de linha ilegível
         legivel = 0           # seq do último registro legível
+        inicio = True         # ainda não passou pela primeira linha da cadeia
+        ancora = self._ler_ancora()
+        if ancora == {}:
+            problemas.append(f"{self.ancora.name}: âncora do início ilegível")
         for caminho in self._arquivos():
             for numero, bruto in enumerate(self._linhas(caminho)[0], 1):
                 onde = f"{caminho.name}:{numero}"
                 registro = self._registro(bruto)
+                if inicio and registro is not None:
+                    do_comeco = registro["seq"] == 1 and registro["anterior"] == GENESE
+                    da_ancora = bool(ancora) and (registro["seq"], registro["anterior"]) == (ancora["seq"],
+                                                                                          ancora["anterior"])
+                    if not (do_comeco or da_ancora):
+                        problemas.append(f"{onde}: início do diário removido (a primeira linha não é a 1 "
+                                         "nem confere com a âncora guardada no giro)")
+                    resumo = resumo if resumo is not None else (registro["anterior"] if da_ancora else None)
+                inicio = False
                 if registro is None:
                     problemas.append(f"{onde}: linha ilegível ou incompleta")
                     seq, resumo = None, _sha(bruto)
@@ -499,6 +558,19 @@ class Pedidos:
             return None
         return pedido if self._valido(pedido) else None
 
+    def _rejeitar(self, caminho: Path, nome: str) -> None:
+        """Tira o item da fila; se o nome já existe em `rejeitados`, usa um sufixo; se nada der, apaga."""
+        for n in range(100):
+            try:
+                os.replace(caminho, self.rejeitados / (nome if n == 0 else f"{nome}.{n}"))
+                return
+            except OSError:
+                continue
+        try:
+            os.unlink(caminho) if not stat.S_ISDIR(os.lstat(caminho).st_mode) else os.rmdir(caminho)
+        except OSError:
+            pass  # não trava a fila: o item fica, mas os outros pedidos seguem
+
     def consumir(self, limite: int = 100) -> list:
         """Lê os pedidos em ordem, remove cada um da fila e devolve a lista (com o campo `id`)."""
         nomes = sorted(n for n in os.listdir(self.pasta) if not n.startswith(".") and n != self.rejeitados.name)
@@ -507,7 +579,7 @@ class Pedidos:
             caminho = self.pasta / nome
             pedido = self._ler(caminho) if nome.endswith(".json") else None
             if pedido is None:
-                os.replace(caminho, self.rejeitados / nome)
+                self._rejeitar(caminho, nome)
                 continue
             os.unlink(caminho)
             pedidos.append({**pedido, "id": nome[:-len(".json")]})

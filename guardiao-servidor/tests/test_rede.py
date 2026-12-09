@@ -336,12 +336,14 @@ ACEITAS = {
     "http://127.0.0.1:": "http://127.0.0.1:11434",
     "HTTP://127.0.0.1:8080": "http://127.0.0.1:8080",
     "http://127.9.8.7:65535": "http://127.9.8.7:65535",
-    "http://127.255.255.254:1": "http://127.255.255.254:1",
+    "http://127.255.255.254:1024": "http://127.255.255.254:1024",
     "http://[::1]:11434": "http://[::1]:11434",
     "http://[0:0:0:0:0:0:0:1]:11434/": "http://[::1]:11434",
 }
 
 RECUSADAS = [
+    # R1: porta privilegiada (SSH, web) não é a do Ollama
+    "http://127.0.0.1:22", "http://127.0.0.1:80", "http://127.255.255.254:1", "http://[::1]:1023",
     "http://localhost:11434", "http://LOCALHOST", "http://localhost.localdomain:11434",
     "http://127.0.0.1.exemplo.com:11434", "http://127.0.0.1.nip.io", "http://127.exemplo.com",
     "http://127.0.0.1@exemplo.com:11434", "http://127.0.0.1:11434@exemplo.com", "http://usuario:senha@127.0.0.1:11434",

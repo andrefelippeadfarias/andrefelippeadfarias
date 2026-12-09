@@ -105,6 +105,10 @@ _MASCARAS = (
     (re.compile(r"(?i)\b([a-z][a-z0-9+.-]{0,20}://[^\s/:@]{0,100}):[^\s/@]{1,200}@"), r"\1:" + MASCARA + "@"),
     # opção de linha de comando: --password=x, --token x
     (re.compile(r"(?i)(?<![A-Za-z0-9])(--?" + _NOME + r")(=|\s+)(?!-)" + _VALOR), r"\1\2" + MASCARA),
+    # usuário:senha em opção de cliente (curl -u admin:x, --user=admin:x, -u "admin:x y")
+    (re.compile(r"(?<![A-Za-z0-9-])(-u|--user)(\s+|=)([\"'])([^\s:\"']{0,100}):[^\"']{0,500}\3"),
+     r"\1\2\3\4:" + MASCARA + r"\3"),
+    (re.compile(r"(?<![A-Za-z0-9-])(-u|--user)(\s+|=)([^\s:\"']{0,100}):\S+"), r"\1\2\3:" + MASCARA),
     # variável, parâmetro de URL e campo de JSON: SENHA=x, ?token=x, "password": "x"
     (re.compile(r"(?i)(?<![A-Za-z0-9_.-])(" + _NOME + r")(\s*=\s*)" + _VALOR), r"\1\2" + MASCARA),
     (re.compile(r"(?i)(?<![A-Za-z0-9_.-])([\"']?" + _NOME_ESTRITO + r"[\"']?)(\s*:\s*)" + _VALOR), r"\1\2" + MASCARA),
@@ -118,8 +122,8 @@ _MASCARAS = (
 )
 # Clientes que recebem a senha colada ou logo depois de uma letra (mysql -pSENHA, sshpass -p SENHA).
 _CLIENTES = re.compile(r"(?i)(?<![A-Za-z0-9])(mysql\w*|mariadb[\w-]*|sshpass|redis-cli|mongo\w*|psql|pg_dump)\b")
-_SENHA_COLADA = re.compile(r"(\s-p)(?![\s*])\S+")
-_SENHA_SEPARADA = re.compile(r"(\s-[ap]\s+)(?![-*])\S+")
+_SENHA_COLADA = re.compile(r"""(\s-p)(?![\s*])(?:"[^"]{0,500}"|'[^']{0,500}'|\S+)""")
+_SENHA_SEPARADA = re.compile(r"""(\s-[ap]\s+)(?![-*])(?:"[^"]{0,500}"|'[^']{0,500}'|\S+)""")
 
 
 def mascarar_segredos(texto) -> str:
@@ -370,13 +374,24 @@ def rede_canonica(texto, estrita: bool = True) -> str | None:
     """Forma única de um prefixo (`203.0.113.0/24`); IP sozinho vira /32 ou /128.
 
     Com `estrita`, bits de máquina ligados (`203.0.113.7/24`) são recusados: quase sempre é erro de digitação.
+    Prefixo IPv4 mapeado (`::ffff:10.0.0.1`, `::ffff:10.0.0.0/120`) vira a forma IPv4, como em ip_canonico;
+    mapeado mais largo que /96 é recusado.
     """
     if not isinstance(texto, str) or not 2 <= len(texto) <= 64:
         return None
     try:
-        return str(ipaddress.ip_network(texto.strip(), strict=estrita))
+        rede = ipaddress.ip_network(texto.strip(), strict=estrita)
     except ValueError:
         return None
+    if rede.version == 6 and rede.overlaps(_MAPEADAS):
+        if rede.prefixlen < 96:
+            return None
+        base = rede.network_address.ipv4_mapped
+        return str(ipaddress.ip_network(f"{base}/{rede.prefixlen - 96}"))
+    return str(rede)
+
+
+_MAPEADAS = ipaddress.ip_network("::ffff:0:0/96")
 
 
 def alcance(ip_texto) -> str:

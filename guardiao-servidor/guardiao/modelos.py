@@ -616,6 +616,30 @@ def nova_acao(tipo: str, alvo: dict, parametros: dict | None, evento: str, orige
     return Acao(id_acao(tipo, _objeto("Acao.alvo", alvo), evento, quando), tipo, alvo, parametros or {}, evento, origem)
 
 
+def montar_alvo(evento: Evento, tipo: str) -> dict:
+    """Alvo da ação `tipo` pedida pelo detector do evento, montado pela regra `alvos` do catálogo.
+
+    Cada campo do alvo vem de "entidade.<campo>" ou de "resumo.<campo>" do evento. Recusa
+    (ContratoInvalido) ação que o detector não pede ou campo ausente no evento; a forma final
+    ainda é conferida por Acao.
+    """
+    if not isinstance(evento, Evento):
+        raise ContratoInvalido("montar_alvo: esperado um Evento")
+    catalogado = do_catalogo("detectores", evento.detector)
+    if tipo not in catalogado["acoes"]:
+        raise ContratoInvalido(f"montar_alvo: o detector {evento.detector} não pede a ação "
+                               f"{higiene.limpar(tipo, 40)!r}")
+    regra = catalogado["alvos"].get(tipo, {})
+    alvo = {}
+    for campo, origem in regra.items():
+        lugar, _, nome = origem.partition(".")
+        fonte = evento.entidade if lugar == "entidade" else evento.resumo
+        if nome not in fonte or nome == "tipo":
+            raise ContratoInvalido(f"montar_alvo: {evento.detector}/{tipo} precisa de {origem} no evento")
+        alvo[campo] = descongelar(fonte[nome])
+    return alvo
+
+
 def _conferir_passo(passo) -> Mapa:
     passo = _objeto("Decisao.passos", passo)
     obrigatorias, opcionais = {"nome", "tipo", "resultado"}, {"pergunta", "letra"}

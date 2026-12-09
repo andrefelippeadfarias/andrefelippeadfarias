@@ -120,7 +120,8 @@ def base_ollama(url) -> str:
     """Confere que a URL do Ollama é `http://<IP de loopback>[:porta]` e a devolve remontada.
 
     A conferência é por `ipaddress`, nunca por texto: `localhost`, `127.0.0.1.exemplo.com`,
-    `usuario@`, caminho, consulta e IPv6 mapeado são recusados. A URL usada é a remontada.
+    `usuario@`, caminho, consulta e IPv6 mapeado são recusados, e também porta privilegiada
+    (abaixo de 1024, como a 22 do SSH). A URL usada é a remontada.
     """
     partes = ip = porta = None
     if isinstance(url, str) and re.fullmatch(r"[\x21-\x7e]{1,200}", url) and not any(c in url for c in "@?#\\"):
@@ -131,8 +132,9 @@ def base_ollama(url) -> str:
         except ValueError:
             ip = None
     loopback = ip is not None and (ip in _LOOPBACK4 if ip.version == 4 else ip == _LOOPBACK6)
-    if not loopback or partes.scheme != "http" or partes.path not in ("", "/") or porta == 0:
-        raise RedeErro("rota", "a URL do Ollama tem de ser http://<IP de loopback>:<porta>, sem mais nada", "ollama")
+    if not loopback or partes.scheme != "http" or partes.path not in ("", "/") or (porta is not None and porta < 1024):
+        raise RedeErro("rota", "a URL do Ollama tem de ser http://<IP de loopback>:<porta de 1024 a 65535>, "
+                       "sem mais nada", "ollama")
     return f"http://{ip if ip.version == 4 else f'[{ip}]'}:{porta or 11434}"
 
 

@@ -277,7 +277,7 @@ class TestAdministradores(Base):
 class TestOllama(Base):
     def test_so_loopback(self):
         for bom in ("http://127.0.0.1:11434", "http://127.0.0.1", "http://127.5.5.5:8080", "http://[::1]:11434",
-                    "http://127.0.0.1:11434/", "http://127.255.255.254:1"):
+                    "http://127.0.0.1:11434/", "http://127.255.255.254:1024", "http://127.0.0.1:65535"):
             self.assertVale("ollama.url", bom)
         self.assertEqual(config.validar({"ollama": {"url": "http://127.0.0.1:11434/"}}).ollama.url, "http://127.0.0.1:11434")
 
@@ -286,12 +286,22 @@ class TestOllama(Base):
                  "http://203.0.113.9:11434", "https://127.0.0.1:11434", "http://127.0.0.1.evil.example:11434",
                  "http://127.1:11434", "http://127.0.0.1:11434/api", "http://127.0.0.1:11434?x=1", "http://user@127.0.0.1:11434",
                  "http://127.0.0.1@203.0.113.9:11434", "http://[::ffff:127.0.0.1]:11434", "http://[::]:11434",
-                 "http://[2001:db8::1]:11434", "http://127.0.0.1:0", "http://127.0.0.1:70000", "http://127.999.0.1:11434",
+                 "http://[2001:db8::1]:11434", "http://127.0.0.1:0", "http://127.0.0.1:22", "http://127.0.0.1:1023", "http://127.0.0.1:70000", "http://127.999.0.1:11434",
                  "http://128.0.0.1:11434", "http://0x7f.0.0.1:11434", "http://2130706433:11434", "127.0.0.1:11434", "",
                  "http://127.0.0.1:11434#x", " http://127.0.0.1:11434", "http://127.0.0.1:11434\n", "ftp://127.0.0.1", 5, None)
         for ruim in ruins:
             self.assertRecusa("ollama.url", ruim)
         self.assertRecusa("ollama.url", "http://10.0.0.5:11434", "loopback")
+
+    def test_toda_url_aceita_no_config_monta_a_rede(self):
+        """O validador e `rede.base_ollama` têm de concordar: senão o Ambiente falha ao nascer."""
+        from guardiao import rede
+        for bom in ("http://127.0.0.1:11434", "http://127.0.0.1", "http://127.5.5.5:8080", "http://[::1]:11434",
+                    "http://127.255.255.254:1024", "http://127.0.0.1:65535"):
+            url = config.validar({"ollama": {"url": bom}}).ollama.url
+            self.assertTrue(rede.base_ollama(url).startswith("http://"))
+        for ruim in ("http://127.0.0.1:22", "http://127.0.0.1:1023"):
+            self.assertRaises(rede.RedeErro, rede.base_ollama, ruim)
 
     def test_modelo_e_digest(self):
         self.assertVale("ollama.modelo", "qwen3:4b")
@@ -326,11 +336,18 @@ class TestCaminhosETextos(Base):
         self.assertEqual(problemas({"web": {"pastas_upload": ["/var/www/site/wp-content/uploads", "/srv/app/uploads/",
                                                                "/home/ana/site/uploads"]}}), ())
         for ruim in ("/", "/etc", "/etc/nginx", "/usr/share/x", "/var", "/var/", "/root/.ssh", "/var/lib/guardiao/quarentena",
-                     "/opt/guardiao", "/bin/x", "/boot/grub", "/home", "/proc/1/root", "/dev/shm/x", "/run/user/0"):
+                     "/opt/guardiao", "/bin/x", "/boot/grub", "/home", "/proc/1/root", "/dev/shm/x", "/run/user/0",
+                     "/var/log", "/var/log/nginx", "/var/spool/cron", "/var/lib/mysql", "/var/backups",
+                     "/var/cache/x", "/var/mail"):
             achados = problemas({"web": {"pastas_upload": [ruim]}})
             self.assertTrue(any(p.startswith("web.pastas_upload[0]") for p in achados), ruim)
         self.assertEqual(problemas({"dados": {"pasta": "/"}}), ("dados.pasta: use uma pasta própria, como /var/lib/guardiao",))
         self.assertEqual(len(problemas({"dados": {"pasta": "/var"}})), 1)
+
+    def test_admin_ipv4_mapeado_vira_ipv4(self):
+        """Regressão do achado C1 (config): o IP mapeado iria para admins6 e trancaria o dono."""
+        c = config.validar({"administradores": {"ips": ["::ffff:10.0.0.1", "::ffff:198.51.100.0/120"]}})
+        self.assertEqual(c.administradores.ips, ["10.0.0.1/32", "198.51.100.0/24"])
 
     def test_sites_wordpress(self):
         site = {"caminho": "/var/www/a", "usuario": "www-data"}

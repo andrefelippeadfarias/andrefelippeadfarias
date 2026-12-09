@@ -65,8 +65,8 @@ class BaseSimulada(unittest.TestCase):
         self.addCleanup(self.sim.fechar)
         self.leitor = self.sim.leitor()
 
-    def efeitos(self, modo="proteger", validadores=None) -> Efeitos:
-        return Efeitos(self.sim, permitidos_por_modo(modo), validadores)
+    def efeitos(self, modo="proteger", validadores=None, pastas_upload=("/var/www",)) -> Efeitos:
+        return Efeitos(self.sim, permitidos_por_modo(modo), validadores, pastas_upload=pastas_upload)
 
 
 # ---------------------------------------------------------------------------
@@ -135,7 +135,8 @@ class TestTabelas(unittest.TestCase):
             "borg_arquivos": ("list", "--json", "--last", "1", "/mnt/x"),
             "lynis_auditoria": ("audit", "system", "--cronjob", "--report-file", "/var/lib/guardiao/lynis-report.dat",
                                 "--log-file", "/var/lib/guardiao/lynis.log"),
-            "journal_ssh": ("-o", "json", "--no-pager", "--after-cursor=" + CURSOR, "_SYSTEMD_UNIT=ssh.service",
+            "journal_ssh": ("-o", "json", "--no-pager", "--after-cursor=" + CURSOR, "-n", "20000",
+                            "_SYSTEMD_UNIT=ssh.service",
                             "_SYSTEMD_UNIT=sshd.service"),
             "nft_elemento_ip": ("get", "element", "inet", "guardiao", "admins4", "{", "203.0.113.7", "}"),
             "nft_guardiao": ("-j", "list", "table", "inet", "guardiao"),
@@ -171,6 +172,16 @@ class TestTabelas(unittest.TestCase):
         self.assertIn("Debug::NoLocking=true", LEITURAS["apt_atualizaveis"].argv)
         self.assertEqual(LEITURAS["nft_elemento_ip"].codigos_ok, (0, 1))
         self.assertEqual(LEITURAS["ssh_audit"].codigos_ok, (0, 2, 3))  # 3 é "achou falhas"; 1 é "não conectou"
+        self.assertEqual(LEITURAS["redis_ping"].codigos_ok, (0,))  # NOAUTH sai em stdout com 0; 1 é falha
+        for nome in ("journal_ssh", "journal_sudo"):  # teto de linhas além do cursor
+            self.assertIn("20000", LEITURAS[nome].argv)
+        self.assertEqual(LEITURAS["borg_arquivos"].entrada, "")  # entrada padrão fechada
+        self.assertNotIn("--cpu-limit", LEITURAS["yr_arquivo"].argv)
+        self.assertTrue(LEITURAS["yr_arquivo"].prioridade_baixa)
+        self.assertNotIn("csv", LEITURAS["ausearch_isca"].argv)
+        self.assertIn("netmask", LEITURAS["psql_hba"].argv[-1])
+        self.assertIn("authentication_string=''", LEITURAS["mysql_usuarios"].argv[-1])
+        self.assertIn("systemd_seguranca_texto", LEITURAS)
         self.assertFalse(any("bypass" in e for c in COMANDOS for e in c.argv))
 
     def test_efeitos_da_tabela(self):
@@ -264,6 +275,16 @@ class TestParametros(unittest.TestCase):
         ("nft_elemento_rede", {"conjunto": "admins4", "rede": "10.0.0.0"}),
         ("nft_elemento_rede", {"conjunto": "banidos4", "rede": "10.0.0.0/8"}),
         ("nft_elemento_protocolo", {"protocolo": "ipv4, ipv6"}),
+        # V1: endereço não especificado, rede larga demais, unidade começando por '-' ou com barra invertida
+        ("nft_elemento_ip", {"conjunto": "banidos4", "ip": "0.0.0.0"}),
+        ("nft_elemento_ip", {"conjunto": "banidos6", "ip": "::"}),
+        ("nft_elemento_rede", {"conjunto": "admins4", "rede": "0.0.0.0/0"}),
+        ("nft_elemento_rede", {"conjunto": "admins6", "rede": "::/0"}),
+        ("nft_elemento_rede", {"conjunto": "admins4", "rede": "10.0.0.0/7"}),
+        ("nft_elemento_rede", {"conjunto": "admins6", "rede": "2000::/3"}),
+        ("systemctl_ativo", {"unidade": "-x.service"}),
+        ("systemctl_ativo", {"unidade": "..\\x.service"}),
+        ("systemctl_ativo", {"unidade": ".x.service"}),
         ("ssh_audit", {"porta": 0}),
         ("ssh_audit", {"porta": 65536}),
         ("ssh_audit", {"porta": "22; id"}),
@@ -311,6 +332,10 @@ class TestParametros(unittest.TestCase):
         rede = v(LEITURAS["nft_elemento_rede"], {"conjunto": "admins4", "rede": ipaddress.ip_network("10.0.0.0/8")})
         self.assertEqual(rede["rede"], "10.0.0.0/8")
         self.assertEqual(v(LEITURAS["find_suid"], {"raiz": "/"}), {"raiz": "/"})
+        mapeado = v(LEITURAS["nft_elemento_ip"], {"conjunto": "banidos4", "ip": "::ffff:127.0.0.1"})
+        self.assertEqual(mapeado["ip"], "127.0.0.1")  # V1: IPv4 mapeado vira IPv4
+        self.assertEqual(v(LEITURAS["nft_elemento_rede"], {"conjunto": "admins6", "rede": "2001:db8::/32"})["rede"],
+                         "2001:db8::/32")
         self.assertEqual(v(LEITURAS["systemctl_ativo"], {"unidade": "user@1000.service"})["unidade"],
                          "user@1000.service")
 
@@ -683,7 +708,7 @@ class TestEfeitosPermissao(BaseSimulada):
     def test_efeitos_nao_expoe_o_sistema(self):
         efeitos = self.efeitos()
         publicos = [nome for nome in dir(efeitos) if not nome.startswith("_")]
-        self.assertEqual(sorted(publicos), ["modo_arquivo", "mover", "permitidos", "rodar", "sinalizar"])
+        self.assertEqual(sorted(publicos), ["modo_arquivo", "mover", "pastas_upload", "permitidos", "rodar", "sinalizar"])
         self.assertTrue(all(getattr(efeitos, nome) is not self.sim for nome in publicos))
         self.assertEqual(efeitos.permitidos, frozenset(EFEITOS))
 
@@ -774,6 +799,40 @@ class TestEfeitosArquivos(BaseSimulada):
         self.assertEqual(self.sim.chamadas, [])
         self.assertTrue(self.sim.existe(UPLOAD))
 
+    def test_restaurar_so_para_pasta_de_upload(self):
+        """S1: restauração não devolve arquivo para pasta de execução do root nem afrouxa /etc/shadow."""
+        self.sim.arquivo(self.destino, "* * * * * root sh", 0o000)
+        self.sim.arquivo("/etc/shadow", "root:$6$x", 0o600)
+        for destino in ("/etc/cron.d/mal", "/var/spool/cron/root", "/var/wwwx/a.php", "/var/www/../../etc/x", "/"):
+            with self.subTest(destino=destino), self.assertRaises(EfeitoNegado):
+                self.efe.mover(self.destino, destino, "arquivo_restaurar", 1000)
+        for caminho, modo in (("/etc/shadow", 0o777), ("/etc/shadow", 0o644), (UPLOAD, 0o755), (UPLOAD, 0o664),
+                              (UPLOAD, 0o646)):
+            with self.subTest(caminho=caminho, modo=oct(modo)), self.assertRaises(EfeitoNegado):
+                self.efe.modo_arquivo(caminho, modo, "arquivo_restaurar")
+        self.assertEqual(self.sim.chamadas, [])
+        self.assertFalse(self.sim.existe("/etc/cron.d/mal"))
+        sem_pastas = self.efeitos(pastas_upload=())
+        with self.assertRaises(EfeitoNegado):
+            sem_pastas.modo_arquivo(UPLOAD, 0o644, "arquivo_restaurar")
+
+    def test_quarentena_so_tira_de_pasta_de_upload(self):
+        """S2: binário do sistema ou /etc/shadow não entram na quarentena."""
+        self.sim.arquivo("/etc/shadow", "root:$6$x", 0o600)
+        for origem in ("/etc/shadow", "/usr/bin/sudo", "/var/lib/guardiao/estado.json"):
+            with self.subTest(origem=origem), self.assertRaises(EfeitoNegado):
+                self.efe.mover(origem, self.destino, "arquivo_quarentena", 1000)
+        self.assertTrue(self.sim.existe("/etc/shadow"))
+        with self.assertRaises(EfeitoNegado):
+            self.efeitos(pastas_upload=()).mover(UPLOAD, self.destino, "arquivo_quarentena", 1000)
+
+    def test_pastas_upload_de_sistema_recusadas(self):
+        for ruins in (("/etc",), ("/var/lib/guardiao/q",), ("/var",), ("/",), ("relativa/x",), "/var/www",
+                      ("/var/www/../etc",), (None,)):
+            with self.subTest(pastas=ruins), self.assertRaises(ValueError):
+                self.efeitos(pastas_upload=ruins)
+        self.assertEqual(self.efeitos(pastas_upload=("/srv/site/",)).pastas_upload, ("/srv/site",))
+
     def test_mover_recusa_link(self):
         self.sim.arquivo("/etc/shadow", "root:$6$segredo", 0o600)
         self.sim.link("/var/www/site/wp-content/uploads/atalho.php", "/etc/shadow")
@@ -809,8 +868,10 @@ class TestEfeitosArquivos(BaseSimulada):
         os.mkfifo(self.sim.caminho("/var/www/site/fila"))
         with self.assertRaises(CaminhoRecusado):
             self.efe.mover("/var/www/site/fila", self.destino, "arquivo_quarentena", 1000)
-        with self.assertRaises(CaminhoRecusado):
+        with self.assertRaises(EfeitoNegado):
             self.efe.mover("/", self.destino, "arquivo_quarentena", 1000)
+        with self.assertRaises(CaminhoRecusado):  # a camada de baixo também recusa, por conta própria
+            self.sim.mover("/", self.destino, 1000)
         with self.assertRaises(FileNotFoundError):
             self.efe.mover("/var/www/site/nada.php", self.destino, "arquivo_quarentena", 1000)
         os.link(self.sim.caminho(UPLOAD), self.sim.caminho("/var/www/site/outro-nome.php"))

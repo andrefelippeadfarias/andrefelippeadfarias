@@ -187,7 +187,7 @@ class Espaco:
 
 _NOME = re.compile(r"[a-z][a-z0-9_]{0,63}")
 _MARCADOR = re.compile(r"\{([a-z][a-z0-9_]*)\}")
-_UNIDADE = re.compile(r"[A-Za-z0-9_@:.\\-]{1,240}\.(service|socket|timer|target|path|mount|slice|scope|automount|swap)")
+_UNIDADE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_@:.-]{0,239}\.(service|socket|timer|target|path|mount|slice|scope|automount|swap)")
 _USUARIO = re.compile(r"[A-Za-z_][A-Za-z0-9_.-]{0,31}\$?")
 _CURSOR = re.compile(r"[a-z]=[0-9a-f]{1,64}(;[a-z]=[0-9a-f]{1,64}){1,11}")
 _CONTEINER = re.compile(r"[0-9a-f]{12,64}")
@@ -229,17 +229,25 @@ def _v_inteiro(p: Parametro, valor) -> str:
 def _v_ip(p: Parametro, valor) -> str:
     texto = str(valor) if isinstance(valor, (ipaddress.IPv4Address, ipaddress.IPv6Address)) else _texto(valor)
     try:
-        return str(ipaddress.ip_address(texto if "%" not in texto else ""))
+        ip = ipaddress.ip_address(texto if "%" not in texto else "")
     except ValueError:
         raise ValueError("não é endereço IP") from None
+    if ip.version == 6 and ip.ipv4_mapped is not None:
+        ip = ip.ipv4_mapped  # '::ffff:a.b.c.d' vale como o IPv4, que é como o kernel o trata
+    if ip.is_unspecified:
+        raise ValueError("endereço não especificado (0.0.0.0 ou ::) não é alvo")
+    return str(ip)
 
 
 def _v_rede(p: Parametro, valor) -> str:
     texto = str(valor) if isinstance(valor, (ipaddress.IPv4Network, ipaddress.IPv6Network)) else _texto(valor)
     try:
-        return str(ipaddress.ip_network(texto if "%" not in texto and "/" in texto else "", strict=True))
+        rede = ipaddress.ip_network(texto if "%" not in texto and "/" in texto else "", strict=True)
     except ValueError:
         raise ValueError("não é rede na forma endereço/prefixo, sem bits de máquina") from None
+    if rede.prefixlen < (8 if rede.version == 4 else 32):
+        raise ValueError("rede larga demais (prefixo mínimo /8 em IPv4 e /32 em IPv6)")
+    return str(rede)
 
 
 def _por_molde(molde: re.Pattern, descricao: str) -> Callable:
@@ -513,14 +521,16 @@ LEITURAS: Mapping[str, Comando] = _indexar(
     # Cursor bem formado mas que não existe mais (outro boot, diário girado)
     # NÃO dá erro: o journalctl devolve o diário inteiro. O teto de bytes corta,
     # e o coletor descarta o que for mais antigo que a última entrada já vista.
+    # Teto fixo de linhas (`-n 20000`): com cursor, o journalctl devolve as
+    # MAIS NOVAS até o teto, e não o começo do diário que o teto de bytes cortaria.
     # -----------------------------------------------------------------------
     _ler("journal_cursor", _bin("journalctl", *_USR), "-o", "json", "--no-pager", "-n", "1",
          "--output-fields=_BOOT_ID"),
     _ler("journal_ssh", _bin("journalctl", *_USR), "-o", "json", "--no-pager", "--after-cursor={cursor}",
-         "_SYSTEMD_UNIT=ssh.service", "_SYSTEMD_UNIT=sshd.service",
+         "-n", "20000", "_SYSTEMD_UNIT=ssh.service", "_SYSTEMD_UNIT=sshd.service",
          parametros={"cursor": _CURSOR_P}, tempo_s=20, max_bytes=4 * MEBI),
     _ler("journal_sudo", _bin("journalctl", *_USR), "-o", "json", "--no-pager", "--after-cursor={cursor}",
-         "_COMM=sudo", parametros={"cursor": _CURSOR_P}, tempo_s=20, max_bytes=4 * MEBI),
+         "-n", "20000", "_COMM=sudo", parametros={"cursor": _CURSOR_P}, tempo_s=20, max_bytes=4 * MEBI),
 
     # -----------------------------------------------------------------------
     # PACOTES
@@ -552,7 +562,7 @@ LEITURAS: Mapping[str, Comando] = _indexar(
     # O mysql roda como root pelo socket local. NOAUTH do redis sai com código 0.
     # -----------------------------------------------------------------------
     _ler("redis_ping", _bin("redis-cli", *_USR, "/usr/local/bin"), "-h", "127.0.0.1", "PING",
-         codigos_ok=(0, 1), tempo_s=5),
+         tempo_s=5),
     _ler("psql_hba", _bin("psql", *_USR), "-XAt", "-c",
          "select type,database,user_name,address,netmask,auth_method,error from pg_hba_file_rules",
          parametros={"usuario": _USUARIO_P}, como_usuario=True),
@@ -1108,11 +1118,40 @@ class Leitor:
 # Efeitos
 # ---------------------------------------------------------------------------
 
+# Pastas que nunca são pasta de upload, mesmo que o config peça (vale além da conferência do config).
+PASTAS_PROIBIDAS = ("/etc", "/usr", "/bin", "/sbin", "/lib", "/lib32", "/lib64", "/libx32", "/boot", "/proc", "/sys",
+                    "/dev", "/run", "/root", "/var/lib", "/var/log", "/var/spool", "/var/backups", "/var/cache",
+                    "/opt/guardiao", PASTA_DADOS)
+
+
+def _limpo(caminho) -> bool:
+    return (isinstance(caminho, str) and caminho.startswith("/") and caminho != "/" and len(caminho) <= 4096
+            and not _PROIBIDOS.search(caminho)
+            and all(parte not in ("", ".", "..") for parte in caminho.split("/")[1:]))
+
+
+def _dentro(caminho, prefixos) -> bool:
+    """Caminho limpo igual a um prefixo ou abaixo dele (prefixo + '/')."""
+    return _limpo(caminho) and any(caminho == p or caminho.startswith(p + "/") for p in prefixos)
+
+
+def _pasta_upload(pasta) -> str:
+    limpa = pasta.rstrip("/") if isinstance(pasta, str) else pasta
+    if not _limpo(limpa) or limpa.count("/") < 2 or _dentro(limpa, PASTAS_PROIBIDAS) \
+            or any(p.startswith(limpa + "/") for p in PASTAS_PROIBIDAS):
+        raise ValueError("pasta de upload inválida, rasa demais ou de sistema")
+    return limpa
+
+
 class Efeitos:
     """Face que altera a máquina. Só passa o que está em `EFEITOS` e em `permitidos`."""
 
-    def __init__(self, sistema, permitidos: frozenset, validadores: Optional[Mapping[str, Callable]] = None):
+    def __init__(self, sistema, permitidos: frozenset, validadores: Optional[Mapping[str, Callable]] = None,
+                 pastas_upload=()):
         permitidos, validadores = frozenset(permitidos), dict(validadores or {})
+        if isinstance(pastas_upload, str):
+            raise ValueError("'pastas_upload' é lista de pastas, não texto")
+        pastas = tuple(_pasta_upload(p) for p in pastas_upload)
         if not permitidos <= set(EFEITOS):
             raise ValueError("há nome em 'permitidos' que não é efeito da tabela")
         if any(not getattr(EFEITOS.get(n), "exige_validador", False) or not callable(v) for n, v in validadores.items()):
@@ -1120,6 +1159,15 @@ class Efeitos:
         self._sistema = sistema
         self._permitidos = permitidos
         self._validadores = validadores
+        self._pastas_upload = pastas
+
+    @property
+    def pastas_upload(self) -> tuple:
+        return self._pastas_upload
+
+    def _na_pasta_upload(self, efeito: str, caminho) -> None:
+        if not _dentro(caminho, self._pastas_upload) or _dentro(caminho, PASTAS_PROIBIDAS):
+            raise EfeitoNegado(efeito, "o arquivo tem de estar numa pasta de upload configurada")
 
     @property
     def permitidos(self) -> frozenset:
@@ -1174,6 +1222,7 @@ class Efeitos:
         preso = destino if efeito == "arquivo_quarentena" else origem
         if not isinstance(preso, str) or not preso.startswith(PASTA_QUARENTENA + "/"):
             raise EfeitoNegado(efeito, "o arquivo tem de entrar na quarentena ou sair dela")
+        self._na_pasta_upload(efeito, origem if efeito == "arquivo_quarentena" else destino)
         if isinstance(max_bytes, bool) or not isinstance(max_bytes, int) or max_bytes <= 0:
             raise EfeitoNegado(efeito, "tamanho máximo inválido")
         self._sistema.mover(origem, destino, max_bytes)
@@ -1186,6 +1235,10 @@ class Efeitos:
         na_quarentena = isinstance(caminho, str) and caminho.startswith(PASTA_QUARENTENA + "/")
         if efeito == "arquivo_quarentena" and not na_quarentena:
             raise EfeitoNegado(efeito, "só altera arquivo dentro da quarentena")
+        if efeito == "arquivo_restaurar":
+            self._na_pasta_upload(efeito, caminho)
+            if modo & 0o133:
+                raise EfeitoNegado(efeito, "restauração não liga execução nem escrita para grupo e outros")
         self._sistema.modo_arquivo(caminho, modo)
 
 

@@ -60,6 +60,36 @@ class BaseEstado(unittest.TestCase):
 # Trava
 # ---------------------------------------------------------------------------
 
+class TestPastaCriada(BaseEstado):
+    def setUp(self):
+        super().setUp()
+        self.pasta.mkdir(parents=True, exist_ok=True)
+
+    def test_pasta_existente_frouxa_volta_a_0700(self):
+        """E2: pasta de dados já criada com 0777 é apertada para 0700."""
+        frouxa = self.pasta / "dados"
+        frouxa.mkdir()
+        os.chmod(frouxa, 0o777)
+        Diario(frouxa, REGISTROS, self.relogio)
+        self.assertEqual(modo_de(frouxa), 0o700)
+
+    def test_pasta_que_e_link_e_recusada(self):
+        alvo = self.pasta / "alvo"
+        alvo.mkdir(mode=0o700)
+        os.symlink(alvo, self.pasta / "atalho")
+        with self.assertRaises(ErroEstado):
+            Diario(self.pasta / "atalho", REGISTROS, self.relogio)
+
+    def test_diario_que_e_link_nao_e_lido(self):
+        """E3: _linhas não segue link no diario.jsonl."""
+        fora = self.pasta / "fora.jsonl"
+        fora.write_bytes(b"{}\n")
+        diario = Diario(self.pasta / "d", REGISTROS, self.relogio)
+        os.symlink(fora, diario.arquivo)
+        with self.assertRaises(OSError):
+            diario.verificar()
+
+
 class TestTrava(BaseEstado):
     def test_segunda_trava_e_recusada_e_a_saida_solta(self):
         with Trava(self.pasta) as trava:
@@ -498,6 +528,29 @@ class TestDiario(BaseEstado):
         self.assertEqual(diario.registrar("feito")["seq"], 21)
         self.assertEqual(diario.ultimos(1)[0]["seq"], 21)
 
+    def test_inicio_removido_e_acusado(self):
+        """E1: cortar as primeiras linhas (as intenções mais antigas) não passa calado, nem com a cabeça."""
+        self.encher(5)
+        cabeca = self.diario.cabeca()
+        for corte in (1, 2):
+            with self.subTest(corte=corte):
+                self.encher(0)
+                linhas = self.linhas()
+                self.reescrever(linhas[corte:])
+                problemas = self.diario.verificar(cabeca)
+                self.assertTrue(any("início do diário removido" in p for p in problemas), problemas)
+                self.reescrever(linhas)
+
+    def test_rotacao_com_inicio_cortado_alem_da_ancora_e_acusada(self):
+        diario = Diario(self.pasta, REGISTROS, self.relogio, max_bytes=700, manter=2)
+        self.encher(20, diario)
+        self.assertTrue(diario.ancora.exists())
+        primeiro = sorted(p for p in self.pasta.iterdir() if p.name.startswith("diario-"))[0]
+        primeiro.write_bytes(b"".join(l + b"\n" for l in primeiro.read_bytes().split(b"\n")[1:-1]))
+        self.assertTrue(any("início do diário removido" in p for p in diario.verificar()))
+        diario.ancora.write_bytes(b"lixo")
+        self.assertTrue(any("âncora" in p for p in diario.verificar()))
+
     def test_diarios_de_nomes_diferentes_nao_se_misturam(self):
         outro = Diario(self.pasta, REGISTROS, self.relogio, nome="eventos", max_bytes=700)
         self.encher(6, outro)
@@ -515,6 +568,14 @@ class TestPedidos(BaseEstado):
         super().setUp()
         self.fila = self.pasta / "pedidos"
         self.pedidos = Pedidos(self.fila, self.relogio, COMANDOS)
+
+    def test_rejeitado_com_nome_repetido_nao_trava_a_fila(self):
+        """E3: pasta em pedidos/ com o mesmo nome de pasta não vazia em rejeitados/ não levanta OSError."""
+        os.mkdir(self.fila / "d.json")
+        os.makedirs(self.fila / "rejeitados" / "d.json" / "k")
+        identificador = self.pedidos.deixar("parar")
+        self.assertEqual([p["id"] for p in self.pedidos.consumir()], [identificador])
+        self.assertFalse((self.fila / "d.json").exists())
 
     def test_deixar_e_consumir_em_ordem(self):
         primeiro = self.pedidos.deixar("desbloquear", {"ip": "203.0.113.7"}, origem="telegram")

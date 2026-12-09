@@ -61,10 +61,11 @@ componente. Sem `seguir_link=True`, um link no meio do caminho levanta
 métodos de arquivo levantam `OSError`; `rodar` levanta `ComandoNegado` ou
 `ParametroInvalido` e, fora isso, devolve `Saida`.
 
-### `Efeitos(sistema, permitidos, validadores=None)`
+### `Efeitos(sistema, permitidos, validadores=None, pastas_upload=())`
 
 ```python
 permitidos -> frozenset                                    # propriedade
+pastas_upload -> tuple                                     # propriedade; vem de config web.pastas_upload
 rodar(nome, entrada=None, **args) -> Saida                 # efeitos que são comando
 sinalizar(pid, inicio, sinal, boot_id) -> None             # sinal é o NOME do efeito: "sinal_parar", ...
 mover(origem, destino, efeito, max_bytes) -> None          # efeito: "arquivo_quarentena" ou "arquivo_restaurar"
@@ -90,7 +91,15 @@ permitidos_por_modo(modo) -> frozenset                     # função do módulo
   sobrescrever destino (`FileExistsError`); arquivo com mais de um nome (hard
   link) ou maior que `max_bytes` é recusado. Entre partições, copia com `fsync`
   e só então remove a origem.
-- `modo_arquivo` nunca liga setuid, setgid nem sticky.
+  Além disso, a origem da quarentena e o destino da restauração têm de estar
+  dentro de `pastas_upload` (regra de prefixo + `/`) e fora de
+  `PASTAS_PROIBIDAS` (`/etc`, `/usr`, `/var/lib`, `/var/log`, `/var/spool`, ...);
+  senão `EfeitoNegado`. Sem `pastas_upload`, nenhum arquivo entra nem sai.
+  `pastas_upload` com pasta de sistema, rasa (`/var`) ou suja levanta `ValueError`.
+  `principal.efeitos_do_modo` passa `cfg["web"]["pastas_upload"]`.
+- `modo_arquivo` nunca liga setuid, setgid nem sticky. Com `arquivo_restaurar`,
+  só em arquivo dentro de `pastas_upload` e nunca com execução ou escrita para
+  grupo e outros (`modo & 0o133` tem de ser zero: 0644 e 0600 passam).
 
 `Sistema(relogio=time.monotonic, raiz="/")` é o executor real, com
 `executar(comando, args, entrada=None)`, `sinalizar(pid, inicio, sinal, boot_id)`
@@ -117,9 +126,9 @@ com `-` nem ter caractere de controle. Tipos (lista fechada, `VALIDADORES`):
 |---|---|
 | `porta` | inteiro de 1 a 65535 |
 | `inteiro` | inteiro entre `minimo` e `maximo` |
-| `ip` | endereço IPv4 ou IPv6, sem zona; sai na forma canônica |
-| `rede` | rede em CIDR, sem bits de host |
-| `unidade` | nome de unidade do systemd com sufixo conhecido (`ssh.service`) |
+| `ip` | endereço IPv4 ou IPv6, sem zona; sai na forma canônica; IPv4 mapeado (`::ffff:a.b.c.d`) vira IPv4; `0.0.0.0` e `::` recusados |
+| `rede` | rede em CIDR, sem bits de host; prefixo mínimo /8 (IPv4) e /32 (IPv6) |
+| `unidade` | nome de unidade do systemd com sufixo conhecido (`ssh.service`), começando por letra ou dígito, sem barra invertida |
 | `usuario` | nome de conta; em comando que roda como a conta, ela tem de existir e não ter uid 0 |
 | `caminho` | caminho absoluto, sem `..`, sob um dos `prefixos` |
 | `cursor` | cursor do journald (`s=...;i=...`) |
@@ -181,8 +190,8 @@ O código 0 é sempre aceito; a coluna de notas diz quando há outros.
 | `systemd_seguranca_texto` | `systemd-analyze security --no-pager {unidade}` | `unidade` (unidade) | 30 s, 1 MiB | - |
 | **JOURNALD** | | | | |
 | `journal_cursor` | `journalctl -o json --no-pager -n 1 --output-fields=_BOOT_ID` | - | 10 s, 1 MiB | - |
-| `journal_ssh` | `journalctl -o json --no-pager --after-cursor={cursor} _SYSTEMD_UNIT=ssh.service _SYSTEMD_UNIT=sshd.service` | `cursor` (cursor) | 20 s, 4 MiB | - |
-| `journal_sudo` | `journalctl -o json --no-pager --after-cursor={cursor} _COMM=sudo` | `cursor` (cursor) | 20 s, 4 MiB | - |
+| `journal_ssh` | `journalctl -o json --no-pager --after-cursor={cursor} -n 20000 _SYSTEMD_UNIT=ssh.service _SYSTEMD_UNIT=sshd.service` | `cursor` (cursor) | 20 s, 4 MiB | - |
+| `journal_sudo` | `journalctl -o json --no-pager --after-cursor={cursor} -n 20000 _COMM=sudo` | `cursor` (cursor) | 20 s, 4 MiB | - |
 | **PACOTES** | | | | |
 | `apt_atualizaveis` | `apt-get -s -o Debug::NoLocking=true upgrade` | - | 120 s, 2 MiB | - |
 | `dpkg_pacotes` | `dpkg-query -W -f=${Package}\t${Version}\t${Architecture}\t${db:Status-Abbrev}\n` | - | 30 s, 4 MiB | - |
@@ -192,7 +201,7 @@ O código 0 é sempre aceito; a coluna de notas diz quando há outros.
 | `docker_ids` | `docker ps -q` | - | 15 s, 1 MiB | - |
 | `docker_inspecionar` | `docker inspect {id}` | `id` (conteiner) | 15 s, 2 MiB | - |
 | **BANCOS** | | | | |
-| `redis_ping` | `redis-cli -h 127.0.0.1 PING` | - | 5 s, 1 MiB | códigos 0, 1 |
+| `redis_ping` | `redis-cli -h 127.0.0.1 PING` | - | 5 s, 1 MiB | - |
 | `psql_hba` | `psql -XAt -c select type,database,user_name,address,netmask,auth_method,error from pg_hba_file_rules` | `usuario` (usuario) | 10 s, 1 MiB | roda como `usuario` |
 | `mysql_usuarios` | `mysql -B -N -e select user,host,plugin,authentication_string='' from mysql.user` | - | 10 s, 1 MiB | - |
 | **AUDITD** | | | | |
@@ -237,7 +246,7 @@ O que a captura real mostrou (detalhes em `docs/fatos-verificados.md`):
   Faz cerca de dez conexões seguidas ao sshd: a origem local tem de ficar fora das regras de banimento.
 - `systemd_seguranca` (JSON) só traz os itens; a nota geral só existe em `systemd_seguranca_texto`.
 - `journal_ssh` e `journal_sudo`: cursor bem formado que não existe mais devolve o diário inteiro, com
-  código 0. O teto corta (`truncada`); o coletor descarta o que já viu. Em `journal_sudo` só vale a
+  código 0. O teto de 20000 linhas (`-n`) guarda as mais novas; o de bytes corta (`truncada`); o coletor descarta o que já viu. Em `journal_sudo` só vale a
   entrada com `_EXE=/usr/bin/sudo` (a falha de senha vem com o `_UID` de quem tentou, não com 0).
 - `dpkg_verificar` sai com código 0 mesmo havendo diferenças: o achado está no texto.
 - `redis_ping`: quando o servidor exige senha, `NOAUTH` sai na saída padrão com código 0.
@@ -285,7 +294,7 @@ Rede.pedir(rota, corpo=None, segredo=None, tempo_s=None) -> Resposta
 Rede.chamadas                              # deque de (rota, status ou tipo do erro), sem segredo
 Resposta(status, corpo, cabecalhos)        # corpo em bytes; .dados devolve o JSON ou None
 RedeErro(tipo, mensagem, rota="", status=None, detalhe="")
-base_ollama(url) -> str
+base_ollama(url) -> str                    # só http://<loopback>:<porta 1024 a 65535>; sem porta, 11434
 transporte_urllib(metodo, url, cabecalhos, corpo, tempo_s, max_bytes, usar_proxy, relogio=time.monotonic)
 ```
 
@@ -327,7 +336,11 @@ transporte_urllib(metodo, url, cabecalhos, corpo, tempo_s, max_bytes, usar_proxy
 
 ## 3. `guardiao/estado.py`
 
-Tudo na pasta de dados, com pastas 0700 e arquivos 0600. O relógio é injetado:
+Tudo na pasta de dados, com pastas 0700 e arquivos 0600. Pasta que já existe
+mais aberta é apertada para 0700; pasta que é link ou de outro dono levanta
+`ErroEstado`. O diário é lido sem seguir link (`O_NOFOLLOW`). Em `Pedidos`, item
+rejeitado cujo nome já existe em `rejeitados/` ganha sufixo `.1`, `.2`, ...: a
+fila nunca trava. O relógio é injetado:
 `relogio()` devolve `datetime` com fuso.
 
 ```python
@@ -357,8 +370,11 @@ gravar_lista(pasta, nome, linhas) -> str                     # arquivo de texto 
   de cima; a primeira aponta para `GENESE`). `registros` é a lista fechada de
   valores de `registro`. `registrar` faz `fsync` e levanta `ErroDiario` se não
   gravar: sem intenção gravada não há efeito. Ao passar de `max_bytes` o arquivo
-  vira `<nome>-000001.jsonl` e a cadeia continua no novo. `verificar` acusa
-  linha alterada, removida ou fora de ordem; o corte das últimas linhas só é
+  vira `<nome>-000001.jsonl` e a cadeia continua no novo. Quando o giro apaga
+  os arquivos mais velhos, grava antes `<nome>.ancora` (`{"seq", "anterior"}`
+  da primeira linha que sobra). `verificar` acusa linha alterada, removida ou
+  fora de ordem e também o início removido: a primeira linha tem de ser a
+  `seq` 1 apontando para `GENESE` ou conferir com a âncora; o corte das últimas linhas só é
   detectado se a `cabeca()` tiver sido guardada fora do diário (no `Armazem`) e
   passada de volta.
 - `Pedidos`: um arquivo por pedido, com nome derivado do instante e do

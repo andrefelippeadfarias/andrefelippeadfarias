@@ -195,6 +195,23 @@ class TestEfeitosDoModo(Base):
         self.assertTrue(all(sistema.EFEITOS[n].classe == "desfazer" for n in efeitos.permitidos))
         self.assertNotIn("nft_aplicar", efeitos.permitidos)
 
+    def test_em_qualquer_modo_libera_so_desfazer(self):
+        # JOR-04: desfazer pedido pelo dono vale em observar e em parado; sem o pedido, nada.
+        desfazer = frozenset(n for n, e in sistema.EFEITOS.items() if e.classe == "desfazer")
+        self.assertTrue(desfazer)
+        self.assertEqual(principal.modo_efetivo(self.amb), "observar")
+        self.assertEqual(principal.efeitos_do_modo(self.amb, em_qualquer_modo=True).permitidos, desfazer)
+        self.assertEqual(principal.efeitos_do_modo(self.amb, em_qualquer_modo=False).permitidos, frozenset())
+        (self.amb.pasta_dados / "PARAR").write_text("")
+        self.assertEqual(principal.modo_efetivo(self.amb), "parado")
+        self.assertEqual(principal.efeitos_do_modo(self.amb, em_qualquer_modo=True).permitidos, desfazer)
+        self.assertEqual(principal.efeitos_do_modo(self.amb).permitidos, frozenset())
+
+    def test_em_qualquer_modo_em_proteger_continua_tudo(self):
+        self.preparar_proteger()
+        self.assertEqual(principal.efeitos_do_modo(self.amb, em_qualquer_modo=True).permitidos,
+                         frozenset(sistema.EFEITOS))
+
     def test_proteger_tudo(self):
         self.preparar_proteger()
         validadores = {"nft_aplicar": lambda s: True}

@@ -7,6 +7,7 @@ from guardiao import modelos, principal, tempo
 from guardiao.acoes import executor as ex
 from guardiao.estado import ErroDiario
 from tests.base import Base
+from tests.test_acoes_processos import BaseProcessos
 from tests.test_acoes_firewall import NftFalso
 
 CONFIG = {"administradores": {"ips": ["198.51.100.0/24"]}, "telegram": {"id_dono": 1}, "ollama": {"uid": 998}}
@@ -246,3 +247,91 @@ class TestReais(Comum):
         self.assertEqual(self.executor.aplicar(self.bloqueio("203.0.113.8")), "faria")
         self.assertEqual(self.executor.desfazer(acao.id), "desfeito")
         self.assertEqual(self.nft.elementos, {})
+
+
+class TestCongeladoPorPrazo(BaseProcessos):
+    """FAL-01c: o congelamento vence sozinho, em qualquer modo, e o processo volta a rodar."""
+
+    def setUp(self):
+        super().setUp()
+        self.executor = ex.Executor(self.amb)
+        self.proteger()
+        self.processo()
+        self.congelar = self.acao(origem="regra")
+        self.assertEqual(self.executor.aplicar(self.congelar), "feito")
+        self.assertEqual(self.sim.processos[4242].estado, "parado")
+
+    def ids(self):
+        return [i["acao"]["id"] for i in self.executor.ativas()]
+
+    def test_antes_do_prazo_nada_acontece(self):
+        self.avancar(59 * 60)
+        self.assertEqual(self.executor.conciliar(), [])
+        self.assertEqual(self.executor.soltos_por_prazo, [])
+        self.assertEqual(self.sim.processos[4242].estado, "parado")
+        self.assertEqual(self.ids(), [self.congelar.id])
+
+    def test_prazo_vencido_descongela_em_qualquer_modo(self):
+        for modo in ("proteger", "parado", "observar"):
+            with self.subTest(modo=modo):
+                if modo != "proteger":
+                    self.proteger_de_novo_e_congelar(modo)
+                self.avancar(61 * 60)
+                self.assertEqual(self.executor.conciliar(), [self.congelar.id])
+                self.assertEqual(self.sim.processos[4242].estado, "vivo")
+                self.assertNotIn(self.congelar.id, self.ids())
+                self.assertEqual(self.executor.soltos_por_prazo,
+                                 [{"id": self.congelar.id, "pid": 4242, "resultado": "desfeito"}])
+                self.assertEqual(self.executor.conciliar(), [])
+                self.assertEqual(self.executor.soltos_por_prazo, [])
+
+    def proteger_de_novo_e_congelar(self, modo):
+        """Congela de novo (outro início) em proteger e depois passa para `modo`."""
+        if self.amb.arquivo_parar.exists():
+            self.amb.arquivo_parar.unlink()
+        self.proteger()
+        self.sim.processos.clear()
+        self.processo(inicio=100 + len(modo))
+        self.congelar = self.acao(inicio=100 + len(modo), origem="regra")
+        self.assertEqual(self.executor.aplicar(self.congelar), "feito")
+        if modo == "parado":
+            self.amb.arquivo_parar.touch()
+        else:
+            principal.mudar_modo(self.amb, "observar")
+        self.assertEqual(principal.modo_efetivo(self.amb), modo)
+
+    def test_processo_que_morreu_congelado(self):
+        self.sim.processos[4242].estado = "morto"
+        self.sincronizar()
+        self.avancar(61 * 60)
+        self.assertEqual(self.executor.conciliar(), [self.congelar.id])
+        self.assertEqual(self.ids(), [])
+        self.assertEqual(self.diario()[-1]["registro"], "expirado")
+        self.assertEqual(self.diario()[-1]["motivo"], "processo já não existe")
+        self.assertEqual(self.executor.soltos_por_prazo[0]["resultado"], "expirado")
+        self.assertEqual(self.executor.conciliar(), [])
+
+    def test_congelamento_antigo_sem_duracao_ainda_se_desfaz(self):
+        antigo = dict(self.congelar.para_dict(), parametros={}, id="ac-00000000a1b2")
+        self.amb.diario.registrar("feito", acao=antigo)
+        self.avancar(30 * 86400)
+        self.assertIn("ac-00000000a1b2", self.ids())  # sem prazo: continua valendo
+        self.assertEqual(self.executor.desfazer("ac-00000000a1b2", em_qualquer_modo=True), "desfeito")
+
+    def test_liberados(self):
+        chave = (4242, 99, self.sim.boot_id)
+        self.assertEqual(self.executor.liberados(), frozenset())  # congelado: não está liberado
+        self.assertEqual(self.executor.desfazer(self.congelar.id, em_qualquer_modo=True), "desfeito")
+        self.assertEqual(self.executor.liberados(), frozenset({chave}))
+        # pelo prazo
+        self.sim.processos.clear()
+        self.processo(inicio=200)
+        outro = self.acao(inicio=200, origem="regra")
+        self.assertEqual(self.executor.aplicar(outro), "feito")
+        self.assertNotIn((4242, 200, self.sim.boot_id), self.executor.liberados())
+        self.avancar(61 * 60)
+        self.executor.conciliar()
+        self.assertIn((4242, 200, self.sim.boot_id), self.executor.liberados())
+        # passados 30 dias, esquece
+        self.avancar(31 * 86400)
+        self.assertEqual(self.executor.liberados(), frozenset())

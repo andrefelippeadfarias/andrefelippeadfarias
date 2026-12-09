@@ -59,11 +59,11 @@ def _conferir(amb, pid: int, inicio: int, condicao):
     return estado
 
 
-def _sinal(amb, acao, efeito: str):
+def _sinal(amb, acao, efeito: str, em_qualquer_modo: bool = False):
     """Envia o sinal. Devolve None se saiu, ou o nome do erro: faria, divergente, terminado, falha."""
     alvo = acao.alvo
     try:
-        principal.efeitos_do_modo(amb).sinalizar(alvo["pid"], alvo["inicio"], efeito, alvo["boot_id"])
+        principal.efeitos_do_modo(amb, em_qualquer_modo=em_qualquer_modo).sinalizar(alvo["pid"], alvo["inicio"], efeito, alvo["boot_id"])
     except EfeitoNegado as e:
         return "faria", e.motivo[:200]
     except IdentidadeDivergente:
@@ -90,10 +90,10 @@ def congelar(amb, acao) -> str:
     return _registrar(amb, "incerto", acao, "não deu para confirmar que o processo parou")
 
 
-def descongelar(amb, acao) -> str:
-    """SIGCONT (classe desfazer: vale também em contenção); conferência: estado diferente de 'T'."""
+def descongelar(amb, acao, em_qualquer_modo: bool = False) -> str:
+    """SIGCONT (classe desfazer: vale em contenção; pedido do dono, em qualquer modo); confere estado != 'T'."""
     _registrar(amb, "intencao", acao, "desfazer")
-    erro = _sinal(amb, acao, "sinal_continuar")
+    erro = _sinal(amb, acao, "sinal_continuar", em_qualquer_modo or acao.origem == "dono")
     if erro is not None:
         tipo, motivo = erro
         if tipo == "terminado":

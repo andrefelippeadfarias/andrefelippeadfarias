@@ -13,7 +13,8 @@ from guardiao.acoes import arquivos, evidencias, firewall, processos
 from guardiao.acoes import vigentes as vig
 from guardiao.estado import ErroDiario
 
-LIDOS_DO_DIARIO = 20000  # com 5000, sob ataque, os bloqueios de 7 dias sumiam em dois dias
+LIDOS_DO_DIARIO = 20000
+LIBERADOS_DIAS = 30  # com 5000, sob ataque, os bloqueios de 7 dias sumiam em dois dias
 FALHAS_PARA_DISJUNTOR = 2
 HORA_S = 3600
 
@@ -42,6 +43,15 @@ def _altera_servidor(tipo: str) -> bool:
         return True
 
 
+def acao_do_diario(dados) -> modelos.Acao:
+    """Acao de um registro do diário. Congelamento gravado antes de ter prazo ganha o prazo padrão do catálogo."""
+    if isinstance(dados, dict) and dados.get("tipo") == "congelar_processo" \
+            and isinstance(dados.get("parametros"), dict) and "duracao" not in dados["parametros"]:
+        padrao = modelos.do_catalogo("acoes", "congelar_processo")["prazo_padrao"]
+        dados = dict(dados, parametros=dict(dados["parametros"], duracao=padrao))
+    return modelos.Acao.de_dict(dados)
+
+
 class Executor:
     """Aplica ações aprovadas pelas funções de `acoes` (padrão: `juntar()`)."""
 
@@ -50,6 +60,7 @@ class Executor:
         self.acoes = dict(acoes) if acoes is not None else juntar()
         self._cabeca_lida = None
         self._lidos = []
+        self.soltos_por_prazo: list = []  # congelamentos que o prazo soltou no último conciliar
 
     # -- leitura --------------------------------------------------------------------
     def _registros(self) -> list:
@@ -87,10 +98,10 @@ class Executor:
         if falhas >= FALHAS_PARA_DISJUNTOR:
             self._disjuntor(f"{FALHAS_PARA_DISJUNTOR} falhas seguidas ({acao.tipo})")
 
-    def _chamar(self, funcao, acao) -> str:
+    def _chamar(self, funcao, acao, **extras) -> str:
         """Chama a função; ErroDiario abre o disjuntor; outra exceção vira 'falhou' com o nome da classe."""
         try:
-            return funcao(self.amb, acao)
+            return funcao(self.amb, acao, **extras)
         except ErroDiario:
             self._disjuntor("diário não grava")
             return "falhou"
@@ -117,19 +128,27 @@ class Executor:
     def negar(self, acao, parecer) -> None:
         self._registrar("negado", acao, parecer.regra)
 
-    def desfazer(self, id_acao: str) -> str:
+    def desfazer(self, id_acao: str, em_qualquer_modo: bool = False) -> str:
+        """Desfaz a ação vigente pelo id. `em_qualquer_modo=True` só quando o dono pediu."""
         item = next((i for i in self.ativas() if i["acao"].get("id") == id_acao), None)
         if item is None:
             self.amb.diario.registrar("falhou", motivo="ação não está valendo")
             return "falhou"
-        acao = modelos.Acao.de_dict(item["acao"])
+        acao = acao_do_diario(item["acao"])
         par = self.acoes.get(acao.tipo)
         if par is None or par[1] is None:
             return self._registrar("falhou", acao, "não tem volta")
+        if em_qualquer_modo:
+            return self._chamar(par[1], acao, em_qualquer_modo=True)
         return self._chamar(par[1], acao)
 
     def conciliar(self) -> list:
-        """Grava 'expirado' para o que venceu e ainda consta como feito; nenhum efeito (o kernel já tirou)."""
+        """Grava 'expirado' para o que venceu e ainda consta como feito (o kernel já tirou).
+
+        Congelamento vencido é diferente: o kernel não solta sozinho. Manda o processo continuar
+        (desfazer, em qualquer modo) e anota em `soltos_por_prazo`.
+        """
+        self.soltos_por_prazo = []
         agora = self.amb.relogio()
         ultimo: dict = {}
         acoes: dict = {}
@@ -152,9 +171,33 @@ class Executor:
             except ValueError:
                 continue
             if prazo is not None and tempo.restante(primeiro[ident], prazo, agora) <= 0:
-                self.amb.diario.registrar("expirado", acao=acoes[ident], motivo="prazo vencido")
+                if acoes[ident].get("tipo") == "congelar_processo":
+                    self._soltar_congelado(acoes[ident])
+                else:
+                    self.amb.diario.registrar("expirado", acao=acoes[ident], motivo="prazo vencido")
                 vencidas.append(ident)
         return vencidas
+
+    def _soltar_congelado(self, dados: dict) -> None:
+        """SIGCONT no congelamento vencido; se o processo já não existe, só grava 'expirado'."""
+        alvo = dados.get("alvo") if isinstance(dados.get("alvo"), dict) else {}
+        pid = alvo.get("pid")
+        par = self.acoes.get("congelar_processo")
+        try:
+            acao = acao_do_diario(dados)
+        except Exception:  # noqa: BLE001 - registro estragado: não fica vigente para sempre
+            acao = None
+        sumiu = acao is None or processos.estado_do_processo(self.amb, alvo.get("pid"), alvo.get("inicio")) \
+            == processos.SUMIU
+        if sumiu or par is None or par[1] is None:
+            self.amb.diario.registrar("expirado", acao=dados, motivo="processo já não existe")
+            resultado = "expirado"
+        else:
+            resultado = self._chamar(par[1], acao, em_qualquer_modo=True)
+            if resultado not in vig.RESULTADOS or resultado in vig.ATIVOS:
+                # 'faria' ou algo inesperado: não deixa a ação vigente para sempre
+                self.amb.diario.registrar("expirado", acao=dados, motivo="prazo vencido")
+        self.soltos_por_prazo.append({"id": dados.get("id"), "pid": pid, "resultado": resultado})
 
     def reaplicar(self, evento_id: str) -> str:
         """Recria a tabela com o tempo restante e marca cada ação de rede vigente como 'reaplicado'."""
@@ -196,4 +239,21 @@ class Executor:
         return frozenset(achados)
 
 
-__all__ = ["Executor", "juntar", "registrar_alerta"]
+    def liberados(self) -> frozenset:
+        """(pid, inicio, boot_id) de congelamentos cujo último registro é desfeito ou expirado (30 dias)."""
+        limite = self.amb.relogio() - timedelta(days=LIBERADOS_DIAS)
+        ultimo: dict = {}
+        for reg in self._registros():
+            acao = reg.get("acao")
+            if reg.get("registro") not in vig.RESULTADOS or not isinstance(acao, dict) \
+                    or acao.get("tipo") != "congelar_processo" or not isinstance(acao.get("id"), str):
+                continue
+            ultimo[acao["id"]] = (reg["registro"], tempo.ler(reg.get("ts")), acao.get("alvo"))
+        achados = set()
+        for registro, ts, alvo in ultimo.values():
+            if registro in ("desfeito", "expirado") and ts is not None and ts >= limite and isinstance(alvo, dict):
+                achados.add((alvo.get("pid"), alvo.get("inicio"), alvo.get("boot_id")))
+        return frozenset(achados)
+
+
+__all__ = ["Executor", "acao_do_diario", "juntar", "registrar_alerta"]

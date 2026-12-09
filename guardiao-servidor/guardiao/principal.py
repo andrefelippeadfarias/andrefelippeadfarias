@@ -22,7 +22,7 @@ from typing import Callable, Mapping, Optional
 from . import modelos, tempo
 from .estado import ORIGENS_DE_CONTENCAO, Armazem, Diario, ErroDiario, ErroEstado, Pedidos
 from .rede import Rede, transporte_urllib
-from .sistema import Efeitos, Leitor, Sistema, permitidos_por_modo
+from .sistema import EFEITOS, Efeitos, Leitor, Sistema, permitidos_por_modo
 
 ARQUIVO_PARAR = "PARAR"
 VERSAO_ESTADO = 1
@@ -32,6 +32,7 @@ COMANDOS = ("parar", "retomar", "modo", "desfazer", "desbloquear", "soltar_tudo"
             "aprovar_base", "testar_alerta", "ensaio", "registrar_avaliacao")
 VERSAO_MEMORIA = 1
 EFEITOS_DO_ENSAIO = frozenset({"nft_aplicar", "nft_desfazer"})
+EFEITOS_DE_DESFAZER = frozenset(nome for nome, efeito in EFEITOS.items() if efeito.classe == "desfazer")
 
 
 class ModoRecusado(ErroEstado):
@@ -147,10 +148,18 @@ def modo_efetivo(amb: Ambiente) -> str:
     return "observar"  # modo desconhecido, observar, ou proteger sem os pré-requisitos
 
 
-def efeitos_do_modo(amb: Ambiente, validadores: Optional[Mapping[str, Callable]] = None) -> Efeitos:
-    """O `Efeitos` do modo efetivo: único caminho para quem altera a máquina."""
-    return Efeitos(amb.sistema, permitidos_por_modo(modo_efetivo(amb)), validadores,
-                   pastas_upload=amb.cfg["web"]["pastas_upload"])
+def efeitos_do_modo(amb: Ambiente, validadores: Optional[Mapping[str, Callable]] = None,
+                    em_qualquer_modo: bool = False) -> Efeitos:
+    """O `Efeitos` do modo efetivo: único caminho para quem altera a máquina.
+
+    Com `em_qualquer_modo=True` (só para desfazer pedido pelo dono), soma aos efeitos do modo
+    todos os efeitos de classe `desfazer`: abrir o que o próprio guardião fechou vale em qualquer
+    modo, até em `observar` e `parado`. As ações automáticas usam o padrão (`False`).
+    """
+    permitidos = permitidos_por_modo(modo_efetivo(amb))
+    if em_qualquer_modo:
+        permitidos = permitidos | EFEITOS_DE_DESFAZER
+    return Efeitos(amb.sistema, permitidos, validadores, pastas_upload=amb.cfg["web"]["pastas_upload"])
 
 
 def efeitos_de_ensaio(amb: Ambiente, validadores: Optional[Mapping[str, Callable]] = None) -> Efeitos:

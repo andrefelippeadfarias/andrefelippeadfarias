@@ -159,14 +159,14 @@ class TestAcoes(Comum):
         self.assertEqual(self.diario()[-1]["acao"]["origem"], "dono")
 
     def test_desbloquear_em_observar(self):
+        # JOR-04: soltar o que o guardião fechou vale em qualquer modo
+        self.nft.elementos[("banidos4", "203.0.113.9")] = 60
         texto = self.atender("desbloquear", {"ip": "203.0.113.9"})
-        self.assertEqual(texto, "desbloquear: apenas registrado: o guardião está em modo observar")
-        self.assertEqual(self.registros()[-1], "faria")
-        self.afirmar_zero_efeitos()
+        self.assertEqual(texto, "desbloquear: feito")
+        self.assertEqual(self.nft.elementos, {})
 
     def test_trava_nega(self):
-        texto = self.atender("desbloquear", {"ip": "203.0.113.9"})
-        self.assertIn("observar", texto)
+        # a política ainda nega qualquer comando com ação em parado (regra modo_parado)
         self.amb.arquivo_parar.touch()
         texto = self.atender("desbloquear", {"ip": "203.0.113.9"})
         self.assertEqual(texto, "desbloquear: a trava negou (modo_parado)")
@@ -206,6 +206,109 @@ class TestAcoes(Comum):
         self.assertEqual(comandos._base_aprovada(self.amb), {})
 
 
+class TestDesfazerDoDono(Comum):
+    """JOR-04: desfazer pedido pelo dono vale em qualquer modo; o automático, não."""
+
+    IP = "203.0.113.9"
+    CONFIG = dict(Comum.CONFIG, web={"pastas_upload": ["/var/www/site/uploads"]})
+
+    def bloqueio_valendo(self, modo):
+        self.proteger()
+        acao = modelos.nova_acao("bloquear_ip", {"ip": self.IP}, {"duracao": "1h"}, "ev-0123456789ab", "regra",
+                                 tempo.iso(self.agora))
+        self.assertEqual(self.executor.aplicar(acao), "feito")
+        if modo == "observar":
+            principal.mudar_modo(self.amb, "observar")
+        elif modo == "parado":
+            self.amb.arquivo_parar.touch()
+        elif modo == "contencao":
+            principal.acionar_disjuntor(self.amb, "teste")
+        self.assertEqual(principal.modo_efetivo(self.amb), modo)
+        return acao
+
+    def de_rede(self):
+        return [i for i in self.executor.ativas() if i["acao"]["tipo"] in ("bloquear_ip", "bloquear_saida")]
+
+    def conferir_solto(self, antes):
+        self.assertGreater(len(self.sim.comandos("nft_desfazer")), antes)
+        self.assertNotIn(("banidos4", self.IP), self.nft.elementos)
+        self.assertEqual(self.de_rede(), [])
+
+    def test_soltar_tudo_em_todo_modo(self):
+        for modo in ("observar", "contencao", "proteger"):
+            with self.subTest(modo=modo):
+                self.setUp()
+                self.bloqueio_valendo(modo)
+                antes = len(self.sim.comandos("nft_desfazer"))
+                self.assertEqual(self.atender("soltar_tudo"), "soltar tudo: feito")
+                self.assertEqual(self.registros()[-1], "feito")
+                self.conferir_solto(antes)
+
+    def test_desbloquear_em_todo_modo(self):
+        for modo in ("observar", "contencao", "proteger"):
+            with self.subTest(modo=modo):
+                self.setUp()
+                self.bloqueio_valendo(modo)
+                antes = len(self.sim.comandos("nft_desfazer"))
+                self.assertEqual(self.atender("desbloquear", {"ip": self.IP}), "desbloquear: feito")
+                self.assertEqual(self.registros()[-1], "feito")
+                self.assertNotIn(("banidos4", self.IP), self.nft.elementos)
+                self.assertGreater(len(self.sim.comandos("nft_desfazer")), antes)
+
+    def test_desfazer_por_id_em_todo_modo(self):
+        for modo in ("observar", "parado", "contencao", "proteger"):
+            with self.subTest(modo=modo):
+                self.setUp()
+                acao = self.bloqueio_valendo(modo)
+                antes = len(self.sim.comandos("nft_desfazer"))
+                self.assertEqual(self.atender("desfazer", {"id": acao.id}), "desfazer: desfeito")
+                self.conferir_solto(antes)
+
+    def test_desfazer_automatico_sem_efeito_em_observar_e_parado(self):
+        for modo in ("observar", "parado"):
+            with self.subTest(modo=modo):
+                self.setUp()
+                acao = self.bloqueio_valendo(modo)
+                antes = len(self.sim.efeitos_feitos())
+                self.assertEqual(self.executor.desfazer(acao.id), "faria")
+                self.assertEqual(len(self.sim.efeitos_feitos()), antes)
+                self.assertIn(("banidos4", self.IP), self.nft.elementos)
+
+    def test_parado_descongelar_pelo_dono(self):
+        self.proteger()
+        self.sim.processo(4242, inicio=99, estado="parado")
+        self.sim.arquivo("/proc/4242/stat", "4242 (php) T " + " ".join(["0"] * 18 + ["99"] + ["0"] * 5) + "\n")
+        alvo = {"pid": 4242, "inicio": 99, "boot_id": BOOT_ID}
+        congelar = modelos.nova_acao("congelar_processo", alvo, {"duracao": "1h"}, "ev-0123456789ab", "regra", tempo.iso(self.agora))
+        self.amb.diario.registrar("feito", acao=congelar.para_dict())
+        self.amb.arquivo_parar.touch()
+        self.assertEqual(self.executor.desfazer(congelar.id), "faria")  # automático: nada
+        self.assertEqual(self.sim.efeitos_feitos(), [])
+
+        def continuar(*_a):
+            self.sim.arquivo("/proc/4242/stat", "4242 (php) S " + " ".join(["0"] * 18 + ["99"] + ["0"] * 5) + "\n")
+        self.amb.dormir = continuar
+        texto = self.atender("desfazer", {"id": congelar.id})
+        self.assertEqual(texto, "desfazer: desfeito")
+        self.assertEqual(self.sim.processos[4242].estado, "vivo")
+        self.assertTrue(self.sim.efeitos_feitos())
+
+    def test_observar_restaurar_arquivo_pelo_dono(self):
+        from guardiao import higiene
+        caminho = "/var/www/site/uploads/shell.php"
+        self.proteger()
+        self.sim.arquivo(caminho, b"<?php x(); ?>\n")
+        acao = modelos.nova_acao("quarentena_arquivo", {"caminho": higiene.caminho_seguro(caminho)}, {},
+                                 "ev-0123456789ab", "regra", tempo.iso(self.agora))
+        self.assertEqual(self.executor.aplicar(acao), "feito")
+        self.assertFalse(self.sim.existe(caminho))
+        principal.mudar_modo(self.amb, "observar")
+        self.assertEqual(self.executor.desfazer(acao.id), "faria")  # automático: nada
+        self.assertFalse(self.sim.existe(caminho))
+        self.assertEqual(self.atender("desfazer", {"id": acao.id}), "desfazer: desfeito")
+        self.assertTrue(self.sim.existe(caminho))
+
+
 class TestEncerrar(Comum):
     def setUp(self):
         super().setUp()
@@ -224,7 +327,7 @@ class TestEncerrar(Comum):
         acoes["encerrar_processo"] = (falso("encerrar_processo"), None)
         self.executor = Executor(self.amb, acoes)
         self.alvo = {"pid": 4242, "inicio": 99, "boot_id": BOOT_ID}
-        self.congelar = modelos.nova_acao("congelar_processo", self.alvo, {}, "", "dono", tempo.iso(self.agora))
+        self.congelar = modelos.nova_acao("congelar_processo", self.alvo, {"duracao": "1h"}, "", "dono", tempo.iso(self.agora))
         self.amb.diario.registrar("feito", acao=self.congelar.para_dict())
         self.foto = self.fotografia(self.fato("processo", chave_="4242-99", pid=4242, inicio=99, uid=33, euid=33,
                                               exe="/usr/bin/php", unidade=None))

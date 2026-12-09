@@ -30,6 +30,7 @@ Uma IA pequena, que roda no próprio servidor (Ollama), só dá segunda opinião
 - **Ele não vê tudo.** Coisas muito rápidas e a leitura de dados por quem já entrou podem passar.
 - **A IA pequena erra.** Por isso ela nunca decide sozinha e nunca "perdoa" o que uma regra condenou.
 - **Vai haver bloqueio errado de vez em quando:** um IP legítimo por até 1 hora, um arquivo na quarentena (uma pasta separada e segura), um programa encerrado. Quase tudo se desfaz com um comando. Programa encerrado não volta.
+- **Programa suspeito volta a rodar depois de 1 hora** se não foi confirmado como ameaça. O congelamento tem prazo; o guardião avisa e continua alertando.
 - **Se o servidor já estava invadido na instalação**, ele pode aprender o invasor como "normal".
 - **Servidor desligado não avisa.** Se o resumo diário não chegar, desconfie.
 - **Não substitui** backup fora do servidor, atualização do sistema, chave SSH forte, o firewall do painel do provedor nem CDN. Não segura ataque de enxurrada de tráfego (DDoS).
@@ -116,7 +117,7 @@ Faça na ordem. Não pule para o modo proteger antes do passo 8.
 | `desfazer ID` | Desfaz uma ação |
 | `desbloquear IP` | Solta um IP |
 | `encerrar ID` | Encerra um programa congelado |
-| `soltar-tudo` | Remove todos os bloqueios (funciona mesmo com o guardião travado) |
+| `soltar-tudo` | Remove todos os bloqueios. Funciona em qualquer modo, com o guardião travado e até com o config quebrado |
 | `isolar MIN` | Isola o servidor por MIN minutos |
 | `parar` / `retomar` | Para e volta a vigiar |
 | `modo observar` / `modo proteger` | Troca o modo |
@@ -163,28 +164,33 @@ Em alertas de site WordPress vem também: apagar o arquivo não basta; atualize 
 
 ## Emergência: fiquei trancado para fora
 
-Primeiro: **todo bloqueio vence sozinho**. O primeiro bloqueio de um IP dura 1 hora. Se não tiver pressa, espere.
+Primeiro: **todo bloqueio de rede vence sozinho**. O primeiro bloqueio de um IP dura 1 hora. Se não tiver pressa, espere.
 
-Se tiver pressa, entre pelo **console de emergência do provedor** e rode, nesta ordem, parando quando resolver:
+Se tiver pressa, entre pelo **console de emergência do provedor** e rode:
 
 ```
 sudo guardiao soltar-tudo
 ```
 
-Se não resolver, apague a tabela de bloqueios do guardião e pare o serviço:
+Esse comando funciona em qualquer modo (até parado), com o serviço ligado ou desligado, e até com o config quebrado (nesse caso ele avisa e usa as configurações de fábrica só para soltar os bloqueios).
+
+Se mesmo assim não resolver, pare o guardião e apague a tabela de bloqueios dele:
 
 ```
-sudo nft delete table inet guardiao
+sudo guardiao parar
 sudo systemctl stop guardiao
+sudo nft delete table inet guardiao
 ```
 
-Para impedir que ele volte a agir até você decidir:
+Para voltar depois, **nesta ordem**:
 
 ```
-sudo touch /var/lib/guardiao/PARAR
+sudo guardiao soltar-tudo
+sudo guardiao retomar
+sudo systemctl start guardiao
 ```
 
-Para voltar depois: `sudo guardiao retomar` e `sudo systemctl start guardiao`.
+O `soltar-tudo` antes de `retomar` é o que avisa o guardião de que os bloqueios antigos não valem mais. Sem ele, ao religar, o guardião recoloca os bloqueios que ainda estavam no prazo (é assim que ele se recupera de um reinício do servidor) e você pode ficar trancado de novo.
 
 ## Os modos
 

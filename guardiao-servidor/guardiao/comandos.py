@@ -110,7 +110,8 @@ def _agir(amb, executor, tipo: str, alvo: dict, parametros: dict, evento: str, f
     acao = modelos.nova_acao(tipo, alvo, parametros, evento, "dono", _agora_iso(amb))
     vigia = (memoria or {}).get("vigia") if isinstance(memoria, dict) else None
     situacao = politica.montar_situacao(amb.cfg, principal.modo_efetivo(amb), amb.relogio(), foto, _base_aprovada(amb),
-                                        vigia, executor.feitas_na_hora(), executor.evidencias(), os.getpid())
+                                        vigia, executor.feitas_na_hora(), executor.evidencias(), os.getpid(),
+                                        executor.liberados())
     parecer = politica.avaliar(acao, situacao)
     if not parecer.permitida:
         executor.negar(acao, parecer)
@@ -150,7 +151,7 @@ def _mudar_modo(amb, executor, argumentos, origem, foto, memoria) -> str:
 
 
 def _desfazer(amb, executor, argumentos, origem, foto, memoria) -> str:
-    resultado = executor.desfazer(_id(argumentos))
+    resultado = executor.desfazer(_id(argumentos), em_qualquer_modo=True)
     if resultado == "falhou":
         return "desfazer: falhou (a ação não está valendo ou não tem volta; veja o diário)"
     return "desfazer: " + _resultado(amb, resultado)

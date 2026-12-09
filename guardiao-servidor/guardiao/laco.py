@@ -26,6 +26,8 @@ ESPERA_CEREBRO_S = 900
 GRAVAR_MEMORIA_S = 60
 CONFLITO_S = 3600
 FALHAS_PARA_SAIR = 5
+ESPERA_TRAVA_S = 60
+PAUSA_TRAVA_S = 0.5
 FOLGA_CADENCIA_S = 0.5
 CADENCIAS = (("rapida", "rapida_s"), ("media", "media_s"), ("lenta", "lenta_s"))
 PASSOS = ("comandos", "modo", "coleta", "vigia", "decisao", "cerebro", "manutencao", "memoria")
@@ -332,8 +334,35 @@ class Guardiao:
         for ident, classe in falhas.items():
             self._ciclo["falhas"][f"detector:{ident}"] = classe
         eventos = correlacao.filtrar(eventos, mem_vigia, self.cfg, agora)
+        admins_antes = self._ips_admin(mem_vigia)
         correlacao.avancar(mem_vigia, foto, self.cfg, agora)
         self._ciclo["_novos"] = list(eventos)
+        if self._ips_admin(mem_vigia) != admins_antes:
+            self._admins_mudaram(foto)
+
+    @staticmethod
+    def _ips_admin(mem_vigia) -> frozenset:
+        ips = mem_vigia.get("ips_admin")
+        return frozenset(ips) if isinstance(ips, dict) else frozenset()
+
+    def _admins_mudaram(self, foto) -> None:
+        """Administrador novo (ou que saiu): recria a tabela já, para os conjuntos admins4/admins6."""
+        try:
+            if self._ciclo.get("modo") != "proteger":
+                return
+            tabela = next(iter(foto.de("tabela_guardiao")), None)
+            if tabela is None or not tabela.dados.get("presente"):
+                return
+            self._salvar_memoria()
+            # Ação automática precisa de um id de evento (contrato de Acao): um id próprio desta troca.
+            ips = ",".join(sorted(self._ips_admin(self.memoria["vigia"])))
+            ident = modelos.id_evento("admins", ips, tempo.iso(self._ciclo["_agora"]))
+            resultado = self.executor.reaplicar(ident)
+            self._ciclo.setdefault("acoes", []).append(("", "recriar_tabela", resultado))
+        except ErroDiario:
+            raise
+        except Exception as e:  # noqa: BLE001 - os bloqueios de antes continuam valendo
+            self._ciclo["falhas"]["admins"] = type(e).__name__
 
     # 5. decisão e ação
     def _passo_decisao(self) -> None:
@@ -376,7 +405,8 @@ class Guardiao:
             # A cada ação (seção 4): a evidência guardada e o teto por hora das ações anteriores contam.
             situacao = politica.montar_situacao(
                 self.cfg, modo, agora, self._foto_atual(), self._base, self.memoria["vigia"],
-                self.executor.feitas_na_hora(), self.executor.evidencias(), os.getpid())
+                self.executor.feitas_na_hora(), self.executor.evidencias(), os.getpid(),
+                liberados=self.executor.liberados())
             parecer = politica.avaliar(acao, situacao, decisao)
             if not parecer.permitida:
                 self.executor.negar(acao, parecer)
@@ -463,9 +493,14 @@ class Guardiao:
         if "media" not in self._ciclo["cadencias"]:
             return
         self.executor.conciliar()
+        self._avisar_soltos()
         if self._telegram_ligado:
             self.carteiro.reenviar()
         self._resumo_diario()
+
+    def _avisar_soltos(self) -> None:
+        for item in list(getattr(self.executor, "soltos_por_prazo", None) or ()):
+            self._avisar(mensagens.descongelado_por_prazo(item.get("id"), item.get("pid"), item.get("resultado")))
 
     def _resumo_diario(self) -> None:
         agora = self._ciclo["_agora"]
@@ -534,6 +569,7 @@ class Guardiao:
 
     def partida(self) -> None:
         self.executor.conciliar()
+        self._avisar_soltos()
         self._avisar(mensagens.inicio(guardiao.__version__, principal.modo_efetivo(self.amb)))
 
     def _laco_cerebro(self, parar) -> None:
@@ -545,11 +581,25 @@ class Guardiao:
             if not atendeu:
                 parar.wait(1)
 
+    def _esperar_trava(self, parar):
+        """A trava presa, ou None. Espera até ESPERA_TRAVA_S (um comando da linha de comando pode
+        estar com ela por alguns segundos); conta por tentativas, sem ler o relógio."""
+        tentativas = int(ESPERA_TRAVA_S / PAUSA_TRAVA_S)
+        for n in range(tentativas):
+            trava = Trava(self.amb.pasta_dados)
+            try:
+                trava.__enter__()
+                return trava
+            except OutraExecucao:
+                pass
+            if parar.is_set():
+                return None
+            self.amb.dormir(PAUSA_TRAVA_S)
+        return None
+
     def rodar(self, parar) -> int:
-        trava = Trava(self.amb.pasta_dados)
-        try:
-            trava.__enter__()
-        except OutraExecucao:
+        trava = self._esperar_trava(parar)
+        if trava is None:
             return 3
         try:
             try:

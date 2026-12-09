@@ -76,8 +76,27 @@ class TestPolitica(Base):
         object.__setattr__(acao, "alvo", {"ip": ip})
         return acao
 
+    def test_ja_liberado(self):
+        # FAL-01c: processo já solto (pelo dono ou pelo prazo) não é congelado de novo sozinho
+        liberado = politica.montar_situacao(self.cfg, "proteger", self.agora, self.foto,
+                                            liberados=[(4242, 99, BOOT_ID)])
+        self.assertEqual(liberado.liberados, frozenset({(4242, 99, BOOT_ID)}))
+        self.assertEqual(politica.montar_situacao(self.cfg, "proteger", self.agora).liberados, frozenset())
+        for origem in ("regra", "regra+cerebro"):
+            parecer = politica.avaliar(self.proc_acao("congelar_processo", 4242, 99, origem), liberado, self.dec())
+            self.assertEqual((parecer.permitida, parecer.regra), (False, "ja_liberado"), origem)
+        self.assertTrue(politica.avaliar(self.proc_acao("congelar_processo", 4242, 99, "dono"), liberado).permitida)
+        # encerrar_processo do mesmo alvo segue as regras de antes
+        for evidencias in ((), [(4242, 99, BOOT_ID)]):
+            antes = politica.montar_situacao(self.cfg, "proteger", self.agora, self.foto, evidencias=evidencias)
+            depois = politica.montar_situacao(self.cfg, "proteger", self.agora, self.foto, evidencias=evidencias,
+                                              liberados=[(4242, 99, BOOT_ID)])
+            acao = self.proc_acao("encerrar_processo", 4242, 99)
+            self.assertEqual(politica.avaliar(acao, antes, self.dec()), politica.avaliar(acao, depois, self.dec()))
+
     def proc_acao(self, tipo, pid, inicio, origem="regra", boot=BOOT_ID):
-        return self.acao(tipo, {"pid": pid, "inicio": inicio, "boot_id": boot}, origem=origem)
+        return self.acao(tipo, {"pid": pid, "inicio": inicio, "boot_id": boot},
+                         {"duracao": "1h"} if tipo == "congelar_processo" else None, origem=origem)
 
     # -- situação ------------------------------------------------------------------------
     def test_montar_situacao(self):

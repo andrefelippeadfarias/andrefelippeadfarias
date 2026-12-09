@@ -153,7 +153,7 @@ def texto(aviso, evento, decisao, resultados, cfg) -> str:
         reg = _registro(registro)
         linhas.append(f"- {cat['titulo']}: {RESULTADOS.get(reg, 'resultado ' + _fora(reg or 'desconhecido'))}")
         if reg in ("feito", "reaplicado", "divergente", "incerto") and cat["reversivel"]:
-            volta.append(f"- {cat['titulo']}: {cat['desfaz']}. Pelo Telegram: {_desfazer(acao, cat)}")
+            volta.append(f"- {cat['titulo']}: {cat['desfaz'].rstrip('.')}. Pelo Telegram: {_desfazer(acao, cat)}")
     if volta:
         linhas += ["", "Como desfazer:"] + volta
 
@@ -198,6 +198,27 @@ def sem_bloqueio(acao) -> str:
     titulo = modelos.do_catalogo("acoes", acao.tipo)["titulo"] if isinstance(acao, modelos.Acao) else "a ação"
     return cortar(f"[Gravidade ALTA] Não consegui bloquear.\n\nAção: {titulo}.\n"
                   "O ataque pode continuar. Confira o servidor e o firewall o quanto antes.")
+
+
+def descongelado_por_prazo(id_acao, pid, resultado) -> str:
+    """Aviso de que o prazo do congelamento venceu e o guardião mandou o processo continuar."""
+    numero = str(pid) if isinstance(pid, int) and not isinstance(pid, bool) and pid > 0 else "PID"
+    ident = _fora(id_acao) if id_acao else "ID"
+    if resultado == "desfeito":
+        return cortar(
+            f"O processo {numero} voltou a rodar.\n"
+            "O prazo de 1 hora do congelamento venceu.\n"
+            "O guardião não vai congelá-lo de novo sozinho.\n"
+            f"Se for mesmo uma ameaça: /encerrar {ident} só vale enquanto ele está congelado. "
+            f"Olhe o alerta original e, se for o caso, rode: sudo kill {numero}")
+    if resultado == "expirado":
+        return cortar(f"O prazo de 1 hora do congelamento do processo {numero} venceu.\n"
+                      "O processo já não existe. Não há nada a fazer.")
+    return cortar(
+        f"O prazo de 1 hora do congelamento do processo {numero} venceu.\n"
+        "Não foi possível descongelar o processo.\n"
+        f"Se ele ainda existe e deve voltar a rodar, rode: sudo kill -CONT {numero}\n"
+        f"Ação: {ident}")
 
 
 def teste() -> str:

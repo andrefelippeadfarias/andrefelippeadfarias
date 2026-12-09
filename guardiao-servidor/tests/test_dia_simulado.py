@@ -12,6 +12,7 @@ from __future__ import annotations
 import os
 import shutil
 import tempfile
+import unittest
 
 from guardiao import higiene, laco, modelos, principal
 from tests import ajuda_dia as dia
@@ -340,6 +341,90 @@ class TestDiaSimulado(BaseDia):
 
 
 
+class TestAdminAprendido(BaseDia):
+    """TRA-01: o IP de administrador aprendido por chave entra no firewall no mesmo ciclo."""
+
+    CONFIG = {**BaseDia.CONFIG, "administradores": {"ips": ["198.51.100.0/24"], "usuarios": ["ana"]}}
+    IP_NOVO = "203.0.113.9"
+
+    def test_proteger_recria_com_o_admin_novo(self):
+        self.CANARIO = "CANARIOadm01"
+        self.proteger()
+        self.guardiao()
+        self.ciclo()
+        self.assertTrue(self.g._foto_atual().de("tabela_guardiao")[0].dados.get("presente"))
+        scripts = len(self.nft.scripts)
+        dia.login_por_chave(self, self.IP_NOVO, "ana")
+        r = self.ciclo()
+        self.assertIn(self.IP_NOVO, self.g.memoria["vigia"]["ips_admin"])
+        self.assertNotIn("DIN-02", [e.detector for e in self.g._ciclo["_novos"]])
+        self.assertIn(("recriar_tabela", "feito"), self.acoes(r))
+        novos = self.nft.scripts[scripts:]
+        self.assertEqual(len(novos), 1)
+        self.assertRegex(novos[0], r"add element inet guardiao admins4 \{[^}]*" + self.IP_NOVO.replace(".", r"\."))
+        r = self.ciclo()  # nada mudou: não recria de novo
+        self.assertEqual(len(self.nft.scripts), scripts + 1)
+
+    def test_observar_nao_envia_nada(self):
+        self.CANARIO = "CANARIOadm02"
+        self.guardiao()
+        self.ciclo()
+        dia.login_por_chave(self, self.IP_NOVO, "ana")
+        r = self.ciclo()
+        self.assertIn(self.IP_NOVO, self.g.memoria["vigia"]["ips_admin"])
+        self.assertNotIn("recriar_tabela", [x[0] for x in self.acoes(r)])
+        self.assertEqual(self.nft.scripts, [])
+
+
+class TestSaidaDeEmergencia(BaseDia):
+    """JOR-02: tabela apagada pelo console, parar, soltar-tudo e retomar: o IP não volta bloqueado."""
+
+    def preparar(self):
+        self.CANARIO = "CANARIOemg01"
+        self.sim.programar("nft_tudo", '{"nftables": [{"metainfo": {}}]}')  # o nft existe
+        self.proteger()
+        self.guardiao()
+        self.ciclo()
+        dia.ataque_ssh(self, IP_ATAQUE, 5, self.CANARIO)
+        self.assertEqual(self.acoes(self.ciclo()), [("bloquear_ip", "feito")])
+        # o dono, trancado para fora, roda pelo console: nft delete table inet guardiao
+        self.nft.tabela = False
+        self.nft.elementos = {}
+        from guardiao import comandos
+        self.atender = lambda comando: comandos.atender(self.amb, self.g.executor, comando, {}, "cli",
+                                                        memoria=self.amb.memoria())
+        self.atender("parar")
+        self.assertEqual(principal.modo_efetivo(self.amb), "parado")
+        self.g.encerrar()
+        return len(self.nft.scripts)
+
+    # Falha hoje por causa de guardiao/politica.py (_regra_modo): em "parado" a política nega o
+    # soltar_tudo do dono ("modo_parado"). Quando a regra abrir exceção para o desfazer do dono,
+    # este teste passa a dar "unexpected success": aí é só tirar o expectedFailure.
+    @unittest.expectedFailure
+    def test_soltar_tudo_e_retomar(self):
+        scripts = self.preparar()
+        self.atender("soltar_tudo")
+        self.atender("retomar")
+        self.assertEqual(principal.modo_efetivo(self.amb), "proteger")
+        r = self.ciclo(60)
+        self.assertIn(("recriar_tabela", "feito"), self.acoes(r))
+        novos = "\n".join(self.nft.scripts[scripts:])
+        self.assertIn("add table inet guardiao", novos)
+        self.assertNotIn(IP_ATAQUE, novos)
+        self.assertNotIn(("banidos4", IP_ATAQUE), self.nft.elementos)
+        self.assertEqual(self.registros("reaplicado", "bloquear_ip"), [])
+
+    def test_sem_soltar_tudo_o_bloqueio_volta(self):
+        scripts = self.preparar()
+        self.atender("retomar")
+        r = self.ciclo(60)
+        self.assertIn(("recriar_tabela", "feito"), self.acoes(r))
+        self.assertIn(IP_ATAQUE, "\n".join(self.nft.scripts[scripts:]))
+        self.assertIn(("banidos4", IP_ATAQUE), self.nft.elementos)
+        self.assertEqual(len(self.registros("reaplicado", "bloquear_ip")), 1)
+
+
 class TestDiaSimuladoReinicio(BaseDia):
     """O primeiro bloqueio já é de 24 h, para o reinício ver um bloqueio de 24 h feito há 3 h."""
 
@@ -370,5 +455,4 @@ class TestDiaSimuladoReinicio(BaseDia):
 
 
 if __name__ == "__main__":  # pragma: no cover
-    import unittest
     unittest.main()

@@ -142,11 +142,15 @@ def coletar(leitor, cfg, agora, tipos=None, memoria=None, rede=None) -> Coleta:
             elif mot and not saidas:
                 estado = "erro"
                 c.erro("yara_achado", mot)
+            elif any(ruins and not lidos for lidos, ruins in [_analisar(s.saida) for s in saidas]):
+                # saída ilegível não é "arquivo limpo": os pedidos voltam para a fila
+                estado = "erro"
+                memoria["pedidos"] = pedidos
+                c.erro("yara_achado", "saída ilegível do yr")
             else:
                 estado = "ok"
                 varridos = 0
-                for s in saidas:
-                    por_arquivo, _ = _analisar(s.saida)
+                for por_arquivo, _ in (_analisar(s.saida) for s in saidas):
                     varridos += len(por_arquivo)
                     for arquivo, lista in por_arquivo.items():
                         guardados = {k: v for k, v in guardados.items() if v.get("arquivo") != arquivo}

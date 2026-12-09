@@ -42,6 +42,7 @@ class Situacao:
     portas_base: frozenset = frozenset()
     evidencias: frozenset = frozenset()
     pid_proprio: int | None = None
+    liberados: frozenset = frozenset()  # (pid, inicio, boot_id) já soltos pelo dono ou pelo prazo
 
 
 # -- auxiliares -------------------------------------------------------------------
@@ -198,6 +199,9 @@ def _regra_processos(acao, s, cat):
     unidades = set(_sec(s.cfg, "protegidos").get("unidades", ()) or ()) | UNIDADES_PROTEGIDAS
     if _exe_protegido(dados.get("exe"), s.cfg) or (dados.get("unidade") and dados["unidade"] in unidades):
         return "processo_protegido"
+    if acao.tipo == "congelar_processo" and acao.origem != "dono" \
+            and (acao.alvo.get("pid"), acao.alvo.get("inicio"), acao.alvo.get("boot_id")) in s.liberados:
+        return "ja_liberado"
     return None
 
 
@@ -306,7 +310,7 @@ def _textos(valor) -> list:
 
 
 def montar_situacao(cfg, modo, agora, foto=None, base=None, memoria_vigia=None, feitas_na_hora=None,
-                    evidencias=(), pid_proprio=None) -> Situacao:
+                    evidencias=(), pid_proprio=None, liberados=()) -> Situacao:
     """Junta config, fotografia, linha de base e memória do vigia numa Situacao."""
     proprios, essenciais = [], []
     if foto is not None:
@@ -334,4 +338,4 @@ def montar_situacao(cfg, modo, agora, foto=None, base=None, memoria_vigia=None, 
     return Situacao(cfg=cfg, modo=modo, agora=agora, admins=canon(admins), proprios=tuple(dict.fromkeys(proprios)),
                     essenciais=canon(essenciais), feitas_na_hora=dict(feitas_na_hora or {}), foto=foto,
                     portas_base=frozenset(portas), evidencias=frozenset(tuple(e) for e in evidencias),
-                    pid_proprio=pid_proprio)
+                    pid_proprio=pid_proprio, liberados=frozenset(tuple(e) for e in liberados or ()))

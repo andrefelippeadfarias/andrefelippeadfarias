@@ -681,3 +681,78 @@ class TestRodar(BaseLaco):
         with mock.patch.object(self.g, "atender_cerebro", side_effect=atender):
             self.g._laco_cerebro(parar)
         self.assertEqual(len(chamadas), 3)
+
+
+class TestCongeladoPorPrazo(BaseLaco):
+    """FAL-01: o laço avisa o dono quando o prazo solta o processo e não congela o mesmo de novo."""
+
+    def setUp(self):
+        super().setUp()
+        from tests.test_acoes_processos import LETRAS, linha_stat
+        self._linha, self._letras = linha_stat, LETRAS
+        self.sim.arquivo(fotografia.CAMINHO_BOOT_ID, self.sim.boot_id + "\n")
+        self.proteger()
+        NftFalso(self.sim)
+        self.p = self.sim.processo(4242, inicio=1000 + 4242)
+        self.sincronizar()
+        self.amb.dormir = lambda s: (self.dormidas.append(s), self.sincronizar())
+
+    def sincronizar(self):
+        self.sim.arquivo("/proc/4242/stat", self._linha(4242, self.p.inicio, self._letras[self.p.estado]))
+
+    def test_solta_avisa_e_nao_recongela(self):
+        self.telegram_ok()
+        self.programar_processo()
+        r = self.g.ciclo()
+        self.assertIn(("congelar_processo", "feito"), [x[1:] for x in r["acoes"]])
+        self.assertEqual(self.p.estado, "parado")
+        alertas = sum(TITULO_DPR in t for t in self.enviadas())
+        id_congelar = self.registros("feito", "congelar_processo")[0]["acao"]["id"]
+        self.coleta.fatos = {"processo": [], "conexao_saida": []}
+        self.avancar(3700)
+        self.sincronizar()
+        r = self.g.ciclo()  # manutenção: o prazo venceu
+        self.assertEqual(self.p.estado, "vivo")
+        from guardiao.alertas import mensagens
+        self.assertIn(mensagens.descongelado_por_prazo(id_congelar, 4242, "desfeito"), self.enviadas())
+        congelados = len(self.registros("feito", "congelar_processo"))
+        self.programar_processo()  # o detector dispara de novo para o MESMO processo
+        self.avancar(10)
+        r = self.g.ciclo()
+        negados = self.registros("negado", "congelar_processo")
+        self.assertIn(("congelar_processo", "negado"), [x[1:] for x in r["acoes"]])
+        self.assertEqual(self.p.estado, "vivo")
+        self.assertEqual(congelados, 1)
+        self.assertIn("ja_liberado", json.dumps(negados[-1], ensure_ascii=False))
+        self.assertGreater(sum(TITULO_DPR in t for t in self.enviadas()), alertas)
+
+
+class TestEsperaTrava(BaseLaco):
+    """TRA-02: o serviço espera a trava de um comando curto em vez de sair com 3 na hora."""
+
+    def test_trava_solta_durante_a_espera(self):
+        outra = Trava(self.dados)
+        outra.__enter__()
+        chamadas = []
+
+        def dormir(s):
+            chamadas.append(s)
+            if len(chamadas) == 3:
+                outra.__exit__(None, None, None)
+
+        self.amb.dormir = dormir
+        parar = threading.Event()
+        with mock.patch.object(laco.sistema, "notificar_systemd") as notificar, \
+                mock.patch.object(self.g, "partida", side_effect=lambda: parar.set()):
+            self.assertEqual(self.g.rodar(parar), 0)
+        self.assertEqual(chamadas, [0.5, 0.5, 0.5])
+        notificar.assert_any_call("READY=1")
+
+    def test_trava_presa_sempre(self):
+        chamadas = []
+        self.amb.dormir = chamadas.append
+        with Trava(self.dados), mock.patch.object(laco.sistema, "notificar_systemd") as notificar:
+            self.assertEqual(self.g.rodar(threading.Event()), 3)
+        self.assertEqual(len(chamadas), 120)
+        self.assertEqual(laco.ESPERA_TRAVA_S, 60)
+        notificar.assert_not_called()

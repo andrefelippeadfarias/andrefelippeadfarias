@@ -71,6 +71,12 @@ def ataque_ssh(teste, ip: str, quantas: int, usuario: str) -> None:
     teste.sim.programar("journal_ssh", "\n".join(linhas) + "\n", vezes=1)
 
 
+def login_por_chave(teste, ip: str, usuario: str) -> None:
+    """Próxima leitura do journald traz um login com chave SSH de `usuario` vindo de `ip`."""
+    linha = entrada_journal(teste, f"Accepted publickey for {usuario} from {ip} port 50022 ssh2: ED25519 SHA256:abc", 0)
+    teste.sim.programar("journal_ssh", linha + "\n", vezes=1)
+
+
 def linha_forjada(teste, ip: str, quantas: int, usuario: str) -> None:
     """Como `logger -t sshd` de um usuário comum: texto de sshd, origem não confiável."""
     linhas = [entrada_journal(teste, f"Failed password for invalid user {usuario} from {ip} port {41000 + i} ssh2", i,

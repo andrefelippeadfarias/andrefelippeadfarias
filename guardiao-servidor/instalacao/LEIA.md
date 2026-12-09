@@ -25,5 +25,4 @@ Onde as coisas ficam no servidor:
 - Config: `/etc/guardiao/config.json`; token do Telegram em `/etc/guardiao/segredos/`
 - Dados: `/var/lib/guardiao`
 
-Em emergência (pelo console do provedor): `sudo guardiao soltar-tudo`, ou
-`sudo nft delete table inet guardiao` se o guardião não responder.
+Em emergência (pelo console do provedor): `sudo guardiao soltar-tudo`. Se não resolver: `sudo guardiao parar`, `sudo systemctl stop guardiao` e `sudo nft delete table inet guardiao`. Para voltar, nesta ordem: `sudo guardiao soltar-tudo`, `sudo guardiao retomar`, `sudo systemctl start guardiao`.

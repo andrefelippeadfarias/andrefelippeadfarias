@@ -208,6 +208,22 @@ class TestFaixas(Base):
         self.assertVale("ollama.uid", 998)
         self.assertRecusa("ollama.uid", 0)
 
+    def test_comandos_aceitos_do_web(self):
+        self.assertEqual(list(config.validar({}).web.comandos_aceitos), ["/usr/sbin/sendmail"])
+        self.assertVale("web.comandos_aceitos", [])
+        self.assertVale("web.comandos_aceitos", ["/usr/sbin/sendmail", "/usr/bin/msmtp", "/opt/a+b/bin/x-y_z.1"])
+        self.assertVale("web.comandos_aceitos", [f"/usr/bin/p{i}" for i in range(16)])
+        self.assertRecusa("web.comandos_aceitos", ["usr/sbin/sendmail"])
+        self.assertRecusa("web.comandos_aceitos", ["sendmail"])
+        self.assertRecusa("web.comandos_aceitos", ["/usr/sbin/send mail"])
+        self.assertRecusa("web.comandos_aceitos", ["/usr/sbin/sendmail -t"])
+        self.assertRecusa("web.comandos_aceitos", ["/usr/../tmp/x"], "..")
+        self.assertRecusa("web.comandos_aceitos", ["/usr/sbin/x..y"], "..")
+        self.assertRecusa("web.comandos_aceitos", ["/usr/sbin/sendmail;id"])
+        self.assertRecusa("web.comandos_aceitos", ["/" + "a" * 255])
+        self.assertRecusa("web.comandos_aceitos", ["/usr/sbin/sendmail", "/usr/sbin/sendmail"], "item repetido")
+        self.assertRecusa("web.comandos_aceitos", [f"/usr/bin/p{i}" for i in range(17)], "de 0 a 16 itens")
+
     def test_uids_extras_do_ollama(self):
         self.assertEqual(list(config.validar({}).ollama.uids_extras), [])
         self.assertVale("ollama.uids_extras", [])

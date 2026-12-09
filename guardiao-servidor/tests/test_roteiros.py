@@ -96,6 +96,8 @@ class TestRoteiros(Base):
         alerta = dec.acoes[2]
         self.assertEqual(dict(alerta.parametros), {"aviso": "dpr-01", "urgente": True})
         self.assertEqual(roteiros.perguntas_para(ev, self.cfg), [("P-01", HOSTIL, True)])
+        # FAL-01c: o congelamento sai com o prazo padrão de 1 hora
+        self.assertEqual(dict(dec.acoes[1].parametros), {"duracao": "1h"})
 
         dec_c = self.decidir(ev, {"P-01": resposta("P-01", "C")})
         self.assertEqual(dec_c.gravidade_final, "critica")

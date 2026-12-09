@@ -46,7 +46,9 @@ class TestVigentes(Base):
                                          self.reg("intencao", a, 6)], self.agora)), 1)
 
     def test_sem_prazo_e_nunca_vigentes(self):
-        c = self.acao("congelar_processo", {"pid": 4242, "inicio": 99, "boot_id": self.sim.boot_id})
+        # congelamento antigo, gravado antes de o catálogo exigir duração: continua valendo sem prazo
+        c = dict(self.acao("congelar_processo", {"pid": 4242, "inicio": 99, "boot_id": self.sim.boot_id},
+                           {"duracao": "1h"}), parametros={})
         itens = v.vigentes([self.reg("feito", c)], self.agora + timedelta(days=30))
         self.assertEqual(itens[0]["expira_em"], None)
         self.assertEqual(itens[0]["restam_s"], None)
@@ -58,7 +60,8 @@ class TestVigentes(Base):
     def test_soltar_tudo_encerra_rede_anterior(self):
         b = self.acao("bloquear_ip", {"ip": "203.0.113.9"}, {"duracao": "1h"})
         p = self.acao("fechar_porta", {"proto": "tcp", "porta": 8080}, {"duracao": "24h"})
-        c = self.acao("congelar_processo", {"pid": 4242, "inicio": 99, "boot_id": self.sim.boot_id})
+        c = self.acao("congelar_processo", {"pid": 4242, "inicio": 99, "boot_id": self.sim.boot_id},
+                      {"duracao": "1h"})
         s = self.acao("soltar_tudo", {})
         depois = self.acao("bloquear_ip", {"ip": "203.0.113.10"}, {"duracao": "1h"}, tempo.iso(self.agora + timedelta(1)))
         regs = [self.reg("feito", b), self.reg("feito", p), self.reg("feito", c), self.reg("feito", s, 10),
@@ -100,6 +103,16 @@ class TestVigentes(Base):
         self.assertEqual(v.vigentes(None, self.agora), [])
         self.assertFalse(v._mesmo_ip("bloquear_ip", "203.0.113.9", "2001:db8::1"))
         self.assertFalse(v._mesmo_ip("bloquear_ip", None, "2001:db8::1"))
+
+    def test_congelar_com_duracao_vence(self):
+        # FAL-01c: o congelamento tem prazo, conta do primeiro feito e sai de vigentes quando vence
+        c = self.acao("congelar_processo", {"pid": 4242, "inicio": 99, "boot_id": self.sim.boot_id},
+                      {"duracao": "1h"})
+        self.assertEqual(v.prazo_s(c), 3600)
+        itens = v.vigentes([self.reg("feito", c)], self.agora + timedelta(minutes=59))
+        self.assertEqual(itens[0]["restam_s"], 60)
+        self.assertEqual(itens[0]["expira_em"], tempo.iso(self.agora + timedelta(hours=1)))
+        self.assertEqual(v.vigentes([self.reg("feito", c)], self.agora + timedelta(minutes=61)), [])
 
     def test_de_rede(self):
         itens = [{"acao": {"tipo": t}} for t in ("bloquear_ip", "bloquear_saida", "fechar_porta", "isolar_servidor",

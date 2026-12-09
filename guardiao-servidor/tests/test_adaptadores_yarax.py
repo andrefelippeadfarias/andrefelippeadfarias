@@ -114,13 +114,29 @@ class TestColeta(Base):
         c = self.coletar(sem)
         self.assertEqual(c.erros, {"yara_achado": "regras do YARA ausentes"})
 
-    def test_saida_vazia_e_malformada(self):
+    def test_saida_malformada_e_erro_nao_limpo(self):
+        # FAL-02: saída ilegível do yr não pode virar "arquivo limpo"
         self.regras()
         self.sim.programar("yr_arquivo", "lixo\n{\"path\": 3}\n")
         mem = {"pedidos": [SUSPEITO]}
         c = self.coletar(mem)
-        self.assertEqual(self.por(c, "yarax")["yarax"]["varridos"], 0)
+        self.assertEqual(c.erros, {"yara_achado": "saída ilegível do yr"})
+        self.assertEqual(self.por(c, "yarax")["yarax"]["estado"], "erro")
         self.assertEqual(self.por(c, "yara_achado"), {})
+        self.assertEqual(mem["pedidos"], [SUSPEITO])
+
+    def test_yr_morto_por_sinal_ou_com_erro_nao_e_limpo(self):
+        # FAL-02: yr que morre (MemoryDenyWriteExecute, sinal 6) ou sai com 1 é erro, nunca limpo
+        self.regras()
+        for codigo, erro in ((-6, ""), (1, "error: could not compile rules")):
+            with self.subTest(codigo=codigo):
+                self.sim.programar("yr_arquivo", "", codigo=codigo, erro=erro)
+                mem = {"pedidos": [SUSPEITO]}
+                c = self.coletar(mem)
+                self.assertEqual(c.erros, {"yara_achado": f"código de saída {codigo}"})
+                self.assertEqual(self.por(c, "yarax")["yarax"]["estado"], "erro")
+                self.assertEqual(self.por(c, "yara_achado"), {})
+                self.assertEqual(mem["pedidos"], [SUSPEITO])
 
     def test_primeira_vez_sem_pedidos(self):
         c = self.coletar(None)

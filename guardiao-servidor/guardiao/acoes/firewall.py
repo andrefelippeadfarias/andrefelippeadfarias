@@ -321,16 +321,27 @@ def _aplicar_elementos(amb, acao, pares, segundos: int) -> str:
     return _registrar(amb, "feito", acao, "", depois)
 
 
-def _remover_elementos(amb, acao, pares, efeito_final: str) -> str:
-    """Tira os elementos por `nft_desfazer`; ausente já conta como removido."""
+def _tabela_ausente(saida) -> bool:
+    """Mesmo critério do coletor (`tabela_guardiao` com `presente` falso): nft ausente, ou código 1 sem saída."""
+    return bool(saida.ausente or (saida.codigo == 1 and not saida.esgotou and not saida.truncada
+                                  and not saida.saida.strip()))
+
+
+def _remover_elementos(amb, acao, pares, efeito_final: str, em_qualquer_modo: bool = False) -> str:
+    """Tira os elementos por `nft_desfazer`; ausente (ou tabela ausente) já conta como removido."""
     amb.diario.registrar("intencao", acao=acao.para_dict(), motivo="desfazer")
     script = "\n".join(linha_remocao(c, e) for c, e in pares) + "\n"
+    livre = em_qualquer_modo or acao.origem == "dono"
     try:
-        s = principal.efeitos_do_modo(amb, validadores(amb.cfg)).rodar("nft_desfazer", entrada=script)
+        efeitos = principal.efeitos_do_modo(amb, validadores(amb.cfg), em_qualquer_modo=livre)
+        s = efeitos.rodar("nft_desfazer", entrada=script)
     except EfeitoNegado as e:
         return _registrar(amb, "faria", acao, e.motivo[:200])
     if s.ausente or s.esgotou:
         return _registrar(amb, "falhou", acao, _falha_do_nft(s))
+    if not s.ok and _tabela_ausente(amb.leitor.rodar("nft_guardiao")):
+        return _registrar(amb, efeito_final, acao, "tabela ausente: nada a remover",
+                          {"elementos": [f"{c} {e}" for c, e in pares]})
     achados = _presenca(amb, pares)
     if achados is None:
         return _registrar(amb, "incerto", acao, "não deu para conferir no nft")
@@ -362,12 +373,12 @@ def isolar_servidor(amb, acao) -> str:
     return _aplicar_elementos(amb, acao, _elementos_da_acao(acao.para_dict()), minutos * 60)
 
 
-def desfazer_elementos(amb, acao) -> str:
+def desfazer_elementos(amb, acao, em_qualquer_modo: bool = False) -> str:
     """Desfaz bloquear_ip, bloquear_saida, fechar_porta e isolar_servidor."""
-    return _remover_elementos(amb, acao, _elementos_da_acao(acao.para_dict()), "desfeito")
+    return _remover_elementos(amb, acao, _elementos_da_acao(acao.para_dict()), "desfeito", em_qualquer_modo)
 
 
-def desbloquear_ip(amb, acao) -> str:
+def desbloquear_ip(amb, acao, em_qualquer_modo: bool = False) -> str:
     """Tira o IP de banidos e saida (o que houver) e pede ao CrowdSec que solte também."""
     amb.diario.registrar("intencao", acao=acao.para_dict())
     ip = acao.alvo["ip"]
@@ -378,10 +389,13 @@ def desbloquear_ip(amb, acao) -> str:
     presentes = [p for p, sim in achados.items() if sim]
     crowdsec = "ausente"
     try:
-        efeitos = principal.efeitos_do_modo(amb, validadores(amb.cfg))
+        efeitos = principal.efeitos_do_modo(amb, validadores(amb.cfg),
+                                            em_qualquer_modo=em_qualquer_modo or acao.origem == "dono")
         if presentes:
             s = efeitos.rodar("nft_desfazer", entrada="\n".join(linha_remocao(c, e) for c, e in presentes) + "\n")
-            if not s.ok:
+            if not s.ok and not s.ausente and not s.esgotou and _tabela_ausente(amb.leitor.rodar("nft_guardiao")):
+                presentes = []  # a tabela sumiu no meio: nada mais a tirar
+            elif not s.ok:
                 return _registrar(amb, "falhou", acao, _falha_do_nft(s))
         c = efeitos.rodar("cscli_remover_decisao", ip=ip)
         crowdsec = "ausente" if c.ausente else ("ok" if c.ok else f"código {c.codigo}")
@@ -407,14 +421,22 @@ def _conjuntos_com_elementos(texto: str) -> set:
     return cheios
 
 
-def soltar_tudo(amb, acao) -> str:
-    """Esvazia todos os conjuntos com prazo (`flush set`), por efeito de desfazer."""
+def soltar_tudo(amb, acao, em_qualquer_modo: bool = False) -> str:
+    """Esvazia todos os conjuntos com prazo (`flush set`), por efeito de desfazer.
+
+    Tabela ausente (o dono apagou na mão) conta como 'feito': esse registro faz o diário parar
+    de contar os bloqueios antigos, e a tabela recriada depois não os traz de volta.
+    """
     amb.diario.registrar("intencao", acao=acao.para_dict())
     script = "\n".join(f"flush set inet guardiao {c}" for c in COM_PRAZO) + "\n"
     try:
-        s = principal.efeitos_do_modo(amb, validadores(amb.cfg)).rodar("nft_desfazer", entrada=script)
+        s = principal.efeitos_do_modo(amb, validadores(amb.cfg),
+                                      em_qualquer_modo=em_qualquer_modo or acao.origem == "dono"
+                                      ).rodar("nft_desfazer", entrada=script)
     except EfeitoNegado as e:
         return _registrar(amb, "faria", acao, e.motivo[:200])
+    if not s.ok and not s.ausente and not s.esgotou and _tabela_ausente(amb.leitor.rodar("nft_guardiao")):
+        return _registrar(amb, "feito", acao, "tabela ausente: nada a esvaziar", {"esvaziados": []})
     if not s.ok:
         return _registrar(amb, "falhou", acao, _falha_do_nft(s))
     lido = amb.leitor.rodar("nft_guardiao")

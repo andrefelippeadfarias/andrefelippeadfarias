@@ -114,7 +114,7 @@ sudo find / -xdev -perm -4000 -newer /etc/hostname 2>/dev/null
 
 **O que é:** programa rodando de pasta temporária, programa cujo arquivo foi apagado, programa disfarçado, shell ligado à rede, minerador de criptomoeda, ou o site gerando um shell.
 
-**O que ele já fez:** congelou o programa (ele fica parado, sem morrer). Se ficou crítico, encerrou, guardou o arquivo na quarentena e bloqueou a conexão de saída. Nunca mexe em programa do root.
+**O que ele já fez:** congelou o programa (ele fica parado, sem morrer, por até 1 hora). Se ficou crítico, encerrou, guardou o arquivo na quarentena e bloqueou a conexão de saída. Nunca mexe em programa do root.
 
 **Confira:**
 
@@ -176,7 +176,7 @@ Arquivo legítimo: `sudo guardiao desfazer ID` devolve idêntico.
 
 **O que é:** um arquivo-isca foi lido (uma chave falsa que ninguém legítimo lê), o usuário dos sites rodou um shell ou ferramenta de rede, ou um arquivo sensível foi alterado (com o nome de quem alterou).
 
-**O que ele já fez:** congelou o programa e avisou.
+**O que ele já fez:** congelou o programa por até 1 hora e avisou.
 
 **Confira:**
 
@@ -264,6 +264,19 @@ Se alguém trocar o modelo sem você, o guardião percebe pela impressão digita
 3. Se o guardião não subir: `sudo journalctl -u guardiao -n 50` mostra o motivo.
 4. O `configurar-telegram` guarda o config de antes em `config.json.anterior`, na mesma pasta. Para voltar: `sudo cp /etc/guardiao/config.json.anterior /etc/guardiao/config.json` e reinicie.
 
+### O guardião alerta quando o meu site roda um programa
+
+O alerta "usuário web executou shell" aparece quando o PHP do site chama um programa.
+
+Se for um programa que o seu site usa de verdade (por exemplo `/usr/bin/convert` para imagens ou `/usr/bin/gs` para PDF):
+
+1. Acrescente o caminho completo em `web.comandos_aceitos` no `/etc/guardiao/config.json`. De fábrica a lista tem só `/usr/sbin/sendmail` (envio de e-mail do site).
+2. Siga os passos de "Mudei o config, e agora?" acima.
+
+Nunca acrescente `sh`, `bash`, `curl`, `wget`, `python`, `perl`, `php` ou `nc`. São o que um invasor usa.
+
+O que você roda numa sessão de login (por exemplo `sudo -u www-data wp ...`) e as tarefas do cron não disparam esse alerta.
+
 ### O guardião caiu
 
 Se o serviço cair de vez, chega no Telegram um aviso de queda (enviado pelo `avisar-falha`, que o systemd roda sozinho). Só chega se o seu número já está no config.
@@ -287,12 +300,14 @@ Para desfazer:
 |---|---|
 | Bloquear IP | `sudo guardiao desbloquear IP` ou `/desbloquear IP`. Vence sozinho. |
 | Fechar porta, bloquear saída | `sudo guardiao desfazer ID`. Vence sozinho. |
-| Congelar processo | `/liberar ID` ou `sudo guardiao desfazer ID` |
+| Congelar processo | `/liberar ID` ou `sudo guardiao desfazer ID`. Vence sozinho em 1 hora: o programa volta a rodar, o guardião avisa e não o congela de novo sozinho (continua alertando). Com o guardião desligado ninguém descongela: use `sudo guardiao desfazer ID` ou `sudo kill -CONT PID`. |
 | Quarentena de arquivo | `sudo guardiao desfazer ID` (volta idêntico) |
 | Isolar servidor | `/soltar_tudo`. Vence sozinho. |
 | Encerrar processo ou sessão | Não volta. O arquivo do programa fica guardado. |
 
 Para soltar todos os bloqueios de uma vez: `sudo guardiao soltar-tudo`.
+
+Desbloquear, desfazer, liberar e soltar tudo funcionam em qualquer modo, inclusive observar e parado: só abrem o que o próprio guardião fechou.
 
 ## 7. Se houve invasão de verdade
 

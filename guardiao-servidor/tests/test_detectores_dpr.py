@@ -106,7 +106,7 @@ class TestDPR(Base):
 
     # ---- DPR-02 ----
     def test_dpr02_apagado_e_em_memoria(self):
-        apagado = self.proc(50, exe="/home/ana/x", exe_apagado=True)
+        apagado = self.proc(50, exe="/home/ana/x", exe_apagado=True, uid=33, usuario="www-data")
         memoria = self.proc(51, exe=None, exe_em_memoria=True, comm="x")
         eventos = self.rodar("DPR-02", apagado, memoria)
         self.assertEqual([e.entidade["pid"] for e in eventos], [50, 51])
@@ -150,18 +150,95 @@ class TestDPR(Base):
             self.assertNotIn("stratum", json.dumps(modelos.descongelar(e.resumo)))
 
     # ---- DPR-06 ----
-    def test_dpr06_pai_web_ou_usuario_web(self):
+    def test_dpr06_pai_web_ou_unidade_web(self):
         php = self.proc(90, exe="/usr/sbin/php-fpm8.3", comm="php-fpm8.3", uid=33, usuario="www-data")
         filho = self.proc(91, ppid=90, exe="/usr/bin/dash", comm="sh", uid=0, usuario="root")
-        nc = self.proc(92, ppid=1, exe="/usr/bin/nc.openbsd", comm="nc", uid=33, usuario="www-data")
+        nc = self.proc(92, ppid=1, exe="/usr/bin/nc.openbsd", comm="nc", uid=33, usuario="www-data",
+                       unidade="php8.3-fpm.service")
         py = self.proc(93, ppid=1, exe="/usr/bin/python3.12", comm="python3", uid=33, usuario="www-data")
         vim = self.proc(94, ppid=90, exe="/usr/bin/vim", comm="vim", uid=33, usuario="www-data")
         eventos = self.rodar("DPR-06", php, filho, nc, py, vim, self.saida(92))
-        self.assertEqual([e.entidade["pid"] for e in eventos], [91, 92, 93])
+        # o python3 da conta do site, sem pai web e sem código na linha, não conta mais (FAL-01)
+        self.assertEqual([e.entidade["pid"] for e in eventos], [91, 92])
         for e in eventos:
             self.conferir(e, "DPR-06")
         self.assertEqual(eventos[1].resumo["ip_remoto"], "203.0.113.50")
         self.assertEqual(eventos[0].resumo["uid"], 0)
+
+    # ---- regressão FAL-01 / FAL-03 ----
+    SENDMAIL = "sh -c /usr/sbin/sendmail -t -i"
+
+    def pids(self, detector, *fatos):
+        return [e.entidade["pid"] for e in self.rodar(detector, *fatos)]
+
+    def php_fpm(self, pid=300):
+        return self.proc(pid, exe="/usr/sbin/php-fpm8.3", comm="php-fpm8.3", uid=33, usuario="www-data",
+                         cmdline="php-fpm: pool www", unidade="php8.3-fpm.service")
+
+    def test_dpr06_sendmail_aceito_nao_conta(self):
+        sh = self.proc(301, ppid=300, exe="/usr/bin/dash", comm="sh", uid=33, usuario="www-data",
+                       cmdline=self.SENDMAIL)
+        self.assertEqual(self.pids("DPR-06", self.php_fpm(), sh), [])
+
+    def test_dpr06_sh_id_filho_do_php_conta(self):
+        sh = self.proc(301, ppid=300, exe="/usr/bin/dash", comm="sh", uid=33, usuario="www-data",
+                       cmdline="sh -c id")
+        self.assertEqual(self.pids("DPR-06", self.php_fpm(), sh), [301])
+
+    def test_dpr06_sh_do_site_filho_do_cron_nao_conta(self):
+        cron = self.proc(310, exe="/usr/sbin/cron", comm="cron", uid=0, usuario="root", cmdline="/usr/sbin/cron -f",
+                         unidade="cron.service")
+        sh = self.proc(311, ppid=310, exe="/usr/bin/dash", comm="sh", uid=33, usuario="www-data",
+                       cmdline="sh -c php /var/www/wp-cron.php", unidade="cron.service")
+        self.assertEqual(self.pids("DPR-06", cron, sh), [])
+
+    def test_dpr06_nc_na_unidade_do_php_conta(self):
+        nc = self.proc(320, ppid=1, exe="/usr/bin/nc.openbsd", comm="nc", uid=33, usuario="www-data",
+                       cmdline="nc -l 4444", unidade="php8.3-fpm.service")
+        self.assertEqual(self.pids("DPR-06", nc), [320])
+
+    def test_dpr06_bash_neto_do_apache_conta(self):
+        apache = self.proc(330, exe="/usr/sbin/apache2", comm="apache2", uid=33, usuario="www-data",
+                           cmdline="/usr/sbin/apache2 -k start")
+        sh = self.proc(331, ppid=330, exe="/usr/bin/dash", comm="sh", uid=33, usuario="www-data",
+                       cmdline=self.SENDMAIL)
+        bash = self.proc(332, ppid=331, exe="/usr/bin/bash", comm="bash", uid=33, usuario="www-data",
+                         cmdline="bash -i")
+        self.assertEqual(self.pids("DPR-06", apache, sh, bash), [332])
+
+    def test_dpr06_gunicorn_do_site_nao_conta(self):
+        py = self.proc(340, ppid=1, exe="/usr/bin/python3.12", comm="python3", uid=33, usuario="www-data",
+                       cmdline="python3 /usr/bin/gunicorn app:app", unidade="app.service")
+        self.assertEqual(self.pids("DPR-06", py), [])
+
+    def test_web_reconhece_servidores(self):
+        for nome in ("php8.3-fpm", "php-fpm8.3", "apache2", "nginx", "httpd", "lighttpd", "caddy"):
+            self.assertTrue(dpr._web(nome), nome)
+        for nome in ("cron", "app", "php", "phpx"):
+            self.assertFalse(dpr._web(nome), nome)
+
+    def apagado(self, **campos):
+        dados = {"exe": "/srv/app/bin/servico", "exe_apagado": True, "comm": "servico",
+                 "cmdline": "/srv/app/bin/servico", "unidade": "app.service"}
+        dados.update(campos)
+        return self.proc(350, **dados)
+
+    def test_dpr02_programa_do_dono_atualizado_so_alerta(self):
+        eventos = self.rodar("DPR-02", self.apagado())
+        self.assertEqual([(list(e.resumo["sinais"]), e.gravidade) for e in eventos], [(["apagado"], "media")])
+
+    def test_dpr02_apagado_na_conta_do_site_e_alta(self):
+        eventos = self.rodar("DPR-02", self.apagado(uid=33, usuario="www-data"))
+        self.assertEqual([e.gravidade for e in eventos], ["alta"])
+
+    def test_dpr02_apagado_em_memoria_e_alta(self):
+        eventos = self.rodar("DPR-02", self.apagado(exe_em_memoria=True))
+        self.assertEqual([e.gravidade for e in eventos], ["alta"])
+
+    def test_dpr02_apagado_com_saida_publica_e_alta(self):
+        eventos = self.rodar("DPR-02", self.apagado(), self.saida(350))
+        self.assertEqual([(list(e.resumo["sinais"]), e.gravidade) for e in eventos],
+                         [(["apagado", "saida_ativa"], "alta")])
 
     def test_cmdline_nulo_nao_vai_a_hostil(self):
         p = self.proc(100, exe="/tmp/x", cmdline=None)

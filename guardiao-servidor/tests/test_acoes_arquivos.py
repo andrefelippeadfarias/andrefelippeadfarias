@@ -46,6 +46,28 @@ class TestObservar(BaseArquivos):
         self.assertEqual(arquivos.ACOES, {"quarentena_arquivo": (arquivos.quarentena, arquivos.restaurar)})
 
 
+class TestRestaurarDoDono(BaseArquivos):
+    def test_restaurar_em_observar_e_parado(self):
+        # JOR-04: a restauração pedida pelo dono vale em qualquer modo; a automática, não
+        for parar in (False, True):
+            self.proteger()
+            self.sim.arquivo(UPLOAD + "/shell.php", PHP)
+            acao = modelos.nova_acao("quarentena_arquivo", {"caminho": higiene.caminho_seguro(UPLOAD + "/shell.php")},
+                                     {}, "ev-0123456789ab", "regra", tempo.iso(self.agora))
+            self.assertEqual(arquivos.quarentena(self.amb, acao), "feito")
+            principal.mudar_modo(self.amb, "observar")
+            if parar:
+                self.amb.arquivo_parar.touch()
+            self.assertEqual(arquivos.restaurar(self.amb, acao), "faria")
+            self.assertFalse(self.sim.existe(UPLOAD + "/shell.php"))
+            self.assertEqual(arquivos.restaurar(self.amb, acao, em_qualquer_modo=True), "desfeito")
+            self.assertEqual(self.sim.conteudo(UPLOAD + "/shell.php"), PHP)
+            if parar:
+                self.amb.arquivo_parar.unlink()
+            self.sim.caminho(UPLOAD + "/shell.php").unlink()
+            self.avancar(1)
+
+
 class TestProteger(BaseArquivos):
     def setUp(self):
         super().setUp()
@@ -184,13 +206,17 @@ class TestContencao(BaseArquivos):
         self.sim.arquivo(UPLOAD + "/shell.php", PHP)
         acao = self.acao()
         self.assertEqual(arquivos.quarentena(self.amb, acao), "feito")
+        self.sim.arquivo(UPLOAD + "/c.php", PHP)
+        automatica = modelos.nova_acao("quarentena_arquivo", {"caminho": higiene.caminho_seguro(UPLOAD + "/c.php")},
+                                       {}, "ev-0123456789ab", "regra", tempo.iso(self.agora))
+        self.assertEqual(arquivos.quarentena(self.amb, automatica), "feito")
         principal.acionar_disjuntor(self.amb, "teste")
         self.sim.arquivo(UPLOAD + "/b.php", PHP)
         self.assertEqual(arquivos.quarentena(self.amb, self.acao(UPLOAD + "/b.php")), "faria")
         self.assertEqual(arquivos.restaurar(self.amb, acao), "desfeito")
         self.amb.arquivo_parar.write_text("")
         self.assertEqual(arquivos.quarentena(self.amb, acao), "faria")
-        self.assertEqual(arquivos.restaurar(self.amb, acao), "faria")
+        self.assertEqual(arquivos.restaurar(self.amb, automatica), "faria")  # automática: nada em parado
 
 
 if __name__ == "__main__":

@@ -151,9 +151,14 @@ def _coletar(amb, cadencias, com_noturna: bool = True) -> tuple:
 def _mudar(amb, saida, comando: str, argumentos=None, foto_cadencias=None) -> int:
     """Comando que muda o guardião: pedido com o laço vivo, atendimento direto sem ele."""
     argumentos = dict(argumentos or {})
+    if _laco_vivo(amb):
+        amb.pedidos.deixar(comando, argumentos, origem="cli")
+        _escrever(saida, PEDIDO_REGISTRADO)
+        return 0
+    # A coleta pode levar dezenas de segundos: roda sem a trava, para o serviço poder subir.
+    foto = _coletar(amb, foto_cadencias, com_noturna=False)[0] if foto_cadencias else None
     try:
         with Trava(amb.pasta_dados):
-            foto = _coletar(amb, foto_cadencias, com_noturna=False)[0] if foto_cadencias else None
             texto = comandos.atender(amb, Executor(amb), comando, argumentos, "cli", foto=foto,
                                      memoria=amb.memoria())
     except OutraExecucao:
@@ -809,6 +814,31 @@ COMANDOS = {
 }
 
 
+AVISO_EMERGENCIA = "Trancado para fora? sudo guardiao soltar-tudo funciona mesmo com o config quebrado."
+PASSOS_FINAIS = ("Se ainda estiver trancado para fora: sudo nft delete table inet guardiao",
+                 "Depois de consertar o config, rode de novo: sudo guardiao soltar-tudo")
+
+
+def _soltar_tudo_de_fabrica(args, saida, entrada) -> int:
+    """Saída de emergência com o config quebrado: solta os bloqueios com as configurações de fábrica."""
+    _escrever(saida, "Config inválido: vou usar as configurações de fábrica só para soltar os bloqueios.")
+    codigo = 0
+    try:
+        amb = princ.ambiente_real(config.padrao())
+    except Exception as e:  # noqa: BLE001 - nem o ambiente de fábrica deu para montar
+        _escrever(saida, f"não consegui preparar o guardião ({type(e).__name__})")
+        codigo = 1
+    else:
+        try:
+            _cmd_soltar_tudo(amb, args, saida, entrada)
+        except Exception as e:  # noqa: BLE001 - nenhum traceback chega ao dono
+            _escrever(saida, f"erro interno ({type(e).__name__})")
+            codigo = 1
+    for linha in PASSOS_FINAIS:
+        _escrever(saida, linha)
+    return codigo
+
+
 def principal(argv, amb=None, saida=None, entrada=None, perguntar=None) -> int:
     """Interpreta `argv`, roda o comando e devolve o código de saída. Nunca levanta."""
     saida = saida if saida is not None else sys.stdout
@@ -831,6 +861,9 @@ def principal(argv, amb=None, saida=None, entrada=None, perguntar=None) -> int:
             _escrever(saida, f"config inválido ({args.config}):")
             for problema in e.problemas:
                 _escrever(saida, f"  - {problema}")
+            if args.comando == "soltar-tudo":
+                return _soltar_tudo_de_fabrica(args, saida, entrada)
+            _escrever(saida, AVISO_EMERGENCIA)
             return 1
         try:
             amb = princ.ambiente_real(cfg)

@@ -58,10 +58,35 @@ class TestTexto(Base):
         t = mensagens.texto("DAC-03", ev, dec, [(bloq, "estranho")], self.cfg)
         self.assertIn("resultado estranho", t)
 
+    def test_congelar_mostra_o_prazo(self):
+        ev = evento("DPR-01", resumo={"uid": 33, "sinais": ["pasta_temporaria"], "exe": "/tmp/x"})
+        cong = modelos.nova_acao("congelar_processo", {"pid": 4242, "inicio": 99, "boot_id": "b00t"},
+                                 {"duracao": "1h"}, ev.id, "regra", tempo.iso(self.agora))
+        t = mensagens.texto("dpr", ev, None, [(cong, "feito")], self.cfg)
+        self.assertIn("Volta a rodar sozinho quando o prazo vence (1 hora)", t)
+        self.assertNotIn("..", t)
+
+    def test_descongelado_por_prazo(self):
+        t = mensagens.descongelado_por_prazo("ac-0123456789ab", 4242, "desfeito")
+        self.assertIn("4242 voltou a rodar", t)
+        self.assertIn("prazo de 1 hora", t)
+        self.assertIn("não vai congelá-lo de novo sozinho", t)
+        self.assertIn("/encerrar ac-0123456789ab", t)
+        self.assertIn("sudo kill 4242", t)
+        self.assertNotIn("-CONT", t)
+        for resultado in ("falhou", "divergente", "incerto"):
+            t = mensagens.descongelado_por_prazo("ac-0123456789ab", 4242, resultado)
+            self.assertIn("Não foi possível descongelar", t)
+            self.assertIn("sudo kill -CONT 4242", t)
+        t = mensagens.descongelado_por_prazo("ac-0123456789ab", 4242, "expirado")
+        self.assertIn("já não existe", t)
+        # pid estranho não entra no texto
+        self.assertIn("sudo kill -CONT PID", mensagens.descongelado_por_prazo("x", "4242; rm", "falhou"))
+
     def test_liberar_e_soltar(self):
         ev = evento("DPR-01", resumo={"uid": 33, "sinais": ["pasta_temporaria"], "exe": "/tmp/x"})
         q = tempo.iso(self.agora)
-        cong = modelos.nova_acao("congelar_processo", {"pid": 4242, "inicio": 99, "boot_id": "b00t"}, {},
+        cong = modelos.nova_acao("congelar_processo", {"pid": 4242, "inicio": 99, "boot_id": "b00t"}, {"duracao": "1h"},
                                  ev.id, "regra", q)
         t = mensagens.texto("dpr", ev, None, [(cong, "feito")], self.cfg)
         self.assertIn(f"/liberar {cong.id}", t)

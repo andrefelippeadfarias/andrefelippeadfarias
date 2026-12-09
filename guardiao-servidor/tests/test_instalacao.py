@@ -36,7 +36,7 @@ ANEXO_B = (
     "ProtectSystem=full", "ProtectHome=read-only", "PrivateTmp=no",
     "ProtectKernelTunables=yes", "ProtectKernelModules=yes", "ProtectControlGroups=yes",
     "RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK",
-    "RestrictNamespaces=yes", "MemoryDenyWriteExecute=yes", "SystemCallFilter=@system-service",
+    "RestrictNamespaces=yes", "SystemCallFilter=@system-service",
     "UMask=0077", "MemoryMax=400M", "CPUQuota=40%", "TasksMax=64",
     # pedidas além do anexo
     "After=network-online.target", "Wants=network-online.target", "StartLimitIntervalSec=300",
@@ -141,6 +141,14 @@ class TestUnidades(unittest.TestCase):
         self.assertNotIn("PrivateTmp=yes", presentes)
         texto = (INSTALACAO / "guardiao.service").read_text(encoding="utf-8")
         self.assertRegex(texto, r"#[^\n]*\n(#[^\n]*\n)*PrivateTmp=no")  # comentário explicando
+
+    def test_memory_deny_write_execute_so_na_unidade_de_falha(self):
+        # FAL-02: a proteção é herdada pelo yr e pelo php do wp-cli e os quebra
+        for nome in ("guardiao.service", "guardiao-noturno.service"):
+            self.assertFalse(any(l.startswith("MemoryDenyWriteExecute") for l in linhas(nome)), nome)
+            texto = (INSTALACAO / nome).read_text(encoding="utf-8")
+            self.assertIn("# MemoryDenyWriteExecute fica de fora de propósito", texto)
+        self.assertIn("MemoryDenyWriteExecute=yes", linhas("guardiao-falha.service"))
 
     def test_execstart_exata(self):
         exec_ = [l for l in linhas("guardiao.service") if l.startswith("ExecStart=")]

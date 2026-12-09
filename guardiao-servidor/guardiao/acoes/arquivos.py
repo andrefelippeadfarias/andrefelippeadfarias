@@ -101,8 +101,11 @@ def _guardado(amb, acao):
     return None
 
 
-def restaurar(amb, acao) -> str:
-    """Desfazer: devolve o arquivo idêntico ao lugar, sem execução, e confere o SHA-256."""
+def restaurar(amb, acao, em_qualquer_modo: bool = False) -> str:
+    """Desfazer: devolve o arquivo idêntico ao lugar, sem execução, e confere o SHA-256.
+
+    Pedido do dono (`em_qualquer_modo` ou origem "dono") vale em qualquer modo.
+    """
     _registrar(amb, "intencao", acao, "desfazer")
     registro = _guardado(amb, acao)
     if registro is None:
@@ -114,7 +117,7 @@ def restaurar(amb, acao) -> str:
         origem = higiene.caminho_real(acao.alvo["caminho"])
     except ValueError:
         return _registrar(amb, "falhou", acao, "caminho fora da forma codificada")
-    efeitos = principal.efeitos_do_modo(amb)
+    efeitos = principal.efeitos_do_modo(amb, em_qualquer_modo=em_qualquer_modo or acao.origem == "dono")
     if "arquivo_restaurar" not in efeitos.permitidos:
         return _registrar(amb, "faria", acao, f"restauração não é permitida no modo {principal.modo_efetivo(amb)}")
     teto = _max_bytes(amb)

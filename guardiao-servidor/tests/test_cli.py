@@ -819,3 +819,88 @@ class TestFalhaExplicada(BaseCli):
         self.assertIsNone(cli._base_aprovada(self.amb))
         self.assertIsNone(cli._carregar(self.amb, "nao-tem.json"))
         self.assertEqual(linha_de_base.VERSAO, 1)
+
+
+class TestTravaLivreNaColeta(BaseCli):
+    """TRA-02: a coleta do comando roda sem a trava, para o serviço poder subir."""
+
+    def test_coleta_sem_trava(self):
+        livre = []
+
+        def espiao(amb, cadencias, com_noturna=True):
+            with Trava(amb.pasta_dados):  # levantaria OutraExecucao se a trava estivesse presa
+                livre.append(True)
+            return None, {}
+
+        with mock.patch.object(cli, "_coletar", side_effect=espiao), \
+                mock.patch.object(comandos, "atender", return_value="resposta") as atender:
+            codigo, texto = self.rodar("encerrar", "ac-0123456789ab")
+        self.assertEqual((codigo, texto.strip()), (0, "resposta"))
+        self.assertEqual(livre, [True])
+        atender.assert_called_once()
+
+    def test_laco_subiu_durante_a_coleta(self):
+        presa = []
+
+        def espiao(amb, cadencias, com_noturna=True):
+            trava = Trava(amb.pasta_dados)
+            trava.__enter__()  # o serviço subiu no meio da coleta
+            presa.append(trava)
+            return None, {}
+
+        with mock.patch.object(cli, "_coletar", side_effect=espiao), \
+                mock.patch.object(comandos, "atender", return_value="resposta") as atender:
+            codigo, texto = self.rodar("encerrar", "ac-0123456789ab")
+        presa[0].__exit__(None, None, None)
+        self.assertEqual((codigo, texto.strip()), (0, cli.PEDIDO_REGISTRADO))
+        atender.assert_not_called()
+        self.assertEqual([p["comando"] for p in self.amb.pedidos.consumir()], ["encerrar"])
+
+
+class TestConfigQuebrado(BaseCli):
+    """JOR-02: soltar-tudo é a saída de emergência e funciona mesmo com o config quebrado."""
+
+    def setUp(self):
+        super().setUp()
+        from tests.test_acoes_firewall import NftFalso
+        self.nft = NftFalso(self.sim)
+        self.ruim = Path(self.dados, "config.json")
+        self.ruim.write_text('{"modo_inicial": "furioso"}')
+
+    def principal(self, *argv):
+        saida = io.StringIO()
+        with mock.patch.object(cli.princ, "ambiente_real", return_value=self.amb) as real:
+            codigo = cli.principal(["--config", str(self.ruim), *argv], saida=saida)
+        return codigo, saida.getvalue(), real
+
+    def test_soltar_tudo_com_config_quebrado(self):
+        self.nft.elementos[("banidos4", "81.2.69.160")] = 3600
+        codigo, texto, real = self.principal("soltar-tudo")
+        self.assertEqual(codigo, 0)
+        self.assertIn("config inválido", texto)
+        self.assertIn("Config inválido: vou usar as configurações de fábrica só para soltar os bloqueios.", texto)
+        self.assertIn("Se ainda estiver trancado para fora: sudo nft delete table inet guardiao", texto)
+        self.assertIn("Depois de consertar o config, rode de novo: sudo guardiao soltar-tudo", texto)
+        self.assertIn("soltar tudo", texto)
+        cfg = real.call_args.args[0]
+        self.assertEqual(cfg["dados"]["pasta"], "/var/lib/guardiao")
+        self.assertEqual(cfg, config.padrao())
+        self.assertTrue(self.nft.scripts)
+        self.assertNotIn(("banidos4", "81.2.69.160"), self.nft.elementos)
+        self.assertTrue(any((r.get("acao") or {}).get("tipo") == "soltar_tudo" for r in self.diario()))
+
+    def test_sem_ambiente_de_fabrica(self):
+        saida = io.StringIO()
+        with mock.patch.object(cli.princ, "ambiente_real", side_effect=PermissionError):
+            codigo = cli.principal(["--config", str(self.ruim), "soltar-tudo"], saida=saida)
+        self.assertEqual(codigo, 1)
+        self.assertIn("sudo nft delete table inet guardiao", saida.getvalue())
+        self.assertIn("rode de novo: sudo guardiao soltar-tudo", saida.getvalue())
+
+    def test_outro_comando_mostra_a_saida(self):
+        codigo, texto, real = self.principal("status")
+        self.assertEqual(codigo, 1)
+        self.assertIn("config inválido", texto)
+        self.assertTrue(texto.rstrip().endswith(
+            "Trancado para fora? sudo guardiao soltar-tudo funciona mesmo com o config quebrado."))
+        real.assert_not_called()

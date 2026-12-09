@@ -50,6 +50,8 @@ class NftFalso:
         self.scripts.append(texto)
         if self.recusar:
             return Saida(1, "", "Error: syntax error, unexpected junk\n")
+        if not self.tabela and not texto.startswith("add table inet guardiao"):
+            return Saida(1, "", "Error: No such file or directory\n")
         novo, tabela = dict(self.elementos), self.tabela
         for linha in texto.splitlines():
             if linha == "add table inet guardiao":
@@ -82,8 +84,9 @@ class Comum(Base):
         self.amb.armazem.salvar(est)
         principal.mudar_modo(self.amb, "proteger")
 
-    def acao(self, tipo, alvo, parametros=None):
-        return modelos.nova_acao(tipo, alvo, parametros, "", "dono", tempo.iso(self.agora))
+    def acao(self, tipo, alvo, parametros=None, origem="dono"):
+        evento = "" if origem == "dono" else "ev-0123456789ab"
+        return modelos.nova_acao(tipo, alvo, parametros, evento, origem, tempo.iso(self.agora))
 
     def registros(self):
         return [r["registro"] for r in self.diario() if r["registro"] not in ("modo",)]
@@ -280,18 +283,44 @@ class TestAcoesObservar(Comum):
     def test_observar_so_registra(self):
         nft = NftFalso(self.sim)
         nft.elementos[("banidos4", "203.0.113.9")] = 60
-        acoes = [self.acao("bloquear_ip", {"ip": "203.0.113.9"}, {"duracao": "1h"}),
-                 self.acao("bloquear_saida", {"ip": "203.0.113.9"}, {"duracao": "1h"}),
-                 self.acao("fechar_porta", {"proto": "tcp", "porta": 8080}, {"duracao": "24h"}),
-                 self.acao("isolar_servidor", {}, {"minutos": 5}),
-                 self.acao("desbloquear_ip", {"ip": "203.0.113.9"}),
-                 self.acao("recriar_tabela", {}),
-                 self.acao("soltar_tudo", {})]
+        # automáticas (origem "regra"): nada em observar, nem desfazer; isolar é só do dono e
+        # aplicar continua "faria" (o desfazer do dono vale em qualquer modo: teste abaixo)
+        acoes = [self.acao("bloquear_ip", {"ip": "203.0.113.9"}, {"duracao": "1h"}, origem="regra"),
+                 self.acao("bloquear_saida", {"ip": "203.0.113.9"}, {"duracao": "1h"}, origem="regra"),
+                 self.acao("fechar_porta", {"proto": "tcp", "porta": 8080}, {"duracao": "24h"}, origem="regra"),
+                 self.acao("desbloquear_ip", {"ip": "203.0.113.9"}, origem="regra"),
+                 self.acao("recriar_tabela", {}, origem="regra")]
         for a in acoes:
             executar, desfazer = fw.ACOES[a.tipo]
             self.assertEqual(executar(self.amb, a), "faria", a.tipo)
             if desfazer:
                 self.assertEqual(desfazer(self.amb, a), "faria", a.tipo)
+        self.assertEqual(fw.isolar_servidor(self.amb, self.acao("isolar_servidor", {}, {"minutos": 5})), "faria")
+        self.assertEqual(set(self.registros()), {"intencao", "faria"})
+        self.afirmar_zero_efeitos()
+
+    def test_observar_desfazer_do_dono_vale(self):
+        # JOR-04: desfazer pedido pelo dono (origem "dono" ou em_qualquer_modo) tira o bloqueio em observar
+        nft = NftFalso(self.sim)
+        nft.elementos[("banidos4", "203.0.113.9")] = 60
+        a = self.acao("bloquear_ip", {"ip": "203.0.113.9"}, {"duracao": "1h"}, origem="regra")
+        self.assertEqual(fw.desfazer_elementos(self.amb, a), "faria")
+        self.assertEqual(fw.desfazer_elementos(self.amb, a, em_qualquer_modo=True), "desfeito")
+        self.assertEqual(nft.elementos, {})
+        nft.elementos[("banidos4", "203.0.113.9")] = 60
+        self.assertEqual(fw.desbloquear_ip(self.amb, self.acao("desbloquear_ip", {"ip": "203.0.113.9"})), "feito")
+        nft.elementos[("banidos4", "203.0.113.9")] = 60
+        self.assertEqual(fw.soltar_tudo(self.amb, self.acao("soltar_tudo", {})), "feito")
+        self.assertEqual(nft.elementos, {})
+
+    def test_observar_automatico_sem_efeito(self):
+        nft = NftFalso(self.sim)
+        nft.elementos[("banidos4", "203.0.113.9")] = 60
+        a = self.acao("bloquear_ip", {"ip": "203.0.113.9"}, {"duracao": "1h"}, origem="regra")
+        self.amb.arquivo_parar.touch()
+        self.assertEqual(fw.desfazer_elementos(self.amb, a), "faria")
+        self.assertEqual(fw.desbloquear_ip(self.amb, self.acao("desbloquear_ip", {"ip": "203.0.113.9"},
+                                                               origem="regra")), "faria")
         self.assertEqual(set(self.registros()), {"intencao", "faria"})
         self.afirmar_zero_efeitos()
         self.assertEqual(nft.scripts, [])
@@ -447,8 +476,45 @@ class TestAcoesProteger(Comum):
         self.assertEqual(fw.soltar_tudo(self.amb, s), "incerto")
         self.sim.programar("nft_guardiao", codigo=1)
         self.assertEqual(fw.soltar_tudo(self.amb, s), "incerto")
+        self.sim.programar("nft_guardiao", funcao=self.nft.listar)  # tabela presente de novo
         self.sim.programar("nft_desfazer", codigo=1)
         self.assertEqual(fw.soltar_tudo(self.amb, s), "falhou")
+
+    def test_soltar_tudo_com_tabela_ausente(self):
+        # JOR-02: o dono apagou a tabela na mão; soltar-tudo tem de dar "feito" e a tabela
+        # recriada depois não pode trazer o bloqueio antigo de volta.
+        from guardiao.acoes.executor import Executor
+        executor = Executor(self.amb)
+        a = self.acao("bloquear_ip", {"ip": "203.0.113.9"}, {"duracao": "1h"})
+        self.assertEqual(executor.aplicar(a), "feito")
+        self.nft.tabela, self.nft.elementos = False, {}
+        s = self.acao("soltar_tudo", {})
+        self.assertEqual(fw.soltar_tudo(self.amb, s), "feito")
+        self.assertEqual(self.ultimo()["motivo"], "tabela ausente: nada a esvaziar")
+        self.assertEqual(self.ultimo()["depois"], {"esvaziados": []})
+        self.assertEqual(executor.ativas(), [])
+        self.assertEqual(executor.reaplicar("ev-0123456789ab"), "feito")
+        self.assertTrue(self.nft.tabela)
+        self.assertNotIn("203.0.113.9", self.nft.scripts[-1])
+        self.assertNotIn(("banidos4", "203.0.113.9"), self.nft.elementos)
+
+    def test_soltar_tudo_tabela_presente_e_falha(self):
+        self.sim.programar("nft_desfazer", codigo=1)
+        self.assertEqual(fw.soltar_tudo(self.amb, self.acao("soltar_tudo", {})), "falhou")
+
+    def test_desbloquear_e_desfazer_com_tabela_ausente(self):
+        a = self.acao("bloquear_ip", {"ip": "203.0.113.9"}, {"duracao": "1h"})
+        self.assertEqual(fw.bloquear_ip(self.amb, a), "feito")
+        self.nft.tabela, self.nft.elementos = False, {}
+        d = self.acao("desbloquear_ip", {"ip": "203.0.113.9"})
+        self.assertEqual(fw.desbloquear_ip(self.amb, d), "feito")
+        self.assertEqual(fw.desfazer_elementos(self.amb, a), "desfeito")
+        # o nft diz que o elemento existe, mas a remoção cai porque a tabela sumiu no meio
+        self.sim.programar("nft_elemento_ip", "elements = { 203.0.113.9 }", vezes=2)
+        self.assertEqual(fw.desbloquear_ip(self.amb, d), "feito")
+        self.sim.programar("nft_elemento_ip", codigo=3)  # leitura do elemento sem resposta clara
+        self.assertEqual(fw.desfazer_elementos(self.amb, a), "desfeito")
+        self.assertEqual(self.ultimo()["motivo"], "tabela ausente: nada a remover")
 
     def test_recriar_com_bloqueio_vigente(self):
         a = self.acao("bloquear_ip", {"ip": "203.0.113.9"}, {"duracao": "1h"})

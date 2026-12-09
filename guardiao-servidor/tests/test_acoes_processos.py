@@ -45,9 +45,9 @@ class BaseProcessos(Base):
         self.amb.armazem.salvar(est)
         principal.mudar_modo(self.amb, "proteger")
 
-    def acao(self, tipo="congelar_processo", pid=4242, inicio=99, boot=None):
+    def acao(self, tipo="congelar_processo", pid=4242, inicio=99, boot=None, origem="dono"):
         return modelos.nova_acao(tipo, {"pid": pid, "inicio": inicio, "boot_id": boot or self.sim.boot_id},
-                                 {}, "", "dono", tempo.iso(self.agora))
+                                 {"duracao": "1h"} if tipo == "congelar_processo" else {}, "" if origem == "dono" else "ev-0123456789ab", origem, tempo.iso(self.agora))
 
     def processo(self, pid=4242, inicio=99, **kw):
         p = self.sim.processo(pid, inicio=inicio, **kw)
@@ -61,14 +61,29 @@ class BaseProcessos(Base):
 class TestObservar(BaseProcessos):
     def test_observar_so_registra_faria(self):
         self.processo()
-        for funcao, tipo in ((processos.congelar, "congelar_processo"), (processos.encerrar, "encerrar_processo"),
-                             (processos.descongelar, "congelar_processo")):
-            self.assertEqual(funcao(self.amb, self.acao(tipo)), "faria")
+        for funcao, tipo, origem in ((processos.congelar, "congelar_processo", "dono"),
+                                     (processos.encerrar, "encerrar_processo", "dono"),
+                                     (processos.descongelar, "congelar_processo", "regra")):
+            self.assertEqual(funcao(self.amb, self.acao(tipo, origem=origem)), "faria")
         sessao = modelos.nova_acao("encerrar_sessao", {"sessao": "7", "usuario": "www-data"}, {}, "", "dono",
                                    tempo.iso(self.agora))
         self.assertEqual(processos.encerrar_sessao(self.amb, sessao), "faria")
         self.assertEqual(self.registros(), ["intencao", "faria"] * 4)
         self.afirmar_zero_efeitos()
+
+    def test_descongelar_do_dono_vale_em_observar_e_parado(self):
+        # JOR-04: desfazer pedido pelo dono vale em qualquer modo
+        for parar in (False, True):
+            if parar:
+                self.amb.arquivo_parar.touch()
+            self.processo(estado="parado")
+            self.assertEqual(processos.descongelar(self.amb, self.acao(origem="regra"), em_qualquer_modo=True),
+                             "desfeito")
+            self.assertEqual(self.sim.processos[4242].estado, "vivo")
+            self.sim.processo(4242, inicio=99, estado="parado")
+            self.sincronizar()
+            self.assertEqual(processos.descongelar(self.amb, self.acao(origem="dono")), "desfeito")
+            self.assertEqual(processos.descongelar(self.amb, self.acao(origem="regra")), "faria")  # automático: não
 
     def test_acoes(self):
         self.assertEqual(processos.ACOES["congelar_processo"], (processos.congelar, processos.descongelar))

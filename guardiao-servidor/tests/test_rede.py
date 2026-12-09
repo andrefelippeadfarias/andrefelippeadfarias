@@ -59,9 +59,12 @@ class BaseRede(unittest.TestCase):
         self.rede = Rede(transporte=self.sim)
 
     def erro(self, rota, *args, rede_=None, **kwargs) -> RedeErro:
-        with self.assertRaises(RedeErro) as recusa:
+        """O `RedeErro` do pedido, com o traceback inteiro (o assertRaises o apagaria)."""
+        try:
             (rede_ or self.rede).pedir(rota, *args, **kwargs)
-        return recusa.exception
+        except RedeErro as erro:
+            return erro
+        self.fail("o pedido deveria ter levantado RedeErro")
 
 
 # ---------------------------------------------------------------------------
@@ -445,7 +448,7 @@ class TestTransporteUrllib(unittest.TestCase):
                     "ALL_PROXY": "http://proxy.exemplo:3128", "no_proxy": "", "NO_PROXY": ""}
         with mock.patch.dict(os.environ, ambiente):
             Rede().pedir("ollama_versao")
-            self.assertEqual(self.proxies(), [{}])  # ProxyHandler vazio no lugar do padrão
+            self.assertEqual(self.proxies(), [])  # o ProxyHandler vazio tira o padrão e não instala nenhum
             self.resposta = RespostaFalsa(200, b"OK")
             Rede().pedir("batimento_ok", segredo=UUID_CANARIO)
             self.assertEqual(len(self.proxies()), 1)
@@ -482,7 +485,7 @@ class TestTransporteUrllib(unittest.TestCase):
         self.resposta = RespostaFalsa(200, b"x" * 5000, pedaco=700)
         _, _, corpo = rede.transporte_urllib("GET", "https://www.spamhaus.org/drop/drop_v4.json", {}, None, 5, 1000, True)
         self.assertEqual(len(corpo), 1001)
-        self.resposta = RespostaFalsa(200, b"x" * 5000, pedaco=700)
+        self.resposta = RespostaFalsa(200, b"x" * (ROTAS["ollama_versao"].max_bytes + 5000), pedaco=700)
         with self.assertRaises(RedeErro) as recusa:
             Rede().pedir("ollama_versao")
         self.assertEqual(recusa.exception.tipo, "tamanho")

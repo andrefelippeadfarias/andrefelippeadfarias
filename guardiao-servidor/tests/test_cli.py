@@ -621,6 +621,29 @@ class TestDiagnostico(BaseCli):
             codigo, texto = self.rodar("diagnostico", "--amostras", str(Path(self.dados, "a")))
         self.assertIn("Amostras: 0 leituras", texto)
 
+    def test_amostras_nao_rodam_leitura_que_grava(self):
+        self.coleta()
+        codigo, texto = self.rodar("diagnostico", "--amostras", str(Path(self.dados, "amostras-grava")))
+        self.assertEqual(codigo, 0)
+        rodadas = {c.nome for c in self.sim.chamadas if c.tipo == "comando"}
+        que_gravam = {n for n, c in cli.sistema.LEITURAS.items()
+                      if any(o in str(p) for p in c.argv for o in ("--checkpoint", "--report-file", "--log-file"))}
+        self.assertTrue(que_gravam)
+        self.assertEqual(rodadas & que_gravam, set())
+        self.assertIn("Fora das amostras (mudariam o servidor ao rodar): ausearch_exec_web_incremental, "
+                      "ausearch_isca_incremental, ausearch_sensivel_incremental, lynis_auditoria", texto)
+
+    def test_toda_leitura_que_grava_e_reconhecida(self):
+        for nome, comando in cli.sistema.LEITURAS.items():
+            argv = " ".join(str(p) for p in comando.argv)
+            if any(t in argv for t in ("checkpoint", "report-file", "log-file")):
+                self.assertTrue(cli._grava_ao_rodar(comando), nome)
+
+    def test_grava_ao_rodar_forma_com_igual(self):
+        falso = mock.Mock(argv=("ausearch", "--checkpoint=/x"))
+        self.assertTrue(cli._grava_ao_rodar(falso))
+        self.assertFalse(cli._grava_ao_rodar(mock.Mock(argv=("who", "--checkpointx"))))
+
 
 class TestDiagnosticoTelegram(BaseCli):
     CONFIG = {"telegram": {"id_dono": 5}}

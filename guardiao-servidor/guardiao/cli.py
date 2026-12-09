@@ -559,12 +559,29 @@ def _pasta_gravavel(pasta: Path) -> bool:
         return False
 
 
+# Opções que fazem a leitura gravar no servidor ao rodar (ponto de leitura do auditd, relatório
+# do lynis): rodar pela linha de comando faria o vigia perder eventos ou mudaria a comparação noturna.
+OPCOES_QUE_GRAVAM = ("--checkpoint", "--report-file", "--log-file")
+
+
+def _grava_ao_rodar(comando) -> bool:
+    for parte in comando.argv:
+        texto = str(parte)
+        if texto in OPCOES_QUE_GRAVAM or texto.split("=", 1)[0] in OPCOES_QUE_GRAVAM:
+            return True
+    return False
+
+
 def _gravar_amostras(amb, pasta: Path, saida) -> None:
     pasta.mkdir(mode=0o700, parents=True, exist_ok=True)
     os.chmod(pasta, 0o700)
     gravadas = 0
+    puladas = []
     for nome, comando in sorted(sistema.LEITURAS.items()):
         if comando.parametros:
+            continue
+        if _grava_ao_rodar(comando):
+            puladas.append(nome)
             continue
         try:
             r = amb.leitor.rodar(nome)
@@ -578,6 +595,8 @@ def _gravar_amostras(amb, pasta: Path, saida) -> None:
             arq.write(higiene.mascarar_segredos(r.saida))
         gravadas += 1
     _escrever(saida, f"Amostras: {gravadas} leituras gravadas em {pasta}")
+    if puladas:
+        _escrever(saida, "Fora das amostras (mudariam o servidor ao rodar): " + ", ".join(sorted(puladas)))
 
 
 def _cmd_diagnostico(amb, args, saida, entrada) -> int:

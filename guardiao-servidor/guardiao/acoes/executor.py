@@ -149,7 +149,7 @@ class Executor:
                 vencidas.append(ident)
         return vencidas
 
-    def reaplicar(self, evento_id: str = "") -> str:
+    def reaplicar(self, evento_id: str) -> str:
         """Recria a tabela com o tempo restante e marca cada ação de rede vigente como 'reaplicado'."""
         acao = modelos.nova_acao("recriar_tabela", {}, {}, evento_id, "regra", tempo.iso(self.amb.relogio()))
         resultado = self.aplicar(acao)

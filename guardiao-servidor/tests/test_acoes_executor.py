@@ -1,0 +1,231 @@
+"""Testes de guardiao/acoes/executor.py: funções falsas injetadas e os módulos de verdade no simulador."""
+from __future__ import annotations
+
+from unittest import mock
+
+from guardiao import modelos, principal, tempo
+from guardiao.acoes import executor as ex
+from guardiao.estado import ErroDiario
+from tests.base import Base
+from tests.test_acoes_firewall import NftFalso
+
+CONFIG = {"administradores": {"ips": ["198.51.100.0/24"]}, "telegram": {"id_dono": 1}, "ollama": {"uid": 998}}
+
+
+class Comum(Base):
+    CONFIG = CONFIG
+
+    def proteger(self):
+        est, _ = self.amb.estado()
+        for secao, campo in (("linha_de_base", "aprovada_em"), ("telegram", "testado_em"), ("ensaio", "feito_em")):
+            est[secao][campo] = tempo.iso(self.agora)
+        self.amb.armazem.salvar(est)
+        principal.mudar_modo(self.amb, "proteger")
+
+    def bloqueio(self, ip="203.0.113.7", duracao="1h", evento="ev-000000000001"):
+        return modelos.nova_acao("bloquear_ip", {"ip": ip}, {"duracao": duracao}, evento, "regra",
+                                 tempo.iso(self.amb.relogio()))
+
+    def registros(self):
+        return [r["registro"] for r in self.diario()]
+
+    def disjuntor_aberto(self):
+        return bool(self.amb.estado()[0]["disjuntor"]["aberto"])
+
+
+class TestFalsas(Comum):
+    def executor(self, funcao, desfazer=None):
+        return ex.Executor(self.amb, {"bloquear_ip": (funcao, desfazer)})
+
+    def test_juntar(self):
+        acoes = ex.juntar()
+        for tipo in ("bloquear_ip", "soltar_tudo", "congelar_processo", "quarentena_arquivo",
+                     "coletar_evidencias", "alertar", "encerrar_sessao"):
+            self.assertIn(tipo, acoes)
+        self.assertIs(acoes["alertar"][0], ex.registrar_alerta)
+        self.assertEqual(set(ex.Executor(self.amb).acoes), set(acoes))
+
+    def test_feito(self):
+        self.assertEqual(self.executor(lambda a, acao: "feito").aplicar(self.bloqueio()), "feito")
+        self.assertFalse(self.disjuntor_aberto())
+
+    def test_duas_falhas_acionam_disjuntor(self):
+        e = self.executor(lambda a, acao: "falhou")
+        self.assertEqual(e.aplicar(self.bloqueio()), "falhou")
+        self.assertFalse(self.disjuntor_aberto())
+        self.assertEqual(self.amb.estado()[0]["executor"]["falhas_seguidas"], 1)
+        self.assertEqual(e.aplicar(self.bloqueio("203.0.113.8")), "falhou")
+        self.assertTrue(self.disjuntor_aberto())
+        self.assertIn("bloquear_ip", self.amb.estado()[0]["disjuntor"]["motivo"])
+        self.assertEqual(principal.modo_efetivo(self.amb), "contencao")
+
+    def test_contagem_sobrevive_reinicio(self):
+        ex.Executor(self.amb, {"bloquear_ip": (lambda a, acao: "falhou", None)}).aplicar(self.bloqueio())
+        ex.Executor(self.amb, {"bloquear_ip": (lambda a, acao: "falhou", None)}).aplicar(self.bloqueio())
+        self.assertTrue(self.disjuntor_aberto())
+
+    def test_feito_no_meio_zera_e_outros_nao_contam(self):
+        respostas = iter(["falhou", "feito", "falhou", "incerto", "faria", "divergente"])
+        e = self.executor(lambda a, acao: next(respostas))
+        for _ in range(6):
+            e.aplicar(self.bloqueio())
+        self.assertFalse(self.disjuntor_aberto())
+        self.assertEqual(self.amb.estado()[0]["executor"]["falhas_seguidas"], 1)
+
+    def test_acao_que_nao_altera_servidor_nao_conta(self):
+        e = ex.Executor(self.amb, {"coletar_evidencias": (lambda a, acao: "falhou", None)})
+        acao = modelos.nova_acao("coletar_evidencias", {"pid": 4, "inicio": 1, "boot_id": "b"}, {}, "ev-000000000001", "regra",
+                                 tempo.iso(self.agora))
+        e.aplicar(acao)
+        e.aplicar(acao)
+        self.assertFalse(self.disjuntor_aberto())
+
+    def test_tipo_fora_do_catalogo_conta(self):
+        self.assertTrue(ex._altera_servidor("inexistente"))
+        self.assertFalse(ex._altera_servidor("alertar"))
+
+    def test_excecao_vira_falhou_com_nome_da_classe(self):
+        def explode(_a, _acao):
+            raise KeyError("texto hostil <script>")
+        e = self.executor(explode)
+        self.assertEqual(e.aplicar(self.bloqueio()), "falhou")
+        ultimo = self.diario()[-1]
+        self.assertEqual((ultimo["registro"], ultimo["motivo"]), ("falhou", "KeyError"))
+        self.assertNotIn("hostil", str(self.diario()))
+        e.aplicar(self.bloqueio())
+        self.assertTrue(self.disjuntor_aberto())
+
+    def test_erro_diario_aciona_disjuntor(self):
+        def sem_diario(_a, _acao):
+            raise ErroDiario("não gravou")
+        self.assertEqual(self.executor(sem_diario).aplicar(self.bloqueio()), "falhou")
+        self.assertTrue(self.disjuntor_aberto())
+        self.assertEqual(self.amb.estado()[0]["disjuntor"]["motivo"], "diário não grava")
+
+    def test_diario_morto_abre_disjuntor_direto(self):
+        e = self.executor(lambda a, acao: "feito")
+        with mock.patch.object(self.amb.diario, "registrar", side_effect=ErroDiario("x")):
+            self.assertEqual(e.aplicar(modelos.nova_acao("soltar_tudo", {}, {}, "", "dono", tempo.iso(self.agora))),
+                             "falhou")
+            self.assertTrue(self.disjuntor_aberto())
+
+    def test_excecao_com_diario_morto(self):
+        def explode(_a, _acao):
+            raise RuntimeError("x")
+        e = self.executor(explode)
+        with mock.patch.object(self.amb.diario, "registrar", side_effect=ErroDiario("x")):
+            self.assertEqual(e.aplicar(self.bloqueio()), "falhou")
+        self.assertTrue(self.disjuntor_aberto())
+
+    def test_negar_grava_regra(self):
+        acao = self.bloqueio()
+        parecer = modelos.Parecer(False, "teto_hora", acao)
+        self.assertIsNone(self.executor(lambda a, b: "feito").negar(acao, parecer))
+        ultimo = self.diario()[-1]
+        self.assertEqual((ultimo["registro"], ultimo["motivo"], ultimo["acao"]["id"]), ("negado", "teto_hora", acao.id))
+
+    def test_tipo_desconhecido(self):
+        e = ex.Executor(self.amb, {})
+        self.assertEqual(e.aplicar(self.bloqueio()), "falhou")
+        self.assertEqual(self.diario()[-1]["motivo"], "tipo sem executor")
+
+    def test_desfazer_sem_volta(self):
+        self.amb.diario.registrar("feito", acao=self.bloqueio().para_dict())
+        acao_id = self.bloqueio().id
+        self.assertEqual(self.executor(lambda a, b: "feito").desfazer(acao_id), "falhou")
+        self.assertEqual(self.diario()[-1]["motivo"], "não tem volta")
+        self.assertEqual(ex.Executor(self.amb, {}).desfazer(acao_id), "falhou")
+
+    def test_alertar(self):
+        alerta = modelos.nova_acao("alertar", {}, {"aviso": "x", "urgente": True}, "ev-000000000001", "regra", tempo.iso(self.agora))
+        e = ex.Executor(self.amb)
+        self.assertEqual(e.aplicar(alerta), "feito")
+        self.amb.arquivo_parar.write_text("")
+        self.assertEqual(e.aplicar(alerta), "faria")
+        self.assertEqual(self.registros(), ["intencao", "feito", "intencao", "faria"])
+        self.afirmar_zero_efeitos()
+
+
+class TestReais(Comum):
+    def setUp(self):
+        super().setUp()
+        self.nft = NftFalso(self.sim)
+        self.executor = ex.Executor(self.amb)
+
+    def test_observar_so_registra(self):
+        self.assertEqual(self.executor.aplicar(self.bloqueio()), "faria")
+        self.assertEqual(self.registros(), ["intencao", "faria"])
+        self.afirmar_zero_efeitos()
+
+    def test_bloquear_e_desfazer(self):
+        self.proteger()
+        acao = self.bloqueio()
+        self.assertEqual(self.executor.aplicar(acao), "feito")
+        self.assertIn(("banidos4", "203.0.113.7"), self.nft.elementos)
+        self.assertEqual([i["acao"]["id"] for i in self.executor.ativas()], [acao.id])
+        self.assertEqual(self.executor.desfazer(acao.id), "desfeito")
+        self.assertNotIn(("banidos4", "203.0.113.7"), self.nft.elementos)
+        self.assertEqual(self.executor.desfazer(acao.id), "falhou")
+        self.assertEqual(self.diario()[-1]["motivo"], "ação não está valendo")
+
+    def test_conciliar(self):
+        self.proteger()
+        curto, longo = self.bloqueio(), self.bloqueio("203.0.113.9", "24h")
+        self.executor.aplicar(curto)
+        self.executor.aplicar(longo)
+        self.assertEqual(self.executor.conciliar(), [])
+        self.avancar(3700)
+        n = len(self.sim.comandos("nft_desfazer"))
+        self.assertEqual(self.executor.conciliar(), [curto.id])
+        self.assertEqual(self.diario()[-1]["registro"], "expirado")
+        self.assertEqual(len(self.sim.comandos("nft_desfazer")), n)
+        self.assertEqual(self.executor.conciliar(), [])
+
+    def test_conciliar_ignora_prazo_invalido(self):
+        self.amb.diario.registrar("feito", acao={"id": "ac-000000000000", "tipo": "bloquear_ip",
+                                                 "alvo": {"ip": "203.0.113.1"}, "parametros": {"duracao": "xx"}})
+        self.assertEqual(self.executor.conciliar(), [])
+
+    def test_reaplicar(self):
+        self.proteger()
+        acao = self.bloqueio()
+        self.executor.aplicar(acao)
+        self.nft.elementos.clear()
+        self.assertEqual(self.executor.reaplicar("ev-0000000000a1"), "feito")
+        self.assertIn(("banidos4", "203.0.113.7"), self.nft.elementos)
+        ultimo = self.diario()[-1]
+        self.assertEqual((ultimo["registro"], ultimo["acao"]["id"]), ("reaplicado", acao.id))
+        self.assertEqual([i["acao"]["id"] for i in self.executor.ativas()], [acao.id])
+
+    def test_reaplicar_em_observar(self):
+        self.assertEqual(self.executor.reaplicar("ev-0000000000a1"), "faria")
+        self.assertNotIn("reaplicado", self.registros())
+
+    def test_contagens(self):
+        self.proteger()
+        self.executor.aplicar(self.bloqueio())
+        self.avancar(4000)
+        self.executor.aplicar(self.bloqueio(evento="ev-000000000002"))
+        self.executor.aplicar(self.bloqueio("203.0.113.8"))
+        self.assertEqual(self.executor.feitas_na_hora(), {"bloquear_ip": 2})
+        self.assertEqual(self.executor.anteriores("bloquear_ip", {"ip": "203.0.113.7"}), 2)
+        self.assertEqual(self.executor.anteriores("bloquear_ip", {"ip": "203.0.113.7"}, dias=1), 2)
+        self.assertEqual(self.executor.anteriores("bloquear_saida", {"ip": "203.0.113.7"}), 0)
+        self.assertEqual(self.executor.evidencias(), frozenset())
+        coleta = {"id": "ac-000000000001", "tipo": "coletar_evidencias",
+                  "alvo": {"pid": 42, "inicio": 7, "boot_id": "b"}, "parametros": {}}
+        self.amb.diario.registrar("feito", acao=coleta)
+        self.amb.diario.registrar("falhou", acao=dict(coleta, alvo={"pid": 43, "inicio": 7, "boot_id": "b"}))
+        self.assertEqual(self.executor.evidencias(), frozenset({(42, 7, "b")}))
+        self.avancar(31 * 86400)
+        self.assertEqual(self.executor.anteriores("bloquear_ip", {"ip": "203.0.113.7"}), 0)
+        self.assertEqual(self.executor.feitas_na_hora(), {})
+
+    def test_depois_do_disjuntor(self):
+        self.proteger()
+        acao = self.bloqueio()
+        self.assertEqual(self.executor.aplicar(acao), "feito")
+        principal.acionar_disjuntor(self.amb, "teste")
+        self.assertEqual(self.executor.aplicar(self.bloqueio("203.0.113.8")), "faria")
+        self.assertEqual(self.executor.desfazer(acao.id), "desfeito")
+        self.assertEqual(self.nft.elementos, {})

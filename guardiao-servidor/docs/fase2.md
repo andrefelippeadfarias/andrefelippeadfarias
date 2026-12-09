@@ -207,8 +207,8 @@ ACOES = {"bloquear_ip": (executar_bloqueio, desfazer_bloqueio), "alertar": (envi
   (id da ação), `desbloquear` (IP), `soltar_tudo`, `isolar` (minutos), `encerrar` (id da ação de
   congelamento: encerra o processo congelado), `aprovar_base`, `testar_alerta`, `ensaio`.
 - `guardiao/acoes/executor.py`: `Executor(amb, acoes)` com `aplicar(acao) -> str`,
-  `desfazer(id_acao) -> str`, `conciliar() -> list`, `reaplicar() -> list` (depois de reinício:
-  só o tempo restante), `ativas() -> list`. Dois `falhou` seguidos acionam
+  `desfazer(id_acao) -> str`, `conciliar() -> list`, `reaplicar(evento_id) -> str` (recria a tabela
+  com o tempo restante e grava `reaplicado` para cada ação de rede valendo), `ativas() -> list`. Dois `falhou` seguidos acionam
   `principal.acionar_disjuntor`. `acoes` é o dicionário `ACOES` já juntado (injetado).
 
 ## 8. Alertas
@@ -222,6 +222,9 @@ ACOES = {"bloquear_ip": (executar_bloqueio, desfazer_bloqueio), "alertar": (envi
 - `guardiao/alertas/relatorio.py`: `resumo_diario(amb, resultados, eventos, acoes, agora) -> str`.
 
 ## 9. Memória entre ciclos
+
+> **Mudou na Fase 3:** a memória mora em `memoria.json` (não em `estado.json`) e se lê por
+> `amb.memoria()`. Veja a seção 1 de `fase3.md`. O formato por dono continua o descrito aqui.
 
 `estado.json` ganha a chave `memoria`, um dicionário por dono: `{"<coletor ou adaptador>": {...},
 "vigia": {...}, "telegram": {...}}`. A integração carrega, entrega a cada módulo só o dicionário

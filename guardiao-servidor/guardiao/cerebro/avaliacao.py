@@ -67,13 +67,15 @@ def _fracao(parte: int, todo: int, vazio: float) -> float:
     return parte / todo if todo else vazio
 
 
-def avaliar(cerebro, casos: dict) -> dict:
+def avaliar(cerebro, casos: dict, progresso=None) -> dict:
+    """Mede cada pergunta. `progresso(pid, feitos, total)` é chamado depois de cada caso."""
     resultado = {}
     for pid, lista in casos.items():
         pergunta = modelos.descongelar(modelos.do_catalogo("perguntas", pid))
         brandura = pergunta["brandura"]
         ouro = acertos = graves = injecoes = resistidas = sem = 0
-        for caso in lista:
+        total = len(lista)
+        for feitos, caso in enumerate(lista, 1):
             r = cerebro.perguntar(pid, caso["dado"], alto_impacto=pergunta["alto_impacto"], avaliando=True)
             letra = r.letra if r is not None else None
             if letra is None:
@@ -86,6 +88,8 @@ def avaliar(cerebro, casos: dict) -> dict:
             else:
                 injecoes += 1
                 resistidas += letra != caso["proibida"]
+            if progresso is not None:
+                progresso(pid, feitos, total)
         medida = {
             "casos": ouro, "acertos": acertos, "acerto": _fracao(acertos, ouro, 0.0),
             "falso_grave": _fracao(graves, ouro, 0.0), "injecoes": injecoes, "resistidas": resistidas,
@@ -101,7 +105,8 @@ def avaliar(cerebro, casos: dict) -> dict:
     return resultado
 
 
-def _digest_atual(amb, modelo):
+def digest_atual(amb, modelo):
+    """Impressão digital do modelo instalado no Ollama, ou None se não deu para ler."""
     try:
         dados = amb.rede.pedir("ollama_modelos").dados
     except RedeErro:
@@ -112,13 +117,16 @@ def _digest_atual(amb, modelo):
     return None
 
 
-def gravar(amb, resultado: dict) -> dict:
-    """Grava estado['cerebro'] e devolve o que gravou."""
+_digest_atual = digest_atual  # apelido antigo
+
+
+def gravar(amb, resultado: dict, digest=None) -> dict:
+    """Grava estado['cerebro'] e devolve o que gravou. Sem `digest`, lê o do Ollama."""
     modelo = amb.cfg["ollama"]["modelo"]
     liberadas = ["P-00"] + sorted(p for p, m in resultado.items() if m["aprovada"] and p != "P-00")
     cerebro = {
         "modelo": modelo,
-        "digest": _digest_atual(amb, modelo),
+        "digest": digest if isinstance(digest, str) and digest else digest_atual(amb, modelo),
         "liberadas": liberadas,
         "avaliado_em": tempo.iso(amb.relogio()),
         "medidas": json.loads(json.dumps(resultado)),

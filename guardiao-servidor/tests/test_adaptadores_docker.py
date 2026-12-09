@@ -68,6 +68,15 @@ class TestColeta(Base):
         d = self.por(c, "docker")["docker"]
         self.assertEqual((d["estado"], d["conteineres"], d["soquete_modo"], d["api_tcp"]), ("ok", 2, "0660", True))
 
+    def test_lib_como_link_le_usr_lib(self):
+        self.programar_bom()
+        self.sim.link("/lib", "usr/lib")
+        self.sim.arquivo("/usr/lib/systemd/system/docker.service",
+                         "ExecStart=/usr/bin/dockerd -H fd:// -H tcp://0.0.0.0:2375\n")
+        c = self.coletar()
+        self.assertNotIn("docker", c.erros)
+        self.assertIs(self.por(c, "docker")["docker"]["api_tcp"], True)
+
     def test_ausente(self):
         c = self.coletar()
         d = self.por(c, "docker")["docker"]
@@ -82,6 +91,32 @@ class TestColeta(Base):
         d = self.por(c, "docker")["docker"]
         self.assertEqual((d["estado"], d["api_tcp"]), ("desligado", False))
         self.assertIn("conteiner", c.coletados)
+
+    def test_amostras_reais_do_docker_29(self):
+        # `docker ps -q` e `docker inspect` capturados de um Docker 29.9.3 de verdade
+        ids = docker._analisar_ids(self.amostra("reais/docker/ps-q.txt").decode())
+        self.assertEqual(len(ids), 2)
+        self.sim.programar("docker_ids", self.amostra("reais/docker/ps-q.txt").decode())
+        for nome in ("perigoso", "comportado"):
+            texto = self.amostra(f"reais/docker/inspect-{nome}.json").decode()
+            ident = docker._analisar_inspecao(texto)["id"]
+            self.sim.programar("docker_inspecionar", texto, args={"id": next(i for i in ids if ident.startswith(i))})
+        c = self.coletar()
+        self.assertEqual(c.erros, {})
+        por_nome = {f["nome"]: f for f in self.por(c, "conteiner").values()}
+        ruim, bom = por_nome["perigoso"], por_nome["comportado"]
+        self.assertEqual((ruim["privilegiado"], ruim["modo_pid"], ruim["docker_sock"], ruim["publicadas"]),
+                         (True, "host", True, ["tcp/0.0.0.0/8081"]))
+        self.assertEqual((bom["privilegiado"], bom["docker_sock"], bom["publicadas"], bom["somente_leitura"]),
+                         (False, False, ["tcp/127.0.0.1/8082"], True))
+        self.assertEqual(bom["opcoes_seguranca"], ["no-new-privileges"])
+
+    def test_parado_mensagem_do_docker_novo(self):
+        # saída real do Docker 29 com o serviço parado (tests/amostras/reais/docker/)
+        self.sim.programar("docker_ids", "", codigo=1, erro=self.amostra("reais/docker/ps-parado.txt.stderr").decode())
+        c = self.coletar()
+        self.assertEqual(self.por(c, "docker")["docker"]["estado"], "desligado")
+        self.assertNotIn("conteiner", c.erros)
 
     def test_codigo_de_erro_e_malformado(self):
         self.sim.programar("docker_ids", "", codigo=2)

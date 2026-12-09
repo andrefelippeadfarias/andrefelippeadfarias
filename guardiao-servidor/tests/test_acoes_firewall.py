@@ -108,6 +108,32 @@ class TestParteePura(Comum):
         self.assertIn("meta skuid != 0 counter reject", fw.tabela(cfg))
         self.assertIn("meta skuid != { 0, 998 }", fw.tabela(self.cfg))
 
+    def test_tabela_com_uids_extras(self):
+        def cfg(ollama):
+            return config.validar({"dados": {"pasta": self.dados}, "ollama": ollama})
+        um = cfg({"uid": 998, "uids_extras": [1000]})
+        self.assertIn("    oif lo tcp dport 11434 meta skuid != { 0, 998, 1000 } counter reject with tcp reset", fw.tabela(um))
+        # ordem crescente e sem repetição, mesmo com o uid do Ollama repetido nas extras
+        self.assertIn("meta skuid != { 0, 5, 998, 1000, 65533 } counter",
+                      fw.tabela(cfg({"uid": 998, "uids_extras": [65533, 1000, 998, 5]})))
+        self.assertIn("meta skuid != { 0, 1000 } counter", fw.tabela(cfg({"uids_extras": [1000]})))
+        cheio = cfg({"uid": 1, "uids_extras": list(range(2000, 2016))})
+        self.assertIn("{ 0, 1, " + ", ".join(str(u) for u in range(2000, 2016)) + " }", fw.tabela(cheio))
+        # valores fora da regra que escapem ao validador do config não entram
+        self.assertIn("meta skuid != 0 counter",
+                      fw.tabela({"ollama": {"uid": True, "uids_extras": [0, -1, 65534, "7", 2.0, None]}}))
+        self.assertIn("meta skuid != 0 counter", fw.tabela({"ollama": {"uids_extras": "1000"}}))
+        # o script da tabela com extras passa no validador do mesmo cfg e em nenhum outro
+        script = fw.script_da_tabela(um, [], [], [], {}, self.agora)
+        self.assertTrue(fw.validar_script(script, um))
+        self.assertFalse(fw.validar_script(script, self.cfg))
+        self.assertFalse(fw.validar_script(script, cfg({"uid": 998, "uids_extras": [1001]})))
+        linha = "meta skuid != { 0, 998, 1000 }"
+        for troca in ("meta skuid != { 0, 1000, 998 }", "meta skuid != { 0, 998, 1000, 1000 }", "meta skuid != { }",
+                      "meta skuid != { 0, 998, 65534 }", "meta skuid != { 0, 998, root }", "meta skuid != 0",
+                      "meta skuid != { 0, 998, 1000, 70000 }", "meta skuid != { 0,998,1000 }"):
+            self.assertIs(fw.validar_script(script.replace(linha, troca), um), False, troca)
+
     def test_script_da_tabela(self):
         vigente = [{"acao": self.acao("bloquear_ip", {"ip": "2001:db8:1:2::5"}, {"duracao": "1h"}).para_dict(),
                     "expira_em": tempo.iso(self.agora + timedelta(seconds=1800))},

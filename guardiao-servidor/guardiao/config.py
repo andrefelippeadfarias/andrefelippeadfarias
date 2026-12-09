@@ -136,6 +136,9 @@ ESPEC = {
         "modelo": _texto("modelo", "qwen3:4b", "Modelo aprovado."),
         "digest": _texto("digest", "", "Impressão digital do modelo aprovado (64 hex); vazio antes do avaliar-modelo."),
         "uid": _int(None, 1, 65533, "UID da conta do Ollama, para a regra do firewall; nulo se não se sabe.", nulo=True),
+        "uids_extras": _lista(_int(None, 1, 65533, "UID"), 16,
+                              "UIDs de outras contas do servidor que podem usar o Ollama local (programas seus que consultam o modelo). "
+                              "O root e a conta do Ollama já podem."),
         "orcamento_hora": _int(120, 1, 240, "Chamadas ao modelo por hora."),
         "fila": _int(50, 1, 200, "Perguntas esperando na fila."),
         "tempo_limite_s": _int(60, 5, 120, "Tempo máximo de uma resposta."),

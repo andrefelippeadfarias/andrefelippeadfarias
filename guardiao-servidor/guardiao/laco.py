@@ -208,6 +208,10 @@ class Guardiao:
             atender = comandos.atender
         texto = atender(self.amb, self.executor, pedido.get("comando"), dict(pedido.get("argumentos") or {}),
                         origem, self._foto_atual(), self.memoria)
+        if pedido.get("comando") == "registrar_avaliacao":
+            esquecer = getattr(self.cerebro, "esquecer", None)
+            if callable(esquecer):
+                esquecer()  # o laço passa a enxergar a aprovação nova já
         if isinstance(texto, str) and texto:
             self._avisar(texto)
         return True

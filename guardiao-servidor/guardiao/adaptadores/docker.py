@@ -19,14 +19,17 @@ TIPOS = ("docker", "conteiner")
 MAX_CONTEINERES = 500
 MAX_ITENS = 100
 SOQUETES = ("/run/docker.sock", "/var/run/docker.sock")
-CONFIGS_TCP = ("/etc/docker/daemon.json", "/lib/systemd/system/docker.service",
+CONFIGS_TCP = ("/etc/docker/daemon.json", "/usr/lib/systemd/system/docker.service",
+               "/lib/systemd/system/docker.service",
                "/etc/systemd/system/docker.service.d/override.conf")
 _ERROS = (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError)
 _ID = re.compile(r"[0-9a-f]{12,64}")
 _ID_COMPLETO = re.compile(r"[0-9a-f]{64}")
 _CRIADO = re.compile(r"(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})(?:\.\d+)?Z")
 _TCP = re.compile(r"tcp://")
-_PARADO = ("Cannot connect to the Docker daemon", "Is the docker daemon running")
+# mensagens do cliente com o serviço parado: a antiga (até o Docker 27) e a nova (28 em diante)
+_PARADO = ("Cannot connect to the Docker daemon", "Is the docker daemon running",
+           "failed to connect to the docker API", "if the daemon is running")
 
 
 # -- analisadores (puros) -------------------------------------------------------

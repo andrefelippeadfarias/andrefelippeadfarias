@@ -32,7 +32,7 @@ ANEXO_B = (
     "ExecStart=/usr/bin/python3 -E -s -B -m guardiao --config /etc/guardiao/config.json vigiar",
     "WorkingDirectory=/opt/guardiao", "NoNewPrivileges=yes",
     "CapabilityBoundingSet=CAP_NET_ADMIN CAP_KILL CAP_DAC_READ_SEARCH CAP_DAC_OVERRIDE CAP_FOWNER CAP_CHOWN "
-    "CAP_SYS_PTRACE",
+    "CAP_SYS_PTRACE CAP_SETUID CAP_SETGID",
     "ProtectSystem=full", "ProtectHome=read-only", "PrivateTmp=no",
     "ProtectKernelTunables=yes", "ProtectKernelModules=yes", "ProtectControlGroups=yes",
     "RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK",
@@ -125,7 +125,10 @@ class TestScriptsTexto(unittest.TestCase):
         for opcao in ("--sim", "--kit", "--sem-kit", "--forcar", "--ajuda"):
             self.assertIn(opcao, t)
         self.assertIn('exec /usr/bin/python3 -E -s -B -m guardiao --config /etc/guardiao/config.json "$@"', t)
-        self.assertIn("systemctl enable --now guardiao.service guardiao-noturno.timer", t)
+        self.assertNotIn("enable --now", t)
+        self.assertIn("systemctl enable guardiao.service guardiao-noturno.timer ||", t)
+        self.assertIn("systemctl start guardiao-noturno.timer ||", t)
+        self.assertIn("systemctl restart guardiao.service ||", t)
         self.assertIn("https://ollama.com/download/linux", t)
         self.assertNotIn("crowdsec", re.sub(r"#.*", "", t).lower().replace("crowdsec, wp-cli", ""))
 
@@ -223,6 +226,7 @@ class TestDeteccao(RaizFalsa):
         c = gc.montar(json.loads((PROJETO / "config.exemplo.json").read_text(encoding="utf-8")), self.detectar())
         self.assertFalse(c["ollama"]["ligado"])
         self.assertIsNone(c["ollama"]["uid"])
+        self.assertNotIn("ollama.uids_extras", gc.resumo(self.detectar(), c))
 
     def test_portas_sshd(self):
         self.assertEqual(gc.portas_ssh("port 2222\nport 22\naddressfamily any\nport 2222\n"), [2222, 22])
@@ -286,6 +290,7 @@ class TestConfigGerado(RaizFalsa):
         for exemplo in ("203.0.113.7", "198.51.100.0", "2001:db8", "exemplo.com.br", "192.0.2.10", "portainer"):
             self.assertNotIn(exemplo, bruto)
         self.assertIn("fica para você preencher", texto)
+        self.assertIn("- ollama.uids_extras:", texto)  # Ollama encontrado: a linha aparece
 
     def test_ip_privado_nao_vira_administrador(self):
         codigo, saida, _ = self.gerar("--admin-ip", "192.168.0.7")

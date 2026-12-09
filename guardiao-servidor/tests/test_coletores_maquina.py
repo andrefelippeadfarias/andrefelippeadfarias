@@ -205,6 +205,58 @@ class TestColetor(Base):
         with mock.patch.object(maquina, "_montagem", side_effect=KeyError("x")):
             self.assertEqual(self.coletar(tipos=("montagem",)).erros, {"montagem": "leitura indisponível"})
 
+    def test_os_release_link_do_debian(self):
+        self.preparar()
+        self.sim.caminho("/etc/os-release").unlink()
+        self.sim.arquivo("/usr/lib/os-release", self.amostra(A + "os-release.txt"))
+        self.sim.link("/etc/os-release", "../usr/lib/os-release")
+        c = self.coletar(tipos=("maquina",))
+        self.assertEqual(c.erros, {})
+        self.assertEqual(self.por(c, "maquina")["maquina"]["distro_id"], "ubuntu")
+
+    def test_os_release_so_em_usr_lib_ou_em_lugar_nenhum(self):
+        self.preparar()
+        self.sim.caminho("/etc/os-release").unlink()
+        self.assertEqual(self.coletar(tipos=("maquina",)).erros, {"maquina": "leitura indisponível"})
+        self.sim.arquivo("/usr/lib/os-release", self.amostra(A + "os-release.txt"))
+        c = self.coletar(tipos=("maquina",))
+        self.assertEqual(c.erros, {})
+        self.assertEqual(self.por(c, "maquina")["maquina"]["distro_versao"], "24.04")
+
+    def test_montagens_do_processo_1_vencem(self):
+        self.preparar()
+        x = "/dev/sda1 / ext4 rw 0 0\n"
+        self.sim.arquivo("/proc/1/mounts", x)
+        self.sim.arquivo("/proc/self/mounts", x + "/dev/sda1 /usr ext4 ro 0 0\n/dev/sda1 /home ext4 ro 0 0\n"
+                                              "/dev/sda1 /var/tmp ext4 ro 0 0\n")
+        self.sim.pasta("/usr")
+        self.sim.pasta("/home")
+        c = self.coletar(tipos=("disco", "montagem"))
+        self.assertEqual(c.erros, {})
+        self.assertEqual(sorted(self.por(c, "disco")), ["/"])
+        # "montagem" não tem /home no catálogo; /var/tmp faz o mesmo papel.
+        self.assertFalse(self.por(c, "montagem")["/var/tmp"]["separada"])
+
+    def test_proc_self_como_link(self):
+        self.preparar()
+        self.sim.caminho("/proc/self/mounts").unlink()
+        self.sim.caminho("/proc/self").rmdir()
+        self.sim.arquivo("/proc/4242/mounts", "/dev/sda1 / ext4 rw 0 0\n")
+        self.sim.link("/proc/self", "4242")
+        c = self.coletar(tipos=("disco", "montagem"))
+        self.assertEqual(c.erros, {})
+        self.assertEqual(sorted(self.por(c, "disco")), ["/"])
+
+    def test_proc_1_vazio_usa_o_segundo_e_os_dois_vazios_erram(self):
+        self.preparar()
+        self.sim.arquivo("/proc/1/mounts", "")
+        self.sim.arquivo("/proc/self/mounts", "/dev/sda1 / ext4 rw 0 0\n")
+        c = self.coletar(tipos=("disco", "montagem"))
+        self.assertEqual(c.erros, {})
+        self.sim.arquivo("/proc/self/mounts", "")
+        self.assertEqual(self.coletar(tipos=("disco", "montagem")).erros,
+                         {"disco": "montagens ilegíveis", "montagem": "montagens ilegíveis"})
+
     def test_sysctl_ilegivel(self):
         self.preparar()
         chave = maquina.CHAVES_SYSCTL[0]

@@ -77,15 +77,26 @@ _TABELA = """table inet guardiao {
 _ELEMENTO = re.compile(r"(add|delete) element inet guardiao ([a-z0-9_]{1,20}) \{ ([0-9A-Za-z:./]{1,64})"
                        r"(?: timeout ([1-9][0-9]{0,5})s)? \}")
 _FLUSH = re.compile(r"flush set inet guardiao ([a-z0-9_]{1,20})")
+UID_MAX = 65533
 _ABERTURA = ("add table inet guardiao", "delete table inet guardiao")
 
 
 # -- a tabela -----------------------------------------------------------------------------
 def tabela(cfg) -> str:
     """O texto constante da tabela para este config (sem elementos)."""
-    uid = cfg["ollama"].get("uid")
-    uids = "{ 0, %d }" % uid if isinstance(uid, int) and not isinstance(uid, bool) and uid > 0 else "0"
-    return _TABELA.replace("@UIDS@", uids)
+    return _TABELA.replace("@UIDS@", _conjunto_uids(cfg["ollama"]))
+
+
+def _uid_ok(uid) -> bool:
+    return isinstance(uid, int) and not isinstance(uid, bool) and 1 <= uid <= UID_MAX
+
+
+def _conjunto_uids(ollama) -> str:
+    """root, a conta do Ollama e as extras, crescente e sem repetição: "0" ou "{ 0, 998, 1000 }"."""
+    extras = ollama.get("uids_extras") or ()
+    candidatos = [ollama.get("uid"), *(extras if isinstance(extras, (list, tuple)) else ())]
+    uids = sorted({0, *(u for u in candidatos if _uid_ok(u))})
+    return "0" if len(uids) == 1 else "{ " + ", ".join(str(u) for u in uids) + " }"
 
 
 def _canonico(conjunto: str, elemento: str):

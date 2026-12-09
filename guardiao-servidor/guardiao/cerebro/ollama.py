@@ -27,24 +27,27 @@ def _versao(texto) -> tuple:
 class Cerebro:
     def __init__(self, amb):
         self.amb = amb
-        self._disponivel = None  # (instante, resultado)
+        self._disponivel: dict = {}  # {avaliando: (instante, resultado)}
         self._contas = {"pedidos": 0, "invalidas": 0, "canceladas_por_injecao": 0, "sem_resposta": 0}
 
     # -- disponibilidade ------------------------------------------------------------
-    def disponivel(self) -> tuple:
+    def disponivel(self, avaliando: bool = False) -> tuple:
+        """(ligado, motivo). Com avaliando=True não exige impressão digital aprovada."""
+        avaliando = bool(avaliando)
         agora = self.amb.relogio()
-        if self._disponivel is not None:
-            quando, resultado = self._disponivel
+        guardado = self._disponivel.get(avaliando)
+        if guardado is not None:
+            quando, resultado = guardado
             if 0 <= (agora - quando).total_seconds() < VALIDADE_DISPONIVEL_S:
                 return resultado
         try:
-            resultado = self._conferir()
+            resultado = self._conferir(avaliando)
         except Exception:  # noqa: BLE001 - qualquer falha deixa o cérebro desligado
             resultado = (False, "falha ao conferir o ollama")
-        self._disponivel = (agora, resultado)
+        self._disponivel[avaliando] = (agora, resultado)
         return resultado
 
-    def _conferir(self) -> tuple:
+    def _conferir(self, avaliando: bool = False) -> tuple:
         cfg = self.amb.cfg["ollama"]
         if not cfg["ligado"]:
             return (False, "cérebro desligado no config")
@@ -69,6 +72,8 @@ class Cerebro:
                 break
         if digest is None:
             return (False, "modelo não instalado")
+        if avaliando:
+            return (True, "")
         aprovada = cfg.get("digest") or self.amb.estado()[0].get("cerebro", {}).get("digest")
         if not aprovada:
             return (False, "modelo não aprovado")
@@ -77,8 +82,8 @@ class Cerebro:
         return (True, "")
 
     def esquecer(self) -> None:
-        """Descarta a disponibilidade guardada (depois de uma avaliação, por exemplo)."""
-        self._disponivel = None
+        """Descarta a disponibilidade guardada nos dois modos (depois de uma avaliação, por exemplo)."""
+        self._disponivel = {}
 
     # -- perguntas ------------------------------------------------------------------
     def perguntar(self, pergunta_id, dado="", alto_impacto=False, avaliando=False):
@@ -89,7 +94,7 @@ class Cerebro:
             return None
 
     def _perguntar(self, pergunta_id, dado, alto_impacto, avaliando):
-        if not self.disponivel()[0]:
+        if not self.disponivel(avaliando)[0]:
             return None
         if not avaliando and pergunta_id != "P-00":
             liberadas = self.amb.estado()[0].get("cerebro", {}).get("liberadas") or []

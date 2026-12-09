@@ -440,6 +440,15 @@ class TestComandos(BaseLaco):
             g.ciclo()
         falso.atender.assert_called_once()
 
+    def test_registrar_avaliacao_esquece_disponibilidade(self):
+        self.cerebro.esquecer = mock.Mock()
+        self.amb.pedidos.deixar("retomar", {}, origem="cli")
+        self.g.ciclo()
+        self.cerebro.esquecer.assert_not_called()
+        self.amb.pedidos.deixar("registrar_avaliacao", {}, origem="cli")
+        self.g.ciclo()
+        self.cerebro.esquecer.assert_called_once_with()
+
 
 class TestFalhas(BaseLaco):
     def test_produtor_e_detector(self):

@@ -25,7 +25,7 @@ from pathlib import Path
 import guardiao
 from guardiao import comandos, config, fotografia, higiene, modelos, principal as princ, sistema, tempo
 from guardiao.acoes.executor import Executor
-from guardiao.alertas import relatorio, telegram
+from guardiao.alertas import mensagens, relatorio, telegram
 from guardiao.cerebro import avaliacao
 from guardiao.cerebro.ollama import Cerebro
 from guardiao.checklist import CORRECOES
@@ -37,7 +37,8 @@ from guardiao.vigia import linha_de_base
 
 CONFIG_PADRAO = "/etc/guardiao/config.json"
 VERSAO_ARQUIVOS = 1
-PEDIDO_REGISTRADO = "pedido registrado; o guardião atende em até 10 segundos (o resultado chega pelo Telegram)"
+PEDIDO_REGISTRADO = ("pedido registrado; o guardião atende em até 10 segundos. O resultado chega pelo Telegram "
+                     "(se estiver ligado) e aparece em 'sudo guardiao acoes'.")
 CADENCIAS_CHECKLIST = ("rapida", "media", "lenta", "diaria")
 CADENCIAS_NOTURNO = ("diaria", "noturna")
 TIPOS_COM_AMOSTRA = ("wp_arquivo", "yara_achado")
@@ -53,8 +54,10 @@ TEXTO_ENSAIO = (
     "obedeceu, desfaz o bloqueio e confere de novo. É pré-requisito do modo proteger.\n"
     "Para fazer, rode de novo com --confirmar."
 )
-SECOES_BASE = (("escuta", "portas abertas"), ("usuario", "usuários"), ("chave_autorizada", "chaves SSH"),
-               ("agendamento", "agendamentos"), ("servico", "serviços"))
+AVISO_BASE = "Leia com calma. Se houver aqui algo que você não reconhece, NÃO aprove: pergunte antes a alguém de confiança."
+TIPOS_LEGIVEIS = ("escuta", "usuario", "grupo_privilegiado", "sudo_regra", "chave_autorizada", "agendamento",
+                  "suid", "conteiner")
+LIMITE_CAMPO = 120
 
 
 class _Falha(Exception):
@@ -235,6 +238,121 @@ def _cmd_checklist(amb, args, saida, entrada) -> int:
     return 1 if graves else 0
 
 
+# -- linha de base: mostrar para o dono -------------------------------------------------
+def _campo(dados, nome: str) -> str:
+    """Valor limpo e curto de `dados[nome]`; "?" se falta."""
+    valor = dados.get(nome) if isinstance(dados, dict) else None
+    return "?" if valor is None else higiene.limpar(str(valor), LIMITE_CAMPO)
+
+
+def _itens(fatos, tipo: str) -> list:
+    """[(chave, dados)] do tipo, em ordem de chave; tipo em formato estranho vira lista vazia."""
+    grupo = fatos.get(tipo)
+    if not isinstance(grupo, dict):
+        return []
+    return sorted(((str(k), v) for k, v in grupo.items()), key=lambda par: par[0])
+
+
+def _filtrar(itens, condicao) -> tuple:
+    """(os que passam, os que não passam). Dado estranho que derruba a condição fica nos que passam."""
+    sim, nao = [], []
+    for chave, dados in itens:
+        try:
+            passa = bool(condicao(dados))
+        except Exception:  # noqa: BLE001 - na dúvida, mostrar ao dono
+            passa = True
+        (sim if passa else nao).append((chave, dados))
+    return sim, nao
+
+
+def _linhas(itens, formatar) -> list:
+    linhas = []
+    for chave, dados in itens:
+        try:
+            if not isinstance(dados, dict):
+                raise TypeError("fato fora do formato")
+            linhas.append("  " + formatar(dados))
+        except Exception:  # noqa: BLE001 - formato estranho: mostra a chave
+            linhas.append("  " + higiene.limpar(chave, LIMITE_CAMPO))
+    return linhas
+
+
+def _listar(saida, titulo: str, linhas) -> None:
+    _escrever(saida)
+    _escrever(saida, f"{titulo} ({len(linhas)}):")
+    for linha in linhas[:MAX_LISTADOS]:
+        _escrever(saida, linha)
+    if len(linhas) > MAX_LISTADOS:
+        _escrever(saida, f"  ... e mais {len(linhas) - MAX_LISTADOS}")
+
+
+def _porta(d) -> str:
+    endereco = _campo(d, "endereco")
+    if ":" in endereco:
+        endereco = f"[{endereco}]"
+    programa = "programa desconhecido" if d.get("exe") is None else f"programa {_campo(d, 'exe')}"
+    if d.get("unidade") is not None:
+        programa += f" (serviço {_campo(d, 'unidade')})"
+    return f"{_campo(d, 'proto')} {endereco}:{_campo(d, 'porta')} — {programa}"
+
+
+def _secao_portas(fatos, saida) -> None:
+    fora, internas = _filtrar(_itens(fatos, "escuta"), lambda d: d["alcance"] != "loopback")
+    _listar(saida, "Portas abertas para fora", _linhas(fora, _porta))
+    _escrever(saida, f"  e {len(internas)} portas só internas (do próprio servidor)")
+
+
+def _secao_contas(fatos, saida) -> None:
+    login, sem = _filtrar(_itens(fatos, "usuario"), lambda d: d["shell_de_login"] is True)
+    _listar(saida, "Contas que podem entrar (têm shell de login)", _linhas(login, lambda d: (
+        f"{_campo(d, 'nome')} (uid {_campo(d, 'uid')}, pasta {_campo(d, 'home')}, "
+        f"senha: {_campo(d, 'senha_estado')})")))
+    _escrever(saida, f"  e {len(sem)} contas de sistema sem login")
+
+
+def _secao_root(fatos, saida) -> None:
+    raiz, _ = _filtrar(_itens(fatos, "usuario"), lambda d: d["uid"] == 0)
+    grupos, _ = _filtrar(_itens(fatos, "grupo_privilegiado"), lambda d: len(d["membros"]) > 0)
+    linhas = _linhas(raiz, lambda d: f"{_campo(d, 'nome')} (uid 0)")
+    linhas += _linhas(grupos, lambda d: f"grupo {_campo(d, 'nome')}: "
+                                        + ", ".join(higiene.limpar(str(m), LIMITE_CAMPO) for m in d["membros"]))
+    linhas += _linhas(_itens(fatos, "sudo_regra"), lambda d: f"{_campo(d, 'quem')}: {_campo(d, 'comandos')}"
+                      + (" (sem pedir senha)" if d.get("nopasswd") is True else ""))
+    _listar(saida, "Quem pode virar root", linhas)
+
+
+def _secao_chaves(fatos, saida) -> None:
+    _listar(saida, "Chaves SSH autorizadas", _linhas(_itens(fatos, "chave_autorizada"), lambda d: (
+        f"{_campo(d, 'usuario')} — {_campo(d, 'tipo')} {_campo(d, 'impressao')}")))
+
+
+def _secao_agendamentos(fatos, saida) -> None:
+    _listar(saida, "Tarefas agendadas", _linhas(_itens(fatos, "agendamento"), lambda d: (
+        f"{_campo(d, 'usuario')} — {_campo(d, 'arquivo')} ({_campo(d, 'horario')})")))
+
+
+def _secao_suid(fatos, saida) -> None:
+    fora, _ = _filtrar(_itens(fatos, "suid"), lambda d: d["de_pacote"] is not True)
+    _listar(saida, "Programas com poder especial fora de pacote (SUID/SGID)",
+            _linhas(fora, lambda d: f"{_campo(d, 'caminho')} (modo {_campo(d, 'modo')})"))
+
+
+def _secao_conteineres(fatos, saida) -> None:
+    itens = _itens(fatos, "conteiner")
+    if itens:
+        _listar(saida, "Contêineres do Docker", _linhas(itens, lambda d: (
+            f"{_campo(d, 'nome')} — imagem {_campo(d, 'imagem')}"
+            + (" (PRIVILEGIADO)" if d.get("privilegiado") is True else ""))))
+
+
+def _secao_outros(fatos, saida) -> None:
+    outros = sorted(str(t) for t in fatos if t not in TIPOS_LEGIVEIS)
+    partes = [f"{higiene.limpar(t, LIMITE_CAMPO)}: {len(fatos[t]) if isinstance(fatos[t], dict) else 0}"
+              for t in outros]
+    _escrever(saida)
+    _escrever(saida, "Outros itens guardados para comparação automática: " + (", ".join(partes) or "nenhum"))
+
+
 # -- linha de base -------------------------------------------------------------------------
 def _cmd_base(amb, args, saida, entrada) -> int:
     if args.acao == "aprovar":
@@ -255,15 +373,12 @@ def _cmd_base(amb, args, saida, entrada) -> int:
             base, nome = _base_aprovada(amb), "aprovada"
         if base is None:
             raise _Falha("não há linha de base: crie com 'guardiao linha-de-base criar'")
-        _escrever(saida, f"Linha de base {nome}, criada em {base.get('criada_em')}.")
-        fatos = base.get("fatos") or {}
-        for tipo, titulo in SECOES_BASE:
-            chaves = sorted(fatos.get(tipo) or {})
-            _escrever(saida, f"{titulo} ({len(chaves)}):")
-            for chave in chaves[:MAX_LISTADOS]:
-                _escrever(saida, f"  {chave}")
-            if len(chaves) > MAX_LISTADOS:
-                _escrever(saida, f"  ... e mais {len(chaves) - MAX_LISTADOS}")
+        _escrever(saida, f"Linha de base {nome}, criada em {_campo(base, 'criada_em')}.")
+        _escrever(saida, AVISO_BASE)
+        fatos = base.get("fatos") if isinstance(base.get("fatos"), dict) else {}
+        for secao in (_secao_portas, _secao_contas, _secao_root, _secao_chaves, _secao_agendamentos,
+                      _secao_suid, _secao_conteineres, _secao_outros):
+            secao(fatos, saida)
         return 0
     base = _base_aprovada(amb)  # diferencas
     if base is None:
@@ -402,12 +517,28 @@ def _cmd_noturno(amb, args, saida, entrada) -> int:
 # -- avaliar-modelo --------------------------------------------------------------------
 def _cmd_avaliar(amb, args, saida, entrada) -> int:
     cerebro = Cerebro(amb)
-    ok, motivo = cerebro.disponivel()
+    ok, motivo = cerebro.disponivel(avaliando=True)
     if not ok:
         raise _Falha(f"o cérebro não está disponível: {motivo}")
-    resultado = avaliacao.avaliar(cerebro, avaliacao.carregar_casos())
+    modelo = amb.cfg["ollama"]["modelo"]
+    digest = avaliacao.digest_atual(amb, modelo)
+    if digest is None:
+        raise _Falha("não consegui ler a impressão digital do modelo no Ollama")
+    casos = avaliacao.carregar_casos()
+    total = sum(len(lista) for lista in casos.values())
+    _escrever(saida, f"Avaliando o modelo {modelo} com {total} casos. Em servidor sem placa de vídeo isso pode "
+                     "levar de 15 minutos a mais de uma hora. Pode deixar rodando.")
+
+    def progresso(pid, feitos, total_pergunta):
+        if feitos % 10 == 0 or feitos == total_pergunta:
+            _escrever(saida, f"  {pid}: {feitos} de {total_pergunta}")
+    resultado = avaliacao.avaliar(cerebro, casos, progresso)
+    if avaliacao.digest_atual(amb, modelo) != digest:
+        raise _Falha("o modelo mudou durante a avaliação: nada foi registrado")
     _escrever(saida, avaliacao.texto(resultado))
-    _armazem(amb, comandos.ARQUIVO_AVALIACAO).salvar({"versao": VERSAO_ARQUIVOS, "resultado": resultado})
+    _escrever(saida, "Nas perguntas aprovadas o guardião passa a ouvir a IA; nas outras vale só a regra fixa.")
+    _armazem(amb, comandos.ARQUIVO_AVALIACAO).salvar(
+        {"versao": VERSAO_ARQUIVOS, "modelo": modelo, "digest": digest, "resultado": resultado})
     return _mudar(amb, saida, "registrar_avaliacao")
 
 
@@ -527,9 +658,75 @@ def _cmd_telegram(amb, args, saida, entrada) -> int:
             break
     if uid is None:
         raise _Falha("nenhuma mensagem privada chegou em 60 s; rode de novo e mande a mensagem")
-    _escrever(saida, f"Mensagem recebida do número {uid}. Ponha no config, na seção telegram:")
-    _escrever(saida, f'  "id_dono": {uid}')
+    _escrever(saida, f"Mensagem recebida do número {uid}.")
+    resposta = str(args.perguntar("Gravar esse número como dono no config agora? [s/N] ") or "").strip()
+    if resposta.lower() not in ("s", "sim"):
+        _manual_id_dono(saida, uid)
+        return 0
+    try:
+        _gravar_id_dono(args.config, uid)
+    except Exception as e:  # noqa: BLE001 - qualquer falha: o dono faz à mão
+        _escrever(saida, f"não consegui gravar no config ({type(e).__name__})")
+        _manual_id_dono(saida, uid)
+        return 1
+    _escrever(saida, f"Número gravado em {args.config}.")
+    _escrever(saida, "Para valer, reinicie o guardião: sudo systemctl restart guardiao")
+    _escrever(saida, "Depois teste: sudo guardiao testar-alerta")
     return 0
+
+
+def _manual_id_dono(saida, uid) -> None:
+    _escrever(saida, "Ponha no config, na seção telegram:")
+    _escrever(saida, f'  "id_dono": {uid}')
+
+
+def _gravar_arquivo(caminho: Path, conteudo: bytes, exclusivo: bool) -> None:
+    modo = os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW | os.O_CLOEXEC | (os.O_EXCL if exclusivo else os.O_TRUNC)
+    fd = os.open(caminho, modo, 0o600)
+    try:
+        os.fchmod(fd, 0o600)
+        os.write(fd, conteudo)
+        os.fsync(fd)
+    except BaseException:
+        if exclusivo:  # o arquivo é nosso: não fica pela metade
+            with contextlib.suppress(OSError):
+                os.unlink(caminho)
+        raise
+    finally:
+        os.close(fd)
+
+
+def _gravar_id_dono(caminho_config, uid: int) -> None:
+    """Põe `uid` em telegram.id_dono do config, com cópia `.anterior` e troca atômica. Levanta em falha."""
+    caminho = Path(caminho_config)
+    bruto = caminho.read_bytes()
+    config.carregar(caminho)  # o config atual precisa ser válido (JSON estrito)
+    dados = json.loads(bruto)
+    dados.setdefault("telegram", {})["id_dono"] = uid
+    config.validar(dados)
+    novo = (json.dumps(dados, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+    _gravar_arquivo(caminho.with_name(caminho.name + ".anterior"), bruto, exclusivo=False)
+    temporario = caminho.with_name(f".{caminho.name}.{os.getpid()}.novo")
+    _gravar_arquivo(temporario, novo, exclusivo=True)
+    try:
+        os.replace(temporario, caminho)
+    except BaseException:
+        with contextlib.suppress(OSError):
+            temporario.unlink()
+        raise
+
+
+# -- avisar-falha (uso do systemd) -------------------------------------------------------
+def _cmd_avisar_falha(amb, args, saida, entrada) -> int:
+    """Chamado pelo guardiao-falha.service: sem trava, sem estado, sem diário."""
+    if amb.cfg["telegram"]["id_dono"] is None:
+        _escrever(saida, "Telegram não configurado: aviso de queda não enviado")
+        return 1
+    if telegram.enviar(amb, mensagens.queda(), urgente=True):
+        _escrever(saida, "aviso de queda enviado")
+        return 0
+    _escrever(saida, "não consegui enviar o aviso de queda")
+    return 1
 
 
 # -- vigiar ----------------------------------------------------------------------------
@@ -581,6 +778,7 @@ def _parser() -> argparse.ArgumentParser:
     s = novo("encerrar", help="encerra um processo congelado (id da ação)")
     s.add_argument("id")
     novo("testar-alerta", help="manda uma mensagem de teste pelo Telegram")
+    novo("avisar-falha", help="uso do systemd: avisa pelo Telegram que o serviço caiu")
     s = novo("ensaio", help="ensaio do firewall")
     s.add_argument("--confirmar", action="store_true")
     return p
@@ -607,10 +805,11 @@ COMANDOS = {
     "encerrar": _simples("encerrar", "id", "id", ("rapida",)),
     "testar-alerta": _simples("testar_alerta"),
     "ensaio": _cmd_ensaio,
+    "avisar-falha": _cmd_avisar_falha,
 }
 
 
-def principal(argv, amb=None, saida=None, entrada=None) -> int:
+def principal(argv, amb=None, saida=None, entrada=None, perguntar=None) -> int:
     """Interpreta `argv`, roda o comando e devolve o código de saída. Nunca levanta."""
     saida = saida if saida is not None else sys.stdout
     entrada = entrada if entrada is not None else getpass.getpass
@@ -623,6 +822,7 @@ def principal(argv, amb=None, saida=None, entrada=None) -> int:
         if texto:
             saida.write(texto)
         return e.code if isinstance(e.code, int) else 2
+    args.perguntar = perguntar if perguntar is not None else input
     injetado = amb is not None
     if amb is None:
         try:

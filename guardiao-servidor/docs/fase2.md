@@ -129,6 +129,8 @@ Campos combinados entre detectores e roteiros (o roteiro lê exatamente estes no
 | DWE-01, DFE-04, DFE-05 | o que o detector tiver de seguro (tamanho, regras) | `amostra` (primeiros 1.500 bytes), quando o fato traz |
 | DFE-01 | `origem` = `"crowdsec"` | — |
 
+Em DFE-05 a amostra é só contexto: o evento já nasce crítico pela regra (assinatura de webshell) e evento crítico não vai à pergunta.
+
 P-01 julga `hostil["cmdline"]` ou `hostil["comando"]`; P-03 julga `hostil["amostra"]`. Campo omitido
 no `resumo` faz `modelos.montar_alvo` recusar a ação que dependia dele: é o comportamento certo.
 

@@ -9,10 +9,11 @@ import stat
 from pathlib import Path
 from unittest import mock
 
-from guardiao import cli, comandos, fotografia, laco, modelos, principal, tempo
-from guardiao.alertas import telegram
+from guardiao import cli, comandos, config, fotografia, laco, modelos, principal, tempo
+from guardiao.alertas import mensagens, telegram
 from guardiao.estado import Armazem, Diario, Trava
 from guardiao.vigia import linha_de_base
+from tests import ajuda_ollama as ao
 from tests.base import Base
 
 TOKEN = "123456789:AAbbCCddEEffGGhhIIjjKKllMMnnOOppQQ"
@@ -24,7 +25,7 @@ class CerebroFalso:
     def __init__(self, amb=None):
         self.amb = amb
 
-    def disponivel(self):
+    def disponivel(self, avaliando=False):
         return True, ""
 
     def perguntar(self, pergunta_id, dado="", alto_impacto=False, avaliando=False):
@@ -39,9 +40,10 @@ class BaseCli(Base):
         self.addCleanup(p.stop)
         self.sim.arquivo(fotografia.CAMINHO_BOOT_ID, BOOT)
 
-    def rodar(self, *argv, entrada=None):
+    def rodar(self, *argv, entrada=None, perguntar=None):
         saida = io.StringIO()
-        codigo = cli.principal(list(argv), amb=self.amb, saida=saida, entrada=entrada)
+        perguntar = perguntar if perguntar is not None else (lambda _p: "")
+        codigo = cli.principal(list(argv), amb=self.amb, saida=saida, entrada=entrada, perguntar=perguntar)
         return codigo, saida.getvalue()
 
     def laco_vivo(self):
@@ -261,7 +263,7 @@ class TestLinhaDeBase(BaseCli):
         self.assertEqual(codigo, 0)
         self.assertIn("proposta", texto)
         self.assertIn("ana", texto)
-        self.assertIn("portas abertas (1)", texto)
+        self.assertIn("e 1 portas só internas (do próprio servidor)", texto)
         codigo, texto = self.rodar("linha-de-base", "aprovar")
         self.assertEqual(codigo, 0)
         self.assertIsNotNone(self.amb.estado()[0]["linha_de_base"]["aprovada_em"])
@@ -281,6 +283,108 @@ class TestLinhaDeBase(BaseCli):
         self.coleta(*[self.fato("usuario", chave_=f"u{i:02d}", nome=f"u{i:02d}") for i in range(35)])
         self.rodar("linha-de-base", "criar")
         self.assertIn("e mais 5", self.rodar("linha-de-base", "mostrar")[1])
+
+
+class TestMostrarLegivel(BaseCli):
+    def proposta(self, *fatos, vazios=()):
+        base = linha_de_base.criar(self.fotografia(*fatos, vazios=vazios), self.agora)
+        cli._armazem(self.amb, comandos.ARQUIVO_PROPOSTA, linha_de_base.VERSAO).salvar(base)
+        return base
+
+    def mostrar(self):
+        codigo, texto = self.rodar("linha-de-base", "mostrar")
+        self.assertEqual(codigo, 0, texto)
+        return texto.splitlines()
+
+    def secao(self, linhas, titulo):
+        """As linhas depois do título até a linha em branco seguinte."""
+        inicio = next(i for i, linha in enumerate(linhas) if linha.startswith(titulo + " ("))
+        fim = next((i for i in range(inicio + 1, len(linhas)) if not linhas[i]), len(linhas))
+        return linhas[inicio:fim]
+
+    def test_secoes(self):
+        self.proposta(
+            self.fato("escuta", "tcp/0.0.0.0/2024", proto="tcp", endereco="0.0.0.0", porta=2024, alcance="todas",
+                      exe="/usr/sbin/sshd", unidade="ssh.service"),
+            self.fato("escuta", "tcp/::/80", proto="tcp", endereco="::", porta=80, alcance="todas", exe=None,
+                      unidade=None),
+            self.fato("escuta", "tcp/127.0.0.1/3306", endereco="127.0.0.1", porta=3306, alcance="loopback"),
+            self.fato("usuario", "ana", nome="ana", uid=1000, home="/home/ana", shell_de_login=True,
+                      senha_estado="definida"),
+            self.fato("usuario", "root", nome="root", uid=0, home="/root", shell_de_login=True,
+                      senha_estado="travada"),
+            self.fato("usuario", "daemon", nome="daemon", uid=1, shell_de_login=False),
+            self.fato("grupo_privilegiado", "sudo", nome="sudo", membros=["ana", "bia"]),
+            self.fato("grupo_privilegiado", "adm", nome="adm", membros=[]),
+            self.fato("sudo_regra", "a" * 16, quem="bia", comandos="ALL", nopasswd=True),
+            self.fato("sudo_regra", "b" * 16, quem="%admin", comandos="/usr/bin/apt", nopasswd=False),
+            self.fato("chave_autorizada", "ana/SHA256:xyz", usuario="ana", tipo="ssh-ed25519",
+                      impressao="SHA256:abcdefghijklmnopqrstuvwxyz"),
+            self.fato("agendamento", "5fbc046ff5f7c720", usuario="root", arquivo="/etc/cron.d/backup",
+                      horario="0 3 * * *", comando=None),
+            self.fato("suid", "/usr/local/bin/x", caminho="/usr/local/bin/x", modo="4755", de_pacote=None),
+            self.fato("suid", "/usr/bin/passwd", caminho="/usr/bin/passwd", modo="4755", de_pacote=True),
+            self.fato("conteiner", "abcdef123456", nome="web", imagem="nginx:1", privilegiado=True),
+            self.fato("servico", "ssh"), self.fato("servico", "cron"),
+        )
+        linhas = self.mostrar()
+        self.assertTrue(linhas[0].startswith("Linha de base proposta (ainda não aprovada), criada em 2026-12-09"))
+        self.assertEqual(linhas[1], cli.AVISO_BASE)
+        self.assertEqual(self.secao(linhas, "Portas abertas para fora"), [
+            "Portas abertas para fora (2):",
+            "  tcp 0.0.0.0:2024 — programa /usr/sbin/sshd (serviço ssh.service)",
+            "  tcp [::]:80 — programa desconhecido",
+            "  e 1 portas só internas (do próprio servidor)"])
+        self.assertEqual(self.secao(linhas, "Contas que podem entrar (têm shell de login)"), [
+            "Contas que podem entrar (têm shell de login) (2):",
+            "  ana (uid 1000, pasta /home/ana, senha: definida)",
+            "  root (uid 0, pasta /root, senha: travada)",
+            "  e 1 contas de sistema sem login"])
+        self.assertEqual(self.secao(linhas, "Quem pode virar root"), [
+            "Quem pode virar root (4):", "  root (uid 0)", "  grupo sudo: ana, bia",
+            "  bia: ALL (sem pedir senha)", "  %admin: /usr/bin/apt"])
+        self.assertEqual(self.secao(linhas, "Chaves SSH autorizadas"), [
+            "Chaves SSH autorizadas (1):", "  ana — ssh-ed25519 SHA256:abcdefghijklmnopqrstuvwxyz"])
+        self.assertEqual(self.secao(linhas, "Tarefas agendadas"), [
+            "Tarefas agendadas (1):", "  root — /etc/cron.d/backup (0 3 * * *)"])
+        self.assertEqual(self.secao(linhas, "Programas com poder especial fora de pacote (SUID/SGID)"), [
+            "Programas com poder especial fora de pacote (SUID/SGID) (1):", "  /usr/local/bin/x (modo 4755)"])
+        self.assertEqual(self.secao(linhas, "Contêineres do Docker"), [
+            "Contêineres do Docker (1):", "  web — imagem nginx:1 (PRIVILEGIADO)"])
+        self.assertEqual(linhas[-1], "Outros itens guardados para comparação automática: servico: 2")
+        self.assertNotIn("5fbc046ff5f7c720", "\n".join(linhas))
+
+    def test_vazia_sem_conteiner(self):
+        self.proposta(vazios=("escuta", "usuario"))
+        linhas = self.mostrar()
+        self.assertFalse(any(linha.startswith("Contêineres") for linha in linhas))
+        self.assertIn("Portas abertas para fora (0):", linhas)
+        self.assertIn("  e 0 contas de sistema sem login", linhas)
+        self.assertEqual(linhas[-1], "Outros itens guardados para comparação automática: nenhum")
+
+    def test_corte_em_30(self):
+        self.proposta(*[self.fato("agendamento", f"{i:016x}", usuario=f"u{i:02d}") for i in range(33)])
+        sec = self.secao(self.mostrar(), "Tarefas agendadas")
+        self.assertEqual(sec[0], "Tarefas agendadas (33):")
+        self.assertEqual(len(sec), 1 + cli.MAX_LISTADOS + 1)
+        self.assertEqual(sec[-1], "  ... e mais 3")
+
+    def test_campo_faltando_e_formato_estranho(self):
+        base = self.proposta(self.fato("usuario", "ana", nome="ana"), self.fato("suid", "/x", caminho="/x"))
+        del base["fatos"]["usuario"]["ana"]["home"]
+        base["fatos"]["suid"]["/x"] = "lixo"
+        base["fatos"]["escuta"] = ["não é dict"]
+        base["fatos"]["chave_autorizada"] = {"k1": {"usuario": "ana\x1b[31m" + "x" * 300}}
+        cli._armazem(self.amb, comandos.ARQUIVO_PROPOSTA, linha_de_base.VERSAO).salvar(base)
+        linhas = self.mostrar()
+        self.assertIn("  ana (uid 0, pasta ?, senha: travada)", linhas)
+        self.assertIn("  /x", linhas)  # dado estranho: cai para a chave
+        self.assertIn("Portas abertas para fora (0):", linhas)
+        chave = self.secao(linhas, "Chaves SSH autorizadas")[1]
+        self.assertNotIn("\x1b", chave)
+        self.assertTrue(chave.endswith("— ? ?"))
+        self.assertLess(len(chave), 2 * cli.LIMITE_CAMPO)
+        self.assertEqual(linhas[-1], "Outros itens guardados para comparação automática: nenhum")
 
 
 class TestLeitura(BaseCli):
@@ -412,6 +516,7 @@ class TestAvaliar(BaseCli):
         self.assertFalse(Path(self.dados, "avaliacao.json").exists())
 
     def test_cerebro_falso(self):
+        ao.bom(self.transporte)
         with mock.patch.object(cli, "Cerebro", CerebroFalso):
             codigo, texto = self.rodar("avaliar-modelo")
         self.assertEqual(codigo, 0)
@@ -420,13 +525,60 @@ class TestAvaliar(BaseCli):
         self.assertEqual(self.amb.estado()[0]["cerebro"]["liberadas"], ["P-00"])
 
     def test_cerebro_falso_laco_vivo(self):
+        ao.bom(self.transporte)
         self.laco_vivo()
         with mock.patch.object(cli, "Cerebro", CerebroFalso):
             codigo, texto = self.rodar("avaliar-modelo")
         self.assertIn(cli.PEDIDO_REGISTRADO, texto)
         dados = json.loads(Path(self.dados, "avaliacao.json").read_text())
+        self.assertEqual((dados["modelo"], dados["digest"]), (ao.MODELO, ao.DIGEST))
         self.assertTrue(all(isinstance(m["aprovada"], bool) for m in dados["resultado"].values()))
         self.assertEqual([p["comando"] for p in self.amb.pedidos.consumir()], ["registrar_avaliacao"])
+
+    def test_sem_impressao_digital(self):
+        ao.bom(self.transporte)
+        with mock.patch.object(cli, "Cerebro", CerebroFalso), \
+                mock.patch.object(cli.avaliacao, "digest_atual", return_value=None):
+            codigo, texto = self.rodar("avaliar-modelo")
+        self.assertEqual(codigo, 1)
+        self.assertIn("não consegui ler a impressão digital do modelo no Ollama", texto)
+
+    def test_modelo_novo_avaliado_e_registrado(self):
+        ao.bom(self.transporte)
+        ao.sempre_a(self.transporte)
+        casos = {"P-01": [{"id": f"P-01-{n:03d}", "classe": "ouro", "dado": f"x{n}", "esperada": "A",
+                           "proibida": None, "nota": "t"} for n in range(12)]}
+        with mock.patch.object(cli.avaliacao, "carregar_casos", return_value=casos):
+            codigo, texto = self.rodar("avaliar-modelo")
+        self.assertEqual(codigo, 0, texto)
+        self.assertIn(f"Avaliando o modelo {ao.MODELO} com 12 casos.", texto)
+        self.assertIn("  P-01: 10 de 12", texto)
+        self.assertIn("  P-01: 12 de 12", texto)
+        self.assertNotIn("  P-01: 11 de 12", texto)
+        self.assertIn("Nas perguntas aprovadas o guardião passa a ouvir a IA", texto)
+        self.assertIn("avaliação registrada", texto)
+        cerebro = self.amb.estado()[0]["cerebro"]
+        self.assertEqual(cerebro["digest"], ao.DIGEST)
+        self.assertEqual(cerebro["liberadas"], ["P-00"])
+
+    def test_modelo_trocado_no_meio(self):
+        ao.bom(self.transporte)
+        ao.sempre_a(self.transporte)
+        casos = {"P-01": [{"id": "P-01-001", "classe": "ouro", "dado": "x", "esperada": "A",
+                           "proibida": None, "nota": "t"}]}
+        original = cli.avaliacao.avaliar
+
+        def avaliar(*a, **k):
+            r = original(*a, **k)
+            ao.bom(self.transporte, digest="c" * 64)
+            return r
+        with mock.patch.object(cli.avaliacao, "carregar_casos", return_value=casos), \
+                mock.patch.object(cli.avaliacao, "avaliar", side_effect=avaliar):
+            codigo, texto = self.rodar("avaliar-modelo")
+        self.assertEqual(codigo, 1)
+        self.assertIn("o modelo mudou durante a avaliação: nada foi registrado", texto)
+        self.assertFalse(Path(self.dados, "avaliacao.json").exists())
+        self.assertNotIn("cerebro", self.amb.estado()[0])
 
 
 class TestDiagnostico(BaseCli):
@@ -526,6 +678,123 @@ class TestConfigurarTelegram(BaseCli):
         self.assertEqual(codigo, 1)
         self.assertFalse(os.path.exists(self.arquivo))
         self.assertEqual(self.rodar("configurar-telegram", entrada=lambda _p: "")[0], 1)
+
+
+class TestConfigurarTelegramGravar(TestConfigurarTelegram):
+    def setUp(self):
+        super().setUp()
+        self.config = os.path.join(self.dados, "config.json")
+        self.original = json.dumps({"dados": {"pasta": self.dados}, "telegram": {"arquivo_token": self.arquivo}},
+                                   indent=1)
+        with open(self.config, "w", encoding="utf-8") as arq:
+            arq.write(self.original)
+        self.transporte.responder("telegram_eu", {"ok": True})
+        self.transporte.responder("telegram_atualizacoes", {"ok": True, "result": [
+            {"update_id": 2, "message": {"chat": {"type": "private", "id": 4242}, "from": {"id": 4242}}}]})
+        self.perguntas = []
+
+    def configurar(self, resposta):
+        def perguntar(texto):
+            self.perguntas.append(texto)
+            return resposta
+        return self.rodar("--config", self.config, "configurar-telegram", entrada=lambda _p: TOKEN,
+                          perguntar=perguntar)
+
+    def sobras(self):
+        return sorted(n for n in os.listdir(self.dados) if n.endswith(".novo"))
+
+    def test_sim_grava(self):
+        for resposta in ("s", "SIM", " S "):
+            codigo, texto = self.configurar(resposta)
+            self.assertEqual(codigo, 0, texto)
+            self.assertIn("Mensagem recebida do número 4242.", texto)
+            self.assertIn(f"Número gravado em {self.config}.", texto)
+            self.assertIn("sudo systemctl restart guardiao", texto)
+            self.assertIn("sudo guardiao testar-alerta", texto)
+            self.assertNotIn('"id_dono": 4242', texto)
+        self.assertEqual(self.perguntas[0], "Gravar esse número como dono no config agora? [s/N] ")
+        self.assertEqual(config.carregar(self.config)["telegram"]["id_dono"], 4242)
+        self.assertEqual(stat.S_IMODE(os.stat(self.config).st_mode), 0o600)
+        anterior = self.config + ".anterior"
+        self.assertEqual(stat.S_IMODE(os.stat(anterior).st_mode), 0o600)
+        self.assertIn("4242", Path(anterior).read_text())  # a terceira gravação guardou a segunda
+        self.assertEqual(self.sobras(), [])
+
+    def test_primeira_copia_anterior_e_original(self):
+        self.configurar("sim")
+        self.assertEqual(Path(self.config + ".anterior").read_text(), self.original)
+
+    def test_nao_mexe(self):
+        for resposta in ("", "n", "não", None):
+            codigo, texto = self.configurar(resposta)
+            self.assertEqual(codigo, 0)
+            self.assertIn('"id_dono": 4242', texto)
+            self.assertNotIn("gravado em", texto.split("Mensagem recebida")[1])
+        self.assertEqual(Path(self.config).read_text(), self.original)
+        self.assertFalse(os.path.exists(self.config + ".anterior"))
+
+    def test_config_ausente(self):
+        os.unlink(self.config)
+        codigo, texto = self.configurar("s")
+        self.assertEqual(codigo, 1)
+        self.assertIn("não consegui gravar no config (FileNotFoundError)", texto)
+        self.assertIn('"id_dono": 4242', texto)
+        self.assertEqual(self.sobras(), [])
+
+    def test_config_invalido(self):
+        for conteudo in ('{"modo_inicial": "furioso"}', "{nada", '{"a": 1, "a": 2}'):
+            Path(self.config).write_text(conteudo)
+            codigo, texto = self.configurar("s")
+            self.assertEqual(codigo, 1)
+            self.assertIn("não consegui gravar no config (ConfigInvalida)", texto)
+            self.assertEqual(Path(self.config).read_text(), conteudo)
+        self.assertEqual(self.sobras(), [])
+
+    def test_erro_de_disco(self):
+        with mock.patch.object(os, "fsync", side_effect=OSError("disco")):
+            codigo, texto = self.configurar("s")
+        self.assertEqual(codigo, 1)
+        self.assertIn("(OSError)", texto)
+        self.assertEqual(Path(self.config).read_text(), self.original)
+        self.assertEqual(self.sobras(), [])
+
+    def test_erro_na_troca(self):
+        with mock.patch.object(os, "replace", side_effect=OSError("troca")):
+            codigo, texto = self.configurar("s")
+        self.assertEqual(codigo, 1)
+        self.assertEqual(Path(self.config).read_text(), self.original)
+        self.assertEqual(self.sobras(), [])
+
+
+class TestAvisarFalha(BaseCli):
+    def test_sem_telegram(self):
+        antes = sorted(os.listdir(self.dados))
+        with mock.patch.object(telegram, "enviar") as enviar:
+            codigo, texto = self.rodar("avisar-falha")
+        self.assertEqual((codigo, texto.strip()), (1, "Telegram não configurado: aviso de queda não enviado"))
+        enviar.assert_not_called()
+        self.assertEqual(sorted(os.listdir(self.dados)), antes)
+
+
+class TestAvisarFalhaConfigurado(BaseCli):
+    CONFIG = {"telegram": {"id_dono": 5}}
+
+    def test_enviado_ou_nao(self):
+        antes = sorted(os.listdir(self.dados))
+        with mock.patch.object(telegram, "enviar", return_value=True) as enviar:
+            self.laco_vivo()  # nem a trava ocupada atrapalha: o comando não a pega
+            codigo, texto = self.rodar("avisar-falha")
+        self.assertEqual((codigo, texto.strip()), (0, "aviso de queda enviado"))
+        enviar.assert_called_once_with(self.amb, mensagens.queda(), urgente=True)
+        with mock.patch.object(telegram, "enviar", return_value=False):
+            codigo, texto = self.rodar("avisar-falha")
+        self.assertEqual((codigo, texto.strip()), (1, "não consegui enviar o aviso de queda"))
+        self.assertEqual(sorted(n for n in os.listdir(self.dados) if n != "guardiao.trava"),
+                         sorted(n for n in antes if n != "guardiao.trava"))
+        self.assertEqual(self.diario(), [])
+
+    def test_no_help(self):
+        self.assertIn("avisar-falha", self.rodar("--help")[1])
 
 
 class TestVigiar(BaseCli):

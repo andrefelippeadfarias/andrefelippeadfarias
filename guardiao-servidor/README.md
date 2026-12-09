@@ -68,7 +68,7 @@ cd ~/guardiao-servidor
 sudo ./instalacao/instalar.sh
 ```
 
-O instalador pergunta, item a item: os IPs dos administradores (os seus IPs de casa, do escritório ou da VPN; eles nunca serão bloqueados), o seu número do Telegram, as pastas de upload dos sites, e quais ferramentas extras você quer instalar (veja "Ferramentas que ele aproveita"). Ele copia o programa para `/opt/guardiao`, cria a configuração e liga o serviço no modo `observar`. Depois disso o atalho `sudo guardiao <comando>` funciona de qualquer pasta.
+O instalador faz só três perguntas: se o IP de onde você está conectado agora é seu (se for, ele vira administrador e nunca é bloqueado), se pode ajustar o Ollama e quais ferramentas do kit instalar (veja "Ferramentas que ele aproveita"). O resto ele descobre sozinho: portas do SSH, sites WordPress, pastas de upload e logs. No fim ele mostra o que achou e o que ficou para você preencher em `/etc/guardiao/config.json`. Ele copia o programa para `/opt/guardiao`, cria a configuração e liga o serviço no modo `observar`. Depois disso o atalho `sudo guardiao <comando>` funciona de qualquer pasta.
 
 ## Primeiros passos
 
@@ -76,11 +76,11 @@ Faça na ordem. Não pule para o modo proteger antes do passo 8.
 
 | Passo | Comando | O que esperar |
 |---|---|---|
-| 1. Guardar o token do robô | `sudo guardiao configurar-telegram` | Pede o token (não aparece na tela ao digitar) e o guarda num arquivo que só o root lê. |
-| 2. Testar o aviso | `sudo guardiao testar-alerta` | Chega no Telegram: "Mensagem de teste do guardião...". Se não chegar, confira o token e se mandou `/start` ao robô. |
+| 1. Ligar o Telegram | `sudo guardiao configurar-telegram` | Pede o token (não aparece na tela ao digitar) e o guarda num arquivo que só o root lê. Depois pede que você mande uma mensagem qualquer ao robô, em conversa privada, e espera até 60 segundos. Mostra o seu número e pergunta se pode gravá-lo no config como dono. Responda `s`. No fim, reinicie: `sudo systemctl restart guardiao`. |
+| 2. Testar o aviso | `sudo guardiao testar-alerta` | Chega no Telegram: "Mensagem de teste do guardião...". Se não chegar, confira o token e se reiniciou o serviço. |
 | 3. Conferir as proteções | `sudo guardiao checklist` | Lista do que passou e do que falhou, com gravidade e passo a passo. Corrija primeiro o que for crítico e alto. |
-| 4. Fotografar o "normal" | `sudo guardiao linha-de-base criar`, depois `sudo guardiao linha-de-base mostrar` e `sudo guardiao linha-de-base aprovar` | A linha de base é a lista do que é normal no seu servidor (portas, contas, chaves, agendamentos). Leia o `mostrar`: se algo parecer estranho, não aprove e pergunte a alguém. |
-| 5. Medir a IA | `sudo guardiao avaliar-modelo` | Demora alguns minutos. Mostra em quais perguntas o modelo acertou o bastante. Nas outras, vale só a regra fixa. |
+| 4. Fotografar o "normal" | `sudo guardiao linha-de-base criar`, depois `sudo guardiao linha-de-base mostrar` e `sudo guardiao linha-de-base aprovar` | A linha de base é a lista do que é normal no seu servidor. O `mostrar` lista, em linguagem simples: portas abertas, contas com login, quem vira root, chaves SSH, tarefas agendadas, programas SUID (que rodam com poder de root) fora dos pacotes do sistema e contêineres. Leia tudo: se algo parecer estranho, não aprove e pergunte a alguém. |
+| 5. Medir a IA | `sudo guardiao avaliar-modelo` | Em servidor sem placa de vídeo leva de 15 minutos a mais de uma hora. Mostra o andamento enquanto roda; pode deixar rodando. No fim mostra em quais perguntas o modelo acertou o bastante. Nas outras, vale só a regra fixa. |
 | 6. Uma semana observando | `sudo guardiao eventos` e `sudo guardiao acoes` | No modo observar ele não age: registra o que "faria". Leia os "faria" todo dia. Se ele bloquearia algo seu, ajuste a configuração antes. |
 | 7. Testar a emergência | pelo console do provedor | Entre pelo console e rode `sudo guardiao status`. Assim você sabe que consegue entrar se o SSH falhar. |
 | 8. Ligar a proteção | `sudo guardiao ensaio --confirmar` e depois `sudo guardiao modo proteger` | O ensaio bloqueia um IP de teste por 1 minuto e desfaz, para provar que o firewall funciona. Se faltar algo, o `modo proteger` diz o quê. |
@@ -123,7 +123,10 @@ Faça na ordem. Não pule para o modo proteger antes do passo 8.
 | `avaliar-modelo` | Mede a IA de novo |
 | `testar-alerta` | Manda uma mensagem de teste |
 | `ensaio --confirmar` | Testa o firewall com um IP de mentira |
-| `configurar-telegram` | Guarda o token do robô |
+| `configurar-telegram` | Guarda o token do robô e o seu número de dono |
+| `vigiar` | O laço do vigia. Quem roda é o serviço; você não precisa |
+| `noturno` | A rotina pesada da madrugada. Quem roda é a agenda noturna |
+| `avisar-falha` | Uso do systemd: avisa pelo Telegram que o serviço caiu |
 
 Com o guardião rodando, os comandos que mudam algo viram um pedido, atendido em até 10 segundos.
 
@@ -192,6 +195,10 @@ Para voltar depois: `sudo guardiao retomar` e `sudo systemctl start guardiao`.
 | `contencao` | Entra sozinho quando algo dá errado (muitas ações por hora ou dois erros seguidos). Para de agir e só desfaz. Volta com `sudo guardiao modo proteger`. |
 | `parado` | Existe o arquivo PARAR (por `/pausar`, `sudo guardiao parar` ou à mão). Não faz nada até `retomar`. |
 
+## Ollama: outros programas seus
+
+Outros programas seus usam o Ollama deste servidor? A partir do ensaio, o guardião só deixa o root e o próprio Ollama falarem com ele. Para liberar outra conta, ponha o UID dela em `ollama.uids_extras` no config e reinicie o guardião. Com sudo, o comando `ollama` continua funcionando.
+
 ## Ferramentas que ele aproveita
 
 Todas são **opcionais**. Sem elas o guardião funciona, e o checklist sugere instalar.
@@ -214,7 +221,7 @@ Todas são **opcionais**. Sem elas o guardião funciona, e o checklist sugere in
 | Segredos (token do Telegram) | `/etc/guardiao/segredos/` (só o root lê) |
 | Dados: diário de ações, eventos, linha de base, evidências, quarentena | `/var/lib/guardiao` |
 
-Depois de mudar a configuração: `sudo systemctl restart guardiao`.
+Depois de mudar a configuração: `sudo guardiao diagnostico` (diz se o config é válido) e `sudo systemctl restart guardiao`.
 
 ## Atualizar e desinstalar
 

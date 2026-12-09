@@ -19,7 +19,8 @@ TimeoutStartSec=3h
 
 # Endurecimento (o mesmo do serviço principal, menos o que só serve para agir)
 NoNewPrivileges=yes
-CapabilityBoundingSet=CAP_NET_ADMIN CAP_DAC_READ_SEARCH CAP_DAC_OVERRIDE CAP_FOWNER CAP_CHOWN CAP_SYS_PTRACE
+# CAP_SETUID e CAP_SETGID: só para rodar wp-cli e psql com a conta do site ou do banco, nunca como root
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_DAC_READ_SEARCH CAP_DAC_OVERRIDE CAP_FOWNER CAP_CHOWN CAP_SYS_PTRACE CAP_SETUID CAP_SETGID
 ProtectSystem=full
 ProtectHome=read-only
 # PrivateTmp=no de propósito: as varreduras precisam ver o /tmp de verdade.

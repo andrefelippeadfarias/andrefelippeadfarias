@@ -17,7 +17,7 @@ from tests.base import Base
 class TestNftDeVerdade(Base):
     REAL = True  # usa o nft de verdade, só dentro do namespace de rede isolado
     CONFIG = {"administradores": {"ips": ["198.51.100.0/24", "2001:db8:a::/48"]}, "telegram": {"id_dono": 1},
-              "ollama": {"uid": 998}, "ssh": {"portas": [22, 2222]}, "essenciais": {"dns": ["192.0.2.53"]}}
+              "ollama": {"uid": 998, "uids_extras": [1000, 33]}, "ssh": {"portas": [22, 2222]}, "essenciais": {"dns": ["192.0.2.53"]}}
 
     def setUp(self):
         if os.environ.get("GUARDIAO_REDE_ISOLADA") != "1":
@@ -67,6 +67,19 @@ class TestNftDeVerdade(Base):
         self.assertIn("2001:db8:a::/48", t["admins6"])
         self.assertEqual(set(t["portas_ssh"]), {"22", "2222"})
         self.assertIn('"192.0.2.53"', t["essenciais4"])
+
+    def test_contas_liberadas_no_ollama(self):
+        """A regra da porta do Ollama carrega com o root, a conta do Ollama e as contas extras do config."""
+        self.recriar()
+        s = self.amb.leitor.rodar("nft_guardiao")
+        self.assertTrue(s.ok, s.erro)
+        conjuntos = []
+        for item in json.loads(s.saida)["nftables"]:
+            for expressao in item.get("rule", {}).get("expr", []):
+                casa = expressao.get("match") if isinstance(expressao, dict) else None
+                if casa and casa.get("left") == {"meta": {"key": "skuid"}}:
+                    conjuntos.append((casa.get("op"), casa.get("right")))
+        self.assertEqual(conjuntos, [("!=", {"set": [0, 33, 998, 1000]})])
 
     def test_bloquear_escalar_desbloquear(self):
         self.recriar()

@@ -20,6 +20,52 @@ class BaseCerebro(Base):
         self.c = Cerebro(self.amb)
 
 
+class TestModoAvaliando(Base):
+    def setUp(self):
+        super().setUp()
+        ao.bom(self.transporte)
+        self.c = Cerebro(self.amb)
+
+    def test_sem_aprovacao_so_avaliando(self):
+        self.assertEqual(self.c.disponivel(), (False, "modelo não aprovado"))
+        self.assertEqual(self.c.disponivel(avaliando=True), (True, ""))
+        self.assertEqual(self.c.disponivel(), (False, "modelo não aprovado"))
+        ao.letra(self.transporte, "A")
+        self.assertIsNotNone(self.c.perguntar("P-01", "ls", avaliando=True))
+        self.assertIsNone(self.c.perguntar("P-01", "ls"))
+
+    def test_modos_nao_se_misturam(self):
+        self.assertEqual(self.c.disponivel(avaliando=True), (True, ""))
+        self.assertEqual(len(self.transporte.pedidos("ollama_versao")), 1)
+        self.assertEqual(self.c.disponivel(), (False, "modelo não aprovado"))
+        self.assertEqual(len(self.transporte.pedidos("ollama_versao")), 2)
+        self.c.disponivel()
+        self.c.disponivel(avaliando=True)
+        self.assertEqual(len(self.transporte.pedidos("ollama_versao")), 2)
+        self.c.esquecer()
+        self.c.disponivel()
+        self.c.disponivel(avaliando=True)
+        self.assertEqual(len(self.transporte.pedidos("ollama_versao")), 4)
+
+    def test_digest_diferente_nao_impede_avaliar(self):
+        ao.aprovar(self.amb, digest="c" * 64)
+        self.assertEqual(self.c.disponivel(), (False, "impressão digital diferente"))
+        self.assertEqual(self.c.disponivel(avaliando=True), (True, ""))
+
+    def test_falsos_nos_dois_modos(self):
+        ao.bom(self.transporte, modelo="outro:2b")
+        for modo in (False, True):
+            self.assertEqual(self.c.disponivel(modo), (False, "modelo não instalado"))
+        self.c.esquecer()
+        self.transporte.responder("ollama_versao", {"version": "0.1.0"})
+        for modo in (False, True):
+            self.assertEqual(self.c.disponivel(modo), (False, "ollama antigo demais"))
+        self.c.esquecer()
+        self.amb.cfg = self.montar_config({"ollama": {"ligado": False}})
+        for modo in (False, True):
+            self.assertEqual(self.c.disponivel(modo), (False, "cérebro desligado no config"))
+
+
 class TestDisponivel(BaseCerebro):
     def test_bom(self):
         self.assertEqual(self.c.disponivel(), (True, ""))

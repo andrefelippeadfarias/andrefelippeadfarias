@@ -132,6 +132,15 @@
      "default": null,
      "description": "UID da conta do Ollama, para a regra do firewall; nulo se não se sabe."
     },
+    "uids_extras": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 16,
+     "uniqueItems": true,
+     "items": {"type": "integer", "minimum": 1, "maximum": 65533},
+     "default": [],
+     "description": "UIDs de outras contas do servidor que podem usar o Ollama local (programas seus que consultam o modelo). O root e a conta do Ollama já podem."
+    },
     "orcamento_hora": {"type": "integer", "minimum": 1, "maximum": 240, "default": 120, "description": "Chamadas ao modelo por hora."},
     "fila": {"type": "integer", "minimum": 1, "maximum": 200, "default": 50, "description": "Perguntas esperando na fila."},
     "tempo_limite_s": {"type": "integer", "minimum": 5, "maximum": 120, "default": 60, "description": "Tempo máximo de uma resposta."},

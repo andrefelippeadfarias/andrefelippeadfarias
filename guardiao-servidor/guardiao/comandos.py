@@ -229,13 +229,29 @@ def _registrar_avaliacao(amb, executor, argumentos, origem, foto, memoria) -> st
         return "não há avaliação para registrar: rode 'guardiao avaliar-modelo' antes"
     dados, origem_arq = arquivo.carregar()
     resultado = dados.get("resultado")
+    modelo, digest = dados.get("modelo"), dados.get("digest")
     if origem_arq != "ok" or not isinstance(resultado, dict) or not resultado \
-            or not all(isinstance(m, dict) and isinstance(m.get("aprovada"), bool) for m in resultado.values()):
+            or not all(isinstance(m, dict) and isinstance(m.get("aprovada"), bool) for m in resultado.values()) \
+            or not isinstance(modelo, str) or not modelo or not isinstance(digest, str) or not digest:
         return "registrar avaliação: recusado, o arquivo da avaliação está malformado"
-    cerebro = avaliacao.gravar(amb, resultado)
-    for caminho in (arquivo.arquivo, arquivo.copia):
-        if caminho.exists():
-            caminho.unlink()
+
+    def apagar():
+        for caminho in (arquivo.arquivo, arquivo.copia):
+            if caminho.exists():
+                caminho.unlink()
+    if modelo != amb.cfg["ollama"]["modelo"]:
+        apagar()
+        return ("registrar avaliação: recusado, o modelo do config mudou depois da avaliação; "
+                "rode 'guardiao avaliar-modelo' de novo")
+    atual = avaliacao.digest_atual(amb, modelo)
+    if atual is None:
+        return "registrar avaliação: não consegui conferir o modelo no Ollama; tente de novo"
+    if atual != digest:
+        apagar()
+        return ("registrar avaliação: recusado, o modelo instalado não é mais o que foi avaliado; "
+                "rode 'guardiao avaliar-modelo' de novo")
+    cerebro = avaliacao.gravar(amb, resultado, digest=digest)
+    apagar()
     return "avaliação registrada: perguntas liberadas " + ", ".join(cerebro["liberadas"])
 
 

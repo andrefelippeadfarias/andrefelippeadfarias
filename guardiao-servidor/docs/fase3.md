@@ -180,7 +180,7 @@ qualquer ação.
 ## 6. Linha de comando (`python3 -m guardiao [--config CAMINHO] <comando>`)
 
 `guardiao/__main__.py` só interpreta argumentos e chama `guardiao/cli.py`, que tem
-`principal(argv, amb=None, saida=None) -> int` (testável: `amb` e `saida` injetados).
+`principal(argv, amb=None, saida=None, entrada=None, perguntar=None) -> int` (testável: `amb`, `saida`, `entrada` (texto que não aparece na tela) e `perguntar` (pergunta com resposta visível) injetados).
 
 - Só leitura, sempre direto: `status`, `eventos [-n N]`, `acoes [-n N]`, `relatorio`,
   `checklist [--json]`, `diagnostico [--amostras PASTA]`, `linha-de-base mostrar|diferencas`.
@@ -193,6 +193,8 @@ qualquer ação.
   chamam `comandos.atender` na hora. Exceções: `parar` cria o arquivo PARAR direto, sempre; e
   `soltar-tudo`, que é a saída de emergência, executa direto mesmo com o laço rodando.
 - `vigiar`: `Guardiao(amb).rodar(parar)`, com SIGTERM e SIGINT ligando `parar`.
+- `avisar-falha`: uso do systemd (`guardiao-falha.service`), o dono não digita. Sem trava, sem estado e
+  sem diário: manda `mensagens.queda()` pelo Telegram (urgente); 0 enviado, 1 sem Telegram ou falha no envio.
 
 `checklist` e `linha-de-base criar` coletam as cadências `rapida`, `media`, `lenta` e `diaria` com
 memória descartável (não gravam `memoria.json`) e juntam `noturna.json` se existir. Saídas em

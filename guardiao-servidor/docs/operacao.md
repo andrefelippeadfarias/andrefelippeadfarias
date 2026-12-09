@@ -250,12 +250,28 @@ O disjuntor abre quando o guardião faz ações demais numa hora ou erra duas ve
 
 ## 5. Trocar o modelo do Ollama
 
-1. Baixe o modelo novo: `ollama pull NOME` (ex.: `qwen3:1.7b`).
+1. Baixe o modelo novo: `sudo ollama pull NOME` (ex.: `qwen3:1.7b`). Depois que a tabela do guardião existe, só o root, o Ollama e as contas de `ollama.uids_extras` falam com o Ollama; sem `sudo`, o comando falha.
 2. Troque `ollama.modelo` em `/etc/guardiao/config.json`.
 3. `sudo systemctl restart guardiao`.
-4. `sudo guardiao avaliar-modelo`. Até isso terminar, a IA fica desligada e valem só as regras fixas.
+4. `sudo guardiao avaliar-modelo`. Em servidor sem placa de vídeo pode levar mais de uma hora; ele mostra o andamento. Até terminar, a IA fica desligada e valem só as regras fixas.
 
 Se alguém trocar o modelo sem você, o guardião percebe pela impressão digital do modelo (DIN-04), desliga a IA e avisa. Rode `avaliar-modelo` de novo só se foi você.
+
+### Mudei o config, e agora?
+
+1. `sudo guardiao diagnostico`: diz se o config é válido.
+2. `sudo systemctl restart guardiao`.
+3. Se o guardião não subir: `sudo journalctl -u guardiao -n 50` mostra o motivo.
+4. O `configurar-telegram` guarda o config de antes em `config.json.anterior`, na mesma pasta. Para voltar: `sudo cp /etc/guardiao/config.json.anterior /etc/guardiao/config.json` e reinicie.
+
+### O guardião caiu
+
+Se o serviço cair de vez, chega no Telegram um aviso de queda (enviado pelo `avisar-falha`, que o systemd roda sozinho). Só chega se o seu número já está no config.
+
+- Os bloqueios que ele pôs continuam valendo e vencem sozinhos no prazo.
+- Nada novo é visto nem bloqueado até ele voltar.
+- Para ver o motivo: `sudo journalctl -u guardiao -n 50`.
+- Para religar: `sudo systemctl restart guardiao` e depois `sudo guardiao status`.
 
 ## 6. Ler as ações e desfazer uma
 

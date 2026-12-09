@@ -18,6 +18,12 @@ _CPUINFO = 4 * 1024 * 1024
 _MOUNTS = 2 * 1024 * 1024
 LIMITE_MONTAGENS = 4096
 
+# Debian e Ubuntu trazem /etc/os-release como link para ../usr/lib/os-release.
+ORIGENS_OS_RELEASE = ("/etc/os-release", "/usr/lib/os-release")
+# (caminho, seguir_link). Primeiro a visão do processo 1: dentro do serviço (ProtectSystem, ProtectHome)
+# a tabela própria do guardião mostra /usr, /etc e /home remontados só leitura, o que não é verdade lá fora.
+ORIGENS_MONTAGENS = (("/proc/1/mounts", False), ("/proc/self/mounts", True))
+
 # Sistemas de arquivos de disco de verdade (fora: tmpfs, proc, squashfs de snap, overlay e afins).
 FS_REAIS = frozenset(("ext2", "ext3", "ext4", "xfs", "btrfs", "zfs", "f2fs", "jfs", "reiserfs", "vfat", "exfat",
                       "ntfs", "ntfs3", "fuseblk"))
@@ -140,8 +146,19 @@ def _valor_sysctl(texto: str) -> tuple:
 # Coleta
 # ---------------------------------------------------------------------------
 
-def _texto(leitor, caminho: str, limite: int = _PEQUENO) -> str:
-    return leitor.ler_texto(caminho, limite)
+def _texto(leitor, caminho: str, limite: int = _PEQUENO, seguir_link: bool = False) -> str:
+    return leitor.ler_texto(caminho, limite, seguir_link=seguir_link)
+
+
+def _os_release(leitor) -> dict:
+    """A primeira origem legível vence; se nenhuma lê, sobe o último erro."""
+    erro = None
+    for caminho in ORIGENS_OS_RELEASE:
+        try:
+            return _analisar_os_release(_texto(leitor, caminho, seguir_link=True))
+        except _ERROS as e:
+            erro = e
+    raise erro
 
 
 def _arquitetura(leitor) -> str:
@@ -167,7 +184,7 @@ def _maquina(c: Coleta, leitor, agora) -> None:
         raise ValueError("boot_id malformado")
     hostname = higiene.limpar(_texto(leitor, "/proc/sys/kernel/hostname").strip(), 255)
     kernel = higiene.limpar(_texto(leitor, "/proc/sys/kernel/osrelease").strip(), 200)
-    os_release = _analisar_os_release(_texto(leitor, "/etc/os-release"))
+    os_release = _os_release(leitor)
     ligado_s = _analisar_uptime(_texto(leitor, "/proc/uptime"))
     memoria = _analisar_meminfo(_texto(leitor, "/proc/meminfo"))
     cpus = _analisar_cpus(_texto(leitor, "/proc/cpuinfo", _CPUINFO))
@@ -211,9 +228,19 @@ def _relogio(c: Coleta, leitor) -> None:
 
 
 def _ler_montagens(leitor) -> list:
-    montagens = _analisar_mounts(_texto(leitor, "/proc/self/mounts", _MOUNTS))
+    erro: Exception = ValueError("tabela de montagens vazia")
+    montagens = []
+    for caminho, seguir in ORIGENS_MONTAGENS:
+        try:
+            montagens = _analisar_mounts(_texto(leitor, caminho, _MOUNTS, seguir))
+        except _ERROS as e:
+            erro = e
+            continue
+        if montagens:
+            break
+        erro = ValueError("tabela de montagens vazia")
     if not montagens:
-        raise ValueError("tabela de montagens vazia")
+        raise erro
     if len(montagens) > LIMITE_MONTAGENS:
         raise ValueError("montagens demais")
     return montagens

@@ -160,6 +160,7 @@ Tudo é opcional; o padrão vale quando a chave falta. Regras cruzadas: prazos d
 | `ollama.modelo` | string | `^[A-Za-z0-9][A-Za-z0-9._/:-]{0,119}$` | `"qwen3:4b"` |
 | `ollama.digest` | string | `^([0-9a-f]{64})?$` | `""` |
 | `ollama.uid` | integer/null | 1 a 65533 | `null` |
+| `ollama.uids_extras` | array | 0 a 16 itens; cada 1 a 65533 | `[]` |
 | `ollama.orcamento_hora` | integer | 1 a 240 | `120` |
 | `ollama.fila` | integer | 1 a 200 | `50` |
 | `ollama.tempo_limite_s` | integer | 5 a 120 | `60` |

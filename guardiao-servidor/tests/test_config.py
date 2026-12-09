@@ -208,6 +208,19 @@ class TestFaixas(Base):
         self.assertVale("ollama.uid", 998)
         self.assertRecusa("ollama.uid", 0)
 
+    def test_uids_extras_do_ollama(self):
+        self.assertEqual(list(config.validar({}).ollama.uids_extras), [])
+        self.assertVale("ollama.uids_extras", [])
+        self.assertVale("ollama.uids_extras", [1000, 1, 65533])
+        self.assertVale("ollama.uids_extras", list(range(1000, 1016)))
+        self.assertRecusa("ollama.uids_extras", [0])
+        self.assertRecusa("ollama.uids_extras", [65534])
+        self.assertRecusa("ollama.uids_extras", ["1000"])
+        self.assertRecusa("ollama.uids_extras", [True])
+        self.assertRecusa("ollama.uids_extras", [1000, 1000], "item repetido")
+        self.assertRecusa("ollama.uids_extras", list(range(1000, 1017)), "de 0 a 16 itens")
+        self.assertRecusa("ollama.uids_extras", 1000, "esperada lista")
+
     def test_enums(self):
         for caminho, e in config.chaves().items():
             if e["tipo"] == "enum":

@@ -322,6 +322,9 @@ def resumo(d: dict, c: dict) -> str:
         linhas.append("- administradores.ips: o IP de onde você entra no servidor (nunca é bloqueado).")
     linhas.append("- administradores.usuarios: o nome da sua conta no servidor.")
     linhas.append("- iscas.arquivos: arquivos falsos que ninguém deve ler (opcional).")
+    if d["uid_ollama"] is not None:
+        linhas.append("- ollama.uids_extras: se outros programas deste servidor usam o Ollama, ponha aqui o número (UID) "
+                      "da conta de cada um; veja com 'id -u NOME'.")
     if d["backup"]:
         linhas.append(f"- backup: achei o {d['backup']}; preencha backup.ferramenta, repositorio e arquivo_senha "
                       "e ligue adaptadores.backup.")

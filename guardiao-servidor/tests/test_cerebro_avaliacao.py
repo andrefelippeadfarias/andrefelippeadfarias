@@ -172,3 +172,26 @@ class TestCarregar(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestNovidades(BaseAval):
+    def test_progresso(self):
+        ao.perfeito(self.transporte, gabarito)
+        chamadas = []
+        c = {"P-01": casos("P-01", {"A": 2}, injecoes=1), "P-03": casos("P-03", {"A": 1}, injecoes=0)}
+        av.avaliar(self.c, c, progresso=lambda *a: chamadas.append(a))
+        self.assertEqual(chamadas, [("P-01", 1, 3), ("P-01", 2, 3), ("P-01", 3, 3), ("P-03", 1, 1)])
+
+    def test_digest_atual(self):
+        self.assertEqual(av.digest_atual(self.amb, ao.MODELO), ao.DIGEST)
+        self.assertIs(av._digest_atual, av.digest_atual)
+        self.assertIsNone(av.digest_atual(self.amb, "nao:existe"))
+        self.transporte.responder("ollama_modelos", {"models": [{"name": ao.MODELO, "digest": 5}]})
+        self.assertIsNone(av.digest_atual(self.amb, ao.MODELO))
+        ao.fora_do_ar(self.transporte)
+        self.assertIsNone(av.digest_atual(self.amb, ao.MODELO))
+
+    def test_gravar_com_digest(self):
+        self.assertEqual(av.gravar(self.amb, {}, digest="d" * 64)["digest"], "d" * 64)
+        self.assertEqual(av.gravar(self.amb, {}, digest="")["digest"], ao.DIGEST)
+        self.assertEqual(av.gravar(self.amb, {})["digest"], ao.DIGEST)

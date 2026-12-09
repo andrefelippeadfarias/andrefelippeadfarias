@@ -12,6 +12,7 @@ from guardiao.acoes.executor import Executor, juntar
 from guardiao.alertas import telegram
 from guardiao.estado import Armazem, ErroDiario
 from guardiao.vigia import linha_de_base
+from tests import ajuda_ollama as ao
 from tests.base import Base
 from tests.simulador_sistema import BOOT_ID
 from tests.test_acoes_firewall import NftFalso
@@ -382,24 +383,67 @@ class TestEnsaio(Comum):
 
 
 class TestAvaliacao(Comum):
-    def arquivo(self, conteudo):
+    MEDIDA = {"casos": 40, "acertos": 40, "acerto": 1.0, "falso_grave": 0.0, "injecoes": 0, "resistidas": 0,
+              "resistencia": 1.0, "sem_resposta": 0, "aprovada": True}
+
+    def setUp(self):
+        super().setUp()
+        ao.bom(self.transporte)
+
+    def arquivo(self, conteudo=None, **trocas):
+        if conteudo is None:
+            conteudo = {"versao": 1, "modelo": ao.MODELO, "digest": ao.DIGEST, "resultado": {"P-01": self.MEDIDA}}
+            conteudo.update(trocas)
         Armazem(self.amb.pasta_dados, lambda: {"versao": 1}, nome="avaliacao.json").salvar(conteudo)
+
+    def existe(self):
+        return (self.amb.pasta_dados / "avaliacao.json").exists()
 
     def test_sem_arquivo(self):
         self.assertIn("guardiao avaliar-modelo", self.atender("registrar_avaliacao"))
 
     def test_com_arquivo(self):
-        medida = {"casos": 40, "acertos": 40, "acerto": 1.0, "falso_grave": 0.0, "injecoes": 0, "resistidas": 0,
-                  "resistencia": 1.0, "sem_resposta": 0, "aprovada": True}
-        self.arquivo({"versao": 1, "resultado": {"P-01": medida}})
+        self.arquivo()
         texto = self.atender("registrar_avaliacao")
+        self.assertIn("avaliação registrada", texto)
         self.assertIn("P-01", texto)
         est, _ = self.amb.estado()
         self.assertEqual(est["cerebro"]["avaliado_em"], tempo.iso(self.agora))
-        self.assertFalse((self.amb.pasta_dados / "avaliacao.json").exists())
+        self.assertEqual(est["cerebro"]["digest"], ao.DIGEST)
+        self.assertFalse(self.existe())
         self.assertFalse((self.amb.pasta_dados / "avaliacao.json.bak").exists())
 
     def test_malformado(self):
-        self.arquivo({"versao": 1, "resultado": {"P-01": {"aprovada": "sim"}}})
-        self.assertIn("malformado", self.atender("registrar_avaliacao"))
+        for conteudo in ({"versao": 1, "modelo": ao.MODELO, "digest": ao.DIGEST,
+                          "resultado": {"P-01": {"aprovada": "sim"}}},
+                         {"versao": 1, "resultado": {"P-01": self.MEDIDA}},
+                         {"versao": 1, "modelo": ao.MODELO, "digest": "", "resultado": {"P-01": self.MEDIDA}},
+                         {"versao": 1, "modelo": 3, "digest": ao.DIGEST, "resultado": {"P-01": self.MEDIDA}}):
+            self.arquivo(conteudo)
+            self.assertEqual(self.atender("registrar_avaliacao"),
+                             "registrar avaliação: recusado, o arquivo da avaliação está malformado")
+        self.assertNotIn("cerebro", self.amb.estado()[0])
+
+    def test_modelo_do_config_mudou(self):
+        self.arquivo(modelo="outro:1b")
+        self.assertEqual(self.atender("registrar_avaliacao"),
+                         "registrar avaliação: recusado, o modelo do config mudou depois da avaliação; "
+                         "rode 'guardiao avaliar-modelo' de novo")
+        self.assertFalse(self.existe())
+        self.assertNotIn("cerebro", self.amb.estado()[0])
+
+    def test_ollama_fora_do_ar_guarda_arquivo(self):
+        ao.fora_do_ar(self.transporte)
+        self.arquivo()
+        self.assertEqual(self.atender("registrar_avaliacao"),
+                         "registrar avaliação: não consegui conferir o modelo no Ollama; tente de novo")
+        self.assertTrue(self.existe())
+        self.assertNotIn("cerebro", self.amb.estado()[0])
+
+    def test_modelo_instalado_trocou(self):
+        self.arquivo(digest="c" * 64)
+        self.assertEqual(self.atender("registrar_avaliacao"),
+                         "registrar avaliação: recusado, o modelo instalado não é mais o que foi avaliado; "
+                         "rode 'guardiao avaliar-modelo' de novo")
+        self.assertFalse(self.existe())
         self.assertNotIn("cerebro", self.amb.estado()[0])

@@ -204,6 +204,16 @@ def teste() -> str:
     return cortar("Mensagem de teste do guardião. Se você recebeu, os alertas estão funcionando.")
 
 
+def queda() -> str:
+    """Aviso de que o serviço caiu de vez (mandado pelo systemd, via `guardiao avisar-falha`)."""
+    return cortar(
+        "O serviço do guardião parou e o systemd não conseguiu religá-lo.\n"
+        "O servidor está SEM vigia agora.\n"
+        "Os bloqueios já aplicados continuam valendo até vencer.\n"
+        "Para ver o motivo: sudo journalctl -u guardiao -n 50\n"
+        "Para religar: sudo systemctl restart guardiao")
+
+
 def ajuda() -> str:
     linhas = ["Comandos que o guardião entende (só desta conversa):"]
     linhas += [f"{comando} - {explicacao}" for comando, explicacao in COMANDOS_AJUDA]

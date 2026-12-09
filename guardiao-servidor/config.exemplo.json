@@ -45,6 +45,7 @@
     "modelo": "qwen3:4b",
     "digest": "",
     "uid": 998,
+    "uids_extras": [],
     "orcamento_hora": 120,
     "fila": 50,
     "tempo_limite_s": 60,

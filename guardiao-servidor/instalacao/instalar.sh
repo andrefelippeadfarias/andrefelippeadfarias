@@ -334,9 +334,11 @@ ATALHO
 
 ligar_servicos() {
     titulo "Ligando o guardião"
-    systemctl enable --now guardiao.service guardiao-noturno.timer
-    # Em reinstalação o serviço já estava rodando: reinicia para usar o código novo.
-    systemctl restart guardiao.service || aviso "o serviço não reiniciou. Veja: sudo journalctl -u guardiao -n 50"
+    # Sem "set -e" aqui: se algo falhar, o aviso aparece e os próximos passos também.
+    systemctl enable guardiao.service guardiao-noturno.timer || aviso "não consegui habilitar os serviços. Veja: sudo systemctl status guardiao"
+    systemctl start guardiao-noturno.timer || aviso "a agenda noturna não ligou. Veja: sudo systemctl status guardiao-noturno.timer"
+    # restart serve também para reinstalação: o serviço volta com o código novo.
+    systemctl restart guardiao.service || aviso "o serviço não ligou. Veja: sudo journalctl -u guardiao -n 50"
     systemctl --no-pager status guardiao 2>&1 | head -n 12 || true
 }
 

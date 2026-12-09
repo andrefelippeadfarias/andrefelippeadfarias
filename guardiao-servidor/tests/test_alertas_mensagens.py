@@ -114,6 +114,14 @@ class TestSistema(unittest.TestCase):
         self.assertIn("5 min", mensagens.status({"backup_idade_s": 300}))
         self.assertIn("3 dias", mensagens.status({"backup_idade_s": 3 * 86400}))
 
+    def test_queda(self):
+        t = mensagens.queda()
+        for parte in ("parou", "systemd", "SEM vigia", "continuam valendo",
+                      "sudo journalctl -u guardiao -n 50", "sudo systemctl restart guardiao"):
+            self.assertIn(parte, t)
+        self.assertLessEqual(len(t), mensagens.LIMITE)
+        self.assertEqual(t, mensagens.queda())
+
 
 if __name__ == "__main__":
     unittest.main()

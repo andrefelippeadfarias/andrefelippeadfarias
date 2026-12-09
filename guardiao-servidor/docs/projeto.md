@@ -1,5 +1,7 @@
 # Plano: Guardião do Servidor (harness de IA com Ollama)
 
+> **Correções confirmadas na prática:** `docs/fatos-verificados.md` registra o que foi verificado rodando as ferramentas de verdade. Onde ele e este projeto divergirem, vale o fato verificado. As saídas reais estão em `tests/amostras/reais/` (índice em `INDICE.md`).
+>
 > Desenho revisado por um arquiteto independente. Ferramentas prontas levantadas em seis frentes (GitHub, documentações, fóruns), cada uma conferida na fonte por um segundo agente, mais um crítico de completude.
 
 ## 1. Contexto
@@ -303,16 +305,21 @@ Só no servidor real: saídas verdadeiras de `ss`, `sshd -T`, `ufw` e `loginctl`
 
 ## Anexo A. Tabela nftables (validada em rede isolada)
 
-Gancho em `prerouting` com prioridade −150: depois do conntrack, antes do DNAT, para enxergar também as portas publicadas pelo Docker. `998` é exemplo do UID do Ollama, vindo do config.
+Gancho em `prerouting` com prioridade −150: depois do conntrack, antes do DNAT, para enxergar também as portas publicadas pelo Docker. `998` é exemplo do UID do Ollama, vindo do config. A forma abaixo (um `set` por linha, `}` da cadeia em linha própria) é a que o `nft -f` 1.0.9 aceita de fato.
 
 ```
 table inet guardiao {
-  set admins4 { type ipv4_addr; flags interval; }      set admins6 { type ipv6_addr; flags interval; }
-  set essenciais4 { type ipv4_addr; flags interval; }  set essenciais6 { type ipv6_addr; flags interval; }
+  set admins4 { type ipv4_addr; flags interval; }
+  set admins6 { type ipv6_addr; flags interval; }
+  set essenciais4 { type ipv4_addr; flags interval; }
+  set essenciais6 { type ipv6_addr; flags interval; }
   set portas_ssh { type inet_service; }
-  set banidos4 { type ipv4_addr; flags timeout; size 65536; }  set banidos6 { type ipv6_addr; flags timeout; size 65536; }
-  set saida4 { type ipv4_addr; flags timeout; size 4096; }     set saida6 { type ipv6_addr; flags timeout; size 4096; }
-  set portas_tcp { type inet_service; flags timeout; size 256; } set portas_udp { type inet_service; flags timeout; size 256; }
+  set banidos4 { type ipv4_addr; flags timeout; size 65536; }
+  set banidos6 { type ipv6_addr; flags timeout; size 65536; }
+  set saida4 { type ipv4_addr; flags timeout; size 4096; }
+  set saida6 { type ipv6_addr; flags timeout; size 4096; }
+  set portas_tcp { type inet_service; flags timeout; size 256; }
+  set portas_udp { type inet_service; flags timeout; size 256; }
   set isolamento { type nf_proto; flags timeout; }
   chain entrada { type filter hook prerouting priority -150; policy accept;
     iif lo accept
@@ -327,7 +334,8 @@ table inet guardiao {
     fib daddr type local tcp dport @portas_ssh accept
     fib daddr type local tcp dport @portas_tcp counter drop
     fib daddr type local udp dport @portas_udp counter drop
-    meta nfproto @isolamento meta l4proto != ipv6-icmp counter drop }
+    meta nfproto @isolamento meta l4proto != ipv6-icmp counter drop
+  }
   chain saida { type filter hook output priority 0; policy accept;
     oif lo tcp dport 11434 meta skuid != { 0, 998 } counter reject with tcp reset
     oif lo accept
@@ -337,7 +345,8 @@ table inet guardiao {
     ip6 daddr @saida6 counter drop
     meta nfproto @isolamento ct direction original ip daddr @essenciais4 accept
     meta nfproto @isolamento ct direction original ip6 daddr @essenciais6 accept
-    meta nfproto @isolamento ct direction original meta l4proto != ipv6-icmp counter drop }
+    meta nfproto @isolamento ct direction original meta l4proto != ipv6-icmp counter drop
+  }
 }
 ```
 
@@ -345,7 +354,7 @@ Regras de uso:
 
 - Nunca tocar em `ip filter` (ufw), nunca `nft flush ruleset`, nunca escrever `/etc/nftables.conf`.
 - Nada persistido no sistema. A fonte da verdade é o diário. Na partida: uma transação `add table; delete table; table {…}` já com os elementos e o tempo restante.
-- Escalada de prazo: `delete element` + `add element` na mesma transação.
+- Escalada de prazo: `delete element` + `add element` na mesma transação. Como o script é atômico e apagar elemento ausente falha, se a transação falhar tenta-se só o `add element`; depois confere-se com `get element`.
 - Conferência: `nft get element` (0 presente, 1 ausente).
 - Todo script de `nft -f -` passa por validador de linhas com gramática fechada; IP via `ipaddress`; duração de lista fixa.
 - IPv6: banir o /64.
@@ -493,21 +502,21 @@ Os catálogos completos, com id, título, gravidade e passos de cada item, saem 
 
 | Adaptador | Comando fixo | Saída | Cuidados |
 |---|---|---|---|
-| auditd | `ausearch -k guardiao_isca --format csv`, idem para `guardiao_sensivel` e `guardiao_exec_web`; leitura incremental por `--checkpoint` (a confirmar no servidor) ou do próprio `audit.log` | CSV | Não vem instalado no Ubuntu. Regra de isca na forma `-a always,exit -F path=… -F perm=r -F exe!=<backup> -k guardiao_isca` (a forma `-w` não aceita exclusão). `execve` só para os UIDs web, por causa do volume. LAUREL fica opcional (o apt traz versão antiga) |
+| auditd | `ausearch -k guardiao_isca`, idem para `guardiao_sensivel` e `guardiao_exec_web`, na saída padrão (registros `type=SYSCALL … pid= … exe= … key=`); leitura incremental por `--checkpoint` (a confirmar no servidor) ou do próprio `audit.log` | Registros chave=valor | Não vem instalado no Ubuntu. O `--format csv` não serve: não traz a chave, o PID nem os argumentos. `auditctl -l` mostra `exe!=` como `exe=`: conferir a regra pela chave. Regra de isca na forma `-a always,exit -F path=… -F perm=r -F exe!=<backup> -k guardiao_isca` (a forma `-w` não aceita exclusão). `execve` só para os UIDs web, por causa do volume. LAUREL fica opcional (o apt traz versão antiga) |
 | Lynis | `nice -n 19 lynis audit system --cronjob --report-file /var/lib/guardiao/lynis-report.dat --log-file /var/lib/guardiao/lynis.log` | Arquivo chave=valor (`hardening_index`, `warning[]`, `suggestion[]`) | Guardar cópia datada e comparar. Versão do apt costuma ser antiga |
 | CrowdSec | `cscli decisions list -o json -l 0`; `cscli alerts list -o json --since 1h`; `cscli bouncers list -o json`; desfazer: `cscli decisions delete --ip <IP>` | JSON | `-l 0` porque o padrão corta em 100. Nunca usar `--bypass-allowlist`. Versão atual só no repositório da CrowdSec. Tabelas do bloqueador: `crowdsec` e `crowdsec6` |
 | fail2ban | `fail2ban-client status`; `fail2ban-client status sshd` | Texto | Só leitura |
 | wp-cli | `wp --path=<site> core verify-checksums --include-root --format=json`; `wp --path=<site> --skip-plugins --skip-themes plugin verify-checksums --all --format=json`; `… plugin list --fields=name,version,update_version,status --format=json` | JSON | Rodar como o usuário do site, nunca como root. Plugin pago sem soma vira "sem soma", não alarme. Versão 3.0.1 fixada com soma |
-| YARA-X | `yr scan --output-format ndjson --threads 1 --cpu-limit 50 --timeout 300 <regras> <arquivo>`; com `--scan-list` para a lista de `.php` recentes | NDJSON | `--cpu-limit` é porcentagem. Regras que usam variáveis externas ficam de fora. Binário do GitHub, fixado com soma |
-| ssh-audit | `ssh-audit -j -p <porta> 127.0.0.1` | JSON | Abre uma conexão ao SSH local; o vigia ignora essa origem |
+| YARA-X | `nice -n 19 yr scan --output-format ndjson --threads 1 --timeout 300 <regras> <arquivo>`; com `--scan-list` para a lista de `.php` recentes | NDJSON | A opção `--cpu-limit` não existe (verificado em 1.0.0 e 1.15.0). Arquivo que não casa também gera linha, com `rules` vazio. Regras que usam variáveis externas ficam de fora. Binário do GitHub, fixado com soma |
+| ssh-audit | `ssh-audit -j -p <porta> 127.0.0.1` | JSON | Abre cerca de 10 conexões ao SSH local; o vigia ignora essa origem. Código 3 é sucesso com achados |
 | needrestart | `needrestart -b` | Linhas `CHAVE: valor` | `KSTA` 0 é "não detectado", não "ok"; 2 e 3 são kernel pendente |
-| systemd-analyze | `systemd-analyze security --json=short --no-pager <unidade>` | JSON por unidade | Não avalia contêineres |
+| systemd-analyze | `systemd-analyze security --no-pager <unidade>` | Texto; a nota está na última linha (`Overall exposure level`) | O `--json=short` não traz a nota geral. Não avalia contêineres |
 | dpkg | `nice -n 19 ionice -c3 dpkg --verify` | 9 caracteres, marca `c` e caminho | Ignorar arquivos de configuração (`c`). Quem tem root pode adulterar as somas: é sinal, não prova |
 | Docker | `docker ps -q` e `docker inspect <ids>` | JSON | Conferir `Privileged`, `CapAdd`, `PidMode`, `Mounts`, `SecurityOpt`, `PortBindings` com `HostIp` vazio ou `0.0.0.0`. O `ss` do servidor não vê sockets de dentro dos contêineres |
-| Bancos | `redis-cli -h 127.0.0.1 PING`; `psql -XAt -c "select type,database,user_name,address,auth_method,error from pg_hba_file_rules"`; `mysql -B -N -e "select user,host,plugin from mysql.user"` | Texto | `NOAUTH` no Redis quer dizer "tem senha". No MariaDB 10.4 ou mais novo a consulta muda. Banco em contêiner aparece como `docker-proxy` |
+| Bancos | `redis-cli -h 127.0.0.1 PING`; `psql -XAt -c "select type,database,user_name,address,netmask,auth_method,error from pg_hba_file_rules"`; `mysql -B -N -e "select user,host,plugin,authentication_string='' from mysql.user"` | Texto | `NOAUTH` no Redis quer dizer "tem senha" e sai em stdout com código 0. No MySQL o `plugin` não distingue conta sem senha; vale o booleano, e conta por socket não conta. No MariaDB 10.4 ou mais novo a consulta muda. Banco em contêiner aparece como `docker-proxy` |
 | Backup | `restic snapshots --json --latest 1` ou `borg list --json --last 1 <repo>` | JSON | No borg 2 o comando é `borg repo-list` |
 | Spamhaus DROP | Download de `drop_v4.json` e `drop_v6.json` | NDJSON com `cidr` | Aceitar só linhas com `cidr`. Arquivo vazio ou erro mantém o conjunto antigo. Conjuntos `reputacao4` e `reputacao6` (intervalos) entram na tabela do Anexo A, com descarte depois das regras de administradores e de resposta |
 | Aviso de queda | `GET https://hc-ping.com/<uuid>`, com `/fail` quando um adaptador crítico parar | HTTP 200 | O endereço fica em arquivo 0600 |
-| journald (núcleo) | `journalctl -o json --no-pager --after-cursor <cursor>` | JSON por linha | Aceitar só entradas com `_UID=0` e `_EXE` do sshd (`sshd`, `sshd-session`, `sshd-auth`). No OpenSSH 9.8 ou mais novo as mensagens vêm de `sshd-session`. Com `ssh.socket`, a porta real está no `ss` |
+| journald (núcleo) | `journalctl -o json --no-pager --after-cursor <cursor>` | JSON por linha | Aceitar só entradas com `_UID=0`, `_EXE` do sshd (`sshd`, `sshd-session`, `sshd-auth`) e unidade do SSH; `_UID=0` é o campo que separa o sshd verdadeiro de um rodado por usuário comum. Cursor inexistente devolve o diário inteiro: teto de linhas e conferência de data. No OpenSSH 9.8 ou mais novo as mensagens vêm de `sshd-session`. Com `ssh.socket`, a porta real está no `ss` |
 
 Ajustes no Ollama conferidos na fonte: `think: false` passou a significar "menor nível de raciocínio" desde a 0.40.17, então o campo `thinking` pode vir preenchido; só conta como falha a resposta vazia ou inválida. `logprobs` existe desde a 0.12.11, mas não está na documentação atual: o `avaliar-modelo` testa e só usa se funcionar.

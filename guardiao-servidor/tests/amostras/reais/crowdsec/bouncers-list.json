@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "created_at": "2026-12-09T02:26:50.332992899Z",
+    "updated_at": "2026-12-09T02:26:50.332993586Z",
+    "name": "bloqueador-de-teste",
+    "api_key": "f2bb519aee3d1cb3594fb80876c2fbbd02ec3100d9ec0994ba3ca8a4a7602c5f90589481b236ab8fbd3ea66a45485b255098d7d719b58fd7af76e0f5ecfabd82",
+    "revoked": false,
+    "ip_address": "",
+    "type": "",
+    "version": "",
+    "until": "2026-12-09T02:26:50.332993902Z",
+    "last_pull": "2026-12-09T02:26:50.332994028Z",
+    "auth_type": "api-key"
+  }
+]

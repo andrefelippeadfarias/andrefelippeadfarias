@@ -1,0 +1,5 @@
+--------------
+select user,host,plugin from mysql.user
+--------------
+
+ERROR 1142 (42000) at line 1: SELECT command denied to user ''@'localhost' for table `mysql`.`user`

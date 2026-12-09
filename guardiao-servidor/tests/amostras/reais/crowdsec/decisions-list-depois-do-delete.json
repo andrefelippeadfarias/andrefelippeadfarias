@@ -1,0 +1,104 @@
+[
+ {
+  "capacity": 0,
+  "created_at": "2026-12-09T02:26:50Z",
+  "decisions": [
+   {
+    "duration": "29m59.120388844s",
+    "id": 3,
+    "origin": "cscli",
+    "scenario": "teste do guardiao: v6",
+    "scope": "Ip",
+    "simulated": false,
+    "type": "captcha",
+    "value": "2001:db8::66"
+   }
+  ],
+  "events": null,
+  "events_count": 1,
+  "id": 3,
+  "labels": null,
+  "leakspeed": "0",
+  "machine_id": "86bc6de5ee66085fd19c8d780ef28d86",
+  "message": "teste do guardiao: v6",
+  "scenario": "teste do guardiao: v6",
+  "scenario_hash": "",
+  "scenario_version": "",
+  "simulated": false,
+  "source": {
+   "ip": "2001:db8::66",
+   "scope": "Ip",
+   "value": "2001:db8::66"
+  },
+  "start_at": "2026-12-09 02:26:50 +0000 UTC",
+  "stop_at": "2026-12-09 02:26:50 +0000 UTC"
+ },
+ {
+  "capacity": 0,
+  "created_at": "2026-12-09T02:26:50Z",
+  "decisions": [
+   {
+    "duration": "3h59m59.120385231s",
+    "id": 2,
+    "origin": "cscli",
+    "scenario": "teste do guardiao: rede",
+    "scope": "Range",
+    "simulated": false,
+    "type": "ban",
+    "value": "198.51.100.0/24"
+   }
+  ],
+  "events": null,
+  "events_count": 1,
+  "id": 2,
+  "labels": null,
+  "leakspeed": "0",
+  "machine_id": "86bc6de5ee66085fd19c8d780ef28d86",
+  "message": "teste do guardiao: rede",
+  "scenario": "teste do guardiao: rede",
+  "scenario_hash": "",
+  "scenario_version": "",
+  "simulated": false,
+  "source": {
+   "ip": "198.51.100.0/24",
+   "scope": "Range",
+   "value": "198.51.100.0/24"
+  },
+  "start_at": "2026-12-09 02:26:50 +0000 UTC",
+  "stop_at": "2026-12-09 02:26:50 +0000 UTC"
+ },
+ {
+  "capacity": 0,
+  "created_at": "2026-12-09T02:26:50Z",
+  "decisions": [
+   {
+    "duration": "59m58.120382998s",
+    "id": 1,
+    "origin": "cscli",
+    "scenario": "teste do guardiao: forca bruta ssh",
+    "scope": "Ip",
+    "simulated": false,
+    "type": "ban",
+    "value": "203.0.113.66"
+   }
+  ],
+  "events": null,
+  "events_count": 1,
+  "id": 1,
+  "labels": null,
+  "leakspeed": "0",
+  "machine_id": "86bc6de5ee66085fd19c8d780ef28d86",
+  "message": "teste do guardiao: forca bruta ssh",
+  "scenario": "teste do guardiao: forca bruta ssh",
+  "scenario_hash": "",
+  "scenario_version": "",
+  "simulated": false,
+  "source": {
+   "ip": "203.0.113.66",
+   "scope": "Ip",
+   "value": "203.0.113.66"
+  },
+  "start_at": "2026-12-09 02:26:49 +0000 UTC",
+  "stop_at": "2026-12-09 02:26:49 +0000 UTC"
+ }
+]

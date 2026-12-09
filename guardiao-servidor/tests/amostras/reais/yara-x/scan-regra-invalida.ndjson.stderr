@@ -1,0 +1,7 @@
+error[E009]: unknown identifier `variavel_externa_nao_definida`
+ --> /tmp/claude-0/s/134226392302/scratchpad/amostras-trabalho/yara/regra-ruim.yar:1:28
+  |
+1 | rule quebrada { condition: variavel_externa_nao_definida }
+  |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this identifier has not been declared
+  |
+error: 1 errors found

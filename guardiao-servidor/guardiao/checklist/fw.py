@@ -6,8 +6,33 @@ from guardiao.checklist import fabricas as fb
 
 _ERROS = (KeyError, TypeError, ValueError, AttributeError, IndexError)
 
-AVISO_FW = ("Antes de mexer no firewall, libere a porta do SSH (sudo ufw allow 22/tcp, ou a sua porta) e "
-            "mantenha a sessão atual aberta. Teste a entrada numa SEGUNDA janela antes de fechar a primeira.")
+AVISO_FW = ("Antes de ligar o firewall, libere TODAS as portas que o público usa: a do SSH (22 ou a sua) e, "
+            "se este servidor tem site, a 80 e a 443. Quem liga o firewall só com o SSH liberado tira os sites "
+            "do ar. Mantenha a sessão atual aberta e teste numa SEGUNDA janela (o SSH e o site) antes de fechar "
+            "a primeira.")
+
+_LIBERAR = ["sudo ufw allow 22/tcp (troque 22 pela porta do seu SSH, se for outra)",
+            "Se este servidor tem site: sudo ufw allow 80/tcp e depois sudo ufw allow 443/tcp",
+            "Libere do mesmo jeito cada outra porta que o público precisa alcançar "
+            "(a lista aparece no resultado desta verificação)"]
+_VER_PORTAS = ("Veja o que este servidor atende para fora: sudo guardiao linha-de-base mostrar "
+               "(seção \"Portas abertas para fora\") ou sudo ss -tulnH")
+_MAX_PORTAS = 12
+
+
+def _portas_publicas(foto) -> str:
+    """Detalhe com as portas que hoje atendem para fora (fato `escuta`), ou "" sem o fato."""
+    if not foto.coletado("escuta"):
+        return ""
+    portas = sorted({(f.dados["porta"], f.dados["proto"]) for f in foto.de("escuta")
+                     if f.dados["alcance"] in higiene.ALCANCES_PUBLICOS})
+    if not portas:
+        return ""
+    nomes = [f"{p}/{proto}" for p, proto in portas]
+    texto = ", ".join(nomes[:_MAX_PORTAS])
+    if len(nomes) > _MAX_PORTAS:
+        texto += f" e mais {len(nomes) - _MAX_PORTAS}"
+    return f"portas que hoje atendem para fora: {texto}. Libere as que o público usa antes de ligar."
 
 
 def _protegido(id_, esperado, corpo):
@@ -19,7 +44,7 @@ def _protegido(id_, esperado, corpo):
     return verificar
 
 
-def _com_firewall(id_, esperado, decide):
+def _com_firewall(id_, esperado, decide, portas=False):
     """Verificação sobre o fato único `firewall`; `decide(dados)` devolve (veredito, encontrado)."""
     def corpo(foto, cfg, base):
         falta = fb.sem_dado(id_, foto, "firewall")
@@ -31,6 +56,8 @@ def _com_firewall(id_, esperado, decide):
         veredito, encontrado = decide(fato.dados)
         if veredito == "erro":
             return fb.resultado(id_, "erro", encontrado, esperado, fb.SEM_SABER)
+        if veredito == "falhou" and portas:
+            return fb.resultado(id_, veredito, encontrado, esperado, _portas_publicas(foto))
         return fb.resultado(id_, veredito, encontrado, esperado)
     return _protegido(id_, esperado, corpo)
 
@@ -47,7 +74,7 @@ def _fw_01(d):
     return "falhou", "ufw inativo"
 
 
-verificar_fw_01 = _com_firewall("FW-01", "ufw ativo, ou nftables descartando a entrada", _fw_01)
+verificar_fw_01 = _com_firewall("FW-01", "ufw ativo, ou nftables descartando a entrada", _fw_01, portas=True)
 
 
 def _fw_02(d):
@@ -60,7 +87,7 @@ def _fw_02(d):
     return "falhou", f"ufw: {d['ufw_entrada'] or '?'}; kernel: {d['entrada_padrao']}"
 
 
-verificar_fw_02 = _com_firewall("FW-02", "deny ou reject", _fw_02)
+verificar_fw_02 = _com_firewall("FW-02", "deny ou reject", _fw_02, portas=True)
 
 
 def _fw_03(d):
@@ -71,7 +98,7 @@ def _fw_03(d):
     return ("passou", "IPV6=yes") if d["ufw_ipv6"] else ("falhou", "IPV6=no")
 
 
-verificar_fw_03 = _com_firewall("FW-03", "IPV6=yes em /etc/default/ufw", _fw_03)
+verificar_fw_03 = _com_firewall("FW-03", "IPV6=yes em /etc/default/ufw", _fw_03, portas=True)
 
 
 def _fw_06(d):
@@ -189,16 +216,15 @@ VERIFICACOES = {
 CORRECOES = {
     "FW-01": {
         "motivo": "Sem firewall, todo serviço que escuta na rede fica exposto para a internet inteira.",
-        "passos": ["sudo apt install -y ufw",
-                   "sudo ufw allow 22/tcp (troque 22 pela porta do seu SSH, se for outra)",
+        "passos": ["sudo apt install -y ufw", _VER_PORTAS, *_LIBERAR,
                    "sudo ufw default deny incoming", "sudo ufw default allow outgoing",
                    "sudo ufw enable",
-                   "Para conferir: sudo ufw status verbose"],
+                   "Para conferir: sudo ufw status verbose, e abra o site no navegador"],
         "aviso": AVISO_FW,
     },
     "FW-02": {
         "motivo": "Negar a entrada por padrão faz que só passem as portas que você liberou de propósito.",
-        "passos": ["sudo ufw allow 22/tcp (troque 22 pela porta do seu SSH, se for outra)",
+        "passos": [_VER_PORTAS, *_LIBERAR,
                    "sudo ufw default deny incoming", "sudo ufw reload",
                    "Para conferir: sudo ufw status verbose (deve mostrar 'deny (incoming)')"],
         "aviso": AVISO_FW,
@@ -206,7 +232,9 @@ CORRECOES = {
     "FW-03": {
         "motivo": "Se o firewall só cuida do IPv4, os serviços continuam abertos pelo IPv6.",
         "passos": ["sudo sed -i 's/^IPV6=.*/IPV6=yes/' /etc/default/ufw",
-                   "sudo ufw allow 22/tcp (troque 22 pela porta do seu SSH, se for outra)",
+                   "Depois dessa troca, as regras antigas só valem para o IPv4. Repita as liberações "
+                   "abaixo para valerem também no IPv6.",
+                   *_LIBERAR,
                    "sudo ufw reload",
                    "Para conferir: grep IPV6 /etc/default/ufw e sudo ufw status (devem aparecer regras '(v6)')"],
         "aviso": AVISO_FW,

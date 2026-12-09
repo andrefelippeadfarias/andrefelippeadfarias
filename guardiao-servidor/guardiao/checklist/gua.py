@@ -415,7 +415,7 @@ CORRECOES = {
             "Crie e confira a linha de base: sudo guardiao linha-de-base criar && sudo guardiao linha-de-base mostrar",
             "Aprove a linha de base: sudo guardiao linha-de-base aprovar",
             "Teste o alerta: sudo guardiao testar-alerta",
-            "Faça o ensaio: sudo guardiao ensaio",
+            "Faça o ensaio: sudo guardiao ensaio --confirmar (bloqueia um IP de teste por 1 minuto e desfaz)",
             "Avalie o modelo: sudo guardiao avaliar-modelo",
             "Confira depois: sudo guardiao checklist",
         ],

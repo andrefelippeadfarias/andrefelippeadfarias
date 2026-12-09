@@ -228,3 +228,12 @@ class TestGuardiao(Ajuda):
         self.assertEqual(self.ver("GUA-14", bat(ultimo_ok=False)), "falhou")
         self.assertEqual(self.ver("GUA-14", bat(estado="desligado")), "falhou")
         self.assertEqual(self.ver("GUA-14", bat(ultimo_ok=None)), "erro")
+
+
+class TestEnsaioCitado(Base):
+    def test_gua_13_ensaio_com_confirmar(self):
+        """JOR-03: sem --confirmar o ensaio só mostra um texto."""
+        ensaios = [p for p in gua.CORRECOES["GUA-13"]["passos"] if "guardiao ensaio" in p]
+        self.assertTrue(ensaios)
+        for p in ensaios:
+            self.assertIn("guardiao ensaio --confirmar", p)

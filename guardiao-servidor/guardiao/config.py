@@ -39,6 +39,7 @@ PADROES = {
     "modelo": r"^[A-Za-z0-9][A-Za-z0-9._/:-]{0,119}$",
     "digest": r"^([0-9a-f]{64})?$",
     "repositorio": r"^[A-Za-z0-9._@%+=:,~/-]{0,500}$",
+    "programa": r"^/[A-Za-z0-9._/+-]{1,254}$",
     "caminho_ou_vazio": r"^(/[A-Za-z0-9._@%+=:,~/ -]{0,1023})?$",
     "url_loopback": r"^http://(127\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}|\[::1\])(:[0-9]{1,5})?/?$",
     "ip": r"^[0-9A-Fa-f:.]{2,45}$",
@@ -50,6 +51,7 @@ _URL = re.compile(r"http://(?:\[([0-9A-Fa-f:.]+)\]|([0-9.]+))(?::([0-9]+))?/?")
 _FORMATO = {
     "caminho": "esperado caminho absoluto, só com letras, números, espaço e . _ @ % + = : , ~ -",
     "caminho_ou_vazio": "esperado caminho absoluto ou vazio",
+    "programa": "esperado caminho absoluto de programa, só com letras, números e . _ / + -",
     "nome": "esperado nome de conta ou de contêiner (letras, números e . _ @ -)",
     "unidade": "esperado nome de unidade terminado em .service, .socket ou .timer",
     "modelo": "esperado nome de modelo do Ollama, ex.: qwen3:4b",
@@ -156,6 +158,9 @@ ESPEC = {
                                   "Sites WordPress."),
         "logs": _lista(_texto("caminho", None, "arquivo"), 32, "Logs de acesso do servidor web."),
         "usuarios_web": _lista(_texto("nome", None, "conta"), 16, "Contas do servidor web e do PHP.", ("www-data",)),
+        "comandos_aceitos": _lista(_texto("programa", None, "programa"), 16,
+                                   "Programas que o servidor web pode chamar por `sh -c` sem alarme (ex.: o envio de e-mail do PHP).",
+                                   ("/usr/sbin/sendmail",)),
         "bloqueio_automatico": _bool(False, "Bloquear IP por log web. Desligado por padrão: atrás de CDN o IP é o da CDN."),
         "limiar_erros": _int(100, 20, 5000, "Erros de um IP, dentro da janela, que contam como rajada."),
         "janela_s": _int(300, 60, 3600, "Janela dos erros web, em segundos."),
@@ -268,6 +273,9 @@ def _texto_ok(forma: str, valor, onde: str, problemas: list):
         problemas.append(f"{onde}: {_FORMATO[forma]}")
         return None
     if forma in ("caminho", "caminho_ou_vazio") and _SUBIDA.search(valor):
+        problemas.append(f"{onde}: caminho não pode ter `..`")
+        return None
+    if forma == "programa" and ".." in valor:
         problemas.append(f"{onde}: caminho não pode ter `..`")
         return None
     if forma == "url_loopback":

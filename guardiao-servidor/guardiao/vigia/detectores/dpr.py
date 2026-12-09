@@ -12,6 +12,7 @@ import json
 import posixpath
 
 from guardiao import higiene, modelos, tempo
+from guardiao.vigia.detectores import aceitos
 
 _MAX_REFS = 20
 SINAIS = ("pasta_temporaria", "apagado", "memoria", "falso_kernel", "socket", "minerador", "pai_web", "saida_ativa")
@@ -20,8 +21,9 @@ PASTAS_TEMPORARIAS = ("/tmp/", "/var/tmp/", "/dev/shm/", "/run/user/", "/run/shm
 PASTAS_DE_PACOTE = ("/usr/", "/bin/", "/sbin/", "/lib/", "/lib64/", "/opt/")
 SHELLS = frozenset({"sh", "bash", "dash", "zsh", "ksh", "mksh", "csh", "tcsh", "fish", "ash", "busybox"})
 FERRAMENTAS_DE_REDE = frozenset({"nc", "ncat", "netcat", "nc.openbsd", "nc.traditional", "socat", "curl", "wget",
-                                 "telnet", "nmap", "ssh", "python", "python2", "python3", "perl"})
-SERVIDORES_WEB = ("php-fpm", "apache2", "nginx", "httpd", "lsphp", "php-cgi")
+                                 "telnet", "nmap", "ssh"})
+SERVIDORES_WEB = ("php-fpm", "apache2", "nginx", "httpd", "lsphp", "php-cgi", "lighttpd", "caddy")
+_NIVEIS_ACIMA = 8
 PADROES_MINERADOR = ("stratum+tcp", "stratum+ssl", "stratum2+tcp", "xmrig", "minerd", "cpuminer", "--donate-level",
                      "nicehash", "nanopool", "minexmr", "supportxmr", "moneroocean", "2miners", "hashvault",
                      "c3pool", "f2pool", "ethermine", "--cpu-priority", "randomx")
@@ -39,7 +41,11 @@ def _nome_do_exe(dados: dict) -> str:
 
 
 def _web(nome: str) -> bool:
-    return nome.startswith(SERVIDORES_WEB)
+    """Servidor web pelo nome do executável ou da unidade (php8.3-fpm, php-fpm8.3, apache2, nginx...)."""
+    nome = (nome or "").lower()
+    if nome.startswith(SERVIDORES_WEB):
+        return True
+    return nome.startswith("php") and nome.endswith("-fpm")
 
 
 def _entre_colchetes(texto) -> bool:
@@ -58,6 +64,7 @@ class _Analise:
         for c in foto.de("conexao_saida"):
             self.saidas.setdefault(c.dados["pid"], []).append(c)
         self.usuarios_web = set(cfg["web"]["usuarios_web"])
+        self.comandos_aceitos = tuple(cfg["web"].get("comandos_aceitos", ()))
         self.unidades_protegidas = set(cfg["protegidos"]["unidades"])
         self.exes_protegidos = {higiene.caminho_seguro(x) for x in cfg["protegidos"]["executaveis"]}
 
@@ -71,8 +78,13 @@ class _Analise:
         return _nome_do_exe(d) in SHELLS
 
     def ferramenta(self, d) -> bool:
+        """Shell ou ferramenta de rede; interpretador só com código na linha. `sh -c` de programa aceito não conta."""
         nome = _nome_do_exe(d)
-        return nome in SHELLS or nome in FERRAMENTAS_DE_REDE or nome.rstrip("0123456789.") in FERRAMENTAS_DE_REDE
+        cmdline = d.get("cmdline")
+        # cmdline vem com os argumentos unidos por espaço (coletores/processos.py)
+        if aceitos.comando_aceito(cmdline, self.comandos_aceitos):
+            return False
+        return nome in SHELLS or nome in FERRAMENTAS_DE_REDE or aceitos.interpretador_suspeito(nome, cmdline)
 
     def sinais(self, p) -> list:
         d = p.dados
@@ -92,17 +104,40 @@ class _Analise:
         texto = f"{(d.get('cmdline') or '').lower()} {_nome_do_exe(d)}"
         if any(padrao in texto for padrao in PADROES_MINERADOR):
             achados.add("minerador")
-        if self.ferramenta(d) and (self.pai_web(d) or d.get("usuario") in self.usuarios_web):
+        if self.ferramenta(d) and (self.pai_web(d) or self.unidade_web(d)):
             achados.add("pai_web")
         if self.conexoes_publicas(p):
             achados.add("saida_ativa")
         return [s for s in SINAIS if s in achados]
 
     def pai_web(self, d) -> bool:
-        pai = self.por_pid.get(d["ppid"])
-        return pai is not None and _web(_nome_do_exe(pai.dados))
+        """Algum ancestral (até 8 níveis acima) é processo do servidor web."""
+        vistos = {d["pid"]}
+        ppid = d["ppid"]
+        for _ in range(_NIVEIS_ACIMA):
+            pai = self.por_pid.get(ppid)
+            if pai is None or pai.dados["pid"] in vistos:
+                return False
+            if _web(_nome_do_exe(pai.dados)):
+                return True
+            vistos.add(pai.dados["pid"])
+            ppid = pai.dados["ppid"]
+        return False
 
-    def evento(self, id_detector: str, p, sinais: list, agora) -> modelos.Evento:
+    @staticmethod
+    def unidade_web(d) -> bool:
+        unidade = d.get("unidade") or ""
+        if not unidade.endswith(".service"):
+            return False
+        return _web(unidade[:-len(".service")])
+
+    def gravidade(self, id_detector: str, p, sinais: list) -> str:
+        """DPR-02 com só o binário apagado, fora da conta do site: só alerta (programa do dono atualizado)."""
+        if id_detector == "DPR-02" and sinais == ["apagado"] and p.dados.get("usuario") not in self.usuarios_web:
+            return "media"
+        return _gravidade(id_detector)
+
+    def evento(self, id_detector: str, p, sinais: list, agora, gravidade=None) -> modelos.Evento:
         d = p.dados
         conexoes = self.conexoes_publicas(p)
         resumo = {"uid": d["uid"], "sinais": sinais,
@@ -120,7 +155,7 @@ class _Analise:
         hostil = {"cmdline": d["cmdline"]} if d.get("cmdline") else {}
         entidade = {"tipo": "processo", "pid": d["pid"], "inicio": d["inicio"], "boot_id": self.foto.boot_id}
         refs = (p.ref, *[c.ref for c in conexoes])[:_MAX_REFS]
-        return modelos.novo_evento(id_detector, tempo.iso(agora), _gravidade(id_detector), entidade, resumo, hostil,
+        return modelos.novo_evento(id_detector, tempo.iso(agora), gravidade or _gravidade(id_detector), entidade, resumo, hostil,
                                    fatos=refs)
 
 
@@ -132,7 +167,7 @@ def _detectar(id_detector: str, condicao, foto, cfg, agora) -> list:
     for p in analise.processos:
         sinais = analise.sinais(p)
         if condicao(analise, p, sinais):
-            eventos.append(analise.evento(id_detector, p, sinais, agora))
+            eventos.append(analise.evento(id_detector, p, sinais, agora, analise.gravidade(id_detector, p, sinais)))
     return sorted(eventos, key=lambda e: (json.dumps(modelos.descongelar(e.entidade), sort_keys=True), e.id))
 
 
@@ -162,7 +197,7 @@ def detectar_dpr_05(foto, cfg, agora, ctx) -> list:
 
 
 def detectar_dpr_06(foto, cfg, agora, ctx) -> list:
-    """Shell ou ferramenta de rede filho do servidor web, ou rodando como usuário web (web.usuarios_web)."""
+    """Shell ou ferramenta de rede descendente do servidor web, ou na unidade do servidor web."""
     return _detectar("DPR-06", lambda a, p, s: "pai_web" in s, foto, cfg, agora)
 
 

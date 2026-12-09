@@ -12,12 +12,14 @@ import json
 import posixpath
 
 from guardiao import higiene, modelos, tempo
+from guardiao.vigia.detectores import aceitos
 
 _MAX_REFS = 20
 PASTAS_TEMPORARIAS = ("/tmp/", "/var/tmp/", "/dev/shm/", "/run/user/", "/run/shm/")
 SHELLS = frozenset({"sh", "bash", "dash", "zsh", "ksh", "mksh", "csh", "tcsh", "fish", "ash", "busybox"})
 FERRAMENTAS_DE_REDE = frozenset({"nc", "ncat", "netcat", "nc.openbsd", "nc.traditional", "socat", "curl", "wget",
-                                 "telnet", "nmap", "ssh", "python", "python2", "python3", "perl", "php", "ruby"})
+                                 "telnet", "nmap", "ssh"})
+_SEM_DONO = 4294967295  # auid "unset": o auditd também pode entregar None
 
 
 def _nome(dados: dict) -> str:
@@ -29,7 +31,18 @@ def _nome(dados: dict) -> str:
 
 def _ferramenta(dados: dict) -> bool:
     nome = _nome(dados)
-    return nome in SHELLS or nome in FERRAMENTAS_DE_REDE or nome.rstrip("0123456789.") in FERRAMENTAS_DE_REDE
+    return (nome in SHELLS or nome in FERRAMENTAS_DE_REDE
+            or aceitos.interpretador_suspeito(nome, dados.get("comando")))
+
+
+def _uso_normal(dados: dict, comandos_aceitos) -> bool:
+    """Sessão de login ou cron (auid com dono), serviço do systemd (ppid 1) ou programa aceito por `sh -c`."""
+    auid = dados.get("auid")
+    if isinstance(auid, int) and not isinstance(auid, bool) and auid != _SEM_DONO:
+        return True
+    if dados.get("ppid") == 1:
+        return True
+    return _nome(dados) in SHELLS and aceitos.comando_aceito(dados.get("comando"), comandos_aceitos)
 
 
 def _processo_vivo(foto, dados: dict):
@@ -134,10 +147,13 @@ def detectar_dau_02(foto, cfg, agora, ctx) -> list:
     if not foto.coletado("audit_exec_web"):
         return []
     usuarios_web = set(cfg["web"]["usuarios_web"])
+    comandos_aceitos = tuple(cfg["web"].get("comandos_aceitos", ()))
     grupos: dict = {}
     for f in foto.de("audit_exec_web"):
         d = f.dados
         if d.get("usuario") and d["usuario"] not in usuarios_web:
+            continue
+        if _uso_normal(d, comandos_aceitos):
             continue
         if not _ferramenta(d):
             continue

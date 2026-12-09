@@ -34,6 +34,8 @@ class _Comum(Base):
                          comm=HOSTIL, sucesso=True, **kw)
 
     def exec_web(self, pid=4300, exe="/usr/bin/bash", usuario="www-data", **kw):
+        kw.setdefault("auid", None)  # sem dono: veio do servidor web, não de login nem do cron
+        kw.setdefault("ppid", 500)
         return self.fato("audit_exec_web", chave_=self.chave(), pid=pid, exe=exe, uid=33, usuario=usuario,
                          comm=HOSTIL, comando="bash -c " + HOSTIL, sucesso=True, **kw)
 
@@ -134,7 +136,8 @@ class TestDau02(_Comum):
         self.assertEqual(ev[0].entidade["detalhe"], "/usr/bin/curl")
 
     def test_ferramenta_pelo_comm_sem_exe(self):
-        f = self.fato("audit_exec_web", chave_=self.chave(), exe=None, comm="python3.11", usuario=None, pid=None)
+        f = self.fato("audit_exec_web", chave_=self.chave(), exe=None, comm="python3.11", usuario=None, pid=None,
+                      auid=None, ppid=500, comando="python3 -c " + HOSTIL)
         ev = self.rodar("DAU-02", self.fotografia(f))
         self.assertEqual(ev[0].entidade["nome"], "desconhecido")
         self.assertEqual(ev[0].entidade["detalhe"], "web_executou")

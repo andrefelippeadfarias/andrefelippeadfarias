@@ -72,6 +72,9 @@
     "usuarios_web": [
       "www-data"
     ],
+    "comandos_aceitos": [
+      "/usr/sbin/sendmail"
+    ],
     "bloqueio_automatico": false,
     "limiar_erros": 100,
     "janela_s": 300

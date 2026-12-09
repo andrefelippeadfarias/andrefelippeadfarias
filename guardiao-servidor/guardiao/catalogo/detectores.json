@@ -469,10 +469,10 @@
    "usa_base": false,
    "absoluta": true,
    "pergunta": "P-01",
-   "config": ["protegidos.unidades", "protegidos.executaveis"],
+   "config": ["protegidos.unidades", "protegidos.executaveis", "web.usuarios_web"],
    "acoes": ["coletar_evidencias", "congelar_processo", "alertar", "encerrar_processo", "quarentena_arquivo", "bloquear_saida"],
    "alvos": {"coletar_evidencias": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "congelar_processo": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "encerrar_processo": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "quarentena_arquivo": {"caminho": "resumo.exe"}, "bloquear_saida": {"ip": "resumo.ip_remoto"}},
-   "resposta": "Na hora: guardar evidências, congelar e alertar. Se virar crítica: encerrar, pôr o binário em quarentena (se estiver em pasta permitida) e bloquear a saída para o destino. Alta: fica congelado até o dono decidir. Processo de pacote recém-atualizado não conta."
+   "resposta": "Na hora: guardar evidências, congelar e alertar. Se virar crítica: encerrar, pôr o binário em quarentena (se estiver em pasta permitida) e bloquear a saída para o destino. Alta: fica congelado até o dono decidir. Processo de pacote recém-atualizado não conta. Binário apagado sem outro sinal, fora da conta do site, é só alerta."
   },
   {
    "id": "DPR-03",
@@ -637,7 +637,7 @@
    "usa_base": false,
    "absoluta": true,
    "pergunta": "P-01",
-   "config": ["web.usuarios_web"],
+   "config": ["web.usuarios_web", "web.comandos_aceitos"],
    "acoes": ["coletar_evidencias", "congelar_processo", "alertar", "encerrar_processo", "quarentena_arquivo", "bloquear_saida"],
    "alvos": {"coletar_evidencias": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "congelar_processo": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "encerrar_processo": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "quarentena_arquivo": {"caminho": "resumo.exe"}, "bloquear_saida": {"ip": "resumo.ip_remoto"}},
    "resposta": "Na hora: guardar evidências, congelar e alertar. Se virar crítica: encerrar, pôr o binário em quarentena (se estiver em pasta permitida) e bloquear a saída para o destino. Alta: fica congelado até o dono decidir."
@@ -881,10 +881,10 @@
    "usa_base": false,
    "absoluta": true,
    "pergunta": "P-01",
-   "config": ["web.usuarios_web"],
+   "config": ["web.usuarios_web", "web.comandos_aceitos"],
    "acoes": ["coletar_evidencias", "congelar_processo", "alertar"],
    "alvos": {"coletar_evidencias": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}, "congelar_processo": {"pid": "entidade.pid", "inicio": "entidade.inicio", "boot_id": "entidade.boot_id"}},
-   "resposta": "Alerta; congela se o processo ainda existir. A pergunta P-01 sobre o comando pode agravar."
+   "resposta": "Alerta; congela se o processo ainda existir. A pergunta P-01 sobre o comando pode agravar. Não conta o que veio de sessão de login ou do cron, serviço iniciado pelo systemd, nem os programas de web.comandos_aceitos."
   },
   {
    "id": "DAU-03",

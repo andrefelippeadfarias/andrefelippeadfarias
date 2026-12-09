@@ -128,3 +128,46 @@ class TestItens(Ajuda):
         estranho = self.fwf()
         object.__setattr__(estranho.um("firewall"), "dados", {})
         self.assertEqual(fw.verificar_fw_01(estranho, self.cfg, None).detalhe, "dado fora do esperado")
+
+
+class TestSitesNoFirewall(Ajuda):
+    """JOR-01: ligar o firewall só com o SSH liberado derruba os sites."""
+
+    def test_libera_80_e_443_antes_de_fechar(self):
+        fechar = ("default deny incoming", "ufw enable", "ufw reload")
+        for id_ in ("FW-01", "FW-02", "FW-03"):
+            passos = fw.CORRECOES[id_]["passos"]
+            web = [i for i, p in enumerate(passos) if "80/tcp" in p and "443/tcp" in p]
+            fim = [i for i, p in enumerate(passos) if any(x in p for x in fechar)]
+            self.assertTrue(web and fim, id_)
+            self.assertLess(web[0], min(fim), id_)
+
+    def test_aviso_fala_do_site(self):
+        self.assertIn("site", fw.AVISO_FW)
+
+    def escutas(self, *portas):
+        return [self.fato("escuta", chave_=f"tcp/0.0.0.0/{p}", proto="tcp", endereco="0.0.0.0", porta=p,
+                          alcance="todas") for p in portas]
+
+    def test_detalhe_lista_portas_publicas(self):
+        foto = self.fotografia(self.fato("firewall", **{**ATIVO, "ufw_ativo": False, "entrada_padrao": "aceita"}),
+                               *self.escutas(8080, 443, 22, 80),
+                               self.fato("escuta", chave_="tcp/127.0.0.1/5432", proto="tcp",
+                                         endereco="127.0.0.1", porta=5432, alcance="loopback"))
+        r = fw.VERIFICACOES["FW-01"](foto, self.cfg, None)
+        self.assertEqual(r.veredito, "falhou")
+        for p in ("22/tcp", "80/tcp", "443/tcp", "8080/tcp"):
+            self.assertIn(p, r.detalhe)
+        self.assertNotIn("5432", r.detalhe)
+        self.assertLess(r.detalhe.index("80/tcp"), r.detalhe.index("8080/tcp"))
+
+    def test_detalhe_corta_em_12(self):
+        foto = self.fotografia(self.fato("firewall", **{**ATIVO, "ufw_ativo": False, "entrada_padrao": "aceita"}),
+                               *self.escutas(*range(1000, 1015)))
+        r = fw.VERIFICACOES["FW-01"](foto, self.cfg, None)
+        self.assertIn("e mais 3", r.detalhe)
+        self.assertNotIn("1012/tcp", r.detalhe)
+
+    def test_sem_escuta_detalhe_vazio(self):
+        foto = self.fotografia(self.fato("firewall", **{**ATIVO, "ufw_ativo": False, "entrada_padrao": "aceita"}))
+        self.assertEqual(fw.VERIFICACOES["FW-01"](foto, self.cfg, None).detalhe, "")

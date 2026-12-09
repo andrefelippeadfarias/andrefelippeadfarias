@@ -193,6 +193,15 @@ _CURSOR = re.compile(r"[a-z]=[0-9a-f]{1,64}(;[a-z]=[0-9a-f]{1,64}){1,11}")
 _CONTEINER = re.compile(r"[0-9a-f]{12,64}")
 _SIMPLES = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}")
 _BOOT = re.compile(r"[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}")
+_BOOT_SEM_HIFENS = re.compile(r"[0-9a-f]{32}")
+
+
+def _boot_do_kernel(boot_id):
+    """O boot_id na forma do arquivo do kernel (com hífens). A fotografia o guarda sem hífens."""
+    if isinstance(boot_id, str) and _BOOT_SEM_HIFENS.fullmatch(boot_id):
+        b = boot_id
+        return f"{b[:8]}-{b[8:12]}-{b[12:16]}-{b[16:20]}-{b[20:]}"
+    return boot_id
 _PROIBIDOS = re.compile(r"[\x00-\x1f\x7f]")
 
 
@@ -1281,6 +1290,7 @@ class Efeitos:
         inteiros = all(isinstance(v, int) and not isinstance(v, bool) for v in (pid, inicio))
         if not inteiros or pid <= 1 or inicio < 0:
             raise EfeitoNegado(sinal, "pid ou início inválido, ou alvo protegido (pid 0 ou 1)")
+        boot_id = _boot_do_kernel(boot_id)
         if not isinstance(boot_id, str) or not _BOOT.fullmatch(boot_id):
             raise EfeitoNegado(sinal, "boot_id ausente ou fora do formato")
         self._sistema.sinalizar(pid, inicio, int(efeito.sinal), boot_id)

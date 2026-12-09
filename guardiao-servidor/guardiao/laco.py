@@ -362,7 +362,6 @@ class Guardiao:
         self.eventos.registrar("decisao", depois=modelos.para_diario(decisao))
         tratadas = item["tratadas"] if item is not None else set()
         ativas = {(i["acao"].get("tipo"), _canonico(i["acao"].get("alvo"))) for i in self.executor.ativas()}
-        situacao = None
         resultados = []
         for acao in decisao.acoes:
             if acao.id in tratadas:
@@ -370,10 +369,10 @@ class Guardiao:
             if (acao.tipo, _canonico(acao.alvo)) in ativas:
                 tratadas.add(acao.id)
                 continue
-            if situacao is None:
-                situacao = politica.montar_situacao(
-                    self.cfg, modo, agora, self._foto_atual(), self._base, self.memoria["vigia"],
-                    self.executor.feitas_na_hora(), self.executor.evidencias(), os.getpid())
+            # A cada ação (seção 4): a evidência guardada e o teto por hora das ações anteriores contam.
+            situacao = politica.montar_situacao(
+                self.cfg, modo, agora, self._foto_atual(), self._base, self.memoria["vigia"],
+                self.executor.feitas_na_hora(), self.executor.evidencias(), os.getpid())
             parecer = politica.avaliar(acao, situacao, decisao)
             if not parecer.permitida:
                 self.executor.negar(acao, parecer)

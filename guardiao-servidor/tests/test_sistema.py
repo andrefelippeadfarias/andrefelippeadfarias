@@ -748,6 +748,16 @@ class TestEfeitosSinais(BaseSimulada):
                     self.efe.sinalizar(4321, inicio, "sinal_matar", boot)
         self.assertEqual((self.proc.estado, self.proc.sinais, self.sim.chamadas), ("vivo", [], []))
 
+    def test_boot_id_da_fotografia_sem_hifens(self):
+        # Regressão (dia simulado): a fotografia guarda o boot_id sem hífens; o sinal tem de sair igual.
+        self.efe.sinalizar(4321, 987654, "sinal_parar", BOOT_ID.replace("-", ""))
+        self.assertEqual(self.proc.sinais, ["SIGSTOP"])
+        with self.assertRaises(IdentidadeDivergente):
+            self.efe.sinalizar(4321, 987654, "sinal_matar", "1" * 32)
+        with self.assertRaises(EfeitoNegado):
+            self.efe.sinalizar(4321, 987654, "sinal_matar", "G" * 32)
+        self.assertEqual(self.proc.sinais, ["SIGSTOP"])
+
     def test_alvo_ou_pedido_invalido(self):
         ruins = [(1, 987654, "sinal_matar", BOOT_ID), (0, 987654, "sinal_matar", BOOT_ID),
                  (-4321, 987654, "sinal_matar", BOOT_ID), ("4321", 987654, "sinal_matar", BOOT_ID),

@@ -1,0 +1,652 @@
+"""Linha de comando do guardião (`python3 -m guardiao [--config CAMINHO] <comando>`).
+
+Só leitura, sempre direto: status, eventos, acoes, relatorio, checklist, diagnostico,
+linha-de-base mostrar|diferencas. Escrevem arquivo próprio: linha-de-base criar, noturno,
+avaliar-modelo, configurar-telegram. Mudam o guardião (parar, retomar, modo, ...): com o laço
+vivo deixam um pedido; sem o laço pegam a trava e atendem na hora (`comandos.atender`).
+
+Código de saída: 0 certo; 1 falhou (ou checklist com item alto/crítico falhando); 2 uso errado.
+Nenhum traceback chega ao dono: exceção inesperada vira "erro interno (<Classe>)".
+"""
+
+from __future__ import annotations
+
+import argparse
+import contextlib
+import copy
+import getpass
+import io
+import json
+import os
+import platform
+import sys
+from pathlib import Path
+
+import guardiao
+from guardiao import comandos, config, fotografia, higiene, modelos, principal as princ, sistema, tempo
+from guardiao.acoes.executor import Executor
+from guardiao.alertas import relatorio, telegram
+from guardiao.cerebro import avaliacao
+from guardiao.cerebro.ollama import Cerebro
+from guardiao.checklist import CORRECOES
+from guardiao.checklist import verificar as verificar_checklist
+from guardiao.checklist.registro import correcao, resumo
+from guardiao.estado import Armazem, Diario, OutraExecucao, Trava
+from guardiao.rede import RedeErro
+from guardiao.vigia import linha_de_base
+
+CONFIG_PADRAO = "/etc/guardiao/config.json"
+VERSAO_ARQUIVOS = 1
+PEDIDO_REGISTRADO = "pedido registrado; o guardião atende em até 10 segundos (o resultado chega pelo Telegram)"
+CADENCIAS_CHECKLIST = ("rapida", "media", "lenta", "diaria")
+CADENCIAS_NOTURNO = ("diaria", "noturna")
+TIPOS_COM_AMOSTRA = ("wp_arquivo", "yara_achado")
+BOOT_DESCONHECIDO = "desconhecido"
+TENTATIVAS_TELEGRAM = 12
+ESPERA_TELEGRAM_S = 5
+MAX_LISTADOS = 30
+LIDOS_EVENTOS = 20000
+GRAVES = ("alta", "critica")
+VEREDITOS_TEXTO = {"passou": "passaram", "falhou": "falharam", "nao_se_aplica": "não se aplicam", "erro": "erro"}
+TEXTO_ENSAIO = (
+    "O ensaio bloqueia de verdade o IP de documentação {ip} por 1 minuto, confere que o firewall\n"
+    "obedeceu, desfaz o bloqueio e confere de novo. É pré-requisito do modo proteger.\n"
+    "Para fazer, rode de novo com --confirmar."
+)
+SECOES_BASE = (("escuta", "portas abertas"), ("usuario", "usuários"), ("chave_autorizada", "chaves SSH"),
+               ("agendamento", "agendamentos"), ("servico", "serviços"))
+
+
+class _Falha(Exception):
+    """Falha já explicada ao dono: a mensagem é texto seguro."""
+
+
+# -- utilidades -------------------------------------------------------------------------
+def _escrever(saida, texto: str = "") -> None:
+    saida.write(texto + "\n")
+
+
+def _laco_vivo(amb) -> bool:
+    try:
+        with Trava(amb.pasta_dados):
+            return False
+    except OutraExecucao:
+        return True
+
+
+def _armazem(amb, nome: str, versao=VERSAO_ARQUIVOS) -> Armazem:
+    return Armazem(amb.pasta_dados, lambda: {"versao": versao}, nome=nome)
+
+
+def _carregar(amb, nome: str, versao=VERSAO_ARQUIVOS):
+    """O conteúdo do arquivo da pasta de dados, ou None se não existe ou não serve."""
+    arm = _armazem(amb, nome, versao)
+    if not arm.arquivo.exists() and not arm.copia.exists():
+        return None
+    dados, origem = arm.carregar()
+    return dados if origem in ("ok", "bak") else None
+
+
+def _base_aprovada(amb):
+    """A base aprovada inteira (dict), ou None."""
+    base = _carregar(amb, comandos.ARQUIVO_BASE, linha_de_base.VERSAO)
+    return base if linha_de_base.fatos_aprovados(base) is not None else None
+
+
+def _noturna(amb) -> tuple:
+    """(fatos, erros) de noturna.json, só o que passa pelo contrato."""
+    dados = _carregar(amb, "noturna.json")
+    fatos, erros = {}, {}
+    if not isinstance(dados, dict):
+        return fatos, erros
+    brutos = dados.get("fatos") if isinstance(dados.get("fatos"), dict) else {}
+    for tipo, lista in brutos.items():
+        if tipo == fotografia.TIPO_GUARDIAO or not isinstance(lista, list):
+            continue
+        bons = []
+        for item in lista:
+            try:
+                fato = modelos.Fato.de_dict(item)
+                modelos.validar_fato(fato)
+            except Exception:  # noqa: BLE001 - item estragado é ignorado
+                continue
+            if fato.tipo == tipo:
+                bons.append(fato)
+        fatos[tipo] = bons
+    brutos_erros = dados.get("erros") if isinstance(dados.get("erros"), dict) else {}
+    for tipo, motivo in brutos_erros.items():
+        if isinstance(tipo, str) and isinstance(motivo, str) and tipo not in fatos:
+            try:
+                modelos.tipo_de_fato(tipo)
+            except Exception:  # noqa: BLE001 - tipo fora do catálogo
+                continue
+            erros[tipo] = motivo[:200]
+    return fatos, erros
+
+
+def _coletar(amb, cadencias, com_noturna: bool = True) -> tuple:
+    """(fotografia, erros da coleta) com memória descartável."""
+    agora = amb.relogio()
+    coletados, erros_coleta = fotografia.coletar(amb, fotografia.tipos_de(cadencias), {}, agora)
+    fatos, erros = _noturna(amb) if com_noturna else ({}, {})
+    for tipo, lista in coletados.items():
+        if tipo not in erros_coleta:
+            fatos[tipo] = lista
+            erros.pop(tipo, None)
+    for tipo, motivo in erros_coleta.items():
+        fatos.pop(tipo, None)
+        erros[tipo] = motivo
+    previa = fotografia.Retrato()
+    previa.juntar(fatos, erros)
+    fatos[fotografia.TIPO_GUARDIAO] = [fotografia.fato_do_guardiao(amb, previa, agora)]
+    retrato = fotografia.Retrato()
+    retrato.juntar(fatos, erros)
+    boot = fotografia.boot_id(amb.leitor) or BOOT_DESCONHECIDO
+    return retrato.fotografia(agora, boot), erros_coleta
+
+
+def _mudar(amb, saida, comando: str, argumentos=None, foto_cadencias=None) -> int:
+    """Comando que muda o guardião: pedido com o laço vivo, atendimento direto sem ele."""
+    argumentos = dict(argumentos or {})
+    try:
+        with Trava(amb.pasta_dados):
+            foto = _coletar(amb, foto_cadencias, com_noturna=False)[0] if foto_cadencias else None
+            texto = comandos.atender(amb, Executor(amb), comando, argumentos, "cli", foto=foto,
+                                     memoria=amb.memoria())
+    except OutraExecucao:
+        amb.pedidos.deixar(comando, argumentos, origem="cli")
+        _escrever(saida, PEDIDO_REGISTRADO)
+        return 0
+    _escrever(saida, texto)
+    return 0
+
+
+# -- comandos que mudam o guardião ----------------------------------------------------------
+def _cmd_parar(amb, args, saida, entrada) -> int:
+    try:
+        return _mudar(amb, saida, "parar")
+    finally:
+        if not amb.arquivo_parar.exists():  # parar é a saída de emergência: o arquivo existe sempre
+            amb.arquivo_parar.touch(mode=0o600)
+
+
+def _cmd_soltar_tudo(amb, args, saida, entrada) -> int:
+    if _laco_vivo(amb):  # saída de emergência: não espera o laço
+        texto = comandos.atender(amb, Executor(amb), "soltar_tudo", {}, "cli", memoria=amb.memoria())
+        _escrever(saida, texto)
+        return 0
+    return _mudar(amb, saida, "soltar_tudo")
+
+
+def _cmd_ensaio(amb, args, saida, entrada) -> int:
+    if not args.confirmar:
+        _escrever(saida, TEXTO_ENSAIO.format(ip=comandos.ENSAIO_IP))
+        return 2
+    return _mudar(amb, saida, "ensaio")
+
+
+def _simples(comando, chave=None, campo=None, cadencias=None):
+    def cmd(amb, args, saida, entrada) -> int:
+        argumentos = {chave: getattr(args, campo)} if chave else {}
+        return _mudar(amb, saida, comando, argumentos, cadencias)
+    return cmd
+
+
+# -- checklist ---------------------------------------------------------------------------
+def _cmd_checklist(amb, args, saida, entrada) -> int:
+    foto, _erros = _coletar(amb, CADENCIAS_CHECKLIST)
+    base = _base_aprovada(amb)
+    resultados = verificar_checklist(foto, linha_de_base.fatos_aprovados(base) if base else None, amb.cfg)
+    graves = any(r.veredito == "falhou" and r.gravidade in GRAVES for r in resultados)
+    if args.json:
+        _escrever(saida, json.dumps([r.para_dict() for r in resultados], ensure_ascii=False, indent=1))
+        return 1 if graves else 0
+    contagem = resumo(resultados)
+    partes = [f"{contagem['por_veredito'][v]} {t}" for v, t in VEREDITOS_TEXTO.items()]
+    _escrever(saida, f"Checklist: {contagem['total']} itens. " + ", ".join(partes) + ".")
+    por_categoria: dict = {}
+    for r in resultados:
+        if r.veredito == "falhou":
+            item = modelos.do_catalogo("verificacoes", r.id)
+            por_categoria.setdefault(item["categoria"], []).append(r)
+    for categoria in sorted(por_categoria):
+        _escrever(saida)
+        _escrever(saida, f"== {categoria} ==")
+        for r in por_categoria[categoria]:
+            c = correcao(r.id, CORRECOES)
+            _escrever(saida, f"[{r.id}] {c['titulo']} (gravidade {r.gravidade})")
+            _escrever(saida, f"  encontrado: {r.encontrado}")
+            _escrever(saida, f"  esperado: {r.esperado}")
+            if c["motivo"]:
+                _escrever(saida, f"  por que importa: {c['motivo']}")
+            if c["passos"]:
+                _escrever(saida, "  como corrigir:")
+                for n, passo in enumerate(c["passos"], 1):
+                    _escrever(saida, f"    {n}. {passo}")
+            if c["aviso"]:
+                _escrever(saida, f"  ATENÇÃO: {c['aviso']}")
+    erros = [r for r in resultados if r.veredito == "erro"]
+    if erros:
+        _escrever(saida)
+        _escrever(saida, "Não consegui verificar:")
+        for r in erros:
+            titulo = modelos.do_catalogo("verificacoes", r.id)["titulo"]
+            _escrever(saida, f"  [{r.id}] {titulo}" + (f" ({r.detalhe})" if r.detalhe else ""))
+    return 1 if graves else 0
+
+
+# -- linha de base -------------------------------------------------------------------------
+def _cmd_base(amb, args, saida, entrada) -> int:
+    if args.acao == "aprovar":
+        return _mudar(amb, saida, "aprovar_base")
+    if args.acao == "criar":
+        foto, _ = _coletar(amb, CADENCIAS_CHECKLIST)
+        base = linha_de_base.criar(foto, amb.relogio())
+        _armazem(amb, comandos.ARQUIVO_PROPOSTA, linha_de_base.VERSAO).salvar(base)
+        _escrever(saida, "Proposta de linha de base gravada. Fatos por tipo:")
+        for tipo in sorted(base["fatos"]):
+            _escrever(saida, f"  {tipo}: {len(base['fatos'][tipo])}")
+        _escrever(saida, "Revise com 'guardiao linha-de-base mostrar' e aprove com 'guardiao linha-de-base aprovar'.")
+        return 0
+    if args.acao == "mostrar":
+        base = _carregar(amb, comandos.ARQUIVO_PROPOSTA, linha_de_base.VERSAO)
+        nome = "proposta (ainda não aprovada)"
+        if base is None:
+            base, nome = _base_aprovada(amb), "aprovada"
+        if base is None:
+            raise _Falha("não há linha de base: crie com 'guardiao linha-de-base criar'")
+        _escrever(saida, f"Linha de base {nome}, criada em {base.get('criada_em')}.")
+        fatos = base.get("fatos") or {}
+        for tipo, titulo in SECOES_BASE:
+            chaves = sorted(fatos.get(tipo) or {})
+            _escrever(saida, f"{titulo} ({len(chaves)}):")
+            for chave in chaves[:MAX_LISTADOS]:
+                _escrever(saida, f"  {chave}")
+            if len(chaves) > MAX_LISTADOS:
+                _escrever(saida, f"  ... e mais {len(chaves) - MAX_LISTADOS}")
+        return 0
+    base = _base_aprovada(amb)  # diferencas
+    if base is None:
+        raise _Falha("não há linha de base aprovada")
+    foto, _ = _coletar(amb, CADENCIAS_CHECKLIST)
+    dif = linha_de_base.diferencas(base, foto)
+    if not any(dif.values()):
+        _escrever(saida, "Nada mudou desde a linha de base aprovada.")
+        return 0
+    for tipo, chave in dif["novos"]:
+        _escrever(saida, f"novo: {tipo} {chave}")
+    for tipo, chave in dif["sumidos"]:
+        _escrever(saida, f"sumiu: {tipo} {chave}")
+    for tipo, chave, campos in dif["mudados"]:
+        _escrever(saida, f"mudou: {tipo} {chave} ({', '.join(campos)})")
+    return 0
+
+
+# -- leitura -----------------------------------------------------------------------------
+def _ultimo_checklist(amb):
+    dados = _carregar(amb, "checklist.json")
+    if not isinstance(dados, dict) or not isinstance(dados.get("resultados"), list):
+        return None, []
+    resultados = []
+    for item in dados["resultados"]:
+        try:
+            resultados.append(modelos.Resultado.de_dict(item))
+        except Exception:  # noqa: BLE001 - item estragado é ignorado
+            continue
+    return dados.get("quando"), resultados
+
+
+def _cmd_status(amb, args, saida, entrada) -> int:
+    est, origem = amb.estado()
+    _escrever(saida, f"Modo: {princ.modo_efetivo(amb)}")
+    faltas = princ.falta_para_proteger(amb, est)
+    _escrever(saida, "Para proteger falta: " + ("; ".join(faltas) if faltas else "nada"))
+    disj = est.get("disjuntor") or {}
+    _escrever(saida, "Disjuntor: " + (f"aberto desde {disj.get('desde')} ({disj.get('motivo')})"
+                                      if disj.get("aberto") else "fechado"))
+    if origem in ("bak", "perdido"):
+        _escrever(saida, f"Estado recuperado ({origem}): retome com 'guardiao retomar'")
+    aprovada = (est.get("linha_de_base") or {}).get("aprovada_em")
+    _escrever(saida, "Linha de base: " + (f"aprovada em {aprovada}" if aprovada else "não aprovada"))
+    _escrever(saida, "Laço do vigia: " + ("rodando" if _laco_vivo(amb) else "parado"))
+    ativas = Executor(amb).ativas()
+    _escrever(saida, f"Ações valendo: {len(ativas)}")
+    for item in ativas[:MAX_LISTADOS]:
+        acao = item["acao"]
+        alvo = json.dumps(acao.get("alvo") or {}, ensure_ascii=False, sort_keys=True)
+        _escrever(saida, f"  {acao.get('id')} {acao.get('tipo')} {alvo} até {item.get('expira_em') or 'desfazer'}")
+    quando, resultados = _ultimo_checklist(amb)
+    if quando:
+        c = resumo(resultados)
+        _escrever(saida, f"Último checklist: {quando} ({c['por_veredito']['falhou']} falharam de {c['total']})")
+    else:
+        _escrever(saida, "Último checklist: nenhum")
+    cerebro = est.get("cerebro") or {}
+    if cerebro.get("avaliado_em"):
+        _escrever(saida, f"Cérebro: {cerebro.get('modelo')} avaliado em {cerebro['avaliado_em']}; "
+                         f"perguntas liberadas: {', '.join(cerebro.get('liberadas') or [])}")
+    else:
+        _escrever(saida, "Cérebro: modelo não avaliado")
+    return 0
+
+
+def _diario_eventos(amb) -> Diario:
+    return Diario(amb.pasta_dados, ("evento", "decisao"), amb.relogio, nome="eventos")
+
+
+def _cmd_eventos(amb, args, saida, entrada) -> int:
+    registros = [r for r in _diario_eventos(amb).ultimos(LIDOS_EVENTOS)
+                 if r.get("registro") == "evento" and isinstance(r.get("depois"), dict)]
+    registros = registros[-args.n:] if args.n > 0 else []
+    if not registros:
+        _escrever(saida, "Nenhum evento registrado.")
+        return 0
+    for r in registros:
+        ev = r["depois"]
+        try:
+            titulo = modelos.do_catalogo("detectores", ev.get("detector"))["titulo"]
+        except Exception:  # noqa: BLE001 - detector fora do catálogo
+            titulo = "detector desconhecido"
+        entidade = json.dumps(ev.get("entidade") or {}, ensure_ascii=False, sort_keys=True)
+        _escrever(saida, f"{ev.get('quando')} [{ev.get('gravidade')}] {ev.get('detector')} {titulo} {entidade}")
+    return 0
+
+
+def _cmd_acoes(amb, args, saida, entrada) -> int:
+    registros = amb.diario.ultimos(args.n) if args.n > 0 else []
+    if not registros:
+        _escrever(saida, "O diário está vazio.")
+        return 0
+    for r in registros:
+        acao = r.get("acao") if isinstance(r.get("acao"), dict) else {}
+        alvo = json.dumps(acao.get("alvo") or {}, ensure_ascii=False, sort_keys=True) if acao else ""
+        partes = [str(r.get("ts")), str(r.get("registro"))]
+        if acao:
+            partes += [str(acao.get("tipo")), alvo, f"id={acao.get('id')}"]
+        if r.get("motivo"):
+            partes.append(f"- {r['motivo']}")
+        _escrever(saida, " ".join(partes))
+    return 0
+
+
+def _cmd_relatorio(amb, args, saida, entrada) -> int:
+    _quando, resultados = _ultimo_checklist(amb)
+    eventos = [r.get("depois") for r in _diario_eventos(amb).ultimos(LIDOS_EVENTOS)
+               if r.get("registro") == "evento" and isinstance(r.get("depois"), dict)]
+    acoes = amb.diario.ultimos(LIDOS_EVENTOS)
+    _escrever(saida, relatorio.resumo_diario(amb, resultados, eventos, acoes, amb.relogio()))
+    return 0
+
+
+# -- noturno ---------------------------------------------------------------------------
+def _para_noturna(fato) -> dict:
+    if fato.tipo in TIPOS_COM_AMOSTRA and "amostra" in fato.hostil:
+        dados = {k: v for k, v in fato.dados.items() if k not in fato.hostil or k == "amostra"}
+        return modelos.Fato(fato.tipo, fato.chave, dados, fato.quando, fato.fonte, ("amostra",)).para_dict()
+    return fato.sem_hostis().para_dict()
+
+
+def _cmd_noturno(amb, args, saida, entrada) -> int:
+    agora = amb.relogio()
+    memoria = copy.deepcopy(amb.memoria())  # só leitura: a cópia nunca é gravada
+    fatos, erros = fotografia.coletar(amb, fotografia.tipos_de(CADENCIAS_NOTURNO), memoria, agora)
+    dados = {"versao": VERSAO_ARQUIVOS, "quando": tempo.iso(agora),
+             "fatos": {t: [_para_noturna(f) for f in lista] for t, lista in fatos.items() if t not in erros},
+             "erros": {t: str(m)[:200] for t, m in erros.items()}}
+    _armazem(amb, "noturna.json").salvar(dados)
+    total = sum(len(v) for v in dados["fatos"].values())
+    _escrever(saida, f"noturna.json gravado: {total} fatos de {len(dados['fatos'])} tipos; {len(erros)} tipos com erro.")
+    return 0
+
+
+# -- avaliar-modelo --------------------------------------------------------------------
+def _cmd_avaliar(amb, args, saida, entrada) -> int:
+    cerebro = Cerebro(amb)
+    ok, motivo = cerebro.disponivel()
+    if not ok:
+        raise _Falha(f"o cérebro não está disponível: {motivo}")
+    resultado = avaliacao.avaliar(cerebro, avaliacao.carregar_casos())
+    _escrever(saida, avaliacao.texto(resultado))
+    _armazem(amb, comandos.ARQUIVO_AVALIACAO).salvar({"versao": VERSAO_ARQUIVOS, "resultado": resultado})
+    return _mudar(amb, saida, "registrar_avaliacao")
+
+
+# -- diagnóstico --------------------------------------------------------------------------
+def _pasta_gravavel(pasta: Path) -> bool:
+    teste = pasta / ".diagnostico.tmp"
+    try:
+        teste.write_bytes(b"ok")
+        teste.unlink()
+        return True
+    except OSError:
+        return False
+
+
+def _gravar_amostras(amb, pasta: Path, saida) -> None:
+    pasta.mkdir(mode=0o700, parents=True, exist_ok=True)
+    os.chmod(pasta, 0o700)
+    gravadas = 0
+    for nome, comando in sorted(sistema.LEITURAS.items()):
+        if comando.parametros:
+            continue
+        try:
+            r = amb.leitor.rodar(nome)
+        except Exception:  # noqa: BLE001 - leitura recusada: segue para a próxima
+            continue
+        if r.ausente:
+            continue
+        caminho = pasta / f"{nome}.txt"
+        fd = os.open(caminho, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW, 0o600)
+        with os.fdopen(fd, "w", encoding="utf-8") as arq:
+            arq.write(higiene.mascarar_segredos(r.saida))
+        gravadas += 1
+    _escrever(saida, f"Amostras: {gravadas} leituras gravadas em {pasta}")
+
+
+def _cmd_diagnostico(amb, args, saida, entrada) -> int:
+    _escrever(saida, f"Python {platform.python_version()}; guardião {guardiao.__version__}")
+    _escrever(saida, "Config: válido")
+    gravavel = _pasta_gravavel(amb.pasta_dados)
+    _escrever(saida, "Pasta de dados: " + ("gravável" if gravavel else "NÃO gravável"))
+    _escrever(saida, "Laço do vigia: " + ("rodando" if _laco_vivo(amb) else "parado"))
+    _foto, erros = _coletar(amb, CADENCIAS_CHECKLIST + CADENCIAS_NOTURNO, com_noturna=False)
+    ausentes = sorted(t for t, m in erros.items() if "ausente" in m or "não instalad" in m)
+    defeitos = sorted(t for t in erros if t not in ausentes)
+    if defeitos:
+        _escrever(saida, "Coletas com erro:")
+        for tipo in defeitos:
+            _escrever(saida, f"  {tipo}: {erros[tipo]}")
+    else:
+        _escrever(saida, "Coletas: nenhuma com erro")
+    if ausentes:
+        _escrever(saida, "Ferramentas que não estão instaladas (não é defeito): " + ", ".join(ausentes))
+    ok, motivo = Cerebro(amb).disponivel()
+    _escrever(saida, "Ollama: " + ("disponível" if ok else f"indisponível ({motivo})"))
+    if amb.cfg["telegram"]["id_dono"] is None:
+        _escrever(saida, "Telegram: não configurado (telegram.id_dono vazio)")
+    else:
+        testado = (amb.estado()[0].get("telegram") or {}).get("testado_em")
+        _escrever(saida, "Telegram: configurado; " + (f"testado em {testado}" if testado else "não testado"))
+    if args.amostras:
+        _gravar_amostras(amb, Path(args.amostras), saida)
+    return 0 if gravavel else 1
+
+
+# -- configurar-telegram ----------------------------------------------------------------
+def _gravar_token(caminho: Path, valor: str) -> None:
+    pasta = caminho.parent
+    if not pasta.exists():
+        pasta.mkdir(mode=0o700, parents=True)
+        os.chmod(pasta, 0o700)
+    fd = os.open(caminho, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW | os.O_CLOEXEC, 0o600)
+    try:
+        os.fchmod(fd, 0o600)
+        os.write(fd, (valor + "\n").encode("ascii"))
+    finally:
+        os.close(fd)
+
+
+def _remetente(dados):
+    lista = dados.get("result") if isinstance(dados, dict) else None
+    for atualizacao in reversed(lista if isinstance(lista, list) else []):
+        msg = atualizacao.get("message") if isinstance(atualizacao, dict) else None
+        if not isinstance(msg, dict):
+            continue
+        conversa, remetente = msg.get("chat"), msg.get("from")
+        if isinstance(conversa, dict) and conversa.get("type") == "private" and isinstance(remetente, dict):
+            uid = remetente.get("id")
+            if isinstance(uid, int) and not isinstance(uid, bool):
+                return uid
+    return None
+
+
+def _cmd_telegram(amb, args, saida, entrada) -> int:
+    valor = str(entrada("Token do robô (não aparece na tela): ") or "").strip()
+    if not valor or not valor.isascii() or not valor.isprintable() or any(c.isspace() for c in valor):
+        raise _Falha("token vazio ou com caracteres inválidos: nada foi gravado")
+    caminho = Path(amb.cfg["telegram"]["arquivo_token"])
+    _gravar_token(caminho, valor)
+    _escrever(saida, f"Token gravado em {caminho} (modo 0600).")
+    try:
+        r = amb.rede.pedir("telegram_eu", segredo=valor)
+    except RedeErro as e:
+        raise _Falha(f"o Telegram não respondeu ({e.tipo})") from None
+    if not (isinstance(r.dados, dict) and r.dados.get("ok") is True):
+        raise _Falha("o Telegram recusou o token")
+    _escrever(saida, "Token aceito. Agora mande qualquer mensagem ao robô, em conversa privada (esperando até 60 s).")
+    uid = None
+    for tentativa in range(TENTATIVAS_TELEGRAM):
+        if tentativa:
+            amb.dormir(ESPERA_TELEGRAM_S)
+        try:
+            r = amb.rede.pedir("telegram_atualizacoes", {"timeout": 0, "allowed_updates": ["message"]}, segredo=valor)
+        except RedeErro:
+            continue
+        uid = _remetente(r.dados)
+        if uid is not None:
+            break
+    if uid is None:
+        raise _Falha("nenhuma mensagem privada chegou em 60 s; rode de novo e mande a mensagem")
+    _escrever(saida, f"Mensagem recebida do número {uid}. Ponha no config, na seção telegram:")
+    _escrever(saida, f'  "id_dono": {uid}')
+    return 0
+
+
+# -- vigiar ----------------------------------------------------------------------------
+def _cmd_vigiar(amb, args, saida, entrada, injetado: bool = True) -> int:
+    import threading
+
+    from guardiao.laco import Guardiao
+    parar = threading.Event()
+    if not injetado:
+        import signal
+        for sinal in (signal.SIGTERM, signal.SIGINT):
+            signal.signal(sinal, lambda *_a: parar.set())
+    return Guardiao(amb).rodar(parar)
+
+
+# -- argumentos ----------------------------------------------------------------------------
+def _parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="guardiao", description="Guardião do Servidor")
+    p.add_argument("--config", default=CONFIG_PADRAO, help="arquivo de config (padrão %(default)s)")
+    sub = p.add_subparsers(dest="comando", metavar="COMANDO")
+    sub.required = True
+    novo = sub.add_parser
+    novo("status", help="modo, pendências e ações valendo")
+    for nome, ajuda in (("eventos", "últimos eventos"), ("acoes", "últimos registros do diário")):
+        s = novo(nome, help=ajuda)
+        s.add_argument("-n", type=int, default=20)
+    novo("relatorio", help="resumo do dia")
+    s = novo("checklist", help="confere a segurança do servidor")
+    s.add_argument("--json", action="store_true")
+    s = novo("diagnostico", help="confere o próprio guardião")
+    s.add_argument("--amostras", metavar="PASTA")
+    s = novo("linha-de-base", help="criar, mostrar, diferencas ou aprovar")
+    s.add_argument("acao", choices=("criar", "mostrar", "diferencas", "aprovar"))
+    novo("noturno", help="coleta pesada (diária e noturna)")
+    novo("avaliar-modelo", help="avalia o modelo do Ollama")
+    novo("configurar-telegram", help="grava o token do robô")
+    novo("vigiar", help="roda o laço do vigia")
+    novo("parar", help="para tudo")
+    novo("retomar", help="retoma depois de parar ou do disjuntor")
+    s = novo("modo", help="observar ou proteger")
+    s.add_argument("modo", choices=princ.MODOS_DO_DONO)
+    s = novo("desfazer", help="desfaz uma ação pelo id")
+    s.add_argument("id")
+    s = novo("desbloquear", help="desbloqueia um IP")
+    s.add_argument("ip")
+    novo("soltar-tudo", help="desfaz todos os bloqueios (emergência)")
+    s = novo("isolar", help="isola o servidor por MIN minutos")
+    s.add_argument("minutos", type=int)
+    s = novo("encerrar", help="encerra um processo congelado (id da ação)")
+    s.add_argument("id")
+    novo("testar-alerta", help="manda uma mensagem de teste pelo Telegram")
+    s = novo("ensaio", help="ensaio do firewall")
+    s.add_argument("--confirmar", action="store_true")
+    return p
+
+
+COMANDOS = {
+    "status": _cmd_status,
+    "eventos": _cmd_eventos,
+    "acoes": _cmd_acoes,
+    "relatorio": _cmd_relatorio,
+    "checklist": _cmd_checklist,
+    "diagnostico": _cmd_diagnostico,
+    "linha-de-base": _cmd_base,
+    "noturno": _cmd_noturno,
+    "avaliar-modelo": _cmd_avaliar,
+    "configurar-telegram": _cmd_telegram,
+    "parar": _cmd_parar,
+    "retomar": _simples("retomar"),
+    "modo": _simples("modo", "modo", "modo"),
+    "desfazer": _simples("desfazer", "id", "id"),
+    "desbloquear": _simples("desbloquear", "ip", "ip"),
+    "soltar-tudo": _cmd_soltar_tudo,
+    "isolar": _simples("isolar", "minutos", "minutos"),
+    "encerrar": _simples("encerrar", "id", "id", ("rapida",)),
+    "testar-alerta": _simples("testar_alerta"),
+    "ensaio": _cmd_ensaio,
+}
+
+
+def principal(argv, amb=None, saida=None, entrada=None) -> int:
+    """Interpreta `argv`, roda o comando e devolve o código de saída. Nunca levanta."""
+    saida = saida if saida is not None else sys.stdout
+    entrada = entrada if entrada is not None else getpass.getpass
+    erros = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(saida), contextlib.redirect_stderr(erros):
+            args = _parser().parse_args(list(argv))
+    except SystemExit as e:
+        texto = erros.getvalue()
+        if texto:
+            saida.write(texto)
+        return e.code if isinstance(e.code, int) else 2
+    injetado = amb is not None
+    if amb is None:
+        try:
+            cfg = config.carregar(args.config)
+        except config.ConfigInvalida as e:
+            _escrever(saida, f"config inválido ({args.config}):")
+            for problema in e.problemas:
+                _escrever(saida, f"  - {problema}")
+            return 1
+        try:
+            amb = princ.ambiente_real(cfg)
+        except Exception as e:  # noqa: BLE001 - pasta de dados inacessível, por exemplo
+            _escrever(saida, f"não consegui preparar o guardião ({type(e).__name__}); confira dados.pasta no config")
+            return 1
+    try:
+        if args.comando == "vigiar":
+            return _cmd_vigiar(amb, args, saida, entrada, injetado)
+        return COMANDOS[args.comando](amb, args, saida, entrada)
+    except _Falha as e:
+        _escrever(saida, str(e))
+        return 1
+    except Exception as e:  # noqa: BLE001 - nenhum traceback chega ao dono
+        _escrever(saida, f"erro interno ({type(e).__name__})")
+        return 1
+
+
+__all__ = ["principal", "COMANDOS", "CONFIG_PADRAO", "PEDIDO_REGISTRADO"]

@@ -152,7 +152,8 @@ def coletar(amb, acao) -> str:
         boot_atual = amb.leitor.ler_texto(BOOT_ID, 128).strip()
     except OSError:
         boot_atual = boot  # sem como ler o boot, vale o início
-    if atual != inicio or boot_atual != boot:
+    # A fotografia guarda o boot_id sem hífens; o arquivo do kernel tem hífens.
+    if atual != inicio or str(boot_atual).replace("-", "").lower() != str(boot).replace("-", "").lower():
         return _registrar(amb, "divergente", acao, "o pid agora é de outro processo")
     dados, erros = _ler_tudo(amb, pid)
     dados["stat"] = higiene.limpar(texto_stat, None)

@@ -114,6 +114,11 @@ class TestColeta(BaseEvidencias):
                          "divergente")
         self.assertFalse(os.path.exists(os.path.join(self.dados, "evidencias")))
 
+    def test_boot_id_da_fotografia_sem_hifens(self):
+        # Regressão (dia simulado): o alvo vem da fotografia (sem hífens); o arquivo do kernel tem hífens.
+        self.assertEqual(evidencias.coletar(self.amb, self.acao(boot=self.sim.boot_id.replace("-", ""))), "feito")
+        self.assertEqual(evidencias.coletar(self.amb, self.acao(boot="1" * 32)), "divergente")
+
     def test_sem_boot_id_vale_o_inicio(self):
         self.sim.caminho("/proc/sys/kernel/random/boot_id").unlink()
         self.assertEqual(evidencias.coletar(self.amb, self.acao()), "feito")

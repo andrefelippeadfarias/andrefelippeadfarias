@@ -242,6 +242,32 @@ class TestProteger(BaseLaco):
         reap.assert_called_once_with("ev-000000000000")
         self.assertTrue((Path(self.dados) / "memoria.json").exists())
 
+    def test_situacao_refeita_a_cada_acao(self):
+        # Regressão (dia simulado): a evidência guardada por coletar_evidencias no MESMO evento tem de
+        # valer para o encerrar_processo seguinte (seção 4: a situação é montada a cada ação).
+        alvo = {"pid": 4242, "inicio": 5242, "boot_id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0"}
+        quando = tempo.iso(self.agora)
+        coletar = modelos.nova_acao("coletar_evidencias", alvo, {}, "ev-000000000000", "regra", quando)
+        encerrar = modelos.nova_acao("encerrar_processo", alvo, {}, "ev-000000000000", "regra", quando)
+        decisao = mock.Mock(acoes=(coletar, encerrar), gravidade_final="critica")
+        chave = (4242, 5242, alvo["boot_id"])
+        vistas = []
+
+        def avaliar(acao, situacao, _decisao):
+            vistas.append((acao.tipo, chave in situacao.evidencias))
+            return mock.Mock(permitida=True)
+
+        with mock.patch.object(laco.roteiros, "decidir", return_value=decisao), \
+                mock.patch.object(laco.modelos, "para_diario", return_value={}), \
+                mock.patch.object(laco.modelos, "do_catalogo", return_value={"acoes": []}), \
+                mock.patch.object(laco.politica, "avaliar", side_effect=avaliar), \
+                mock.patch.object(laco.roteiros, "perguntas_para", return_value=[]), \
+                mock.patch.object(self.g.executor, "evidencias", side_effect=[frozenset(), frozenset({chave})]), \
+                mock.patch.object(self.g.executor, "aplicar", return_value="feito"):
+            self.g._ciclo = {"modo": "proteger", "acoes": [], "perguntas": 0}
+            self.g.tratar(mock.Mock(id="ev-000000000000"))
+        self.assertEqual(vistas, [("coletar_evidencias", False), ("encerrar_processo", True)])
+
 
 class TestAlertas(BaseLaco):
     def test_alerta_e_reenvio(self):

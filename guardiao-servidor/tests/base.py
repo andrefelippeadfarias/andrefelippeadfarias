@@ -152,9 +152,12 @@ class Base(unittest.TestCase):
         completos.update(dados)
         return modelos.novo_fato(tipo, chave_ or chave_padrao(item), completos, tempo.iso(self.agora))
 
-    def fotografia(self, *fatos: modelos.Fato, erros: dict | None = None) -> modelos.Fotografia:
-        """Fotografia com os fatos dados (agrupados por tipo), no instante do relógio falso."""
-        grupos: dict = {}
+    def fotografia(self, *fatos: modelos.Fato, erros: dict | None = None, vazios=()) -> modelos.Fotografia:
+        """Fotografia com os fatos dados (agrupados por tipo), no instante do relógio falso.
+
+        `vazios`: tipos que foram coletados e vieram sem nenhum fato (`foto.coletado(tipo)` verdadeiro).
+        """
+        grupos: dict = {tipo: [] for tipo in vazios}
         for f in fatos:
             grupos.setdefault(f.tipo, []).append(f)
         foto = modelos.Fotografia(tempo.iso(self.agora), BOOT_ID, grupos, dict(erros or {}))

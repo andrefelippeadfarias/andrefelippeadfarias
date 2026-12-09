@@ -1,6 +1,8 @@
 # Guia do construtor
 
 Manual curto para quem vai escrever coletores, verificações, detectores, ações e testes.
+**As assinaturas de `coletar`, `verificar_<id>` e `detectar_<id>` e as regras de convivência
+da etapa paralela estão em [`docs/fase2.md`](fase2.md); onde este guia divergir, vale `fase2.md`.**
 Não repete o que já está documentado: a forma dos dados (Fato, Fotografia, Evento, Acao,
 Resultado, config e catálogos) está em [`docs/contratos.md`](contratos.md); a interface de
 `sistema.py`, `rede.py`, `estado.py` e dos simuladores, em [`docs/infra.md`](infra.md). O que
@@ -33,10 +35,10 @@ Vários construtores trabalham ao mesmo tempo. Para ninguém pisar no outro:
 
 | Peça | Arquivo | O que o módulo expõe |
 | --- | --- | --- |
-| Coletor | `guardiao/coletores/<nome>.py` (nomes de `projeto.md` §8: `maquina`, `ssh`, `firewall`, ...) | `coletar(leitor, cfg, agora) -> list[Fato]` e `TIPOS = ("tipo_a", ...)`, os tipos de `catalogo/fatos.json` que ele produz |
-| Adaptador | `guardiao/adaptadores/<nome>.py` (`auditd`, `lynis`, ...) | o mesmo: `coletar(leitor, cfg, agora)` e `TIPOS` |
-| Verificação | `guardiao/checklist/<categoria em minúsculas>.py` (`ssh.py`, `fw.py`, `ker.py`, ...: as chaves de `categorias` de `verificacoes.json`) | uma função `verificar_<id em minúsculas, hífen vira sublinhado>(foto)` por item (`SSH-01` -> `verificar_ssh_01`) e `VERIFICACOES = {"SSH-01": verificar_ssh_01, ...}` |
-| Detector | `guardiao/vigia/detectores/<grupo em minúsculas>.py` (`dac.py`, `dpr.py`, ...: as chaves de `grupos` de `detectores.json`) | `detectar_<id>(foto, cfg, agora)` (`DAC-01` -> `detectar_dac_01`) e `DETECTORES = {"DAC-01": detectar_dac_01, ...}` |
+| Coletor | `guardiao/coletores/<nome>.py` (nomes de `projeto.md` §8: `maquina`, `ssh`, `firewall`, ...) | `coletar(leitor, cfg, agora, tipos=None, memoria=None) -> Coleta` e `TIPOS = ("tipo_a", ...)`, os tipos de `catalogo/fatos.json` que ele produz |
+| Adaptador | `guardiao/adaptadores/<nome>.py` (`auditd`, `lynis`, ...) | o mesmo: `coletar(...) -> Coleta` e `TIPOS` |
+| Verificação | `guardiao/checklist/<categoria em minúsculas>.py` (`ssh.py`, `fw.py`, `ker.py`, ...: as chaves de `categorias` de `verificacoes.json`) | uma função `verificar_<id em minúsculas, hífen vira sublinhado>(foto, cfg, base)` por item (`SSH-01` -> `verificar_ssh_01`), `VERIFICACOES = {"SSH-01": verificar_ssh_01, ...}` e `CORRECOES` |
+| Detector | `guardiao/vigia/detectores/<grupo em minúsculas>.py` (`dac.py`, `dpr.py`, ...: as chaves de `grupos` de `detectores.json`) | `detectar_<id>(foto, cfg, agora, ctx)` (`DAC-01` -> `detectar_dac_01`) e `DETECTORES = {"DAC-01": detectar_dac_01, ...}` |
 | Ação | `guardiao/acoes/<arquivo de projeto.md §8>.py` | funções `executar(amb, acao)` / `desfazer(amb, acao)` por tipo, em `ACOES = {"tipo": (executar, desfazer)}` |
 | Testes | `tests/test_<pacote>_<nome>.py` (`tests/test_coletores_ssh.py`, `tests/test_detectores_dac.py`) | classes que herdam de `Base` |
 | Amostras feitas à mão | `tests/amostras/<pacote>/<nome>/` | nunca em `tests/amostras/reais/` |

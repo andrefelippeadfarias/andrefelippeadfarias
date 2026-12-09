@@ -44,7 +44,7 @@ o que foi visto), todos filhos de `ErroSistema`; e `CaminhoRecusado`, que é um
 
 ```python
 rodar(nome, **args) -> Saida                               # só nomes de LEITURAS
-ler(caminho, max_bytes, seguir_link=False) -> bytes        # até max_bytes do começo de arquivo regular
+ler(caminho, max_bytes, seguir_link=False, inicio=0) -> bytes  # até max_bytes de arquivo regular, a partir do byte `inicio`
 ler_texto(caminho, max_bytes, seguir_link=False) -> str
 resumo(caminho, max_bytes, seguir_link=False) -> str       # SHA-256; arquivo maior que max_bytes é recusado
 listar(diretorio, limite, seguir_link=False) -> list       # nomes em ordem; peça um a mais para saber se cortou

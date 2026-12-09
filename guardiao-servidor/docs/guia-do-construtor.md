@@ -35,7 +35,7 @@ Vários construtores trabalham ao mesmo tempo. Para ninguém pisar no outro:
 
 | Peça | Arquivo | O que o módulo expõe |
 | --- | --- | --- |
-| Coletor | `guardiao/coletores/<nome>.py` (nomes de `projeto.md` §8: `maquina`, `ssh`, `firewall`, ...) | `coletar(leitor, cfg, agora, tipos=None, memoria=None) -> Coleta` e `TIPOS = ("tipo_a", ...)`, os tipos de `catalogo/fatos.json` que ele produz |
+| Coletor | `guardiao/coletores/<nome>.py` (nomes de `projeto.md` §8: `maquina`, `ssh`, `firewall`, ...) | `coletar(leitor, cfg, agora, tipos=None, memoria=None, rede=None) -> Coleta` e `TIPOS = ("tipo_a", ...)`, os tipos de `catalogo/fatos.json` que ele produz |
 | Adaptador | `guardiao/adaptadores/<nome>.py` (`auditd`, `lynis`, ...) | o mesmo: `coletar(...) -> Coleta` e `TIPOS` |
 | Verificação | `guardiao/checklist/<categoria em minúsculas>.py` (`ssh.py`, `fw.py`, `ker.py`, ...: as chaves de `categorias` de `verificacoes.json`) | uma função `verificar_<id em minúsculas, hífen vira sublinhado>(foto, cfg, base)` por item (`SSH-01` -> `verificar_ssh_01`), `VERIFICACOES = {"SSH-01": verificar_ssh_01, ...}` e `CORRECOES` |
 | Detector | `guardiao/vigia/detectores/<grupo em minúsculas>.py` (`dac.py`, `dpr.py`, ...: as chaves de `grupos` de `detectores.json`) | `detectar_<id>(foto, cfg, agora, ctx)` (`DAC-01` -> `detectar_dac_01`) e `DETECTORES = {"DAC-01": detectar_dac_01, ...}` |

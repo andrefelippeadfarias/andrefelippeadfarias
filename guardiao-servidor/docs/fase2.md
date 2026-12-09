@@ -35,7 +35,7 @@ from guardiao.coletores.comum import Coleta, motivo
 
 TIPOS = ("tipo_a", "tipo_b")          # todos os tipos de catalogo/fatos.json cujo "coletor" é este módulo
 
-def coletar(leitor, cfg, agora, tipos=None, memoria=None) -> Coleta:
+def coletar(leitor, cfg, agora, tipos=None, memoria=None, rede=None) -> Coleta:
     c = Coleta(TIPOS, tipos, agora)
     if c.quer("tipo_a"):
         s = leitor.rodar("nome_de_LEITURAS")
@@ -47,6 +47,10 @@ def coletar(leitor, cfg, agora, tipos=None, memoria=None) -> Coleta:
 ```
 
 - `tipos`: subconjunto pedido (None = todos). Não rode comando de tipo não pedido (`c.quer`).
+- `rede`: a `Rede` do ambiente (`amb.rede`), só para os módulos sem comando que falam com a
+  rede (`ollama`, `reputacao`, `batimento`). Os outros ignoram. `rede=None` nesses módulos vira
+  `c.erro(tipo, "rede indisponível")`. `RedeErro` vira erro do tipo, com `e.tipo` no motivo.
+- Log grande se lê aos pedaços: `leitor.ler(caminho, max_bytes, inicio=deslocamento)`.
 - Nenhuma exceção sai de `coletar` por causa do servidor (comando falhou, arquivo sumiu,
   saída estranha): tudo vira `c.erro(tipo, motivo curto)` ou fato descartado. Envolva cada
   tipo em seu próprio `try/except (OSError, ValueError, KeyError, IndexError)`.

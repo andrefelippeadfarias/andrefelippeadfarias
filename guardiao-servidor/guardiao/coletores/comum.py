@@ -1,6 +1,6 @@
 """Peças comuns de coletores e adaptadores: o acumulador `Coleta` e a leitura padrão de `Saida`.
 
-Todo `coletar(leitor, cfg, agora, tipos=None, memoria=None)` devolve uma `Coleta`.
+Todo `coletar(leitor, cfg, agora, tipos=None, memoria=None, rede=None)` devolve uma `Coleta`.
 Erro de um tipo nunca derruba os outros tipos nem os outros coletores.
 """
 from __future__ import annotations

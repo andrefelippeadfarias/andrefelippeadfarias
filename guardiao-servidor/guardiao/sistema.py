@@ -1047,11 +1047,17 @@ class Leitor:
             finally:
                 os.close(fd)
 
-    def ler(self, caminho: str, max_bytes: int, seguir_link: bool = False) -> bytes:
-        """Até `max_bytes` do começo de um arquivo regular."""
+    def ler(self, caminho: str, max_bytes: int, seguir_link: bool = False, inicio: int = 0) -> bytes:
+        """Até `max_bytes` de um arquivo regular, a partir do byte `inicio` (0 = começo).
+
+        `inicio` serve à leitura incremental de log: quem chama guarda inode e deslocamento.
+        Além do fim do arquivo devolve vazio.
+        """
         with self._abrir(caminho, seguir_link) as fd:
             if not stat.S_ISREG(os.fstat(fd).st_mode):
                 raise CaminhoRecusado(errno.EINVAL, "não é arquivo regular")
+            if int(inicio) > 0:
+                os.lseek(fd, int(inicio), os.SEEK_SET)
             partes, falta = [], max(0, int(max_bytes))
             while falta > 0:
                 bloco = os.read(fd, min(falta, 1024 * 1024))

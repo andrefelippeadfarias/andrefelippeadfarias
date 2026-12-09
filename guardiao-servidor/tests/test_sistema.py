@@ -461,6 +461,13 @@ class TestLeitorArquivos(BaseSimulada):
         self.sim.arquivo("/var/log/bruto", b"ol\xe1\xff")
         self.assertEqual(self.leitor.ler_texto("/var/log/bruto", 100), "ol��")
 
+    def test_ler_a_partir_de_um_deslocamento(self):
+        self.assertEqual(self.leitor.ler("/etc/passwd", 4, inicio=5), b"x:0:")
+        self.assertEqual(self.leitor.ler("/etc/passwd", 100, inicio=27), b"\n")
+        self.assertEqual(self.leitor.ler("/etc/passwd", 100, inicio=28), b"")
+        self.assertEqual(self.leitor.ler("/etc/passwd", 100, inicio=10 ** 9), b"")
+        self.assertEqual(self.leitor.ler("/etc/passwd", 4, inicio=-3), b"root")
+
     def test_ler_so_arquivo_regular(self):
         with self.assertRaises(FileNotFoundError):
             self.leitor.ler("/etc/nao-existe", 10)

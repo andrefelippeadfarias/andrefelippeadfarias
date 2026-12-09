@@ -23,7 +23,7 @@ preparar instalacao
 
 # GT_INSTALADOR e GT_ESPERA só existem para testar este script fora de um servidor.
 INSTALADOR="${GT_INSTALADOR:-$PACOTE/instalacao/instalar.sh}"
-ESPERA="${GT_ESPERA:-15}"
+ESPERA="${GT_ESPERA:-90}"
 
 if [ ! -f "$INSTALADOR" ]; then
     echo "ERRO: não achei o instalador em $INSTALADOR" >&2
@@ -42,8 +42,19 @@ bash "$INSTALADOR" --sem-kit < /dev/null 2>&1 | tee "$DESTINO/instalador.txt"
 codigo_instalador="${PIPESTATUS[0]}"
 echo "$codigo_instalador" > "$DESTINO/instalador-codigo.txt"
 
-echo "Esperando $ESPERA segundos para o serviço subir..."
-sleep "$ESPERA"
+# Espera o serviço dizer "active" (ou "failed"), olhando a cada 5 segundos, por no mínimo 15
+# e no máximo $ESPERA segundos. Só olha: não liga nem reinicia nada.
+echo "Esperando o serviço subir (até $ESPERA segundos)..."
+passados=0
+while [ "$passados" -lt "$ESPERA" ]; do
+    sleep 5
+    passados=$((passados + 5))
+    if [ "$passados" -ge 15 ] && tem systemctl; then
+        case "$(systemctl is-active guardiao.service 2>/dev/null)" in
+            active|failed) break ;;
+        esac
+    fi
+done
 titulo "Firewall depois"
 foto_firewall "$DESTINO/depois"
 
@@ -64,6 +75,7 @@ fi
 
 if tem systemctl; then
     estado="$(systemctl is-active guardiao.service 2>/dev/null)"
+    [ -n "$estado" ] || estado="desconhecido"
 else
     estado="desconhecido"
 fi

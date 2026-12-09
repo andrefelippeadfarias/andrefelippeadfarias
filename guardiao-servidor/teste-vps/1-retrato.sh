@@ -89,8 +89,9 @@ retrato_ollama() {
     else
         echo "comando ollama ausente"
     fi
-    echo "--- d) variáveis OLLAMA_* da unidade ---"
-    systemctl show ollama.service -p Environment --value 2>&1 | tr ' ' '\n' | grep '^OLLAMA_'
+    echo "--- d) variáveis OLLAMA_* da unidade (valor só das que não guardam segredo) ---"
+    systemctl show ollama.service -p Environment --value 2>&1 | tr ' ' '\n' | grep '^OLLAMA_' \
+        | sed -E '/^OLLAMA_(HOST|ORIGINS|NUM_PARALLEL|MAX_LOADED_MODELS|MAX_QUEUE|KEEP_ALIVE|MODELS|NO_CLOUD|CONTEXT_LENGTH|DEBUG|FLASH_ATTENTION|KV_CACHE_TYPE|SCHED_SPREAD|LOAD_TIMEOUT|NOPRUNE|NOHISTORY)=/!s/=.*/=(valor omitido)/'
     echo "--- e) quem escuta na porta 11434 ---"
     ss -H -l -n -t -p 'sport = :11434' 2>&1
     echo "--- f) conexões abertas com a porta 11434 ---"
@@ -259,7 +260,7 @@ resumo() {
     local fora=0 lista cita pode
     if tem ss; then
         fora="$(timeout 20 ss -H -n -t state established '( sport = :11434 )' 2>/dev/null \
-            | awk '{ r = $NF } r !~ /^127\./ && r !~ /^\[::1\]/ { n++ } END { print n + 0 }')"
+            | awk '{ r = $NF } r !~ /^127\./ && r !~ /^\[::1\]/ && r !~ /^\[::ffff:127\./ { n++ } END { print n + 0 }')"
     fi
     lista="$(timeout 120 bash -c conteineres 2>/dev/null)"
     cita="$(printf '%s\n' "$lista" | sed -n 's/^CITA: \([^ ]*\).*/\1/p' | paste -sd, - | sed 's/,/, /g')"

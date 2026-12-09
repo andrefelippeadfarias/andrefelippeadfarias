@@ -76,7 +76,7 @@ achados="$(grep -c . "$LISTA")"
 if [ "$achados" -gt 0 ]; then
     echo "POSSÍVEL SEGREDO em $achados lugar(es):"
     cat "$LISTA"
-    echo "Abra cada arquivo, apague o trecho e rode de novo. Se for alarme falso, rode de novo com --mesmo-assim e diga isso no relatório."
+    echo "Abra cada arquivo, apague o trecho e rode de novo com --sem-conferir. Se for alarme falso, rode de novo com --sem-conferir --mesmo-assim e diga isso no relatório."
     if [ "$mesmo_assim" -eq 0 ]; then
         exit 4
     fi

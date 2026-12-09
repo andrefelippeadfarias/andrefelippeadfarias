@@ -36,10 +36,19 @@ modo="$(modo_do_guardiao)"
 
 if [ "$forcar" -eq 0 ] && tem ss; then
     ss -H -n -t state established '( sport = :11434 )' 2>/dev/null \
-        | awk '{ r = $NF; if (r !~ /^127\./ && r !~ /^\[::1\]/) print }' > "$DESTINO/clientes-ollama.txt"
+        | awk '{ r = $NF; if (r !~ /^127\./ && r !~ /^\[::1\]/ && r !~ /^\[::ffff:127\./) print }' > "$DESTINO/clientes-ollama.txt"
     clientes="$(grep -c . "$DESTINO/clientes-ollama.txt")"
     if [ "$clientes" -gt 0 ]; then
         recusar "há $clientes conexão(ões) de fora usando o Ollama (porta 11434); o ensaio cortaria esse uso. Fale com o dono. Para rodar mesmo assim: --forcar"
+    fi
+    # Programa do próprio servidor, de outra conta, ligado ao Ollama agora: depois do ensaio só o
+    # root e a conta do Ollama falam com a porta 11434. O ss mostra "uid:N" quando o dono não é o root.
+    uid_ollama="$(id -u ollama 2>/dev/null || echo nenhum)"
+    ss -H -n -t -e state established '( dport = :11434 )' 2>/dev/null \
+        | grep -E 'uid:[0-9]+' | grep -v -E "uid:${uid_ollama}( |\$)" > "$DESTINO/clientes-locais-ollama.txt"
+    locais="$(grep -c . "$DESTINO/clientes-locais-ollama.txt")"
+    if [ "$locais" -gt 0 ]; then
+        recusar "há $locais conexão(ões) de programa de outra conta deste servidor usando o Ollama (porta 11434); o ensaio cortaria esse uso. Fale com o dono. Para rodar mesmo assim: --forcar"
     fi
 fi
 

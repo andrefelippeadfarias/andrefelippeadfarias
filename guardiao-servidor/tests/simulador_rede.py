@@ -25,6 +25,7 @@ from typing import Callable, Mapping, Optional
 from unittest import mock
 
 from guardiao import rede
+from tests.simulador_sistema import ToqueReal
 
 FALHAS = {"tempo": TimeoutError, "conexao": ConnectionRefusedError}
 
@@ -83,9 +84,9 @@ def _em_bytes(corpo) -> bytes:
 
 
 def barrar_real(caso) -> None:
-    """Faz o teste falhar se abrir conexão de verdade. Chamar no `setUp`."""
+    """Faz o teste falhar (`ToqueReal`) se abrir conexão de verdade. Chamar no `setUp`."""
     def proibido(*args, **kwargs):
-        raise AssertionError("o teste tocou a rede de verdade")
+        raise ToqueReal("o teste tocou a rede de verdade")
 
     for alvo, nome in ((urllib.request.OpenerDirector, "open"), (socket, "create_connection")):
         remendo = mock.patch.object(alvo, nome, side_effect=proibido)

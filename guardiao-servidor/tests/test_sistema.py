@@ -31,7 +31,7 @@ from guardiao.sistema import (EFEITOS, LEITURAS, CaminhoRecusado, Comando, Coman
                               IdentidadeDivergente, Leitor, Parametro, ParametroInvalido, Primitivo, Saida, Sistema,
                               inicio_do_stat, montar_argv, notificar_systemd, permitidos_por_modo, preparar_entrada,
                               validar_parametros)
-from tests.simulador_sistema import BOOT_ID, SistemaSimulado, barrar_real
+from tests.simulador_sistema import BOOT_ID, SistemaSimulado, ToqueReal, barrar_real
 
 PACOTE = Path(sistema.__file__).parent
 AMOSTRAS = Path(__file__).parent / "amostras" / "reais"
@@ -1006,12 +1006,15 @@ class TestSimulador(BaseSimulada):
         self.assertTrue(os.path.isdir(self.sim.raiz))
 
     def test_barreira_contra_o_sistema_real(self):
-        with self.assertRaises(AssertionError):
+        with self.assertRaises(ToqueReal):
             subprocess.Popen(["/bin/true"])
-        with self.assertRaises(AssertionError):
+        with self.assertRaises(ToqueReal):
             os.kill(os.getpid(), 0)
-        with self.assertRaises(AssertionError):
+        with self.assertRaises(ToqueReal):
             Sistema().executar(Comando("verdadeiro", ("/bin/true",)), {})
+        with self.assertRaises(ToqueReal):
+            Sistema().sinalizar(os.getpid() + 7, 1, signal.SIGCONT, BOOT_ID)
+        self.assertFalse(issubclass(ToqueReal, Exception))  # nenhum `except Exception` engole a barreira
 
 
 # ---------------------------------------------------------------------------

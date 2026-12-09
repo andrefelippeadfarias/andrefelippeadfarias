@@ -73,10 +73,14 @@ class _Resposta:
     funcao: Optional[Callable]
 
 
+class ToqueReal(BaseException):
+    """O teste tocou o mundo de verdade. Não é `Exception` para nenhum `except Exception` o engolir."""
+
+
 def barrar_real(caso) -> None:
-    """Faz o teste falhar se criar processo ou mandar sinal de verdade. Chamar no `setUp`."""
+    """Faz o teste falhar (`ToqueReal`) se criar processo ou mandar sinal de verdade. Chamar no `setUp`."""
     def proibido(*args, **kwargs):
-        raise AssertionError("o teste tocou processo ou sinal de verdade")
+        raise ToqueReal("o teste tocou processo ou sinal de verdade")
 
     for alvo, nome in ((subprocess, "Popen"), (os, "posix_spawn"), (os, "kill"), (os, "killpg"),
                        (os, "pidfd_open"), (signal, "pidfd_send_signal")):

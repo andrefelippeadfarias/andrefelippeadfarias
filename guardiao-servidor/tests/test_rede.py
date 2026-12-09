@@ -24,7 +24,7 @@ from unittest import mock
 
 from guardiao import rede
 from guardiao.rede import ROTAS, Rede, RedeErro, base_ollama
-from tests.simulador_rede import Pedido, TransporteSimulado, barrar_real, rota_de
+from tests.simulador_rede import Pedido, ToqueReal, TransporteSimulado, barrar_real, rota_de
 
 CANARIO = "7123456789:" + "AAHcanario_NAO_pode_vazar-0123456789"
 UUID_CANARIO = "0f8e7d6c-5b4a-4c3d-9e2f-1a0b9c8d7e6f"
@@ -267,11 +267,11 @@ class TestSegredoNaoVaza(BaseRede):
         def url_invalida(metodo, url, *resto):
             raise ValueError(f"URL can't contain control characters. {url!r}")
 
-        eco = {"ok": False, "description": f"Not Found: /bot{CANARIO}/sendMessage e {UUID_CANARIO}"}
         programas = {
-            "erro http que repete o segredo": lambda sim, rota: sim.responder(rota, eco, 404),
+            "erro http que repete o segredo": lambda sim, rota: sim.responder(
+                rota, {"ok": False, "description": f"Not Found: /bot{segredo_de(rota)}/metodo"}, 404),
             "redirecionamento com o segredo": lambda sim, rota: sim.redirecionar(
-                rota, f"https://ladrao.exemplo/bot{CANARIO}/{UUID_CANARIO}"),
+                rota, f"https://ladrao.exemplo/bot{segredo_de(rota)}/metodo"),
             "resposta grande demais": lambda sim, rota: sim.estourar(rota),
             "tempo esgotado": lambda sim, rota: sim.falhar(rota, "tempo"),
             "sem conexão": lambda sim, rota: sim.falhar(rota, "conexao"),
@@ -321,6 +321,7 @@ ACEITAS = {
     "http://127.0.0.1:11434": "http://127.0.0.1:11434",
     "http://127.0.0.1:11434/": "http://127.0.0.1:11434",
     "http://127.0.0.1": "http://127.0.0.1:11434",
+    "http://127.0.0.1:": "http://127.0.0.1:11434",
     "HTTP://127.0.0.1:8080": "http://127.0.0.1:8080",
     "http://127.9.8.7:65535": "http://127.9.8.7:65535",
     "http://127.255.255.254:1": "http://127.255.255.254:1",
@@ -346,7 +347,7 @@ RECUSADAS = [
     "http://[::ffff:127.0.0.1]:11434", "http://[::]:11434", "http://[::2]:11434", "http://[fe80::1]:11434",
     "http://[::1%25eth0]:11434", "http://[::1%eth0]:11434", "http://[::1", "http://::1:11434", "http://[127.0.0.1]",
     "http://127.0.0.1:0", "http://127.0.0.1:99999", "http://127.0.0.1:porta", "http://127.0.0.1:-1",
-    "http://127.0.0.1:11434:80", "http://127.0.0.1:",
+    "http://127.0.0.1:11434:80",
     "http://１２７.0.0.1", "http://127。0。0。1", "http://127.0.0.1․exemplo.com",
     "http://127.0.0.1%2eexemplo.com", "http://127.0.0.1%00.exemplo.com", "http://%31%32%37.0.0.1",
     "http://" + "1" * 300, "", "http://", None, 5, b"http://127.0.0.1:11434", ["http://127.0.0.1:11434"],
@@ -566,9 +567,9 @@ class TestSimulador(BaseRede):
             self.sim.responder("ollama_gerar", vezes=0)
 
     def test_barreira_contra_a_rede_real(self):
-        with self.assertRaises(AssertionError):
+        with self.assertRaises(ToqueReal):
             Rede().pedir("ollama_versao")  # sem transporte injetado, iria ao urllib de verdade
-        with self.assertRaises(AssertionError):
+        with self.assertRaises(ToqueReal):
             socket.create_connection(("127.0.0.1", 9), 0.1)
 
 

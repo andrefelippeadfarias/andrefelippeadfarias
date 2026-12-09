@@ -75,11 +75,18 @@ def _gravar_atomico(destino: Path, dados: bytes) -> None:
     temporario = destino.with_name("." + destino.name + ".tmp")
     fd = os.open(temporario, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | _O_SEGURO, 0o600)
     try:
-        _escrever(fd, dados)
-        os.fsync(fd)
-    finally:
-        os.close(fd)
-    os.replace(temporario, destino)
+        try:
+            _escrever(fd, dados)
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+        os.replace(temporario, destino)
+    except BaseException:
+        try:
+            os.unlink(temporario)  # não deixa resto de gravação que falhou
+        except OSError:
+            pass
+        raise
     _sincronizar_pasta(destino.parent)
 
 

@@ -220,14 +220,14 @@ class Rede:
 
     def _url(self, rota: Rota, segredo: Optional[str]):
         """URL completa da rota, ou o `RedeErro` que explica a recusa."""
+        molde = _SEGREDOS.get(rota.servico)
+        if (molde is None) != (segredo is None):
+            return RedeErro("rota", "segredo faltando ou sobrando para esta rota", rota.nome)
         if rota.servico == "ollama":
             try:
                 return base_ollama(self._ollama_url) + rota.caminho
             except RedeErro as e:
                 return e
-        molde = _SEGREDOS.get(rota.servico)
-        if (molde is None) != (segredo is None):
-            return RedeErro("rota", "segredo faltando ou sobrando para esta rota", rota.nome)
         if molde is not None and not (isinstance(segredo, str) and molde.fullmatch(segredo)):
             return RedeErro("rota", "segredo fora do formato esperado", rota.nome)
         return _BASES[rota.servico] + rota.caminho.replace("{segredo}", segredo or "")

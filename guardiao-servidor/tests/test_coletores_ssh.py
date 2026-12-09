@@ -70,11 +70,12 @@ class TestSsh(Base):
         self.assertEqual(c.fatos[0].dados["portas"], [])
 
     def test_vazio_e_malformado(self):
-        self.sim.programar("sshd_efetivo", "\n  \nport\nport abc\nlistenaddress nada:x\n")
+        self.sim.programar("sshd_efetivo", "\n  \nport\nport abc\nlistenaddress nada:x\nbanner\n")
         c = self.coletar(tipos=("sshd_opcao", "ssh_servico"))
         self.assertEqual(c.erros, {})
         op = {f.chave: f.dados for f in c.fatos if f.tipo == "sshd_opcao"}
-        self.assertEqual(op["port"]["valores"], ["", "abc"])
+        self.assertEqual((op["port"]["valor"], op["port"]["valores"]), ("", ["abc"]))
+        self.assertEqual(c.descartados, {})
         serv = next(f.dados for f in c.fatos if f.tipo == "ssh_servico")
         self.assertEqual((serv["portas"], serv["enderecos"]), ([], []))
 

@@ -1,0 +1,4 @@
+Wed 2026-12-09 12:39:00 UTC 18min Wed 2026-12-09 12:09:01 UTC 11min ago phpsessionclean.timer phpsessionclean.service
+Thu 2026-12-10 00:00:00 UTC 11h   Wed 2026-12-09 00:00:01 UTC 12h ago   logrotate.timer       logrotate.service
+-                           -     -                           -         backup.timer          backup.service
+Wed 2026-12-09 13:00:00 UTC 39min -                           -         minerador.timer       minerador.service

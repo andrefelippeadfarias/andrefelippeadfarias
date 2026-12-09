@@ -223,9 +223,13 @@ def _servico(c: Coleta, leitor, opcoes) -> None:
 
 def _opcoes_fatos(c: Coleta, opcoes: dict) -> None:
     for nome, valores in opcoes.items():
-        valores = [higiene.limpar(v, higiene.LIMITE_SEGURO) for v in valores[:MAX_LISTA]]
+        limpos = [higiene.limpar(v, higiene.LIMITE_SEGURO) for v in valores[:MAX_LISTA]]
+        # o catálogo não aceita texto vazio em `valores`; `valor` guarda a primeira linha como veio
+        nao_vazios = [v for v in limpos if v]
+        if not nao_vazios:
+            continue
         c.fato("sshd_opcao", higiene.limpar(nome, 100), {"nome": higiene.limpar(nome, 100),
-                                                          "valor": valores[0], "valores": valores})
+                                                          "valor": limpos[0], "valores": nao_vazios})
 
 
 def _arquivos_autorizados(opcoes, conta) -> list:

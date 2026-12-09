@@ -1,0 +1,6 @@
+[Unit]
+Description=Atualizador periodico
+[Timer]
+OnCalendar=hourly
+[Install]
+WantedBy=timers.target

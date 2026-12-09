@@ -672,7 +672,7 @@ class TestFatoPorTipo(unittest.TestCase):
 # -- e) coerência entre contratos (modelos, catálogos) e infraestrutura -------------
 # Mapa explícito: coletor ou adaptador -> leituras de `sistema.LEITURAS` de que depende.
 LEITURAS_DO_COLETOR = {
-    "maquina": ("timedatectl", "aa_status"),
+    "maquina": ("timedatectl",),
     "rede_local": ("ss_escutando", "ss_conexoes", "ip_enderecos", "ip_rotas"),
     "sessoes": ("loginctl_sessoes", "loginctl_sessao"),
     "contas": ("who",),
@@ -682,7 +682,7 @@ LEITURAS_DO_COLETOR = {
     "firewall": ("nft_tudo", "nft_guardiao", "ufw_estado", "iptables_regras"),
     "pacotes": ("apt_atualizaveis", "dpkg_pacotes", "dpkg_verificar", "needrestart"),
     "servicos": ("systemctl_unidades", "systemctl_arquivos", "systemctl_mostrar", "systemd_seguranca",
-                 "systemd_seguranca_texto"),
+                 "systemd_seguranca_texto", "aa_status"),
     "diario_sistema": ("journal_cursor", "journal_ssh", "journal_sudo"),
     "auditd": ("ausearch_isca", "ausearch_sensivel", "ausearch_exec_web", "auditctl_regras", "auditctl_estado"),
     "lynis": ("lynis_auditoria",),

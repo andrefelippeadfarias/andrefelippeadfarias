@@ -1,0 +1,18 @@
+Id=nginx.service
+Names=nginx.service
+Description=A high performance web server and a reverse proxy server
+LoadState=loaded
+ActiveState=active
+SubState=running
+UnitFileState=enabled
+FragmentPath=/usr/lib/systemd/system/nginx.service
+DropInPaths=
+Type=forking
+ExecStart={ path=/usr/sbin/nginx ; argv[]=/usr/sbin/nginx -g daemon on; master_process on; ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+User=
+Group=
+MainPID=812
+Restart=no
+NRestarts=0
+ActiveEnterTimestamp=Wed 2026-12-09 08:00:01 UTC
+TriggeredBy=

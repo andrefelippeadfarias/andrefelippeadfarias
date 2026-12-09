@@ -1,0 +1,1 @@
+[{"file":"wp-includes\/version.php","message":"File doesn't verify against checksum"},{"file":"wp-content\/x.php","message":"File should not exist"},{"file":"..\/..\/etc\/passwd","message":"File should not exist"},{"file":"wp-login.php","message":"File doesn't exist"},{"file":"nome com espaco.php","message":"File should not exist"}]

@@ -1,0 +1,7 @@
+Id=app.service
+LoadState=loaded
+ActiveState=failed
+SubState=failed
+UnitFileState=
+User=www-data
+MainPID=0

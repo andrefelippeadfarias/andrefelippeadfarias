@@ -1,0 +1,8 @@
+type=SYSCALL msg=audit(1796779074.320:558): arch=c000003e syscall=257 success=yes exit=3 a0=ffffff9c a1=55 a2=441 a3=1b6 items=2 ppid=22439 pid=22460 auid=1000 uid=0 gid=0 euid=0 comm="bash" exe="/usr/bin/bash" key="guardiao_sensivel"ARCH=x86_64 SYSCALL=openat AUID="admin" UID="root" GID="root"
+type=CWD msg=audit(1796779074.320:558): cwd="/root"
+type=PATH msg=audit(1796779074.320:558): item=0 name="/etc/" inode=2 dev=fe:00 mode=040755 ouid=0 ogid=0 nametype=PARENT
+type=PATH msg=audit(1796779074.320:558): item=1 name="passwd" inode=639015 dev=fe:00 mode=0100644 ouid=0 ogid=0 nametype=NORMAL
+type=PROCTITLE msg=audit(1796779074.320:558): proctitle="bash"
+type=SYSCALL msg=audit(1796779075.001:560): arch=c000003e syscall=90 success=no exit=-13 items=1 ppid=1 pid=22470 auid=4294967295 uid=33 gid=33 euid=33 comm=6D6575207363726970 exe="/usr/bin/chmod" key="guardiao_sensivel"
+type=CWD msg=audit(1796779075.001:560): cwd="/var/www"
+type=PATH msg=audit(1796779075.001:560): item=0 name=2F6574632F7373682F6D6575206172717569766F inode=1 dev=fe:00 nametype=NORMAL

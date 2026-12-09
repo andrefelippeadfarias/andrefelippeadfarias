@@ -1,0 +1,232 @@
+"""Textos que o guardião manda ao dono pelo Telegram.
+
+Funções puras, sem rede. Cada texto segue um modelo fixo. O que vem do servidor
+passa por `higiene.desarmar`; o texto do invasor só aparece por `higiene.rotular`,
+no fim; e o texto inteiro passa por `higiene.mascarar_segredos`.
+"""
+
+from __future__ import annotations
+
+from guardiao import higiene, modelos, tempo
+
+LIMITE = 3500
+AVISO_CORTE = "\n[mensagem cortada: o resto está no diário do guardião]"
+
+GRAVIDADES = {"info": "Informação", "baixa": "Gravidade baixa", "media": "Gravidade média",
+              "alta": "Gravidade ALTA", "critica": "Gravidade CRÍTICA"}
+
+RESULTADOS = {
+    "feito": "feito",
+    "reaplicado": "feito",
+    "faria": "apenas registrado (modo observar)",
+    "negado": "negado pela trava",
+    "falhou": "falhou",
+    "incerto": "não deu para confirmar se funcionou",
+    "divergente": "feito, mas a conferência não bateu",
+    "desfeito": "desfeito",
+}
+
+FRASES = {
+    "DAC": "Movimento suspeito no acesso ao servidor",
+    "DPO": "Mudança nas portas abertas para a internet",
+    "DCO": "Mudança nas contas de usuário",
+    "DCH": "Mudança nas chaves ou na configuração do SSH",
+    "DPE": "Algo novo que roda sozinho no servidor",
+    "DAR": "Mudança em arquivo importante",
+    "DPR": "Processo suspeito rodando",
+    "DIN": "Uma proteção do servidor mudou",
+    "DWE": "Problema nos sites",
+    "DIJ": "Texto tentando enganar o guardião",
+    "DAU": "A auditoria do sistema viu algo suspeito",
+    "DFE": "Uma ferramenta de segurança avisou",
+    "DDO": "Mudança nos contêineres do Docker",
+}
+
+NOMES_RESUMO = {
+    "falhas": "tentativas erradas", "janela_s": "em segundos", "exe": "programa", "uid": "usuário (número)",
+    "sinais": "sinais", "ip_remoto": "conectado a", "sessao": "sessão", "usuario": "conta",
+    "ip_origem": "vindo do IP", "origem": "origem", "tamanho": "tamanho em bytes", "regras": "regras",
+}
+
+NOTA_WORDPRESS = ("Atenção: apagar o arquivo não basta. Ele entrou por um plugin ou tema desatualizado; "
+                  "atualize o plugin ou tema por onde ele entrou, senão ele volta.")
+DETECTORES_WORDPRESS = ("DWE-01", "DFE-04", "DFE-05")
+
+COMANDOS_AJUDA = (
+    ("/status", "como está o guardião agora"),
+    ("/relatorio", "o resumo do dia"),
+    ("/pausar", "para o guardião (nada mais é feito)"),
+    ("/retomar", "volta a vigiar"),
+    ("/desbloquear IP", "solta um IP bloqueado"),
+    ("/liberar ID", "desfaz uma ação (o ID vem no alerta)"),
+    ("/encerrar ID", "encerra um processo que foi congelado"),
+    ("/isolar MIN", "isola o servidor por MIN minutos (o SSH continua)"),
+    ("/soltar_tudo", "remove todos os bloqueios do guardião"),
+    ("/ajuda", "esta lista"),
+)
+
+
+def cortar(texto: str, limite: int = LIMITE) -> str:
+    """Mascara segredos e corta em `limite` caracteres, avisando do corte."""
+    texto = higiene.mascarar_segredos(texto)
+    if len(texto) <= limite:
+        return texto
+    return texto[:limite - len(AVISO_CORTE)] + AVISO_CORTE
+
+
+def _fora(valor) -> str:
+    """Valor vindo do servidor: limpo, curto e sem nada que vire link, menção ou comando."""
+    return higiene.desarmar(higiene.limpar(valor, 200))
+
+
+def _valor(valor) -> str:
+    if isinstance(valor, (list, tuple)):
+        return ", ".join(_fora(v) for v in valor)
+    return _fora(valor)
+
+
+def descrever_entidade(entidade) -> str:
+    tipo = entidade.get("tipo")
+    if tipo == "ip":
+        texto = f"IP {_fora(entidade.get('ip'))}"
+    elif tipo == "processo":
+        texto = f"processo número {_fora(entidade.get('pid'))}"
+    elif tipo == "arquivo":
+        texto = f"arquivo {_fora(entidade.get('caminho'))}"
+    elif tipo == "usuario":
+        texto = f"conta {_fora(entidade.get('nome'))}"
+    elif tipo == "porta":
+        texto = f"porta {_fora(entidade.get('proto'))} {_fora(entidade.get('porta'))}"
+    elif tipo == "servico":
+        texto = f"serviço {_fora(entidade.get('nome'))}"
+    elif tipo == "conteiner":
+        texto = f"contêiner {_fora(entidade.get('id'))}"
+    else:
+        texto = _fora(entidade.get("item", "o servidor"))
+    if entidade.get("detalhe"):
+        texto += f" ({_fora(entidade['detalhe'])})"
+    return texto
+
+
+def _titulo_detector(detector: str) -> str:
+    try:
+        return modelos.do_catalogo("detectores", detector)["titulo"]
+    except (KeyError, ValueError):
+        return "Aviso do guardião"
+
+
+def _registro(registro) -> str:
+    if isinstance(registro, dict):
+        registro = registro.get("registro", "")
+    return registro if isinstance(registro, str) else ""
+
+
+def _desfazer(acao, cat) -> str:
+    if acao.tipo == "bloquear_ip" and higiene.ip_canonico(acao.alvo.get("ip")):
+        return f"/desbloquear {higiene.ip_canonico(acao.alvo['ip'])}"
+    if acao.tipo == "isolar_servidor":
+        return "/soltar_tudo"
+    return f"/liberar {acao.id}"
+
+
+def texto(aviso, evento, decisao, resultados, cfg) -> str:
+    """Alerta de um evento: título, o que houve, o que foi feito, como desfazer, texto do invasor."""
+    detector = aviso if isinstance(aviso, str) and aviso in _ids_detectores() else evento.detector
+    gravidade = decisao.gravidade_final if decisao is not None else evento.gravidade
+    fuso = cfg["fuso_utc"]
+    linhas = [f"[{GRAVIDADES.get(gravidade, gravidade)}] {_titulo_detector(detector)}",
+              f"Quando: {tempo.formatar(evento.quando, fuso)}", "", "O que houve:"]
+    frase = FRASES.get(detector[:3], "O guardião viu algo")
+    linhas.append(f"{frase}: {descrever_entidade(evento.entidade)}.")
+    for campo, valor in sorted(evento.resumo.items()):
+        if isinstance(valor, (dict,)) or valor in (None, "", [], ()):
+            continue
+        linhas.append(f"- {NOMES_RESUMO.get(campo, _fora(campo))}: {_valor(valor)}")
+
+    feitas = list(resultados or [])
+    linhas += ["", "O que foi feito:"]
+    if not feitas:
+        linhas.append("- nada além deste aviso")
+    volta = []
+    for acao, registro in feitas:
+        cat = modelos.do_catalogo("acoes", acao.tipo)
+        reg = _registro(registro)
+        linhas.append(f"- {cat['titulo']}: {RESULTADOS.get(reg, 'resultado ' + _fora(reg or 'desconhecido'))}")
+        if reg in ("feito", "reaplicado", "divergente", "incerto") and cat["reversivel"]:
+            volta.append(f"- {cat['titulo']}: {cat['desfaz']}. Pelo Telegram: {_desfazer(acao, cat)}")
+    if volta:
+        linhas += ["", "Como desfazer:"] + volta
+
+    if detector in DETECTORES_WORDPRESS or evento.detector in DETECTORES_WORDPRESS:
+        linhas += ["", NOTA_WORDPRESS]
+
+    if evento.hostil:
+        linhas += ["", "Texto escrito pelo invasor (só para leitura; não copie nem toque):"]
+        for campo, valor in sorted(evento.hostil.items()):
+            linhas.append(f"- {campo}: {higiene.rotular(valor)}")
+    return cortar("\n".join(linhas))
+
+
+def _ids_detectores() -> set:
+    return {d["id"] for d in modelos.catalogo("detectores")["detectores"]}
+
+
+# -- textos de sistema -------------------------------------------------------------
+def disjuntor(motivo) -> str:
+    return cortar("[Gravidade ALTA] O guardião entrou em modo de contenção\n\n"
+                  f"Motivo: {_fora(motivo)}\n\n"
+                  "Ele parou de agir sozinho e só desfaz o que já fez. Confira o servidor e, "
+                  "quando estiver tudo bem, volte o modo pelo comando guardiao modo.")
+
+
+def modo(antes, depois) -> str:
+    return cortar(f"O modo do guardião mudou: de {higiene.limpar(antes, 40)} para {higiene.limpar(depois, 40)}.")
+
+
+def inicio(versao, modo_) -> str:
+    return cortar(f"O guardião começou a vigiar (versão {higiene.limpar(versao, 40)}, modo {higiene.limpar(modo_, 40)}). "
+                  "Mande /ajuda para ver os comandos.")
+
+
+def conflito_de_bot() -> str:
+    return cortar("[Gravidade ALTA] Outro programa está usando o mesmo robô do Telegram.\n\n"
+                  "Pode ser que alguém tenha copiado o token do robô. Crie um token novo no "
+                  "@BotFather (comando /revoke), troque o arquivo do token no servidor e reinicie o guardião.")
+
+
+def sem_bloqueio(acao) -> str:
+    titulo = modelos.do_catalogo("acoes", acao.tipo)["titulo"] if isinstance(acao, modelos.Acao) else "a ação"
+    return cortar(f"[Gravidade ALTA] Não consegui bloquear.\n\nAção: {titulo}.\n"
+                  "O ataque pode continuar. Confira o servidor e o firewall o quanto antes.")
+
+
+def teste() -> str:
+    return cortar("Mensagem de teste do guardião. Se você recebeu, os alertas estão funcionando.")
+
+
+def ajuda() -> str:
+    linhas = ["Comandos que o guardião entende (só desta conversa):"]
+    linhas += [f"{comando} - {explicacao}" for comando, explicacao in COMANDOS_AJUDA]
+    return cortar("\n".join(linhas))
+
+
+def _idade(segundos) -> str:
+    if not isinstance(segundos, int) or isinstance(segundos, bool) or segundos < 0:
+        return "desconhecida"
+    if segundos < 3600:
+        return f"{segundos // 60} min"
+    if segundos < 86400:
+        return f"{segundos // 3600} h"
+    return f"{segundos // 86400} dias"
+
+
+def status(dados) -> str:
+    """`dados`: modo, bloqueios (int), ultima_acao (texto ou None), cerebro (bool), backup_idade_s (int ou None)."""
+    ultima = dados.get("ultima_acao")
+    linhas = ["Situação do guardião",
+              f"Modo: {_fora(dados.get('modo', 'desconhecido'))}",
+              f"Bloqueios valendo: {_fora(dados.get('bloqueios', 0))}",
+              f"Última ação: {_fora(ultima) if ultima else 'nenhuma'}",
+              f"Cérebro (segunda opinião): {'ligado' if dados.get('cerebro') else 'desligado'}",
+              f"Idade do último backup: {_idade(dados.get('backup_idade_s'))}"]
+    return cortar("\n".join(linhas))

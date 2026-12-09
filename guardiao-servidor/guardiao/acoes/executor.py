@@ -1,0 +1,192 @@
+"""O executor: aplica uma ação já aprovada pela política, desfaz pelo id, concilia e reaplica.
+
+Não decide nada: quem decide é a política. Aqui só se chama a função certa do `ACOES` juntado,
+se conta falha seguida (duas seguidas de ações que alteram o servidor abrem o disjuntor) e se
+lê do diário o que está valendo.
+"""
+from __future__ import annotations
+
+from datetime import timedelta
+
+from guardiao import modelos, principal, tempo
+from guardiao.acoes import arquivos, evidencias, firewall, processos
+from guardiao.acoes import vigentes as vig
+from guardiao.estado import ErroDiario
+
+LIDOS_DO_DIARIO = 5000
+FALHAS_PARA_DISJUNTOR = 2
+HORA_S = 3600
+
+
+def registrar_alerta(amb, acao) -> str:
+    """Só registra: quem monta e manda a mensagem é o laço principal."""
+    amb.diario.registrar("intencao", acao=acao.para_dict())
+    resultado = "faria" if principal.modo_efetivo(amb) == "parado" else "feito"
+    amb.diario.registrar(resultado, acao=acao.para_dict())
+    return resultado
+
+
+def juntar() -> dict:
+    """O dicionário único tipo -> (executar, desfazer | None), de uma lista fechada de módulos."""
+    juntas: dict = {}
+    for modulo in (firewall, processos, arquivos, evidencias):
+        juntas.update(modulo.ACOES)
+    juntas["alertar"] = (registrar_alerta, None)
+    return juntas
+
+
+def _altera_servidor(tipo: str) -> bool:
+    try:
+        return bool(modelos.do_catalogo("acoes", tipo).get("altera_servidor", True))
+    except modelos.ContratoInvalido:  # tipo fora do catálogo: na dúvida, conta
+        return True
+
+
+class Executor:
+    """Aplica ações aprovadas pelas funções de `acoes` (padrão: `juntar()`)."""
+
+    def __init__(self, amb, acoes=None):
+        self.amb = amb
+        self.acoes = dict(acoes) if acoes is not None else juntar()
+
+    # -- leitura --------------------------------------------------------------------
+    def _registros(self) -> list:
+        return self.amb.diario.ultimos(LIDOS_DO_DIARIO)
+
+    def _registrar(self, registro: str, acao, motivo: str = "") -> str:
+        self.amb.diario.registrar(registro, acao=acao.para_dict(), motivo=motivo)
+        return registro
+
+    def _disjuntor(self, motivo: str) -> None:
+        """Abre o disjuntor; se nem o diário grava, abre direto no estado (nunca em silêncio)."""
+        try:
+            principal.acionar_disjuntor(self.amb, motivo)
+        except ErroDiario:
+            est, _ = self.amb.estado()
+            est["disjuntor"] = {"aberto": True, "desde": tempo.iso(self.amb.relogio()), "motivo": motivo[:200]}
+            self.amb.armazem.salvar(est)
+
+    def _contar(self, acao, resultado: str) -> None:
+        if not _altera_servidor(acao.tipo) or resultado not in ("feito", "falhou"):
+            return
+        est, _ = self.amb.estado()
+        sec = est.get("executor") if isinstance(est.get("executor"), dict) else {}
+        anterior = sec.get("falhas_seguidas") if isinstance(sec.get("falhas_seguidas"), int) else 0
+        falhas = anterior + 1 if resultado == "falhou" else 0
+        if falhas == anterior:
+            return
+        est["executor"] = dict(sec, falhas_seguidas=falhas)
+        self.amb.armazem.salvar(est)
+        if falhas >= FALHAS_PARA_DISJUNTOR:
+            self._disjuntor(f"{FALHAS_PARA_DISJUNTOR} falhas seguidas ({acao.tipo})")
+
+    def _chamar(self, funcao, acao) -> str:
+        """Chama a função; ErroDiario abre o disjuntor; outra exceção vira 'falhou' com o nome da classe."""
+        try:
+            return funcao(self.amb, acao)
+        except ErroDiario:
+            self._disjuntor("diário não grava")
+            return "falhou"
+        except Exception as e:  # noqa: BLE001 - a mensagem pode ter texto de terceiros: só a classe
+            try:
+                return self._registrar("falhou", acao, type(e).__name__)
+            except ErroDiario:
+                self._disjuntor("diário não grava")
+                return "falhou"
+
+    # -- operações ------------------------------------------------------------------
+    def aplicar(self, acao) -> str:
+        par = self.acoes.get(acao.tipo)
+        if par is None:
+            try:
+                return self._registrar("falhou", acao, "tipo sem executor")
+            except ErroDiario:
+                self._disjuntor("diário não grava")
+                return "falhou"
+        resultado = self._chamar(par[0], acao)
+        self._contar(acao, resultado)
+        return resultado
+
+    def negar(self, acao, parecer) -> None:
+        self._registrar("negado", acao, parecer.regra)
+
+    def desfazer(self, id_acao: str) -> str:
+        item = next((i for i in self.ativas() if i["acao"].get("id") == id_acao), None)
+        if item is None:
+            self.amb.diario.registrar("falhou", motivo="ação não está valendo")
+            return "falhou"
+        acao = modelos.Acao.de_dict(item["acao"])
+        par = self.acoes.get(acao.tipo)
+        if par is None or par[1] is None:
+            return self._registrar("falhou", acao, "não tem volta")
+        return self._chamar(par[1], acao)
+
+    def conciliar(self) -> list:
+        """Grava 'expirado' para o que venceu e ainda consta como feito; nenhum efeito (o kernel já tirou)."""
+        agora = self.amb.relogio()
+        ultimo: dict = {}
+        acoes: dict = {}
+        primeiro: dict = {}
+        for reg in self._registros():
+            acao = reg.get("acao")
+            if reg.get("registro") not in vig.RESULTADOS or not isinstance(acao, dict) \
+                    or not isinstance(acao.get("id"), str) or acao.get("tipo") in vig.NUNCA_VIGENTES:
+                continue
+            ident = acao["id"]
+            ultimo[ident], acoes[ident] = reg["registro"], acao
+            if reg["registro"] in vig.ATIVOS:
+                primeiro.setdefault(ident, tempo.ler(reg.get("ts")))
+        vencidas = []
+        for ident, registro in ultimo.items():
+            if registro not in vig.ATIVOS or primeiro.get(ident) is None:
+                continue
+            try:
+                prazo = vig.prazo_s(acoes[ident])
+            except ValueError:
+                continue
+            if prazo is not None and tempo.restante(primeiro[ident], prazo, agora) <= 0:
+                self.amb.diario.registrar("expirado", acao=acoes[ident], motivo="prazo vencido")
+                vencidas.append(ident)
+        return vencidas
+
+    def reaplicar(self, evento_id: str = "") -> str:
+        """Recria a tabela com o tempo restante e marca cada ação de rede vigente como 'reaplicado'."""
+        acao = modelos.nova_acao("recriar_tabela", {}, {}, evento_id, "regra", tempo.iso(self.amb.relogio()))
+        resultado = self.aplicar(acao)
+        if resultado == "feito":
+            for item in vig.de_rede(self.ativas()):
+                self.amb.diario.registrar("reaplicado", acao=item["acao"], depois={"restam_s": item["restam_s"]})
+        return resultado
+
+    def ativas(self) -> list:
+        return vig.vigentes(self._registros(), self.amb.relogio())
+
+    def _feitos_desde(self, segundos: int):
+        limite = self.amb.relogio() - timedelta(seconds=segundos)
+        for reg in self._registros():
+            ts = tempo.ler(reg.get("ts"))
+            if reg.get("registro") == "feito" and isinstance(reg.get("acao"), dict) and ts is not None \
+                    and ts >= limite:
+                yield reg["acao"]
+
+    def feitas_na_hora(self) -> dict:
+        contagem: dict = {}
+        for acao in self._feitos_desde(HORA_S):
+            contagem[acao.get("tipo")] = contagem.get(acao.get("tipo"), 0) + 1
+        return contagem
+
+    def anteriores(self, tipo: str, alvo, dias: int = 30) -> int:
+        return sum(1 for a in self._feitos_desde(dias * 86400) if a.get("tipo") == tipo and a.get("alvo") == alvo)
+
+    def evidencias(self) -> frozenset:
+        achados = set()
+        for reg in self._registros():
+            acao = reg.get("acao")
+            if reg.get("registro") == "feito" and isinstance(acao, dict) and acao.get("tipo") == "coletar_evidencias" \
+                    and isinstance(acao.get("alvo"), dict):
+                alvo = acao["alvo"]
+                achados.add((alvo.get("pid"), alvo.get("inicio"), alvo.get("boot_id")))
+        return frozenset(achados)
+
+
+__all__ = ["Executor", "juntar", "registrar_alerta"]

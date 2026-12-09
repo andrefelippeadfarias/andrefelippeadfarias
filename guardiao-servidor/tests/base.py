@@ -142,15 +142,18 @@ class Base(unittest.TestCase):
         """Nada alterou a máquina simulada (comando de efeito, sinal, arquivo)."""
         self.assertEqual(self.sim.efeitos_feitos(), [], "houve efeito na máquina")
 
-    def fato(self, tipo: str, chave_: str | None = None, **dados) -> modelos.Fato:
-        """Fato válido pelo catálogo: campos não dados recebem um valor padrão válido."""
-        item = modelos.tipo_de_fato(tipo)
+    def fato(self, tipo_: str, /, chave_: str | None = None, **dados) -> modelos.Fato:
+        """Fato válido pelo catálogo: campos não dados recebem um valor padrão válido.
+
+        O tipo só por posição, para que um campo do fato possa se chamar `tipo`.
+        """
+        item = modelos.tipo_de_fato(tipo_)
         completos = {nome: valor_padrao(espec) for nome, espec in item["campos"].items()}
         desconhecidos = set(dados) - set(completos)
         if desconhecidos:
-            raise KeyError(f"{tipo} não tem os campos {sorted(desconhecidos)}")
+            raise KeyError(f"{tipo_} não tem os campos {sorted(desconhecidos)}")
         completos.update(dados)
-        return modelos.novo_fato(tipo, chave_ or chave_padrao(item), completos, tempo.iso(self.agora))
+        return modelos.novo_fato(tipo_, chave_ or chave_padrao(item), completos, tempo.iso(self.agora))
 
     def fotografia(self, *fatos: modelos.Fato, erros: dict | None = None, vazios=()) -> modelos.Fotografia:
         """Fotografia com os fatos dados (agrupados por tipo), no instante do relógio falso.

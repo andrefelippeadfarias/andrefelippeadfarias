@@ -1,0 +1,5 @@
+{"path":"/var/www/loja/wp-content/uploads/a.php","rules":[{"identifier":"Webshell_X","namespace":"ws","tags":["webshell","php"]}]}
+isto nao e json
+{"path":"relativo.php","rules":[]}
+{"path":"/var/www/b.php","rules":"x"}
+{"path":"/var/www/c.php","rules":[3,{"identifier":""},{"identifier":"R\u0000ok"}]}

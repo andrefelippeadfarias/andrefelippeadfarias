@@ -1,0 +1,26 @@
+[
+    {
+        "Id": "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f9",
+        "Created": "2026-11-30T12:34:56.123456789Z",
+        "Path": "/entrypoint.sh",
+        "State": {"Status": "running", "Running": true, "Pid": 4242},
+        "Image": "sha256:9f1e2d3c4b5a69788776655443322110ffeeddccbbaa99887766554433221100",
+        "Name": "/portainer​",
+        "HostConfig": {
+            "Binds": ["/var/run/docker.sock:/var/run/docker.sock"],
+            "NetworkMode": "host",
+            "PortBindings": {"9000/tcp": [{"HostIp": "", "HostPort": "9000"}], "53/udp": [{"HostIp": "127.0.0.1", "HostPort": "5353"}], "9443/tcp": [{"HostIp": "::", "HostPort": "9443"}, {"HostIp": "0.0.0.0", "HostPort": "9443"}], "1/xyz": [{"HostIp": "", "HostPort": "1"}], "2/tcp": [{"HostIp": "nao-ip", "HostPort": "2"}, {"HostIp": "", "HostPort": ""}]},
+            "Privileged": true,
+            "PidMode": "host",
+            "CapAdd": ["SYS_ADMIN", "NET_ADMIN"],
+            "SecurityOpt": ["apparmor=unconfined", "seccomp=unconfined"],
+            "ReadonlyRootfs": false
+        },
+        "Mounts": [
+            {"Type": "bind", "Source": "/var/run/docker.sock", "Destination": "/var/run/docker.sock", "Mode": "", "RW": true, "Propagation": "rprivate"},
+            {"Type": "volume", "Name": "dados", "Source": "/var/lib/docker/volumes/dados/_data", "Destination": "/data", "Driver": "local", "Mode": "z", "RW": false}
+        ],
+        "Config": {"Hostname": "x", "User": "", "Image": "portainer/portainer-ce:latest"},
+        "NetworkSettings": {}
+    }
+]

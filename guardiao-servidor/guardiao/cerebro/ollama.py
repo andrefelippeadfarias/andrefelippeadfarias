@@ -1,0 +1,133 @@
+"""Cliente do Ollama para as perguntas fechadas.
+
+`perguntar` devolve `modelos.Resposta` ou None ("vale a regra fixa"). Nenhuma exceção sai
+daqui, e o dado nunca é guardado nem registrado.
+"""
+from __future__ import annotations
+
+from guardiao import higiene, modelos
+from guardiao.cerebro import perguntas
+from guardiao.rede import RedeErro
+
+VALIDADE_DISPONIVEL_S = 300
+
+
+def _versao(texto) -> tuple:
+    """'0.31.2' -> (0, 31, 2); sufixos como '-rc1' são ignorados. Inválida: ()."""
+    if not isinstance(texto, str):
+        return ()
+    partes = []
+    for parte in texto.split("-")[0].split("+")[0].split("."):
+        if not parte.isdigit():
+            return ()
+        partes.append(int(parte))
+    return tuple(partes)
+
+
+class Cerebro:
+    def __init__(self, amb):
+        self.amb = amb
+        self._disponivel = None  # (instante, resultado)
+        self._contas = {"pedidos": 0, "invalidas": 0, "canceladas_por_injecao": 0, "sem_resposta": 0}
+
+    # -- disponibilidade ------------------------------------------------------------
+    def disponivel(self) -> tuple:
+        agora = self.amb.relogio()
+        if self._disponivel is not None:
+            quando, resultado = self._disponivel
+            if 0 <= (agora - quando).total_seconds() < VALIDADE_DISPONIVEL_S:
+                return resultado
+        try:
+            resultado = self._conferir()
+        except Exception:  # noqa: BLE001 - qualquer falha deixa o cérebro desligado
+            resultado = (False, "falha ao conferir o ollama")
+        self._disponivel = (agora, resultado)
+        return resultado
+
+    def _conferir(self) -> tuple:
+        cfg = self.amb.cfg["ollama"]
+        if not cfg["ligado"]:
+            return (False, "cérebro desligado no config")
+        minima = _versao(modelos.catalogo("perguntas")["mecanica"]["versao_minima_ollama"])
+        try:
+            dados = self.amb.rede.pedir("ollama_versao").dados
+            versao = _versao(dados.get("version") if isinstance(dados, dict) else None)
+            if not versao:
+                return (False, "versão do ollama ilegível")
+            if versao < minima:
+                return (False, "ollama antigo demais")
+            tags = self.amb.rede.pedir("ollama_modelos").dados
+        except RedeErro as e:
+            return (False, f"ollama fora do ar ({e.tipo})")
+        lista = tags.get("models") if isinstance(tags, dict) else None
+        if not isinstance(lista, list):
+            return (False, "lista de modelos ilegível")
+        digest = None
+        for m in lista:
+            if isinstance(m, dict) and cfg["modelo"] in (m.get("name"), m.get("model")):
+                digest = m.get("digest")
+                break
+        if digest is None:
+            return (False, "modelo não instalado")
+        aprovada = cfg.get("digest") or self.amb.estado()[0].get("cerebro", {}).get("digest")
+        if not aprovada:
+            return (False, "modelo não aprovado")
+        if digest != aprovada:
+            return (False, "impressão digital diferente")
+        return (True, "")
+
+    def esquecer(self) -> None:
+        """Descarta a disponibilidade guardada (depois de uma avaliação, por exemplo)."""
+        self._disponivel = None
+
+    # -- perguntas ------------------------------------------------------------------
+    def perguntar(self, pergunta_id, dado="", alto_impacto=False, avaliando=False):
+        try:
+            return self._perguntar(pergunta_id, dado, alto_impacto, avaliando)
+        except Exception:  # noqa: BLE001 - o cérebro nunca derruba o laço
+            self._contas["sem_resposta"] += 1
+            return None
+
+    def _perguntar(self, pergunta_id, dado, alto_impacto, avaliando):
+        if not self.disponivel()[0]:
+            return None
+        if not avaliando and pergunta_id != "P-00":
+            liberadas = self.amb.estado()[0].get("cerebro", {}).get("liberadas") or []
+            if pergunta_id not in liberadas:
+                return None
+            if higiene.padrao_de_injecao(dado) is not None:
+                self._contas["canceladas_por_injecao"] += 1
+                return None
+        modelo = self.amb.cfg["ollama"]["modelo"]
+        inicio = self.amb.relogio()
+        leituras = [self._ler(pergunta_id, dado, False, modelo)]
+        if leituras[0] is not None and alto_impacto:
+            leituras.append(self._ler(pergunta_id, dado, True, modelo))
+        if any(x is None for x in leituras):
+            self._contas["sem_resposta"] += 1
+            return None
+        letra = leituras[0] if len(leituras) == 1 else perguntas.mais_branda(pergunta_id, *leituras)
+        duracao = max(0, int((self.amb.relogio() - inicio).total_seconds() * 1000))
+        return modelos.Resposta(pergunta_id, letra, tuple(leituras), modelo, "modelo", duracao)
+
+    def _ler(self, pergunta_id, dado, invertida, modelo):
+        cfg = self.amb.cfg["ollama"]
+        tentativas = 1 + int(modelos.catalogo("perguntas")["mecanica"]["novas_tentativas"])
+        for _ in range(tentativas):
+            corpo = perguntas.montar(pergunta_id, dado, self.amb.aleatorio.randrange, invertida)
+            corpo["model"] = modelo
+            self._contas["pedidos"] += 1
+            try:
+                r = self.amb.rede.pedir("ollama_gerar", corpo, tempo_s=cfg["tempo_limite_s"]).dados
+            except RedeErro:
+                continue
+            letra = None
+            if isinstance(r, dict) and r.get("done") is True and r.get("model") == modelo:
+                letra = perguntas.interpretar(pergunta_id, r.get("response"), invertida)
+            if letra is not None:
+                return letra
+            self._contas["invalidas"] += 1
+        return None
+
+    def estatisticas(self) -> dict:
+        return dict(self._contas)

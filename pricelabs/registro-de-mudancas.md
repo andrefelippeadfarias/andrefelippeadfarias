@@ -7942,6 +7942,14 @@ Fatores: público 0,607 (medido na colagem: R$ 762 para R$ 1.255), taxas +13,3%,
 - Estadia: 3 noites no Carnaval e 2 nos demais.
 - Esses valores passam por cima do piso de fim de semana gravado às 18:05 nas sextas e sábados de feriado.
 
+## 08/12/2026 21:13 BRT — conferência na Booking depois do Sync Now do dono
+
+- **Envio:** `last_date_pushed` dos 7 quartos entre 20:05 e 20:05:35 BRT (o Sync do dono); recalculados às 20:05. Saiu depois da gravação do degrau 1 (20:01), então os canais já têm o degrau 1.
+- **Booking 11→13/12, 2 adultos, sem login:**
+  - Recanto: id 7562933, Rua Januário Pereira 575, R$ 1.251,42 (R$ 626 por noite). Moinhos enviado R$ 1.088 → razão 0,575, igual às medições de 23/11 (0,583-0,585).
+  - Villa: id 14824789, R. das Candelas 79, R$ 1.388,62. Só a Balcony tem as duas noites (King Spa 7 sem vaga em 12/12 pelo overbooking; King Spa 2 esgotada em 12/12): razão ~0,58.
+- **Segurança:** id, nome e endereço certos; razões dentro de 0,42-0,72; sem sinal de promoção nova. Sem gravação.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

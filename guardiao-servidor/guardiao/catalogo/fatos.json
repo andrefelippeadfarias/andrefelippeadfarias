@@ -1281,6 +1281,7 @@
    "campos": {
     "caminho": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "caminho", "descricao": "a isca"},
     "serie": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0, "descricao": "número de série do evento no auditd"},
+    "chave_regra": {"tipo": "str", "obrigatorio": true, "nulo": false, "valores": ["guardiao_isca"], "descricao": "campo key= do registro SYSCALL; é por ela que se confere a regra (auditctl -l reescreve exe!=)"},
     "sucesso": {"tipo": "bool", "obrigatorio": true, "nulo": false},
     "usuario": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "conta (uid efetivo) que agiu"},
     "uid": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0},
@@ -1302,6 +1303,7 @@
    "descricao": "Um usuário web executou um programa (chave guardiao_exec_web). Pega processo de vida curta.",
    "campos": {
     "serie": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0, "descricao": "número de série do evento no auditd"},
+    "chave_regra": {"tipo": "str", "obrigatorio": true, "nulo": false, "valores": ["guardiao_exec_web"], "descricao": "campo key= do registro SYSCALL; é por ela que se confere a regra (auditctl -l reescreve exe!=)"},
     "sucesso": {"tipo": "bool", "obrigatorio": true, "nulo": false},
     "usuario": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "conta (uid efetivo) que agiu"},
     "uid": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0},
@@ -1327,6 +1329,7 @@
     "caminho": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "caminho"},
     "operacao": {"tipo": "str", "obrigatorio": true, "nulo": true, "maximo": 80, "descricao": "ação como o ausearch descreve, ex.: opened-file"},
     "serie": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0, "descricao": "número de série do evento no auditd"},
+    "chave_regra": {"tipo": "str", "obrigatorio": true, "nulo": false, "valores": ["guardiao_sensivel"], "descricao": "campo key= do registro SYSCALL; é por ela que se confere a regra (auditctl -l reescreve exe!=)"},
     "sucesso": {"tipo": "bool", "obrigatorio": true, "nulo": false},
     "usuario": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "conta (uid efetivo) que agiu"},
     "uid": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0},
@@ -1631,7 +1634,7 @@
      "descricao": "ok: instalada e funcionando; ausente: não instalada; desligado: instalada e parada, ou desligada no config; erro: o comando falhou"
     },
     "ferramenta": {"tipo": "str", "obrigatorio": true, "nulo": false, "valores": ["restic", "borg", "nenhuma"]},
-    "ultimo": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "instante"},
+    "ultimo": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "instante", "descricao": "instante do último backup em UTC (o borg dá hora local sem fuso: o adaptador converte)"},
     "idade_h": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0},
     "copias": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0, "descricao": "cópias no repositório, quando a consulta diz"},
     "remoto": {"tipo": "bool", "obrigatorio": true, "nulo": true, "descricao": "o repositório fica fora deste servidor"}
@@ -1790,7 +1793,8 @@
     "tipo": {"tipo": "str", "obrigatorio": true, "nulo": false, "descricao": "local, host, hostssl, hostnossl"},
     "banco": {"tipo": "str", "obrigatorio": true, "nulo": false, "maximo": 500},
     "usuario": {"tipo": "str", "obrigatorio": true, "nulo": false, "maximo": 500},
-    "endereco": {"tipo": "str", "obrigatorio": true, "nulo": true},
+    "endereco": {"tipo": "str", "obrigatorio": true, "nulo": true, "maximo": 500, "descricao": "coluna address, sem máscara (0.0.0.0 para 0.0.0.0/0); nulo em regra local"},
+    "mascara": {"tipo": "str", "obrigatorio": true, "nulo": true, "maximo": 500, "descricao": "coluna netmask (ex.: 0.0.0.0); nulo quando address já é nome ou a regra é local"},
     "metodo": {"tipo": "str", "obrigatorio": true, "nulo": false, "descricao": "trust, peer, scram-sha-256, md5"},
     "confia": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "método trust"},
     "de_rede": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "vale para conexões de rede que não são de loopback"}
@@ -1809,7 +1813,7 @@
     "usuario": {"tipo": "str", "obrigatorio": true, "nulo": false, "minimo": 0},
     "host": {"tipo": "str", "obrigatorio": true, "nulo": false},
     "plugin": {"tipo": "str", "obrigatorio": true, "nulo": true},
-    "sem_senha": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "sem_senha": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "authentication_string = '' (o hash nunca é lido); conta por socket (unix_socket, auth_socket) dá falso"},
     "qualquer_host": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "host é %"}
    },
    "hostis": []

@@ -42,7 +42,8 @@ class TestProcessosReal(Base):
 
     def acao(self, tipo="congelar_processo", inicio=None):
         alvo = {"pid": self.filho.pid, "inicio": self.inicio if inicio is None else inicio, "boot_id": self.boot}
-        return modelos.nova_acao(tipo, alvo, {}, "", "dono", tempo.iso(self.agora))
+        parametros = {"duracao": "1h"} if tipo == "congelar_processo" else {}
+        return modelos.nova_acao(tipo, alvo, parametros, "", "dono", tempo.iso(self.agora))
 
     def letra(self):
         with open(f"/proc/{self.filho.pid}/stat", encoding="utf-8") as f:

@@ -2,6 +2,9 @@
 
 Função pura. A primeira regra que nega decide e dá o nome em Parecer.regra. Existe para o
 guardião não trancar o dono para fora, não derrubar o próprio servidor e não virar arma.
+
+No modo parado o dono ainda pode desfazer (soltar tudo, desbloquear IP). Um processo já solto
+não é congelado de novo por uma regra, a menos que surja prova crítica contra ele.
 """
 from __future__ import annotations
 
@@ -25,6 +28,7 @@ UNIDADES_PROTEGIDAS = frozenset({
     "ssh.service", "sshd.service", "systemd-journald.service", "cron.service", "ollama.service",
     "docker.service", "containerd.service", "guardiao.service", "init.scope"})
 
+DESFAZER_DO_DONO = ("soltar_tudo", "desbloquear_ip")
 ACOES_DE_IP = ("bloquear_ip", "bloquear_saida")
 ACOES_DE_PROCESSO = ("congelar_processo", "encerrar_processo", "coletar_evidencias")
 
@@ -122,7 +126,12 @@ def _dentro_de_upload(caminho, cfg) -> bool:
 
 # -- regras -----------------------------------------------------------------------
 def _regra_modo(acao, s, cat):
-    if s.modo not in modelos.MODOS or s.modo == "parado":
+    if s.modo not in modelos.MODOS:
+        return "modo_parado"
+    if s.modo == "parado":
+        # O dono trancado para fora precisa conseguir desfazer mesmo com o guardião parado.
+        if acao.origem == "dono" and acao.tipo in DESFAZER_DO_DONO:
+            return None
         return "modo_parado"
     if s.modo == "contencao" and not cat.get("em_contencao"):
         return "modo_contencao"
@@ -199,10 +208,18 @@ def _regra_processos(acao, s, cat):
     unidades = set(_sec(s.cfg, "protegidos").get("unidades", ()) or ()) | UNIDADES_PROTEGIDAS
     if _exe_protegido(dados.get("exe"), s.cfg) or (dados.get("unidade") and dados["unidade"] in unidades):
         return "processo_protegido"
-    if acao.tipo == "congelar_processo" and acao.origem != "dono" \
-            and (acao.alvo.get("pid"), acao.alvo.get("inicio"), acao.alvo.get("boot_id")) in s.liberados:
-        return "ja_liberado"
     return None
+
+
+def _regra_liberado(acao, s, cat, decisao):
+    """Processo já solto não volta a ser congelado por regra, salvo com prova de gravidade crítica."""
+    if acao.tipo != "congelar_processo" or acao.origem == "dono":
+        return None
+    if (acao.alvo.get("pid"), acao.alvo.get("inicio"), acao.alvo.get("boot_id")) not in s.liberados:
+        return None
+    if isinstance(decisao, modelos.Decisao) and decisao.gravidade_final == "critica":
+        return None
+    return "ja_liberado"
 
 
 def _regra_sessao(acao, s, cat):
@@ -283,7 +300,7 @@ def avaliar(acao: modelos.Acao, situacao: Situacao, decisao=None) -> modelos.Par
         nome = regra(acao, situacao, cat)
         if nome:
             return modelos.Parecer(False, nome, acao)
-    nome = (_regra_gravidade(acao, situacao, cat, decisao) or _regra_evidencia(acao, situacao, cat)
+    nome = (_regra_liberado(acao, situacao, cat, decisao) or _regra_gravidade(acao, situacao, cat, decisao) or _regra_evidencia(acao, situacao, cat)
             or _regra_teto(acao, situacao, cat))
     if nome:
         return modelos.Parecer(False, nome, acao)

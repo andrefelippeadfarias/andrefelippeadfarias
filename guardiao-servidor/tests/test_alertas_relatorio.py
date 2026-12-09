@@ -29,7 +29,7 @@ class TestRelatorio(Base):
         b1 = modelos.nova_acao("bloquear_ip", {"ip": "203.0.113.9"}, {"duracao": "24h"}, "", "dono", antes)
         b2 = modelos.nova_acao("bloquear_ip", {"ip": "203.0.113.8"}, {"duracao": "1h"}, "", "dono", antes)
         b3 = modelos.nova_acao("bloquear_ip", {"ip": "203.0.113.7"}, {"duracao": "24h"}, "", "dono", velho)
-        c1 = modelos.nova_acao("congelar_processo", {"pid": 1, "inicio": 1, "boot_id": "x"}, {}, "", "dono", antes)
+        c1 = modelos.nova_acao("congelar_processo", {"pid": 1, "inicio": 1, "boot_id": "x"}, {"duracao": "1h"}, "", "dono", antes)
         acoes = [self.registro("intencao", b1, antes), self.registro("feito", b1, antes),
                  self.registro("feito", b2, antes),           # expirou (1 h)
                  self.registro("feito", b3, velho),           # fora da janela e expirado

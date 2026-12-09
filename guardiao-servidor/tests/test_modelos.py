@@ -36,6 +36,8 @@ def evento(**troca) -> m.Evento:
 def acao(ev: m.Evento | None = None, tipo="congelar_processo", alvo=None, parametros=None, origem="regra") -> m.Acao:
     ev = ev or evento()
     alvo = alvo if alvo is not None else {"pid": 4211, "inicio": 1893345, "boot_id": "b00t-0001"}
+    if parametros is None and tipo == "congelar_processo":
+        parametros = {"duracao": "1h"}
     return m.nova_acao(tipo, alvo, parametros, ev.id, origem, ev.quando)
 
 

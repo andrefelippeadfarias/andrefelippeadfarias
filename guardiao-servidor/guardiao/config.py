@@ -126,7 +126,8 @@ ESPEC = {
         "teto": _enum("7d", _DURACOES, "Prazo do terceiro bloqueio em diante (até 7 dias)."),
     },
     "tetos": {
-        "bloqueios_hora": _int(60, 1, 300, "Bloqueios de IP por hora antes do disjuntor."),
+        "bloqueios_hora": _int(60, 1, 300, "Bloqueios de IP por hora. Ao atingir, o guardião avisa o dono "
+                                               "e para de bloquear sozinho até a conta baixar."),
         "desbloqueios_hora": _int(120, 1, 600, "Desbloqueios de IP por hora."),
         "fechamentos_hora": _int(10, 1, 30, "Fechamentos de porta por hora."),
         "saidas_hora": _int(20, 1, 60, "Bloqueios de saída por hora."),

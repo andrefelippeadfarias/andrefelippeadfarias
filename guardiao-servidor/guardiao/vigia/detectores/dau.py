@@ -35,7 +35,8 @@ _NIVEIS_ACIMA = 8
 def _ferramenta(dados: dict, pastas_upload=()) -> bool:
     nome = _nome(dados)
     return (nome in SHELLS or nome in FERRAMENTAS_DE_REDE
-            or aceitos.interpretador_suspeito(nome, dados.get("comando"), pastas_upload))
+            or aceitos.interpretador_suspeito(nome, dados.get("comando"), pastas_upload,
+                                              aceitos.pasta_real(dados.get("pasta"))))
 
 
 def _linhagem_web(foto, dados: dict) -> bool:

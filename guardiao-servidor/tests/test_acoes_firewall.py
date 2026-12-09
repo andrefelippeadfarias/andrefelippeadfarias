@@ -639,3 +639,17 @@ class TestTabelaAusenteUnica(Base):
         from guardiao.coletores import firewall as coletor_fw
         self.assertIs(acoes_fw.tabela_ausente, coletor_fw.tabela_ausente)
         self.assertFalse(hasattr(acoes_fw, "_tabela_ausente"))
+
+
+class TestZona(Base):
+    def test_canonico_recusa_zona(self):
+        """HOS-01: elemento com `%` nunca é canônico."""
+        for conj, el in (("banidos6", "2001:db8::%$(id)"), ("banidos6", "2001:db8::%eth0"),
+                         ("saida6", "fe80::1%eth0"), ("essenciais6", "2001:db8::%x/64")):
+            self.assertIsNone(fw._canonico(conj, el), el)
+            with self.assertRaises(ValueError):
+                fw.linha_bloqueio(conj, el, "60s" if conj in fw.COM_PRAZO else None)
+
+    def test_redes_ignoram_zona(self):
+        self.assertEqual(fw._redes(["2001:db8::%x/64", "198.51.100.0/24"], 6), [])
+

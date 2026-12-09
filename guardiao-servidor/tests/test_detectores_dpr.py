@@ -269,3 +269,13 @@ class TestDPR(Base):
     def test_ordem_estavel(self):
         a, b = self.proc(200, exe="/tmp/a"), self.proc(9, exe="/tmp/b")
         self.assertEqual([e.id for e in self.rodar("DPR-01", a, b)], [e.id for e in self.rodar("DPR-01", b, a)])
+
+    def test_dpr06_php_relativo_na_pasta_temporaria_conta(self):
+        """REV-02: `php x.php` com a pasta de trabalho em /tmp não escapa."""
+        php = self.proc(302, ppid=300, exe="/usr/bin/php8.3", comm="php8.3", uid=33, usuario="www-data",
+                        cmdline="php x.php", cwd="/tmp")
+        self.assertEqual(self.pids("DPR-06", self.php_fpm(), php), [302])
+        for cwd in ("/var/www/html", None):
+            php = self.proc(302, ppid=300, exe="/usr/bin/php8.3", comm="php8.3", uid=33, usuario="www-data",
+                            cmdline="php x.php", cwd=cwd)
+            self.assertEqual(self.pids("DPR-06", self.php_fpm(), php), [], cwd)

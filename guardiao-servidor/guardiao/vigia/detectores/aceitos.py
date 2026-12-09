@@ -12,7 +12,10 @@ pelos detectores de processo.
 
 O caminho é comparado depois de normalizado (`//tmp/x`, `.../wp-content/./uploads/x` e `..` contam),
 também quando vem colado à opção (`php -f/tmp/x`, `perl -I/tmp/lib`) ou depois de `=`
-(`php --file=/tmp/x.php`). No php, `-d` com diretiva que carrega código (`auto_prepend_file`,
+(`php --file=/tmp/x.php`). Caminho relativo (`php ../../tmp/x`, `php x.php` com a pasta de trabalho
+em /tmp) é resolvido pela pasta de trabalho do processo; sem ela, só conta o `..` que sobe até uma
+pasta temporária. Entram como caminho o argumento com "/", o colado a opção e o primeiro argumento
+solto (o script); os demais argumentos soltos (`queue:work`, `runserver`) não. No php, `-d` com diretiva que carrega código (`auto_prepend_file`,
 `auto_append_file`, `allow_url_include`, `include_path`, `extension`, `zend_extension`), separada ou
 colada (`-dauto_prepend_file=...`), é suspeita qualquer que seja o caminho.
 """
@@ -20,6 +23,8 @@ from __future__ import annotations
 
 import posixpath
 import re
+
+from guardiao import higiene
 
 _MAX_COMANDO = 400
 _ARG = r"[A-Za-z0-9@%+=:,._/-]+"
@@ -145,8 +150,48 @@ def _caminho_suspeito(arg: str, pastas) -> bool:
     return False
 
 
-def interpretador_suspeito(nome: str, comando, pastas_extras=()) -> bool:
-    """Interpretador com código na linha, pela entrada padrão, ou rodando arquivo de pasta temporária ou de upload."""
+def pasta_real(seguro):
+    """Pasta de trabalho na forma codificada -> caminho de verdade, ou None se não der."""
+    try:
+        return higiene.caminho_real(seguro)
+    except ValueError:
+        return None
+
+
+_TEMPORARIAS_RELATIVAS = tuple(p.lstrip("/") for p in PASTAS_TEMPORARIAS)
+
+
+def _relativo_suspeito(texto: str, pastas, pasta_atual) -> bool:
+    """Caminho relativo: junto à pasta de trabalho; sem ela, só `..` que sobe até uma pasta temporária."""
+    if isinstance(pasta_atual, str) and pasta_atual.startswith("/"):
+        t = _normal(posixpath.join(pasta_atual, texto))
+        return t.startswith(pastas) or t + "/" in pastas
+    if ".." not in texto.split("/"):
+        return False
+    resto = posixpath.normpath(texto)
+    while resto.startswith("../"):
+        resto = resto[3:]
+    return resto.startswith(_TEMPORARIAS_RELATIVAS)
+
+
+def _relativos(args) -> list:
+    """Textos relativos a resolver: com "/", colados a opção, ou o primeiro argumento solto (o script)."""
+    textos, achou_script = [], False
+    for a in args:
+        cands = _candidatos(a)
+        primeiro = not a.startswith("-") and "=" not in a and not achou_script
+        achou_script = achou_script or primeiro
+        for j, t in enumerate(cands):
+            if t and not t.startswith(("/", "-")) and ("/" in t or j > 0 or primeiro):
+                textos.append(t)
+    return textos
+
+
+def interpretador_suspeito(nome: str, comando, pastas_extras=(), pasta_atual=None) -> bool:
+    """Interpretador com código na linha, pela entrada padrão, ou rodando arquivo de pasta temporária ou de upload.
+
+    `pasta_atual` é a pasta de trabalho do processo (caminho de verdade) ou None; com ela os caminhos
+    relativos são resolvidos (`php x.php` em /tmp conta)."""
     base = (nome or "").rstrip("0123456789.")
     if base not in INTERPRETADORES or not isinstance(comando, str) or not comando:
         return False
@@ -162,4 +207,4 @@ def interpretador_suspeito(nome: str, comando, pastas_extras=()) -> bool:
             return True
         if base == "php" and _diretiva_de_codigo(args, i):
             return True
-    return False
+    return any(_relativo_suspeito(t, pastas, pasta_atual) for t in _relativos(args))

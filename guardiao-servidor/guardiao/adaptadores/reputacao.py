@@ -76,6 +76,8 @@ def _rede_da_linha(texto: str):
     canon = higiene.rede_canonica(texto)
     if canon is not None:
         return ipaddress.ip_network(canon)
+    if "%" in texto:
+        return None  # zona IPv6: o texto depois do `%` é livre
     try:
         return ipaddress.ip_network(texto)
     except ValueError:

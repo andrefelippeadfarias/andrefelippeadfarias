@@ -206,3 +206,11 @@ class TestDesligado(Base):
         c = reputacao.coletar(self.amb.leitor, self.cfg, self.agora, rede=self.amb.rede)
         self.assertEqual(c.fatos[0].dados["estado"], "desligado")
         self.assertEqual(self.transporte.pedidos("spamhaus_v4"), [])
+
+
+class TestRedeDaLinhaComZona(Base):
+    def test_zona_recusada(self):
+        """HOS-01: linha crua com zona IPv6 não vira rede, nem pela volta crua."""
+        for ruim in ("2001:db8::%;flush ruleset $(id)/64", "::%x/0", "fe80::1%eth0"):
+            self.assertIsNone(reputacao._rede_da_linha(ruim), ruim)
+        self.assertEqual(str(reputacao._rede_da_linha("::/0")), "::/0")

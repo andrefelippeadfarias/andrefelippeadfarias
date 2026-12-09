@@ -81,7 +81,8 @@ class _Analise:
         if aceitos.comando_aceito(cmdline, self.comandos_aceitos):
             return False
         return (nome in SHELLS or nome in FERRAMENTAS_DE_REDE
-                or aceitos.interpretador_suspeito(nome, cmdline, self.pastas_upload))
+                or aceitos.interpretador_suspeito(nome, cmdline, self.pastas_upload,
+                                                  aceitos.pasta_real(d.get("cwd"))))
 
     def sinais(self, p) -> list:
         d = p.dados

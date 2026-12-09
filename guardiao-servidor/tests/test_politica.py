@@ -48,9 +48,10 @@ class _BasePolitica(Base):
                                             memoria_vigia={"ips_admin": {"77.88.99.10": self.quando}},
                                             evidencias=[(4242, 99, BOOT_ID)], pid_proprio=4000)
 
-    def proc(self, pid, inicio, uid=1000, euid=None, exe="/tmp/x", unidade=None):
+    def proc(self, pid, inicio, uid=1000, euid=None, exe="/tmp/x", unidade=None, **outros):
+        outros.setdefault("em_conteiner", False)  # o padrão do catálogo de teste para bool é True
         return self.fato("processo", chave_=f"{pid}-{inicio}", pid=pid, inicio=inicio, uid=uid,
-                         euid=uid if euid is None else euid, exe=exe, unidade=unidade)
+                         euid=uid if euid is None else euid, exe=exe, unidade=unidade, **outros)
 
     def acao(self, tipo, alvo=None, parametros=None, origem="regra"):
         return modelos.nova_acao(tipo, alvo or {}, parametros, "" if origem == "dono" else EV, origem, self.quando)
@@ -430,6 +431,18 @@ class TestExecutavelProtegidoPorCaminho(_BasePolitica):
                                        unidade="cron.service"), "processo_protegido")
         self.assertFalse(politica._em_conteiner("docker-xyz.scope"))
         self.assertFalse(politica._em_conteiner(None))
+
+    def test_conteiner_pelo_campo_do_coletor(self):
+        """F1-B: o campo em_conteiner do coletor vale mesmo sem unidade reconhecida."""
+        self.assertNotEqual(self.regra_de("congelar_processo", uid=1000, exe="/usr/sbin/cron", em_conteiner=True),
+                            "processo_protegido")
+        self.assertNotEqual(self.regra_de("congelar_processo", uid=1000, exe="/usr/sbin/cron",
+                                          unidade="libpod-conmon-0123abcd.scope"), "processo_protegido")
+        self.assertTrue(politica._em_conteiner("crio-conmon-0123abcd.scope"))
+        self.assertEqual(self.regra_de("congelar_processo", uid=1000, exe="/usr/sbin/cron", em_conteiner=False),
+                         "processo_protegido")
+        self.assertEqual(self.regra_de("congelar_processo", uid=0, exe="/usr/sbin/cron", em_conteiner=True),
+                         "processo_do_root")
 
     def test_root_e_unidade_continuam(self):
         self.assertEqual(self.regra_de("congelar_processo", uid=0, exe="/tmp/sshd"), "processo_do_root")

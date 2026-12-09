@@ -33,6 +33,8 @@ def _ordenar(eventos) -> list:
 
 
 def _rede(texto):
+    if not isinstance(texto, str) or "%" in texto:
+        return None  # zona IPv6: o texto depois do `%` é livre
     try:
         return ipaddress.ip_network(texto, strict=False)
     except (ValueError, TypeError):

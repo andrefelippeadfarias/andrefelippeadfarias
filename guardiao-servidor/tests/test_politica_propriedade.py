@@ -63,6 +63,9 @@ PROCESSOS = {
     412: ({"uid": 1000, "euid": 1000, "exe": "/tmp/usr/sbin/sshd", "comm": "sshd", "unidade": None}, False),
     413: ({"uid": 1000, "euid": 1000, "exe": "/usr/sbin/cron", "comm": "cron",
            "unidade": "docker-0123456789abcdef.scope"}, False),
+    # Contêiner reconhecido só pelo cgroup (campo em_conteiner do coletor), sem unidade (F1-B).
+    414: ({"uid": 1000, "euid": 1000, "exe": "/usr/sbin/cron", "comm": "cron", "unidade": None,
+           "em_conteiner": True}, False),
 }
 PID_GUARDIAO = os.getpid()
 PIDS_FORA = (9999, 12345)  # não estão na fotografia: desconhecidos
@@ -144,8 +147,8 @@ class TestPoliticaPropriedade(Base):
                                                                             "exe": "/usr/bin/python3",
                                                                             "comm": "python3", "unidade": None}, True))]:
             fatos.append(self.fato("processo", chave_=f"{pid}-{1000 + pid}", pid=pid, ppid=1, inicio=1000 + pid,
-                                   usuario="u", cmdline="x", cwd="/", cgroup=None, em_conteiner=False,
-                                   thread_de_kernel=False, cpu_pct=None, **dados))
+                                   usuario="u", cmdline="x", cwd="/", cgroup=None,
+                                   thread_de_kernel=False, cpu_pct=None, **{"em_conteiner": False, **dados}))
         for ident, (usuario, ip, _p) in SESSOES.items():
             fatos.append(self.fato("sessao", chave_=ident, id=ident, usuario=usuario, ip_origem=ip, remota=ip is not None))
         foto = modelos.Fotografia(self.quando, BOOT, self._agrupar(fatos), {})

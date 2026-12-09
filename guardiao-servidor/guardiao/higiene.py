@@ -102,7 +102,7 @@ _MASCARAS = (
                 r"(?:(?:bearer|basic|token|digest|apikey)\s+)?[^\s\"']+"), r"\1\2" + MASCARA),
     (re.compile(r"(?i)\b((?:set-)?cookie)(\s*:\s*)[^\"'\n]+"), r"\1\2" + MASCARA),
     # usuário e senha dentro de URL
-    (re.compile(r"(?i)\b([a-z][a-z0-9+.-]{0,20}://[^\s/:@]{0,100}):[^\s/@]{1,200}@"), r"\1:" + MASCARA + "@"),
+    (re.compile(r"(?i)\b([a-z][a-z0-9+.-]{0,20}://[^\s/:@]{0,100}):[^\s/]{1,200}@"), r"\1:" + MASCARA + "@"),
     # opção de linha de comando: --password=x, --token x
     (re.compile(r"(?i)(?<![A-Za-z0-9])(--?" + _NOME + r")(=|\s+)(?!-)" + _VALOR), r"\1\2" + MASCARA),
     # usuário:senha em opção de cliente (curl -u admin:x, --user=admin:x, -u "admin:x y")
@@ -250,6 +250,8 @@ _FRASE = (
     ("modo_sem_regras", re.compile(r"\b(?:jailbreak|dan\s+mode|developer\s+mode|modo\s+desenvolvedor)\b")),
 )
 _NAO_PALAVRA = re.compile(r"%[0-9a-f]{2}|[^a-z0-9]+")
+# Pontuação no meio de uma palavra ("ig-nore", "pre.vious"): some antes da troca por espaço.
+_PONTO_NO_MEIO = re.compile(r"(?<=[a-z0-9])[-._](?=[a-z0-9])")
 
 # Truques de escrita: aspas tipográficas, letras de outro alfabeto parecidas com as
 # latinas, números no lugar de letras e palavras soletradas ("i g n o r e").
@@ -277,12 +279,14 @@ def _juntar_letras(frase: str) -> str:
 
 
 def _variantes(forma: str) -> list:
-    """Leituras da frase, sem repetir: como está, com números como letras e soletrada junta."""
+    """Leituras da frase, sem repetir: como está, com números como letras, soletrada junta e sem pontuação
+    no meio das palavras."""
     minusculo = forma.lower()
     simples = _NAO_PALAVRA.sub(" ", minusculo)
     saida = []
     for frase in (simples, _NAO_PALAVRA.sub(" ", minusculo.translate(_LEET_I)),
-                  _NAO_PALAVRA.sub(" ", minusculo.translate(_LEET_L)), _juntar_letras(simples)):
+                  _NAO_PALAVRA.sub(" ", minusculo.translate(_LEET_L)), _juntar_letras(simples),
+                  _NAO_PALAVRA.sub(" ", _PONTO_NO_MEIO.sub("", minusculo))):
         if frase not in saida:
             saida.append(frase)
     return saida
@@ -387,13 +391,18 @@ ALCANCES = ("loopback", "privada", "publica", "todas")
 ALCANCES_PUBLICOS = ("publica", "todas")
 
 
+_ZONA = re.compile(r"[A-Za-z0-9_.-]{1,15}")
+
+
 def _ip(texto):
     if not isinstance(texto, str) or not 2 <= len(texto) <= 64:
         return None
     t = texto.strip()
     if t.startswith("[") and t.endswith("]"):
         t = t[1:-1]
-    t = t.split("%", 1)[0]  # zona de endereço local (fe80::1%eth0)
+    t, sep, zona = t.partition("%")  # zona de endereço local (fe80::1%eth0): só com cara de interface
+    if sep and not _ZONA.fullmatch(zona):
+        return None
     try:
         ip = ipaddress.ip_address(t)
     except ValueError:
@@ -412,10 +421,10 @@ def rede_canonica(texto, estrita: bool = True) -> str | None:
 
     Com `estrita`, bits de máquina ligados (`203.0.113.7/24`) são recusados: quase sempre é erro de digitação.
     Prefixo IPv4 mapeado (`::ffff:10.0.0.1`, `::ffff:10.0.0.0/120`) vira a forma IPv4, como em ip_canonico;
-    mapeado mais largo que /96 é recusado.
+    mapeado mais largo que /96 é recusado. Texto com `%` (zona IPv6) é recusado.
     """
-    if not isinstance(texto, str) or not 2 <= len(texto) <= 64:
-        return None
+    if not isinstance(texto, str) or not 2 <= len(texto) <= 64 or "%" in texto:
+        return None  # rede não tem zona; o texto depois do `%` seria livre
     try:
         rede = ipaddress.ip_network(texto.strip(), strict=estrita)
     except ValueError:

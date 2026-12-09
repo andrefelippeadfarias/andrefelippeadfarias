@@ -2,13 +2,16 @@
 
 O alvo é sempre o caminho seguro (codificado); o de verdade só aparece na hora de tocar o
 disco. O diário guarda o caminho seguro, o SHA-256 e as permissões de antes; nunca o conteúdo.
+
+Só a recusa que vem da origem (o arquivo do invasor) leva a marca "alvo: "; recusa do destino,
+da pasta da quarentena ou da configuração é falha do mecanismo e conta para o disjuntor.
 """
 
 from __future__ import annotations
 
 import os
 
-from guardiao import higiene, principal
+from guardiao import higiene, principal, sistema
 from guardiao.acoes import motivos
 from guardiao.sistema import PASTA_QUARENTENA, CaminhoRecusado, EfeitoNegado, ErroSistema
 
@@ -16,6 +19,7 @@ MEBI = 1024 * 1024
 LIDOS_DO_DIARIO = 5000
 SEM_EXECUCAO_NEM_OUTROS = 0o660   # na quarentena: tira execução e tudo de "outros"
 MODO_RESTAURADO = 0o644           # na volta: sem execução e sem escrita para grupo e outros
+DA_ORIGEM = (FileNotFoundError, NotADirectoryError, CaminhoRecusado)  # o que a origem provoca
 
 
 def _registrar(amb, registro: str, acao, motivo: str = "", **campos) -> str:
@@ -48,9 +52,25 @@ def _motivo_os(e: OSError, verbo: str) -> str:
     return f"o sistema recusou {verbo} ({type(e).__name__})"
 
 
-def _motivo_quarentena(e: BaseException, verbo: str) -> str:
-    """Como `_motivo_os`, mas marca como do alvo o que o alvo provoca: sumiu, link, hard link, troca."""
-    if isinstance(e, (FileNotFoundError, NotADirectoryError, CaminhoRecusado)):
+def _destino_sadio(amb, destino: str) -> bool:
+    """A pasta da quarentena é pasta de verdade e o destino ainda não existe (qualquer dúvida: não)."""
+    try:
+        if amb.leitor.estado(PASTA_QUARENTENA).tipo != "pasta":
+            return False
+        amb.leitor.estado(destino)
+    except FileNotFoundError:
+        return True
+    except Exception:  # noqa: BLE001 - qualquer outra resposta é dúvida sobre o destino
+        return False
+    return False
+
+
+def _motivo_quarentena(e: BaseException, verbo: str, origem_suspeita: bool = True) -> str:
+    """Como `_motivo_os`, mas marca como do alvo o que o alvo provoca: sumiu, link, hard link, troca.
+
+    `origem_suspeita` falso (o destino não está sadio) tira a marca: a falha é do mecanismo.
+    """
+    if origem_suspeita and isinstance(e, DA_ORIGEM):
         return motivos.marcar(_motivo_os(e, verbo))
     if isinstance(e, OSError):
         return _motivo_os(e, verbo)
@@ -83,11 +103,17 @@ def quarentena(amb, acao) -> str:
     destino = destino_de(acao)
     try:
         _garantir_pasta_quarentena(amb)
+    except OSError as e:
+        return _registrar(amb, "falhou", acao, _motivo_os(e, "preparar a quarentena"), antes=antes)
+    try:
         efeitos.mover(origem, destino, "arquivo_quarentena", teto)
     except EfeitoNegado as e:
-        return _registrar(amb, "falhou", acao, motivos.marcar(e.motivo[:200]), antes=antes)
+        motivo = e.motivo[:200]
+        return _registrar(amb, "falhou", acao, motivos.marcar(motivo) if e.motivo == sistema.FORA_DE_UPLOAD else motivo,
+                          antes=antes)
     except (ErroSistema, OSError) as e:
-        return _registrar(amb, "falhou", acao, _motivo_quarentena(e, "mover"), antes=antes)
+        da_origem = isinstance(e, DA_ORIGEM) and _destino_sadio(amb, destino)
+        return _registrar(amb, "falhou", acao, _motivo_quarentena(e, "mover", da_origem), antes=antes)
     depois = {"destino": destino}
     try:
         efeitos.modo_arquivo(destino, est.modo & SEM_EXECUCAO_NEM_OUTROS, "arquivo_quarentena")

@@ -104,8 +104,8 @@ def _conjunto_uids(ollama) -> str:
 def _canonico(conjunto: str, elemento: str):
     """Elemento na forma canônica que o validador aceita para o conjunto, ou None."""
     tipo = CONJUNTOS.get(conjunto)
-    if not isinstance(elemento, str) or tipo is None:
-        return None
+    if not isinstance(elemento, str) or tipo is None or "%" in elemento:
+        return None  # zona IPv6 (`%texto`) nunca entra no nft
     if tipo == "proto":
         return elemento if elemento in ("ipv4", "ipv6") else None
     if tipo == "porta":
@@ -162,6 +162,8 @@ def _redes(textos, versao: int) -> list:
     """Redes válidas da família, juntas sem sobreposição (o nft recusa intervalos que se cruzam)."""
     redes = []
     for texto in textos or ():
+        if "%" in str(texto):
+            continue  # zona IPv6: o texto depois do `%` é livre
         try:
             rede = ipaddress.ip_network(str(texto).strip(), strict=False)
         except ValueError:

@@ -211,3 +211,16 @@ class TestDesligado(Base):
         self.assertEqual([f.dados["estado"] for f in c.fatos], ["desligado"])
         self.assertEqual(c.coletados, crowdsec.TIPOS)
         self.assertEqual(self.sim.comandos("cscli_decisoes"), [])
+
+
+class TestZona(Base):
+    def test_range_com_zona_descartada(self):
+        """HOS-01: rede com zona (`%texto`) não vira valor de fato."""
+        texto = json.dumps([{"decisions": [
+            {"id": 7, "scope": "Range", "value": "2001:db8::%;flush ruleset $(id)/64", "type": "ban",
+             "origin": "cscli", "scenario": "x", "duration": "1h"},
+            {"id": 8, "scope": "Ip", "value": "fe80::1%$(id)", "type": "ban", "origin": "cscli",
+             "scenario": "x", "duration": "1h"}]}])
+        ds = crowdsec._analisar_decisoes(texto)
+        self.assertTrue(all(d["valor"] is None for d in ds), ds)
+        self.assertNotIn("$(id)", json.dumps(ds))

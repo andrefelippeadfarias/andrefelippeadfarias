@@ -95,7 +95,7 @@
    "type": "object",
    "additionalProperties": false,
    "properties": {
-    "bloqueios_hora": {"type": "integer", "minimum": 1, "maximum": 300, "default": 60, "description": "Bloqueios de IP por hora antes do disjuntor."},
+    "bloqueios_hora": {"type": "integer", "minimum": 1, "maximum": 300, "default": 60, "description": "Bloqueios de IP por hora. Ao atingir, o guardião avisa o dono e para de bloquear sozinho até a conta baixar."},
     "desbloqueios_hora": {"type": "integer", "minimum": 1, "maximum": 600, "default": 120, "description": "Desbloqueios de IP por hora."},
     "fechamentos_hora": {"type": "integer", "minimum": 1, "maximum": 30, "default": 10, "description": "Fechamentos de porta por hora."},
     "saidas_hora": {"type": "integer", "minimum": 1, "maximum": 60, "default": 20, "description": "Bloqueios de saída por hora."},

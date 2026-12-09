@@ -293,3 +293,11 @@ class TestAmostraP03(_Comum):
                 for e in self.eventos(amostra):
                     self.assertEqual(dict(e.hostil), {})
                     self.assertEqual(roteiros.perguntas_para(e, self.cfg), [])
+
+
+class TestRedeComZona(_Comum):
+    def test_zona_recusada(self):
+        """HOS-01: texto depois do `%` não vira rede."""
+        for ruim in ("2001:db8::%;flush ruleset $(id)/64", "fe80::1%eth0", None, 5):
+            self.assertIsNone(dfe._rede(ruim), ruim)
+        self.assertIsNotNone(dfe._rede("203.0.113.0/24"))

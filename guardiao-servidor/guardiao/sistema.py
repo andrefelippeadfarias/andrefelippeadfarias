@@ -1207,6 +1207,10 @@ PASTAS_PROIBIDAS = ("/etc", "/usr", "/bin", "/sbin", "/lib", "/lib32", "/lib64",
                     "/opt/guardiao", PASTA_DADOS)
 
 
+# Recusa de Efeitos que é sempre da origem (o arquivo do invasor): a quarentena a marca como do alvo.
+FORA_DE_UPLOAD = "o arquivo tem de estar numa pasta de upload configurada"
+
+
 def _limpo(caminho) -> bool:
     return (isinstance(caminho, str) and caminho.startswith("/") and caminho != "/" and len(caminho) <= 4096
             and not _PROIBIDOS.search(caminho)
@@ -1267,7 +1271,7 @@ class Efeitos:
         pasta, _, nome = caminho.rpartition("/") if isinstance(caminho, str) else ("", "", "")
         if not _dentro(pasta, self._pastas_upload) or _dentro(pasta, PASTAS_PROIBIDAS) \
                 or not _nome_de_arquivo(nome):
-            raise EfeitoNegado(efeito, "o arquivo tem de estar numa pasta de upload configurada")
+            raise EfeitoNegado(efeito, FORA_DE_UPLOAD)
 
     @property
     def permitidos(self) -> frozenset:

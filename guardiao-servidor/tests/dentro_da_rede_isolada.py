@@ -7,8 +7,9 @@ from __future__ import annotations
 import json
 import os
 import unittest
+from datetime import timedelta
 
-from guardiao import modelos, principal, tempo
+from guardiao import modelos, politica, principal, tempo
 from guardiao.acoes import firewall as fw
 from guardiao.sistema import Efeitos, Sistema, permitidos_por_modo
 from tests.base import Base
@@ -151,6 +152,36 @@ class TestNftDeVerdade(Base):
         self.assertEqual(self.amb.leitor.rodar("nft_guardiao").codigo, 1)
         self.recriar()
         self.assertEqual(self.tabela()["banidos4"], {'"203.0.113.7"': 3000})
+
+
+    def test_tabela_com_essenciais_do_telegram(self):
+        """REDE-04-B: faixas do Telegram (v4 e v6), DNS privado e um isolamento vigente carregam no nft."""
+        isolar = self.acao("isolar_servidor", {}, {"minutos": 5}).para_dict()
+        vigentes = [{"acao": isolar, "expira_em": tempo.iso(self.agora + timedelta(minutes=5))}]
+        essenciais = [str(r) for r in politica.TELEGRAM] + ["10.0.0.2"]
+        script = fw.script_da_tabela(self.cfg, ["198.51.100.0/24"], essenciais, vigentes, {}, self.agora)
+        self.assertTrue(fw.validar_script(script, self.cfg))
+        s = self.cru.rodar("nft_aplicar", entrada=script)
+        self.assertTrue(s.ok, s.erro)
+        t = self.tabela()
+        self.assertIn("149.154.160.0/20", t["essenciais4"])
+        self.assertIn('"10.0.0.2"', t["essenciais4"])
+        self.assertIn("2001:67c:4e8::/48", t["essenciais6"])
+        self.assertEqual(len(t["isolamento"]), 2)
+        self.assertTrue(all(0 < s <= 300 for s in t["isolamento"].values()), t["isolamento"])
+
+    def test_bloqueio_feito_no_futuro_nao_estica_o_prazo(self):
+        """REDE-03: bloqueio de 1 h com `feito` 3 dias à frente do relógio entra com no máximo 3600 s."""
+        self.recriar()
+        presente = self.agora
+        self.agora = presente + timedelta(days=3)  # o relógio volta: o diário ficou com um `feito` no futuro
+        b4 = self.acao("bloquear_ip", {"ip": "203.0.113.7"}, {"duracao": "1h"})
+        self.assertEqual(fw.bloquear_ip(self.amb, b4), "feito")
+        self.agora = presente
+        self.recriar()
+        prazos = list(self.tabela()["banidos4"].values())
+        self.assertEqual(len(prazos), 1, prazos)
+        self.assertTrue(0 < prazos[0] <= 3600, prazos)
 
 
 if __name__ == "__main__":

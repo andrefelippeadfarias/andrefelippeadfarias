@@ -436,6 +436,19 @@ class TestFalhaDoAlvo(BaseProcessos):
             self.assertTrue(self.diario()[-1]["motivo"].startswith("alvo: "))
         self.afirmar_ligado()
 
+    def test_pasta_da_quarentena_trocada_por_link_abre_o_disjuntor(self):
+        import os
+        from guardiao.sistema import PASTA_QUARENTENA
+        outra = self.sim.caminho("/var/lib/outra")
+        os.makedirs(outra, exist_ok=True)
+        os.makedirs(os.path.dirname(self.sim.caminho(PASTA_QUARENTENA)), exist_ok=True)
+        os.symlink(outra, self.sim.caminho(PASTA_QUARENTENA))
+        for n in ("a", "b"):
+            self.sim.arquivo(f"{self.UPLOAD}/{n}.php", self.PHP)
+            self.assertEqual(self.executor.aplicar(self.quarentena(f"{n}.php")), "falhou")
+            self.assertFalse(self.diario()[-1]["motivo"].startswith("alvo: "))
+        self.afirmar_desligado()
+
     def test_arquivo_que_sumiu(self):
         for n in ("a", "b"):
             self.assertEqual(self.executor.aplicar(self.quarentena(f"{n}.php")), "falhou")

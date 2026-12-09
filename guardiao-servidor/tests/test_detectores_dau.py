@@ -153,6 +153,12 @@ class TestDau02(_Comum):
         self.assertEqual(self.rodar("DAU-02", self.fotografia(vazios=("audit_exec_web",))), [])
         self.assertEqual(self.rodar("DAU-02", self.fotografia(self.isca())), [])
 
+    def test_dau02_pasta_de_trabalho(self):
+        foto = lambda pasta: self.fotografia(self.exec_web(exe="/usr/bin/php8.3", comando="php x.php", pasta=pasta))
+        self.assertEqual(len(self.rodar("DAU-02", foto("/tmp"))), 1)
+        for pasta in ("/var/www/html", None):
+            self.assertEqual(self.rodar("DAU-02", foto(pasta)), [], pasta)
+
     def test_base_nao_silencia(self):
         ev = self.rodar("DAU-02", self.fotografia(self.exec_web()), Contexto(base={"audit_exec_web": {}}))
         self.assertEqual(len(ev), 1)
@@ -372,6 +378,22 @@ class TestAceitos(Base):
         for nome, cmd in nao:
             self.assertFalse(aceitos.interpretador_suspeito(nome, cmd), (nome, cmd))
 
+    def test_caminho_relativo(self):
+        """REV-02: caminho relativo que cai em pasta temporária ou de upload não escapa."""
+        up = ["/var/www/html/wp-content/uploads"]
+        sim = (("php ../../tmp/x", None, ()), ("php ../../../dev/shm/a.php", None, ()), ("php x.php", "/tmp", ()),
+               ("python3 ./x.py", "/dev/shm/k", ()), ("php -f ../../tmp/x", None, ()),
+               ("php ../uploads/x.php", "/var/www/html/wp-content/plugins", up),
+               ("php -d memory_limit=1 x.php", "/tmp", ()), ("php -fx.php", "/tmp", ()))
+        nao = (("php artisan queue:work", "/var/www/html", ()), ("php ../artisan migrate", "/var/www/html/public", ()),
+               ("php wp-cron.php", "/var/www/html", ()), ("python3 manage.py runserver", "/opt/app", ()),
+               ("php ../vendor/bin/phpunit", None, ()), ("php -d memory_limit=512M artisan", "/var/www/html", ()),
+               ("php /opt/x.php tmp", "/", ()), ("php /opt/x.php y", "/tmp", ()), ("php x.php", "rel", ()),
+               ("php x.php", None, ()))
+        for cmd, pasta, extras in sim:
+            self.assertTrue(aceitos.interpretador_suspeito(cmd.split()[0], cmd, extras, pasta), (cmd, pasta))
+        for cmd, pasta, extras in nao:
+            self.assertFalse(aceitos.interpretador_suspeito(cmd.split()[0], cmd, extras, pasta), (cmd, pasta))
 
 class TestDau03(_Comum):
     def test_dispara(self):

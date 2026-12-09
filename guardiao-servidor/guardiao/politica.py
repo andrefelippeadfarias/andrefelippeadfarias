@@ -30,7 +30,7 @@ PREFIXOS_PROTEGIDOS = ("/opt/guardiao/", "/lib/systemd/", "/usr/lib/systemd/")
 PASTAS_DE_SISTEMA = ("/usr/sbin/", "/usr/bin/", "/sbin/", "/bin/", "/usr/local/sbin/", "/usr/local/bin/",
                      "/usr/lib/", "/usr/libexec/", "/lib/", "/snap/")
 # Unidade que o systemd dá a um contêiner (Docker, Podman, CRI-O, containerd com driver systemd).
-_CONTEINER = re.compile(r"(docker|libpod|crio|cri-containerd)-[0-9a-f]+\.scope")
+_CONTEINER = re.compile(r"(docker|libpod|libpod-conmon|crio|crio-conmon|cri-containerd)-[0-9a-f]+\.scope")
 UNIDADES_PROTEGIDAS = frozenset({
     "ssh.service", "sshd.service", "systemd-journald.service", "cron.service", "ollama.service",
     "docker.service", "containerd.service", "guardiao.service", "init.scope"})
@@ -227,7 +227,8 @@ def _regra_processos(acao, s, cat):
     unidade = dados.get("unidade")
     if unidade and unidade in unidades:
         return "processo_protegido"
-    if not _em_conteiner(unidade) and _exe_protegido(dados.get("exe"), s.cfg):
+    conteiner = dados.get("em_conteiner") is True or _em_conteiner(unidade)
+    if not conteiner and _exe_protegido(dados.get("exe"), s.cfg):
         return "processo_protegido"
     return None
 

@@ -142,9 +142,9 @@ class TestProteger(BaseArquivos):
 
     def test_efeito_negado_por_alvo_vira_falhou(self):
         self.sim.arquivo(UPLOAD + "/shell.php", PHP)
-        with mock.patch("guardiao.sistema.Efeitos.mover", side_effect=EfeitoNegado("arquivo_quarentena", "recusa")):
+        with mock.patch("guardiao.sistema.Efeitos.mover", side_effect=EfeitoNegado("arquivo_quarentena", sistema.FORA_DE_UPLOAD)):
             self.assertEqual(arquivos.quarentena(self.amb, self.acao()), "falhou")
-        self.assertEqual(self.ultimo()["motivo"], "alvo: recusa")
+        self.assertEqual(self.ultimo()["motivo"], "alvo: " + sistema.FORA_DE_UPLOAD)
 
     def test_conferencia_da_quarentena(self):
         self.sim.arquivo(UPLOAD + "/shell.php", PHP)
@@ -303,10 +303,6 @@ class TestRecusaDoDestino(BaseArquivos):
                 mock.patch.object(self.amb.leitor, "estado", side_effect=some_depois):
             self.assertTrue(self.motivo(acao=acao).startswith("alvo: "))
         self.sim.arquivo(UPLOAD + "/alvo.txt", PHP)
-        os.symlink(self.sim.caminho(UPLOAD + "/alvo.txt"), self.sim.caminho(UPLOAD + "/link.php"))
-        with mock.patch.object(self.amb.leitor, "estado", return_value=leitura(UPLOAD + "/alvo.txt")), \
-                mock.patch.object(self.amb.leitor, "resumo", return_value="0" * 64):
-            pass
         self.sim.arquivo(UPLOAD + "/b.php", PHP)
         acao_b = self.acao(UPLOAD + "/b.php")
 
@@ -324,6 +320,10 @@ class TestRecusaDoDestino(BaseArquivos):
         acao = self.acao()
         with mock.patch.object(self.amb.leitor, "estado", side_effect=PermissionError(errno.EACCES, "x")):
             self.assertFalse(arquivos._destino_sadio(self.amb, arquivos.destino_de(acao)))
+        os.makedirs(self.sim.caminho(arquivos.destino_de(acao)), exist_ok=True)
+        self.assertFalse(arquivos._destino_sadio(self.amb, arquivos.destino_de(acao)))
+        with mock.patch("guardiao.sistema.Efeitos.mover", side_effect=FileNotFoundError(errno.ENOENT, "x")):
+            self.assertEqual(self.motivo(acao=acao), "o sistema recusou mover (FileNotFoundError)")
 
 
 class TestNomesComControle(BaseArquivos):

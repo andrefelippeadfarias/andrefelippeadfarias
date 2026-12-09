@@ -770,3 +770,34 @@ class TestCostura(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestAmostraHostil(unittest.TestCase):
+    """Fase 3, P-03: o campo hostil opcional `amostra` em upload_suspeito, wp_arquivo e yara_achado."""
+
+    TIPOS = ("upload_suspeito", "wp_arquivo", "yara_achado")
+
+    def dados(self, tipo):
+        from tests.base import valor_padrao
+        campos = modelos.tipo_de_fato(tipo)["campos"]
+        return {n: valor_padrao(e) for n, e in campos.items() if e.get("obrigatorio", True)}
+
+    def test_sem_amostra_continua_valido(self):
+        for tipo in self.TIPOS:
+            with self.subTest(tipo=tipo):
+                fato = modelos.novo_fato(tipo, "c", self.dados(tipo), "2026-12-09T12:00:00Z")
+                self.assertNotIn("amostra", fato.hostil)
+
+    def test_com_amostra_hostil(self):
+        amostra = "<?php\n\teval($_POST['x']);\r\n?>\x00‮" + "a" * 1400
+        for tipo in self.TIPOS:
+            with self.subTest(tipo=tipo):
+                catalogado = modelos.tipo_de_fato(tipo)
+                self.assertIn("amostra", catalogado["hostis"])
+                self.assertFalse(catalogado["campos"]["amostra"]["obrigatorio"])
+                for valor in (amostra, None, ""):
+                    fato = modelos.novo_fato(tipo, "c", {**self.dados(tipo), "amostra": valor}, "2026-12-09T12:00:00Z")
+                    self.assertIn("amostra", fato.hostil)
+                    self.assertNotIn("amostra", fato.sem_hostis().dados)
+                with self.assertRaises(modelos.ContratoInvalido):
+                    modelos.novo_fato(tipo, "c", {**self.dados(tipo), "amostra": 7}, "2026-12-09T12:00:00Z")

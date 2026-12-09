@@ -250,7 +250,7 @@ Campo com `?` aceita nulo; com `*` é opcional. Formatos: caminho, instante, ip,
 | `arquivo_inicializacao` | agendamentos | caminho do arquivo | caminho: caminho; classe: str; usuario: str?; sha256: sha256?; tamanho: int; modo: modo; uid: int; executavel: bool; modificado_em: instante | — |
 | `arquivo_critico` | arquivos | caminho | caminho: caminho; existe: bool; papel: str; tipo: str?; sha256: sha256?; modo: modo?; uid: int?; gid: int?; tamanho: int?; modificado_em: instante? | — |
 | `suid` | arquivos | caminho | caminho: caminho; modo: modo; uid: int; gid: int; suid: bool; sgid: bool; de_pacote: bool?; sha256: sha256? | — |
-| `upload_suspeito` | arquivos | caminho | pasta: caminho; caminho: caminho; nome: str; classe: str; executavel: bool; tamanho: int; uid: int; modo: modo; modificado_em: instante; sha256: sha256? | nome |
+| `upload_suspeito` | arquivos | caminho | pasta: caminho; caminho: caminho; nome: str; classe: str; executavel: bool; tamanho: int; uid: int; modo: modo; modificado_em: instante; sha256: sha256?; amostra: str? (opcional) | nome, amostra |
 | `arquivo_log` | arquivos | caminho | caminho: caminho; tamanho: int; inode: int; modo: modo; uid: int; gid: int; modificado_em: instante | — |
 | `web_exposto` | arquivos | caminho | site: caminho; caminho: caminho; classe: str; tamanho: int; modo: modo; uid: int; legivel_por_outros: bool | — |
 | `wp_config` | arquivos | caminho | site: caminho; caminho: caminho; modo: modo; uid: int; gid: int; legivel_por_outros: bool; edicao_desligada: bool?; depuracao_ligada: bool? | — |
@@ -288,10 +288,10 @@ Campo com `?` aceita nulo; com `*` é opcional. Formatos: caminho, instante, ip,
 | `fail2ban_jaula` | fail2ban | nome da jaula | nome: str; falhas_atuais: int; falhas_total: int; banidos_atuais: int; banidos_total: int; ips: lista_str | — |
 | `wpcli` | wpcli | wpcli | estado: str; versao: str?; sites: int | — |
 | `wp_site` | wpcli | caminho do site | caminho: caminho; usuario: str; verificado: bool; erro: str?; versao: str?; nucleo_ok: bool?; alterados: int; estranhos: int; plugins: int; plugins_desatualizados: int; plugins_alterados: int; plugins_sem_soma: int | — |
-| `wp_arquivo` | wpcli | caminho absoluto do arquivo | site: caminho; caminho: caminho; classe: str; origem: str; plugin: str? | — |
+| `wp_arquivo` | wpcli | caminho absoluto do arquivo | site: caminho; caminho: caminho; classe: str; origem: str; plugin: str?; amostra: str? (opcional) | amostra |
 | `wp_plugin` | wpcli | <16 hex de modelos.chave_de(site)>/<nome> | site: caminho; nome: str; versao: str?; atualizacao: str?; estado: str; soma: str | — |
 | `yarax` | yarax | yarax | estado: str; versao: str?; regras: int?; varridos: int?; executado_em: instante? | — |
-| `yara_achado` | yarax | 16 hex de modelos.chave_de(...) sobre (arquivo, regra) | arquivo: caminho; regra: str; espaco: str?; marcas: lista_str | — |
+| `yara_achado` | yarax | 16 hex de modelos.chave_de(...) sobre (arquivo, regra) | arquivo: caminho; regra: str; espaco: str?; marcas: lista_str; amostra: str? (opcional) | amostra |
 | `ssh_audit` | ssh_audit | ssh_audit | estado: str; versao: str?; porta: int?; programa: str?; fracos_kex: lista_str; fracos_chave: lista_str; fracos_cifra: lista_str; fracos_mac: lista_str; cves: lista_str | — |
 | `backup` | backup | backup | estado: str; ferramenta: str; ultimo: instante?; idade_h: int?; copias: int?; remoto: bool? | — |
 | `reputacao` | reputacao | reputacao | estado: str; atualizada_em: instante?; idade_h: int?; redes_v4: int?; redes_v6: int?; carregada: bool? | — |

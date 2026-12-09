@@ -540,6 +540,67 @@ class TestAcoesProteger(Comum):
         self.sim.programar("nft_aplicar", codigo=1)
         self.assertEqual(fw.recriar_tabela(self.amb, r), "falhou")
 
+    def test_recriar_com_relogio_atrasado_nao_estica_prazo(self):
+        self.proteger()
+        self.nft = NftFalso(self.sim)
+        casos = ((self.acao("isolar_servidor", {}, {"minutos": 30}), ("isolamento", "ipv4"), 1800),
+                 (self.acao("bloquear_ip", {"ip": "203.0.113.9"}, {"duracao": "1h"}), ("banidos4", "203.0.113.9"), 3600),
+                 (self.acao("fechar_porta", {"porta": 8080, "proto": "tcp"}, {"duracao": "24h"}),
+                  ("portas_tcp", "8080"), 86400))
+        for acao, _par, _prazo in casos:
+            self.amb.diario.registrar("feito", acao=acao.para_dict())
+        self.agora = self.agora - timedelta(days=3)   # reinício com o relógio atrasado
+        self.nft.tabela, self.nft.elementos = False, {}
+        self.assertEqual(fw.recriar_tabela(self.amb, self.acao("recriar_tabela", {})), "feito")
+        for _acao, par, prazo in casos:
+            self.assertIn(par, self.nft.elementos)
+            self.assertLessEqual(self.nft.elementos[par], prazo)
+
+    def test_script_com_expira_adulterado_nao_passa_do_prazo(self):
+        a = self.acao("bloquear_ip", {"ip": "203.0.113.9"}, {"duracao": "1h"}).para_dict()
+        i = self.acao("isolar_servidor", {}, {"minutos": 30}).para_dict()
+        sem = self.acao("bloquear_ip", {"ip": "203.0.113.10"}, {"duracao": "1h"}).para_dict()
+        sem["parametros"] = {}
+        ruim = self.acao("bloquear_ip", {"ip": "203.0.113.11"}, {"duracao": "1h"}).para_dict()
+        ruim["parametros"] = {"duracao": "9x"}
+        longe = tempo.iso(self.agora + timedelta(days=300))
+        itens = [{"acao": x, "expira_em": longe} for x in (a, i, sem, ruim)]
+        s = fw.script_da_tabela(self.amb.cfg, [], [], itens, {}, self.agora)
+        self.assertIn("add element inet guardiao banidos4 { 203.0.113.9 timeout 3600s }", s)
+        self.assertIn("add element inet guardiao isolamento { ipv4 timeout 1800s }", s)
+        self.assertNotIn("203.0.113.10", s)
+        self.assertNotIn("203.0.113.11", s)
+
+    def test_isolamento_mantem_telegram_e_dns(self):
+        self.proteger()
+        self.nft = NftFalso(self.sim)
+        self.sim.arquivo("/etc/resolv.conf", "nameserver 10.0.0.2\nnameserver 127.0.0.53\n")
+        self.assertEqual(fw.recriar_tabela(self.amb, self.acao("recriar_tabela", {})), "feito")
+        script = self.nft.scripts[-1]
+        self.assertIn(("essenciais4", "149.154.160.0/20"), self.nft.elementos)
+        self.assertIn(("essenciais4", "10.0.0.2"), self.nft.elementos)
+        self.assertNotIn("127.0.0.53", script)
+        self.assertIn(("essenciais6", "2001:67c:4e8::/48"), self.nft.elementos)
+        self.assertIn(("essenciais6", "2001:b28:f23c::/46"), self.nft.elementos)
+        self.assertTrue(fw.validar_script(script, self.amb.cfg))
+
+    def test_essenciais_com_leitor_falhando(self):
+        self.proteger()
+        self.nft = NftFalso(self.sim)
+        original = fw.rede_local.coletar
+        fw.rede_local.coletar = lambda *a, **k: 1 / 0
+        try:
+            self.assertEqual(fw.recriar_tabela(self.amb, self.acao("recriar_tabela", {})), "feito")
+        finally:
+            fw.rede_local.coletar = original
+        self.assertIn(("essenciais4", "149.154.160.0/20"), self.nft.elementos)
+
+    def test_essenciais_gateway_da_rota(self):
+        self.sim.programar("ip_rotas", saida=json.dumps([{"dst": "default", "gateway": "192.168.1.1",
+                                                          "dev": "eth0", "metric": 100}]))
+        self.sim.arquivo("/etc/resolv.conf", "nameserver 9.9.9.9\nnameserver 9.9.9.9\n")
+        self.assertEqual(fw._essenciais(self.amb, self.agora)[-2:], ["192.168.1.1", "9.9.9.9"])
+
     def test_validador_barra_script_estranho_no_efeito(self):
         # se o script fugir da gramática, o Efeitos recusa antes do nft: vira 'faria'
         a = self.acao("bloquear_ip", {"ip": "203.0.113.9"}, {"duracao": "1h"})
@@ -561,6 +622,14 @@ class TestIsolarTeto(Comum):
         i = self.acao("isolar_servidor", {}, {"minutos": 60})
         self.assertEqual(fw.isolar_servidor(self.amb, i), "feito")
         self.assertEqual(self.nft.elementos[("isolamento", "ipv4")], 600)
+
+
+class TestSemTelegram(Comum):
+    CONFIG = {**Comum.CONFIG, "telegram": {"id_dono": None}}
+
+    def test_telegram_desligado_fica_de_fora(self):
+        texto = "\n".join(fw._essenciais(self.amb, self.agora))
+        self.assertNotIn("149.154.160.0/20", texto)
 
 
 class TestTabelaAusenteUnica(Base):

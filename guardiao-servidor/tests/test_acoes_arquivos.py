@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import errno
 import hashlib
 import os
 import unittest
@@ -9,7 +10,7 @@ from unittest import mock
 
 from guardiao import higiene, modelos, principal, tempo
 from guardiao.acoes import arquivos
-from guardiao.sistema import EfeitoNegado
+from guardiao.sistema import CaminhoRecusado, EfeitoNegado, ErroSistema
 from tests.base import Base
 
 UPLOAD = "/var/www/site/uploads"
@@ -94,9 +95,11 @@ class TestProteger(BaseArquivos):
         self.assertFalse(self.sim.existe(destino))
 
     def test_caminho_codificado_no_diario(self):
-        self.sim.arquivo(UPLOAD + "/a\nb.php", PHP)  # controle no nome: o Efeitos recusa
-        self.assertEqual(arquivos.quarentena(self.amb, self.acao(UPLOAD + "/a\nb.php")), "falhou")
+        self.sim.arquivo(UPLOAD + "/su\nb/a.php", PHP)  # controle numa pasta: o Efeitos recusa
+        self.assertEqual(arquivos.quarentena(self.amb, self.acao(UPLOAD + "/su\nb/a.php")), "falhou")
         self.assertNotIn("\n", self.ultimo()["acao"]["alvo"]["caminho"])
+        self.assertTrue(self.ultimo()["motivo"].startswith("alvo: "))
+        self.assertTrue(self.sim.existe(UPLOAD + "/su\nb/a.php"))
         nome = UPLOAD + "/a b%.php"
         self.sim.arquivo(nome, PHP)
         acao = self.acao(nome)
@@ -118,7 +121,7 @@ class TestProteger(BaseArquivos):
     def test_fora_da_pasta_de_upload(self):
         self.sim.arquivo("/var/www/site/index.php", PHP)
         self.assertEqual(arquivos.quarentena(self.amb, self.acao("/var/www/site/index.php")), "falhou")
-        self.assertEqual(self.ultimo()["motivo"], "o arquivo não está numa pasta de upload configurada")
+        self.assertEqual(self.ultimo()["motivo"], "alvo: o arquivo não está numa pasta de upload configurada")
         self.afirmar_zero_efeitos()
 
     def test_maior_que_o_teto(self):
@@ -129,7 +132,7 @@ class TestProteger(BaseArquivos):
 
     def test_arquivo_inexistente(self):
         self.assertEqual(arquivos.quarentena(self.amb, self.acao()), "falhou")
-        self.assertEqual(self.ultimo()["motivo"], "o sistema recusou a leitura (FileNotFoundError)")
+        self.assertEqual(self.ultimo()["motivo"], "alvo: o sistema recusou a leitura (FileNotFoundError)")
 
     def test_hard_link_recusado_pelo_efeitos(self):
         real = self.sim.arquivo(UPLOAD + "/a.php", PHP)
@@ -141,7 +144,7 @@ class TestProteger(BaseArquivos):
         self.sim.arquivo(UPLOAD + "/shell.php", PHP)
         with mock.patch("guardiao.sistema.Efeitos.mover", side_effect=EfeitoNegado("arquivo_quarentena", "recusa")):
             self.assertEqual(arquivos.quarentena(self.amb, self.acao()), "falhou")
-        self.assertEqual(self.ultimo()["motivo"], "recusa")
+        self.assertEqual(self.ultimo()["motivo"], "alvo: recusa")
 
     def test_conferencia_da_quarentena(self):
         self.sim.arquivo(UPLOAD + "/shell.php", PHP)
@@ -198,6 +201,81 @@ class TestProteger(BaseArquivos):
         self.assertEqual(arquivos.quarentena(self.amb, acao), "feito")
         with mock.patch.object(higiene, "caminho_real", side_effect=ValueError("x")):
             self.assertEqual(arquivos.restaurar(self.amb, acao), "falhou")
+
+
+class TestMotivosDoAlvo(BaseArquivos):
+    """F2: só o que o alvo provoca leva a marca 'alvo: ' (e não conta para o disjuntor)."""
+
+    def setUp(self):
+        super().setUp()
+        self.proteger()
+
+    def motivo(self, caminho=UPLOAD + "/shell.php"):
+        self.assertEqual(arquivos.quarentena(self.amb, self.acao(caminho)), "falhou")
+        return self.ultimo()["motivo"]
+
+    def test_marcados(self):
+        with mock.patch.object(higiene, "caminho_real", side_effect=ValueError("x")):
+            self.assertEqual(self.motivo(), "alvo: caminho fora da forma codificada")
+        self.sim.arquivo(UPLOAD + "/pasta/x", PHP)
+        self.assertEqual(self.motivo(UPLOAD + "/pasta"), "alvo: não é arquivo regular (pasta)")
+        self.sim.arquivo(UPLOAD + "/g.php", b"x" * (1024 * 1024 + 1))
+        self.assertEqual(self.motivo(UPLOAD + "/g.php"), "alvo: arquivo maior que quarentena.tamanho_max_mb")
+        self.assertEqual(self.motivo(UPLOAD + "/sumiu.php"), "alvo: o sistema recusou a leitura (FileNotFoundError)")
+        self.sim.arquivo(UPLOAD + "/arq", PHP)
+        self.assertTrue(self.motivo(UPLOAD + "/arq/x.php").startswith("alvo: "))
+        real = self.sim.arquivo(UPLOAD + "/a.php", PHP)
+        os.link(real, self.sim.caminho(UPLOAD + "/b.php"))
+        self.assertEqual(self.motivo(UPLOAD + "/a.php"), "alvo: o sistema recusou mover (CaminhoRecusado)")
+        self.sim.arquivo(UPLOAD + "/shell.php", PHP)
+        for erro in (FileNotFoundError(errno.ENOENT, "x"), NotADirectoryError(errno.ENOTDIR, "x"),
+                     CaminhoRecusado(errno.ESTALE, "trocado")):
+            with mock.patch("guardiao.sistema.Efeitos.mover", side_effect=erro):
+                self.assertEqual(self.motivo(), f"alvo: o sistema recusou mover ({type(erro).__name__})")
+        with mock.patch.object(self.amb.leitor, "resumo", side_effect=CaminhoRecusado(errno.EMLINK, "x")):
+            self.assertEqual(self.motivo(), "alvo: o sistema recusou a leitura (CaminhoRecusado)")
+
+    def test_sem_marca(self):
+        self.sim.arquivo(UPLOAD + "/shell.php", PHP)
+        casos = ((FileExistsError(errno.EEXIST, "x"), "o destino já existe; nada foi sobrescrito"),
+                 (OSError(errno.ENOSPC, "x"), "o sistema recusou mover (OSError)"),
+                 (PermissionError(errno.EACCES, "x"), "o sistema recusou mover (PermissionError)"),
+                 (ErroSistema("x"), "o sistema recusou mover (ErroSistema)"))
+        for erro, esperado in casos:
+            with mock.patch("guardiao.sistema.Efeitos.mover", side_effect=erro):
+                self.assertEqual(self.motivo(), esperado)
+        with mock.patch.object(self.amb.leitor, "estado", side_effect=PermissionError(errno.EACCES, "x")):
+            self.assertEqual(self.motivo(), "o sistema recusou a leitura (PermissionError)")
+
+
+class TestNomesComControle(BaseArquivos):
+    """F3: webshell com controle no nome do arquivo vai para a quarentena e volta idêntica."""
+
+    def setUp(self):
+        super().setUp()
+        self.proteger()
+
+    def test_vai_e_volta_com_o_mesmo_nome(self):
+        for nome in ("a\nb.php", "a\tb.php", "a\x1bb.php", "x" * 251 + ".php"):
+            with self.subTest(nome=nome[:8]):
+                caminho = f"{UPLOAD}/{nome}"
+                self.sim.arquivo(caminho, PHP + nome.encode(), modo=0o755)
+                acao = self.acao(caminho)
+                self.assertEqual(arquivos.quarentena(self.amb, acao), "feito")
+                self.assertFalse(self.sim.existe(caminho))
+                self.assertEqual(arquivos.restaurar(self.amb, acao), "desfeito")
+                self.assertEqual(self.sim.conteudo(caminho), PHP + nome.encode())
+        linhas = self.amb.diario.arquivo.read_text(encoding="utf-8").split("\n")
+        self.assertEqual(len(linhas) - 1, len(self.diario()))  # uma linha por registro: sem quebra crua
+        for controle in ("\t", "\x1b", "\\n", "\\t", "\\u001b"):
+            self.assertNotIn(controle, "".join(linhas))
+
+    def test_recusados(self):
+        for caminho in (UPLOAD + "/su\nb/a.php", UPLOAD + "/" + "x" * 256, UPLOAD + "/.."):
+            with self.subTest(caminho=caminho[-12:]):
+                self.assertEqual(arquivos.quarentena(self.amb, self.acao(caminho)), "falhou")
+                self.assertTrue(self.ultimo()["motivo"].startswith("alvo: "))
+        self.afirmar_zero_efeitos()
 
 
 class TestContencao(BaseArquivos):

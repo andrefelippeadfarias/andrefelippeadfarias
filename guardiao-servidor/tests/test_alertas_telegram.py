@@ -184,6 +184,29 @@ class TestReceber(BaseTelegram):
                          {"offset": 1, "timeout": 0, "allowed_updates": ["message"]})
         self.assertEqual(self.transporte.pedidos("telegram_enviar"), [])
 
+    def test_encaminhada_ou_de_terceiros_nao_vira_comando(self):
+        for indice, chave in enumerate(telegram._DE_TERCEIROS):
+            mem = {"ultimo_id": 9}
+            atualizacao = self.atualizacao(10 + indice, "/soltar_tudo")
+            atualizacao["message"][chave] = {"type": "user"} if chave == "forward_origin" else 1
+            self.programar(atualizacao)
+            self.assertEqual(telegram.receber(self.amb, mem), [], chave)
+            self.assertEqual(mem["ignoradas"], 1, chave)
+            self.assertEqual(mem["ultimo_id"], 10 + indice, chave)
+        mem = {"ultimo_id": 0}
+        atualizacao = self.atualizacao(1, "/soltar_tudo")
+        atualizacao["message"]["via_bot"] = None  # basta a chave existir
+        self.programar(atualizacao)
+        self.assertEqual(telegram.receber(self.amb, mem), [])
+
+    def test_resposta_digitada_pelo_dono_vale(self):
+        atualizacao = self.atualizacao(10, "/soltar_tudo")
+        atualizacao["message"]["reply_to_message"] = {"message_id": 3, "text": "alerta"}
+        self.programar(atualizacao)
+        self.assertEqual(telegram.receber(self.amb, {"ultimo_id": 9}),
+                         [{"comando": "soltar_tudo", "argumentos": {}}])
+        self.assertEqual(self.comando("/soltar_tudo"), [{"comando": "soltar_tudo", "argumentos": {}}])
+
     def test_velha(self):
         mem = {}
         self.programar(self.atualizacao(7, "/pausar", idade=121), self.atualizacao(8, "/status", idade=120))

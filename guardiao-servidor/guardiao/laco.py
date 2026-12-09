@@ -35,6 +35,7 @@ VERSAO_ARQUIVOS = 1
 LIDOS_RESUMO = 2000
 BOOT_DESCONHECIDO = "desconhecido"
 JANELA_RESUMO_S = 86400
+TETO_AVISO_S = 3600
 
 
 def _canonico(valor) -> str:
@@ -419,6 +420,8 @@ class Guardiao:
             parecer = politica.avaliar(acao, situacao, decisao)
             if not parecer.permitida:
                 self.executor.negar(acao, parecer)
+                if parecer.regra == "teto_por_hora":
+                    self._avisar_teto(acao, situacao)
                 resultado = "negado"
             elif acao.tipo == "recriar_tabela":
                 self._salvar_memoria()  # antes de recriar a tabela do firewall
@@ -432,6 +435,24 @@ class Guardiao:
         if primeira_vez:
             self._perguntar(evento, decisao, tratadas)
         return resultados
+
+    def _avisar_teto(self, acao, situacao) -> None:
+        """Avisa o dono, com urgência e no máximo uma vez por hora e por tipo, que o teto foi atingido.
+
+        Não abre o disjuntor: quem controla muitos IPs desligaria o guardião inteiro só de estourar
+        o teto de bloqueios. Os outros tipos de ação seguem protegendo.
+        """
+        agora = self.amb.relogio()
+        avisados = self.memoria["laco"].get("tetos_avisados")
+        if not isinstance(avisados, dict):
+            avisados = {}
+        anterior = tempo.ler(avisados.get(acao.tipo))
+        if anterior is not None and timedelta(0) <= agora - anterior < timedelta(seconds=TETO_AVISO_S):
+            return
+        avisados[acao.tipo] = tempo.iso(agora)
+        self.memoria["laco"]["tetos_avisados"] = avisados
+        self._gravar = True
+        self._avisar(mensagens.teto_atingido(acao.tipo, politica.teto_de(acao, situacao)), urgente=True)
 
     def _alertar(self, evento, decisao, resultados, primeira_vez, item) -> None:
         alerta = next((a for a in decisao.acoes if a.tipo == "alertar"), None)

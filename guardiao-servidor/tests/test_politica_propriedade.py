@@ -56,6 +56,13 @@ PROCESSOS = {
     400: ({"uid": 1000, "euid": 1000, "exe": "/tmp/x", "comm": "x", "unidade": None}, False),
     401: ({"uid": 33, "euid": 33, "exe": "/dev/shm/kworker", "comm": "kworker", "unidade": None}, False),
     402: ({"uid": 1001, "euid": 1001, "exe": "/home/ana/minera", "comm": "xmrig", "unidade": None}, False),
+    # Nome de programa protegido só protege em pasta de sistema e fora de contêiner (auditoria F1).
+    312: ({"uid": 998, "euid": 998, "exe": "/usr/sbin/cron", "comm": "cron", "unidade": None}, True),
+    410: ({"uid": 33, "euid": 33, "exe": "/tmp/sshd", "comm": "sshd", "unidade": None}, False),
+    411: ({"uid": 33, "euid": 33, "exe": "/dev/shm/ollama", "comm": "ollama", "unidade": None}, False),
+    412: ({"uid": 1000, "euid": 1000, "exe": "/tmp/usr/sbin/sshd", "comm": "sshd", "unidade": None}, False),
+    413: ({"uid": 1000, "euid": 1000, "exe": "/usr/sbin/cron", "comm": "cron",
+           "unidade": "docker-0123456789abcdef.scope"}, False),
 }
 PID_GUARDIAO = os.getpid()
 PIDS_FORA = (9999, 12345)  # não estão na fotografia: desconhecidos

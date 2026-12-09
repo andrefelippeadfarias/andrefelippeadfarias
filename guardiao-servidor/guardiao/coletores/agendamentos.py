@@ -4,6 +4,11 @@ Cron (sistema, cron.d, pastas periódicas, anacron, crontab de cada usuário, in
 unidades do systemd escritas pelo administrador (/etc e /run) mais os temporizadores ativos
 de outras pastas, e os arquivos que rodam no login ou na partida. A linha de comando do cron
 e o ExecStart são texto de terceiros: só vão no campo hostil. Link nunca é seguido.
+
+O limite de MAX_LINHAS conta só linha útil (comentário e linha vazia não gastam o limite), para que
+milhares de linhas "#" não escondam a entrada que vem depois. Fonte que não pôde ser lida por inteiro
+(linhas úteis demais; crontab de usuário truncado, com tempo esgotado ou com código recusado) vira um
+fato de agendamento "ilegivel: causa", que o DPE-01 avisa como novo, sem apagar os fatos das outras fontes.
 """
 from __future__ import annotations
 
@@ -37,10 +42,28 @@ _ARQUIVOS_USUARIO = ((".bashrc", "shell_usuario"), (".profile", "shell_usuario")
 
 # -- analisadores (puros) -------------------------------------------------------
 def _linhas_uteis(texto: str):
-    for numero, linha in enumerate(texto.splitlines()[:MAX_LINHAS], 1):
+    """(numero, linha) das linhas úteis, até MAX_LINHAS delas; comentário e vazia não contam."""
+    entregues = 0
+    for numero, linha in enumerate(texto.splitlines(), 1):
+        limpa = linha.strip()
+        if not limpa or limpa.startswith("#"):
+            continue
+        if entregues >= MAX_LINHAS:
+            return
+        entregues += 1
+        yield numero, limpa
+
+
+def _linhas_demais(texto: str) -> bool:
+    """O texto tem mais de MAX_LINHAS linhas úteis (o excedente não é analisado)."""
+    uteis = 0
+    for linha in texto.splitlines():
         limpa = linha.strip()
         if limpa and not limpa.startswith("#"):
-            yield numero, limpa
+            uteis += 1
+            if uteis > MAX_LINHAS:
+                return True
+    return False
 
 
 def _e_variavel(linha: str) -> bool:
@@ -190,6 +213,19 @@ def _novo_agendamento(c: Coleta, vistos: set, origem: str, arquivo, usuario, hor
     c.fato("agendamento", chave, dados)
 
 
+def _ilegivel(c: Coleta, vistos: set, origem: str, arquivo, usuario, causa: str) -> None:
+    """Marca a fonte que não pôde ser lida por inteiro: a chave nova faz o DPE-01 avisar."""
+    _novo_agendamento(c, vistos, origem, arquivo, usuario, "ilegivel: " + causa, extra="ilegivel")
+
+
+def _crontab(c: Coleta, vistos: set, texto: str, origem: str, arquivo, usuario=None) -> None:
+    """Fatos das entradas de um crontab; `usuario` só no crontab de usuário (sem coluna de usuário)."""
+    for e in _analisar_crontab(texto, usuario is None):
+        _novo_agendamento(c, vistos, origem, arquivo, usuario or e["usuario"], e["horario"], e["comando"])
+    if _linhas_demais(texto):
+        _ilegivel(c, vistos, origem, arquivo, usuario, "linhas demais")
+
+
 def _ler_opcional(leitor, caminho: str):
     try:
         return leitor.ler_texto(caminho, MAX_ARQUIVO)
@@ -201,16 +237,14 @@ def _agendamentos(c: Coleta, leitor, cfg=None) -> None:
     vistos: set = set()
     texto = _ler_opcional(leitor, "/etc/crontab")
     if texto is not None:
-        for e in _analisar_crontab(texto, True):
-            _novo_agendamento(c, vistos, "crontab_sistema", "/etc/crontab", e["usuario"], e["horario"], e["comando"])
+        _crontab(c, vistos, texto, "crontab_sistema", "/etc/crontab")
     for nome in _listar(leitor, "/etc/cron.d"):
         if not _NOME_CRON.fullmatch(nome):
             continue
         caminho = f"/etc/cron.d/{nome}"
         if leitor.estado(caminho).tipo != "arquivo":
             continue  # cron também não segue link nem lê pasta aqui
-        for e in _analisar_crontab(leitor.ler_texto(caminho, MAX_ARQUIVO), True):
-            _novo_agendamento(c, vistos, "cron_d", caminho, e["usuario"], e["horario"], e["comando"])
+        _crontab(c, vistos, leitor.ler_texto(caminho, MAX_ARQUIVO), "cron_d", caminho)
     for periodo in _PERIODICAS:
         pasta = f"/etc/cron.{periodo}"
         for nome in _listar(leitor, pasta):
@@ -226,16 +260,19 @@ def _agendamentos(c: Coleta, leitor, cfg=None) -> None:
     if texto is not None:
         for e in _analisar_anacrontab(texto):
             _novo_agendamento(c, vistos, "anacron", "/etc/anacrontab", "root", e["horario"], e["comando"], extra=e["id"])
+        if _linhas_demais(texto):
+            _ilegivel(c, vistos, "anacron", "/etc/anacrontab", "root", "linhas demais")
     for nome in _donos_de_crontab(leitor, cfg):
         s = leitor.rodar("crontab_usuario", usuario=nome)
         if s.ausente:
             break  # sem cron instalado não há crontab de usuário
         if motivo(s):
-            raise ValueError(f"crontab -l: {motivo(s)}")
+            # um crontab ilegível não pode apagar os fatos das outras fontes
+            _ilegivel(c, vistos, "crontab_usuario", None, nome, motivo(s))
+            continue
         if s.codigo != 0:
             continue  # "no crontab for ..."
-        for e in _analisar_crontab(s.saida, False):
-            _novo_agendamento(c, vistos, "crontab_usuario", None, nome, e["horario"], e["comando"])
+        _crontab(c, vistos, s.saida, "crontab_usuario", None, nome)
     s = leitor.rodar("atq")
     if not s.ausente:
         if motivo(s):

@@ -9,9 +9,16 @@ porque contar derrubaria os sistemas proprios do dono. Quem cobre o resto: arqui
 e pego pelos detectores de arquivo (executavel em pasta de upload, conferencia do WordPress pelo
 wp-cli, regras de webshell do YARA-X); processo com conexao para fora ou shell em socket e pego
 pelos detectores de processo.
+
+O caminho é comparado depois de normalizado (`//tmp/x`, `.../wp-content/./uploads/x` e `..` contam),
+também quando vem colado à opção (`php -f/tmp/x`, `perl -I/tmp/lib`) ou depois de `=`
+(`php --file=/tmp/x.php`). No php, `-d` com diretiva que carrega código (`auto_prepend_file`,
+`auto_append_file`, `allow_url_include`, `include_path`, `extension`, `zend_extension`), separada ou
+colada (`-dauto_prepend_file=...`), é suspeita qualquer que seja o caminho.
 """
 from __future__ import annotations
 
+import posixpath
 import re
 
 _MAX_COMANDO = 400
@@ -22,6 +29,9 @@ CAMINHOS_ESPECIAIS = ("/dev/stdin", "/dev/fd/", "/proc/")
 INTERPRETADORES = frozenset({"python", "perl", "ruby", "php"})
 _CODIGO_NA_LINHA = {"python": ("-c",), "perl": ("-e", "-E"), "ruby": ("-e", "-E"), "php": ("-r", "-B", "-R", "-E", "-F", "-a")}
 
+
+_DIRETIVAS_DE_CODIGO = ("auto_prepend_file", "auto_append_file", "allow_url_include", "include_path",
+                        "extension", "zend_extension")
 
 _PREFIXO = r"(?:/bin/|/usr/bin/)?(?:sh|dash|bash) -c "
 _EMAIL = r"[A-Za-z0-9][A-Za-z0-9._%+-]{0,63}@[A-Za-z0-9.-]{1,190}"
@@ -99,6 +109,42 @@ def _arg_de_codigo(arg: str, opcoes, letras) -> bool:
     return bool(re.fullmatch(r"-[A-Za-z]{2,6}", arg)) and any(c in arg for c in letras)
 
 
+def _normal(caminho: str) -> str:
+    """Caminho absoluto normalizado (o normpath preserva "//" no começo, por isso o lstrip)."""
+    if caminho.startswith("/"):
+        return posixpath.normpath("/" + caminho.lstrip("/"))
+    return caminho
+
+
+def _candidatos(arg: str) -> list:
+    """Textos de um argumento a comparar com as pastas: ele, o que vem colado à opção e o que vem após "="."""
+    textos = [arg]
+    if arg.startswith("-") and not arg.startswith("--") and len(arg) > 2:
+        textos.append(arg[2:])
+    if "=" in arg:
+        textos.append(arg.split("=", 1)[1])
+    return [_normal(t) for t in textos]
+
+
+def _diretiva_de_codigo(args, i: int) -> bool:
+    """`-d NOME=...` ou `-dNOME=...` do php com NOME que carrega código."""
+    a = args[i]
+    if a == "-d":
+        valor = args[i + 1] if i + 1 < len(args) else ""
+    elif a.startswith("-d"):
+        valor = a[2:]
+    else:
+        return False
+    return valor.split("=", 1)[0].strip() in _DIRETIVAS_DE_CODIGO
+
+
+def _caminho_suspeito(arg: str, pastas) -> bool:
+    for t in _candidatos(arg):
+        if t.startswith(pastas) or t + "/" in pastas:
+            return True
+    return False
+
+
 def interpretador_suspeito(nome: str, comando, pastas_extras=()) -> bool:
     """Interpretador com código na linha, pela entrada padrão, ou rodando arquivo de pasta temporária ou de upload."""
     base = (nome or "").rstrip("0123456789.")
@@ -106,12 +152,14 @@ def interpretador_suspeito(nome: str, comando, pastas_extras=()) -> bool:
         return False
     opcoes = _CODIGO_NA_LINHA[base]
     letras = tuple(o[1] for o in opcoes)
-    pastas = PASTAS_TEMPORARIAS + CAMINHOS_ESPECIAIS + tuple(p.rstrip("/") + "/" for p in pastas_extras or ()
+    pastas = PASTAS_TEMPORARIAS + CAMINHOS_ESPECIAIS + tuple(_normal(p).rstrip("/") + "/" for p in pastas_extras or ()
                                         if isinstance(p, str) and p.strip("/"))
     args = comando.split()[1:]
     if not args:
         return True
-    for a in args:
-        if a == "-" or _arg_de_codigo(a, opcoes, letras) or a.startswith(pastas):
+    for i, a in enumerate(args):
+        if a == "-" or _arg_de_codigo(a, opcoes, letras) or _caminho_suspeito(a, pastas):
+            return True
+        if base == "php" and _diretiva_de_codigo(args, i):
             return True
     return False

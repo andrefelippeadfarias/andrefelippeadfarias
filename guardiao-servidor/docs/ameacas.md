@@ -29,11 +29,18 @@ Cada linha é um jeito de dar errado e a trava que impede.
 | Bloquear o seu IP | Os IPs de administradores nunca são bloqueados. IP de onde você entrou com chave é aprendido por 30 dias. O primeiro bloqueio dura só 1 h. `/desbloquear` e `/soltar_tudo` |
 | Fechar a porta do SSH | A porta do SSH é liberada antes de qualquer bloqueio; só fecha porta que não estava na linha de base |
 | Matar o SSH ou a sua sessão | SSH e serviços protegidos nunca são mortos; programa do root nunca é morto; sessão de administrador nunca é encerrada |
-| Isolar o servidor sem volta | Só por comando seu; dura no máximo 60 min; o SSH continua aberto |
+| Isolar o servidor sem volta | Só por comando seu; dura no máximo 60 min e nunca mais que o pedido, mesmo com o relógio do servidor errado. Continuam alcançáveis os administradores, o DNS e o Telegram (para os alertas e o `/soltar_tudo` funcionarem). Honestidade: um invasor que já está dentro pode usar esses dois caminhos (DNS e Telegram) durante o isolamento |
 | Erro no firewall derrubar tudo | A tabela do guardião só bloqueia o que está na lista dele; lista vazia não bloqueia nada |
 | Bloquear peças essenciais | Nunca bloqueia: o próprio servidor, o gateway (a saída para a internet), o DNS, as redes internas, o Telegram |
 | Site atrás de CDN | Erros nos sites só geram alerta por padrão, porque o IP visto seria o da CDN |
-| Uma rajada de bloqueios errados | Limite de ações por hora; passou disso, o disjuntor abre e ele só desfaz |
+| Uma rajada de bloqueios errados | Limite de ações por hora. Passou disso, aquele tipo de ação para até a conta da última hora baixar e você recebe um aviso urgente; as outras proteções continuam. Se o limite desligasse tudo, um ataque vindo de muitos endereços desligaria o guardião |
+| Invasor provocar falhas para abrir o disjuntor | Falha causada pelo alvo (arquivo que sumiu, arquivo com dois nomes, processo que terminou sozinho) não conta. O alerta diz "falhou" e o diário guarda o motivo começando por "alvo:". O disjuntor só abre com dois erros seguidos do próprio guardião ou se o diário não grava |
+| Programa malicioso com nome de programa protegido | sshd, systemd, ollama, docker e cron só são protegidos se estiverem numa pasta do sistema. Uma cópia com o mesmo nome em `/tmp`, na pasta do site ou num contêiner não ganha proteção |
+| Lista de reputação envenenada | Lista que toca rede privada, Telegram, Cloudflare ou as faixas de `web.cdn_redes` é recusada inteira; a anterior continua valendo. Linha larga demais é ignorada |
+| Comando falso pelo Telegram | Mensagem encaminhada ou enviada por outro robô nunca vira comando; você tem de digitar o comando |
+| Texto disfarçado para enganar a IA | Antes de procurar o golpe, o guardião desfaz letras parecidas de outros alfabetos, números no lugar de letras, letras separadas por espaço e aspas tipográficas |
+| Esconder agendamento no cron | Comentário não esconde mais entrada. Crontab que não dá para ler inteiro gera alerta de agendamento novo com o horário "ilegivel: ..." |
+| Arquivo com nome estranho escapar da quarentena | Nome com quebra de linha ou outro caractere invisível vai para a quarentena normalmente |
 | O guardião cair com bloqueios ativos | Todo bloqueio tem prazo dentro do próprio Linux e vence sozinho. Comandos de emergência no README |
 | Reinício do servidor | Os bloqueios somem (fica aberto, não trancado); o guardião reaplica só o tempo que faltava |
 | Arquivo legítimo na quarentena | Só nas pastas de upload configuradas, até 50 MB, com limite por hora; volta idêntico |

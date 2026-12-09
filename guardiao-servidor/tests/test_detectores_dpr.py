@@ -185,6 +185,12 @@ class TestDPR(Base):
                        cmdline="sh -c id")
         self.assertEqual(self.pids("DPR-06", self.php_fpm(), sh), [301])
 
+    def test_dpr06_php_com_caminho_colado_conta(self):
+        """AU-01: `php -f/tmp/x` com pai web não escapa por ter a opção colada ao caminho."""
+        php = self.proc(302, ppid=300, exe="/usr/bin/php8.3", comm="php8.3", uid=33, usuario="www-data",
+                        cmdline="php -f/tmp/x")
+        self.assertEqual(self.pids("DPR-06", self.php_fpm(), php), [302])
+
     def test_dpr06_sh_do_site_filho_do_cron_nao_conta(self):
         cron = self.proc(310, exe="/usr/sbin/cron", comm="cron", uid=0, usuario="root", cmdline="/usr/sbin/cron -f",
                          unidade="cron.service")

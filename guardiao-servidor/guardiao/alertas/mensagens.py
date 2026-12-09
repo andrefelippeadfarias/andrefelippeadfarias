@@ -76,7 +76,8 @@ def cortar(texto: str, limite: int = LIMITE) -> str:
 
 def _fora(valor) -> str:
     """Valor vindo do servidor: limpo, curto e sem nada que vire link, menção ou comando."""
-    return higiene.desarmar(higiene.limpar(valor, 200))
+    # mascara antes de desarmar: depois de desarmado "https://u:senha@h" não é mais reconhecido (F3-01)
+    return higiene.desarmar(higiene.mascarar_segredos(higiene.limpar(valor, 200)))
 
 
 def _valor(valor) -> str:
@@ -198,6 +199,21 @@ def sem_bloqueio(acao) -> str:
     titulo = modelos.do_catalogo("acoes", acao.tipo)["titulo"] if isinstance(acao, modelos.Acao) else "a ação"
     return cortar(f"[Gravidade ALTA] Não consegui bloquear.\n\nAção: {titulo}.\n"
                   "O ataque pode continuar. Confira o servidor e o firewall o quanto antes.")
+
+
+def teto_atingido(tipo, teto) -> str:
+    """Aviso de que um tipo de ação bateu no teto por hora e o guardião parou de fazê-la sozinho."""
+    try:
+        titulo = modelos.do_catalogo("acoes", tipo)["titulo"]
+    except modelos.ContratoInvalido:
+        titulo = "uma ação"
+    vezes = f"{teto} vezes " if isinstance(teto, int) and not isinstance(teto, bool) else ""
+    return cortar(
+        f"[Gravidade ALTA] Limite por hora atingido\n\nAção: {titulo}.\n"
+        f"O guardião já fez isso {vezes}na última hora, que é o limite configurado. Até essa conta baixar "
+        "ele não faz mais essa ação sozinho. As outras proteções continuam valendo.\n\n"
+        "Costuma ser ataque vindo de muitos endereços ao mesmo tempo, ou uma regra pegando gente demais. "
+        "Para ver o que foi feito: sudo guardiao acoes. Para desfazer todos os bloqueios: /soltar_tudo.")
 
 
 def descongelado_por_prazo(id_acao, pid, resultado, tentativa=1, desistiu=False) -> str:

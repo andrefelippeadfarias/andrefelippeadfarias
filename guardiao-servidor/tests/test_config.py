@@ -232,6 +232,27 @@ class TestFaixas(Base):
         self.assertRecusa("web.comandos_aceitos", ["/usr/sbin/sendmail", "/usr/sbin/sendmail"], "item repetido")
         self.assertRecusa("web.comandos_aceitos", [f"/usr/bin/p{i}" for i in range(17)], "de 0 a 16 itens")
 
+    def test_cdn_redes_do_web(self):
+        self.assertEqual(list(config.validar({}).web.cdn_redes), [])
+        self.assertVale("web.cdn_redes", [])
+        self.assertVale("web.cdn_redes", ["151.101.0.0/16", "203.0.113.7", "2a04:4e40::/32", "2001:db8::1"])
+        self.assertVale("web.cdn_redes", ["10.0.0.0/8", "2400::/16"])
+        self.assertVale("web.cdn_redes", [f"198.51.{i}.0/24" for i in range(64)])
+        cfg = config.validar({"web": {"cdn_redes": ["151.101.7.9/16", "::ffff:1.2.3.0/120"]}})
+        self.assertEqual(list(cfg.web.cdn_redes), ["151.101.0.0/16", "1.2.3.0/24"])
+        self.assertRecusa("web.cdn_redes", ["cdn.exemplo.com"], "prefixo de /8")
+        self.assertRecusa("web.cdn_redes", ["1.2.3.4/33"])
+        self.assertRecusa("web.cdn_redes", ["10.0.0.0/7"], "prefixo de /8")
+        self.assertRecusa("web.cdn_redes", ["2400::/15"], "/16")
+        self.assertRecusa("web.cdn_redes", ["0.0.0.0/0"])
+        self.assertRecusa("web.cdn_redes", ["1.2.3.4.5"], "prefixo de /8")
+        self.assertRecusa("web.cdn_redes", ["::ffff:1.0.0.0/100"], "prefixo de /8")
+        self.assertRecusa("web.cdn_redes", ["151.101.0.0/16", "151.101.0.0/16"], "item repetido")
+        self.assertRecusa("web.cdn_redes", ["151.101.0.0/16", "151.101.9.9/16"], "item repetido")
+        self.assertRecusa("web.cdn_redes", [f"198.51.{i}.0/24" for i in range(65)], "de 0 a 64 itens")
+        self.assertRecusa("web.cdn_redes", "151.101.0.0/16", "esperada lista")
+        self.assertRecusa("web.cdn_redes", [151], "esperado texto")
+
     def test_uids_extras_do_ollama(self):
         self.assertEqual(list(config.validar({}).ollama.uids_extras), [])
         self.assertVale("ollama.uids_extras", [])

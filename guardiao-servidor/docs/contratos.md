@@ -173,6 +173,7 @@ Tudo é opcional; o padrão vale quando a chave falta. Regras cruzadas: prazos d
 | `web.logs` | array | 0 a 32 itens; cada `^/[A-Za-z0-9._@%+=:,~/ -]{0,1023}$` | `[]` |
 | `web.usuarios_web` | array | 0 a 16 itens; cada `^[A-Za-z0-9_][A-Za-z0-9_.@-]{0,63}$` | `["www-data"]` |
 | `web.comandos_aceitos` | array | 0 a 16 itens, sem repetição; cada `^/[A-Za-z0-9._/+-]{1,254}$`, sem `..`; programas que o servidor web pode chamar por `sh -c` sem alarme (DAU-02, DPR-06) | `["/usr/sbin/sendmail"]` |
+| `web.cdn_redes` | array | 0 a 64 itens, sem repetição; cada IP ou prefixo (bits de máquina são zerados) não mais largo que /8 (IPv4) ou /16 (IPv6); faixas da CDN ou do proxy na frente do site: lista de reputação que toque nelas é recusada inteira (além das faixas públicas da Cloudflare, já embutidas) | `[]` |
 | `web.bloqueio_automatico` | boolean | — | `false` |
 | `web.limiar_erros` | integer | 20 a 5000 | `100` |
 | `web.janela_s` | integer | 60 a 3600 | `300` |

@@ -246,10 +246,12 @@ Atenção: algumas regras valem mesmo com a linha de base (por exemplo, outra co
 
 ## 4. Quando o disjuntor abre (modo contenção)
 
-O disjuntor abre quando o guardião faz ações demais numa hora ou erra duas vezes seguidas. Ele avisa "entrou em modo de contenção", para de agir e só desfaz.
+O disjuntor abre quando o próprio guardião erra duas vezes seguidas, ou quando o diário não grava. Ele avisa "entrou em modo de contenção", para de agir e só desfaz. Falha causada pelo alvo (arquivo que sumiu, arquivo com dois nomes, processo que terminou sozinho) não conta: o alerta diz "falhou" e o motivo no diário começa por "alvo:".
+
+Ações demais numa hora não abrem o disjuntor. Só aquele tipo de ação para até a conta da última hora baixar, e você recebe um aviso urgente. As outras proteções continuam.
 
 1. Veja o motivo no alerta e em `sudo guardiao acoes -n 30`.
-2. Se foi ataque grande de verdade (muitos IPs), é normal. Se foram erros, rode `sudo guardiao diagnostico`.
+2. Se foram erros, rode `sudo guardiao diagnostico`.
 3. Quando estiver tudo certo: `sudo guardiao modo proteger`.
 
 ## 5. Trocar o modelo do Ollama
@@ -267,6 +269,16 @@ Se alguém trocar o modelo sem você, o guardião percebe pela impressão digita
 2. `sudo systemctl restart guardiao`.
 3. Se o guardião não subir: `sudo journalctl -u guardiao -n 50` mostra o motivo.
 4. O `configurar-telegram` guarda o config de antes em `config.json.anterior`, na mesma pasta. Para voltar: `sudo cp /etc/guardiao/config.json.anterior /etc/guardiao/config.json` e reinicie.
+
+### Meu site fica atrás de uma CDN
+
+CDN é um serviço que fica na frente do site (por exemplo, a Cloudflare). A Cloudflare já vem protegida de fábrica: uma lista de reputação que a toque é recusada inteira. Para outra CDN, ponha as faixas dela em `web.cdn_redes` no `/etc/guardiao/config.json`:
+
+```json
+"web": { "cdn_redes": ["151.101.0.0/16", "2a04:4e40::/32"] }
+```
+
+Depois rode `sudo systemctl restart guardiao`.
 
 ### O guardião alerta quando o meu site roda um programa
 

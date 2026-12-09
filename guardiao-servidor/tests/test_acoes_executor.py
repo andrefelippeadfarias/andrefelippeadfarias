@@ -388,3 +388,123 @@ class TestCongeladoPorPrazo(BaseProcessos):
         # passados 30 dias, esquece
         self.avancar(31 * 86400)
         self.assertEqual(self.executor.liberados(), frozenset())
+
+
+class TestFalhaDoAlvo(BaseProcessos):
+    """F2: falha provocada pelo alvo (sumiu, mudou, forma insegura) não abre o disjuntor."""
+
+    CONFIG = dict(BaseProcessos.CONFIG, web={"pastas_upload": ["/var/www/site/uploads"]},
+                  quarentena={"tamanho_max_mb": 1})
+    UPLOAD = "/var/www/site/uploads"
+    PHP = b"<?php system($_GET['c']); ?>\n"
+
+    def setUp(self):
+        super().setUp()
+        self.executor = ex.Executor(self.amb)
+        self.proteger()
+
+    def quarentena(self, nome):
+        from guardiao import higiene
+        return modelos.nova_acao("quarentena_arquivo", {"caminho": higiene.caminho_seguro(f"{self.UPLOAD}/{nome}")},
+                                 {}, "ev-0123456789ab", "regra", tempo.iso(self.agora))
+
+    def falhas_seguidas(self):
+        return self.amb.estado()[0].get("executor", {}).get("falhas_seguidas", 0)
+
+    def afirmar_ligado(self):
+        self.assertFalse(self.amb.estado()[0]["disjuntor"]["aberto"])
+        self.assertEqual(self.falhas_seguidas(), 0)
+        self.assertEqual(principal.modo_efetivo(self.amb), "proteger")
+
+    def afirmar_desligado(self):
+        self.assertTrue(self.amb.estado()[0]["disjuntor"]["aberto"])
+        self.assertEqual(principal.modo_efetivo(self.amb), "contencao")
+
+    def falha_de_mecanismo(self, nome):
+        import errno
+        self.sim.arquivo(f"{self.UPLOAD}/{nome}", self.PHP)
+        self.sim.falhar("mover", OSError(errno.ENOSPC, "disco cheio"))
+        self.assertEqual(self.executor.aplicar(self.quarentena(nome)), "falhou")
+        self.assertFalse(self.diario()[-1]["motivo"].startswith("alvo: "))
+
+    def test_hard_link(self):
+        import os
+        for n in ("a", "b"):
+            real = self.sim.arquivo(f"{self.UPLOAD}/{n}.php", self.PHP)
+            os.link(real, self.sim.caminho(f"{self.UPLOAD}/{n}-copia.txt"))
+            self.assertEqual(self.executor.aplicar(self.quarentena(f"{n}.php")), "falhou")
+            self.assertTrue(self.diario()[-1]["motivo"].startswith("alvo: "))
+        self.afirmar_ligado()
+
+    def test_arquivo_que_sumiu(self):
+        for n in ("a", "b"):
+            self.assertEqual(self.executor.aplicar(self.quarentena(f"{n}.php")), "falhou")
+        self.afirmar_ligado()
+
+    def test_arquivo_maior_que_o_teto(self):
+        for n in ("a", "b"):
+            self.sim.arquivo(f"{self.UPLOAD}/{n}.php", b"x" * (1024 * 1024 + 1))
+            self.assertEqual(self.executor.aplicar(self.quarentena(f"{n}.php")), "falhou")
+        self.afirmar_ligado()
+
+    def test_processos_que_terminaram_antes_do_sinal(self):
+        for pid in (4242, 4243):
+            self.assertEqual(self.executor.aplicar(self.acao(pid=pid, origem="regra")), "falhou")
+        self.afirmar_ligado()
+
+    def test_sessoes_que_ja_tinham_fechado(self):
+        self.sim.programar("loginctl_encerrar_sessao", codigo=1)
+        self.sim.programar("loginctl_sessao", codigo=1, erro="Session 7 not found")
+        for _ in range(2):
+            acao = modelos.nova_acao("encerrar_sessao", {"sessao": "7", "usuario": "www-data"}, {}, "ev-0123456789ab", "regra",
+                                     tempo.iso(self.agora))
+            self.assertEqual(self.executor.aplicar(acao), "falhou")
+        self.afirmar_ligado()
+
+    def test_duas_falhas_de_mecanismo_abrem(self):
+        self.falha_de_mecanismo("a.php")
+        self.falha_de_mecanismo("b.php")
+        self.afirmar_desligado()
+
+    def test_sessao_com_loginctl_recusando_e_sessao_viva_conta(self):
+        self.sim.programar("loginctl_encerrar_sessao", codigo=1)
+        self.sim.programar("loginctl_sessao", "Id=7\nState=active\n")
+        for _ in range(2):
+            acao = modelos.nova_acao("encerrar_sessao", {"sessao": "7", "usuario": "www-data"}, {}, "ev-0123456789ab", "regra",
+                                     tempo.iso(self.agora))
+            self.assertEqual(self.executor.aplicar(acao), "falhou")
+        self.afirmar_desligado()
+
+    def test_mecanismo_alvo_mecanismo_abre(self):
+        self.falha_de_mecanismo("a.php")
+        self.assertEqual(self.executor.aplicar(self.quarentena("sumiu.php")), "falhou")
+        self.assertEqual(self.falhas_seguidas(), 1)
+        self.falha_de_mecanismo("b.php")
+        self.afirmar_desligado()
+
+    def test_mecanismo_feito_mecanismo_nao_abre(self):
+        self.falha_de_mecanismo("a.php")
+        self.sim.arquivo(f"{self.UPLOAD}/bom.php", self.PHP)
+        self.assertEqual(self.executor.aplicar(self.quarentena("bom.php")), "feito")
+        self.falha_de_mecanismo("b.php")
+        self.assertFalse(self.amb.estado()[0]["disjuntor"]["aberto"])
+        self.assertEqual(self.falhas_seguidas(), 1)
+
+    def test_falha_do_alvo_exige_mesma_acao_e_diario_legivel(self):
+        acao = self.quarentena("x.php")
+        self.amb.diario.registrar("falhou", acao=acao.para_dict(), motivo="alvo: sumiu")
+        self.assertTrue(self.executor._falha_do_alvo(acao))
+        self.assertFalse(self.executor._falha_do_alvo(self.quarentena("y.php")))
+        self.amb.diario.registrar("feito", acao=acao.para_dict(), motivo="alvo: sumiu")
+        self.assertFalse(self.executor._falha_do_alvo(acao))
+        self.amb.diario.registrar("falhou", motivo="alvo: sem ação")
+        self.assertFalse(self.executor._falha_do_alvo(acao))
+        with mock.patch.object(self.amb.diario, "ultimos", side_effect=ErroDiario("x")):
+            self.assertFalse(self.executor._falha_do_alvo(acao))
+        with mock.patch.object(self.amb.diario, "ultimos", return_value=[]):
+            self.assertFalse(self.executor._falha_do_alvo(acao))
+
+    def test_marca_chega_intacta_ao_diario(self):
+        acao = self.quarentena("x.php")
+        self.amb.diario.registrar("falhou", acao=acao.para_dict(), motivo="alvo: o arquivo sumiu")
+        self.assertEqual(self.amb.diario.ultimos(1)[0]["motivo"], "alvo: o arquivo sumiu")

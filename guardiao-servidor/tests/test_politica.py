@@ -13,7 +13,9 @@ EV = "ev-0123456789ab"
 ADMIN_V6 = "2001:db8:1234::/48"
 
 
-class TestPolitica(Base):
+class _BasePolitica(Base):
+    """Cenário e ajudantes comuns aos testes da política."""
+
     CONFIG = {
         "administradores": {"ips": ["198.51.100.0/24", "8.8.4.4", "2a00:1450:4001:81a::1"], "usuarios": ["admin"]},
         "telegram": {"id_dono": 1},
@@ -77,6 +79,13 @@ class TestPolitica(Base):
         object.__setattr__(acao, "alvo", {"ip": ip})
         return acao
 
+    def proc_acao(self, tipo, pid, inicio, origem="regra", boot=BOOT_ID):
+        return self.acao(tipo, {"pid": pid, "inicio": inicio, "boot_id": boot},
+                         {"duracao": "1h"} if tipo == "congelar_processo" else None, origem=origem)
+
+
+
+class TestPolitica(_BasePolitica):
     def test_ja_liberado(self):
         # FAL-01c: processo já solto (pelo dono ou pelo prazo) não é congelado de novo sozinho
         liberado = politica.montar_situacao(self.cfg, "proteger", self.agora, self.foto,
@@ -113,9 +122,6 @@ class TestPolitica(Base):
         p = politica.avaliar(self.proc_acao("congelar_processo", 777, 7), root, self.dec("critica"))
         self.assertEqual((p.permitida, p.regra), (False, "processo_do_root"))
 
-    def proc_acao(self, tipo, pid, inicio, origem="regra", boot=BOOT_ID):
-        return self.acao(tipo, {"pid": pid, "inicio": inicio, "boot_id": boot},
-                         {"duracao": "1h"} if tipo == "congelar_processo" else None, origem=origem)
 
     # -- situação ------------------------------------------------------------------------
     def test_montar_situacao(self):
@@ -381,3 +387,53 @@ class TestPolitica(Base):
                 acao = self.acao("quarentena_arquivo", {"caminho": f"/var/www/uploads/{rnd.randrange(10 ** 6)}.php"})
             p = politica.avaliar(acao, self.sit, self.dec("critica"))
             self.assertTrue(p.permitida, (acao.tipo, acao.alvo, p.regra))
+
+
+class TestExecutavelProtegidoPorCaminho(_BasePolitica):
+    """Proteção por nome só vale em pasta de sistema e fora de contêiner (auditoria F1)."""
+
+    def regra_de(self, tipo, **proc):
+        foto = self.fotografia(self.proc(7000, 3, **proc))
+        sit = politica.Situacao(**{**self.sit.__dict__, "foto": foto})
+        return self.av(self.proc_acao(tipo, 7000, 3), sit=sit).regra
+
+    def test_copia_fora_de_pasta_de_sistema_nao_e_protegida(self):
+        for exe in ("/tmp/sshd", "/dev/shm/systemd", "/var/www/site/uploads/ollama", "/home/x/cron",
+                    "/tmp/usr/sbin/sshd", "/var/tmp/dockerd"):
+            for tipo in ("congelar_processo", "encerrar_processo"):
+                with self.subTest(exe=exe, tipo=tipo):
+                    self.assertNotEqual(self.regra_de(tipo, uid=33, exe=exe), "processo_protegido")
+
+    def test_programa_em_pasta_de_sistema_e_protegido(self):
+        for exe in ("/usr/sbin/sshd", "/usr/local/bin/ollama", "/usr/bin/dockerd",
+                    "/usr/bin/containerd-shim-runc-v2", "/usr/sbin/cron", "/usr/sbin/nginx", "/opt/guardiao/bin/python3"):
+            with self.subTest(exe=exe):
+                self.assertEqual(self.regra_de("congelar_processo", uid=998, exe=exe), "processo_protegido")
+
+    def test_formas_estranhas_do_caminho(self):
+        # binário trocado por atualização de pacote continua protegido
+        self.assertTrue(politica._exe_protegido("/usr/sbin/sshd (deleted)", self.cfg))
+        for exe in ("sshd", "usr/sbin/sshd", "/usr/sbin/../../tmp/sshd", "/tmp/sshd (deleted)"):
+            with self.subTest(exe=exe):
+                self.assertFalse(politica._exe_protegido(exe, self.cfg))
+
+    def test_exe_que_nao_e_texto(self):
+        self.assertFalse(politica._exe_protegido(["/usr/sbin/sshd"], self.cfg))
+        self.assertFalse(politica._exe_protegido(None, self.cfg))
+
+    def test_conteiner_nao_herda_protecao_por_caminho(self):
+        for unidade in ("docker-0123abcd.scope", "libpod-ff00.scope", "crio-1a.scope", "cri-containerd-9.scope"):
+            with self.subTest(unidade=unidade):
+                self.assertNotEqual(self.regra_de("congelar_processo", uid=1000, exe="/usr/sbin/cron",
+                                                  unidade=unidade), "processo_protegido")
+        self.assertEqual(self.regra_de("congelar_processo", uid=1000, exe="/usr/sbin/cron",
+                                       unidade="cron.service"), "processo_protegido")
+        self.assertFalse(politica._em_conteiner("docker-xyz.scope"))
+        self.assertFalse(politica._em_conteiner(None))
+
+    def test_root_e_unidade_continuam(self):
+        self.assertEqual(self.regra_de("congelar_processo", uid=0, exe="/tmp/sshd"), "processo_do_root")
+        self.assertEqual(self.regra_de("congelar_processo", uid=1000, exe="/tmp/x", unidade="ssh.service"),
+                         "processo_protegido")
+        self.assertEqual(self.regra_de("congelar_processo", uid=1000, exe="/tmp/x", unidade="docker-ab.scope"),
+                         "permitida")

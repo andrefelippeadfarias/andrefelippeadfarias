@@ -813,3 +813,56 @@ class TestEsperaTrava(BaseLaco):
         self.assertEqual(len(chamadas), 120)
         self.assertEqual(laco.ESPERA_TRAVA_S, 60)
         notificar.assert_not_called()
+
+
+class TestTetoPorHora(BaseLaco):
+    """Bater no teto por hora avisa o dono uma vez por hora e por tipo, sem abrir o disjuntor (REDE-02)."""
+    CONFIG = {**BaseLaco.CONFIG, "tetos": {"bloqueios_hora": 1}}
+    IPS = ("81.2.69.161", "81.2.69.162", "81.2.69.163", "81.2.69.164", "81.2.69.165", "81.2.69.166")
+
+    def setUp(self):
+        super().setUp()
+        self.proteger()
+        self.nft = NftFalso(self.sim)
+        self.telegram_ok()
+
+    def estourar(self, ips):
+        for ip in ips:
+            self.avancar(10)
+            self.coleta.fatos = {"ssh_falha": self.falhas_ssh(ip=ip)}
+            self.g.ciclo()
+
+    def avisos(self) -> int:
+        return sum("Limite por hora atingido" in t for t in self.enviadas())
+
+    def test_avisa_uma_vez_e_segue_protegendo(self):
+        self.estourar(self.IPS[:4])
+        negados = [r for r in self.registros("negado", "bloquear_ip") if r["motivo"] == "teto_por_hora"]
+        self.assertGreaterEqual(len(negados), 2)
+        self.assertEqual(principal.modo_efetivo(self.amb), "proteger")
+        self.assertEqual(self.avisos(), 1)
+        self.assertIn("1 vezes", next(t for t in self.enviadas() if "Limite por hora" in t))
+        self.assertIn("bloquear_ip", self.g.memoria["laco"]["tetos_avisados"])
+        # outro tipo de ação continua sendo executado
+        self.avancar(10)
+        self.programar_processo()
+        r = self.g.ciclo()
+        self.assertIn("feito", [x[2] for x in r["acoes"] if x[1] != "bloquear_ip"])
+        # passada mais de uma hora, estourar de novo avisa de novo
+        self.avancar(laco.TETO_AVISO_S + 60)
+        self.estourar(self.IPS[4:])
+        self.assertEqual(self.avisos(), 2)
+
+    def test_memoria_estranha_nao_quebra(self):
+        for n, lixo in enumerate(("texto", ["x"], {"bloquear_ip": 5}, {"bloquear_ip": "ontem"})):
+            with self.subTest(lixo=lixo):
+                self.g.memoria["laco"]["tetos_avisados"] = lixo
+                self.estourar([f"81.2.{70 + n}.{i}" for i in (10, 11, 12)])
+                self.assertIsInstance(self.g.memoria["laco"]["tetos_avisados"]["bloquear_ip"], str)
+        self.assertEqual(principal.modo_efetivo(self.amb), "proteger")
+
+    def test_aviso_no_futuro_nao_cala(self):
+        futuro = tempo.iso(self.agora + laco.timedelta(hours=5))
+        self.g.memoria["laco"]["tetos_avisados"] = {"bloquear_ip": futuro}
+        self.estourar(self.IPS[:3])
+        self.assertEqual(self.avisos(), 1)

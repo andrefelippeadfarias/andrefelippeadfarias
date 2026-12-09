@@ -22,6 +22,8 @@ from .modelos import ContratoInvalido, Lista, Mapa, json_estrito
 TAMANHO_MAX = 262144          # bytes do arquivo de config
 PREFIXO_MIN_V4 = 8            # prefixo de administrador não mais largo que /8
 PREFIXO_MIN_V6 = 32           # o equivalente em IPv6: o bloco de um provedor inteiro
+CDN_MIN_V4 = 8                # faixa de CDN não mais larga que /8 (IPv4)
+CDN_MIN_V6 = 16               # nem que /16 (IPv6)
 PRIMEIRO_BLOQUEIO_MAX = "24h"
 SUBPASTAS = ("quarentena", "evidencias", "pedidos", "amostras", "relatorios")
 # Pastas que nunca podem ser "pasta de upload": a quarentena move arquivos de dentro delas.
@@ -44,6 +46,7 @@ PADROES = {
     "url_loopback": r"^http://(127\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}|\[::1\])(:[0-9]{1,5})?/?$",
     "ip": r"^[0-9A-Fa-f:.]{2,45}$",
     "rede": r"^([0-9.]{7,15}(/([89]|[12][0-9]|3[0-2]))?|[0-9A-Fa-f.]*:[0-9A-Fa-f:.]*(/(3[2-9]|[4-9][0-9]|1[01][0-9]|12[0-8]))?)$",
+    "rede_cdn": r"^([0-9.]{7,15}(/([89]|[12][0-9]|3[0-2]))?|[0-9A-Fa-f.]*:[0-9A-Fa-f:.]*(/(1[6-9]|[2-9][0-9]|1[01][0-9]|12[0-8]))?)$",
 }
 _SUBIDA = re.compile(r"(^|/)\.\.(/|$)")  # segmento `..` em caminho; o schema recusa com a mesma expressão
 PADRAO_SUBIDA = _SUBIDA.pattern
@@ -60,6 +63,7 @@ _FORMATO = {
     "url_loopback": "o Ollama só pode ficar em loopback e em porta de 1024 a 65535: use http://127.0.0.1:11434 ou http://[::1]:11434",
     "ip": "não é um endereço IP válido",
     "rede": f"esperado IP ou prefixo de /{PREFIXO_MIN_V4} a /32 (IPv4) ou de /{PREFIXO_MIN_V6} a /128 (IPv6)",
+    "rede_cdn": f"esperado IP ou prefixo de /{CDN_MIN_V4} a /32 (IPv4) ou de /{CDN_MIN_V6} a /128 (IPv6)",
 }
 
 
@@ -162,6 +166,9 @@ ESPEC = {
         "comandos_aceitos": _lista(_texto("programa", None, "programa"), 16,
                                    "Programas que o servidor web pode chamar por `sh -c` sem alarme (ex.: o envio de e-mail do PHP).",
                                    ("/usr/sbin/sendmail",)),
+        "cdn_redes": _lista(_texto("rede_cdn", None, "IP ou prefixo"), 64,
+                            "Faixas de IP da CDN ou do proxy que fica na frente do site. "
+                            "O guardião nunca carrega lista de reputação que toque nelas."),
         "bloqueio_automatico": _bool(False, "Bloquear IP por log web. Desligado por padrão: atrás de CDN o IP é o da CDN."),
         "limiar_erros": _int(100, 20, 5000, "Erros de um IP, dentro da janela, que contam como rajada."),
         "janela_s": _int(300, 60, 3600, "Janela dos erros web, em segundos."),
@@ -293,6 +300,8 @@ def _texto_ok(forma: str, valor, onde: str, problemas: list):
         return ip
     if forma == "rede":
         return _rede(valor, onde, problemas)
+    if forma == "rede_cdn":
+        return _rede_cdn(valor, onde, problemas)
     return valor
 
 
@@ -319,6 +328,16 @@ def _rede(valor: str, onde: str, problemas: list):
     minimo = PREFIXO_MIN_V4 if objeto.version == 4 else PREFIXO_MIN_V6
     if objeto.prefixlen < minimo or objeto.network_address.is_unspecified:
         problemas.append(f"{onde}: {_FORMATO['rede']}")
+        return None
+    return rede
+
+
+def _rede_cdn(valor: str, onde: str, problemas: list):
+    """Faixa de CDN: bits de máquina são zerados; não pode ser mais larga que /8 (IPv4) ou /16 (IPv6)."""
+    rede = higiene.rede_canonica(valor, estrita=False)
+    objeto = ipaddress.ip_network(rede) if rede else None
+    if objeto is None or objeto.prefixlen < (CDN_MIN_V4 if objeto.version == 4 else CDN_MIN_V6):
+        problemas.append(f"{onde}: {_FORMATO['rede_cdn']}")
         return None
     return rede
 

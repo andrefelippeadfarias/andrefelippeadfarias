@@ -114,6 +114,18 @@ class TestVigentes(Base):
         self.assertEqual(itens[0]["expira_em"], tempo.iso(self.agora + timedelta(hours=1)))
         self.assertEqual(v.vigentes([self.reg("feito", c)], self.agora + timedelta(minutes=61)), [])
 
+    def test_relogio_atrasado_nao_estica_prazo(self):
+        a = self.acao("isolar_servidor", {}, {"minutos": 30})
+        b = self.acao("bloquear_ip", {"ip": "203.0.113.9"}, {"duracao": "1h"})
+        regs = [self.reg("feito", a), self.reg("feito", b)]
+        agora = self.agora - timedelta(days=3)
+        itens = v.vigentes(regs, agora)
+        self.assertEqual(len(itens), 2)
+        for item, prazo in zip(itens, (1800, 3600)):
+            self.assertLessEqual(item["restam_s"], prazo)
+            self.assertLessEqual(tempo.ler(item["expira_em"]), agora + timedelta(seconds=prazo))
+            self.assertEqual(item["feito_em"], tempo.iso(self.agora))
+
     def test_de_rede(self):
         itens = [{"acao": {"tipo": t}} for t in ("bloquear_ip", "bloquear_saida", "fechar_porta", "isolar_servidor",
                                                  "congelar_processo", "quarentena_arquivo")]

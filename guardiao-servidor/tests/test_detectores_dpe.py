@@ -76,6 +76,20 @@ class TestDPE(Base):
         self.assertNotIn("203.0.113.5", json.dumps(modelos.descongelar({"r": e.resumo, "e": e.entidade})))
         self.conferir_alvos(e)
 
+    def test_dpe01_crontab_ilegivel_avisa(self):
+        """AG-02: o fato "ilegivel" de um crontab que não pôde ser lido por inteiro é novo e avisa."""
+        velho = self.agendamento("a" * 16)
+        ileg = self.agendamento("f" * 16, origem="crontab_usuario", arquivo=None, usuario="www-data",
+                                horario="ilegivel: saída truncada", comando=None)
+        modelos.validar_fato(ileg)
+        eventos = dpe.detectar_dpe_01(self.fotografia(velho, ileg), self.cfg, self.agora, self.base_de(velho))
+        self.assertEqual(len(eventos), 1)
+        e = eventos[0]
+        self.assertEqual(e.resumo["horario"], "ilegivel: saída truncada")
+        self.assertEqual(e.resumo["usuario"], "www-data")
+        self.assertEqual(modelos.descongelar(e.hostil), {})
+        self.conferir_alvos(e)
+
     def test_dpe01_na_base_sem_base_e_nao_coletado(self):
         f = self.agendamento("a" * 16)
         self.assertEqual(dpe.detectar_dpe_01(self.fotografia(f), self.cfg, self.agora, self.base_de(f)), [])

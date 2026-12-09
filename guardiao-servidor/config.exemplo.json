@@ -75,6 +75,7 @@
     "comandos_aceitos": [
       "/usr/sbin/sendmail"
     ],
+    "cdn_redes": [],
     "bloqueio_automatico": false,
     "limiar_erros": 100,
     "janela_s": 300

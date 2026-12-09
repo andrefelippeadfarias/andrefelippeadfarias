@@ -123,10 +123,13 @@ class TestProteger(BaseProcessos):
 
     def test_ja_terminado(self):
         self.assertEqual(processos.congelar(self.amb, self.acao()), "falhou")
+        self.assertEqual(self.diario()[-1]["motivo"], "alvo: o processo já terminou")  # F2: do alvo
         self.assertEqual(processos.encerrar(self.amb, self.acao("encerrar_processo")), "feito")
         self.assertEqual(self.diario()[-1]["depois"], {"estado": "ja_terminado"})
+        self.assertEqual(self.diario()[-1]["motivo"], "o processo já terminou")  # não é falha: sem marca
         self.assertEqual(processos.descongelar(self.amb, self.acao()), "desfeito")
         self.assertEqual(self.diario()[-1]["depois"], {"estado": "ja_terminado"})
+        self.assertEqual(self.diario()[-1]["motivo"], "o processo já terminou")
 
     def test_encerrar_com_sigterm(self):
         p = self.processo()
@@ -163,8 +166,12 @@ class TestProteger(BaseProcessos):
         self.sim.processo(4242, inicio=99, ignora_term=True)
         self.sim.arquivo("/proc/4242/stat", linha_stat(4242, 99, "S"))
         self.amb.dormir = self.dormidas.append
-        with mock.patch.object(processos, "_sinal", side_effect=[None, ("terminado", "o processo já terminou")]):
+        with mock.patch.object(processos, "_sinal", side_effect=[None, ("terminado", "alvo: o processo já terminou")]):
             self.assertEqual(processos.encerrar(self.amb, self.acao("encerrar_processo")), "feito")
+        self.assertEqual(self.diario()[-1]["motivo"], "o processo já terminou")
+        with mock.patch.object(processos, "_sinal", side_effect=[None, ("divergente", "pid de outro")]):
+            self.assertEqual(processos.encerrar(self.amb, self.acao("encerrar_processo")), "feito")
+        self.assertEqual(self.diario()[-1]["motivo"], "pid de outro")
         with mock.patch.object(processos, "_sinal", side_effect=[None, ("falha", "falha ao enviar o sinal (X)")]):
             self.assertEqual(processos.encerrar(self.amb, self.acao("encerrar_processo")), "falhou")
 
@@ -239,13 +246,27 @@ class TestSessao(BaseProcessos):
         self.sim.programar("loginctl_encerrar_sessao")
         self.assertEqual(processos.encerrar_sessao(self.amb, self.sessao()), "incerto")
 
+    def test_sessao_ja_fechada_e_motivo_do_alvo(self):
+        self.sim.programar("loginctl_encerrar_sessao", codigo=1)
+        self.sim.programar("loginctl_sessao", codigo=1, erro="Session 7 not found")
+        self.assertEqual(processos.encerrar_sessao(self.amb, self.sessao()), "falhou")
+        self.assertEqual(self.diario()[-1]["motivo"], "alvo: a sessão já tinha terminado")
+
+    def test_loginctl_recusa_com_sessao_viva_nao_e_do_alvo(self):
+        self.sim.programar("loginctl_encerrar_sessao", codigo=1)
+        self.sim.programar("loginctl_sessao", "Id=7\nState=active\n")
+        self.assertEqual(processos.encerrar_sessao(self.amb, self.sessao()), "falhou")
+        self.assertEqual(self.diario()[-1]["motivo"], "loginctl recusou (código 1)")
+
     def test_falhas(self):
         self.assertEqual(processos.encerrar_sessao(self.amb, self.sessao("c1")), "falhou")
+        self.assertEqual(self.diario()[-1]["motivo"], "alvo: id de sessão fora do formato numérico")
         self.assertEqual(processos.encerrar_sessao(self.amb, self.sessao("0")), "falhou")
         self.assertEqual(processos.encerrar_sessao(self.amb, self.sessao()), "falhou")  # loginctl ausente
+        self.assertEqual(self.diario()[-1]["motivo"], "loginctl ausente")
         self.sim.programar("loginctl_encerrar_sessao", codigo=1)
         self.assertEqual(processos.encerrar_sessao(self.amb, self.sessao()), "falhou")
-        self.assertIn("código 1", self.diario()[-1]["motivo"])
+        self.assertEqual(self.diario()[-1]["motivo"], "loginctl recusou (código 1)")  # conferência sem resposta
         with mock.patch("guardiao.sistema.Efeitos.rodar", side_effect=OSError("x")):
             self.assertEqual(processos.encerrar_sessao(self.amb, self.sessao()), "falhou")
         self.assertEqual(self.sim.comandos("loginctl_encerrar_sessao")[0].args, {"sessao": "7"})

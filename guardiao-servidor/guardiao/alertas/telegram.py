@@ -117,13 +117,24 @@ def interpretar(texto, cfg) -> dict:
     return {"resposta": "desconhecido"}
 
 
+# Chaves que mostram que o texto não foi digitado pelo dono (encaminhado, bot inline etc.).
+_DE_TERCEIROS = ("forward_origin", "forward_from", "forward_from_chat", "forward_from_message_id",
+                 "forward_sender_name", "forward_signature", "forward_date", "is_automatic_forward", "via_bot",
+                 "sender_chat", "sender_business_bot", "business_connection_id", "external_reply")
+
+
 def _do_dono(msg, dono) -> bool:
+    """Só texto digitado pelo próprio dono, na conversa privada dele, vira pedido.
+
+    Mensagem encaminhada ou vinda de bot inline é recusada só pela presença da chave.
+    """
     if not isinstance(msg, dict):
         return False
     remetente, conversa = msg.get("from"), msg.get("chat")
     return (isinstance(remetente, dict) and isinstance(conversa, dict) and conversa.get("type") == "private"
             and remetente.get("id") == dono and conversa.get("id") == dono
-            and not isinstance(dono, bool) and isinstance(msg.get("text"), str))
+            and not isinstance(dono, bool) and isinstance(msg.get("text"), str)
+            and not any(chave in msg for chave in _DE_TERCEIROS))
 
 
 def receber(amb, memoria: dict) -> list:

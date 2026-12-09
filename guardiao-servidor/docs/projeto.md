@@ -101,10 +101,11 @@ Travas principais (a lista completa de 20 caminhos de trancamento está no Anexo
 - Todo bloqueio de rede tem prazo no kernel. Desfaz-se sozinho mesmo com o guardião morto.
 - A tabela de firewall do guardião só consegue fechar, nunca abrir, e não toca no ufw nem no Docker.
 - Nunca bloqueia: IPs de administradores (fixos e aprendidos por login com chave), loopback, IPs próprios, gateway, DNS, Telegram.
-- Nunca fecha a porta do SSH. Nunca mata processo do root, sshd, systemd, o guardião ou o Ollama.
+- Nunca fecha a porta do SSH. Nunca mata processo do root, sshd, systemd, o guardião ou o Ollama (pelo nome, só quando o programa está numa pasta do sistema).
 - Se o CrowdSec estiver instalado e banir um administrador, o guardião desfaz na hora e avisa. O checklist exige os administradores na lista de permissões do CrowdSec.
 - Nunca bane por um pacote só. O endereço de origem de um pacote avulso pode ser falsificado, e isso baniria um inocente.
-- Tetos por hora por tipo de ação. Passou do teto ou deu dois erros seguidos: disjuntor, só desfaz.
+- Tetos por hora por tipo de ação. Passou do teto: aquele tipo de ação para até a conta da última hora baixar, e o dono recebe um aviso urgente (um por hora e por tipo); as outras proteções continuam. Se o teto desligasse tudo, um ataque vindo de muitos endereços desligaria o guardião.
+- Disjuntor (só desfaz): abre com dois erros seguidos do próprio guardião ou se o diário não grava. Falha causada pelo alvo (arquivo que sumiu, arquivo com dois nomes, processo que terminou sozinho) não conta; o diário guarda o motivo começando por "alvo:".
 - Só aceita linha de log com origem confiável do journald. Linha forjada com `logger` é ignorada.
 - `modo proteger` só liga com linha de base aprovada, Telegram testado, administradores definidos e ensaio feito.
 - O checklist nunca "corrige" nada sozinho. Mostra o passo a passo, com aviso onde há risco de trancamento.
@@ -475,12 +476,12 @@ Os catálogos completos, com id, título, gravidade e passos de cada item, saem 
 |---|---|
 | Banir o IP do dono | Regra de administradores antes de qualquer bloqueio; IP aprendido por login com chave (30 dias); primeiro bloqueio de 1 h; `/desbloquear` e `/soltar_tudo` |
 | Fechar a porta do SSH | Regra de aceite do SSH antes dos bloqueios de porta; só fecha porta fora da linha de base |
-| Matar o sshd ou a sessão do dono | Protegidos por unidade e por executável; processo do root nunca é morto; sessão de administrador confiável nunca é encerrada |
-| Isolamento sem volta | Só por comando; prazo de até 60 min no kernel; SSH continua aberto |
+| Matar o sshd ou a sessão do dono | Protegidos por unidade e por executável (o nome só protege se o programa estiver numa pasta do sistema; cópia em `/tmp` ou em contêiner não ganha proteção); processo do root nunca é morto; sessão de administrador confiável nunca é encerrada |
+| Isolamento sem volta | Só por comando; prazo de até 60 min no kernel, nunca maior que o pedido mesmo com relógio errado; SSH, DNS e Telegram continuam alcançáveis |
 | Erro na tabela derruba tudo | Modelo constante; todo bloqueio consulta um conjunto do guardião; conjunto vazio não bloqueia nada |
 | Banir infraestrutura | Lista embutida: loopback, IPs próprios, gateway, DNS, metadados da nuvem, redes privadas, Telegram |
 | Site atrás de CDN | Log web só alerta por padrão; nunca usar X-Forwarded-For |
-| Rajada de bloqueios errados | Tetos por hora; disjuntor |
+| Rajada de bloqueios errados | Tetos por hora (para só aquele tipo e avisa o dono); disjuntor só com dois erros do próprio guardião |
 | Guardião cai com bloqueios ativos | Prazo no kernel; `guardiao soltar-tudo` e `nft delete table inet guardiao` documentados para o console do provedor |
 | Reinício do servidor | A tabela some (fica aberto, não trancado); o guardião reaplica só o tempo restante |
 | Quarentena de arquivo legítimo | Só nas pastas configuradas; até 50 MB; teto por hora; restauração idêntica |
@@ -515,7 +516,7 @@ Os catálogos completos, com id, título, gravidade e passos de cada item, saem 
 | Docker | `docker ps -q` e `docker inspect <ids>` | JSON | Conferir `Privileged`, `CapAdd`, `PidMode`, `Mounts`, `SecurityOpt`, `PortBindings` com `HostIp` vazio ou `0.0.0.0`. O `ss` do servidor não vê sockets de dentro dos contêineres |
 | Bancos | `redis-cli -h 127.0.0.1 PING`; `psql -XAt -c "select type,database,user_name,address,netmask,auth_method,error from pg_hba_file_rules"`; `mysql -B -N -e "select user,host,plugin,authentication_string='' from mysql.user"` | Texto | `NOAUTH` no Redis quer dizer "tem senha" e sai em stdout com código 0. No MySQL o `plugin` não distingue conta sem senha; vale o booleano, e conta por socket não conta. No MariaDB 10.4 ou mais novo a consulta muda. Banco em contêiner aparece como `docker-proxy` |
 | Backup | `restic snapshots --json --latest 1` ou `borg list --json --last 1 <repo>` | JSON | No borg 2 o comando é `borg repo-list` |
-| Spamhaus DROP | Download de `drop_v4.json` e `drop_v6.json` | NDJSON com `cidr` | Aceitar só linhas com `cidr`. Arquivo vazio ou erro mantém o conjunto antigo. Conjuntos `reputacao4` e `reputacao6` (intervalos) entram na tabela do Anexo A, com descarte depois das regras de administradores e de resposta |
+| Spamhaus DROP | Download de `drop_v4.json` e `drop_v6.json` | NDJSON com `cidr` | Aceitar só linhas com `cidr`, até /10 (v4) e /24 (v6). Lista que toca infraestrutura (redes privadas, Telegram, NAT64, 6to4, Cloudflare, `web.cdn_redes`) é recusada inteira. Arquivo vazio ou erro mantém o conjunto antigo. Conjuntos `reputacao4` e `reputacao6` (intervalos) entram na tabela do Anexo A, com descarte depois das regras de administradores e de resposta |
 | Aviso de queda | `GET https://hc-ping.com/<uuid>`, com `/fail` quando um adaptador crítico parar | HTTP 200 | O endereço fica em arquivo 0600 |
 | journald (núcleo) | `journalctl -o json --no-pager --after-cursor <cursor>` | JSON por linha | Aceitar só entradas com `_UID=0`, `_EXE` do sshd (`sshd`, `sshd-session`, `sshd-auth`) e unidade do SSH; `_UID=0` é o campo que separa o sshd verdadeiro de um rodado por usuário comum. Cursor inexistente devolve o diário inteiro: teto de linhas e conferência de data. No OpenSSH 9.8 ou mais novo as mensagens vêm de `sshd-session`. Com `ssh.socket`, a porta real está no `ss` |
 

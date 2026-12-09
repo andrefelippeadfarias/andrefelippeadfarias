@@ -10,8 +10,9 @@ import ipaddress
 import json
 import re
 
-from guardiao import principal, tempo
+from guardiao import higiene, politica, principal, tempo
 from guardiao.acoes import vigentes as vig
+from guardiao.coletores import rede_local
 from guardiao.coletores.firewall import tabela_ausente
 from guardiao.sistema import EfeitoNegado
 
@@ -186,6 +187,22 @@ def _elementos_da_acao(acao: dict) -> list:
     raise ValueError("não é ação de rede")
 
 
+def teto_isolamento_s(cfg, segundos: int) -> int:
+    """Segundos de isolamento permitidos: no máximo 1 hora e no máximo `isolamento.max_min` do config."""
+    teto = int((cfg.get("isolamento") or {}).get("max_min") or 60)
+    return min(segundos, teto * 60, 3600)
+
+
+def _limite_s(cfg, acao: dict):
+    """Maior tempo que a ação pode ter no kernel (prazo original e tetos), None se não tem prazo."""
+    prazo = vig.prazo_s(acao)
+    if prazo is None:
+        return None
+    if acao.get("tipo") == "isolar_servidor":
+        prazo = teto_isolamento_s(cfg, prazo)
+    return min(prazo, TETO_S)
+
+
 def script_da_tabela(cfg, admins, essenciais, vigentes_de_rede, reputacao, agora) -> str:
     """A transação de partida: `add table; delete table; table {…}` e os elementos com o tempo restante."""
     linhas = list(_ABERTURA) + [tabela(cfg)]
@@ -201,7 +218,10 @@ def script_da_tabela(cfg, admins, essenciais, vigentes_de_rede, reputacao, agora
     prazos: dict = {}
     for item in vigentes_de_rede or ():
         try:
-            restam = tempo.epoch(item["expira_em"]) - tempo.epoch(agora)
+            limite = _limite_s(cfg, item["acao"])
+            if limite is None:
+                continue
+            restam = min(tempo.epoch(item["expira_em"]) - tempo.epoch(agora), limite)
             for par in _elementos_da_acao(item["acao"]):
                 if _canonico(*par) == par[1]:
                     prazos[par] = max(prazos.get(par, 0), min(restam, TETO_S))
@@ -363,9 +383,8 @@ def fechar_porta(amb, acao) -> str:
 
 
 def isolar_servidor(amb, acao) -> str:
-    teto = int((amb.cfg.get("isolamento") or {}).get("max_min") or 60)
-    minutos = min(int(acao.parametros["minutos"]), teto, 60)
-    return _aplicar_elementos(amb, acao, _elementos_da_acao(acao.para_dict()), minutos * 60)
+    segundos = teto_isolamento_s(amb.cfg, int(acao.parametros["minutos"]) * 60)
+    return _aplicar_elementos(amb, acao, _elementos_da_acao(acao.para_dict()), segundos)
 
 
 def desfazer_elementos(amb, acao, em_qualquer_modo: bool = False) -> str:
@@ -457,13 +476,38 @@ def _admins_e_reputacao(amb) -> tuple:
     return list(amb.cfg["administradores"]["ips"]) + list(aprendidos), reputacao
 
 
+def _dns_e_gateway(amb, agora) -> list:
+    """DNS e gateway que a máquina usa agora, só endereços públicos ou privados (loopback fica de fora)."""
+    coleta = rede_local.coletar(amb.leitor, amb.cfg, agora, tipos=("dns", "rota_padrao"))
+    enderecos = []
+    for fato in coleta.fatos:
+        if fato.tipo == "dns":
+            enderecos += list(fato.dados.get("servidores") or ())
+        elif fato.tipo == "rota_padrao":
+            enderecos.append(fato.dados.get("gateway"))
+    canonicos = [higiene.ip_canonico(e) for e in enderecos if isinstance(e, str)]
+    return [e for e in canonicos if e and higiene.alcance(e) in ("publica", "privada")]
+
+
+def _essenciais(amb, agora) -> list:
+    """Destinos que o isolamento deixa passar: config, faixas do Telegram (se ligado), DNS e gateway."""
+    lista = [ip for grupo in (amb.cfg.get("essenciais") or {}).values() if isinstance(grupo, list)
+             for ip in grupo]
+    if (amb.cfg.get("telegram") or {}).get("id_dono") is not None:
+        lista += [str(r) for r in politica.TELEGRAM]
+    try:
+        lista += _dns_e_gateway(amb, agora)
+    except Exception:  # noqa: BLE001 - recriar a tabela nunca falha por causa desta leitura
+        pass
+    return list(dict.fromkeys(lista))
+
+
 def recriar_tabela(amb, acao) -> str:
     """Remonta a tabela inteira numa transação, com os bloqueios vigentes pelo tempo restante."""
     amb.diario.registrar("intencao", acao=acao.para_dict())
     agora = amb.relogio()
     admins, reputacao = _admins_e_reputacao(amb)
-    essenciais = [ip for lista in (amb.cfg.get("essenciais") or {}).values() if isinstance(lista, list)
-                  for ip in lista]
+    essenciais = _essenciais(amb, agora)
     rede = vig.de_rede(vig.vigentes(amb.diario.ultimos(LIDOS_DO_DIARIO), agora))
     script = script_da_tabela(amb.cfg, admins, essenciais, rede, reputacao, agora)
     try:

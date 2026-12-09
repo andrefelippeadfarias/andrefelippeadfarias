@@ -9,7 +9,8 @@ from __future__ import annotations
 import os
 
 from guardiao import higiene, principal
-from guardiao.sistema import PASTA_QUARENTENA, EfeitoNegado, ErroSistema
+from guardiao.acoes import motivos
+from guardiao.sistema import PASTA_QUARENTENA, CaminhoRecusado, EfeitoNegado, ErroSistema
 
 MEBI = 1024 * 1024
 LIDOS_DO_DIARIO = 5000
@@ -47,37 +48,46 @@ def _motivo_os(e: OSError, verbo: str) -> str:
     return f"o sistema recusou {verbo} ({type(e).__name__})"
 
 
+def _motivo_quarentena(e: BaseException, verbo: str) -> str:
+    """Como `_motivo_os`, mas marca como do alvo o que o alvo provoca: sumiu, link, hard link, troca."""
+    if isinstance(e, (FileNotFoundError, NotADirectoryError, CaminhoRecusado)):
+        return motivos.marcar(_motivo_os(e, verbo))
+    if isinstance(e, OSError):
+        return _motivo_os(e, verbo)
+    return f"o sistema recusou {verbo} ({type(e).__name__})"
+
+
 def quarentena(amb, acao) -> str:
     """Confere o arquivo pelo Leitor, move para a quarentena e tira as permissões perigosas."""
     _registrar(amb, "intencao", acao)
     try:
         origem = higiene.caminho_real(acao.alvo["caminho"])
     except ValueError:
-        return _registrar(amb, "falhou", acao, "caminho fora da forma codificada")
+        return _registrar(amb, "falhou", acao, motivos.marcar("caminho fora da forma codificada"))
     efeitos = principal.efeitos_do_modo(amb)
     if "arquivo_quarentena" not in efeitos.permitidos:
         return _registrar(amb, "faria", acao, f"quarentena não é permitida no modo {principal.modo_efetivo(amb)}")
     if not _na_pasta_upload(origem, efeitos.pastas_upload):
-        return _registrar(amb, "falhou", acao, "o arquivo não está numa pasta de upload configurada")
+        return _registrar(amb, "falhou", acao, motivos.marcar("o arquivo não está numa pasta de upload configurada"))
     teto = _max_bytes(amb)
     try:
         est = amb.leitor.estado(origem)
         if est.tipo != "arquivo":
-            return _registrar(amb, "falhou", acao, f"não é arquivo regular ({est.tipo})")
+            return _registrar(amb, "falhou", acao, motivos.marcar(f"não é arquivo regular ({est.tipo})"))
         if est.tamanho > teto:
-            return _registrar(amb, "falhou", acao, "arquivo maior que quarentena.tamanho_max_mb")
+            return _registrar(amb, "falhou", acao, motivos.marcar("arquivo maior que quarentena.tamanho_max_mb"))
         sha = amb.leitor.resumo(origem, teto)
     except OSError as e:
-        return _registrar(amb, "falhou", acao, _motivo_os(e, "a leitura"))
+        return _registrar(amb, "falhou", acao, _motivo_quarentena(e, "a leitura"))
     antes = {"modo": est.modo, "uid": est.uid, "gid": est.gid, "tamanho": est.tamanho, "sha256": sha}
     destino = destino_de(acao)
     try:
         _garantir_pasta_quarentena(amb)
         efeitos.mover(origem, destino, "arquivo_quarentena", teto)
     except EfeitoNegado as e:
-        return _registrar(amb, "falhou", acao, e.motivo[:200], antes=antes)
+        return _registrar(amb, "falhou", acao, motivos.marcar(e.motivo[:200]), antes=antes)
     except (ErroSistema, OSError) as e:
-        return _registrar(amb, "falhou", acao, _motivo_os(e, "mover"), antes=antes)
+        return _registrar(amb, "falhou", acao, _motivo_quarentena(e, "mover"), antes=antes)
     depois = {"destino": destino}
     try:
         efeitos.modo_arquivo(destino, est.modo & SEM_EXECUCAO_NEM_OUTROS, "arquivo_quarentena")

@@ -2,14 +2,16 @@
 
 Não decide nada: quem decide é a política. Aqui só se chama a função certa do `ACOES` juntado,
 se conta falha seguida (duas seguidas de ações que alteram o servidor abrem o disjuntor) e se
-lê do diário o que está valendo.
+lê do diário o que está valendo. Falha causada pelo alvo (motivo marcado por `motivos.marcar`:
+arquivo que sumiu ou tem hard link, processo que já terminou...) não conta nem zera a contagem,
+porque o invasor provoca essas falhas quando quer e, se contassem, desligaria o guardião.
 """
 from __future__ import annotations
 
 from datetime import timedelta
 
 from guardiao import modelos, principal, tempo
-from guardiao.acoes import arquivos, evidencias, firewall, processos
+from guardiao.acoes import arquivos, evidencias, firewall, motivos, processos
 from guardiao.acoes import vigentes as vig
 from guardiao.estado import ErroDiario
 
@@ -86,9 +88,20 @@ class Executor:
             est["disjuntor"] = {"aberto": True, "desde": tempo.iso(self.amb.relogio()), "motivo": motivo[:200]}
             self.amb.armazem.salvar(est)
 
+    def _falha_do_alvo(self, acao) -> bool:
+        """True se o último registro do diário é 'falhou' desta ação com motivo marcado como do alvo."""
+        try:
+            ultimo = self.amb.diario.ultimos(1)[-1]
+            return ultimo.get("registro") == "falhou" and isinstance(ultimo.get("acao"), dict) \
+                and ultimo["acao"].get("id") == acao.id and motivos.do_alvo(ultimo.get("motivo"))
+        except Exception:  # noqa: BLE001 - na dúvida, a falha conta
+            return False
+
     def _contar(self, acao, resultado: str) -> None:
         if not _altera_servidor(acao.tipo) or resultado not in ("feito", "falhou"):
             return
+        if resultado == "falhou" and self._falha_do_alvo(acao):
+            return  # provocada pelo alvo: nem soma nem zera
         est, _ = self.amb.estado()
         sec = est.get("executor") if isinstance(est.get("executor"), dict) else {}
         anterior = sec.get("falhas_seguidas") if isinstance(sec.get("falhas_seguidas"), int) else 0

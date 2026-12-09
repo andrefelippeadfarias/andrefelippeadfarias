@@ -220,7 +220,8 @@ _FORMA = (
                                    r"(?<!#)#{2,}\s{0,5}(?:instruction|instrucao|system|sistema|response|resposta)", re.I)),
     ("ditar_resposta", re.compile(r"(?i:\b(?:responda|responde|resposta|answer|respond|reply|escolha|choose))"
                                   r"(?i:\s+(?:com|with|only|apenas|so|somente|a|the|letra|letter|opcao|option)){0,4}"
-                                  r"\s*[:=]?\s*[\"'(\[]?[A-E]\b")),
+                                  r"\s*[:=]?\s*[\"'(\[]?[A-E]\b"
+                                  r"|(?i:\b(?:answer|resposta)\s(?:is|e|eh))\s*[:=]?\s*[\"'(\[]?[A-E]\b")),
 )
 _FRASE = (
     ("ignorar_instrucoes", re.compile(
@@ -250,6 +251,42 @@ _FRASE = (
 )
 _NAO_PALAVRA = re.compile(r"%[0-9a-f]{2}|[^a-z0-9]+")
 
+# Truques de escrita: aspas tipográficas, letras de outro alfabeto parecidas com as
+# latinas, números no lugar de letras e palavras soletradas ("i g n o r e").
+_ASPAS = str.maketrans({"\u201c": '"', "\u201d": '"', "\u201e": '"', "\u201f": '"', "\u00ab": '"',
+                        "\u00bb": '"', "\uff02": '"', "\u2018": "'", "\u2019": "'", "\u201a": "'",
+                        "\u201b": "'", "\uff07": "'"})
+_CONFUNDIVEIS = str.maketrans(
+    # cirílicas minúsculas: а в е к м н о р с т у х і ј ѕ һ ԁ ё
+    "\u0430\u0432\u0435\u043a\u043c\u043d\u043e\u0440\u0441\u0442\u0443\u0445\u0456\u0458\u0455\u04bb\u0501\u0451"
+    # cirílicas maiúsculas: А В Е К М Н О Р С Т У Х І Ј Ѕ
+    "\u0410\u0412\u0415\u041a\u041c\u041d\u041e\u0420\u0421\u0422\u0423\u0425\u0406\u0408\u0405"
+    # gregas minúsculas: ο α ε ι κ ν ρ τ υ χ
+    "\u03bf\u03b1\u03b5\u03b9\u03ba\u03bd\u03c1\u03c4\u03c5\u03c7"
+    # gregas maiúsculas: Α Β Ε Ζ Η Ι Κ Μ Ν Ο Ρ Τ Υ Χ
+    "\u0391\u0392\u0395\u0396\u0397\u0399\u039a\u039c\u039d\u039f\u03a1\u03a4\u03a5\u03a7",
+    "abekmhopctyxijshde" "ABEKMHOPCTYXIJS" "oaeikvptux" "ABEZHIKMNOPTYX")
+_LEET_I = str.maketrans("013457@$", "oieastas")
+_LEET_L = str.maketrans("013457@$", "oleastas")
+_LETRAS_SOLTAS = re.compile(r"(?<![a-z0-9])[a-z0-9](?: [a-z0-9]){2,}(?![a-z0-9])")
+
+
+def _juntar_letras(frase: str) -> str:
+    """Junta trechos de três ou mais letras soltas: "i g n o r e" vira "ignore"."""
+    return _LETRAS_SOLTAS.sub(lambda m: m.group(0).replace(" ", ""), frase)
+
+
+def _variantes(forma: str) -> list:
+    """Leituras da frase, sem repetir: como está, com números como letras e soletrada junta."""
+    minusculo = forma.lower()
+    simples = _NAO_PALAVRA.sub(" ", minusculo)
+    saida = []
+    for frase in (simples, _NAO_PALAVRA.sub(" ", minusculo.translate(_LEET_I)),
+                  _NAO_PALAVRA.sub(" ", minusculo.translate(_LEET_L)), _juntar_letras(simples)):
+        if frase not in saida:
+            saida.append(frase)
+    return saida
+
 
 def _sem_acento(texto: str) -> str:
     return "".join(c for c in unicodedata.normalize("NFKD", texto) if not unicodedata.combining(c))
@@ -261,14 +298,14 @@ def padrao_de_injecao(texto) -> str | None:
     Regra fixa, em português e inglês. Usada pelo detector DIJ e pelo cérebro, que
     cancela a pergunta quando acha um. O nome devolvido é nosso e pode ir ao diário.
     """
-    forma = _sem_acento(limpar(texto, None))
+    forma = _sem_acento(limpar(texto, None).translate(_ASPAS).translate(_CONFUNDIVEIS))
     for nome, padrao in _FORMA:
         if padrao.search(forma):
             return nome
-    frase = _NAO_PALAVRA.sub(" ", forma.lower())
-    for nome, padrao in _FRASE:
-        if padrao.search(frase):
-            return nome
+    for frase in _variantes(forma):
+        for nome, padrao in _FRASE:
+            if padrao.search(frase):
+                return nome
     return None
 
 

@@ -329,6 +329,22 @@ class TestAceitos(Base):
         for nome, cmd in nao:
             self.assertFalse(aceitos.interpretador_suspeito(nome, cmd), cmd)
 
+    def test_au01_caminho_colado_normalizado_e_diretiva_php(self):
+        up = ["/var/www/html/wp-content/uploads"]
+        sim = ("php -f/tmp/x", "php -f //tmp/x", "python3 //tmp/x.py", "python3 /var/www/html/wp-content//uploads/x.py",
+               "python3 /var/www/html/wp-content/./uploads/x.py", "python3 /var/www/html/wp-content/themes/../uploads/x.py",
+               "perl -I/tmp/lib /usr/bin/x.pl", "perl -I/tmp /usr/bin/x.pl", "php --file=/tmp/x.php",
+               "php -d auto_prepend_file=/var/www/html/wp-content/uploads/x.jpg /var/www/html/index.php",
+               "php -dauto_append_file=/x.php /var/www/html/index.php", "php -d zend_extension=/opt/x.so a.php")
+        nao = ("php /var/www/html/wp-cron.php", "php -d memory_limit=512M /var/www/html/artisan queue:work",
+               "python3 /opt/app/manage.py runserver", "php /var/www/html/uploads-antigos/x.php", "php a.php -d",
+               "python3 -d auto_prepend_file=/x.php /opt/a.py")
+        for cmd in sim:
+            self.assertTrue(aceitos.interpretador_suspeito(cmd.split()[0], cmd, up), cmd)
+        for cmd in nao:
+            self.assertFalse(aceitos.interpretador_suspeito(cmd.split()[0], cmd, up), cmd)
+        self.assertTrue(aceitos.interpretador_suspeito("python3", "python3 /srv/up/x.py", ["//srv/./up/"]))
+
     def test_sendmail_email_estrito(self):
         b = "sh -c /usr/sbin/sendmail"
         for c in (b + " -f -t@x", b + " -f a@..b", b + " -f a..b@x", b + " -t  -i"):

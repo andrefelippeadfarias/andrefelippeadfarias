@@ -225,6 +225,15 @@
      "default": ["/usr/sbin/sendmail"],
      "description": "Programas que o servidor web pode chamar por `sh -c` sem alarme (ex.: o envio de e-mail do PHP)."
     },
+    "cdn_redes": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 64,
+     "uniqueItems": true,
+     "items": {"type": "string", "pattern": "^([0-9.]{7,15}(/([89]|[12][0-9]|3[0-2]))?|[0-9A-Fa-f.]*:[0-9A-Fa-f:.]*(/(1[6-9]|[2-9][0-9]|1[01][0-9]|12[0-8]))?)$"},
+     "default": [],
+     "description": "Faixas de IP da CDN ou do proxy que fica na frente do site. O guardião nunca carrega lista de reputação que toque nelas."
+    },
     "bloqueio_automatico": {"type": "boolean", "default": false, "description": "Bloquear IP por log web. Desligado por padrão: atrás de CDN o IP é o da CDN."},
     "limiar_erros": {"type": "integer", "minimum": 20, "maximum": 5000, "default": 100, "description": "Erros de um IP, dentro da janela, que contam como rajada."},
     "janela_s": {"type": "integer", "minimum": 60, "maximum": 3600, "default": 300, "description": "Janela dos erros web, em segundos."}

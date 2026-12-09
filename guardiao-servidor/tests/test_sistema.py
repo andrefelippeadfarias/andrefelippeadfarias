@@ -835,6 +835,29 @@ class TestEfeitosArquivos(BaseSimulada):
         with self.assertRaises(EfeitoNegado):
             sem_pastas.modo_arquivo(UPLOAD, 0o644, "arquivo_restaurar")
 
+    def test_controle_no_nome_do_arquivo_aceito_e_na_pasta_recusado(self):
+        """F3: webshell com quebra de linha, tab ou ESC no nome vai para a quarentena e volta igual."""
+        pasta = "/var/www/site/wp-content/uploads"
+        for i, nome in enumerate(("a\nb.php", "a\tb.php", "a\x1bb.php", "x" * 251 + ".php")):
+            with self.subTest(nome=nome[:8]):
+                origem, destino = f"{pasta}/{nome}", f"{QUARENTENA}/q1/n{i}"
+                self.sim.arquivo(origem, "<?php", 0o644)
+                self.efe.mover(origem, destino, "arquivo_quarentena", 1000)
+                self.assertFalse(self.sim.existe(origem))
+                self.efe.mover(destino, origem, "arquivo_restaurar", 1000)
+                self.efe.modo_arquivo(origem, 0o644, "arquivo_restaurar")
+                self.assertEqual(self.sim.conteudo(origem), b"<?php")
+        for ruim in (f"{pasta}/su\nb/a.php", f"{pasta}/su\x1bb/a.php", f"{pasta}/" + "x" * 256, f"{pasta}/..",
+                     f"{pasta}/.", f"{pasta}/", "/var/www", "/var/www/",f"{pasta}/a\x00b", None, 7, "/etc/a\nb"):
+            with self.subTest(ruim=ruim), self.assertRaises(EfeitoNegado):
+                self.efe.mover(ruim, f"{QUARENTENA}/q1/r", "arquivo_quarentena", 1000)
+
+    def test_nome_de_arquivo(self):
+        for bom in ("a", "a\nb.php", "\x7f", "é" * 127, ".a", "..."):
+            self.assertTrue(sistema._nome_de_arquivo(bom), repr(bom))
+        for ruim in ("", ".", "..", "a/b", "a\x00b", "é" * 128, "x" * 256, "\ud800", None, b"a"):
+            self.assertFalse(sistema._nome_de_arquivo(ruim), repr(ruim))
+
     def test_quarentena_so_tira_de_pasta_de_upload(self):
         """S2: binário do sistema ou /etc/shadow não entram na quarentena."""
         self.sim.arquivo("/etc/shadow", "root:$6$x", 0o600)

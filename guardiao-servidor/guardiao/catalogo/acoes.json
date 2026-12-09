@@ -10,7 +10,7 @@
   "prazo_padrao": "duração (tempo.DURACOES) quando o roteiro não escolhe outra; nulo: a ação não tem prazo",
   "prazo_teto": "duração máxima aceita pela política",
   "escalada": "duração do primeiro, do segundo e dos demais bloqueios do mesmo alvo; o config pode trocar (bloqueio.*)",
-  "teto_hora_padrao": "quantas por hora antes do disjuntor; o valor em vigor é o da chave `teto_config` do config",
+  "teto_hora_padrao": "quantas por hora; ao atingir, esse tipo para e o dono recebe aviso urgente (o disjuntor não abre); o valor em vigor é o da chave `teto_config` do config",
   "exige_evidencia": "só depois de um coletar_evidencias `feito` para o mesmo alvo",
   "gravidade_minima": "gravidade final mínima da decisão para ação automática",
   "gravidade_regra_minima": "gravidade mínima dada só pela regra (ação que não se desfaz); nulo: sem exigência",

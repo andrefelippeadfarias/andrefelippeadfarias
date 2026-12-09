@@ -53,7 +53,12 @@ def prazo_s(acao: dict):
 
 
 def vigentes(registros, agora) -> list:
-    """Ações valendo em `agora`: `[{"acao", "feito_em", "expira_em", "restam_s"}]`, na ordem do primeiro feito."""
+    """Ações valendo em `agora`: `[{"acao", "feito_em", "expira_em", "restam_s"}]`, na ordem do primeiro feito.
+
+    `restam_s` nunca passa do prazo da ação. Se `agora` é anterior ao primeiro `feito` (o relógio
+    andou para trás, por exemplo depois de um reinício com o relógio atrasado), conta-se o prazo
+    inteiro a partir de `agora`: `restam_s = prazo` e `expira_em = agora + prazo`.
+    """
     ultimo: dict = {}
     primeiro_feito: dict = {}
     ultimo_ativo: dict = {}   # instante do último feito/reaplicado de cada ação
@@ -103,10 +108,11 @@ def vigentes(registros, agora) -> list:
         if prazo is None:
             itens.append({"acao": acao, "feito_em": tempo.iso(desde), "expira_em": None, "restam_s": None})
             continue
-        restam = tempo.restante(desde, prazo, agora_)
+        inicio = agora_ if agora_ < desde else desde   # relógio atrasado: o prazo recomeça de agora
+        restam = min(tempo.restante(inicio, prazo, agora_), prazo)
         if restam > 0:
             itens.append({"acao": acao, "feito_em": tempo.iso(desde),
-                          "expira_em": tempo.iso(tempo.expira(desde, prazo)), "restam_s": restam})
+                          "expira_em": tempo.iso(tempo.expira(inicio, prazo)), "restam_s": restam})
     return itens
 
 

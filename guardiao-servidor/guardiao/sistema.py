@@ -1218,6 +1218,20 @@ def _dentro(caminho, prefixos) -> bool:
     return _limpo(caminho) and any(caminho == p or caminho.startswith(p + "/") for p in prefixos)
 
 
+def _nome_de_arquivo(nome) -> bool:
+    """Nome de um só componente: não vazio, nem '.' nem '..', sem '/' e sem NUL, até 255 bytes.
+
+    Caractere de controle é aceito: o invasor sobe "a\\nb.php" e o arquivo tem de poder ir
+    para a quarentena. O caminho até ele (as pastas) continua tendo de ser limpo.
+    """
+    if not isinstance(nome, str) or nome in ("", ".", "..") or "/" in nome or "\x00" in nome:
+        return False
+    try:
+        return len(os.fsencode(nome)) <= 255
+    except UnicodeEncodeError:  # texto que nem vira nome no disco
+        return False
+
+
 def _pasta_upload(pasta) -> str:
     limpa = pasta.rstrip("/") if isinstance(pasta, str) else pasta
     if not _limpo(limpa) or limpa.count("/") < 2 or _dentro(limpa, PASTAS_PROIBIDAS) \
@@ -1249,7 +1263,10 @@ class Efeitos:
         return self._pastas_upload
 
     def _na_pasta_upload(self, efeito: str, caminho) -> None:
-        if not _dentro(caminho, self._pastas_upload) or _dentro(caminho, PASTAS_PROIBIDAS):
+        """A pasta do arquivo (limpa) dentro de uma pasta de upload; o nome só precisa ser um nome."""
+        pasta, _, nome = caminho.rpartition("/") if isinstance(caminho, str) else ("", "", "")
+        if not _dentro(pasta, self._pastas_upload) or _dentro(pasta, PASTAS_PROIBIDAS) \
+                or not _nome_de_arquivo(nome):
             raise EfeitoNegado(efeito, "o arquivo tem de estar numa pasta de upload configurada")
 
     @property

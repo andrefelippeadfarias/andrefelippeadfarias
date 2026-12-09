@@ -8,6 +8,7 @@ linha de comando) entra no diário: só pid, início, estado e motivos escritos 
 from __future__ import annotations
 
 from guardiao import principal
+from guardiao.acoes import motivos
 from guardiao.sistema import EfeitoNegado, ErroSistema, IdentidadeDivergente, inicio_do_stat
 
 PASSO_S = 0.5
@@ -18,6 +19,7 @@ PASSO_CONFERENCIA_S = 0.1
 SUMIU = "sumiu"
 PARADOS = ("T", "t")
 TERMINADOS = ("Z", "X", "x")
+JA_TERMINOU = "o processo já terminou"
 
 
 def _registrar(amb, registro: str, acao, motivo: str = "", **campos) -> str:
@@ -69,7 +71,7 @@ def _sinal(amb, acao, efeito: str, em_qualquer_modo: bool = False):
     except IdentidadeDivergente:
         return "divergente", "o pid agora é de outro processo; nenhum sinal enviado"
     except ProcessLookupError:
-        return "terminado", "o processo já terminou"
+        return "terminado", motivos.marcar(JA_TERMINOU)
     except (ErroSistema, OSError, ValueError) as e:
         return "falha", _falha(e)
     return None
@@ -97,7 +99,7 @@ def descongelar(amb, acao, em_qualquer_modo: bool = False) -> str:
     if erro is not None:
         tipo, motivo = erro
         if tipo == "terminado":
-            return _registrar(amb, "desfeito", acao, motivo, depois={"estado": "ja_terminado"})
+            return _registrar(amb, "desfeito", acao, JA_TERMINOU, depois={"estado": "ja_terminado"})
         return _registrar(amb, {"faria": "faria", "divergente": "divergente"}.get(tipo, "falhou"), acao, motivo)
     estado = _conferir(amb, acao.alvo["pid"], acao.alvo["inicio"], lambda e: e not in PARADOS)
     if estado is None:
@@ -123,7 +125,7 @@ def encerrar(amb, acao) -> str:
     if erro is not None:
         tipo, motivo = erro
         if tipo == "terminado":
-            return _registrar(amb, "feito", acao, motivo, depois={"estado": "ja_terminado"})
+            return _registrar(amb, "feito", acao, JA_TERMINOU, depois={"estado": "ja_terminado"})
         return _registrar(amb, {"faria": "faria", "divergente": "divergente"}.get(tipo, "falhou"), acao, motivo)
     if _esperar_fim(amb, pid, inicio, ESPERA_TERM_S):
         return _registrar(amb, "feito", acao, depois={"estado": "terminado", "sinal": "sinal_encerrar"})
@@ -131,7 +133,8 @@ def encerrar(amb, acao) -> str:
     if erro is not None:
         tipo, motivo = erro
         if tipo in ("terminado", "divergente"):  # morreu entre a espera e o SIGKILL (pid talvez reaproveitado)
-            return _registrar(amb, "feito", acao, motivo, depois={"estado": "terminado", "sinal": "sinal_encerrar"})
+            return _registrar(amb, "feito", acao, JA_TERMINOU if tipo == "terminado" else motivo,
+                              depois={"estado": "terminado", "sinal": "sinal_encerrar"})
         return _registrar(amb, "falhou", acao, motivo)
     if _esperar_fim(amb, pid, inicio, ESPERA_KILL_S):
         return _registrar(amb, "feito", acao, depois={"estado": "terminado", "sinal": "sinal_matar"})
@@ -153,7 +156,7 @@ def encerrar_sessao(amb, acao) -> str:
     _registrar(amb, "intencao", acao)
     texto = acao.alvo["sessao"]
     if not (texto.isascii() and texto.isdigit()) or int(texto) < 1:
-        return _registrar(amb, "falhou", acao, "id de sessão fora do formato numérico")
+        return _registrar(amb, "falhou", acao, motivos.marcar("id de sessão fora do formato numérico"))
     sessao = int(texto)
     try:
         saida = principal.efeitos_do_modo(amb).rodar("loginctl_encerrar_sessao", sessao=sessao)
@@ -164,6 +167,8 @@ def encerrar_sessao(amb, acao) -> str:
     if saida.ausente:
         return _registrar(amb, "falhou", acao, "loginctl ausente")
     if not saida.ok:
+        if _sessao_encerrada(amb, sessao) is True:
+            return _registrar(amb, "falhou", acao, motivos.marcar("a sessão já tinha terminado"))
         return _registrar(amb, "falhou", acao, f"loginctl recusou (código {saida.codigo})")
     resultado = None
     for vez in range(TENTATIVAS_CONFERENCIA):

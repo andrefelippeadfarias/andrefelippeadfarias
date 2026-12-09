@@ -157,3 +157,36 @@ class TestSistema(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestSegredoEmUrl(Base):
+    """F3-01: senha em URL de campo não hostil é mascarada antes de desarmar o texto."""
+    URL = "https://admin:S3nhaDono@backup.example/x"
+
+    def test_detalhe_e_resumo(self):
+        entidade = {"tipo": "arquivo", "caminho": "/etc/cron.d/bkp", "detalhe": self.URL}
+        for resumo in ({"origem": self.URL}, {"origem": ["a", self.URL]}):
+            with self.subTest(resumo=resumo):
+                ev = modelos.novo_evento("DPE-01", "2026-12-09T10:00:00Z", "media", entidade, resumo, {})
+                t = mensagens.texto("", ev, None, [], self.cfg)
+                self.assertNotIn("S3nhaDono", t)
+                self.assertIn("***", t)
+                self.assertNotIn("://", t)
+                self.assertNotRegex(t, r"(?<!\[)@")  # só o "[@]" desarmado
+
+
+class TestTetoAtingido(unittest.TestCase):
+    def test_texto(self):
+        t = mensagens.teto_atingido("bloquear_ip", 60)
+        self.assertIn(modelos.do_catalogo("acoes", "bloquear_ip")["titulo"], t)
+        self.assertIn("Limite por hora atingido", t)
+        self.assertIn("60 vezes", t)
+        self.assertIn("/soltar_tudo", t)
+        self.assertLessEqual(len(t), mensagens.LIMITE)
+
+    def test_valores_estranhos(self):
+        for tipo, teto in (("nao_existe", None), (None, True), (["x"], "60")):
+            with self.subTest(tipo=tipo, teto=teto):
+                t = mensagens.teto_atingido(tipo, teto)
+                self.assertIn("uma ação", t)
+                self.assertIn("fez isso na última hora", t)

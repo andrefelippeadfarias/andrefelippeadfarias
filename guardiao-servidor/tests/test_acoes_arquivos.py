@@ -8,7 +8,7 @@ import os
 import unittest
 from unittest import mock
 
-from guardiao import higiene, modelos, principal, tempo
+from guardiao import higiene, modelos, principal, sistema, tempo
 from guardiao.acoes import arquivos
 from guardiao.sistema import CaminhoRecusado, EfeitoNegado, ErroSistema
 from tests.base import Base
@@ -246,6 +246,84 @@ class TestMotivosDoAlvo(BaseArquivos):
                 self.assertEqual(self.motivo(), esperado)
         with mock.patch.object(self.amb.leitor, "estado", side_effect=PermissionError(errno.EACCES, "x")):
             self.assertEqual(self.motivo(), "o sistema recusou a leitura (PermissionError)")
+
+
+class TestRecusaDoDestino(BaseArquivos):
+    """REV-03: só a recusa da origem leva a marca; destino, pasta da quarentena e config contam."""
+
+    def setUp(self):
+        super().setUp()
+        self.proteger()
+        self.sim.arquivo(UPLOAD + "/shell.php", PHP)
+
+    def motivo(self, caminho=UPLOAD + "/shell.php", acao=None):
+        self.assertEqual(arquivos.quarentena(self.amb, acao or self.acao(caminho)), "falhou")
+        return self.ultimo()["motivo"]
+
+    def pasta_quarentena(self):
+        return self.sim.caminho(arquivos.PASTA_QUARENTENA)
+
+    def test_pasta_da_quarentena_trocada_por_link(self):
+        outra = self.sim.caminho("/var/lib/outra")
+        os.makedirs(outra, exist_ok=True)
+        os.makedirs(os.path.dirname(self.pasta_quarentena()), exist_ok=True)
+        os.symlink(outra, self.pasta_quarentena())
+        self.assertFalse(self.motivo().startswith("alvo: "))
+
+    def test_destino_ja_existe(self):
+        acao = self.acao()
+        os.makedirs(self.sim.caminho(arquivos.destino_de(acao)), exist_ok=True)
+        self.assertFalse(self.motivo(acao=acao).startswith("alvo: "))
+
+    def test_falha_ao_preparar_a_quarentena(self):
+        with mock.patch.object(arquivos, "_garantir_pasta_quarentena", side_effect=PermissionError(errno.EACCES, "x")):
+            self.assertEqual(self.motivo(), "o sistema recusou preparar a quarentena (PermissionError)")
+
+    def test_efeito_negado_por_outro_motivo(self):
+        with mock.patch("guardiao.sistema.Efeitos.mover",
+                        side_effect=EfeitoNegado("arquivo_quarentena", "tamanho máximo inválido")):
+            self.assertEqual(self.motivo(), "tamanho máximo inválido")
+        with mock.patch("guardiao.sistema.Efeitos.mover",
+                        side_effect=EfeitoNegado("arquivo_quarentena", sistema.FORA_DE_UPLOAD)):
+            self.assertEqual(self.motivo(), "alvo: " + sistema.FORA_DE_UPLOAD)
+
+    def test_origem_com_hard_link_sumida_ou_trocada_por_link(self):
+        real = self.sim.arquivo(UPLOAD + "/a.php", PHP)
+        os.link(real, self.sim.caminho(UPLOAD + "/a-copia.txt"))
+        self.assertTrue(self.motivo(UPLOAD + "/a.php").startswith("alvo: "))
+        leitura = self.amb.leitor.estado
+        acao = self.acao()
+
+        def some_depois(caminho, *a, **k):
+            r = leitura(caminho, *a, **k)
+            if caminho.endswith("shell.php"):
+                os.unlink(self.sim.caminho(UPLOAD + "/shell.php"))
+            return r
+        with mock.patch.object(self.amb.leitor, "resumo", return_value="0" * 64), \
+                mock.patch.object(self.amb.leitor, "estado", side_effect=some_depois):
+            self.assertTrue(self.motivo(acao=acao).startswith("alvo: "))
+        self.sim.arquivo(UPLOAD + "/alvo.txt", PHP)
+        os.symlink(self.sim.caminho(UPLOAD + "/alvo.txt"), self.sim.caminho(UPLOAD + "/link.php"))
+        with mock.patch.object(self.amb.leitor, "estado", return_value=leitura(UPLOAD + "/alvo.txt")), \
+                mock.patch.object(self.amb.leitor, "resumo", return_value="0" * 64):
+            pass
+        self.sim.arquivo(UPLOAD + "/b.php", PHP)
+        acao_b = self.acao(UPLOAD + "/b.php")
+
+        def troca_depois(caminho, *a, **k):
+            r = leitura(caminho, *a, **k)
+            if caminho.endswith("b.php"):
+                os.unlink(self.sim.caminho(UPLOAD + "/b.php"))
+                os.symlink(self.sim.caminho(UPLOAD + "/alvo.txt"), self.sim.caminho(UPLOAD + "/b.php"))
+            return r
+        with mock.patch.object(self.amb.leitor, "resumo", return_value="0" * 64), \
+                mock.patch.object(self.amb.leitor, "estado", side_effect=troca_depois):
+            self.assertTrue(self.motivo(acao=acao_b).startswith("alvo: "))
+
+    def test_destino_sadio_responde_falso_em_qualquer_duvida(self):
+        acao = self.acao()
+        with mock.patch.object(self.amb.leitor, "estado", side_effect=PermissionError(errno.EACCES, "x")):
+            self.assertFalse(arquivos._destino_sadio(self.amb, arquivos.destino_de(acao)))
 
 
 class TestNomesComControle(BaseArquivos):

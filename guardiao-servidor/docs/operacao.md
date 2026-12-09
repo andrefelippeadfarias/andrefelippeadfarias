@@ -272,13 +272,13 @@ Se alguém trocar o modelo sem você, o guardião percebe pela impressão digita
 
 ### Meu site fica atrás de uma CDN
 
-CDN é um serviço que fica na frente do site (por exemplo, a Cloudflare). A Cloudflare já vem protegida de fábrica: uma lista de reputação que a toque é recusada inteira. Para outra CDN, ponha as faixas dela em `web.cdn_redes` no `/etc/guardiao/config.json`:
+CDN é um serviço que fica na frente do site (por exemplo, a Cloudflare). A Cloudflare já vem protegida de fábrica: uma lista de reputação que a toque é recusada inteira. Para outra CDN, abra o `/etc/guardiao/config.json`, ache o bloco `"web"` que já existe e troque só a linha `cdn_redes` dele pelas faixas de IP que a sua CDN publica. O resto do bloco fica como está:
 
 ```json
-"web": { "cdn_redes": ["151.101.0.0/16", "2a04:4e40::/32"] }
+"cdn_redes": ["151.101.0.0/16", "2a04:4e40::/32"],
 ```
 
-Depois rode `sudo systemctl restart guardiao`.
+Depois rode `sudo guardiao status` para conferir que o arquivo continua válido e `sudo systemctl restart guardiao`.
 
 ### O guardião alerta quando o meu site roda um programa
 

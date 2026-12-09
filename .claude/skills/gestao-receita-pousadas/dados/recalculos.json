@@ -2429,6 +2429,12 @@
    "resultado": "falha",
    "erro": "400: We're temporarily unable to fetch data from Beds24 due to rate limits on their side",
    "registrado_em": "2026-12-09T16:56:56Z"
+  },
+  {
+   "quarto": "Double",
+   "em": "2026-12-09T19:54:32Z",
+   "resultado": "ok",
+   "registrado_em": "2026-12-09T19:54:32Z"
   }
  ]
 }

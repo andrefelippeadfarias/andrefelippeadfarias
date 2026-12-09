@@ -8006,6 +8006,25 @@ Pergunta ao dono no relatório.
 
 **Beds24 (D0 a D60):** a auditoria achou 39 correções, 19 delas urgentes. É uma a mais que às 10:53: no sábado 12/12, a King Spa 7 e a King Spa 2 passaram de "sem entrada" para entrada aberta e estadia 1. Isso foi mudado no Beds24 depois das 10:53, provavelmente na recepção, ao mexer nas reservas. As duas estão sem vaga nessa noite. Nada aplicado: falta a credencial de escrita.
 
+## 09/12/2026 16:53 BRT — rotina leve: 3 vendas novas; Panorâmica I recalculada, subida segurada; nada gravado
+
+**Leitura (Beds24 desde 13:48 BRT):**
+- 3 novas: Panorâmica I 09/12 (hoje, Booking), Balcony 04-06/01 (Booking) e King Spa 7 03-05/01 (direta, lançada pela recepção da Villa).
+- 1 alterada: Moinhos 09/12, direta.
+- Vigia: só "reserva sem valor" (limite conhecido da leitura). Nenhuma reserva abaixo do planejado.
+- Overbooking: King Spa 2 em 09/12 (-1) e King Spa 7 em 12/12 (-1), os dois ainda abertos.
+
+**Panorâmica I (venda de 28-30/12):** recálculo às 16:54 BRT (cota 2 de 3). O motor (`pace.py plano --noites Double=2026-12-28..2026-12-29`) pediu 3 subidas:
+- Panorâmica I 28/12: R$ 1.396 → R$ 1.812, de volta à abertura do plano de 09/11 (+30%).
+- Panorâmica II 28/12: R$ 1.401 → R$ 1.714, pela coerência.
+- Afrodite 28/12 (esgotada): R$ 1.848 → R$ 2.184, pela coerência.
+
+As três ficaram seguradas, como as 194 da manhã (pendência `subidas-seguradas-0912`): desfariam o "Cair, mas proteger picos" de 08/12. Em 29/12 não houve item.
+
+**Villa:** a venda da King Spa 2 em 11/12 e as da King Spa 7 (03-04/01 e 08-09/01) e da Balcony (04-05/01) ficam para a rotina das 19:53. A cota de recálculo da King Spa 2, da King Spa 7 e da Balcony só libera às 17:36 BRT.
+
+**Envio aos canais:** o price1 do Beds24 ainda tem os preços de antes de hoje em todos os quartos. Exemplos: Moinhos 11/12 R$ 1.088 (gravado R$ 1.250), Natal da Moinhos R$ 2.805 (gravado R$ 2.452), Balcony 18/12 R$ 885 (gravado R$ 1.065). O último envio foi às 23:17 BRT de 08/12, que parece ser o horário do envio automático: sem Sync Now, o que foi gravado hoje chega aos canais esta noite. A skill não disparou o Sync Now; ele foi pedido ao dono no relatório (regras.md, cadência).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

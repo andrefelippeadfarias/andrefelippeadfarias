@@ -1,0 +1,28 @@
+# Avisa o dono, pelo Telegram, que o guardião caiu.
+# Disparado pelo systemd (OnFailure= do guardiao.service).
+
+[Unit]
+Description=Guardiao do Servidor: aviso de queda pelo Telegram
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -E -s -B -m guardiao --config /etc/guardiao/config.json avisar-falha
+WorkingDirectory=/opt/guardiao
+Environment=PYTHONUNBUFFERED=1
+TimeoutStartSec=2min
+NoNewPrivileges=yes
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH
+ProtectSystem=full
+ProtectHome=read-only
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=yes
+MemoryDenyWriteExecute=yes
+SystemCallFilter=@system-service
+UMask=0077
+MemoryMax=200M
+ReadWritePaths=/var/lib/guardiao

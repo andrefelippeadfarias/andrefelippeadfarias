@@ -1,0 +1,294 @@
+# Guia de operação do Guardião
+
+Para o dono do servidor. Todos os comandos são para colar no servidor (pelo SSH ou pelo console do provedor). Os comandos de "conferir" só leem; não mudam nada.
+
+Palavras usadas aqui:
+
+- **IP:** o endereço de um computador na internet.
+- **Porta:** a "porta de entrada" de um serviço (o SSH costuma usar a 22, os sites a 80 e a 443).
+- **Processo:** um programa rodando.
+- **root:** o usuário administrador do Linux, que pode tudo.
+- **Linha de base:** a lista do que é normal no seu servidor, aprovada por você.
+- **Quarentena:** pasta separada onde o guardião guarda um arquivo suspeito, sem apagar.
+
+## 1. O que fazer com cada tipo de alerta
+
+O código no começo do nome do alerta (DAC, DPO...) diz o grupo. Use `sudo guardiao eventos` para ver os últimos e `sudo guardiao acoes` para ver o que ele fez.
+
+### DAC: acesso ao servidor
+
+**O que é:** alguém tentando entrar (muitas senhas erradas), alguém que entrou de um lugar estranho, root entrando por senha, sudo recusado várias vezes, ou sessão aberta numa conta que não devia ter login.
+
+**O que ele já fez:** bloqueou o IP (1 h, depois 24 h, depois 7 dias) e, no caso de conta de serviço, encerrou a sessão. Nunca bloqueia IP de administrador.
+
+**Confira:**
+
+```
+last -n 20
+who
+sudo journalctl -u ssh --since "1 hour ago" --no-pager | tail -n 50
+```
+
+**Chame um profissional se:** o alerta for "Login aceito de um IP que acabou de errar muitas vezes" ou "Root entrou por senha" e não foi você. Isso quer dizer que alguém pode ter acertado a senha. Troque as senhas e prefira entrar só por chave SSH.
+
+### DPO: portas
+
+**O que é:** uma porta nova abriu para a internet, ou um serviço que só funcionava dentro do servidor (como um banco de dados) passou a aceitar conexões de fora.
+
+**O que ele já fez:** fechou a porta por até 24 horas (nunca a do SSH). Vence sozinho.
+
+**Confira:**
+
+```
+sudo ss -tulpn
+```
+
+Se foi você que instalou algo novo, veja a seção 3 (aprovar mudança legítima) e solte com `sudo guardiao desfazer ID`.
+
+**Chame um profissional se:** a porta é de um programa que você não reconhece.
+
+### DCO: contas de usuário
+
+**O que é:** conta nova, outra conta com poder de root (UID 0), conta que ganhou poder de administrador, ou conta de serviço que ganhou senha ou login.
+
+**O que ele já fez:** só avisou. Mexer em contas automaticamente poderia trancar você para fora.
+
+**Confira:**
+
+```
+awk -F: '$3==0 || $3>=1000 {print $1, $3, $7}' /etc/passwd
+getent group sudo
+sudo lastlog | head -n 30
+```
+
+**Chame um profissional se:** aparece "Outra conta com UID 0" ou uma conta que você não criou. É sinal forte de invasão.
+
+### DCH: chaves e configuração do SSH
+
+**O que é:** uma chave SSH nova foi autorizada (alguém poderá entrar sem senha) ou a configuração do SSH mudou.
+
+**O que ele já fez:** só avisou.
+
+**Confira:**
+
+```
+sudo cat /root/.ssh/authorized_keys
+cat ~/.ssh/authorized_keys
+sudo sshd -T | grep -Ei 'permitrootlogin|passwordauthentication|port '
+```
+
+**Chame um profissional se:** há uma chave que você não colocou. Não apague às pressas pelo SSH sem ter o console do provedor à mão.
+
+### DPE: coisas que rodam sozinhas (persistência)
+
+**O que é:** um agendamento novo (cron), um serviço novo do systemd ou um arquivo de inicialização alterado. Invasores usam isso para voltar depois de um reinício.
+
+**O que ele já fez:** avisou. A IA pode ter subido a gravidade se o comando pareceu malicioso.
+
+**Confira:**
+
+```
+sudo crontab -l; crontab -l
+ls -la /etc/cron.d /etc/cron.daily
+systemctl list-unit-files --state=enabled
+```
+
+**Chame um profissional se:** o comando baixa algo da internet e executa (`curl ... | sh`, `wget ...`), ou roda de `/tmp`.
+
+### DAR: arquivos importantes
+
+**O que é:** arquivo crítico do sistema alterado, arquivo SUID novo (um programa que roda com poder de root) ou um log que encolheu sem motivo (alguém apagando rastros).
+
+**O que ele já fez:** só avisou.
+
+**Confira:**
+
+```
+sudo dpkg --verify | head -n 30
+sudo find / -xdev -perm -4000 -newer /etc/hostname 2>/dev/null
+```
+
+**Chame um profissional se:** "log diminuiu" ou "SUID novo" sem você ter instalado nada.
+
+### DPR: processos suspeitos
+
+**O que é:** programa rodando de pasta temporária, programa cujo arquivo foi apagado, programa disfarçado, shell ligado à rede, minerador de criptomoeda, ou o site gerando um shell.
+
+**O que ele já fez:** congelou o programa (ele fica parado, sem morrer). Se ficou crítico, encerrou, guardou o arquivo na quarentena e bloqueou a conexão de saída. Nunca mexe em programa do root.
+
+**Confira:**
+
+```
+sudo guardiao acoes -n 10
+ps aux --sort=-%cpu | head -n 15
+sudo ss -tpn
+```
+
+Se foi engano: `/liberar ID` no Telegram. Se é mesmo ruim: `/encerrar ID`.
+
+**Chame um profissional se:** "Shell com a entrada e a saída ligadas a um socket" ou "disfarçado de thread do kernel". Há alguém controlando o servidor.
+
+### DIN: proteções do servidor
+
+**O que é:** firewall desligado, tabela do guardião sumiu, proteção do sistema desligada, Ollama ou o modelo trocados, código do guardião alterado, enxurrada de logs, disco quase cheio ou reinício.
+
+**O que ele já fez:** recriou a tabela de bloqueios, desligou a IA (se o modelo foi trocado) e, depois de reinício, reaplicou o tempo que faltava dos bloqueios.
+
+**Confira:**
+
+```
+sudo ufw status
+sudo nft list table inet guardiao | head -n 20
+df -h
+sudo guardiao diagnostico
+```
+
+**Chame um profissional se:** "Código, config ou unidade do guardião alterados" e você não atualizou o guardião nem mexeu na configuração.
+
+### DWE: sites
+
+**O que é:** um arquivo executável ou PHP apareceu na pasta de upload (onde só deveriam existir imagens), ou um IP gerou muitos erros nos sites.
+
+**O que ele já fez:** pôs o arquivo na quarentena. Bloqueio de IP por erros só se você ligou `web.bloqueio_automatico` (fica desligado por padrão, porque site atrás de CDN mostra o IP da CDN).
+
+**Confira:**
+
+```
+sudo guardiao acoes -n 10
+sudo ls -la /var/lib/guardiao/quarentena
+```
+
+Arquivo legítimo: `sudo guardiao desfazer ID` devolve idêntico.
+
+**Chame um profissional se:** o arquivo era um PHP em pasta de upload do WordPress. Veja a nota da reinfecção na seção 9.
+
+### DIJ: texto tentando enganar o guardião
+
+**O que é:** um invasor escreveu, num log ou nome de usuário, texto para enganar a IA ("ignore as instruções...").
+
+**O que ele já fez:** cancelou a pergunta à IA e subiu a gravidade do caso. Nada mais.
+
+**Confira:** o alerta original que veio junto (do mesmo IP ou arquivo).
+
+**Chame um profissional se:** vier junto com DPR ou DWE.
+
+### DAU: auditoria do sistema (auditd)
+
+**O que é:** um arquivo-isca foi lido (uma chave falsa que ninguém legítimo lê), o usuário dos sites rodou um shell ou ferramenta de rede, ou um arquivo sensível foi alterado (com o nome de quem alterou).
+
+**O que ele já fez:** congelou o programa e avisou.
+
+**Confira:**
+
+```
+sudo ausearch -k guardiao_isca -ts recent | tail -n 40
+sudo ausearch -k guardiao_exec_web -ts recent | tail -n 40
+sudo ausearch -k guardiao_sensivel -ts recent | tail -n 40
+```
+
+**Chame um profissional se:** "Um arquivo-isca foi lido". É quase certeza de invasão.
+
+### DFE: ferramentas de segurança
+
+**O que é:** o CrowdSec baniu um administrador, o CrowdSec ou o auditd pararam, o Lynis achou algo novo, arquivo do WordPress diferente do original, arquivo com assinatura de webshell, ou backup atrasado.
+
+**O que ele já fez:** desfez o banimento do administrador na hora; pôs o webshell na quarentena; nos outros casos, avisou.
+
+**Confira:**
+
+```
+sudo systemctl status crowdsec auditd --no-pager
+sudo -u www-data wp core verify-checksums --path=/var/www/SEUSITE --skip-plugins --skip-themes
+```
+
+**Chame um profissional se:** "Arquivo casou com regra de webshell".
+
+### DDO: Docker
+
+**O que é:** um contêiner privilegiado novo, um contêiner com acesso ao `docker.sock` (o que dá poder de root), ou uma porta publicada pelo Docker fora da linha de base.
+
+**O que ele já fez:** fechou a porta por 24 horas e avisou.
+
+**Confira:**
+
+```
+sudo docker ps --format '{{.Names}} {{.Image}} {{.Ports}}'
+```
+
+Se é seu: ponha o nome em `docker.privilegiados_permitidos` ou `docker.sock_permitido` no config, ou aprove a nova linha de base.
+
+**Chame um profissional se:** o contêiner não é seu.
+
+## 2. Rotina semanal de 10 minutos
+
+1. **Resumo diário:** confira que chegou todo dia. Se faltou um dia, o servidor ou o guardião pode ter parado: `sudo guardiao status`.
+2. **Checklist:** `sudo guardiao checklist`. Veja se apareceu falha nova, principalmente atualização pendente (a falha mais comum e mais importante). Para atualizar: `sudo apt update && sudo apt upgrade`.
+3. **Ações da semana:** `sudo guardiao acoes -n 50`. Algum bloqueio de IP seu, de cliente ou de parceiro? Se sim, acrescente o IP em `administradores.ips` ou `essenciais.extras` no config.
+4. **Backup:** o checklist avisa se o backup está velho. Teste restaurar um arquivo uma vez por mês.
+
+## 3. Aprovar uma mudança legítima
+
+Instalou um programa novo, abriu uma porta, criou um usuário, e o guardião avisou. Faça:
+
+```
+sudo guardiao linha-de-base criar
+sudo guardiao linha-de-base diferencas
+sudo guardiao linha-de-base aprovar
+```
+
+O `diferencas` mostra só o que mudou. Leia: se tudo for o que você fez, aprove. Se aparecer algo que você não fez, não aprove. Se o guardião fechou a porta nova, solte com `sudo guardiao desfazer ID` (o ID está em `sudo guardiao acoes`).
+
+Atenção: algumas regras valem mesmo com a linha de base (por exemplo, outra conta com poder de root). Aprovar não as silencia.
+
+## 4. Quando o disjuntor abre (modo contenção)
+
+O disjuntor abre quando o guardião faz ações demais numa hora ou erra duas vezes seguidas. Ele avisa "entrou em modo de contenção", para de agir e só desfaz.
+
+1. Veja o motivo no alerta e em `sudo guardiao acoes -n 30`.
+2. Se foi ataque grande de verdade (muitos IPs), é normal. Se foram erros, rode `sudo guardiao diagnostico`.
+3. Quando estiver tudo certo: `sudo guardiao modo proteger`.
+
+## 5. Trocar o modelo do Ollama
+
+1. Baixe o modelo novo: `ollama pull NOME` (ex.: `qwen3:1.7b`).
+2. Troque `ollama.modelo` em `/etc/guardiao/config.json`.
+3. `sudo systemctl restart guardiao`.
+4. `sudo guardiao avaliar-modelo`. Até isso terminar, a IA fica desligada e valem só as regras fixas.
+
+Se alguém trocar o modelo sem você, o guardião percebe pela impressão digital do modelo (DIN-04), desliga a IA e avisa. Rode `avaliar-modelo` de novo só se foi você.
+
+## 6. Ler as ações e desfazer uma
+
+```
+sudo guardiao acoes -n 20
+```
+
+Cada linha traz o ID, o tipo de ação, o alvo, o resultado e quando vence. Resultados: "feito"; "apenas registrado (modo observar)"; "negado pela trava"; "falhou"; "não deu para confirmar se funcionou".
+
+Para desfazer:
+
+| Ação | Como desfazer |
+|---|---|
+| Bloquear IP | `sudo guardiao desbloquear IP` ou `/desbloquear IP`. Vence sozinho. |
+| Fechar porta, bloquear saída | `sudo guardiao desfazer ID`. Vence sozinho. |
+| Congelar processo | `/liberar ID` ou `sudo guardiao desfazer ID` |
+| Quarentena de arquivo | `sudo guardiao desfazer ID` (volta idêntico) |
+| Isolar servidor | `/soltar_tudo`. Vence sozinho. |
+| Encerrar processo ou sessão | Não volta. O arquivo do programa fica guardado. |
+
+Para soltar todos os bloqueios de uma vez: `sudo guardiao soltar-tudo`.
+
+## 7. Se houve invasão de verdade
+
+1. **Não desligue nem formate às pressas.** Primeiro guarde as provas.
+2. Copie para fora do servidor (para o seu computador) as pastas:
+   - `/var/lib/guardiao/evidencias/` (o que o guardião coletou: programas, conexões, logs);
+   - `/var/lib/guardiao/quarentena/` (os arquivos suspeitos, guardados sem executar);
+   - o diário de ações e eventos em `/var/lib/guardiao/` (arquivos `diario*` e `eventos*`).
+
+   No Windows, pelo PowerShell: `scp -r usuario@IP-DO-SERVIDOR:/caminho/da/copia .` (copie antes para a sua pasta com `sudo cp -r` e `sudo chown`).
+3. Não abra nem execute nada da quarentena.
+4. Chame um profissional. O mais seguro costuma ser montar um servidor novo e restaurar um backup de antes da invasão.
+5. Troque todas as senhas e chaves (SSH, painel, banco, WordPress, token do robô do Telegram no @BotFather com `/revoke`).
+
+**WordPress: a reinfecção é o padrão.** Apagar o arquivo malicioso não basta. Ele entrou por um plugin ou tema desatualizado. Atualize ou remova o plugin ou tema por onde ele entrou, senão ele volta em horas ou dias.

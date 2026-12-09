@@ -513,3 +513,18 @@ python3 -m unittest tests.test_sistema tests.test_rede tests.test_estado -v
 python3 -m coverage run --source=guardiao -m unittest tests.test_sistema tests.test_rede tests.test_estado
 python3 -m coverage report -m --include='guardiao/sistema.py,guardiao/rede.py,guardiao/estado.py'
 ```
+
+## Fase 3: acréscimos em `principal.py`
+
+- `principal.COMANDOS` termina em `"registrar_avaliacao"`.
+- `amb.memorias`: o `Armazem` de `memoria.json` na pasta de dados (gravação atômica com cópia).
+  `amb.memoria() -> dict` devolve o que está no disco agora (dict vazio se não for dict). O
+  `Armazem` exige o campo `versao` (`principal.VERSAO_MEMORIA = 1`): ele vem no dict devolvido,
+  inclusive quando não há arquivo (`{"versao": 1}`), e tem de continuar nele em `amb.memorias.salvar`.
+- `principal.efeitos_de_ensaio(amb, validadores=None) -> Efeitos`: só para o comando `ensaio` do
+  dono. Libera exatamente `nft_aplicar` e `nft_desfazer` (`principal.EFEITOS_DO_ENSAIO`) mesmo em
+  `observar`, porque o ensaio é pré-requisito de `proteger` e precisa bloquear de verdade um IP de
+  documentação por 1 minuto; em `parado` e `contencao` não libera nada.
+
+Leituras novas: `cscli_permitidos`, `dpkg_dono`; `redis_ping` recebe `porta`; `borg_arquivos`
+aceita repositório remoto (tipo `repositorio`); `Leitor.ler_exe` (acima).

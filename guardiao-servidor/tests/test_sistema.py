@@ -1521,6 +1521,7 @@ class TestLeitorExe(BaseSimulada):
 
 
 class TestLeitorExeReal(unittest.TestCase):
+    REAL = True  # só lê o próprio executável por /proc/self; não cria processo nem manda sinal
     def test_le_o_proprio_executavel(self):
         with open("/proc/self/stat", encoding="utf-8") as f:
             inicio = inicio_do_stat(f.read())

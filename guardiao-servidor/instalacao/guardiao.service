@@ -1,0 +1,47 @@
+# Guardião do Servidor: vigia o servidor o tempo todo.
+# Instalado em /etc/systemd/system/guardiao.service pelo instalar.sh.
+# Um único processo root, endurecido (Anexo B de docs/projeto.md).
+
+[Unit]
+Description=Guardiao do Servidor (vigia, bloqueia com prazo e avisa pelo Telegram)
+After=network-online.target
+Wants=network-online.target
+OnFailure=guardiao-falha.service
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=notify
+NotifyAccess=main
+WatchdogSec=180
+Restart=always
+RestartSec=5
+ExecStart=/usr/bin/python3 -E -s -B -m guardiao --config /etc/guardiao/config.json vigiar
+WorkingDirectory=/opt/guardiao
+Environment=PYTHONUNBUFFERED=1
+
+# Endurecimento
+NoNewPrivileges=yes
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_KILL CAP_DAC_READ_SEARCH CAP_DAC_OVERRIDE CAP_FOWNER CAP_CHOWN CAP_SYS_PTRACE
+ProtectSystem=full
+ProtectHome=read-only
+# PrivateTmp=no de propósito: com um /tmp particular o guardião veria um /tmp vazio
+# e não enxergaria o que um invasor deixa no /tmp de verdade.
+PrivateTmp=no
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictNamespaces=yes
+MemoryDenyWriteExecute=yes
+SystemCallFilter=@system-service
+UMask=0077
+MemoryMax=400M
+CPUQuota=40%
+TasksMax=64
+# Onde ele pode escrever. As pastas de upload sob /home entram pelo drop-in
+# guardiao.service.d/uploads.conf, gerado na instalação.
+ReadWritePaths=/var/lib/guardiao /etc/guardiao
+
+[Install]
+WantedBy=multi-user.target

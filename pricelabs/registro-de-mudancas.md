@@ -7973,6 +7973,21 @@ Pergunta ao dono no relatório.
 
 **Beds24:** auditoria com 51 correções (sábados, estadia pelo dia de chegada, estadia máxima 3 dos pacotes de Natal 23, 24 e 29/12), mais as 2 exceções do Réveillon. Nada aplicado: a credencial de escrita sumiu na reinicialização do contêiner. Sábado 12/12 segue fechado (ordem `dono-2026-12-05-tres-sins`: só abre com 8 ou mais livres no Recanto; hoje são 4).
 
+## 09/12/2026 10:53 BRT — rotina leve: degrau 3 do fim de semana do Recanto; Balcony 18-19/12 com mais um passo
+
+**Leitura:** Beds24 desde 07:48 BRT: 2 novas (Panorâmica I hoje, 09/12, 1 noite; Balcony 18-20/12), 1 cancelada (Balcony 11-13/12) e 1 alterada (Panorâmica I 11-13/12, Airbnb confirmada). Vigia: só "reserva sem valor" (limite conhecido da leitura). Nenhuma reserva abaixo do planejado. Logs do PriceLabs: só as gravações da API desta manhã, sem mudança manual. Envio aos canais: o último foi às 23:17 BRT de 08/12 (`push_enabled` ligado nos 7), então o degrau 2 e o Natal das 07:53 ainda não chegaram aos canais. **Overbooking da King Spa 7 em 12/12 segue (-1 no Beds24).**
+
+**Booking (conector oficial, com revisor independente):** Recanto 11→13/12 (id 7562933, Rua Januário Pereira 575) com R$ 625,71 por noite, razão 0,58 sobre o enviado (a busca de quartos mostra de R$ 709, razão 0,65). Villa 18→20/12 (id 14824789, R. das Candelas 79) com Balcony a R$ 624,46 por noite, razão 0,71, perto do teto de 0,72. Id e endereço conferem nas duas; sem alerta de segurança.
+
+**Gravado e conferido (10 noites em 6 chamadas; plano validado com 0 erro e aprovado por 2 revisores independentes):**
+- Fim de semana 11-12/12 do Recanto (ordem `dono-2026-12-08-recanto-fds-concorrentes`), degrau 3 com 12 de 16 vendidas: Moinhos R$ 1.250 (31%: 32% passaria do teto da ordem, R$ 1.255), Panorâmica I R$ 1.727 e Panorâmica II R$ 1.607 (esgotadas). É o topo da tabela.
+- Balcony 18-19/12, depois da venda (1 de 6), com recálculo novo da Balcony (3 de 3 na cota): R$ 972 → R$ 1.065. É a trava da Regra G (+10% por rodada); a Regra G pede R$ 1.240, ou seja, 90% da King Spa 7 livre (R$ 1.380).
+- Estadia 1 na King Spa 2 em 09/01/2027: sábado órfão com a sexta esgotada, prova pelo inventário do Beds24 (ordem `dono-2026-11-02-sabado-orfao`).
+- Estadia 1 na Afrodite em 04/02/2027: quinta, pelo dia de chegada. Essa chamada foi refeita depois de uma reinicialização do processo, e a leitura antes de refazer confirmou que ela não tinha sido gravada.
+- Nos 2 itens só de estadia, o motivo do preço foi mantido.
+
+**Beds24:** a auditoria de D0 a D60 achou 38 correções, 18 delas urgentes entre 09 e 23/12. Entre elas estão o sábado 12/12 de Double e Q2 sem o fechamento de entrada e saída e a estadia máxima 3 dos pacotes de Natal. Nada aplicado: falta a credencial de escrita. As demais correções da auditoria de PriceLabs eram do recálculo de antes das gravações da manhã e já estão gravadas.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

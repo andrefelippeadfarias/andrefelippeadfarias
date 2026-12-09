@@ -15811,14 +15811,14 @@
    ],
    "precos_enviados": {
     "2026-12-11": {
-     "Q7": 1160,
-     "Double": 1600,
-     "Q2": 1485
+     "Q7": 1250,
+     "Double": 1725,
+     "Q2": 1600
     },
     "2026-12-12": {
-     "Q7": 1160,
-     "Double": 1600,
-     "Q2": 1485
+     "Q7": 1250,
+     "Double": 1725,
+     "Q2": 1600
     }
    },
    "degraus": [
@@ -15856,8 +15856,8 @@
     }
    ],
    "degrau_atual": {
-    "2026-12-11": 2,
-    "2026-12-12": 2
+    "2026-12-11": 3,
+    "2026-12-12": 3
    },
    "como_aplicar": "Em cada rotina (leve e completa) até a noite: conte as vendidas do Recanto na noite pelo inventário do Beds24 (16 unidades); se o degrau da tabela mudou (venda sobe, cancelamento desce), troque precos_enviados e degrau_atual desta noite pelos valores do degrau e grave Q7, Double e Q2 (piso = teto, excecao 'dono', este ordem_id). Um degrau por noite por rotina. Afrodite (esgotada): se reabrir, vai a 15% acima da Panorâmica I do degrau, nunca abaixo do mínimo dela (R$ 1.500), com item desta ordem.",
    "nota": "Genius 1 (logado): Moinhos ~R$ 478, Panorâmica II ~R$ 612, Panorâmica I ~R$ 660 por noite (fator 0,478). Público sem login: R$ 607 / R$ 777 / R$ 838 + 13,3% de taxas.",
@@ -15891,6 +15891,21 @@
       "Q2": 1485
      },
      "nota": "tabela pede degrau 3 (12 de 16); um degrau por rotina: degrau 3 na próxima rotina se seguir com 12 ou mais"
+    },
+    {
+     "em": "2026-12-09T14:09Z",
+     "rotina": "10:53 leve",
+     "vendidas": {
+      "2026-12-11": 12,
+      "2026-12-12": 12
+     },
+     "degrau": 3,
+     "gravado_reais": {
+      "Q7": 1250,
+      "Double": 1727,
+      "Q2": 1607
+     },
+     "nota": "degrau 3 (topo da tabela); Moinhos a 31% (R$ 1.249,74) porque 32% passaria do teto da ordem (R$ 1.255). Degrau 2 das 07:53 ainda não tinha chegado ao canal (último envio 02:17 UTC): o próximo envio leva do degrau 1 ao 3."
     }
    ]
   },

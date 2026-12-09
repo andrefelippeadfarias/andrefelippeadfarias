@@ -707,9 +707,10 @@
     "uid": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
     "modo": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "modo"},
     "modificado_em": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "instante"},
-    "sha256": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "sha256", "descricao": "até o tamanho máximo da quarentena"}
+    "sha256": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "sha256", "descricao": "até o tamanho máximo da quarentena"},
+    "amostra": {"tipo": "str", "obrigatorio": false, "nulo": true, "maximo": 1500, "descricao": "primeiros 1.500 caracteres do arquivo; texto do invasor, só para o cérebro julgar (P-03)"}
    },
-   "hostis": ["nome"]
+   "hostis": ["nome", "amostra"]
   },
   {
    "tipo": "arquivo_log",
@@ -1523,9 +1524,10 @@
     "caminho": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "caminho"},
     "classe": {"tipo": "str", "obrigatorio": true, "nulo": false, "valores": ["alterado", "estranho"]},
     "origem": {"tipo": "str", "obrigatorio": true, "nulo": false, "valores": ["nucleo", "plugin"]},
-    "plugin": {"tipo": "str", "obrigatorio": true, "nulo": true}
+    "plugin": {"tipo": "str", "obrigatorio": true, "nulo": true},
+    "amostra": {"tipo": "str", "obrigatorio": false, "nulo": true, "maximo": 1500, "descricao": "primeiros 1.500 caracteres do arquivo; texto do invasor, só para o cérebro julgar (P-03)"}
    },
-   "hostis": []
+   "hostis": ["amostra"]
   },
   {
    "tipo": "wp_plugin",
@@ -1586,9 +1588,10 @@
     "arquivo": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "caminho"},
     "regra": {"tipo": "str", "obrigatorio": true, "nulo": false, "maximo": 200},
     "espaco": {"tipo": "str", "obrigatorio": true, "nulo": true, "maximo": 200, "descricao": "namespace da regra"},
-    "marcas": {"tipo": "lista_str", "obrigatorio": true, "nulo": false}
+    "marcas": {"tipo": "lista_str", "obrigatorio": true, "nulo": false},
+    "amostra": {"tipo": "str", "obrigatorio": false, "nulo": true, "maximo": 1500, "descricao": "primeiros 1.500 caracteres do arquivo; texto do invasor, só para o cérebro julgar (P-03)"}
    },
-   "hostis": []
+   "hostis": ["amostra"]
   },
   {
    "tipo": "ssh_audit",

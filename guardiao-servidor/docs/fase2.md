@@ -194,3 +194,15 @@ ACOES = {"bloquear_ip": (executar_bloqueio, desfazer_bloqueio), "alertar": (envi
   com até 120 s; devolve `{"comando", "argumentos"}` da lista fechada, ou `{"resposta": texto}`
   para os de leitura); o token vem de `segredos.ler_segredo` e só sai por `amb.rede.pedir(..., segredo=...)`.
 - `guardiao/alertas/relatorio.py`: `resumo_diario(amb, resultados, eventos, acoes, agora) -> str`.
+
+## 9. Memória entre ciclos
+
+`estado.json` ganha a chave `memoria`, um dicionário por dono: `{"<coletor ou adaptador>": {...},
+"vigia": {...}, "telegram": {...}}`. A integração carrega, entrega a cada módulo só o dicionário
+dele e salva no fim do ciclo. Convenções já fixadas:
+
+- `memoria["reputacao"]`: `{"v4": [redes], "v6": [redes], "baixado_em": instante}` (lista
+  Spamhaus DROP já validada por `higiene.rede_canonica`). `acoes/firewall.py` lê daqui, por
+  `amb.estado()`, para montar os conjuntos `reputacao4` e `reputacao6`.
+- `memoria["vigia"]`: o `memoria_vigia` de `vigia/correlacao.py`.
+- `memoria["telegram"]`: `{"ultimo_id": n}` do `getUpdates`.

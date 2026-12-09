@@ -1,0 +1,144 @@
+#!/usr/bin/env bash
+# Funções comuns dos scripts de teste do Guardião num VPS.
+# Não rode este arquivo sozinho: os outros scripts da pasta o carregam com "source".
+#
+# Regras que valem para todos os scripts desta pasta:
+#   - só leem o servidor, a não ser onde o roteiro (docs/teste-vps.md) diz o contrário;
+#   - gravam tudo em /root/guardiao-teste (ou na pasta da variável GUARDIAO_TESTE);
+#   - nunca leem /etc/guardiao/segredos nem mostram valor de variável de ambiente de outro programa.
+
+set -u
+umask 077
+export LC_ALL=C.UTF-8 LANG=C.UTF-8
+export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
+TESTE_VPS="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PACOTE="$(dirname "$TESTE_VPS")"
+GT="${GUARDIAO_TESTE:-/root/guardiao-teste}"
+SAIDAS="$GT/saidas"
+DESTINO="$SAIDAS"
+LIMITE="${LIMITE:-60}"
+# O comando do Guardião. A variável GT_GUARDIAO só existe para testar estes scripts fora de um servidor.
+GUARDIAO_CMD="${GT_GUARDIAO:-guardiao}"
+
+agora() { date '+%Y-%m-%d %H:%M:%S %z'; }
+tem() { command -v "$1" >/dev/null 2>&1; }
+titulo() { printf '\n== %s ==\n' "$1"; }
+aviso() { printf 'AVISO: %s\n' "$1" >&2; }
+
+exigir_root() {
+    if [ "$(id -u)" -ne 0 ]; then
+        echo "ERRO: rode como root: sudo bash $0" >&2
+        exit 2
+    fi
+}
+
+# preparar SUBPASTA: cria $SAIDAS/SUBPASTA (só o root lê) e passa a gravar nela.
+preparar() {
+    if ! mkdir -p "$SAIDAS/$1"; then
+        echo "ERRO: não consegui criar $SAIDAS/$1" >&2
+        exit 2
+    fi
+    chmod 700 "$GT" "$SAIDAS" "$SAIDAS/$1"
+    DESTINO="$SAIDAS/$1"
+}
+
+# registrar ID "descrição" comando [argumentos...]
+# Roda o comando com limite de tempo ($LIMITE segundos, padrão 60), sem entrada, e grava
+# saída e erro em $DESTINO/ID.txt, com hora e código. Na tela sai uma linha só.
+# Para outro limite numa chamada: LIMITE=900 registrar ...
+registrar() {
+    local id="$1" descricao="$2"
+    shift 2
+    local arquivo="$DESTINO/$id.txt" codigo
+    printf '# [%s] %s\n# comando: %s\n# início: %s\n' "$id" "$descricao" "$*" "$(agora)" > "$arquivo"
+    if ! tem "$1"; then
+        printf '# ausente: o comando %s não existe neste servidor\n# código: 127\n' "$1" >> "$arquivo"
+        printf '[%s] %s -> ausente (%s não existe)\n' "$id" "$descricao" "$1"
+        return 127
+    fi
+    timeout -k 5 "$LIMITE" "$@" >> "$arquivo" 2>&1 < /dev/null
+    codigo=$?
+    printf '# código: %s\n# fim: %s\n' "$codigo" "$(agora)" >> "$arquivo"
+    printf '[%s] %s -> código %s\n' "$id" "$descricao" "$codigo"
+    return "$codigo"
+}
+
+# registrar_sh ID "descrição" 'linha de shell'
+# Igual ao registrar, para quando é preciso pipe ou mais de um comando.
+registrar_sh() {
+    local id="$1" descricao="$2" linha="$3"
+    local arquivo="$DESTINO/$id.txt" codigo
+    printf '# [%s] %s\n# comando: %s\n# início: %s\n' "$id" "$descricao" "$linha" "$(agora)" > "$arquivo"
+    timeout -k 5 "$LIMITE" bash -c "$linha" >> "$arquivo" 2>&1 < /dev/null
+    codigo=$?
+    printf '# código: %s\n# fim: %s\n' "$codigo" "$(agora)" >> "$arquivo"
+    printf '[%s] %s -> código %s\n' "$id" "$descricao" "$codigo"
+    return "$codigo"
+}
+
+# modo_do_guardiao: imprime o modo que o Guardião diz estar (observar, proteger, contencao, parado)
+# ou nada, se o comando não existir ou falhar.
+modo_do_guardiao() {
+    tem "$GUARDIAO_CMD" || return 0
+    timeout -k 5 60 "$GUARDIAO_CMD" status 2>/dev/null < /dev/null | sed -n 's/^Modo: //p' | head -n 1
+}
+
+# foto_firewall PREFIXO: grava o firewall inteiro, sem contadores, em
+# PREFIXO-nft.txt, PREFIXO-iptables.txt, PREFIXO-ip6tables.txt e PREFIXO-ufw.txt. Só lê.
+foto_firewall() {
+    local p="$1" ferramenta
+    if tem nft; then
+        timeout -k 5 60 nft -s list ruleset > "$p-nft.txt" 2>&1
+    else
+        echo "nft ausente" > "$p-nft.txt"
+    fi
+    for ferramenta in iptables ip6tables; do
+        if tem "$ferramenta-save"; then
+            timeout -k 5 60 "$ferramenta-save" 2>&1 | grep -v '^#' | sed -E 's/\[[0-9]+:[0-9]+\]//' > "$p-$ferramenta.txt"
+        else
+            echo "$ferramenta-save ausente" > "$p-$ferramenta.txt"
+        fi
+    done
+    if tem ufw; then
+        timeout -k 5 60 ufw status verbose > "$p-ufw.txt" 2>&1
+    else
+        echo "ufw ausente" > "$p-ufw.txt"
+    fi
+}
+
+# sem_tabela_guardiao ENTRADA SAIDA: copia a listagem do nftables sem o bloco "table inet guardiao".
+sem_tabela_guardiao() {
+    /usr/bin/python3 -I - "$1" "$2" <<'PY'
+import sys
+
+entrada, saida = sys.argv[1:3]
+fora, dentro = [], False
+for linha in open(entrada, encoding="utf-8", errors="replace"):
+    if not dentro and linha.startswith("table inet guardiao {"):
+        dentro = True
+        continue
+    if dentro:
+        if linha.startswith("}"):
+            dentro = False
+        continue
+    fora.append(linha)
+with open(saida, "w", encoding="utf-8") as arquivo:
+    arquivo.write("".join(fora))
+PY
+}
+
+# copiar_mascarado ORIGEM DESTINO: copia um arquivo de texto trocando por *** a senha de
+# qualquer endereço no formato protocolo://usuario:senha@servidor.
+copiar_mascarado() {
+    /usr/bin/python3 -I - "$1" "$2" <<'PY'
+import re
+import sys
+
+origem, destino = sys.argv[1:3]
+texto = open(origem, encoding="utf-8", errors="replace").read()
+texto = re.sub(r'(://[^/\s:@"]+):[^@\s"/]+@', r"\1:***@", texto)
+with open(destino, "w", encoding="utf-8") as arquivo:
+    arquivo.write(texto)
+PY
+}

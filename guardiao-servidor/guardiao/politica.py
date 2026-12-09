@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import ipaddress
 import posixpath
+import re
 from dataclasses import dataclass, field
 
 from guardiao import higiene, modelos, tempo
@@ -24,6 +25,12 @@ EXECUTAVEIS_PROTEGIDOS = frozenset({
     "sshd", "systemd", "systemd-journald", "journald", "ollama", "dockerd", "containerd",
     "containerd-shim", "containerd-shim-runc-v2", "cron", "crond", "init"})
 PREFIXOS_PROTEGIDOS = ("/opt/guardiao/", "/lib/systemd/", "/usr/lib/systemd/")
+# Proteção por nome só vale para programa instalado em pasta que só o root grava; sem isso o
+# invasor copiava o vírus como /tmp/sshd e ele ficava intocável (auditoria F1).
+PASTAS_DE_SISTEMA = ("/usr/sbin/", "/usr/bin/", "/sbin/", "/bin/", "/usr/local/sbin/", "/usr/local/bin/",
+                     "/usr/lib/", "/usr/libexec/", "/lib/", "/snap/")
+# Unidade que o systemd dá a um contêiner (Docker, Podman, CRI-O, containerd com driver systemd).
+_CONTEINER = re.compile(r"(docker|libpod|crio|cri-containerd)-[0-9a-f]+\.scope")
 UNIDADES_PROTEGIDAS = frozenset({
     "ssh.service", "sshd.service", "systemd-journald.service", "cron.service", "ollama.service",
     "docker.service", "containerd.service", "guardiao.service", "init.scope"})
@@ -105,12 +112,23 @@ def _real(caminho) -> str | None:
 
 
 def _exe_protegido(exe, cfg) -> bool:
-    if not exe:
+    """Executável protegido: caminho do config, prefixo do guardião, ou nome conhecido em pasta de sistema."""
+    if not exe or not isinstance(exe, str):
         return False
     real = _real(exe) or exe
+    if real.endswith(" (deleted)"):
+        real = real[:-len(" (deleted)")]
+    if not real.startswith("/") or ".." in real.split("/"):
+        return False
     proprios = {_real(e) or e for e in _sec(cfg, "protegidos").get("executaveis", ()) or ()}
-    return (real in proprios or posixpath.basename(real) in EXECUTAVEIS_PROTEGIDOS
-            or real.startswith(PREFIXOS_PROTEGIDOS))
+    if real in proprios or real.startswith(PREFIXOS_PROTEGIDOS):
+        return True
+    return real.startswith(PASTAS_DE_SISTEMA) and posixpath.basename(real) in EXECUTAVEIS_PROTEGIDOS
+
+
+def _em_conteiner(unidade) -> bool:
+    """A unidade é de contêiner: lá dentro o caminho do exe é o da imagem, que o dono dela controla."""
+    return isinstance(unidade, str) and _CONTEINER.fullmatch(unidade) is not None
 
 
 def _dentro_de_upload(caminho, cfg) -> bool:
@@ -206,7 +224,10 @@ def _regra_processos(acao, s, cat):
     if dados.get("uid") == 0 or dados.get("euid") == 0:
         return "processo_do_root"
     unidades = set(_sec(s.cfg, "protegidos").get("unidades", ()) or ()) | UNIDADES_PROTEGIDAS
-    if _exe_protegido(dados.get("exe"), s.cfg) or (dados.get("unidade") and dados["unidade"] in unidades):
+    unidade = dados.get("unidade")
+    if unidade and unidade in unidades:
+        return "processo_protegido"
+    if not _em_conteiner(unidade) and _exe_protegido(dados.get("exe"), s.cfg):
         return "processo_protegido"
     return None
 
@@ -307,8 +328,13 @@ def avaliar(acao: modelos.Acao, situacao: Situacao, decisao=None) -> modelos.Par
     return modelos.Parecer(True, "permitida", acao)
 
 
+def teto_de(acao: modelos.Acao, situacao: Situacao):
+    """Teto por hora do tipo da ação, pelo catálogo e pelo config, ou None se o tipo não tem teto."""
+    return _teto(acao, situacao, modelos.do_catalogo("acoes", acao.tipo))
+
+
 def teto_estourado(acao: modelos.Acao, situacao: Situacao) -> bool:
-    """O tipo da ação já alcançou o teto por hora (o laço aciona o disjuntor)."""
+    """O tipo da ação já alcançou o teto por hora. O laço avisa o dono; o disjuntor não abre por isso."""
     if acao.origem == "dono":
         return False
     teto = _teto(acao, situacao, modelos.do_catalogo("acoes", acao.tipo))

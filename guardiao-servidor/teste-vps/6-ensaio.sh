@@ -3,7 +3,7 @@
 # MUDA O SERVIDOR: cria a tabela "inet guardiao" no nftables (a única coisa que este teste
 # põe no firewall). O ensaio bloqueia 192.0.2.123 por 1 minuto e desfaz o bloqueio.
 # Recusa (código 3) se o Guardião não estiver instalado e em modo observar, sem nft,
-# ou se há conexão de fora com o Ollama (a não ser com --forcar).
+# ou se há conexão de fora com o Ollama ou contêiner que usa o Ollama (a não ser com --forcar).
 # Grava em /root/guardiao-teste/saidas/ensaio (ou na pasta de GUARDIAO_TESTE).
 # Uso: sudo bash teste-vps/6-ensaio.sh [--forcar]
 source "$(dirname "${BASH_SOURCE[0]}")/comum.sh"
@@ -52,17 +52,68 @@ if [ "$forcar" -eq 0 ] && tem ss; then
     fi
 fi
 
+# Contêineres: depois do ensaio a porta 11434 só atende o próprio servidor.
+if [ "$forcar" -eq 0 ]; then
+    lista="$(listar_conteineres 2>/dev/null)"
+    printf '%s\n' "$lista" > "$DESTINO/conteineres.txt"
+    cita="$(printf '%s\n' "$lista" | sed -n 's/^CITA: \([^ ]*\).*/\1/p' | paste -sd, - | sed 's/,/, /g')"
+    if [ -n "$cita" ]; then
+        recusar "há contêiner que usa ou publica o Ollama ($cita); depois do ensaio a porta 11434 só atende o próprio servidor, e o contêiner perderia o acesso. Fale com o dono. Para rodar mesmo assim: --forcar"
+    fi
+    if printf '%s\n' "$lista" | grep -q -E '^(docker indisponível|docker inspect falhou)' \
+        && timeout 10 systemctl is-active --quiet docker 2>/dev/null; then
+        recusar "o Docker está ativo mas não respondeu; não deu para ver se algum contêiner usa o Ollama. Para rodar mesmo assim: --forcar"
+    fi
+    printf '%s\n' "$lista" | sed -n 's/^PODE: \([^ ]*\).*/\1/p' | while IFS= read -r nome; do
+        echo "AVISO: o contêiner $nome alcança o servidor; confirme com o dono que ele não usa o Ollama."
+    done
+fi
+
 titulo "Firewall antes"
 foto_firewall "$DESTINO/antes"
 timeout -k 5 60 nft list tables > "$DESTINO/antes-tabelas.txt" 2>&1
+timeout -k 5 60 "$GUARDIAO_CMD" acoes -n 300 > "$DESTINO/diario-antes.txt" 2>&1 < /dev/null
 
 titulo "Ensaio"
 timeout -k 5 180 "$GUARDIAO_CMD" ensaio --confirmar < /dev/null 2>&1 | tee "$DESTINO/ensaio.txt"
 codigo_ensaio="${PIPESTATUS[0]}"
 echo "$codigo_ensaio" > "$DESTINO/ensaio-codigo.txt"
 
+# ler_diario: grava o diário de agora em diario-depois.txt e só as linhas novas em diario-novas.txt.
+ler_diario() {
+    timeout -k 5 60 "$GUARDIAO_CMD" acoes -n 300 > "$DESTINO/diario-depois.txt" 2>&1 < /dev/null
+    grep -v -x -F -f "$DESTINO/diario-antes.txt" "$DESTINO/diario-depois.txt" > "$DESTINO/diario-novas.txt"
+}
+
+# ensaio_terminou: o diário novo já tem o desfeito do 192.0.2.123 ou uma falha.
+ensaio_terminou() {
+    grep -F ' desfeito ' "$DESTINO/diario-novas.txt" | grep -qF '192.0.2.123' && return 0
+    grep -qF ' falhou ' "$DESTINO/diario-novas.txt"
+}
+
+if grep -qF "pedido registrado" "$DESTINO/ensaio.txt"; then
+    # Com o serviço rodando, o pedido é atendido no ciclo seguinte e o resultado vai para o diário.
+    # GT_ESPERA_ENSAIO só existe para testar este script fora de um servidor.
+    espera_ensaio="${GT_ESPERA_ENSAIO:-120}"
+    echo "O serviço recebeu o pedido. Esperando ele fazer o ensaio (até $espera_ensaio s)..."
+    passou=0
+    while :; do
+        ler_diario
+        ensaio_terminou && break
+        if [ "$passou" -ge "$espera_ensaio" ]; then
+            echo "AVISO: o serviço não registrou o fim do ensaio em $espera_ensaio s"
+            break
+        fi
+        sleep 5
+        passou=$((passou + 5))
+    done
+else
+    ler_diario
+fi
+
 foto_firewall "$DESTINO/depois"
 timeout -k 5 60 nft list table inet guardiao > "$DESTINO/tabela-guardiao.txt" 2>&1
+timeout -k 5 60 "$GUARDIAO_CMD" status > "$DESTINO/status-depois.txt" 2>&1 < /dev/null
 
 titulo "Comparações"
 sem_tabela_guardiao "$DESTINO/antes-nft.txt" "$DESTINO/antes-outras.txt"
@@ -92,17 +143,42 @@ else
     echo "Tabela inet guardiao: ausente"
 fi
 
+NOVAS="$DESTINO/diario-novas.txt"
 ensaio_ok=1
-for linha in "bloqueio de 192.0.2.123 aplicado e conferido" "bloqueio removido e conferido" "ensaio marcado como feito"; do
-    if grep -qF "$linha" "$DESTINO/ensaio.txt"; then
-        echo "Ensaio: $linha -> sim"
+# sim_ou_nao RÓTULO CONDIÇÃO: imprime "Ensaio: RÓTULO -> sim|NÃO"; NÃO zera o ensaio_ok.
+sim_ou_nao() {
+    if [ "$2" -eq 1 ]; then
+        echo "Ensaio: $1 -> sim"
     else
-        echo "Ensaio: $linha -> NÃO"
+        echo "Ensaio: $1 -> NÃO"
         ensaio_ok=0
     fi
+}
+# Atenção: " feito " (com espaço antes) não casa com "desfeito".
+aplicado=0
+if grep -qF "bloqueio de 192.0.2.123 aplicado e conferido" "$DESTINO/ensaio.txt" \
+    || grep -F ' feito ' "$NOVAS" | grep -qF '192.0.2.123'; then
+    aplicado=1
+fi
+removido=0
+if grep -qF "bloqueio removido e conferido" "$DESTINO/ensaio.txt" \
+    || grep -F ' desfeito ' "$NOVAS" | grep -qF '192.0.2.123'; then
+    removido=1
+fi
+marcado=0
+linha_falta="$(grep -m 1 '^Para proteger falta:' "$DESTINO/status-depois.txt")"
+if grep -qF "ensaio marcado como feito" "$DESTINO/ensaio.txt"; then
+    marcado=1
+elif [ -n "$linha_falta" ] && ! printf '%s\n' "$linha_falta" | grep -qF "ensaio feito"; then
+    marcado=1
+fi
+sim_ou_nao "bloqueio aplicado e conferido" "$aplicado"
+sim_ou_nao "bloqueio removido e conferido" "$removido"
+sim_ou_nao "marcado como feito" "$marcado"
+grep -F ' falhou ' "$NOVAS" | while IFS= read -r linha; do
+    echo "Ensaio: o diário registrou falha: $linha"
 done
 
-timeout -k 5 60 "$GUARDIAO_CMD" status > "$DESTINO/status-depois.txt" 2>&1 < /dev/null
 grep -E '^(Modo:|Para proteger falta:)' "$DESTINO/status-depois.txt"
 
 if tem curl; then

@@ -8,16 +8,16 @@ O resultado do teste é **um arquivo** (`resultado-guardiao-....tar.gz`) e **um 
 
 1. Entregue à IA executora os dois arquivos: o pacote `.tar.gz` e este roteiro.
 2. Antes de ela começar, faça um **snapshot** do VPS no painel da Hostinger (VPS, Snapshots e backups, Criar snapshot). É a garantia de volta.
-3. Ela vai lhe fazer três perguntas (seção 3) e vai pedir a sua presença em dois momentos: para ligar o Telegram (5 minutos) e para aprovar a "linha de base" (10 minutos de leitura).
+3. Ela vai lhe fazer cinco perguntas (seção 3) e vai pedir a sua presença em dois momentos: para aprovar a "linha de base" (10 minutos de leitura) e para ligar o Telegram (10 minutos). No Telegram, **é você quem digita um comando** no "Terminal do navegador" do painel da Hostinger e cola ali o código do robô; a IA lhe diz o que digitar, mas nunca recebe esse código.
 4. O Guardião fica no modo **observar** durante todo o teste: ele só anota o que faria. Não bloqueia nada, não mata programa, não mexe em arquivo.
 5. No fim, ela lhe devolve um arquivo de resultado e um relatório. Envie os dois a quem desenvolveu o Guardião.
-6. Nunca cole senha, token nem chave em conversa nenhuma. O token do Telegram é digitado direto no servidor.
+6. Nunca cole senha, token nem chave em conversa nenhuma, nem com a IA executora. O token do Telegram é colado só no terminal do servidor.
 
 ## 1. Contexto para quem executa
 
 O Guardião do Servidor é um programa em Python (só biblioteca padrão) que roda como serviço do systemd em Ubuntu ou Debian. Ele confere as proteções do servidor (checklist), vigia portas, processos, logins e arquivos, e pode bloquear ameaças sozinho. Um modelo pequeno do Ollama dá só uma segunda opinião; as decisões são regras fixas.
 
-Estado atual: versão 1.0.0, com 2.136 testes automáticos passando, **nunca instalada num servidor de verdade**. Este teste existe para provar o que só um servidor real prova:
+Estado atual: versão 1.0.0, com mais de 2.100 testes automáticos passando, **nunca instalada num servidor de verdade**. Este teste existe para provar o que só um servidor real prova:
 
 | # | O que ainda não foi provado |
 |---|---|
@@ -71,7 +71,7 @@ cd /root
 sha256sum guardiao-servidor-1.0.0-teste.tar.gz
 ```
 
-**Esperado:** a soma igual à que está na seção 9 deste roteiro. **Se for diferente: PARE.** O arquivo chegou corrompido ou trocado.
+**Esperado:** a soma igual à que está na seção 9 da cópia deste roteiro que o dono lhe entregou **fora** do pacote. **Se for diferente: PARE.** O arquivo chegou corrompido ou trocado. Se a sua cópia do roteiro não traz a soma na seção 9, PARE e peça a soma ao dono.
 
 4. Extraia e entre na pasta:
 
@@ -96,8 +96,8 @@ O que ele faz: grava em `/root/guardiao-teste/saidas/retrato/` a versão do sist
 
 **Esperado:**
 
-- a última linha de cada item no formato `[R-xx] descrição -> código N`;
-- no item dos testes (`R-30`), o fim do arquivo `R-30.txt` com `Ran 2136 tests` e `OK` (pode haver `skipped`);
+- uma linha por item no formato `[R-xx] descrição -> código N` (ou `-> ausente`). **Código diferente de 0 num item é normal** (por exemplo, programa que não existe neste servidor); não é motivo para parar;
+- no item dos testes (`R-30`), a linha do resumo `Testes: Ran N tests in ...s / OK`, com N acima de 2.100 (o número exato está na seção 9). O que importa é o `OK`; pode haver `skipped`;
 - um quadro `RESUMO PARA DECISÃO` (também gravado em `RESUMO.txt`);
 - no fim, a linha `Retrato concluído`.
 
@@ -107,7 +107,9 @@ O que ele faz: grava em `/root/guardiao-teste/saidas/retrato/` a versão do sist
 
 | Achado | O que fazer |
 |---|---|
-| Sistema não é Ubuntu nem Debian, ou Python menor que 3.10 | PARE. O Guardião não instala |
+| Aparece a linha `PARE: o Guardião não instala neste servidor.` (sistema não é Ubuntu nem Debian, ou Python menor que 3.10) | PARE. Avise o dono e pule para a Fase 9 |
+| `systemd: AUSENTE` | PARE. O Guardião precisa do systemd. Avise o dono e pule para a Fase 9 |
+| `Docker: instalado mas sem resposta` | Siga, mas pergunte ao dono se há contêineres rodando. Se há, ou se ele não sabe, **não faça a Fase 6** (o retrato não conseguiu ver quem usa o Ollama) |
 | `fail2ban` ou `crowdsec` ativos | Siga. Só não faça o teste opcional de força bruta da Fase 7 |
 | `Ollama:` com conexões de fora maior que zero, ou algum contêiner que **cita** o Ollama, ou resposta "sim" em D3 | Siga, mas **não faça a Fase 6** |
 | `Ollama:` com contêiner que **pode alcançar** o servidor (mas não cita o Ollama) | Pergunte ao dono se esse contêiner usa o Ollama. Se usa, ou se ele não sabe, não faça a Fase 6 |
@@ -152,7 +154,9 @@ sudo bash teste-vps/3-conferir.sh
 
 Este script pode ser rodado quantas vezes quiser. Cada rodada grava numa pasta nova (`/root/guardiao-teste/saidas/conferir-AAAAMMDD-HHMMSS/`). Ele guarda: situação do serviço e o registro dele, `guardiao status`, `guardiao diagnostico`, a verificação das unidades pelo systemd, consumo de memória e CPU, as tabelas do nftables, uma cópia do config (sem senha), o checklist em texto e em JSON, e os últimos eventos e ações. No fim imprime um `RESUMO DA CONFERÊNCIA`.
 
-Na **primeira** rodada ele também grava as amostras das leituras do sistema em `/root/guardiao-teste/amostras/` (item `C-19`). Essa parte é a mais demorada: confere os arquivos de todos os pacotes instalados e pode levar alguns minutos, com prioridade baixa. Nas rodadas seguintes as amostras não são refeitas.
+Na **primeira** rodada ele também grava as amostras das leituras do sistema em `/root/guardiao-teste/amostras/` (item `C-19`). Essa parte é a mais demorada: confere os arquivos de todos os pacotes instalados e pode levar alguns minutos, com prioridade baixa. Nas rodadas seguintes as amostras não são refeitas. As amostras deixam de fora, de propósito, as leituras que gravariam algo no servidor e as que trazem linha de comando de outros programas (aparecem como `Fora das amostras (...)`).
+
+O script inteiro leva de 3 a 15 minutos. Se um item mostrar `código 124 (passou do limite ...)`, anote e siga.
 
 **Esperado em `guardiao status`** (arquivo `C-04.txt`):
 
@@ -165,7 +169,9 @@ Laço do vigia: rodando
 Ações valendo: 0
 ```
 
-**Esperado em `guardiao diagnostico`** (arquivo `C-05.txt`): `Config: válido`, `Pasta de dados: gravável`, `Laço do vigia: rodando`, e de preferência `Coletas: nenhuma com erro`. **Qualquer linha em "Coletas com erro" é um resultado importante**: é exatamente o que este teste procura (P3). Não é motivo para parar.
+Depois destas vêm outras linhas (`Último checklist: ...`, `Cérebro: ...`): é normal.
+
+**Esperado em `guardiao diagnostico`** (arquivo `C-05.txt`): `Config: válido`, `Pasta de dados: gravável`, `Laço do vigia: rodando`, e de preferência `Coletas: nenhuma com erro`. **Qualquer linha em "Coletas com erro" é um resultado importante**: é exatamente o que este teste procura (P3). Não é motivo para parar. Logo depois de instalar é normal aparecer `Rotina noturna: ainda não rodou`.
 
 **Esperado nas tabelas do nftables** (arquivo `C-09.txt`): **não** aparece `table inet guardiao`. Em modo observar, antes do ensaio, o Guardião não toca no firewall.
 
@@ -188,7 +194,9 @@ Mostre ao dono a saída do `mostrar` (portas abertas, contas, quem tem poder de 
 sudo guardiao linha-de-base aprovar | sudo tee /root/guardiao-teste/saidas/F4-1-aprovar.txt
 ```
 
-Se ele não reconhecer algum item, **não aprove**: anote qual item e siga sem linha de base (a Fase 7 perde o teste da porta nova).
+**Esperado no `aprovar`:** a frase `pedido registrado; o guardião atende em até 10 segundos. ...`. É assim mesmo: com o serviço rodando, os comandos que mudam o Guardião deixam um pedido e o serviço atende em seguida. Espere 20 segundos e rode `sudo guardiao status`: a linha tem de ser `Linha de base: aprovada em <data>`. Se continuar `não aprovada` depois de 1 minuto, anote e siga.
+
+Se ele não reconhecer algum item, **não aprove**: anote qual item e siga sem linha de base (a Fase 7 perde os testes da porta nova e do agendamento novo).
 
 **4.2 IP de administrador.** Use o IP de D4. Se a sua conexão SSH sai do computador do dono, ele aparece em `echo $SSH_CONNECTION` (primeiro campo). Troque `IP_DO_DONO` abaixo e rode:
 
@@ -210,13 +218,13 @@ sudo guardiao status
 
 Com o config válido: `sudo systemctl restart guardiao` e, 20 segundos depois, `sudo guardiao status` de novo. **Esperado:** a linha `Para proteger falta:` não cita mais `administradores definidos`.
 
-**4.3 Telegram.** Precisa do dono, com o Telegram aberto.
+**4.3 Telegram.** Precisa do dono, com o Telegram aberto. **O token do robô é um segredo: quem digita o comando desta etapa é o dono, numa sessão que só ele vê.** Você (quem executa) só orienta e nunca recebe o token: nem no chat, nem em arquivo, nem em comando.
 
-1. O dono conversa com `@BotFather` no Telegram, envia `/newbot`, escolhe um nome e recebe o **token** do robô.
-2. Num terminal interativo (SSH com `-t`), rode `sudo guardiao configurar-telegram`. Aparece `Token do robô (não aparece na tela):`. O token é digitado ou colado ali, sem eco. Ele nunca vai em argumento de comando.
-3. Esperado: `Token gravado em ... (modo 0600).` e `Token aceito. Agora mande qualquer mensagem ao robô, em conversa privada (esperando até 60 s).`
-4. O dono manda "oi" para o robô dele. Esperado: `Mensagem recebida do número N.` e a pergunta `Gravar esse número como dono no config agora? [s/N]`. Responda `s`.
-5. Rode:
+1. O dono conversa com `@BotFather` no Telegram, envia `/newbot`, escolhe um nome e recebe o **token** do robô. Ele guarda o token com ele.
+2. O dono abre o **Terminal do navegador** no painel da Hostinger (ou uma sessão SSH dele, no computador dele) e roda `sudo guardiao configurar-telegram`. Aparece `Token do robô (não aparece na tela):`. Ele cola o token ali e aperta Enter. Nada aparece na tela enquanto ele cola: é assim mesmo.
+3. Esperado: `Token gravado em /etc/guardiao/segredos/telegram (modo 0600).` e `Token aceito. Agora mande qualquer mensagem ao robô, em conversa privada (esperando até 60 s).`
+4. O dono manda "oi" para o robô dele, no Telegram. Esperado: `Mensagem recebida do número N.` e a pergunta `Gravar esse número como dono no config agora? [s/N]`. Ele responde `s`.
+5. Daí em diante é com você de novo. Rode:
 
 ```
 sudo systemctl restart guardiao
@@ -224,37 +232,46 @@ sleep 20
 sudo guardiao testar-alerta | sudo tee /root/guardiao-teste/saidas/F4-3-testar-alerta.txt
 ```
 
-6. Pergunte ao dono se a mensagem de teste chegou no Telegram e peça o texto dela (ou uma descrição).
+6. **Esperado no `testar-alerta`:** a frase `pedido registrado; o guardião atende em até 10 segundos. ...` (o serviço manda a mensagem em seguida). Pergunte ao dono se a mensagem de teste chegou no Telegram e peça o texto dela (ou uma descrição).
 7. Peça ao dono para mandar ao robô, um de cada vez: `/status` e `/ajuda`. Anote se o robô respondeu, em quanto tempo e o que respondeu.
 
-Se você não tem terminal interativo: grave o token num arquivo que só o root lê, entregue pela entrada padrão e apague em seguida. O dono precisa mandar o "oi" ao robô logo depois de você rodar o comando.
+**Nunca** rode `configurar-telegram` por um canal sem terminal de verdade (comando remoto sem tela, entrada vinda de arquivo ou de outro comando): nesse caso o programa lê o token da entrada comum e ele pode ficar no histórico ou nos seus registros. Se o dono não conseguir abrir um terminal dele, **pule o Telegram** e anote.
 
-```
-sudo install -m 0600 /dev/null /root/guardiao-teste/token.tmp   # depois escreva o token nesse arquivo, uma linha só
-( sudo cat /root/guardiao-teste/token.tmp; echo s ) | sudo guardiao configurar-telegram
-sudo shred -u /root/guardiao-teste/token.tmp
-```
+**Se o Telegram falhar** (`o Telegram não respondeu (...)`, `o Telegram recusou o token`, `nenhuma mensagem privada chegou em 60 s; rode de novo e mande a mensagem`): anote a mensagem exata. O dono pode rodar o comando de novo, uma vez (o token gravado na tentativa anterior é substituído pelo novo). Se falhar de novo, siga: o teste continua sem Telegram. Saiba que, mesmo com a falha, o token digitado fica gravado em `/etc/guardiao/segredos/telegram`; diga isso ao dono no relatório.
 
-**Se o Telegram falhar** (`o Telegram não respondeu`, `o Telegram recusou o token`, `nenhuma mensagem privada chegou em 60 s`): anote a mensagem exata e siga. O teste continua sem Telegram.
-
-Ao fim da fase rode `sudo guardiao status`. **Esperado:** `Para proteger falta: ensaio feito` (só isso) e `Linha de base: aprovada em ...`.
+Ao fim da fase rode `sudo guardiao status`. **Esperado:** `Linha de base: aprovada em ...` e `Para proteger falta: ensaio feito` (só isso). Cada etapa que não deu certo deixa o seu item nessa linha (`linha de base aprovada`, `Telegram configurado e testado`, `administradores definidos (administradores.ips)`): anote e siga.
 
 ### Fase 5: o cérebro, com um modelo real do Ollama (opcional, 30 a 90 min)
 
 Só faça se **todas** forem verdade: o Ollama está instalado e ativo (retrato, item `R-15`); o dono concorda; a memória disponível é de pelo menos 4 GB (`free -m`, coluna `available`); é um horário de pouco movimento nos sites. Se alguma não for, pule e diga qual.
 
+Primeiro confira que o Ollama responde e qual modelo o Guardião vai usar:
+
 ```
-sudo guardiao diagnostico | grep -i ollama
+curl -sS -m 5 http://127.0.0.1:11434/api/version
+sudo python3 -c 'import json; print(json.load(open("/etc/guardiao/config.json"))["ollama"]["modelo"])'
 sudo ollama list
-sudo ollama pull qwen3:4b
-sudo sh -c 'nohup guardiao avaliar-modelo > /root/guardiao-teste/saidas/F5-avaliar-modelo.txt 2>&1 &'
+df -h /
 ```
 
-O modelo que o Guardião usa está no config (`ollama.modelo`; o padrão é `qwen3:4b`). Se o `ollama list` já mostrar esse modelo, não precisa do `pull`. Baixar o modelo ocupa cerca de 3 GB de disco: confira o espaço livre antes (`df -h /`).
+O modelo que o Guardião usa é o que o segundo comando mostrou (o padrão é `qwen3:4b`). Se o `ollama list` já mostrar esse modelo, não precisa baixar. Se não mostrar, baixe com `sudo ollama pull NOME-DO-MODELO`: ocupa cerca de 3 GB de disco, então só baixe se o `df` mostrar pelo menos 6 GB livres.
 
-A avaliação leva de 15 minutos a mais de uma hora em servidor sem placa de vídeo. Acompanhe com `tail -f /root/guardiao-teste/saidas/F5-avaliar-modelo.txt`. Enquanto roda, confira os sites de D2 a cada 10 minutos; **se um site ficar lento demais, pare a avaliação** (`sudo pkill -f 'guardiao.*avaliar-modelo'`) e anote.
+Depois lance a avaliação, guardando o número do processo num arquivo:
 
-**Esperado:** linhas de andamento (`P-01: 10 de 80` etc.), uma tabela final com o acerto por pergunta e a frase `Nas perguntas aprovadas o guardião passa a ouvir a IA; nas outras vale só a regra fixa.` Qualquer que seja a nota, é resultado válido. Se aparecer `o cérebro não está disponível: ...`, anote o motivo e siga.
+```
+sudo sh -c 'nohup guardiao avaliar-modelo > /root/guardiao-teste/saidas/F5-avaliar-modelo.txt 2>&1 & echo $! > /root/guardiao-teste/avaliar.pid'
+sudo tail -f /root/guardiao-teste/saidas/F5-avaliar-modelo.txt
+```
+
+A avaliação leva de 15 minutos a mais de uma hora em servidor sem placa de vídeo. Enquanto roda, confira os sites de D2 a cada 10 minutos. **Se um site ficar lento demais, pare a avaliação** e anote. Só pare se ela ainda estiver rodando (o `tail` ainda não mostrou a tabela final):
+
+```
+sudo kill "$(sudo cat /root/guardiao-teste/avaliar.pid)"
+```
+
+Depois de parar, o Ollama ainda pode levar até 1 minuto para terminar a resposta que estava no meio; a carga cai em seguida. Não use `pkill` nem `killall`: pare só o processo cujo número está no arquivo.
+
+**Esperado:** a primeira linha `Avaliando o modelo <nome> com <N> casos. ...`, linhas de andamento (`  P-01: 10 de 80` etc.), uma tabela final com o acerto por pergunta, a frase `Nas perguntas aprovadas o guardião passa a ouvir a IA; nas outras vale só a regra fixa.` e, por último, `pedido registrado; o guardião atende em até 10 segundos. ...`. Espere 20 segundos e rode `sudo guardiao status`: a última linha passa a ser `Cérebro: <modelo> avaliado em <data>; perguntas liberadas: ...` (a lista pode vir vazia). Qualquer que seja a nota, é resultado válido. Se aparecer `o cérebro não está disponível: ...` ou `não consegui ler a impressão digital do modelo no Ollama`, anote o texto e siga.
 
 ### Fase 6: ensaio do firewall (10 min; é a única fase que toca o firewall)
 
@@ -262,34 +279,54 @@ A avaliação leva de 15 minutos a mais de uma hora em servidor sem placa de ví
 
 - o dono autorizou;
 - o dono sabe abrir o terminal do navegador da Hostinger (regra 3);
-- ninguém além do próprio servidor usa o Ollama (D3 = não, e o retrato não achou cliente de fora nem contêiner citando o Ollama);
-- o comando `nft` existe.
+- só o próprio servidor usa o Ollama, e só pela conta root ou pela conta do Ollama (D3 = não; o retrato não achou cliente de fora, nem contêiner marcado com "cita", nem programa de outra conta);
+- o comando `nft` existe;
+- se há Docker, ele respondeu no retrato (a linha `Docker: instalado mas sem resposta` não apareceu).
 
 Se alguma falhar, **pule a fase** e diga qual condição faltou.
 
-O que o ensaio faz: cria a tabela `inet guardiao` no nftables, bloqueia por 1 minuto o IP de documentação `192.0.2.123` (que não é de ninguém), confere, desbloqueia e confere de novo. A tabela **fica** depois do ensaio. Ela não toca no ufw nem nas regras do Docker. Efeito permanente da tabela: a porta 11434 (Ollama) passa a aceitar só o próprio servidor, e dentro dele só o root e a conta do Ollama.
+**O que o ensaio faz.** Cria a tabela `inet guardiao` no nftables, bloqueia por 1 minuto o IP de documentação `192.0.2.123` (que não é de ninguém), confere, desbloqueia e confere de novo. A tabela **fica** depois do ensaio. Ela não toca no ufw nem nas regras do Docker.
+
+**O efeito que fica, diga ao dono antes.** A partir do ensaio, a porta 11434 (Ollama) só aceita conexão nascida no próprio servidor, e só do root e da conta do Ollama. Na prática, deixam de alcançar o Ollama:
+
+- qualquer computador de fora;
+- contêiner Docker em rede própria (a rede padrão do Docker) que fala com o Ollama do servidor;
+- um Ollama que rode dentro de contêiner com a porta 11434 publicada;
+- programa do próprio servidor que rode com outra conta (por exemplo um sistema em PHP rodando como `www-data`).
+
+O Guardião continua falando com o Ollama, porque roda como root. Se o dono usa o Ollama de algum desses jeitos, **não faça o ensaio**: anote e pule.
 
 ```
 sudo bash teste-vps/6-ensaio.sh
 ```
 
-O script guarda o firewall de antes, roda `guardiao ensaio --confirmar`, guarda o de depois e compara tudo o que **não** é a tabela do Guardião. Ele se recusa a rodar (`RECUSADO: ...`) se o Guardião não estiver em modo observar, se não houver `nft`, ou se achar conexão de fora usando o Ollama. Não use a opção `--forcar` sem o dono mandar.
+O script guarda o firewall de antes, roda `guardiao ensaio --confirmar`, espera o serviço fazer o ensaio (até 2 minutos), guarda o firewall de depois e compara tudo o que **não** é a tabela do Guardião.
 
-**Esperado:**
+Ele se recusa a rodar (`RECUSADO: ...`, código 3) se: o Guardião não está instalado ou não está em modo observar; não há `nft`; há conexão de fora usando o Ollama; há programa de outra conta deste servidor ligado ao Ollama; há contêiner que usa ou publica o Ollama; ou o Docker está ativo mas não respondeu. **Recusa é resultado: anote o texto e pule a fase.** Não use a opção `--forcar` sem o dono mandar.
 
-- na saída do ensaio, nesta ordem: `tabela do firewall criada`, `bloqueio de 192.0.2.123 aplicado e conferido`, `bloqueio removido e conferido`, `ensaio marcado como feito`;
+Se aparecer `AVISO: o contêiner NOME alcança o servidor; confirme com o dono que ele não usa o Ollama.`, o script segue. Pergunte ao dono e anote a resposta.
+
+**Esperado, nesta ordem:**
+
+- `pedido registrado; o guardião atende em até 10 segundos. ...` (com o serviço rodando, quem faz o ensaio é o serviço);
+- `O serviço recebeu o pedido. Esperando ele fazer o ensaio (até 120 s)...`;
 - `Outras tabelas: iguais antes e depois`;
 - `ufw: igual antes e depois` (ou `ufw: ausente`);
-- `Tabela inet guardiao: presente`.
+- `Tabela inet guardiao: presente`;
+- `Ensaio: bloqueio aplicado e conferido -> sim`;
+- `Ensaio: bloqueio removido e conferido -> sim`;
+- `Ensaio: marcado como feito -> sim`;
+- `Modo: observar` e `Para proteger falta: nada` (se as etapas da Fase 4 deram certo; se não, só os itens delas);
+- `[F6-ollama] Ollama responde ao root depois do ensaio -> código 0` (se o Ollama está instalado).
 
-Se aparecer `falhou: ...` e `o ensaio NÃO foi marcado`, ou uma linha começando com `ensaio:` ou `ensaio recusado`: anote o texto exato, faça as conferências à mão abaixo e siga para a Fase 7 (o ensaio não é repetido).
+Se algum `Ensaio: ... -> NÃO` aparecer, ou `AVISO: o serviço não registrou o fim do ensaio em 120 s`, ou `Ensaio: o diário registrou falha: ...`, ou `Outras tabelas: DIFERENTES`: anote o texto exato, faça as conferências à mão abaixo e siga para a Fase 7. **O ensaio não é repetido.**
 
 **Logo depois, confira à mão e anote:**
 
 1. Abra uma **terceira** sessão SSH nova. Tem de entrar.
 2. Os sites de D2 respondem (o `curl` da Fase 1).
 3. `sudo docker ps` mostra os mesmos contêineres de antes, e os serviços deles respondem.
-4. `sudo guardiao status` mostra `Para proteger falta: nada` e continua `Modo: observar`.
+4. `sudo guardiao status` continua com `Modo: observar`.
 
 **Se qualquer coisa parar de funcionar:** `sudo guardiao soltar-tudo`. Se não resolver: `sudo nft delete table inet guardiao`. Isso desfaz tudo o que o ensaio pôs. Anote o que parou e pule para a Fase 9. **Não** ligue o modo proteger mesmo que o status diga que não falta nada.
 
@@ -311,7 +348,15 @@ sudo tail -f /root/guardiao-teste/saidas/F7-console.txt
 
 O script se recusa a rodar (`RECUSADO: ...`) se o Guardião não estiver em `Modo: observar`. Se o site tiver um plugin de segurança (Wordfence e parecidos), ele pode avisar o dono do arquivo `.php` do A4: é o teste, e o arquivo some sozinho no fim.
 
-**Esperado no fim:** um `QUADRO DOS ATAQUES DE MENTIRA` com uma linha por ataque (`visto`, `NÃO visto` ou `não feito (motivo)`) e, por último, a linha `Limpeza feita: nada do teste ficou no servidor`. Se chegou alerta no Telegram do dono, peça o texto e anote. **"NÃO visto" não é motivo para parar**: é resultado.
+**Esperado no fim:** a linha `Limpeza feita: nada do teste ficou no servidor` e, por último, um `QUADRO DOS ATAQUES DE MENTIRA` com uma linha por ataque. Cada linha termina de um destes jeitos:
+
+- `visto; faria: sim`: o Guardião viu e anotou a ação que tomaria em modo proteger;
+- `visto; faria: não`: viu e só avisaria (é o esperado no A3, que só gera alerta);
+- `visto; faria: não (negado: motivo)`: viu, mas uma trava de segurança dele recusou a ação. Anote o motivo;
+- `NÃO visto`: o Guardião não registrou o ataque no prazo;
+- `não feito (motivo)`: o script não chegou a montar o ataque (por exemplo sem linha de base, ou sem pasta de upload no config).
+
+Se chegou alerta no Telegram do dono, peça o texto e anote. **Nenhuma dessas respostas é motivo para parar**: todas são resultado.
 
 **Se aparecer `ATENÇÃO: ficou no servidor: ...`:** apague à mão os arquivos listados (`sudo rm -f` em cada caminho) e anote.
 
@@ -335,7 +380,7 @@ Depois das 24 horas:
 sudo bash teste-vps/3-conferir.sh
 ```
 
-**Esperado:** serviço `active`, `NRestarts=0` (o serviço não reiniciou sozinho), memória bem abaixo de 400 MB, `guardiao-noturno.service` com a última execução bem-sucedida, e o dono ter recebido o resumo diário no Telegram (pergunte a ele).
+**Esperado:** serviço `active`, `NRestarts=0` (o serviço não reiniciou sozinho; se você reiniciou o serviço à mão na Fase 4, isso não conta), memória bem abaixo de 400 MB, `guardiao-noturno.service` com a última execução bem-sucedida, a linha `Rotina noturna: última em <data>` no diagnóstico (`C-05`), e o dono ter recebido o resumo diário no Telegram (pergunte a ele).
 
 Pergunte também ao dono: "Os sites e sistemas funcionaram normalmente nestas 24 horas? Chegou algum alerta no Telegram? Quantos?".
 
@@ -345,9 +390,9 @@ Pergunte também ao dono: "Os sites e sistemas funcionaram normalmente nestas 24
 sudo bash teste-vps/9-empacotar.sh
 ```
 
-O script roda a conferência uma última vez, procura segredos nas saídas (mostra só o nome do arquivo e a linha, nunca o conteúdo) e cria `/root/guardiao-teste/resultado-guardiao-NOME-DATA.tar.gz`.
+O script procura segredos nas saídas (mostra só o nome do arquivo, a linha e o tipo, nunca o conteúdo) e cria `/root/guardiao-teste/resultado-guardiao-NOME-DATA.tar.gz`. Ele não roda a conferência de novo: usa as rodadas que já existem (só roda uma se não houver nenhuma, ou se você pedir com `--conferir`). No fim mostra o tamanho do arquivo e a soma SHA-256 dele: copie as duas para o relatório.
 
-**Se ele avisar `POSSÍVEL SEGREDO`:** ele não cria o pacote. Abra cada arquivo indicado, na linha indicada. Se for mesmo um segredo, apague o trecho, rode o script de novo e diga no relatório onde foi (isso também é um resultado: a máscara de segredos do Guardião falhou ali). Se for alarme falso (um texto que só parece senha), rode `sudo bash teste-vps/9-empacotar.sh --mesmo-assim` e diga no relatório quais linhas eram.
+**Se ele avisar `POSSÍVEL SEGREDO`:** ele não cria o pacote (código 4). Abra cada arquivo indicado, na linha indicada. Se for mesmo um segredo, apague o trecho, rode o script de novo e diga no relatório em qual arquivo foi, **sem copiar o segredo** (isso também é um resultado: a máscara de segredos do Guardião falhou ali). Se for alarme falso (um texto que só parece senha), rode `sudo bash teste-vps/9-empacotar.sh --mesmo-assim` e diga no relatório quais linhas eram.
 
 Copie o `.tar.gz` para fora do servidor e entregue ao dono, junto com o relatório da seção 6.
 
@@ -387,10 +432,10 @@ Fase 2 instalação (serviço active? firewall igual?):
 Fase 3 conferência (status igual ao esperado? coletas com erro: quais?):
 Fase 4 linha de base (aprovada?), administrador (config válido?), Telegram (teste chegou? /status respondeu? em quanto tempo?):
 Fase 5 avaliar-modelo (modelo, duração, nota por pergunta, os sites ficaram lentos?):
-Fase 6 ensaio (cada linha esperada apareceu? SSH novo entrou? sites e contêineres ok?):
-Fase 7 ataques de mentira (A1 a A5: visto ou não visto; alerta chegou no Telegram?):
+Fase 6 ensaio (recusado? por quê? as três linhas "Ensaio: ... -> sim" apareceram? outras tabelas iguais? SSH novo entrou? sites e contêineres ok?):
+Fase 7 ataques de mentira (A1 a A5: copie a linha do quadro de cada um; alerta chegou no Telegram?):
 Fase 8 24 horas (reinícios, memória, rotina noturna, resumo diário chegou?, quantos alertas, os sites funcionaram?):
-Fase 9 empacotar (nome e tamanho do arquivo; houve aviso de segredo?):
+Fase 9 empacotar (nome, tamanho e soma SHA-256 do arquivo; houve aviso de segredo?):
 
 TUDO O QUE SAIU DIFERENTE DO ESPERADO
 (uma linha por item: fase, passo, o que era esperado, o que aconteceu, nome do arquivo de saída)
@@ -415,9 +460,11 @@ DÚVIDAS que o roteiro não respondeu
 | `saidas/conferir-*/C-12b.json` | O checklist em JSON |
 | `amostras/*.txt` | As saídas das leituras do sistema, já com segredos mascarados pelo Guardião |
 | `saidas/F4-*.txt`, `F5-*.txt` | Linha de base, teste de alerta, avaliação do modelo |
-| `saidas/ensaio/` | Firewall de antes e de depois do ensaio e a comparação |
+| `saidas/ensaio/` | Firewall de antes e de depois do ensaio, a comparação, as linhas novas do diário (`diario-novas.txt`) e a tabela do Guardião |
 | `saidas/ataques/` e `saidas/F7-console.txt` | O que o Guardião registrou em cada ataque de mentira, e o `QUADRO.txt` |
-| `LEIA-ME.txt` | Lista das rodadas, com data e hora |
+| `LEIA-ME.txt` | Data, nome do servidor, versão do Guardião e a listagem de `saidas/` |
+
+Pasta `ensaio/` ou `ataques/` vazia ou ausente quer dizer que a fase foi recusada ou pulada: diga o motivo no relatório.
 
 O que **não** pode estar no arquivo: nada de `/etc/guardiao/segredos/`, nenhum token, senha ou chave privada.
 
@@ -435,4 +482,4 @@ Ele para os serviços, remove os bloqueios do Guardião, as unidades, o atalho e
 
 ## 9. Soma SHA-256 do pacote
 
-A soma vem na mensagem de quem enviou o pacote e na cópia deste roteiro entregue junto com ele.
+A soma do pacote e o número exato de testes automáticos vêm na cópia deste roteiro que o dono recebeu **fora** do pacote (arquivo `ROTEIRO-TESTE-VPS.md`), nesta mesma seção. A cópia que está dentro do pacote (`docs/teste-vps.md`) não tem como trazer a soma do arquivo que a contém. Se você só tem a cópia de dentro, peça a outra ao dono antes de começar.

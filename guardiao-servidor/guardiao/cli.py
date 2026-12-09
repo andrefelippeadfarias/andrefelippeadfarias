@@ -572,16 +572,23 @@ def _grava_ao_rodar(comando) -> bool:
     return False
 
 
+# Os registros crus do auditd trazem a linha de comando de outros programas (proctitle=, a0=...) em hexadecimal.
+PREFIXOS_SEM_AMOSTRA = ("ausearch_",)
+
+
 def _gravar_amostras(amb, pasta: Path, saida) -> None:
     pasta.mkdir(mode=0o700, parents=True, exist_ok=True)
     os.chmod(pasta, 0o700)
     gravadas = 0
-    puladas = []
+    puladas, alheias = [], []
     for nome, comando in sorted(sistema.LEITURAS.items()):
         if comando.parametros:
             continue
         if _grava_ao_rodar(comando):
             puladas.append(nome)
+            continue
+        if nome.startswith(PREFIXOS_SEM_AMOSTRA):
+            alheias.append(nome)
             continue
         try:
             r = amb.leitor.rodar(nome)
@@ -597,6 +604,32 @@ def _gravar_amostras(amb, pasta: Path, saida) -> None:
     _escrever(saida, f"Amostras: {gravadas} leituras gravadas em {pasta}")
     if puladas:
         _escrever(saida, "Fora das amostras (mudariam o servidor ao rodar): " + ", ".join(sorted(puladas)))
+    if alheias:
+        _escrever(saida, "Fora das amostras (trazem linha de comando de outros programas): "
+                  + ", ".join(sorted(alheias)))
+
+
+def _resumo_noturna(amb, saida) -> None:
+    """A última rotina noturna, lida de noturna.json: o diagnóstico não roda as coletas pesadas."""
+    dados = _carregar(amb, "noturna.json")
+    if not isinstance(dados, dict) or not dados.get("quando"):
+        _escrever(saida, "Rotina noturna: ainda não rodou (roda de madrugada; as coletas pesadas ficam com ela)")
+        return
+    _escrever(saida, f"Rotina noturna: última em {_campo(dados, 'quando')}")
+    brutos = dados.get("erros") if isinstance(dados.get("erros"), dict) else {}
+    noturnos = set(fotografia.tipos_de("noturna"))
+    erros = {t: m for t, m in brutos.items() if t in noturnos and isinstance(m, str)}
+    ausentes = sorted(t for t, m in erros.items() if "ausente" in m or "não instalad" in m)
+    defeitos = sorted(t for t in erros if t not in ausentes)
+    if ausentes:
+        _escrever(saida, "Ferramentas da rotina noturna que não estão instaladas (não é defeito): "
+                  + ", ".join(ausentes))
+    if defeitos:
+        _escrever(saida, "Coletas da rotina noturna com erro:")
+        for tipo in defeitos:
+            _escrever(saida, f"  {higiene.limpar(tipo, 200)}: {higiene.limpar(erros[tipo], 200)}")
+    elif not ausentes:
+        _escrever(saida, "Coletas da rotina noturna: nenhuma com erro")
 
 
 def _cmd_diagnostico(amb, args, saida, entrada) -> int:
@@ -605,7 +638,7 @@ def _cmd_diagnostico(amb, args, saida, entrada) -> int:
     gravavel = _pasta_gravavel(amb.pasta_dados)
     _escrever(saida, "Pasta de dados: " + ("gravável" if gravavel else "NÃO gravável"))
     _escrever(saida, "Laço do vigia: " + ("rodando" if _laco_vivo(amb) else "parado"))
-    _foto, erros = _coletar(amb, CADENCIAS_CHECKLIST + CADENCIAS_NOTURNO, com_noturna=False)
+    _foto, erros = _coletar(amb, CADENCIAS_CHECKLIST, com_noturna=False)
     ausentes = sorted(t for t, m in erros.items() if "ausente" in m or "não instalad" in m)
     defeitos = sorted(t for t in erros if t not in ausentes)
     if defeitos:
@@ -616,6 +649,7 @@ def _cmd_diagnostico(amb, args, saida, entrada) -> int:
         _escrever(saida, "Coletas: nenhuma com erro")
     if ausentes:
         _escrever(saida, "Ferramentas que não estão instaladas (não é defeito): " + ", ".join(ausentes))
+    _resumo_noturna(amb, saida)
     ok, motivo = Cerebro(amb).disponivel()
     _escrever(saida, "Ollama: " + ("disponível" if ok else f"indisponível ({motivo})"))
     if amb.cfg["telegram"]["id_dono"] is None:
@@ -883,6 +917,17 @@ def _soltar_tudo_de_fabrica(args, saida, entrada) -> int:
     return codigo
 
 
+def sair_limpo_com_sinais() -> None:
+    """Fora do vigia: SIGTERM e SIGHUP viram SystemExit, para o finally de quem roda um comando do sistema matar o grupo dele."""
+    import signal
+
+    def sair(numero, _quadro):
+        raise SystemExit(128 + numero)
+    for sinal in (signal.SIGTERM, signal.SIGHUP):
+        if signal.getsignal(sinal) is signal.SIG_DFL:  # SIGHUP ignorado por nohup continua ignorado
+            signal.signal(sinal, sair)
+
+
 def principal(argv, amb=None, saida=None, entrada=None, perguntar=None) -> int:
     """Interpreta `argv`, roda o comando e devolve o código de saída. Nunca levanta."""
     saida = saida if saida is not None else sys.stdout
@@ -926,4 +971,4 @@ def principal(argv, amb=None, saida=None, entrada=None, perguntar=None) -> int:
         return 1
 
 
-__all__ = ["principal", "COMANDOS", "CONFIG_PADRAO", "PEDIDO_REGISTRADO"]
+__all__ = ["principal", "sair_limpo_com_sinais", "COMANDOS", "CONFIG_PADRAO", "PEDIDO_REGISTRADO"]

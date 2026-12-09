@@ -33,7 +33,7 @@ registrar C-03 "Números do serviço" systemctl show guardiao.service -p ActiveS
 registrar C-04 "guardiao status" "$GUARDIAO_CMD" status
 LIMITE=600 registrar C-05 "guardiao diagnostico" "$GUARDIAO_CMD" diagnostico
 registrar C-06 "Registro do serviço (últimas 400 linhas)" journalctl -u guardiao.service --no-pager -n 400 -o short-iso
-registrar_sh C-07 "Verificação das unidades pelo systemd" 'systemd-analyze verify /etc/systemd/system/guardiao.service /etc/systemd/system/guardiao-noturno.service /etc/systemd/system/guardiao-noturno.timer /etc/systemd/system/guardiao-falha.service; echo "código do verify: $?"; echo "--- exposição ---"; systemd-analyze security guardiao.service --no-pager | tail -n 5'
+registrar_sh C-07 "Verificação das unidades pelo systemd" 'systemd-analyze verify /etc/systemd/system/guardiao.service /etc/systemd/system/guardiao-noturno.service /etc/systemd/system/guardiao-noturno.timer /etc/systemd/system/guardiao-falha.service; v=$?; echo "código do verify: $v"; echo "--- exposição ---"; systemd-analyze security guardiao.service --no-pager | tail -n 5; exit "$v"'
 registrar_sh C-08 "Consumo do processo" 'pid="$(systemctl show guardiao.service -p MainPID --value 2>/dev/null)"; if [ -n "$pid" ] && [ "$pid" -gt 0 ] 2>/dev/null; then ps -o pid,user,rss,vsz,pcpu,etime,nlwp,comm -p "$pid"; else echo "serviço sem processo (MainPID: ${pid:-?})"; fi; uptime; free -m'
 registrar C-09 "Tabelas do nftables" nft list tables
 
@@ -124,6 +124,9 @@ fi
     [ -z "$linha_base" ] || echo "$linha_base"
     echo "Coletas com erro: $coletas"
     echo "Tabela inet guardiao: $tabela"
+    if ! tem "$GUARDIAO_CMD"; then
+        echo "ATENÇÃO: o Guardião não está instalado (o comando guardiao não existe). Os itens marcados \"ausente\" são esperados."
+    fi
     echo "Conferência gravada em: $DESTINO"
 } | tee "$DESTINO/RESUMO.txt"
 

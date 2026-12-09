@@ -318,24 +318,34 @@ FARIA_A1="não"
 FARIA_A2="não"
 FARIA_A3="não"
 FARIA_A4="não"
+# faria VISTO OPÇÃO_DO_GREP IDENTIFICADOR: "sim" se o diário tem linha " faria " do ataque;
+# senão, se tem linha " negado " dele, "não (negado: motivo)"; senão "não".
+faria() {
+    local visto="$1" opcao="$2" ident="$3" motivo
+    if [ "$visto" -eq 1 ] && grep -F ' faria ' "$ACOES" | grep -q "$opcao" -- "$ident"; then
+        echo "sim"
+        return 0
+    fi
+    if [ "$visto" -eq 1 ]; then
+        motivo="$(grep -F ' negado ' "$ACOES" | grep "$opcao" -- "$ident" | tail -n 1 | sed -n 's/^.* - //p' | cut -c 1-80)"
+        if [ -n "$motivo" ]; then
+            echo "não (negado: $motivo)"
+            return 0
+        fi
+    fi
+    echo "não"
+}
+
 if [ "$CONSULTOU" -eq 1 ]; then
     registrar A-eventos "Eventos" "$GUARDIAO_CMD" eventos -n 200
     registrar A-acoes "Diário de ações" "$GUARDIAO_CMD" acoes -n 300
     registrar_sh A-journal "Registro do serviço desde o início do teste" \
         "journalctl -u guardiao.service --no-pager -o short-iso --since '$INICIO_ISO'"
     ACOES="$DESTINO/A-acoes.txt"
-    if [ "$VISTO_A1" -eq 1 ] && grep -F ' faria ' "$ACOES" | grep -qE "\"pid\": $PID_A1[,}]"; then
-        FARIA_A1="sim"
-    fi
-    if [ "$VISTO_A2" -eq 1 ] && grep -F ' faria ' "$ACOES" | grep -qE "\"porta\": $PORTA[,}]"; then
-        FARIA_A2="sim"
-    fi
-    if [ "$VISTO_A3" -eq 1 ] && grep -F ' faria ' "$ACOES" | grep -qF "\"$ARQ_A3\""; then
-        FARIA_A3="sim"
-    fi
-    if [ "$VISTO_A4" -eq 1 ] && grep -F ' faria ' "$ACOES" | grep -qF "\"$ARQ_A4\""; then
-        FARIA_A4="sim"
-    fi
+    FARIA_A1="$(faria "$VISTO_A1" -E "\"pid\": $PID_A1[,}]")"
+    FARIA_A2="$(faria "$VISTO_A2" -E "\"porta\": $PORTA[,}]")"
+    FARIA_A3="$(faria "$VISTO_A3" -F "\"$ARQ_A3\"")"
+    FARIA_A4="$(faria "$VISTO_A4" -F "\"$ARQ_A4\"")"
 fi
 
 # resultado ESTADO VISTO FARIA

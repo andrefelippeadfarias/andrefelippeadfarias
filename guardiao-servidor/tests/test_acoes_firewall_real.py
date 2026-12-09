@@ -28,7 +28,7 @@ class TestFirewallReal(unittest.TestCase):
 
     def test_nft_de_verdade_na_rede_isolada(self):
         ambiente = dict(os.environ, GUARDIAO_REDE_ISOLADA="1")
-        r = subprocess.run([UNSHARE, "-n", sys.executable, "-m", "unittest", "-v", "tests.dentro_da_rede_isolada"],
+        r = subprocess.run([UNSHARE, "-n", sys.executable, "-B", "-m", "unittest", "-v", "tests.dentro_da_rede_isolada"],
                            cwd=PROJETO, env=ambiente, capture_output=True, text=True, timeout=120, check=False)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertNotIn("skipped", r.stderr)

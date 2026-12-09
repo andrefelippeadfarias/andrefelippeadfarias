@@ -1,22 +1,24 @@
 #!/usr/bin/env bash
 # Fase 9: junta as saídas do teste num arquivo .tar.gz para entregar ao dono.
-# Não muda nada no servidor: só lê (e roda uma conferência final, a não ser com --sem-conferir).
+# Não muda nada no servidor: só lê. Roda a conferência final (3-conferir.sh) só com --conferir
+# ou se ainda não há nenhuma pasta saidas/conferir-*.
 # Antes de empacotar procura segredos nas saídas; se achar, para (a não ser com --mesmo-assim).
 # Grava LEIA-ME.txt, possiveis-segredos.txt e resultado-guardiao-*.tar.gz em
 # /root/guardiao-teste (ou na pasta de GUARDIAO_TESTE).
-# Uso: sudo bash teste-vps/9-empacotar.sh [--mesmo-assim] [--sem-conferir]
+# Uso: sudo bash teste-vps/9-empacotar.sh [--mesmo-assim] [--conferir]
 source "$(dirname "${BASH_SOURCE[0]}")/comum.sh"
 
 ajuda() {
-    sed -n '2,7p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+    sed -n '2,8p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
 }
 
 mesmo_assim=0
-conferir=1
+conferir=0
 for opcao in "$@"; do
     case "$opcao" in
         --mesmo-assim) mesmo_assim=1 ;;
-        --sem-conferir) conferir=0 ;;
+        --conferir) conferir=1 ;;
+        --sem-conferir) ;;  # opção antiga: aceita e não faz nada
         --ajuda|-h) ajuda; exit 0 ;;
         *) ajuda; exit 2 ;;
     esac
@@ -28,6 +30,9 @@ if [ ! -d "$SAIDAS" ]; then
     exit 2
 fi
 
+if [ "$conferir" -eq 0 ] && ! compgen -G "$SAIDAS/conferir-*" > /dev/null; then
+    conferir=1
+fi
 if [ "$conferir" -eq 1 ]; then
     titulo "Conferência final"
     bash "$TESTE_VPS/3-conferir.sh"
@@ -50,6 +55,7 @@ LEIAME="$GT/LEIA-ME.txt"
     echo
     echo "Conteúdo de saidas/:"
     ls -la --time-style=long-iso "$SAIDAS"
+    echo "Pasta vazia quer dizer que a fase foi recusada ou pulada."
 } > "$LEIAME"
 
 titulo "Procura de segredos"
@@ -71,12 +77,13 @@ procurar "chave privada" "" '-----BEGIN [A-Z ]*PRIVATE KEY-----'
 procurar "chave da AWS" "" 'AKIA[0-9A-Z]{16}'
 procurar "senha em endereço" "" '[a-z][a-z0-9+.-]*://[^/[:space:]:@]+:[^@/[:space:]*]{3,}@'
 procurar "senha ou token em texto" "-i" "(senha|password|passwd|secret|token|api[_-]?key)[\"']?[[:space:]]*[=:][[:space:]]*[\"']?[^[:space:]\"'*/]{8,}"
+procurar "linha de comando do auditd (em hexadecimal)" "" 'proctitle=[0-9A-F]{16,}'
 
 achados="$(grep -c . "$LISTA")"
 if [ "$achados" -gt 0 ]; then
     echo "POSSÍVEL SEGREDO em $achados lugar(es):"
     cat "$LISTA"
-    echo "Abra cada arquivo, apague o trecho e rode de novo com --sem-conferir. Se for alarme falso, rode de novo com --sem-conferir --mesmo-assim e diga isso no relatório."
+    echo "Abra cada arquivo na linha indicada. Se for segredo de verdade, apague o trecho e rode este script de novo. Se for alarme falso, rode de novo com --mesmo-assim e diga no relatório quais linhas eram."
     if [ "$mesmo_assim" -eq 0 ]; then
         exit 4
     fi

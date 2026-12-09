@@ -1,0 +1,282 @@
+"""Testes dos scripts da pasta teste-vps/ (roteiro docs/teste-vps.md).
+
+As classes que rodam bash tocam processo real e declaram `REAL = True` (regra de
+tests/test_arquitetura.py). Todos rodam com GUARDIAO_TESTE numa pasta temporária e o Guardião
+trocado por /bin/false ou por um substituto em bash. O 6-ensaio.sh só roda com o substituto e
+só como root com nft presente (o nft é usado só para listar; nenhuma regra é mudada).
+"""
+
+from __future__ import annotations
+
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+PASTA = RAIZ / "teste-vps"
+ROTEIRO = RAIZ / "docs" / "teste-vps.md"
+
+
+def scripts() -> list:
+    return sorted(PASTA.glob("*.sh"))
+
+
+def numerados() -> list:
+    return [s for s in scripts() if s.name != "comum.sh"]
+
+
+def ambiente(pasta_teste: str) -> dict:
+    amb = dict(os.environ)
+    amb["GUARDIAO_TESTE"] = pasta_teste
+    amb["GT_GUARDIAO"] = "/bin/false"
+    amb["GT_INSTALADOR"] = "/bin/false"
+    return amb
+
+
+def limpar(linha: str) -> str:
+    """Tira da linha o que está entre aspas e o comentário (# no começo ou depois de espaço)."""
+    sem_aspas = re.sub(r"'[^']*'|\"(?:\\.|[^\"\\])*\"", " ", linha)
+    return re.sub(r"(^|\s)#.*$", "", sem_aspas)
+
+
+def linhas_limpas(caminho: Path) -> list:
+    return [(n, limpar(l)) for n, l in enumerate(caminho.read_text(encoding="utf-8").splitlines(), 1)]
+
+
+PERIGOSOS = ("modo proteger", "guardiao isolar", " parar", "soltar-tudo", "nft add", "nft delete",
+             "nft flush", "nft insert", "ufw enable", "ufw disable", "ufw allow", "ufw deny",
+             "ufw delete", "ufw reset", "iptables -A", "iptables -D", "iptables -I", "iptables -F",
+             "systemctl stop", "systemctl disable", "systemctl mask", "reboot", "shutdown", "pkill",
+             "killall", "rm -rf")
+
+
+class TestScripts(unittest.TestCase):
+    REAL = True
+
+    def test_bash_aceita(self):
+        self.assertTrue(scripts())
+        for s in scripts():
+            r = subprocess.run(["bash", "-n", str(s)], capture_output=True, text=True, timeout=30)
+            self.assertEqual(r.returncode, 0, f"{s.name}: {r.stderr}")
+
+    def test_ajuda(self):
+        base = tempfile.mkdtemp(prefix="guardiao-tvps-")
+        self.addCleanup(shutil.rmtree, base, True)
+        pasta = os.path.join(base, "nao-existe")
+        for s in numerados():
+            r = subprocess.run(["bash", str(s), "--ajuda"], capture_output=True, text=True, timeout=30,
+                               env=ambiente(pasta), stdin=subprocess.DEVNULL)
+            self.assertEqual(r.returncode, 0, f"{s.name}: {r.stderr}")
+            self.assertTrue((r.stdout + r.stderr).strip(), s.name)
+            self.assertFalse(os.path.exists(pasta), f"{s.name} --ajuda criou {pasta}")
+
+    def test_recusa_sem_root(self):
+        if shutil.which("setpriv") is None:
+            self.skipTest("setpriv não existe neste ambiente")
+        if os.geteuid() != 0:
+            self.skipTest("precisa rodar como root para trocar de usuário")
+        base = tempfile.mkdtemp(prefix="guardiao-tvps-")
+        self.addCleanup(shutil.rmtree, base, True)
+        os.chmod(base, 0o755)
+        copia = os.path.join(base, "teste-vps")
+        shutil.copytree(PASTA, copia)
+        for raiz, pastas, arquivos in os.walk(copia):
+            os.chmod(raiz, 0o755)
+            for a in arquivos:
+                os.chmod(os.path.join(raiz, a), 0o755)
+        pasta = os.path.join(base, "gt")
+        for s in numerados():
+            r = subprocess.run(["setpriv", "--reuid=65534", "--regid=65534", "--clear-groups",
+                                "bash", os.path.join(copia, s.name)], capture_output=True, text=True,
+                               timeout=30, env=ambiente(pasta), stdin=subprocess.DEVNULL, cwd=base)
+            self.assertEqual(r.returncode, 2, f"{s.name}: {r.stdout} {r.stderr}")
+            self.assertIn("rode como root", r.stdout + r.stderr, s.name)
+            self.assertFalse(os.path.exists(pasta), s.name)
+
+
+def substituto(pasta: str, jeito: str, atraso: int = 3) -> str:
+    """Cria em PASTA um substituto do comando guardiao para o 6-ensaio.sh.
+
+    jeito: "pedido" (responde "pedido registrado" e registra o ensaio no diário depois de
+    ATRASO segundos), "direto" (responde com as quatro frases), "nunca" (pedido que nunca
+    termina) ou "falha" (pedido que termina com uma linha "falhou")."""
+    diario = os.path.join(pasta, "diario.txt")
+    ok = os.path.join(pasta, "ensaio-ok")
+    Path(diario).write_text("2026-01-01 00:00:00 faria matar {\"pid\": 1} id=velho - antigo\n", encoding="utf-8")
+    ip = '{"ip": "192.0.2.123"}'
+    linhas = {
+        "pedido": [f"X intencao bloquear_ip {ip} id=a1 - ensaio", f"X feito bloquear_ip {ip} id=a1 - ensaio",
+                   f"X desfeito bloquear_ip {ip} id=a1 - ensaio"],
+        "nunca": [],
+        "falha": [f"X intencao bloquear_ip {ip} id=a1 - ensaio",
+                  f"X falhou bloquear_ip {ip} id=a1 - ensaio: nft recusou a regra"],
+    }
+    if jeito == "direto":
+        resposta = ('echo "tabela do firewall criada"; echo "bloqueio de 192.0.2.123 aplicado e conferido"; '
+                    f'echo "bloqueio removido e conferido"; echo "ensaio marcado como feito"; : > "{ok}"')
+    else:
+        escrever = "".join(f'echo "$(date +%s) {l[2:]}" >> "{diario}"; ' for l in linhas[jeito])
+        marcar = f': > "{ok}"' if jeito == "pedido" else ":"
+        resposta = ('echo "pedido registrado; o guardião atende em até 10 segundos."; '
+                    f'( sleep {atraso}; {escrever}{marcar} ) > /dev/null 2>&1 < /dev/null &')
+    texto = f"""#!/usr/bin/env bash
+case "$1" in
+    status)
+        echo "Modo: observar"
+        if [ -e "{ok}" ]; then echo "Para proteger falta: nada"; else echo "Para proteger falta: ensaio feito"; fi ;;
+    acoes) cat "{diario}" ;;
+    ensaio) {resposta} ;;
+    *) exit 1 ;;
+esac
+"""
+    caminho = os.path.join(pasta, "guardiao-falso")
+    Path(caminho).write_text(texto, encoding="utf-8")
+    os.chmod(caminho, 0o755)
+    return caminho
+
+
+class TestEnsaio(unittest.TestCase):
+    REAL = True
+
+    def setUp(self):
+        if os.geteuid() != 0:
+            self.skipTest("o 6-ensaio.sh exige root")
+        if shutil.which("nft") is None:
+            self.skipTest("nft não existe neste ambiente")
+        self.base = tempfile.mkdtemp(prefix="guardiao-tvps-")
+        self.addCleanup(shutil.rmtree, self.base, True)
+
+    def rodar(self, jeito: str, espera: int = 60, atraso: int = 3) -> subprocess.CompletedProcess:
+        amb = ambiente(os.path.join(self.base, "gt"))
+        amb["GT_GUARDIAO"] = substituto(self.base, jeito, atraso)
+        amb["GT_ESPERA_ENSAIO"] = str(espera)
+        # --forcar: as recusas do Ollama e do Docker dependem do servidor, não deste teste.
+        return subprocess.run(["bash", str(PASTA / "6-ensaio.sh"), "--forcar"], capture_output=True,
+                              text=True, timeout=240, env=amb, stdin=subprocess.DEVNULL)
+
+    def test_pedido_espera_o_servico(self):
+        r = self.rodar("pedido", atraso=7)
+        self.assertIn("Esperando ele fazer o ensaio", r.stdout)
+        for rotulo in ("bloqueio aplicado e conferido", "bloqueio removido e conferido", "marcado como feito"):
+            self.assertIn(f"Ensaio: {rotulo} -> sim", r.stdout)
+        self.assertNotIn("AVISO", r.stdout)
+
+    def test_resposta_direta(self):
+        r = self.rodar("direto")
+        self.assertNotIn("Esperando", r.stdout)
+        for rotulo in ("bloqueio aplicado e conferido", "bloqueio removido e conferido", "marcado como feito"):
+            self.assertIn(f"Ensaio: {rotulo} -> sim", r.stdout)
+
+    def test_servico_que_nao_termina(self):
+        r = self.rodar("nunca", espera=10)
+        self.assertIn("AVISO: o serviço não registrou o fim do ensaio em 10 s", r.stdout)
+        self.assertIn("Ensaio: bloqueio aplicado e conferido -> NÃO", r.stdout)
+        self.assertIn("Ensaio: marcado como feito -> NÃO", r.stdout)
+        self.assertEqual(r.returncode, 1)
+
+    def test_falha_no_diario(self):
+        r = self.rodar("falha", atraso=1)
+        self.assertIn("Ensaio: o diário registrou falha: ", r.stdout)
+        self.assertIn("nft recusou a regra", r.stdout)
+        self.assertIn("Ensaio: bloqueio removido e conferido -> NÃO", r.stdout)
+        self.assertEqual(r.returncode, 1)
+
+
+class TestComum(unittest.TestCase):
+    REAL = True
+
+    def test_registrar_avisa_limite(self):
+        base = tempfile.mkdtemp(prefix="guardiao-tvps-")
+        self.addCleanup(shutil.rmtree, base, True)
+        linha = f'source "{PASTA / "comum.sh"}"; DESTINO="{base}"; LIMITE=1 registrar X-1 "Demora" sleep 5; ' \
+                f'LIMITE=1 registrar_sh X-2 "Demora sh" "sleep 5"; true'
+        r = subprocess.run(["bash", "-c", linha], capture_output=True, text=True, timeout=60,
+                           env=ambiente(base), stdin=subprocess.DEVNULL)
+        self.assertIn("[X-1] Demora -> código 124 (passou do limite de 1 s)", r.stdout)
+        self.assertIn("[X-2] Demora sh -> código 124 (passou do limite de 1 s)", r.stdout)
+        for nome in ("X-1.txt", "X-2.txt"):
+            self.assertIn("# passou do limite de 1 s", Path(base, nome).read_text(encoding="utf-8"))
+
+
+class TestEmpacotar(unittest.TestCase):
+    REAL = True
+
+    def setUp(self):
+        if os.geteuid() != 0:
+            self.skipTest("o 9-empacotar.sh exige root")
+        self.base = tempfile.mkdtemp(prefix="guardiao-tvps-")
+        self.addCleanup(shutil.rmtree, self.base, True)
+        os.makedirs(os.path.join(self.base, "saidas", "conferir-20260101-000000"))
+
+    def test_proctitle_e_sem_conferencia(self):
+        Path(self.base, "saidas", "audit.txt").write_text(
+            "type=PROCTITLE proctitle=2F7573722F62696E2F707974686F6E33\n", encoding="utf-8")
+        r = subprocess.run(["bash", str(PASTA / "9-empacotar.sh")], capture_output=True, text=True,
+                           timeout=120, env=ambiente(self.base), stdin=subprocess.DEVNULL)
+        self.assertEqual(r.returncode, 4, r.stdout + r.stderr)
+        self.assertNotIn("Conferência final", r.stdout)
+        self.assertIn("linha de comando do auditd", Path(self.base, "possiveis-segredos.txt").read_text(encoding="utf-8"))
+        self.assertIn("--mesmo-assim e diga no relatório quais linhas eram", r.stdout)
+        self.assertIn("Pasta vazia quer dizer", Path(self.base, "LEIA-ME.txt").read_text(encoding="utf-8"))
+
+
+class TestRegrasDosScripts(unittest.TestCase):
+    def test_todo_script_do_roteiro_existe(self):
+        citados = sorted(set(re.findall(r"teste-vps/([A-Za-z0-9_.-]+\.sh)", ROTEIRO.read_text(encoding="utf-8"))))
+        self.assertTrue(citados)
+        for nome in citados:
+            caminho = PASTA / nome
+            self.assertTrue(caminho.is_file(), nome)
+            self.assertTrue(os.access(caminho, os.X_OK), f"{nome} não é executável")
+
+    def test_todos_carregam_o_comum(self):
+        for s in numerados():
+            linhas = s.read_text(encoding="utf-8").splitlines()
+            self.assertTrue(any(l.lstrip().startswith("source") and "comum.sh" in l for l in linhas), s.name)
+
+    def test_nada_perigoso(self):
+        for s in scripts():
+            for n, linha in linhas_limpas(s):
+                for termo in PERIGOSOS:
+                    # Palavra inteira: "parar_processo" (função do script 7) não é "guardiao parar".
+                    padrao = r"(?<![\w-])" + re.escape(termo.strip()) + r"(?![\w-])"
+                    self.assertIsNone(re.search(padrao, linha), f"{s.name}:{n}: {termo!r}")
+
+    def test_nao_le_segredos(self):
+        leitores = re.compile(r"\b(cat|head|tail|less|cp|grep)\b")
+        for s in scripts():
+            for n, linha in linhas_limpas(s):
+                if "/etc/guardiao/segredos" in linha:
+                    self.assertIsNone(leitores.search(linha), f"{s.name}:{n}")
+
+    def test_so_o_script_7_mata_e_so_por_pid(self):
+        comando_kill = re.compile(r"(?<![\w./-])kill\b(?![.-])")
+        for s in scripts():
+            originais = s.read_text(encoding="utf-8").splitlines()
+            for n, linha in linhas_limpas(s):
+                if comando_kill.search(linha):
+                    self.assertEqual(s.name, "7-ataques-de-mentira.sh", f"{s.name}:{n}")
+                    self.assertRegex(originais[n - 1], r"\bkill\s+(-0\s+|-9\s+)?\"?\$", f"{s.name}:{n}")
+
+    def test_ensaio_espera_o_servico(self):
+        texto = (PASTA / "6-ensaio.sh").read_text(encoding="utf-8")
+        self.assertIn("pedido registrado", texto)
+        self.assertIn("diario-novas.txt", texto)
+        linhas = texto.splitlines()
+
+        def primeira(trecho: str) -> int:
+            achadas = [n for n, l in enumerate(linhas) if trecho in l]
+            self.assertTrue(achadas, trecho)
+            return achadas[0]
+
+        foto = primeira('foto_firewall "$DESTINO/depois"')
+        self.assertGreater(foto, primeira('ensaio --confirmar < /dev/null'))
+        self.assertGreater(foto, primeira('while :; do'))
+
+
+if __name__ == "__main__":
+    unittest.main()

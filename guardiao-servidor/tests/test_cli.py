@@ -583,13 +583,13 @@ class TestAvaliar(BaseCli):
 
 class TestDiagnostico(BaseCli):
     def test_diagnostico(self):
-        self.coleta(erros={"lynis": "ferramenta ausente", "processo": "falha interna (ValueError)"})
+        self.coleta(erros={"ssh_audit": "ferramenta ausente", "processo": "falha interna (ValueError)"})
         codigo, texto = self.rodar("diagnostico")
         self.assertEqual(codigo, 0)
         self.assertIn("Python", texto)
         self.assertIn("Pasta de dados: gravável", texto)
         self.assertIn("processo: falha interna", texto)
-        self.assertIn("não estão instaladas (não é defeito): lynis", texto)
+        self.assertIn("Ferramentas que não estão instaladas (não é defeito): ssh_audit", texto)
         self.assertIn("Ollama: indisponível", texto)
         self.assertIn("Telegram: não configurado", texto)
 
@@ -599,6 +599,50 @@ class TestDiagnostico(BaseCli):
             codigo, texto = self.rodar("diagnostico")
         self.assertEqual(codigo, 1)
         self.assertIn("nenhuma com erro", texto)
+
+    def test_nao_roda_as_coletas_noturnas(self):
+        falsa = self.coleta()
+        codigo, texto = self.rodar("diagnostico")
+        self.assertEqual(codigo, 0)
+        noturnos = set(fotografia.tipos_de("noturna"))
+        for chamada in falsa.call_args_list:
+            self.assertEqual(set(chamada.args[1]) & noturnos, set())
+        self.assertIn("Rotina noturna: ainda não rodou (roda de madrugada; as coletas pesadas ficam com ela)", texto)
+
+    def test_nao_executa_leitura_noturna(self):
+        self.sim.arquivo("/var/www/site/wp-config.php", "<?php\n")
+        self.rodar("diagnostico")
+        pesadas = {"lynis_auditoria", "dpkg_verificar", "wp_nucleo", "wp_plugins_somas", "wp_plugins_lista",
+                   "yr_arquivo", "yr_lista"}
+        self.assertTrue(pesadas <= set(cli.sistema.LEITURAS))
+        rodadas = {c.nome for c in self.sim.chamadas if c.tipo == "comando"}
+        self.assertTrue(rodadas)  # as coletas da hora rodaram de verdade no simulador
+        self.assertEqual(rodadas & pesadas, set())
+
+    def test_le_a_ultima_rotina_noturna(self):
+        self.coleta()
+        cli._armazem(self.amb, "noturna.json").salvar({
+            "versao": cli.VERSAO_ARQUIVOS, "quando": "2026-12-08T03:10:00+00:00", "fatos": {},
+            "erros": {"lynis": "ferramenta ausente: lynis_auditoria", "pacote_alterado": "falha\x1b[31m interna",
+                      "processo": "não é noturno", "yarax": 5}})
+        codigo, texto = self.rodar("diagnostico")
+        self.assertEqual(codigo, 0)
+        self.assertIn("Rotina noturna: última em 2026-12-08T03:10:00+00:00", texto)
+        self.assertIn("Ferramentas da rotina noturna que não estão instaladas (não é defeito): lynis", texto)
+        self.assertIn("Coletas da rotina noturna com erro:\n  pacote_alterado: falha", texto)
+        self.assertNotIn("\x1b", texto)
+        self.assertNotIn("não é noturno", texto)
+        self.assertLess(texto.index("Rotina noturna"), texto.index("Ollama:"))
+
+    def test_rotina_noturna_sem_erro_e_arquivo_estragado(self):
+        self.coleta()
+        arm = cli._armazem(self.amb, "noturna.json")
+        arm.salvar({"versao": cli.VERSAO_ARQUIVOS, "quando": "2026-12-08T03:10:00+00:00", "erros": {}})
+        self.assertIn("Coletas da rotina noturna: nenhuma com erro", self.rodar("diagnostico")[1])
+        arm.salvar({"versao": cli.VERSAO_ARQUIVOS, "quando": 7, "erros": ["lixo"]})
+        codigo, texto = self.rodar("diagnostico")
+        self.assertEqual(codigo, 0)
+        self.assertIn("Rotina noturna: última em 7", texto)
 
     def test_pasta_gravavel(self):
         self.assertTrue(cli._pasta_gravavel(self.amb.pasta_dados))
@@ -632,6 +676,17 @@ class TestDiagnostico(BaseCli):
         self.assertEqual(rodadas & que_gravam, set())
         self.assertIn("Fora das amostras (mudariam o servidor ao rodar): ausearch_exec_web_incremental, "
                       "ausearch_isca_incremental, ausearch_sensivel_incremental, lynis_auditoria", texto)
+
+    def test_amostras_sem_linha_de_comando_alheia(self):
+        self.coleta()
+        pasta = Path(self.dados, "amostras-alheias")
+        codigo, texto = self.rodar("diagnostico", "--amostras", str(pasta))
+        self.assertEqual(codigo, 0)
+        rodadas = {c.nome for c in self.sim.chamadas if c.tipo == "comando"}
+        self.assertEqual({n for n in rodadas if n.startswith("ausearch_")}, set())
+        self.assertEqual(sorted(pasta.glob("ausearch_*")), [])
+        self.assertIn("Fora das amostras (trazem linha de comando de outros programas): ausearch_exec_web, "
+                      "ausearch_isca, ausearch_sensivel\n", texto)
 
     def test_toda_leitura_que_grava_e_reconhecida(self):
         for nome, comando in cli.sistema.LEITURAS.items():

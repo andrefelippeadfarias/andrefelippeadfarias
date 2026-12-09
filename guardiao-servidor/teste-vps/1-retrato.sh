@@ -25,54 +25,6 @@ preparar retrato
 titulo "Retrato do servidor"
 echo "Pasta de destino: $DESTINO"
 
-# Lista os contêineres que citam o Ollama (CITA:) e os que podem alcançar o servidor (PODE:).
-# Só nomes, nunca valores de variável.
-conteineres() {
-    /usr/bin/python3 -I - <<'PY'
-import json, subprocess, sys
-def rodar(*argv, limite=60):
-    return subprocess.run(list(argv), capture_output=True, text=True, timeout=limite).stdout
-try:
-    ids = rodar("docker", "ps", "-q", limite=20).split()
-except Exception as erro:
-    print("docker indisponível:", type(erro).__name__)
-    sys.exit(0)
-if not ids:
-    print("nenhum contêiner rodando")
-    sys.exit(0)
-try:
-    dados = json.loads(rodar("docker", "inspect", *ids) or "[]")
-except Exception as erro:
-    print("docker inspect falhou:", type(erro).__name__)
-    sys.exit(0)
-for c in dados:
-    nome = (c.get("Name") or "").lstrip("/")
-    cfg = c.get("Config") or {}
-    host = c.get("HostConfig") or {}
-    cita, pode = [], []
-    for item in cfg.get("Env") or []:
-        chave, _, valor = str(item).partition("=")
-        if "ollama" in str(item).lower() or "11434" in valor:
-            cita.append("variável " + chave)
-    for parte in list(cfg.get("Cmd") or []) + list(cfg.get("Entrypoint") or []):
-        if "ollama" in str(parte).lower() or "11434" in str(parte):
-            cita.append("comando de entrada")
-            break
-    if "ollama" in str(cfg.get("Image") or "").lower():
-        cita.append("imagem")
-    for extra in host.get("ExtraHosts") or []:
-        if "host-gateway" in str(extra) or "host.docker.internal" in str(extra):
-            pode.append("host-gateway")
-    if host.get("NetworkMode") == "host":
-        pode.append("rede do servidor")
-    if cita:
-        print("CITA: " + nome + " (" + ", ".join(sorted(set(cita))) + ")")
-    if pode:
-        print("PODE: " + nome + " (" + ", ".join(sorted(set(pode))) + ")")
-print("fim da lista de contêineres")
-PY
-}
-
 retrato_ollama() {
     echo "--- a) unidade ollama.service (ativa / habilitada) ---"
     systemctl is-active ollama.service 2>&1
@@ -97,7 +49,7 @@ retrato_ollama() {
     echo "--- f) conexões abertas com a porta 11434 ---"
     ss -H -n -t -p state established '( sport = :11434 or dport = :11434 )' 2>&1
     echo "--- g) contêineres ---"
-    conteineres 2>&1
+    listar_conteineres 2>&1
     return 0
 }
 
@@ -144,7 +96,7 @@ for p in sorted(procs.values(), key=lambda x: int(x["pid"])):
 PY
 }
 
-export -f conteineres retrato_ollama retrato_cgroups
+export -f listar_conteineres retrato_ollama retrato_cgroups
 
 registrar R-01 "Sistema operacional" cat /etc/os-release
 registrar R-02 "Kernel" uname -a
@@ -179,7 +131,7 @@ if [ "$SEM_TESTES" -eq 0 ]; then
     echo "Rodando os testes automáticos do pacote: leva de 1 a 5 minutos."
     (
         cd "$PACOTE" || exit 1
-        LIMITE=1500 registrar R-30 "Testes automáticos do pacote" nice -n 19 /usr/bin/python3 -B -m unittest discover -s tests -t .
+        LIMITE=1500 registrar R-30 "Testes automáticos do pacote" env PYTHONDONTWRITEBYTECODE=1 nice -n 19 /usr/bin/python3 -B -m unittest discover -s tests -t .
     )
 fi
 
@@ -226,10 +178,12 @@ resumo() {
         echo "ufw: ausente"
     fi
 
+    local docker_mudo=0
     if tem docker; then
         if n="$(timeout 20 docker ps -q 2>/dev/null)"; then
             echo "Docker: $(printf '%s' "$n" | grep -c .) contêineres rodando"
         else
+            docker_mudo=1
             echo "Docker: instalado mas sem resposta"
         fi
     else
@@ -262,9 +216,13 @@ resumo() {
         fora="$(timeout 20 ss -H -n -t state established '( sport = :11434 )' 2>/dev/null \
             | awk '{ r = $NF } r !~ /^127\./ && r !~ /^\[::1\]/ && r !~ /^\[::ffff:127\./ { n++ } END { print n + 0 }')"
     fi
-    lista="$(timeout 120 bash -c conteineres 2>/dev/null)"
+    lista="$(timeout 120 bash -c listar_conteineres 2>/dev/null)"
     cita="$(printf '%s\n' "$lista" | sed -n 's/^CITA: \([^ ]*\).*/\1/p' | paste -sd, - | sed 's/,/, /g')"
     pode="$(printf '%s\n' "$lista" | sed -n 's/^PODE: \([^ ]*\).*/\1/p' | paste -sd, - | sed 's/,/, /g')"
+    if [ "$docker_mudo" -eq 1 ]; then
+        cita="${cita:-não deu para consultar o Docker}"
+        pode="${pode:-não deu para consultar o Docker}"
+    fi
     echo "Ollama: serviço $estado; conexões de fora na porta 11434: ${fora:-0}; contêineres que citam o Ollama: ${cita:-nenhum}; contêineres que podem alcançar o servidor: ${pode:-nenhum}"
 
     if findmnt -no OPTIONS -T /tmp 2>/dev/null | tr ',' '\n' | grep -qx noexec; then

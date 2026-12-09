@@ -43,6 +43,17 @@ preparar() {
     DESTINO="$SAIDAS/$1"
 }
 
+# fim_do_registro ID "descrição" CÓDIGO ARQUIVO: a linha da tela do registrar e do registrar_sh.
+# Código 124 quer dizer que o comando passou do limite de tempo ($LIMITE segundos).
+fim_do_registro() {
+    if [ "$3" -eq 124 ]; then
+        printf '# passou do limite de %s s\n' "$LIMITE" >> "$4"
+        printf '[%s] %s -> código 124 (passou do limite de %s s)\n' "$1" "$2" "$LIMITE"
+    else
+        printf '[%s] %s -> código %s\n' "$1" "$2" "$3"
+    fi
+}
+
 # registrar ID "descrição" comando [argumentos...]
 # Roda o comando com limite de tempo ($LIMITE segundos, padrão 60), sem entrada, e grava
 # saída e erro em $DESTINO/ID.txt, com hora e código. Na tela sai uma linha só.
@@ -60,7 +71,7 @@ registrar() {
     timeout -k 5 "$LIMITE" "$@" >> "$arquivo" 2>&1 < /dev/null
     codigo=$?
     printf '# código: %s\n# fim: %s\n' "$codigo" "$(agora)" >> "$arquivo"
-    printf '[%s] %s -> código %s\n' "$id" "$descricao" "$codigo"
+    fim_do_registro "$id" "$descricao" "$codigo" "$arquivo"
     return "$codigo"
 }
 
@@ -73,7 +84,7 @@ registrar_sh() {
     timeout -k 5 "$LIMITE" bash -c "$linha" >> "$arquivo" 2>&1 < /dev/null
     codigo=$?
     printf '# código: %s\n# fim: %s\n' "$codigo" "$(agora)" >> "$arquivo"
-    printf '[%s] %s -> código %s\n' "$id" "$descricao" "$codigo"
+    fim_do_registro "$id" "$descricao" "$codigo" "$arquivo"
     return "$codigo"
 }
 
@@ -140,5 +151,58 @@ texto = open(origem, encoding="utf-8", errors="replace").read()
 texto = re.sub(r'(://[^/\s:@"]+):[^@\s"/]+@', r"\1:***@", texto)
 with open(destino, "w", encoding="utf-8") as arquivo:
     arquivo.write(texto)
+PY
+}
+
+# listar_conteineres: lista os contêineres que citam ou publicam o Ollama (CITA:) e os que podem alcançar o servidor (PODE:).
+# Só nomes, nunca valores de variável.
+listar_conteineres() {
+    /usr/bin/python3 -I - <<'PY'
+import json, subprocess, sys
+def rodar(*argv, limite=60):
+    return subprocess.run(list(argv), capture_output=True, text=True, timeout=limite).stdout
+try:
+    ids = rodar("docker", "ps", "-q", limite=20).split()
+except Exception as erro:
+    print("docker indisponível:", type(erro).__name__)
+    sys.exit(0)
+if not ids:
+    print("nenhum contêiner rodando")
+    sys.exit(0)
+try:
+    dados = json.loads(rodar("docker", "inspect", *ids) or "[]")
+except Exception as erro:
+    print("docker inspect falhou:", type(erro).__name__)
+    sys.exit(0)
+for c in dados:
+    nome = (c.get("Name") or "").lstrip("/")
+    cfg = c.get("Config") or {}
+    host = c.get("HostConfig") or {}
+    cita, pode = [], []
+    for item in cfg.get("Env") or []:
+        chave, _, valor = str(item).partition("=")
+        if "ollama" in str(item).lower() or "11434" in valor:
+            cita.append("variável " + chave)
+    for parte in list(cfg.get("Cmd") or []) + list(cfg.get("Entrypoint") or []):
+        if "ollama" in str(parte).lower() or "11434" in str(parte):
+            cita.append("comando de entrada")
+            break
+    if "ollama" in str(cfg.get("Image") or "").lower():
+        cita.append("imagem")
+    portas = (host.get("PortBindings") or {})
+    for destinos in portas.values():
+        for destino in destinos or []:
+            if str((destino or {}).get("HostPort") or "") == "11434":
+                cita.append("publica a porta 11434")
+    for extra in host.get("ExtraHosts") or []:
+        if "host-gateway" in str(extra) or "host.docker.internal" in str(extra):
+            pode.append("host-gateway")
+    if host.get("NetworkMode") == "host":
+        pode.append("rede do servidor")
+    if cita:
+        print("CITA: " + nome + " (" + ", ".join(sorted(set(cita))) + ")")
+    if pode:
+        print("PODE: " + nome + " (" + ", ".join(sorted(set(pode))) + ")")
+print("fim da lista de contêineres")
 PY
 }

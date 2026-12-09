@@ -155,7 +155,7 @@ class TestTravaEntreProcessos(BaseEstado):
     def test_trava_exclui_o_segundo_processo_e_a_morte_dele_a_solta(self):
         leitura, escrita = os.pipe()
         os.set_inheritable(escrita, True)
-        pid = os.posix_spawn(sys.executable, [sys.executable, "-c", self.FILHO, str(RAIZ), str(self.pasta),
+        pid = os.posix_spawn(sys.executable, [sys.executable, "-B", "-c", self.FILHO, str(RAIZ), str(self.pasta),
                                               str(escrita)], {"PATH": "/usr/bin:/bin"})
         try:
             os.close(escrita)

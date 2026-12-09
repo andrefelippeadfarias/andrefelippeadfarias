@@ -1,6 +1,7 @@
 """Detectores do grupo DFE (ferramentas): CrowdSec, auditd, Lynis, WordPress, YARA-X e backup.
 
-Funções puras `detectar_<id>(foto, cfg, agora, ctx)`. Nenhum dos fatos lidos aqui tem campo hostil.
+Funções puras `detectar_<id>(foto, cfg, agora, ctx)`. O único campo hostil lido aqui é a `amostra`
+de `wp_arquivo` e `yara_achado` (começo do arquivo, do invasor): vai só para `Evento.hostil`.
 """
 from __future__ import annotations
 
@@ -12,10 +13,19 @@ from guardiao import higiene, modelos, tempo
 _MAX_REFS = 20
 
 
-def _evento(id_, agora, entidade, resumo, fatos=()):
+def _evento(id_, agora, entidade, resumo, fatos=(), hostil=None):
     item = modelos.do_catalogo("detectores", id_)
     refs = tuple(dict.fromkeys(f.ref for f in fatos))[-_MAX_REFS:]
-    return modelos.novo_evento(id_, tempo.iso(agora), item["gravidade"], entidade, resumo, {}, fatos=refs)
+    return modelos.novo_evento(id_, tempo.iso(agora), item["gravidade"], entidade, resumo, hostil or {}, fatos=refs)
+
+
+def _amostra(fatos) -> dict:
+    """{"amostra": texto} do primeiro fato que a traz; vazio se nenhum traz."""
+    for f in fatos:
+        valor = f.dados.get("amostra")
+        if isinstance(valor, str) and valor:
+            return {"amostra": valor[:modelos.LIMITE_HOSTIL]}
+    return {}
 
 
 def _ordenar(eventos) -> list:
@@ -160,7 +170,8 @@ def detectar_dfe_04(foto, cfg, agora, ctx) -> list:
                   "em_upload": _em_pasta(d["caminho"], pastas)}
         if d.get("plugin"):
             resumo["plugin"] = higiene.limpar(d["plugin"], 200)
-        eventos.append(_evento("DFE-04", agora, {"tipo": "arquivo", "caminho": d["caminho"]}, resumo, (f,)))
+        eventos.append(_evento("DFE-04", agora, {"tipo": "arquivo", "caminho": d["caminho"]}, resumo, (f,),
+                               _amostra((f,))))
     return _ordenar(eventos)
 
 
@@ -179,7 +190,7 @@ def detectar_dfe_05(foto, cfg, agora, ctx) -> list:
         regras = sorted({higiene.limpar(f.dados["regra"], 200) for f in fatos})
         resumo = {"regras": regras, "em_upload": _em_pasta(caminho, pastas)}
         entidade = {"tipo": "arquivo", "caminho": caminho, "detalhe": regras[0][:255]}
-        eventos.append(_evento("DFE-05", agora, entidade, resumo, fatos))
+        eventos.append(_evento("DFE-05", agora, entidade, resumo, fatos, _amostra(fatos)))
     return _ordenar(eventos)
 
 

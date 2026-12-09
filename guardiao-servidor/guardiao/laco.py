@@ -31,6 +31,7 @@ CADENCIAS = (("rapida", "rapida_s"), ("media", "media_s"), ("lenta", "lenta_s"))
 PASSOS = ("comandos", "modo", "coleta", "vigia", "decisao", "cerebro", "manutencao", "memoria")
 VERSAO_ARQUIVOS = 1
 LIDOS_RESUMO = 2000
+BOOT_DESCONHECIDO = "desconhecido"
 JANELA_RESUMO_S = 86400
 
 
@@ -139,7 +140,8 @@ class Guardiao:
 
     def _foto_atual(self):
         if self._foto is None:
-            self._foto = self.retrato.fotografia(self.amb.relogio(), fotografia.boot_id(self.amb.leitor))
+            boot = fotografia.boot_id(self.amb.leitor) or self.memoria["vigia"].get("boot_id") or BOOT_DESCONHECIDO
+            self._foto = self.retrato.fotografia(self.amb.relogio(), boot if isinstance(boot, str) else BOOT_DESCONHECIDO)
         return self._foto
 
     # -- o ciclo --------------------------------------------------------------------

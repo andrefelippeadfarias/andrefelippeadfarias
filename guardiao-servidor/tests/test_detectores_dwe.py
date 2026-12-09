@@ -117,3 +117,34 @@ class TestDwe02(_Comum):
     def test_base_nao_silencia(self):
         ev = self.rodar("DWE-02", self.fotografia(self.web(s4xx=100)), Contexto(base={"web_ip": {}}))
         self.assertEqual(len(ev), 1)
+
+
+class TestDwe01Amostra(_Comum):
+    CONFIG = {"web": {"limiar_erros": 100, "janela_s": 300}, "ollama": {"ligado": True}}
+    AMOSTRA = "<?php echo shell_exec($_GET['cmd']); ?> AMOSTRA-UNICA"
+
+    def arquivo(self, **kw):
+        caminho = f"{UP}/{self.chave()}.php"
+        return self.fato("upload_suspeito", chave_=caminho, caminho=caminho, pasta=UP, nome="foto.php",
+                         classe="php", **kw)
+
+    def test_amostra_vai_so_para_hostil_e_vira_p03(self):
+        from guardiao import roteiros
+        ev = self.rodar("DWE-01", self.fotografia(self.arquivo(amostra=self.AMOSTRA)))
+        self.assertEqual(len(ev), 1)
+        e = ev[0]
+        self.assertEqual(e.hostil["amostra"], self.AMOSTRA)
+        self.assertEqual(e.hostil["nome"], "foto.php")
+        self.assertNotIn("AMOSTRA-UNICA", json.dumps(e.sem_hostis().para_dict()))
+        self.assertNotIn("AMOSTRA-UNICA", json.dumps(modelos.descongelar(e.resumo)) +
+                         json.dumps(modelos.descongelar(e.entidade)))
+        perguntas = roteiros.perguntas_para(e, self.cfg)
+        self.assertEqual([(p, d) for p, d, _ in perguntas], [("P-03", self.AMOSTRA)])
+
+    def test_sem_amostra_sem_pergunta(self):
+        from guardiao import roteiros
+        for amostra in (None, ""):
+            with self.subTest(amostra=amostra):
+                e = self.rodar("DWE-01", self.fotografia(self.arquivo(amostra=amostra)))[0]
+                self.assertNotIn("amostra", e.hostil)
+                self.assertEqual(roteiros.perguntas_para(e, self.cfg), [])

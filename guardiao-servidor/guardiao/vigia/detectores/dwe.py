@@ -45,8 +45,10 @@ def detectar_dwe_01(foto, cfg, agora, ctx) -> list:
                   "tamanho": d["tamanho"], "uid": d["uid"], "modo": d["modo"], "modificado_em": d["modificado_em"]}
         if d.get("sha256"):
             resumo["sha256"] = d["sha256"]
-        # o fato não traz o começo do arquivo (campo `amostra`): vai só o nome, que é do invasor
+        # nome e começo do arquivo são do invasor: só em `hostil` (a P-03 julga a amostra)
         hostil = {"nome": d["nome"]} if d.get("nome") else {}
+        if isinstance(d.get("amostra"), str) and d["amostra"]:
+            hostil["amostra"] = d["amostra"][:modelos.LIMITE_HOSTIL]
         eventos.append(_evento("DWE-01", agora, {"tipo": "arquivo", "caminho": d["caminho"]}, resumo, hostil, (f,)))
     return _ordenar(eventos)
 

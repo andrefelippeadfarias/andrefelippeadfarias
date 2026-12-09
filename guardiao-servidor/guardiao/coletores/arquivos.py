@@ -23,6 +23,7 @@ MAX_SOMA = 64 * 1024 * 1024        # arquivo maior que isto fica sem soma
 MAX_ITENS_PASTA = 5000             # soma de pasta: itens no total
 MAX_FUNDO_PASTA = 8                # soma de pasta: níveis
 MAX_SUID = 5000
+MAX_DPKG = 300                     # consultas ao dpkg por coleta; o resto fica sem resposta
 MAX_UPLOAD_ITENS = 20000           # entradas visitadas por pasta de upload
 MAX_UPLOAD_FUNDO = 12
 MAX_UPLOAD_FATOS = 1000
@@ -166,6 +167,25 @@ def _analisar_find_suid(texto: str) -> list:
     return itens
 
 
+def _de_pacote(leitor, caminho: str):
+    """dpkg -S: True se o arquivo é de pacote, False se não é, None se não deu para saber."""
+    try:
+        s = leitor.rodar("dpkg_dono", arquivo=caminho)
+    except ErroSistema:
+        return None
+    if s.ausente or s.esgotou or s.truncada or s.codigo not in (0, 1):
+        return None
+    return s.codigo == 0
+
+
+def amostra_de(cabeca: bytes):
+    """Primeiros AMOSTRA caracteres de bytes do invasor, para o cérebro (P-03); None se vazio."""
+    if not cabeca:
+        return None
+    texto = bytes(cabeca).decode("utf-8", errors="replace")[:AMOSTRA]
+    return texto[:modelos.LIMITE_HOSTIL] or None
+
+
 def _coletar_suid(c: Coleta, leitor) -> None:
     s = leitor.rodar("find_suid", raiz="/")
     if motivo(s):
@@ -175,8 +195,13 @@ def _coletar_suid(c: Coleta, leitor) -> None:
     if len(itens) > MAX_SUID:
         c.erro("suid", "lista de SUID longa demais")
         return
+    consultas = 0
     for item in itens:
         modo, uid, gid, soma = item["modo"], item["uid"], item["gid"], None
+        de_pacote = None
+        if consultas < MAX_DPKG:
+            consultas += 1
+            de_pacote = _de_pacote(leitor, item["caminho"])
         try:
             st = leitor.estado(item["caminho"])
         except OSError:
@@ -187,7 +212,7 @@ def _coletar_suid(c: Coleta, leitor) -> None:
         chave = higiene.caminho_seguro(item["caminho"])
         c.fato("suid", chave, {"caminho": chave, "modo": _modo(modo), "uid": uid, "gid": gid,
                                "suid": bool(modo & 0o4000), "sgid": bool(modo & 0o2000),
-                               "de_pacote": None, "sha256": soma})
+                               "de_pacote": de_pacote, "sha256": soma})
 
 
 # -- uploads ----------------------------------------------------------------------
@@ -235,15 +260,19 @@ def _coletar_uploads(c: Coleta, leitor, cfg) -> None:
                         raise ValueError("pasta de upload funda demais")
                     visitar(caminho, fundo + 1)
                 elif st.tipo == "arquivo":
-                    cabeca = leitor.ler(caminho, AMOSTRA)
+                    try:
+                        cabeca = leitor.ler(caminho, AMOSTRA)
+                        legivel = True
+                    except OSError:
+                        cabeca, legivel = b"", False
                     classe = _classe_upload(nome, cabeca, bool(st.modo & 0o111))
                     if classe:
-                        achados.append((pasta, caminho, nome, classe, st))
+                        achados.append((pasta, caminho, nome, classe, st, amostra_de(cabeca) if legivel else None))
 
         visitar(pasta, 0)
     if len(achados) > MAX_UPLOAD_FATOS:
         raise ValueError("arquivos suspeitos demais")
-    for pasta, caminho, nome, classe, st in achados:
+    for pasta, caminho, nome, classe, st, amostra in achados:
         chave = higiene.caminho_seguro(caminho)
         soma = None
         if st.tamanho <= cfg.get("quarentena", {}).get("tamanho_max_mb", 50) * 1024 * 1024:
@@ -251,7 +280,7 @@ def _coletar_uploads(c: Coleta, leitor, cfg) -> None:
         c.fato("upload_suspeito", chave, {
             "pasta": higiene.caminho_seguro(pasta), "caminho": chave, "nome": nome[:modelos.LIMITE_HOSTIL],
             "classe": classe, "executavel": bool(st.modo & 0o111), "tamanho": st.tamanho, "uid": st.uid,
-            "modo": _modo(st.modo), "modificado_em": _instante(st.mtime), "sha256": soma})
+            "modo": _modo(st.modo), "modificado_em": _instante(st.mtime), "sha256": soma, "amostra": amostra})
 
 
 # -- sites ------------------------------------------------------------------------

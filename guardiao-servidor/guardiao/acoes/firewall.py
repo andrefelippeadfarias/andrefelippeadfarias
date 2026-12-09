@@ -15,6 +15,7 @@ from guardiao.acoes import vigentes as vig
 from guardiao.sistema import EfeitoNegado
 
 MAX_SCRIPT = 1024 * 1024
+LIDOS_DO_DIARIO = 20000  # o mesmo do executor: bloqueios de 7 dias sob ataque
 TETO_S = tempo.TETO_S
 # Prefixo mais largo aceito num conjunto de intervalos: nunca "o mundo inteiro".
 PREFIXO_MINIMO = {4: 8, 6: 16}
@@ -419,8 +420,9 @@ def soltar_tudo(amb, acao) -> str:
 
 
 def _admins_e_reputacao(amb) -> tuple:
-    est = amb.estado()[0]
-    memoria = est.get("memoria") if isinstance(est.get("memoria"), dict) else {}
+    """IPs de administrador (config + aprendidos pelo vigia) e a reputação, lidos de `memoria.json`."""
+    memoria = amb.memoria()
+    memoria = memoria if isinstance(memoria, dict) else {}
     vigia = memoria.get("vigia") if isinstance(memoria.get("vigia"), dict) else {}
     aprendidos = vigia.get("ips_admin") if isinstance(vigia.get("ips_admin"), dict) else {}
     reputacao = memoria.get("reputacao") if isinstance(memoria.get("reputacao"), dict) else {}
@@ -434,7 +436,7 @@ def recriar_tabela(amb, acao) -> str:
     admins, reputacao = _admins_e_reputacao(amb)
     essenciais = [ip for lista in (amb.cfg.get("essenciais") or {}).values() if isinstance(lista, list)
                   for ip in lista]
-    rede = vig.de_rede(vig.vigentes(amb.diario.ultimos(5000), agora))
+    rede = vig.de_rede(vig.vigentes(amb.diario.ultimos(LIDOS_DO_DIARIO), agora))
     script = script_da_tabela(amb.cfg, admins, essenciais, rede, reputacao, agora)
     try:
         s = principal.efeitos_do_modo(amb, validadores(amb.cfg)).rodar("nft_aplicar", entrada=script)

@@ -35,7 +35,10 @@ class _Comum(Base):
         for acao in item["acoes"]:
             if item["alvos"].get(acao):
                 self.assertTrue(modelos.montar_alvo(evento, acao))
-        self.assertEqual(dict(evento.hostil), {})
+        if id_ in ("DFE-04", "DFE-05"):  # só a amostra do arquivo, que é do invasor
+            self.assertLessEqual(set(evento.hostil), {"amostra"})
+        else:
+            self.assertEqual(dict(evento.hostil), {})
         self.assertLessEqual(len(evento.fatos), 20)
 
     def base_de(self, *fatos):
@@ -255,3 +258,38 @@ class TestDfe06(_Comum):
     def test_base_nao_silencia(self):
         a = self.bk()
         self.assertEqual(len(self.rodar("DFE-06", self.fotografia(a), self.base_de(a))), 1)
+
+
+class TestAmostraP03(_Comum):
+    CONFIG = {**_Comum.CONFIG, "ollama": {"ligado": True}}
+    AMOSTRA = "<?php @eval(base64_decode($_POST['k'])); ?> AMOSTRA-UNICA"
+
+    def eventos(self, amostra):
+        wp = f"{SITE}/wp-includes/y.php"
+        ev4 = self.rodar("DFE-04", self.fotografia(self.fato(
+            "wp_arquivo", chave_=wp, caminho=wp, site=SITE, classe="estranho", origem="nucleo", plugin=None,
+            amostra=amostra)))
+        arq = f"{UP}/z.php"
+        fatos = [self.fato("yara_achado", chave_=modelos.chave_de(arq, r), arquivo=arq, regra=r,
+                           amostra=amostra if r == "b" else None) for r in ("a", "b")]
+        ev5 = self.rodar("DFE-05", self.fotografia(*fatos))
+        return ev4 + ev5
+
+    def test_com_amostra_vira_p03_e_fica_fora_do_seguro(self):
+        from guardiao import roteiros
+        ev = self.eventos(self.AMOSTRA)
+        self.assertEqual([e.detector for e in ev], ["DFE-04", "DFE-05"])
+        for e in ev:
+            self.assertEqual(dict(e.hostil), {"amostra": self.AMOSTRA})
+            self.assertNotIn("AMOSTRA-UNICA", json.dumps(e.sem_hostis().para_dict()))
+            # DFE-05 é crítica e sem pergunta no catálogo: o cérebro não é consultado
+            esperado = [("P-03", self.AMOSTRA)] if e.detector == "DFE-04" else []
+            self.assertEqual([(p, d) for p, d, _ in roteiros.perguntas_para(e, self.cfg)], esperado)
+
+    def test_sem_amostra_sem_pergunta(self):
+        from guardiao import roteiros
+        for amostra in (None, ""):
+            with self.subTest(amostra=amostra):
+                for e in self.eventos(amostra):
+                    self.assertEqual(dict(e.hostil), {})
+                    self.assertEqual(roteiros.perguntas_para(e, self.cfg), [])

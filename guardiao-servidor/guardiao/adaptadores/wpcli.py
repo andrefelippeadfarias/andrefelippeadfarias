@@ -19,11 +19,27 @@ TIPOS = ("wpcli", "wp_site", "wp_arquivo", "wp_plugin")
 MAX_SITES = 50
 MAX_ARQUIVOS = 5000   # por site
 MAX_PLUGINS = 1000    # por site
+MAX_AMOSTRAS = 50     # por site
+AMOSTRA = 1500        # caracteres
+EXT_CODIGO = (".php", ".phtml", ".phar", ".php5", ".php7", ".inc")
 _ERROS = (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError)
 _PULADO = re.compile(r"of plugin ([A-Za-z0-9_.-]{1,200}), skipping")
 _SEM_REDE = re.compile(r"plugin-checksums/([A-Za-z0-9_.-]{1,200})/[^\s']*'?:? cURL error")
 _PLUGIN = re.compile(r"[A-Za-z0-9_.-]{1,200}")
 _ALTERADO_NUCLEO = ("doesn't verify", "does not verify", "doesn't exist", "does not exist", "missing")
+
+
+def amostra(leitor, caminho: str):
+    """Primeiros AMOSTRA caracteres do arquivo, sem seguir link; None se vazio ou ilegível.
+
+    Texto do invasor: só para o cérebro julgar (P-03), nunca para diário nem memória.
+    """
+    try:
+        cabeca = leitor.ler(caminho, AMOSTRA)
+    except (OSError, ValueError):
+        return None
+    texto = bytes(cabeca).decode("utf-8", errors="replace")[:AMOSTRA]
+    return texto[:modelos.LIMITE_HOSTIL] or None
 
 
 # -- analisadores (puros) -------------------------------------------------------
@@ -137,7 +153,7 @@ def _conferir_site(leitor, c, site_cfg) -> str:
         try:
             achados = _analisar_nucleo(nucleo.saida)
             for rel, classe in achados[:MAX_ARQUIVOS]:
-                arquivos[higiene.caminho_seguro(real + "/" + rel)] = (classe, "nucleo", None)
+                arquivos[higiene.caminho_seguro(real + "/" + rel)] = (classe, "nucleo", None, real + "/" + rel)
             dados["nucleo_ok"] = not achados
         except _ERROS:
             problemas.append("núcleo: saída malformada")
@@ -153,7 +169,8 @@ def _conferir_site(leitor, c, site_cfg) -> str:
                 alterados_por_plugin.add(plugin)
                 if len(arquivos) < MAX_ARQUIVOS:
                     caminho = higiene.caminho_seguro(f"{real}/wp-content/plugins/{plugin}/{rel}")
-                    arquivos.setdefault(caminho, (classe, "plugin", plugin))
+                    arquivos.setdefault(caminho, (classe, "plugin", plugin,
+                                                  f"{real}/wp-content/plugins/{plugin}/{rel}"))
             sem_soma, sem_rede = _analisar_pulados(somas.erro)
             somas_ok = True
         except _ERROS:
@@ -169,11 +186,16 @@ def _conferir_site(leitor, c, site_cfg) -> str:
         except _ERROS:
             problemas.append("lista de plugins malformada")
 
-    for caminho, (classe, origem, plugin) in arquivos.items():
+    amostras = 0
+    for caminho, (classe, origem, plugin, bruto) in arquivos.items():
         dados["alterados" if classe == "alterado" else "estranhos"] += 1
         if c.quer("wp_arquivo"):
+            texto = None
+            if amostras < MAX_AMOSTRAS and bruto.lower().endswith(EXT_CODIGO):
+                amostras += 1
+                texto = amostra(leitor, bruto)
             c.fato("wp_arquivo", caminho, {"site": site, "caminho": caminho, "classe": classe, "origem": origem,
-                                           "plugin": plugin})
+                                           "plugin": plugin, "amostra": texto})
     for p in plugins or []:
         if not somas_ok or p["nome"] in sem_rede:
             soma = "nao_verificado"

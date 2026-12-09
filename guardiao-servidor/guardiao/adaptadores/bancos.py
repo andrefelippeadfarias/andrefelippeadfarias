@@ -2,7 +2,9 @@
 
 - Redis: `PONG` = responde sem senha (ruim); `NOAUTH Authentication required.` em stdout com
   código 0 = exige senha (bom); falha de conexão = não há Redis ali. A leitura `redis_ping` é
-  fixa em 127.0.0.1 e na porta padrão: só a 6379 de `bancos.redis_portas` é consultada.
+  fixa em 127.0.0.1 e recebe a porta: cada porta de `bancos.redis_portas` é consultada e vira um
+  fato `redis` (chave `127.0.0.1/<porta>`). No resumo vale a pior situação entre as portas
+  (ok > erro > ausente).
 - PostgreSQL: `pg_hba_file_rules` com `netmask` (o `address` vem sem máscara: `0.0.0.0` com
   `0.0.0.0` é o mundo inteiro); roda como a conta `postgres`, porque como root dá código 2.
 - MySQL: `user, host, plugin` e o booleano `authentication_string = ''` (o hash nunca é lido);
@@ -18,7 +20,8 @@ from guardiao.coletores.comum import Coleta, motivo
 from guardiao.sistema import ErroSistema
 
 TIPOS = ("bancos", "redis", "pg_hba_regra", "mysql_conta")
-PORTA_REDIS = 6379
+ENDERECO_REDIS = "127.0.0.1"
+MAX_PORTAS_REDIS = 64
 USUARIO_PG = "postgres"
 MAX_LINHAS = 5000
 _ERROS = (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError)
@@ -112,11 +115,16 @@ def _rodar(leitor, nome, **args):
         return None
 
 
-def _redis(leitor, c, cfg):
-    portas = (cfg.get("bancos") or {}).get("redis_portas") or []
-    if PORTA_REDIS not in portas:
-        return "desligado"
-    s = _rodar(leitor, "redis_ping")
+def _portas_redis(cfg) -> list:
+    portas = []
+    for p in (cfg.get("bancos") or {}).get("redis_portas") or []:
+        if isinstance(p, int) and not isinstance(p, bool) and p not in portas:  # o config já validou
+            portas.append(p)
+    return portas[:MAX_PORTAS_REDIS]
+
+
+def _redis_porta(leitor, c, porta):
+    s = _rodar(leitor, "redis_ping", porta=porta)
     if s is None:
         c.erro("redis", "leitura recusada")
         return "erro"
@@ -130,9 +138,17 @@ def _redis(leitor, c, cfg):
     if senha is None:
         return "erro"
     if c.quer("redis"):
-        c.fato("redis", f"127.0.0.1/{PORTA_REDIS}", {"endereco": "127.0.0.1", "porta": PORTA_REDIS,
-                                                     "responde": True, "exige_senha": senha})
+        c.fato("redis", f"{ENDERECO_REDIS}/{porta}", {"endereco": ENDERECO_REDIS, "porta": porta,
+                                                      "responde": True, "exige_senha": senha})
     return "ok"
+
+
+def _redis(leitor, c, cfg):
+    portas = _portas_redis(cfg)
+    if not portas:
+        return "desligado"
+    estados = [_redis_porta(leitor, c, porta) for porta in portas]
+    return next((e for e in ("ok", "erro") if e in estados), "ausente")
 
 
 def _consultar(leitor, c, tipo, nome, analisar, parado, chave, **args):

@@ -2,7 +2,8 @@
 
 Guarda em `<pasta de dados>/evidencias/<id da ação>.json` o retrato do processo (stat,
 status, linha de comando mascarada, exe, cwd, descritores, maps, conexões) e, se couber, a
-cópia do executável em `<id>.bin`. Nunca lê `environ`. O diário leva só o nome do arquivo, o
+cópia do executável em `<id>.bin` (lida por `/proc/<pid>/exe`, por isso vale também para
+binário apagado e memfd). Nunca lê `environ`. O diário leva só o nome do arquivo, o
 SHA-256 do binário e o tamanho: o que o processo controla fica fora dele.
 """
 
@@ -14,7 +15,7 @@ import os
 import stat as st_
 
 from guardiao import higiene, principal, tempo
-from guardiao.sistema import ErroSistema, inicio_do_stat
+from guardiao.sistema import CaminhoRecusado, ErroSistema, IdentidadeDivergente, inicio_do_stat
 
 KIB = 1024
 MEBI = 1024 * KIB
@@ -90,20 +91,23 @@ def _ocupado(pasta: str) -> int:
     return total
 
 
-def _binario(amb, exe, pasta: str):
-    """(bytes, nota): os bytes do executável, ou None e o motivo de não copiar."""
+def _binario(amb, exe, pid: int, inicio: int, pasta: str):
+    """(bytes, nota): os bytes do executável, ou None e o motivo de não copiar.
+
+    Lê pelo link do kernel (`Leitor.ler_exe`), que abre também binário apagado e memfd, e
+    confere a hora de início antes e depois da leitura.
+    """
     if not exe:
         return None, "executável ilegível"
     if _ocupado(pasta) >= MAX_PASTA:
         return None, "pasta de evidências cheia (500 MiB)"
     try:
-        est = amb.leitor.estado(exe, seguir_link=True)
-        if est.tipo != "arquivo":
-            return None, "executável não é arquivo regular"
-        if est.tamanho > MAX_BINARIO:
-            return None, "executável maior que 20 MiB"
-        bruto = amb.leitor.ler(exe, MAX_BINARIO + 1, seguir_link=True)
-    except OSError as e:
+        bruto = amb.leitor.ler_exe(pid, inicio, MAX_BINARIO + 1)
+    except IdentidadeDivergente:
+        return None, "processo trocou durante a cópia"
+    except CaminhoRecusado:
+        return None, "executável não é arquivo regular"
+    except (OSError, ErroSistema) as e:
         return None, f"executável ilegível ({type(e).__name__})"
     if len(bruto) > MAX_BINARIO:
         return None, "executável maior que 20 MiB"
@@ -165,7 +169,7 @@ def coletar(amb, acao) -> str:
         return _registrar(amb, "falhou", acao, f"não deu para criar a evidência ({type(e).__name__})")
     binario = {"copiado": False, "sha256": None, "tamanho": None, "nota": ""}
     try:
-        bruto, nota = _binario(amb, dados.get("exe"), pasta)
+        bruto, nota = _binario(amb, dados.get("exe"), pid, inicio, pasta)
         if bruto is None:
             binario["nota"] = nota
         else:

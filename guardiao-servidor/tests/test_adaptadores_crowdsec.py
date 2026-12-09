@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import json
+
 from guardiao.adaptadores import crowdsec
 from tests.base import Base
 
@@ -152,6 +154,53 @@ class TestColeta(Base):
         with mock.patch.object(self.amb.leitor, "rodar", side_effect=OSError("x")):
             c = crowdsec.coletar(self.amb.leitor, self.cfg, self.agora)
         self.assertEqual(set(c.erros), set(crowdsec.TIPOS))
+
+
+class TestPermitidos(Base):
+    def programar(self, saida="", **kw):
+        self.sim.programar("cscli_decisoes", "null")
+        self.sim.programar("cscli_permitidos", saida, **kw)
+
+    def permitidos(self):
+        c = crowdsec.coletar(self.amb.leitor, self.cfg, self.agora)
+        d = [f.dados for f in c.fatos if f.tipo == "crowdsec"][0]
+        self.assertEqual(d["estado"], "ok")
+        return d["permitidos"]
+
+    def test_analisador_amostra(self):
+        texto = self.amostra(M + "allowlists-list-nao-verificada.json").decode()
+        self.assertEqual(crowdsec._analisar_permitidos(texto), ["203.0.113.7", "198.51.100.0/24", "2001:db8::1"])
+
+    def test_analisador_formas(self):
+        a = crowdsec._analisar_permitidos
+        self.assertEqual(a(""), [])
+        self.assertEqual(a("null"), [])
+        self.assertEqual(a('{"allowlists": null}'), [])
+        self.assertEqual(a('{"allowlists": [{"items": ["10.0.0.1", "10.0.0.0/8", "10.1.2.3/8", 5, [1]]}]}'),
+                         ["10.0.0.1", "10.0.0.0/8"])
+        self.assertEqual(a('[{"name": "vazia", "items": null}]'), [])
+        for ruim in ('"x"', '[1]', '{"allowlists": 3}', "{quebrado"):
+            with self.assertRaises(ValueError):
+                a(ruim)
+
+    def test_limite(self):
+        itens = [{"value": f"10.0.{i // 256}.{i % 256}"} for i in range(600)]
+        self.assertEqual(len(crowdsec._analisar_permitidos(json.dumps([{"items": itens}]))), crowdsec.MAX_PERMITIDOS)
+
+    def test_coleta(self):
+        self.programar(self.amostra(M + "allowlists-list-nao-verificada.json").decode())
+        self.assertEqual(self.permitidos(), ["203.0.113.7", "198.51.100.0/24", "2001:db8::1"])
+
+    def test_versao_antiga_e_falhas(self):
+        for kw in ({"codigo": 1, "erro": "unknown command"}, {"ausente": True}, {"esgotou": True, "codigo": -1}):
+            self.programar("", **kw)
+            self.assertIsNone(self.permitidos())
+        self.programar("Error: unknown command \"allowlists\" for \"cscli\"")
+        self.assertIsNone(self.permitidos())
+
+    def test_vazio(self):
+        self.programar("[]")
+        self.assertEqual(self.permitidos(), [])
 
 
 class TestDesligado(Base):

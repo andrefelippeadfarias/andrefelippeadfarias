@@ -35,7 +35,8 @@ class BaseEvidencias(Base):
         self.sim.arquivo("/proc/sys/kernel/random/boot_id", self.sim.boot_id + "\n")
         if binario is not None:
             self.sim.arquivo("/tmp/.x/m", binario, modo=0o755)
-        self.sim.link(f"{base}/exe", "/tmp/.x/m")
+        self.sim.pasta("/tmp/.x")
+        os.symlink(str(self.sim.caminho("/tmp/.x/m")), self.sim.caminho(f"{base}/exe"))  # o kernel segue o link de verdade
         self.sim.link(f"{base}/cwd", "/tmp/.x")
         for i in range(fds):
             self.sim.link(f"{base}/fd/{i}", "socket:[12345]" if i == 2 else "/dev/null")
@@ -72,7 +73,7 @@ class TestColeta(BaseEvidencias):
         self.assertNotIn(SEGREDO, bruto)
         self.assertNotIn("EnvSecretoXYZ", bruto)
         self.assertIn("pool:3333", dados["cmdline"])
-        self.assertEqual(dados["exe"], "/tmp/.x/m")
+        self.assertEqual(dados["exe"], str(self.sim.caminho("/tmp/.x/m")))
         self.assertEqual(dados["cwd"], "/tmp/.x")
         self.assertEqual(dados["fd"]["alvos"]["2"], "socket:[12345]")
         self.assertFalse(dados["fd"]["cortado"])
@@ -136,12 +137,43 @@ class TestColeta(BaseEvidencias):
     def test_binario_cresce_durante_a_leitura(self):
         acao = self.acao()
         with mock.patch.object(evidencias, "MAX_BINARIO", 10):
-            self.sim.arquivo("/tmp/.x/m", b"x" * 5)
-            original = self.amb.leitor.ler
-            with mock.patch.object(self.amb.leitor, "ler",
-                                   side_effect=lambda c, n, *a, **k: b"y" * 11 if c == "/tmp/.x/m" else original(c, n, *a, **k)):
-                self.assertEqual(evidencias.coletar(self.amb, acao), "feito")
+            self.sim.arquivo("/tmp/.x/m", b"x" * 11)
+            self.assertEqual(evidencias.coletar(self.amb, acao), "feito")
         self.assertEqual(self.evidencia(acao)[0]["binario"]["nota"], "executável maior que 20 MiB")
+
+    def test_binario_apagado_e_copiado(self):
+        self.sim.caminho(f"/proc/{PID}/exe").unlink()
+        apagado = self.sim.arquivo("/.exe/4242/m (deleted)", BINARIO)
+        os.symlink(str(apagado), self.sim.caminho(f"/proc/{PID}/exe"))
+        self.sim.caminho("/tmp/.x/m").unlink()
+        acao = self.acao()
+        self.assertEqual(evidencias.coletar(self.amb, acao), "feito")
+        dados, caminho = self.evidencia(acao)
+        self.assertTrue(dados["binario"]["copiado"])
+        self.assertEqual(dados["binario"]["sha256"], hashlib.sha256(BINARIO).hexdigest())
+        with open(caminho[:-5] + ".bin", "rb") as f:
+            self.assertEqual(f.read(), BINARIO)
+
+    def test_processo_trocou_durante_a_copia(self):
+        self.sim.arquivo(f"/proc/{PID}/stat", linha_stat(PID, 99, "S", comm="kworker"))
+        original = self.amb.leitor.ler_exe
+
+        def troca(pid, inicio, n):
+            self.sim.arquivo(f"/proc/{PID}/stat", linha_stat(PID, 100, "S", comm="kworker"))
+            return original(pid, inicio, n)
+        acao = self.acao()
+        with mock.patch.object(self.amb.leitor, "ler_exe", side_effect=troca):
+            self.assertEqual(evidencias.coletar(self.amb, acao), "feito")
+        dados, caminho = self.evidencia(acao)
+        self.assertEqual(dados["binario"]["nota"], "processo trocou durante a cópia")
+        self.assertFalse(dados["binario"]["copiado"])
+        self.assertFalse(os.path.exists(caminho[:-5] + ".bin"))
+
+    def test_processo_sumiu_durante_a_copia(self):
+        acao = self.acao()
+        with mock.patch.object(self.amb.leitor, "ler_exe", side_effect=FileNotFoundError(2, "x")):
+            self.assertEqual(evidencias.coletar(self.amb, acao), "feito")
+        self.assertEqual(self.evidencia(acao)[0]["binario"]["nota"], "executável ilegível (FileNotFoundError)")
 
     def test_binario_ausente_ou_nao_regular(self):
         self.sim.caminho("/tmp/.x/m").unlink()

@@ -45,6 +45,23 @@ class TestFalsas(Comum):
         self.assertIs(acoes["alertar"][0], ex.registrar_alerta)
         self.assertEqual(set(ex.Executor(self.amb).acoes), set(acoes))
 
+    def test_le_o_diario_so_quando_a_cabeca_muda(self):
+        self.assertEqual(ex.LIDOS_DO_DIARIO, 20000)
+        e = self.executor(lambda a, acao: "feito")
+        e.aplicar(self.bloqueio())
+        original = self.amb.diario.ultimos
+        with mock.patch.object(self.amb.diario, "ultimos", side_effect=original) as lido:
+            primeira = e._registros()
+            self.assertEqual(e._registros(), primeira)
+            e.ativas()
+            self.assertEqual(lido.call_count, 1)
+            self.assertEqual(lido.call_args, mock.call(20000))
+            self.amb.diario.registrar("falhou", motivo="registro novo")
+            segunda = e._registros()
+            self.assertEqual(len(segunda), len(primeira) + 1)
+            self.assertEqual(e._registros(), segunda)
+        self.assertEqual(lido.call_count, 2)
+
     def test_feito(self):
         self.assertEqual(self.executor(lambda a, acao: "feito").aplicar(self.bloqueio()), "feito")
         self.assertFalse(self.disjuntor_aberto())

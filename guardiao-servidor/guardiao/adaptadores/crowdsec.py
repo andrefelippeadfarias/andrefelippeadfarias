@@ -4,6 +4,8 @@
 decisões vem uma lista de ALERTAS com `decisions[]` dentro e `duration` na notação do Go
 (`1h59m59.57s`); nas versões novas pode vir a lista plana de decisões. As duas são aceitas.
 A saída de `bouncers list` traz `api_key` (hash da chave): o campo nunca é lido.
+`allowlists list -o json` (CrowdSec 1.6.8 ou mais novo) preenche `permitidos`; versão antiga
+(código 1 ou saída que não é JSON), ferramenta ausente ou tempo esgotado deixam `permitidos` nulo.
 """
 from __future__ import annotations
 
@@ -17,6 +19,7 @@ from guardiao.sistema import ErroSistema
 TIPOS = ("crowdsec", "crowdsec_decisao")
 MAX_DECISOES = 100000
 MAX_BLOQUEADORES = 100
+MAX_PERMITIDOS = 500
 ATIVO_S = 600  # bloqueador que puxou decisões há até 10 min conta como ativo
 _ERROS = (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError, ErroSistema)
 _DURACAO = re.compile(r"(-?)((?:[0-9]+(?:\.[0-9]+)?(?:h|ms|us|µs|ns|m|s))+)")
@@ -109,6 +112,52 @@ def _analisar_bloqueadores(texto: str, agora) -> tuple:
     return sorted(nomes)[:MAX_BLOQUEADORES], ativo
 
 
+def _canonico(valor):
+    if not isinstance(valor, str):
+        return None
+    valor = valor.strip()
+    if "/" in valor:
+        return higiene.rede_canonica(valor, estrita=False)
+    return higiene.ip_canonico(valor)
+
+
+def _analisar_permitidos(texto: str) -> list:
+    """Saída de `allowlists list -o json` -> IPs e redes canônicos, sem repetir, até 500.
+
+    Aceita a lista de listas e a forma `{"allowlists": [...]}`; item como objeto (`value`) ou texto.
+    Valor que não é IP nem rede fica de fora. Outra forma levanta ValueError.
+    """
+    t = (texto or "").strip()
+    dados = None if t in ("", "null") else json.loads(t)
+    if isinstance(dados, dict):
+        dados = dados.get("allowlists")
+    if dados is None:
+        return []
+    if not isinstance(dados, list):
+        raise ValueError("esperada lista")
+    saida = []
+    for lista in dados:
+        if not isinstance(lista, dict):
+            raise ValueError("lista de permissão não é objeto")
+        for item in lista.get("items") or []:
+            valor = _canonico(item.get("value") if isinstance(item, dict) else item)
+            if valor is not None and valor not in saida:
+                saida.append(valor)
+                if len(saida) >= MAX_PERMITIDOS:
+                    return saida
+    return saida
+
+
+def _permitidos(leitor):
+    try:
+        s = leitor.rodar("cscli_permitidos")
+        if motivo(s) or s.codigo != 0:
+            return None
+        return _analisar_permitidos(s.saida)
+    except _ERROS:
+        return None
+
+
 # -- coleta ---------------------------------------------------------------------
 def _parado(saida) -> bool:
     return "connection refused" in (saida.erro or "").lower()
@@ -164,5 +213,6 @@ def coletar(leitor, cfg, agora, tipos=None, memoria=None, rede=None) -> Coleta:
                 dados["bloqueadores"], dados["bloqueador_ativo"] = _analisar_bloqueadores(b.saida, agora)
         except _ERROS:
             pass
+        dados["permitidos"] = _permitidos(leitor)
     c.fato("crowdsec", "crowdsec", dados)
     return c

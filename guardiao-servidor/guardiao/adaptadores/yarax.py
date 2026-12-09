@@ -9,13 +9,15 @@ vários, por `yr_lista`, que lê a lista do arquivo cujo caminho a integração 
 Saída: uma linha JSON por arquivo, `{"path":..., "rules":[{"identifier":...}]}`; arquivo que não
 casa também gera linha, com `rules` vazio; arquivo inexistente dá erro no stderr com código 0.
 Os achados ficam em `memoria["achados"]` para que a lista de estado continue completa entre as
-varreduras: um arquivo varrido de novo troca os seus achados pelos novos.
+varreduras: um arquivo varrido de novo troca os seus achados pelos novos. A `amostra` (texto do
+invasor, para a P-03) nunca vai para a memória: é lida de novo do disco a cada emissão.
 """
 from __future__ import annotations
 
 import json
 
 from guardiao import higiene, modelos, tempo
+from guardiao.adaptadores.wpcli import amostra as ler_amostra
 from guardiao.coletores.comum import Coleta, motivo
 from guardiao.sistema import ErroSistema
 
@@ -26,6 +28,7 @@ MAX_POR_CICLO = 50
 MAX_ACHADOS = 2000
 MAX_MARCAS = 20
 MAX_REGRAS = 10000
+MAX_AMOSTRAS = 50     # por coleta
 _ERROS = (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError)
 
 
@@ -154,8 +157,13 @@ def coletar(leitor, cfg, agora, tipos=None, memoria=None, rede=None) -> Coleta:
                 _guardar(memoria, guardados)
             memoria["ultimo"] = {"estado": estado, "varridos": dados["varridos"], "executado_em": dados["executado_em"]}
         if c.quer("yara_achado") and estado != "ausente":
+            lidas = {}
             for chave, d in sorted(guardados.items()):
-                c.fato("yara_achado", chave, d)
+                arquivo = d.get("arquivo")
+                if arquivo not in lidas and len(lidas) < MAX_AMOSTRAS and higiene.e_caminho(arquivo):
+                    lidas[arquivo] = ler_amostra(leitor, higiene.caminho_real(arquivo))
+                c.fato("yara_achado", chave, {k: v for k, v in d.items() if k != "amostra"} |
+                       {"amostra": lidas.get(arquivo)})
         if c.quer("yarax"):
             c.fato("yarax", "yarax", {**dados, "estado": estado} if estado != "ausente" else {"estado": "ausente", **vazio})
     except _ERROS:

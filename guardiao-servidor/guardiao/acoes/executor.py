@@ -13,7 +13,7 @@ from guardiao.acoes import arquivos, evidencias, firewall, processos
 from guardiao.acoes import vigentes as vig
 from guardiao.estado import ErroDiario
 
-LIDOS_DO_DIARIO = 5000
+LIDOS_DO_DIARIO = 20000  # com 5000, sob ataque, os bloqueios de 7 dias sumiam em dois dias
 FALHAS_PARA_DISJUNTOR = 2
 HORA_S = 3600
 
@@ -48,10 +48,17 @@ class Executor:
     def __init__(self, amb, acoes=None):
         self.amb = amb
         self.acoes = dict(acoes) if acoes is not None else juntar()
+        self._cabeca_lida = None
+        self._lidos = []
 
     # -- leitura --------------------------------------------------------------------
     def _registros(self) -> list:
-        return self.amb.diario.ultimos(LIDOS_DO_DIARIO)
+        """Os últimos registros do diário; só relê quando a cabeça do diário mudou."""
+        cabeca = self.amb.diario.cabeca()
+        if cabeca != self._cabeca_lida:
+            self._lidos = self.amb.diario.ultimos(LIDOS_DO_DIARIO)
+            self._cabeca_lida = cabeca
+        return list(self._lidos)
 
     def _registrar(self, registro: str, acao, motivo: str = "") -> str:
         self.amb.diario.registrar(registro, acao=acao.para_dict(), motivo=motivo)

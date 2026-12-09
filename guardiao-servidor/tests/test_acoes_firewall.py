@@ -427,10 +427,10 @@ class TestAcoesProteger(Comum):
     def test_recriar_com_bloqueio_vigente(self):
         a = self.acao("bloquear_ip", {"ip": "203.0.113.9"}, {"duracao": "1h"})
         self.assertEqual(fw.bloquear_ip(self.amb, a), "feito")
-        est, _ = self.amb.estado()
-        est.setdefault("memoria", {})["vigia"] = {"ips_admin": {"192.0.2.50": tempo.iso(self.agora)}}
-        est["memoria"]["reputacao"] = {"v4": ["192.0.2.128/25"], "v6": [], "baixado_em": tempo.iso(self.agora)}
-        self.amb.armazem.salvar(est)
+        self.amb.memorias.salvar({"versao": 1,
+                                  "vigia": {"ips_admin": {"192.0.2.50": tempo.iso(self.agora)}},
+                                  "reputacao": {"v4": ["192.0.2.128/25"], "v6": [],
+                                                "baixado_em": tempo.iso(self.agora)}})
         self.avancar(600)
         self.nft.tabela, self.nft.elementos = False, {}
         r = self.acao("recriar_tabela", {})

@@ -149,6 +149,36 @@ class TestSuid(_Base):
         self.sim.programar("find_suid", self.amostra(PASTA + "find-suid.bin").decode())
         self.assertIn("suid", self.coletar(tipos=("suid",)).erros)
 
+    def test_de_pacote_pelo_dpkg(self):
+        self.sim.programar("find_suid", self.amostra(PASTA + "find-suid.bin").decode())
+        self.sim.programar("dpkg_dono", "", codigo=2)
+        self.sim.programar("dpkg_dono", "sudo: /usr/bin/sudo", codigo=0, args={"arquivo": "/usr/bin/sudo"})
+        self.sim.programar("dpkg_dono", "", codigo=1, args={"arquivo": "/usr/bin/passwd"})
+        self.sim.programar("dpkg_dono", esgotou=True, args={"arquivo": "/usr/bin/chage"})
+        c = self.coletar(tipos=("suid",))
+        self.validos(c)
+        s = self.por(c, "suid")
+        self.assertIs(s["/usr/bin/sudo"]["de_pacote"], True)
+        self.assertIs(s["/usr/bin/passwd"]["de_pacote"], False)
+        self.assertIsNone(s["/usr/bin/chage"]["de_pacote"])
+        outros = [k for k in s if k not in ("/usr/bin/sudo", "/usr/bin/passwd", "/usr/bin/chage")]
+        self.assertTrue(outros)
+        for k in outros:
+            self.assertIsNone(s[k]["de_pacote"])  # código 2 ou caminho recusado pelo validador
+
+    def test_de_pacote_ausente_e_teto_de_consultas(self):
+        self.sim.programar("find_suid", self.amostra(PASTA + "find-suid.bin").decode())
+        self.sim.programar("dpkg_dono", ausente=True)
+        self.assertTrue(all(v["de_pacote"] is None for v in self.por(self.coletar(tipos=("suid",)), "suid").values()))
+        orig = arquivos.MAX_DPKG
+        arquivos.MAX_DPKG = 2
+        self.addCleanup(setattr, arquivos, "MAX_DPKG", orig)
+        self.sim.programar("dpkg_dono", "", codigo=0)
+        antes = len(self.sim.comandos("dpkg_dono"))
+        s = self.por(self.coletar(tipos=("suid",)), "suid")
+        self.assertEqual(len(self.sim.comandos("dpkg_dono")) - antes, 2)
+        self.assertEqual(sum(1 for v in s.values() if v["de_pacote"] is None), len(s) - 2)
+
     def test_pedido_parcial_nao_roda_find(self):
         self.sim.programar("find_suid", "")
         self.coletar(tipos=("arquivo_critico", "arquivo_log"))
@@ -193,6 +223,34 @@ class TestUploads(_Base):
         self.assertEqual(mau["nome"], nome_mau)  # só no campo hostil
         self.assertEqual(self.sim.conteudo("/etc/shadow"), b"<?php segredo do shadow")
         self.assertEqual(self.sim.comandos(), [])
+        self.assertEqual(u[UP + "/2026/12/shell.php"]["amostra"], "<?php system($_GET['c']);")
+        self.assertEqual(u[UP + "/2026/12/run.txt"]["amostra"], "#!/bin/sh\nrm -rf /\n")
+        self.assertEqual(len(u[UP + "/2026/12/bin"]["amostra"]), arquivos.AMOSTRA)
+        self.assertTrue(u[UP + "/2026/12/bin"]["amostra"].startswith("\x7fELF"))
+
+    def test_amostra_vazia_invalida_e_ilegivel(self):
+        self.cfg = self.montar_config({"web": {"pastas_upload": [UP]}})
+        self.sim.arquivo(UP + "/vazio.php", b"")
+        self.sim.arquivo(UP + "/ruim.php", b"<?php \xff\xfe" + "á".encode() * 2000)
+        self.sim.arquivo(UP + "/fechado.php", "<?php segredo", modo=0o000)
+        orig = self.amb.leitor.ler
+
+        def ler(caminho, *a, **kw):
+            if caminho.endswith("fechado.php"):
+                raise PermissionError(13, "negado")
+            return orig(caminho, *a, **kw)
+
+        self.amb.leitor.ler = ler
+        c = self.coletar(tipos=("upload_suspeito",))
+        self.validos(c)
+        u = self.por(c, "upload_suspeito")
+        self.assertIsNone(u[UP + "/vazio.php"]["amostra"])
+        self.assertIsNone(u[UP + "/fechado.php"]["amostra"])
+        ruim = u[UP + "/ruim.php"]["amostra"]
+        self.assertTrue(ruim.startswith("<?php \ufffd\ufffd"))
+        self.assertLessEqual(len(ruim), arquivos.AMOSTRA)
+        self.assertEqual(arquivos.amostra_de(b""), None)
+        self.assertEqual(len(arquivos.amostra_de(b"a" * 5000)), arquivos.AMOSTRA)
 
     def test_pasta_grande_ou_funda_demais_e_erro(self):
         for nome, valor in (("MAX_UPLOAD_ITENS", 2), ("MAX_UPLOAD_FUNDO", 1), ("MAX_UPLOAD_FATOS", 1)):

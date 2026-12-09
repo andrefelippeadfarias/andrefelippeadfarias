@@ -1,0 +1,27 @@
+[
+  {
+    "name": "escritorio",
+    "description": "rede do escritorio",
+    "allowlist_id": "1",
+    "consumed_by_lapi": true,
+    "consumed_by_bouncer": true,
+    "created_at": "2025-03-10T12:00:00Z",
+    "updated_at": "2025-03-10T12:00:00Z",
+    "items": [
+      {"value": "203.0.113.7", "created_at": "2025-03-10T12:00:00Z", "expiration": "0001-01-01T00:00:00Z"},
+      {"value": "198.51.100.0/24", "created_at": "2025-03-10T12:00:00Z", "expiration": "0001-01-01T00:00:00Z"},
+      {"value": "2001:DB8:0:0::1", "created_at": "2025-03-10T12:00:00Z", "expiration": "0001-01-01T00:00:00Z"}
+    ]
+  },
+  {
+    "name": "monitoramento",
+    "description": "",
+    "allowlist_id": "2",
+    "created_at": "2025-03-11T08:00:00Z",
+    "updated_at": "2025-03-11T08:00:00Z",
+    "items": [
+      {"value": "203.0.113.7", "created_at": "2025-03-11T08:00:00Z", "expiration": "2026-03-11T08:00:00Z"},
+      {"value": "nao-e-ip", "created_at": "2025-03-11T08:00:00Z", "expiration": "0001-01-01T00:00:00Z"}
+    ]
+  }
+]

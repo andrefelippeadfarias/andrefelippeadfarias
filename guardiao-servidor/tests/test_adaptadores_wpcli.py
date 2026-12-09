@@ -195,3 +195,42 @@ class TestSitesRecusados(Base):
         self.assertEqual(sites[SITE]["erro"], "site ou usuário recusado")
         self.assertEqual(self.sim.comandos(), [])
         self.assertEqual([f.dados["estado"] for f in c.fatos if f.tipo == "wpcli"], ["erro"])
+
+
+class TestAmostra(TestColeta):
+    def test_amostra_so_de_codigo_sem_link_e_com_teto(self):
+        self.programar_bom()
+        self.sim.programar("wp_nucleo", "[]", args={"site": SITE2})
+        self.sim.programar("wp_plugins_somas", "[]", args={"site": SITE2})
+        self.sim.programar("wp_plugins_lista", "[]", args={"site": SITE2})
+        self.sim.arquivo(SITE + "/wp-content/plugins/akismet/shell.php", "<?php eval($_POST['x']); " + "a" * 3000)
+        self.sim.arquivo("/etc/shadow", "segredo")
+        self.sim.link(SITE + "/wp-includes/version.php", "/etc/shadow")
+        c = self.coletar(tipos=("wp_arquivo",))
+        for f in c.fatos:
+            modelos.validar_fato(f)
+        arqs = self.por(c, "wp_arquivo")
+        shell = arqs[SITE + "/wp-content/plugins/akismet/shell.php"]["amostra"]
+        self.assertTrue(shell.startswith("<?php eval("))
+        self.assertEqual(len(shell), wpcli.AMOSTRA)
+        self.assertIsNone(arqs[SITE + "/wp-includes/version.php"]["amostra"])  # link não é seguido
+        for k, v in arqs.items():
+            if not k.lower().endswith(wpcli.EXT_CODIGO):
+                self.assertIsNone(v["amostra"])
+        self.assertNotIn("segredo", repr(c.fatos))
+
+    def test_teto_por_site(self):
+        orig = wpcli.MAX_AMOSTRAS
+        wpcli.MAX_AMOSTRAS = 0
+        self.addCleanup(setattr, wpcli, "MAX_AMOSTRAS", orig)
+        self.programar_bom()
+        self.sim.arquivo(SITE + "/wp-content/plugins/akismet/shell.php", "<?php x")
+        c = self.coletar(tipos=("wp_arquivo",))
+        self.assertTrue(all(f.dados["amostra"] is None for f in c.fatos if f.tipo == "wp_arquivo"))
+
+    def test_funcao_amostra(self):
+        self.sim.arquivo("/var/www/vazio.php", b"")
+        self.sim.arquivo("/var/www/ruim.php", b"<?php \xff")
+        self.assertIsNone(wpcli.amostra(self.amb.leitor, "/var/www/vazio.php"))
+        self.assertIsNone(wpcli.amostra(self.amb.leitor, "/var/www/nao-existe.php"))
+        self.assertEqual(wpcli.amostra(self.amb.leitor, "/var/www/ruim.php"), "<?php �")

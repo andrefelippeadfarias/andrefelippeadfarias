@@ -122,8 +122,52 @@ class TestColeta(Base):
         self.assertEqual(len(self.sim.comandos()), 1)
 
 
+class TestDuasPortas(Base):
+    CONFIG = {"bancos": {"redis_portas": [6379, 6380], "postgres": False, "mysql": False}}
+
+    def coletar(self, **kw):
+        return bancos.coletar(self.amb.leitor, self.cfg, self.agora, **kw)
+
+    def por(self, c, tipo):
+        return {f.chave: f.dados for f in c.fatos if f.tipo == tipo}
+
+    def test_uma_com_senha_outra_sem(self):
+        self.sim.programar("redis_ping", self.amostra(R + "redis/ping-com-requirepass.txt").decode(), args={"porta": 6379})
+        self.sim.programar("redis_ping", self.amostra(R + "redis/ping-sem-senha.txt").decode(), args={"porta": 6380})
+        c = self.coletar()
+        self.assertEqual(self.por(c, "redis"), {
+            "127.0.0.1/6379": {"endereco": "127.0.0.1", "porta": 6379, "responde": True, "exige_senha": True},
+            "127.0.0.1/6380": {"endereco": "127.0.0.1", "porta": 6380, "responde": True, "exige_senha": False}})
+        self.assertEqual([x.args["porta"] for x in self.sim.comandos("redis_ping")], ["6379", "6380"])
+        self.assertEqual(self.por(c, "bancos")["bancos"]["redis"], "ok")
+        self.assertEqual(c.erros, {})
+
+    def test_precedencia_entre_portas(self):
+        fechada = self.amostra(R + "redis/ping-porta-padrao-fechada.txt.stderr").decode()
+        self.sim.programar("redis_ping", "", codigo=1, erro=fechada, args={"porta": 6379})
+        self.sim.programar("redis_ping", "lixo", args={"porta": 6380})
+        c = self.coletar()
+        self.assertEqual(self.por(c, "redis"), {})
+        self.assertEqual(self.por(c, "bancos")["bancos"]["redis"], "erro")
+        self.sim.programar("redis_ping", "", codigo=1, erro=fechada, args={"porta": 6380})
+        self.assertEqual(self.por(self.coletar(), "bancos")["bancos"]["redis"], "ausente")
+        self.sim.programar("redis_ping", self.amostra(R + "redis/ping-sem-senha.txt").decode(), args={"porta": 6380})
+        c = self.coletar()
+        self.assertEqual(list(self.por(c, "redis")), ["127.0.0.1/6380"])
+        self.assertEqual(self.por(c, "bancos")["bancos"], {"estado": "ok", "redis": "ok", "postgres": "desligado",
+                                                         "mysql": "desligado"})
+
+    def test_leitura_recusada(self):
+        from unittest import mock
+        from guardiao.sistema import ErroSistema
+        with mock.patch.object(self.amb.leitor, "rodar", side_effect=ErroSistema("x")):
+            c = self.coletar()
+        self.assertEqual(c.erros, {"redis": "leitura recusada"})
+        self.assertEqual(self.por(c, "bancos")["bancos"]["redis"], "erro")
+
+
 class TestDesligados(Base):
-    CONFIG = {"bancos": {"redis_portas": [6380], "postgres": False, "mysql": False}}
+    CONFIG = {"bancos": {"redis_portas": [], "postgres": False, "mysql": False}}
 
     def test_config_desliga_cada_um(self):
         c = bancos.coletar(self.amb.leitor, self.cfg, self.agora)

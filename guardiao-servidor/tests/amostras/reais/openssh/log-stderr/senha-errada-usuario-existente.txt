@@ -1,0 +1,2 @@
+Failed password for teste_guardiao from 127.0.0.1 port 50886 ssh2
+Connection closed by authenticating user teste_guardiao 127.0.0.1 port 50886 [preauth]

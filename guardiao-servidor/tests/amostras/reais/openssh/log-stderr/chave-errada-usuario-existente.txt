@@ -1,0 +1,1 @@
+Connection closed by authenticating user teste_guardiao 127.0.0.1 port 54372 [preauth]

@@ -1,0 +1,5 @@
+NODE,EVENT,DATE,TIME,SERIAL_NUM,EVENT_KIND,SESSION,SUBJ_PRIME,SUBJ_SEC,SUBJ_KIND,ACTION,RESULT,OBJ_PRIME,OBJ_SEC,OBJ_KIND,HOW
+,SYSCALL,12/09/26,01:17:54,548,audit-rule,unset,system,teste_guardiao,user-acct,opened-file,success,/srv/guardiao-teste/isca/id_rsa,639014,file,/usr/bin/cat
+,SYSCALL,12/09/26,01:17:54,549,audit-rule,unset,system,root,privileged-acct,opened-file,success,/srv/guardiao-teste/isca/id_rsa,639014,file,/usr/bin/cat
+,SYSCALL,12/09/26,01:17:54,552,audit-rule,unset,system,teste_guardiao,user-acct,opened-file,success,/srv/guardiao-teste/isca/id_rsa,639014,file,/usr/local/bin/python3.13
+,SYSCALL,12/09/26,01:17:54,557,audit-rule,unset,system,teste_guardiao,user-acct,opened-file,success,/srv/guardiao-teste/isca/id_rsa,639014,file,/usr/bin/head

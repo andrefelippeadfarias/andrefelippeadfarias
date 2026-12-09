@@ -1,0 +1,4 @@
+requirepass
+
+protected-mode
+yes

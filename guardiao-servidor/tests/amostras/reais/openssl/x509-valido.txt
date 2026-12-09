@@ -1,0 +1,3 @@
+notAfter=Jan  8 01:04:22 2027 GMT
+subject=C = BR, ST = SP, O = Guardiao Teste, CN = teste.example.com
+issuer=C = BR, ST = SP, O = Guardiao Teste, CN = teste.example.com

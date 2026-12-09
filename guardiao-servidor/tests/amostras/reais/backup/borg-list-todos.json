@@ -1,0 +1,28 @@
+{
+    "archives": [
+        {
+            "archive": "diario-2026-12-08",
+            "barchive": "diario-2026-12-08",
+            "id": "20004d1ddf10cc997a779025c31077acedd82691e632c2465051843c9c146aae",
+            "name": "diario-2026-12-08",
+            "start": "2026-12-09T01:16:30.000000",
+            "time": "2026-12-09T01:16:30.000000"
+        },
+        {
+            "archive": "diario-2026-12-09T01:16:30",
+            "barchive": "diario-2026-12-09T01:16:30",
+            "id": "d3d3650d21bbb3f479928eac63caf701b63ac4150caa0ef896fe72e67b1c054d",
+            "name": "diario-2026-12-09T01:16:30",
+            "start": "2026-12-09T01:16:30.000000",
+            "time": "2026-12-09T01:16:30.000000"
+        }
+    ],
+    "encryption": {
+        "mode": "repokey"
+    },
+    "repository": {
+        "id": "0acce2ed53f3b44a86ca02c0b8048b51fce4be384cfb6bf93a73de0577ba5b13",
+        "last_modified": "2026-12-09T01:16:30.000000",
+        "location": "/tmp/claude-0/s/134226392302/scratchpad/amostras-trabalho/backup/borg-repo"
+    }
+}

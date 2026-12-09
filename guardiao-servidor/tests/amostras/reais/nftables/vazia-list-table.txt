@@ -1,0 +1,96 @@
+table inet guardiao {
+	set admins4 {
+		type ipv4_addr
+		flags interval
+	}
+
+	set admins6 {
+		type ipv6_addr
+		flags interval
+	}
+
+	set essenciais4 {
+		type ipv4_addr
+		flags interval
+	}
+
+	set essenciais6 {
+		type ipv6_addr
+		flags interval
+	}
+
+	set portas_ssh {
+		type inet_service
+	}
+
+	set banidos4 {
+		type ipv4_addr
+		size 65536
+		flags timeout
+	}
+
+	set banidos6 {
+		type ipv6_addr
+		size 65536
+		flags timeout
+	}
+
+	set saida4 {
+		type ipv4_addr
+		size 4096
+		flags timeout
+	}
+
+	set saida6 {
+		type ipv6_addr
+		size 4096
+		flags timeout
+	}
+
+	set portas_tcp {
+		type inet_service
+		size 256
+		flags timeout
+	}
+
+	set portas_udp {
+		type inet_service
+		size 256
+		flags timeout
+	}
+
+	set isolamento {
+		type nf_proto
+		flags timeout
+	}
+
+	chain entrada {
+		type filter hook prerouting priority mangle; policy accept;
+		iif "lo" accept
+		fib daddr type local tcp dport 11434 counter packets 0 bytes 0 drop
+		ip saddr @admins4 accept
+		ip6 saddr @admins6 accept
+		ip daddr @saida4 counter packets 0 bytes 0 drop
+		ip6 daddr @saida6 counter packets 0 bytes 0 drop
+		ct direction reply accept
+		ip saddr @banidos4 counter packets 0 bytes 0 drop
+		ip6 saddr & ffff:ffff:ffff:ffff:: == @banidos6 counter packets 0 bytes 0 drop
+		fib daddr type local tcp dport @portas_ssh accept
+		fib daddr type local tcp dport @portas_tcp counter packets 0 bytes 0 drop
+		fib daddr type local udp dport @portas_udp counter packets 0 bytes 0 drop
+		meta nfproto @isolamento meta l4proto != ipv6-icmp counter packets 0 bytes 0 drop
+	}
+
+	chain saida {
+		type filter hook output priority filter; policy accept;
+		oif "lo" tcp dport 11434 meta skuid != { 0, 998 } counter packets 0 bytes 0 reject with tcp reset
+		oif "lo" accept
+		ip daddr @admins4 accept
+		ip6 daddr @admins6 accept
+		ip daddr @saida4 counter packets 0 bytes 0 drop
+		ip6 daddr @saida6 counter packets 0 bytes 0 drop
+		meta nfproto @isolamento ct direction original ip daddr @essenciais4 accept
+		meta nfproto @isolamento ct direction original ip6 daddr @essenciais6 accept
+		meta nfproto @isolamento ct direction original meta l4proto != ipv6-icmp counter packets 0 bytes 0 drop
+	}
+}

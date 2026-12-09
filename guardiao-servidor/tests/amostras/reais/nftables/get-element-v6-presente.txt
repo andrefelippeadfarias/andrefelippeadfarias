@@ -1,0 +1,8 @@
+table inet guardiao {
+	set banidos6 {
+		type ipv6_addr
+		size 65536
+		flags timeout
+		elements = { 2001:db8:1:2:: timeout 1h expires 59m57s884ms }
+	}
+}

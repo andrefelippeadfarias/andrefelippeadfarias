@@ -1,0 +1,1 @@
+2026-12-09 01:17:15,674 fail2ban                [22312]: ERROR   Permission denied to socket: /var/run/fail2ban/fail2ban.sock, (you must be root)

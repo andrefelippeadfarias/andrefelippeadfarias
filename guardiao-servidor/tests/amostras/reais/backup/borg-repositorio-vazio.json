@@ -1,0 +1,11 @@
+{
+    "archives": [],
+    "encryption": {
+        "mode": "repokey"
+    },
+    "repository": {
+        "id": "7f34d551ef616dcd9ed91f686f45b649abad42317d089d04cd21d96afb029708",
+        "last_modified": "2026-12-09T01:16:33.000000",
+        "location": "/tmp/claude-0/s/134226392302/scratchpad/amostras-trabalho/backup/borg-vazio"
+    }
+}

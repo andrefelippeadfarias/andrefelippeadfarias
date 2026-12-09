@@ -1,0 +1,3 @@
+Accepted publickey for teste_guardiao from 127.0.0.1 port 54416 ssh2: ED25519 SHA256:0DQpn1sSnp5dz4Qsf7V+2JO9H4P2d3jhyhh4MsP775s
+Received disconnect from 127.0.0.1 port 54416:11: disconnected by user
+Disconnected from user teste_guardiao 127.0.0.1 port 54416

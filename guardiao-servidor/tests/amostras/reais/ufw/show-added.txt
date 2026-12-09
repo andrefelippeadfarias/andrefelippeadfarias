@@ -1,0 +1,9 @@
+Added user rules (see 'ufw status' for running firewall):
+ufw allow 22/tcp
+ufw limit 2222/tcp
+ufw allow 80,443/tcp
+ufw deny from 203.0.113.0/24
+ufw allow from 192.0.2.10 to any port 5432 proto tcp
+ufw allow in on lo to any port 6379 proto tcp comment 'redis local'
+ufw reject out 25/tcp
+ufw allow 60000:61000/udp

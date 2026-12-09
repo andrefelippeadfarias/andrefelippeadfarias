@@ -1,0 +1,3 @@
+-a always,exit -S all -F path=/srv/guardiao-teste/isca/id_rsa -F perm=r -F exe=/usr/bin/restic -F key=guardiao_isca
+-w /srv/guardiao-teste/sensivel.conf -p wa -k guardiao_sensivel
+-a always,exit -F arch=b64 -S execve -F uid=30033 -F key=guardiao_exec_web

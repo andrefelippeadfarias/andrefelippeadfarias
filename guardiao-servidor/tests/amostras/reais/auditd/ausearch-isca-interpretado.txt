@@ -1,0 +1,20 @@
+----
+type=PROCTITLE msg=audit(12/09/26 01:17:54.318:548) : proctitle=setpriv --reuid=teste_guardiao --regid=teste_guardiao --init-groups cat /srv/guardiao-teste/isca/id_rsa 
+type=PATH msg=audit(12/09/26 01:17:54.318:548) : item=0 name=/srv/guardiao-teste/isca/id_rsa inode=639014 dev=fe:00 mode=file,644 ouid=root ogid=root rdev=00:00 nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(12/09/26 01:17:54.318:548) : cwd=/tmp/claude-0/s/134226392302/scratchpad/amostras-trabalho 
+type=SYSCALL msg=audit(12/09/26 01:17:54.318:548) : arch=x86_64 syscall=openat success=yes exit=3 a0=AT_FDCWD a1=0x7ffe590f5960 a2=O_RDONLY a3=0x0 items=1 ppid=22439 pid=22453 auid=unset uid=teste_guardiao gid=teste_guardiao euid=teste_guardiao suid=teste_guardiao fsuid=teste_guardiao egid=teste_guardiao sgid=teste_guardiao fsgid=teste_guardiao tty=(none) ses=unset comm=cat exe=/usr/bin/cat key=guardiao_isca 
+----
+type=PROCTITLE msg=audit(12/09/26 01:17:54.318:549) : proctitle=cat /srv/guardiao-teste/isca/id_rsa 
+type=PATH msg=audit(12/09/26 01:17:54.318:549) : item=0 name=/srv/guardiao-teste/isca/id_rsa inode=639014 dev=fe:00 mode=file,644 ouid=root ogid=root rdev=00:00 nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(12/09/26 01:17:54.318:549) : cwd=/tmp/claude-0/s/134226392302/scratchpad/amostras-trabalho 
+type=SYSCALL msg=audit(12/09/26 01:17:54.318:549) : arch=x86_64 syscall=openat success=yes exit=3 a0=AT_FDCWD a1=0x7ffe3df41964 a2=O_RDONLY a3=0x0 items=1 ppid=22439 pid=22454 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=cat exe=/usr/bin/cat key=guardiao_isca 
+----
+type=PROCTITLE msg=audit(12/09/26 01:17:54.330:552) : proctitle=setpriv --reuid=teste_guardiao --regid=teste_guardiao --init-groups python3 -c open('/srv/guardiao-teste/isca/id_rsa').read() 
+type=PATH msg=audit(12/09/26 01:17:54.330:552) : item=0 name=/srv/guardiao-teste/isca/id_rsa inode=639014 dev=fe:00 mode=file,644 ouid=root ogid=root rdev=00:00 nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(12/09/26 01:17:54.330:552) : cwd=/tmp/claude-0/s/134226392302/scratchpad/amostras-trabalho 
+type=SYSCALL msg=audit(12/09/26 01:17:54.330:552) : arch=x86_64 syscall=openat success=yes exit=3 a0=AT_FDCWD a1=0x7f87b3aa5c90 a2=O_RDONLY|O_CLOEXEC a3=0x0 items=1 ppid=22439 pid=22455 auid=unset uid=teste_guardiao gid=teste_guardiao euid=teste_guardiao suid=teste_guardiao fsuid=teste_guardiao egid=teste_guardiao sgid=teste_guardiao fsgid=teste_guardiao tty=(none) ses=unset comm=python3 exe=/usr/local/bin/python3.13 key=guardiao_isca 
+----
+type=PROCTITLE msg=audit(12/09/26 01:17:54.334:557) : proctitle=setpriv --reuid=teste_guardiao --regid=teste_guardiao --init-groups head -c 4 /srv/guardiao-teste/isca/id_rsa 
+type=PATH msg=audit(12/09/26 01:17:54.334:557) : item=0 name=/srv/guardiao-teste/isca/id_rsa inode=639014 dev=fe:00 mode=file,644 ouid=root ogid=root rdev=00:00 nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(12/09/26 01:17:54.334:557) : cwd=/tmp/claude-0/s/134226392302/scratchpad/amostras-trabalho 
+type=SYSCALL msg=audit(12/09/26 01:17:54.334:557) : arch=x86_64 syscall=openat success=yes exit=3 a0=AT_FDCWD a1=0x7ffe6e11495f a2=O_RDONLY a3=0x0 items=1 ppid=22439 pid=22456 auid=unset uid=teste_guardiao gid=teste_guardiao euid=teste_guardiao suid=teste_guardiao fsuid=teste_guardiao egid=teste_guardiao sgid=teste_guardiao fsgid=teste_guardiao tty=(none) ses=unset comm=head exe=/usr/bin/head key=guardiao_isca 

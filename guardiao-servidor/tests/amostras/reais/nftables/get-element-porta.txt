@@ -1,0 +1,8 @@
+table inet guardiao {
+	set portas_tcp {
+		type inet_service
+		size 256
+		flags timeout
+		elements = { 8080 timeout 1d expires 23h59m57s848ms }
+	}
+}

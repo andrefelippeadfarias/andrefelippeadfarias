@@ -1,0 +1,2 @@
+User teste_guardiao from 127.0.0.1 not allowed because not listed in AllowUsers
+Connection closed by invalid user teste_guardiao 127.0.0.1 port 46024 [preauth]

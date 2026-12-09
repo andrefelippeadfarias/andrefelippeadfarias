@@ -1,0 +1,6 @@
+Connection from 127.0.0.1 port 41420 on 127.0.0.1 port 2224 rdomain ""
+Accepted password for teste_guardiao from 127.0.0.1 port 41420 ssh2
+User child is on pid 5893
+Starting session: command for teste_guardiao from 127.0.0.1 port 41420 id 0
+Received disconnect from 127.0.0.1 port 41420:11: disconnected by user
+Disconnected from user teste_guardiao 127.0.0.1 port 41420

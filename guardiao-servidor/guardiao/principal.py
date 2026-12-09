@@ -28,8 +28,8 @@ ARQUIVO_PARAR = "PARAR"
 VERSAO_ESTADO = 1
 MODOS_DO_DONO = ("observar", "proteger")  # os únicos que o dono escolhe; os outros são consequência
 # Pedidos que a linha de comando e o Telegram podem deixar na fila (estado.Pedidos).
-COMANDOS = ("parar", "retomar", "modo", "desfazer", "desbloquear", "soltar_tudo", "isolar", "aprovar_base",
-            "testar_alerta", "ensaio")
+COMANDOS = ("parar", "retomar", "modo", "desfazer", "desbloquear", "soltar_tudo", "isolar", "encerrar",
+            "aprovar_base", "testar_alerta", "ensaio")
 
 
 class ModoRecusado(ErroEstado):

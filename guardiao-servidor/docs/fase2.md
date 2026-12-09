@@ -118,6 +118,20 @@ DETECTORES = {"DAC-01": detectar_dac_01, ...}
   invasor que o cérebro vai julgar, com o nome do campo de origem.
 - `Evento.fatos`: até 20 `fato.ref`.
 
+Campos combinados entre detectores e roteiros (o roteiro lê exatamente estes nomes):
+
+| Detectores | `resumo` | `hostil` |
+|---|---|---|
+| DPR-01 a DPR-06, DAU-01, DAU-02 | `exe` (caminho seguro do executável; omitido se ilegível), `uid` (int), `sinais` (lista com valores de `pasta_temporaria`, `apagado`, `memoria`, `falso_kernel`, `socket`, `minerador`, `pai_web`, `saida_ativa`), `ip_remoto` (IP público de uma conexão de saída do processo; omitido se não há) | `cmdline` |
+| DAC-07 | `sessao`, `usuario`, `ip_origem` (omitido se a sessão é local) | — |
+| DAC-01, DAC-03, DWE-02 | `falhas` (int), `janela_s` (int) | — |
+| DPE-01, DPE-02 | `origem` (arquivo ou unidade) | `comando` (linha do cron ou `ExecStart`) |
+| DWE-01, DFE-04, DFE-05 | o que o detector tiver de seguro (tamanho, regras) | `amostra` (primeiros 1.500 bytes), quando o fato traz |
+| DFE-01 | `origem` = `"crowdsec"` | — |
+
+P-01 julga `hostil["cmdline"]` ou `hostil["comando"]`; P-03 julga `hostil["amostra"]`. Campo omitido
+no `resumo` faz `modelos.montar_alvo` recusar a ação que dependia dele: é o comportamento certo.
+
 `vigia/linha_de_base.py`: `criar(foto, agora) -> dict` (forma de `schemas/linha-de-base.schema.json`,
 `aprovada_em` nulo), `aprovar(base, agora) -> dict`, `diferencas(base, foto) -> dict`,
 `integra(base) -> bool` (confere `impressao`), `fatos_aprovados(base) -> dict | None`
@@ -178,8 +192,20 @@ ACOES = {"bloquear_ip": (executar_bloqueio, desfazer_bloqueio), "alertar": (envi
 
 - Sequência fixa do guia (§4): intenção no diário, efeito por `principal.efeitos_do_modo(amb, VALIDADORES)`,
   conferência pelo `Leitor`, registro. `EfeitoNegado` vira registro `faria`.
-- `guardiao/acoes/firewall.py` tem `validar_script(texto)` (gramática fechada de linhas) e
+- `guardiao/acoes/firewall.py` tem `validar_script(texto) -> bool` (gramática fechada de linhas;
+  o `Efeitos` só roda o script se o validador devolver exatamente `True`) e
   `VALIDADORES = {"nft_aplicar": validar_script, "nft_desfazer": validar_script}`.
+- `guardiao/acoes/vigentes.py`: `vigentes(registros, agora) -> list[dict]`, função pura sobre os
+  registros do diário (`amb.diario.ultimos(n)`): ações com último registro `feito` ou `reaplicado`,
+  sem `desfeito` nem `expirado` depois, e ainda dentro do prazo (`parametros.duracao`, quando há).
+  Cada item: `{"acao": dict, "feito_em": instante, "expira_em": instante | None, "restam_s": int | None}`.
+  É a única fonte de "o que está valendo": o firewall a usa para recriar a tabela e o executor,
+  para desfazer, conciliar e reaplicar.
+- `alertar` não manda mensagem pelo executor: a ação passa pela política e fica no diário; quem
+  monta o texto (com o evento e a decisão na mão) e envia é o laço principal, por `alertas`.
+- Comandos do dono viram pedidos de `principal.COMANDOS`: `parar`, `retomar`, `modo`, `desfazer`
+  (id da ação), `desbloquear` (IP), `soltar_tudo`, `isolar` (minutos), `encerrar` (id da ação de
+  congelamento: encerra o processo congelado), `aprovar_base`, `testar_alerta`, `ensaio`.
 - `guardiao/acoes/executor.py`: `Executor(amb, acoes)` com `aplicar(acao) -> str`,
   `desfazer(id_acao) -> str`, `conciliar() -> list`, `reaplicar() -> list` (depois de reinício:
   só o tempo restante), `ativas() -> list`. Dois `falhou` seguidos acionam

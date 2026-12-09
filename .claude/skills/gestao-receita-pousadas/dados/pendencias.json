@@ -1906,14 +1906,14 @@
       "responsavel": "skill",
       "desde": "2026-12-08",
       "urgencia": 5,
-      "texto": "Até a noite de 12/12, em toda rotina: contar as vendidas do Recanto (16) em 11/12 e 12/12 pelo inventário do Beds24 e aplicar o degrau da ordem dono-2026-12-08-recanto-fds-concorrentes (0-7: 1.000/1.280/1.380; 8-9: 1.080/1.380/1.490; 10-11: 1.160/1.485/1.600; 12+: 1.250/1.600/1.725 em Moinhos/Panorâmica II/Panorâmica I); atualizar precos_enviados e degrau_atual na ordem, validar e gravar. Afrodite reaberta: Panorâmica I do degrau +15%, mínimo R$ 1.500. Fechar em 13/12. | 08/12 19:53: Recanto com 10 de 16 vendidas em 11 e 12/12 (grupo direto de 5 quartos 10→13/12 conta como venda: ordem dono-2026-12-04-reservas-validas); gravado o degrau 1 (R$ 1.088 / 1.382 / 1.499 enviados). Próxima rotina: degrau 2 (1.160 / 1.485 / 1.600) se seguir com 10 ou mais."
+      "texto": "Até a noite de 12/12, em toda rotina: contar as vendidas do Recanto (16) em 11/12 e 12/12 pelo inventário do Beds24 e aplicar o degrau da ordem dono-2026-12-08-recanto-fds-concorrentes (0-7: 1.000/1.280/1.380; 8-9: 1.080/1.380/1.490; 10-11: 1.160/1.485/1.600; 12+: 1.250/1.600/1.725 em Moinhos/Panorâmica II/Panorâmica I); atualizar precos_enviados e degrau_atual na ordem, validar e gravar. Afrodite reaberta: Panorâmica I do degrau +15%, mínimo R$ 1.500. Fechar em 13/12. | 08/12 19:53: Recanto com 10 de 16 vendidas em 11 e 12/12 (grupo direto de 5 quartos 10→13/12 conta como venda: ordem dono-2026-12-04-reservas-validas); gravado o degrau 1 (R$ 1.088 / 1.382 / 1.499 enviados). Próxima rotina: degrau 2 (1.160 / 1.485 / 1.600) se seguir com 10 ou mais. | 09/12 07:53: degrau 2 gravado (R$ 1.164 / 1.603 / 1.485; 12 de 16 vendidas); degrau 3 na próxima rotina se seguir com 12 ou mais."
     },
     {
       "id": "reveillon-fds-villa-nova-base",
       "responsavel": "skill",
       "desde": "2026-12-08",
       "urgencia": 5,
-      "texto": "Rotina de 09/12 07:53: rodar o reveillon_250k.py plano com a base nova (quartos.json) e regravar King Spa 7, King Spa 2 e Balcony em 01-02/01 (ficaram fora da proteção de 08/12: o % inteiro da base nova não chega ao valor exato da ordem dono-2026-11-16-reveillon-250k, R$ 4.988 e R$ 4.991). Hoje estão a R$ 3.185 (King Spa 7), R$ 3.541 (King Spa 2) e R$ 2.054 (Balcony)."
+      "texto": "Rotina de 09/12 07:53: rodar o reveillon_250k.py plano com a base nova (quartos.json) e regravar King Spa 7, King Spa 2 e Balcony em 01-02/01 (ficaram fora da proteção de 08/12: o % inteiro da base nova não chega ao valor exato da ordem dono-2026-11-16-reveillon-250k, R$ 4.988 e R$ 4.991). Hoje estão a R$ 3.185 (King Spa 7), R$ 3.541 (King Spa 2) e R$ 2.054 (Balcony). | 09/12 07:53: reveillon_250k.py plano com a base nova: o próprio script mantém King Spa 7, King Spa 2 e Balcony em 01-02/01 ('Villa no fim de semana: aguarda a promoção sair e o fator novo'); gravado só o ajuste do Recanto (30/12 a 02/01, até R$ 10 por noite) e a Balcony de 31/12 (esgotada; regra dos 80%). Fica aberta até a promoção da Villa sair."
     },
     {
       "id": "balcony-flutua-motor",
@@ -1942,6 +1942,13 @@
       "desde": "2026-12-08",
       "urgencia": 3,
       "texto": "63 testes da skill falham desde a troca de base do dono em 08/12 (ex.: test_reveillon_250k, test_sombra_flutuacao: esperam a base antiga, como King Spa 2 R$ 1.270, porque leem a base real de quartos.json). Conferido em 08/12 ~21:00: as mesmas 63 falhas antes e depois do cadastro dos feriados de 2028. Corrigir os testes para usar a configuração de teste (config_de_teste.py) em vez da base real, sem mudar regra."
+    },
+    {
+      "id": "subidas-seguradas-0912",
+      "responsavel": "dono",
+      "desde": "2026-12-09",
+      "urgencia": 5,
+      "texto": "Rotina de 09/12 07:53: o motor de pace quis subir 194 noites de volta a pisos antigos (faixas, plano de 09/11, escada sem venda nova e piso de feriado de 21/10), o que desfaz a decisão do dono de 08/12 ('Cair, mas proteger picos'). Seguradas, sem gravar (rascunho plano_segurado.json da rodada). Inclui a King Spa 2 de 15/12 (7/9 vendidas, R$ 1.054 → 1.213), que bate na ordem dono-2026-12-05-lotar-10-dias (Balcony 15/12 a R$ 927; a ordem não libera a Regra G) e o piso de Carnaval 2027 da Balcony (acima de 90% da King Spa em reais). Pergunta ao dono: manter a queda nessas noites ou deixar o motor subir? Até a resposta, a rotina segura as mesmas subidas."
     }
   ],
   "versao": "2026-11-12T13"

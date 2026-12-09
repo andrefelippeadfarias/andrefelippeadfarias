@@ -15525,6 +15525,24 @@
       "Double": 2900,
       "Q2": 2900,
       "Afrodite": 3335
+     },
+     "aplicado": {
+      "em": "2026-12-09T11:29Z",
+      "vendidas_recanto": {
+       "2026-12-23": 2,
+       "2026-12-24": 2
+      },
+      "noites": [
+       "2026-12-23",
+       "2026-12-24"
+      ],
+      "gravado_reais": {
+       "Q7": 2452,
+       "Double": 2906,
+       "Q2": 2905,
+       "Afrodite": 3343
+      },
+      "nota": "25-26/12 já abaixo do passo (novo = menor entre vigente e passo): sem mudança"
      }
     },
     {
@@ -15793,14 +15811,14 @@
    ],
    "precos_enviados": {
     "2026-12-11": {
-     "Q7": 1080,
-     "Double": 1490,
-     "Q2": 1380
+     "Q7": 1160,
+     "Double": 1600,
+     "Q2": 1485
     },
     "2026-12-12": {
-     "Q7": 1080,
-     "Double": 1490,
-     "Q2": 1380
+     "Q7": 1160,
+     "Double": 1600,
+     "Q2": 1485
     }
    },
    "degraus": [
@@ -15838,8 +15856,8 @@
     }
    ],
    "degrau_atual": {
-    "2026-12-11": 1,
-    "2026-12-12": 1
+    "2026-12-11": 2,
+    "2026-12-12": 2
    },
    "como_aplicar": "Em cada rotina (leve e completa) até a noite: conte as vendidas do Recanto na noite pelo inventário do Beds24 (16 unidades); se o degrau da tabela mudou (venda sobe, cancelamento desce), troque precos_enviados e degrau_atual desta noite pelos valores do degrau e grave Q7, Double e Q2 (piso = teto, excecao 'dono', este ordem_id). Um degrau por noite por rotina. Afrodite (esgotada): se reabrir, vai a 15% acima da Panorâmica I do degrau, nunca abaixo do mínimo dela (R$ 1.500), com item desta ordem.",
    "nota": "Genius 1 (logado): Moinhos ~R$ 478, Panorâmica II ~R$ 612, Panorâmica I ~R$ 660 por noite (fator 0,478). Público sem login: R$ 607 / R$ 777 / R$ 838 + 13,3% de taxas.",
@@ -15858,6 +15876,21 @@
       "Q2": 1382
      },
      "nota": "tabela pede degrau 2 (10 de 16); um degrau por rotina: degrau 2 na próxima rotina se seguir com 10 ou mais"
+    },
+    {
+     "em": "2026-12-09T11:29Z",
+     "rotina": "07:53 completa",
+     "vendidas": {
+      "2026-12-11": 12,
+      "2026-12-12": 12
+     },
+     "degrau": 2,
+     "gravado_reais": {
+      "Q7": 1164,
+      "Double": 1603,
+      "Q2": 1485
+     },
+     "nota": "tabela pede degrau 3 (12 de 16); um degrau por rotina: degrau 3 na próxima rotina se seguir com 12 ou mais"
     }
    ]
   },

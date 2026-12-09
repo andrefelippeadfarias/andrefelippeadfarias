@@ -213,17 +213,17 @@
    "fds": 0
   },
   "Villa": {
-   "reveillon": 0,
+   "reveillon": 4,
    "fds": 0
   },
   "total": {
-   "reveillon": 0,
+   "reveillon": 4,
    "fds": 0
   },
-  "contados_em": "2026-11-17"
+  "contados_em": "2026-12-09"
  },
  "gravado_fds": {
-  "Recanto": "2026-11-16T18:54:32Z",
+  "Recanto": "2026-12-09T11:36:03Z",
   "Villa": null
  },
  "portao": {
@@ -236,7 +236,7 @@
    "em": null
   }
  },
- "atualizado_em": "2026-11-17",
+ "atualizado_em": "2026-12-09",
  "bonus_marco": {
   "ativo": false,
   "em": null

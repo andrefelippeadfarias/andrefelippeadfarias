@@ -7950,6 +7950,29 @@ Fatores: público 0,607 (medido na colagem: R$ 762 para R$ 1.255), taxas +13,3%,
   - Villa: id 14824789, R. das Candelas 79, R$ 1.388,62. Só a Balcony tem as duas noites (King Spa 7 sem vaga em 12/12 pelo overbooking; King Spa 2 esgotada em 12/12): razão ~0,58.
 - **Segurança:** id, nome e endereço certos; razões dentro de 0,42-0,72; sem sinal de promoção nova. Sem gravação.
 
+## 09/12/2026 07:53 BRT — rotina completa: degrau 2 do fim de semana, 1º passo do Natal do Recanto, motor de pace com as subidas seguradas
+
+**Leitura:** Beds24 desde 08/12 19:48 BRT: 6 reservas novas (Moinhos 09, 10-13 e 13/12; Panorâmica I 11-13/12 pelo Airbnb; Balcony 18-20/06/2027; King Spa 7 19-21/02/2027) e 1 cancelamento (King Spa 7, 06/09/2027, 4 noites). Vigia: só "reserva sem valor" (limite conhecido da leitura do Beds24, pendência `beds24-leitura-sem-valores-20261201`); nenhuma origem nova. **Overbooking: King Spa 7 em 12/12 com disponibilidade -1 no Beds24 (8 reservas para 7 unidades).** Logs do PriceLabs: nenhuma mudança manual desde a base nova de 08/12. Recálculos da manhã nos 7 quartos.
+
+**Gravado e conferido (92 noites em 11 chamadas, mais 1 exclusão; 0 diferença entre o enviado e o gravado):**
+- Fim de semana 11-12/12 do Recanto (ordem `dono-2026-12-08-recanto-fds-concorrentes`): degrau 2, com 12 de 16 vendidas. Moinhos R$ 1.164, Panorâmica I R$ 1.603, Panorâmica II R$ 1.485 (estadia 2). A tabela já pede o degrau 3; um degrau por rotina.
+- Natal do Recanto (ordem `dono-2026-11-30-natal-recanto-dois-passos`, 1º passo, 2 de 16 vendidas): 23 e 24/12 com Moinhos R$ 2.452, Panorâmica I R$ 2.906, Panorâmica II R$ 2.905 e Afrodite R$ 3.343. Em 25-26/12 os preços já estavam abaixo do passo, então não mudaram.
+- Motor de pace: proteção de noite esgotada (22), escada com venda nova (12, na King Spa 7 e na King Spa 2 de 10 a 28/12), coerência da Afrodite (12), ordem do Recanto (3), pace (3: King Spa 7 24/12 R$ 3.336 → 3.070; Balcony 29/12 R$ 2.311 → 2.079; Balcony 24/01 R$ 1.804 → 1.745) e estadia (15). Antes de gravar a proteção da King Spa 2 em 09 e 10/12, o teto de R$ 847 foi apagado.
+- Balcony e Regra G, contra a King Spa que fica valendo:
+  - Com trava, em preço fixo (8 noites). 10/12 sobe a R$ 861 e 18-19/12 a R$ 972. 17/12 fica em R$ 890, 28/12 em R$ 1.042, e 07 e 12/01 em R$ 902.
+  - Em faixa (ordem `dono-2026-12-08-balcony-flutua`), 20 a 22/12: +98% a +107% da base (R$ 1.152 a R$ 1.205).
+  - 08 a 30/01 já estavam na faixa certa e saíram do plano.
+
+**Réveillon (`reveillon_250k.py`, ordem `dono-2026-11-16-reveillon-250k`):** 11 noites gravadas e conferidas. Ajuste do Recanto de 30/12 a 02/01 de até R$ 10 por noite (o % inteiro da base nova). A Balcony de 31/12 (esgotada) foi a R$ 3.655 pela regra dos 80%. A Villa em 01-02/01 fica como está: o próprio script manda esperar a promoção sair e o fator novo. A pendência `reveillon-fds-villa-nova-base` segue aberta. O script de órfãs pede no Beds24 a exceção 1 (saída em 31/12) na King Spa 7 e na Balcony, mas não houve gravação: falta a credencial de escrita.
+
+**Seguradas, sem gravar (194 noites; pendência `subidas-seguradas-0912`):** o motor quis subir noites de volta a pisos de antes da base nova (faixas, plano de 09/11, escada sem venda nova). Gravar isso desfaria a decisão do dono de 08/12 ("Cair, mas proteger picos"). Também seguradas:
+- a King Spa 2 de 15/12 (R$ 1.054 → 1.213), que bate na ordem `dono-2026-12-05-lotar-10-dias` (Balcony 15/12 a R$ 927; a ordem não libera a Regra G);
+- o piso de Carnaval 2027 da Balcony (gravada só a estadia de 3 noites em 06/02).
+
+Pergunta ao dono no relatório.
+
+**Beds24:** auditoria com 51 correções (sábados, estadia pelo dia de chegada, estadia máxima 3 dos pacotes de Natal 23, 24 e 29/12), mais as 2 exceções do Réveillon. Nada aplicado: a credencial de escrita sumiu na reinicialização do contêiner. Sábado 12/12 segue fechado (ordem `dono-2026-12-05-tres-sins`: só abre com 8 ou mais livres no Recanto; hoje são 4).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

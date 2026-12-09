@@ -100,7 +100,7 @@ class TestAgendamentos(Base):
         self.assertEqual({d["usuario"] for d in por["at"]}, {"andre", "root"})
         # sem pasta do spool: crontab de toda conta do passwd (nologin também), nunca de nome inválido
         usuarios = sorted(c.args["usuario"] for c in self.sim.comandos("crontab_usuario"))
-        self.assertEqual(usuarios, ["andre", "barra", "daemon", "fora", "outro", "root"])
+        self.assertEqual(usuarios, ["andre", "barra", "daemon", "fora", "outro", "root", "www-data"])  # www-data vem de usuarios_web
         for f in c.fatos:
             modelos.validar_fato(f)
         # comando é hostil: não aparece em chave nem em outro campo

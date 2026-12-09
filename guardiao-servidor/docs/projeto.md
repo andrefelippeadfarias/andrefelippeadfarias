@@ -101,7 +101,7 @@ Travas principais (a lista completa de 20 caminhos de trancamento está no Anexo
 - Todo bloqueio de rede tem prazo no kernel. Desfaz-se sozinho mesmo com o guardião morto.
 - A tabela de firewall do guardião só consegue fechar, nunca abrir, e não toca no ufw nem no Docker.
 - Nunca bloqueia: IPs de administradores (fixos e aprendidos por login com chave), loopback, IPs próprios, gateway, DNS, Telegram.
-- Nunca fecha a porta do SSH. Nunca mata processo do root, sshd, systemd, o guardião ou o Ollama (pelo nome, só quando o programa está numa pasta do sistema).
+- Nunca fecha a porta do SSH. Nunca mata processo do root, a sessão SSH filha do SSH do root, o serviço listado pelo dono, o programa do systemd no serviço dele nem o Ollama no `ollama.service`; a proteção só vale com prova que o invasor não forja (o lugar no cgroup visto desde a raiz, o executável conferido e o pai), nunca só pelo nome.
 - Se o CrowdSec estiver instalado e banir um administrador, o guardião desfaz na hora e avisa. O checklist exige os administradores na lista de permissões do CrowdSec.
 - Nunca bane por um pacote só. O endereço de origem de um pacote avulso pode ser falsificado, e isso baniria um inocente.
 - Tetos por hora por tipo de ação. Passou do teto: aquele tipo de ação para até a conta da última hora baixar, e o dono recebe um aviso urgente (um por hora e por tipo); as outras proteções continuam. Se o teto desligasse tudo, um ataque vindo de muitos endereços desligaria o guardião.
@@ -476,7 +476,7 @@ Os catálogos completos, com id, título, gravidade e passos de cada item, saem 
 |---|---|
 | Banir o IP do dono | Regra de administradores antes de qualquer bloqueio; IP aprendido por login com chave (30 dias); primeiro bloqueio de 1 h; `/desbloquear` e `/soltar_tudo` |
 | Fechar a porta do SSH | Regra de aceite do SSH antes dos bloqueios de porta; só fecha porta fora da linha de base |
-| Matar o sshd ou a sessão do dono | Protegidos por unidade e por executável (o nome só protege se o programa estiver numa pasta do sistema; cópia em `/tmp` ou em contêiner não ganha proteção); processo do root nunca é morto; sessão de administrador confiável nunca é encerrada |
+| Matar o sshd ou a sessão do dono | A sessão SSH é protegida porque o pai dela é o sshd do root com o executável conferido; serviço listado só conta pelo lugar no cgroup visto desde a raiz, nunca pelo nome; processo do root nunca é morto; sessão de administrador confiável nunca é encerrada |
 | Isolamento sem volta | Só por comando; prazo de até 60 min no kernel, nunca maior que o pedido mesmo com relógio errado; SSH, DNS e Telegram continuam alcançáveis |
 | Erro na tabela derruba tudo | Modelo constante; todo bloqueio consulta um conjunto do guardião; conjunto vazio não bloqueia nada |
 | Banir infraestrutura | Lista embutida: loopback, IPs próprios, gateway, DNS, metadados da nuvem, redes privadas, Telegram |

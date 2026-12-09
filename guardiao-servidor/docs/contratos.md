@@ -206,7 +206,7 @@ Tudo é opcional; o padrão vale quando a chave falta. Regras cruzadas: prazos d
 | `essenciais.dns` | array | 0 a 8 itens; cada `^[0-9A-Fa-f:.]{2,45}$` | `[]` |
 | `essenciais.gateway` | array | 0 a 4 itens; cada `^[0-9A-Fa-f:.]{2,45}$` | `[]` |
 | `essenciais.extras` | array | 0 a 32 itens; cada `^([0-9.]{7,15}(/([89]\|[12][0-9]\|3[0-2]))?\|[0-9A-Fa-f.]*:[0-9A-Fa-f:.]*(/(3[2-9]\|[4-9][0-9]\|1[01][0-9]\|12[0-8]))?)$` | `[]` |
-| `protegidos.unidades` | array | 0 a 64 itens; cada `^[A-Za-z0-9_.@:-]{1,240}\.(service\|socket\|timer)$` | `[]` |
+| `protegidos.unidades` | array | 0 a 64 itens; cada `^[A-Za-z0-9_.@:-]{1,240}\.service$` | `[]` |
 | `protegidos.executaveis` | array | 0 a 64 itens; cada `^/[A-Za-z0-9._@%+=:,~/ -]{0,1023}$` | `[]` |
 | `quarentena.tamanho_max_mb` | integer | 1 a 50 | `50` |
 | `quarentena.teto_hora` | integer | 1 a 60 | `20` |
@@ -240,7 +240,7 @@ Campo com `?` aceita nulo; com `*` é opcional. Formatos: caminho, instante, ip,
 | `rota_padrao` | rede_local | ipv4 ou ipv6 | familia: str; gateway: ip; interface: str | — |
 | `dns` | rede_local | dns | servidores: lista_str; origem: str | — |
 | `conexao_saida` | rede_local | <pid>/<proto>/<ip_remoto>/<porta_remota> | pid: int; inicio: int?; exe: caminho?; proto: str; ip_remoto: ip; porta_remota: int; alcance_remoto: str; conexoes: int | — |
-| `processo` | processos | <pid>-<inicio>, ex.: 4211-1893345 | pid: int; ppid: int; inicio: int; uid: int; euid: int; usuario: str?; exe: caminho?; exe_apagado: bool; exe_em_memoria: bool; comm: str; cmdline: str?; cwd: caminho?; unidade: str?; cgroup: str?; em_conteiner: bool; fd0: str; fd1: str; fd2: str; thread_de_kernel: bool; estado: str; cpu_ticks: int; cpu_pct: float?; mem_kb: int | comm, cmdline |
+| `processo` | processos | <pid>-<inicio>, ex.: 4211-1893345 | pid: int; ppid: int; inicio: int; uid: int; euid: int; usuario: str?; exe: caminho?; exe_apagado: bool; exe_em_memoria: bool; comm: str; cmdline: str?; cwd: caminho?; unidade: str?; cgroup: str?; em_conteiner: bool; exe_confere: bool; fd0: str; fd1: str; fd2: str; thread_de_kernel: bool; estado: str; cpu_ticks: int; cpu_pct: float?; mem_kb: int | comm, cmdline |
 | `sessao` | sessoes | id da sessão no loginctl | id: str; usuario: str; uid: int; terminal: str?; ip_origem: ip?; remota: bool; tipo: str; servico: str?; classe: str; estado: str; desde: instante; lider_pid: int? | — |
 | `usuario` | contas | nome da conta | nome: str; uid: int; gid: int; shell: str; home: caminho?; home_modo: modo?; shell_de_login: bool; de_sistema: bool; senha_estado: str; senha_algoritmo: str?; senha_dias: int? | — |
 | `grupo_privilegiado` | contas | nome do grupo | nome: str; gid: int; membros: lista_str | — |

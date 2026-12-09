@@ -105,6 +105,16 @@ def _link(leitor, caminho: str):
         return None
 
 
+def _exe_confere(leitor, base: str, exe, apagado: bool, em_memoria: bool) -> bool:
+    """Prova por dispositivo e inode que o exe em execução é o arquivo desse caminho; na dúvida, falso."""
+    if not exe or apagado or em_memoria:
+        return False
+    try:
+        return leitor.mesmo_arquivo(base + "/exe", exe)
+    except OSError:
+        return False
+
+
 def _fd(leitor, pid: int, n: int) -> str:
     try:
         return _tipo_fd(leitor.link(f"/proc/{pid}/fd/{n}"))
@@ -140,6 +150,7 @@ def _um_processo(leitor, pid: int, contas: dict) -> dict:
         "exe": exe,
         "exe_apagado": apagado,
         "exe_em_memoria": em_memoria,
+        "exe_confere": _exe_confere(leitor, base, exe, apagado, em_memoria),
         "comm": comm[:64],
         "cmdline": cmdline,
         "cwd": higiene.caminho_seguro(cwd) if cwd and cwd.startswith("/") else None,

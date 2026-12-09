@@ -332,6 +332,7 @@
     "unidade": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "unidade do systemd tirada do cgroup, ex.: nginx.service"},
     "cgroup": {"tipo": "str", "obrigatorio": true, "nulo": true, "maximo": 500, "descricao": "caminho do cgroup v2"},
     "em_conteiner": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "o cgroup é de contêiner (docker, containerd, lxc)"},
+    "exe_confere": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "o arquivo em execução é o mesmo (dispositivo e inode) que existe nesse caminho no servidor; falso quando não deu para provar"},
     "fd0": {
      "tipo": "str",
      "obrigatorio": true,

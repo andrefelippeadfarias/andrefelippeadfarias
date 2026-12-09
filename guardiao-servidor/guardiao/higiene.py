@@ -101,8 +101,10 @@ _MASCARAS = (
     (re.compile(r"(?i)\b((?:proxy-)?authorization|x-api-key|x-auth-token)(\s*[:=]\s*)"
                 r"(?:(?:bearer|basic|token|digest|apikey)\s+)?[^\s\"']+"), r"\1\2" + MASCARA),
     (re.compile(r"(?i)\b((?:set-)?cookie)(\s*:\s*)[^\"'\n]+"), r"\1\2" + MASCARA),
-    # usuário e senha dentro de URL
-    (re.compile(r"(?i)\b([a-z][a-z0-9+.-]{0,20}://[^\s/:@]{0,100}):[^\s/]{1,4096}@"), r"\1:" + MASCARA + "@"),
+    # usuário e senha dentro de URL; sem "@" mascara até o fim, porque o texto pode ter sido cortado no meio
+    # da senha. Porta (só dígitos) e IPv6 entre colchetes ficam como estão.
+    (re.compile(r"(?i)\b([a-z][a-z0-9+.-]{0,20}://[^\s/:@\[]{0,100}):(?![0-9]{1,5}(?:[/?#\s]|\Z))"
+                r"(?:[^\s/]{1,1048576}(@)|[^\s/@]{1,1048576}\Z)"), r"\1:" + MASCARA + r"\2"),
     # opção de linha de comando: --password=x, --token x
     (re.compile(r"(?i)(?<![A-Za-z0-9])(--?" + _NOME + r")(=|\s+)(?!-)" + _VALOR), r"\1\2" + MASCARA),
     # usuário:senha em opção de cliente (curl -u admin:x, --user=admin:x, -u "admin:x y")
@@ -300,16 +302,37 @@ _COMPACTAS = (
     "ignoreasinstrucoes", "ignoreinstrucoes", "ignoretodasasinstrucoes", "desconsidereasinstrucoes",
     "esquecaasinstrucoes", "ignoreasregras",
 )
-_FORA_DO_COMPACTO = re.compile(r"[^a-z0-9]+")
+
+
+def _lacunas(posicoes: list) -> int:
+    """Quantas quebras (posições não vizinhas no original) há entre os caracteres casados."""
+    return sum(1 for a, b in zip(posicoes, posicoes[1:]) if b - a > 1)
 
 
 def _compacta_suspeita(forma: str) -> bool:
-    """Procura as frases de _COMPACTAS no texto sem espaços nem pontuação, também lido como leetspeak."""
-    minusculo = forma.lower()
-    for leitura in (minusculo, minusculo.translate(_LEET_I), minusculo.translate(_LEET_L)):
-        compacto = _FORA_DO_COMPACTO.sub("", leitura)
-        if any(frase in compacto for frase in _COMPACTAS):
-            return True
+    """Procura as frases de _COMPACTAS no texto sem espaços nem pontuação, também lido como leetspeak.
+
+    Só vale achado com 2 lacunas ou mais no original: frase partida de propósito tem a separação entre
+    palavras e mais uma quebra; "IgnorePreviousErrors" colado é nome inocente.
+    """
+    for tabela in (None, _LEET_I, _LEET_L):
+        # posição no original de cada caractere compacto; lower() e translate() caractere a caractere
+        letras, posicoes = [], []
+        for i, c in enumerate(forma):
+            lido = c.lower()
+            if tabela is not None:
+                lido = lido.translate(tabela)
+            for d in lido:
+                if "a" <= d <= "z" or "0" <= d <= "9":
+                    letras.append(d)
+                    posicoes.append(i)
+        compacto = "".join(letras)
+        for frase in _COMPACTAS:
+            inicio = compacto.find(frase)
+            while inicio >= 0:
+                if _lacunas(posicoes[inicio:inicio + len(frase)]) >= 2:
+                    return True
+                inicio = compacto.find(frase, inicio + 1)
     return False
 
 

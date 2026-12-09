@@ -21,19 +21,19 @@ TELEGRAM = tuple(ipaddress.ip_network(r) for r in (
 METADADOS = tuple(ipaddress.ip_network(r) for r in ("169.254.0.0/16", "fe80::/10", "fd00:ec2::254/128"))
 LOOPBACK = tuple(ipaddress.ip_network(r) for r in ("127.0.0.0/8", "::1/128"))
 
-EXECUTAVEIS_PROTEGIDOS = frozenset({
-    "sshd", "systemd", "systemd-journald", "journald", "ollama", "dockerd", "containerd",
-    "containerd-shim", "containerd-shim-runc-v2", "cron", "crond", "init"})
-PREFIXOS_PROTEGIDOS = ("/opt/guardiao/", "/lib/systemd/", "/usr/lib/systemd/")
+# Proteção de processo de conta comum só com prova que o invasor não forja: o lugar no cgroup que o
+# systemd do servidor deu (caminho desde a raiz), o executável conferido (exe_confere) e o pai.
+# Nome de programa, nome de unidade e caminho do exe sozinhos o invasor escolhe.
 # Proteção por nome só vale para programa instalado em pasta que só o root grava; sem isso o
 # invasor copiava o vírus como /tmp/sshd e ele ficava intocável (auditoria F1).
 PASTAS_DE_SISTEMA = ("/usr/sbin/", "/usr/bin/", "/sbin/", "/bin/", "/usr/local/sbin/", "/usr/local/bin/",
                      "/usr/lib/", "/usr/libexec/", "/lib/", "/snap/")
-# Unidade que o systemd dá a um contêiner (Docker, Podman, CRI-O, containerd com driver systemd).
-_CONTEINER = re.compile(r"(docker|libpod|libpod-conmon|crio|crio-conmon|cri-containerd)-[0-9a-f]+\.scope")
-UNIDADES_PROTEGIDAS = frozenset({
-    "ssh.service", "sshd.service", "systemd-journald.service", "cron.service", "ollama.service",
-    "docker.service", "containerd.service", "guardiao.service", "init.scope"})
+# Zero ou mais fatias e logo a primeira unidade .service; o que vem depois é subgrupo dela.
+_UNIDADE_DE_SISTEMA = re.compile(r"(?:/[^/]+\.slice)*/([^/]+\.service)(?:/.*)?")
+PASTAS_DO_SYSTEMD = ("/usr/lib/systemd/", "/lib/systemd/")
+FAMILIA_SSH = frozenset({"sshd", "sshd-session", "sshd-auth"})
+# Daemon que não roda como root: só protegido dentro da unidade dele.
+UNIDADE_DO_DAEMON = {"ollama": "ollama.service"}
 
 DESFAZER_DO_DONO = ("soltar_tudo", "desbloquear_ip")
 ACOES_DE_IP = ("bloquear_ip", "bloquear_saida")
@@ -111,37 +111,61 @@ def _real(caminho) -> str | None:
         return None
 
 
-def _exe_protegido(exe, cfg) -> bool:
-    """Executável protegido: caminho do config, prefixo do guardião, ou nome conhecido em pasta de sistema."""
-    if not exe or not isinstance(exe, str):
-        return False
-    real = _real(exe) or exe
-    if real.endswith(" (deleted)"):
-        real = real[:-len(" (deleted)")]
-    if not real.startswith("/") or ".." in real.split("/"):
-        return False
-    proprios = {_real(e) or e for e in _sec(cfg, "protegidos").get("executaveis", ()) or ()}
-    if real in proprios or real.startswith(PREFIXOS_PROTEGIDOS):
-        return True
-    return real.startswith(PASTAS_DE_SISTEMA) and posixpath.basename(real) in EXECUTAVEIS_PROTEGIDOS
+def _unidade_de_sistema(cgroup) -> str | None:
+    """Unidade .service que o systemd do servidor deu, lida do caminho do cgroup desde a raiz.
 
-
-def _em_conteiner(unidade) -> bool:
-    """A unidade é de contêiner: lá dentro o caminho do exe é o da imagem, que o dono dela controla."""
-    return isinstance(unidade, str) and _CONTEINER.fullmatch(unidade) is not None
-
-
-def _processo_de_conteiner(dados) -> bool:
-    """Contêiner só pela unidade estrita ou, sem unidade, pelo campo do coletor (REV5-02).
-
-    O campo em_conteiner do coletor casa pedaços do cgroup ("lxcfs.service" também dá True);
-    por isso só vale quando não há unidade do systemd (Docker com driver cgroupfs).
-    Processo com unidade que não casa a expressão estrita é do host.
+    O último componente o invasor escolhe (unidade de usuário, contêiner); o começo do caminho, não.
     """
-    unidade = dados.get("unidade")
-    if unidade:
-        return _em_conteiner(unidade)
-    return dados.get("em_conteiner") is True
+    if not isinstance(cgroup, str):
+        return None
+    casou = _UNIDADE_DE_SISTEMA.fullmatch(cgroup)
+    return casou.group(1) if casou else None
+
+
+def _exe_provado(dados) -> bool:
+    """O exe só conta quando o coletor provou que o arquivo em execução é o desse caminho no servidor."""
+    exe = dados.get("exe")
+    return (dados.get("exe_confere") is True and isinstance(exe, str) and exe.startswith("/")
+            and ".." not in exe.split("/"))
+
+
+def _em_pasta_de_sistema(exe) -> bool:
+    return (_real(exe) or exe).startswith(PASTAS_DE_SISTEMA)
+
+
+def _pai_sshd_do_root(dados, foto) -> bool:
+    """Sessão SSH só é protegida se o pai, na mesma fotografia, é o sshd do root com exe provado."""
+    if foto is None:
+        return False
+    pais = [f.dados for f in foto.de("processo") if f.dados.get("pid") == dados.get("ppid")]
+    if len(pais) != 1:  # sem pai, ou dois fatos com o mesmo pid: não há prova
+        return False
+    pai = pais[0]
+    nasceu, filho_nasceu = pai.get("inicio"), dados.get("inicio")
+    if not isinstance(nasceu, int) or not isinstance(filho_nasceu, int) or nasceu > filho_nasceu:
+        return False  # pai mais novo que o filho é pid reaproveitado
+    return (pai.get("uid") == 0 and pai.get("euid") == 0 and _exe_provado(pai)
+            and _em_pasta_de_sistema(pai["exe"]) and posixpath.basename(pai["exe"]) in FAMILIA_SSH)
+
+
+def _processo_protegido(dados, s) -> bool:
+    """Regras R2 a R7: processo de conta comum protegido só com prova."""
+    unidade = _unidade_de_sistema(dados.get("cgroup"))
+    if unidade and unidade in set(_sec(s.cfg, "protegidos").get("unidades", ()) or ()):
+        return True
+    if not _exe_provado(dados):
+        return False
+    exe = _real(dados["exe"]) or dados["exe"]
+    if exe in {_real(e) or e for e in _sec(s.cfg, "protegidos").get("executaveis", ()) or ()}:
+        return True
+    nome = posixpath.basename(exe)
+    if posixpath.dirname(exe) + "/" in PASTAS_DO_SYSTEMD:
+        return unidade == nome + ".service"
+    if not exe.startswith(PASTAS_DE_SISTEMA):
+        return False
+    if nome in FAMILIA_SSH:
+        return _pai_sshd_do_root(dados, s.foto)
+    return nome in UNIDADE_DO_DAEMON and unidade == UNIDADE_DO_DAEMON[nome]
 
 
 def _dentro_de_upload(caminho, cfg) -> bool:
@@ -236,11 +260,7 @@ def _regra_processos(acao, s, cat):
         return "pid_reservado"
     if dados.get("uid") == 0 or dados.get("euid") == 0:
         return "processo_do_root"
-    unidades = set(_sec(s.cfg, "protegidos").get("unidades", ()) or ()) | UNIDADES_PROTEGIDAS
-    unidade = dados.get("unidade")
-    if unidade and unidade in unidades:
-        return "processo_protegido"
-    if not _processo_de_conteiner(dados) and _exe_protegido(dados.get("exe"), s.cfg):
+    if _processo_protegido(dados, s):
         return "processo_protegido"
     return None
 

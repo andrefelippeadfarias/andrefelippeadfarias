@@ -28,14 +28,14 @@ Cada linha é um jeito de dar errado e a trava que impede.
 |---|---|
 | Bloquear o seu IP | Os IPs de administradores nunca são bloqueados. IP de onde você entrou com chave é aprendido por 30 dias. O primeiro bloqueio dura só 1 h. `/desbloquear` e `/soltar_tudo` |
 | Fechar a porta do SSH | A porta do SSH é liberada antes de qualquer bloqueio; só fecha porta que não estava na linha de base |
-| Matar o SSH ou a sua sessão | SSH e serviços protegidos nunca são mortos; programa do root nunca é morto; sessão de administrador nunca é encerrada |
+| Matar o SSH ou a sua sessão | Programa do root nunca é morto. A sua sessão SSH é protegida porque o pai dela é o SSH do root. Serviços protegidos nunca são mortos. Sessão de administrador nunca é encerrada |
 | Isolar o servidor sem volta | Só por comando seu; dura no máximo 60 min e nunca mais que o pedido, mesmo com o relógio do servidor errado. Continuam alcançáveis os administradores, o DNS e o Telegram (para os alertas e o `/soltar_tudo` funcionarem). Honestidade: um invasor que já está dentro pode usar esses dois caminhos (DNS e Telegram) durante o isolamento |
 | Erro no firewall derrubar tudo | A tabela do guardião só bloqueia o que está na lista dele; lista vazia não bloqueia nada |
 | Bloquear peças essenciais | Nunca bloqueia: o próprio servidor, o gateway (a saída para a internet), o DNS, as redes internas, o Telegram |
 | Site atrás de CDN | Erros nos sites só geram alerta por padrão, porque o IP visto seria o da CDN |
 | Uma rajada de bloqueios errados | Limite de ações por hora. Passou disso, aquele tipo de ação para até a conta da última hora baixar e você recebe um aviso urgente; as outras proteções continuam. Se o limite desligasse tudo, um ataque vindo de muitos endereços desligaria o guardião |
 | Invasor provocar falhas para abrir o disjuntor | Falha causada pelo alvo (arquivo que sumiu, arquivo com dois nomes, processo que terminou sozinho) não conta. O alerta diz "falhou" e o diário guarda o motivo começando por "alvo:". O disjuntor só abre com dois erros seguidos do próprio guardião ou se o diário não grava |
-| Programa malicioso com nome de programa protegido | sshd, systemd, ollama, docker e cron só são protegidos se estiverem numa pasta do sistema. Uma cópia com o mesmo nome em `/tmp`, na pasta do site ou num contêiner não ganha proteção |
+| Processo que se faz passar por protegido | Ver "Processo que se faz passar por protegido", logo abaixo da tabela |
 | Lista de reputação envenenada | Lista que toca rede privada, Telegram, Cloudflare ou as faixas de `web.cdn_redes` é recusada inteira; a anterior continua valendo. Linha larga demais é ignorada |
 | Comando falso pelo Telegram | Mensagem encaminhada ou enviada por outro robô nunca vira comando; você tem de digitar o comando |
 | Texto disfarçado para enganar a IA | Antes de procurar o golpe, o guardião desfaz letras parecidas de outros alfabetos, números no lugar de letras, letras separadas por espaço e aspas tipográficas |
@@ -57,6 +57,34 @@ Cada linha é um jeito de dar errado e a trava que impede.
 | Atalho de arquivo na pasta de upload apontando para arquivo do sistema | O guardião não segue atalhos; só move arquivo comum de dentro da pasta |
 | Senha digitada num comando ir parar no Telegram | Senhas são mascaradas antes de sair do servidor |
 | Trocar de programa entre ver e encerrar | O guardião confere que é o mesmo programa (pela hora de início) antes de agir |
+
+### Processo que se faz passar por protegido
+
+**O ataque.** O invasor quer que o vírus dele fique intocável. Ele tenta:
+
+- pôr o minerador no cron da conta do site (o cron roda tudo dentro do serviço `cron.service`);
+- copiar o vírus com o nome de um programa do sistema, como `sshd` ou `ollama`;
+- forjar o caminho do programa, para parecer que é `/usr/sbin/sshd`;
+- rodar dentro de um contêiner que tem o próprio systemd e dar ao serviço o nome que quiser.
+
+**A trava.** O guardião só acredita no que o invasor não consegue forjar. Ele nunca congela nem encerra:
+
+1. programa do root;
+2. programa que o systemd do servidor pôs num serviço da lista `protegidos.unidades`. O lugar é lido desde o começo, então um serviço de mesmo nome criado por um usuário ou dentro de um contêiner não conta;
+3. programa da lista `protegidos.executaveis`, mas só quando o guardião confere que o arquivo em execução é o mesmo daquele caminho;
+4. programa do systemd (como o `systemd-resolved`) só dentro do serviço com o nome dele;
+5. a sua sessão SSH, só quando o programa pai é o SSH do root;
+6. o Ollama, só dentro do serviço `ollama.service`.
+
+Qualquer outro caso pode ser congelado. Nome do programa ou do serviço, sozinho, não protege nada.
+
+**Limites que ficam.**
+
+1. Quem invade o próprio serviço protegido herda a proteção dele. Por exemplo: o Ollama, ou um serviço que você listou.
+2. Um programa de `protegidos.executaveis` pode servir de carona: outra conta que consiga executá-lo pode carregar código junto (LD_PRELOAD). Por isso o arquivo deve ser executável só pela conta do serviço.
+3. Depois de atualizar o OpenSSH, as sessões antigas ficam sem proteção até você reconectar.
+4. O caminho do programa pode ser forjado (com namespace de usuário). Então "programa em pasta temporária" é um sinal, não uma prova.
+5. Programa do root nunca é encerrado, mesmo o root de dentro de um contêiner.
 
 ## 3. Por que a IA não pode ser usada como arma
 
@@ -80,6 +108,8 @@ Um invasor pode escrever o que quiser em logs e nomes de arquivo, e a IA lê ess
 - **Ferramentas conferidas só pela documentação.** As saídas de várias ferramentas (Lynis, CrowdSec, wp-cli e outras) foram conferidas pela documentação, não num servidor real. `sudo guardiao diagnostico` mostra o que ele não conseguiu ler no seu servidor.
 - **A IA pequena erra.** Por isso ela é só segunda opinião, e `avaliar-modelo` só libera as perguntas em que ela acerta o bastante.
 - **O Ollama tem histórico de falhas graves quando exposto à internet.** O guardião confere a versão e fecha a porta, mas não o atualiza.
+- **Alerta de "ordem escondida para a IA" pode disparar à toa.** Um nome de arquivo ou de opção como `ignore_previous=1` ou `disregard_all_previous_warnings` parece uma ordem para a IA. O efeito é só um alerta a mais e a pergunta à IA cancelada (vale a regra fixa). Nenhuma ação é tomada por causa disso.
+- **Máscara de senha não é perfeita.** Senha dentro de um endereço (`mysql://usuario:senha@servidor`) é escondida antes de sair do servidor, inclusive quando o texto é cortado no meio dela. Se a senha tiver espaço, barra ou quebra de linha (o que o padrão de endereços não permite), só o primeiro pedaço é escondido. Em troca, um endereço como `docker://imagem:etiqueta` no fim de um texto pode aparecer com a etiqueta escondida.
 - **Não substitui** backup fora do servidor, atualizações, chave SSH forte, firewall do provedor e CDN.
 - **Listas fixas envelhecem** e o programa é novo: terá defeitos e pede manutenção.
 - **Cada ferramenta extra é mais uma peça** que pode ter defeito ou vir adulterada. O instalador fixa as versões e confere as somas, e o guardião funciona sem elas.

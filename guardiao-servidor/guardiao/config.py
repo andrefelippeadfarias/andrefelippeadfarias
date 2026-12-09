@@ -37,7 +37,7 @@ ADAPTADORES = {"auditd": True, "lynis": True, "crowdsec": True, "fail2ban": True
 PADROES = {
     "caminho": r"^/[A-Za-z0-9._@%+=:,~/ -]{0,1023}$",
     "nome": r"^[A-Za-z0-9_][A-Za-z0-9_.@-]{0,63}$",
-    "unidade": r"^[A-Za-z0-9_.@:-]{1,240}\.(service|socket|timer)$",
+    "unidade": r"^[A-Za-z0-9_.@:-]{1,240}\.service$",
     "modelo": r"^[A-Za-z0-9][A-Za-z0-9._/:-]{0,119}$",
     "digest": r"^([0-9a-f]{64})?$",
     "repositorio": r"^[A-Za-z0-9._@%+=:,~/-]{0,500}$",
@@ -56,7 +56,7 @@ _FORMATO = {
     "caminho_ou_vazio": "esperado caminho absoluto ou vazio",
     "programa": "esperado caminho absoluto de programa, só com letras, números e . _ / + -",
     "nome": "esperado nome de conta ou de contêiner (letras, números e . _ @ -)",
-    "unidade": "esperado nome de unidade terminado em .service, .socket ou .timer",
+    "unidade": "esperado nome de serviço do systemd terminado em .service",
     "modelo": "esperado nome de modelo do Ollama, ex.: qwen3:4b",
     "digest": "esperado vazio ou 64 dígitos hexadecimais minúsculos",
     "repositorio": "esperado repositório sem espaços",
@@ -207,8 +207,10 @@ ESPEC = {
         "extras": _lista(_texto("rede", None, "IP ou prefixo"), 32, "Outros destinos que continuam alcançáveis no isolamento."),
     },
     "protegidos": {
-        "unidades": _lista(_texto("unidade", None, "unidade"), 64, "Unidades cujos processos nunca são congelados nem encerrados."),
-        "executaveis": _lista(_texto("caminho", None, "executável"), 64, "Executáveis que nunca são congelados nem encerrados."),
+        "unidades": _lista(_texto("unidade", None, "unidade"), 64,
+                           "Serviços do sistema cujos processos nunca são congelados nem encerrados; tudo que o serviço lançar fica protegido."),
+        "executaveis": _lista(_texto("caminho", None, "executável"), 64,
+                              "Executáveis que nunca são congelados nem encerrados; só vale quando o arquivo em execução é o mesmo desse caminho."),
     },
     "quarentena": {
         "tamanho_max_mb": _int(50, 1, 50, "Maior arquivo que vai para a quarentena."),

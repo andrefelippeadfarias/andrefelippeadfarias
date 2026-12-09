@@ -35,9 +35,11 @@ class _BasePolitica(Base):
                       redes=["5.6.7.0/24"]),
             self.fato("rota_padrao", chave_="ipv4", familia="ipv4", gateway="5.6.7.1", interface="eth0"),
             self.fato("dns", chave_="dns", servidores=["8.8.8.8"], origem="resolv_conf"),
-            self.proc(4242, 99, uid=1000), self.proc(1, 5, uid=1000), self.proc(777, 7, uid=0),
-            self.proc(500, 1, uid=1000, exe="/usr/sbin/sshd"), self.proc(501, 1, uid=1000, exe="/usr/sbin/nginx"),
-            self.proc(502, 1, uid=1000, unidade="nginx.service"), self.proc(503, 1, uid=1000, exe="/opt/guardiao/bin/python3"),
+            self.proc(4242, 99, uid=1000), self.proc(1, 5, uid=1000), self.proc(777, 7, uid=0, exe="/usr/sbin/sshd"),
+            # 500: sessão SSH cujo pai é o sshd do root (777); 503: Ollama na unidade dele
+            self.proc(500, 9, uid=1000, exe="/usr/sbin/sshd", ppid=777), self.proc(501, 1, uid=1000, exe="/usr/sbin/nginx"),
+            self.proc(502, 1, uid=1000, unidade="nginx.service", cgroup="/system.slice/nginx.service"),
+            self.proc(503, 1, uid=998, exe="/usr/local/bin/ollama", cgroup="/system.slice/ollama.service"),
             self.proc(600, 1, uid=1000, euid=0),
             self.fato("sessao", chave_="10", id="10", usuario="deploy", ip_origem="203.0.113.50"),
             self.fato("sessao", chave_="11", id="11", usuario="deploy", ip_origem="198.51.100.9"),
@@ -48,8 +50,11 @@ class _BasePolitica(Base):
                                             memoria_vigia={"ips_admin": {"77.88.99.10": self.quando}},
                                             evidencias=[(4242, 99, BOOT_ID)], pid_proprio=4000)
 
-    def proc(self, pid, inicio, uid=1000, euid=None, exe="/tmp/x", unidade=None, **outros):
+    def proc(self, pid, inicio, uid=1000, euid=None, exe="/tmp/x", unidade=None,
+             cgroup="/user.slice/user-1000.slice/session-3.scope", ppid=1, exe_confere=True, **outros):
+        """Por padrão um processo comum: sessão de usuário, filho do pid 1, executável conferido."""
         outros.setdefault("em_conteiner", False)  # o padrão do catálogo de teste para bool é True
+        outros.update(cgroup=cgroup, ppid=ppid, exe_confere=exe_confere)
         return self.fato("processo", chave_=f"{pid}-{inicio}", pid=pid, inicio=inicio, uid=uid,
                          euid=uid if euid is None else euid, exe=exe, unidade=unidade, **outros)
 
@@ -255,7 +260,7 @@ class TestPolitica(_BasePolitica):
 
     def test_regras_de_processo(self):
         casos = [("pid_reservado", 1, 5), ("processo_do_root", 777, 7), ("processo_do_root", 600, 1),
-                 ("processo_protegido", 500, 1), ("processo_protegido", 501, 1),
+                 ("processo_protegido", 500, 9), ("processo_protegido", 501, 1),
                  ("processo_protegido", 502, 1), ("processo_protegido", 503, 1)]
         for regra, pid, inicio in casos:
             for tipo in ("congelar_processo", "encerrar_processo"):
@@ -355,7 +360,7 @@ class TestPolitica(_BasePolitica):
             lambda: "::ffff:" + ip_em(redes_admin[0]),
             lambda: ip_em(ipaddress.ip_network("169.254.0.0/16")),
         ]
-        procs = [(1, 5), (777, 7), (600, 1), (500, 1), (501, 1), (502, 1), (503, 1)]
+        procs = [(1, 5), (777, 7), (600, 1), (500, 9), (501, 1), (502, 1), (503, 1)]
         for _ in range(10000):
             escolha = rnd.randrange(4)
             origem = rnd.choice(["regra", "regra+cerebro", "dono"])
@@ -390,76 +395,159 @@ class TestPolitica(_BasePolitica):
             self.assertTrue(p.permitida, (acao.tipo, acao.alvo, p.regra))
 
 
-class TestExecutavelProtegidoPorCaminho(_BasePolitica):
-    """Proteção por nome só vale em pasta de sistema e fora de contêiner (auditoria F1)."""
+class TestProtecaoSoComProva(_BasePolitica):
+    """Só protege processo de uid comum com prova que o invasor não forja: lugar no cgroup, exe conferido, pai."""
 
-    def regra_de(self, tipo, **proc):
-        foto = self.fotografia(self.proc(7000, 3, **proc))
-        sit = politica.Situacao(**{**self.sit.__dict__, "foto": foto})
-        return self.av(self.proc_acao(tipo, 7000, 3), sit=sit).regra
+    TIPOS = ("congelar_processo", "encerrar_processo")
+    ALVO = 7000
 
-    def test_copia_fora_de_pasta_de_sistema_nao_e_protegida(self):
-        for exe in ("/tmp/sshd", "/dev/shm/systemd", "/var/www/site/uploads/ollama", "/home/x/cron",
-                    "/tmp/usr/sbin/sshd", "/var/tmp/dockerd"):
-            for tipo in ("congelar_processo", "encerrar_processo"):
-                with self.subTest(exe=exe, tipo=tipo):
-                    self.assertNotEqual(self.regra_de(tipo, uid=33, exe=exe), "processo_protegido")
+    def regra_de(self, tipo, *outros, cfg=None, **proc):
+        """Regra para o processo 7000 numa fotografia com ele e os processos dados."""
+        foto = self.fotografia(self.proc(self.ALVO, 3, **proc), *outros)
+        sit = politica.Situacao(**{**self.sit.__dict__, "foto": foto, **({"cfg": cfg} if cfg else {})})
+        return self.av(self.proc_acao(tipo, self.ALVO, 3), sit=sit).regra
 
-    def test_programa_em_pasta_de_sistema_e_protegido(self):
-        for exe in ("/usr/sbin/sshd", "/usr/local/bin/ollama", "/usr/bin/dockerd",
-                    "/usr/bin/containerd-shim-runc-v2", "/usr/sbin/cron", "/usr/sbin/nginx", "/opt/guardiao/bin/python3"):
-            with self.subTest(exe=exe):
-                self.assertEqual(self.regra_de("congelar_processo", uid=998, exe=exe), "processo_protegido")
+    def protegido(self, *outros, **proc):
+        for tipo in self.TIPOS:
+            with self.subTest(tipo=tipo, proc=proc):
+                self.assertEqual(self.regra_de(tipo, *outros, **proc), "processo_protegido")
 
-    def test_formas_estranhas_do_caminho(self):
-        # binário trocado por atualização de pacote continua protegido
-        self.assertTrue(politica._exe_protegido("/usr/sbin/sshd (deleted)", self.cfg))
-        for exe in ("sshd", "usr/sbin/sshd", "/usr/sbin/../../tmp/sshd", "/tmp/sshd (deleted)"):
-            with self.subTest(exe=exe):
-                self.assertFalse(politica._exe_protegido(exe, self.cfg))
+    def livre(self, *outros, **proc):
+        for tipo in self.TIPOS:
+            with self.subTest(tipo=tipo, proc=proc):
+                self.assertNotEqual(self.regra_de(tipo, *outros, **proc), "processo_protegido")
+                self.assertNotEqual(self.regra_de(tipo, *outros, **proc), "processo_do_root")
 
-    def test_exe_que_nao_e_texto(self):
-        self.assertFalse(politica._exe_protegido(["/usr/sbin/sshd"], self.cfg))
-        self.assertFalse(politica._exe_protegido(None, self.cfg))
+    def do_root(self, *outros, **proc):
+        for tipo in self.TIPOS:
+            with self.subTest(tipo=tipo, proc=proc, root=True):
+                self.assertEqual(self.regra_de(tipo, *outros, **{**proc, "uid": 0, "euid": 0}), "processo_do_root")
 
-    def test_conteiner_nao_herda_protecao_por_caminho(self):
-        for unidade in ("docker-0123abcd.scope", "libpod-ff00.scope", "crio-1a.scope", "cri-containerd-9.scope"):
-            with self.subTest(unidade=unidade):
-                self.assertNotEqual(self.regra_de("congelar_processo", uid=1000, exe="/usr/sbin/cron",
-                                                  unidade=unidade), "processo_protegido")
-        self.assertEqual(self.regra_de("congelar_processo", uid=1000, exe="/usr/sbin/cron",
-                                       unidade="cron.service"), "processo_protegido")
-        self.assertFalse(politica._em_conteiner("docker-xyz.scope"))
-        self.assertFalse(politica._em_conteiner(None))
+    def pai(self, uid=0, exe="/usr/sbin/sshd", pid=900, inicio=2, **outros):
+        """sshd do root, mais velho que o alvo (que nasce em 3)."""
+        return self.proc(pid, inicio, uid=uid, exe=exe, cgroup="/system.slice/ssh.service", **outros)
 
-    def test_conteiner_pelo_campo_do_coletor(self):
-        """F1-B: o campo em_conteiner do coletor vale mesmo sem unidade reconhecida."""
-        self.assertNotEqual(self.regra_de("congelar_processo", uid=1000, exe="/usr/sbin/cron", em_conteiner=True),
-                            "processo_protegido")
-        self.assertNotEqual(self.regra_de("congelar_processo", uid=1000, exe="/usr/sbin/cron",
-                                          unidade="libpod-conmon-0123abcd.scope"), "processo_protegido")
-        self.assertTrue(politica._em_conteiner("crio-conmon-0123abcd.scope"))
-        self.assertEqual(self.regra_de("congelar_processo", uid=1000, exe="/usr/sbin/cron", em_conteiner=False),
-                         "processo_protegido")
-        self.assertEqual(self.regra_de("congelar_processo", uid=0, exe="/usr/sbin/cron", em_conteiner=True),
-                         "processo_do_root")
+    # T1
+    def test_cron_do_www_data_nao_e_protegido(self):
+        for exe in ("/tmp/xmrig", "/usr/bin/bash"):
+            caso = dict(uid=33, cgroup="/system.slice/cron.service", unidade="cron.service", exe=exe)
+            self.livre(**caso)
+            self.do_root(**caso)
 
-    def test_campo_do_coletor_nao_vale_com_unidade_do_host(self):
-        """REV5-02: com unidade que não é de contêiner, em_conteiner do coletor não tira a proteção."""
-        for unidade in ("lxcfs.service", "docker-registry-mirror.service", "machine-qemu.scope", "docker.service"):
-            with self.subTest(unidade=unidade):
-                self.assertEqual(self.regra_de("congelar_processo", uid=1000, exe="/usr/sbin/cron",
-                                               em_conteiner=True, unidade=unidade), "processo_protegido")
-        for unidade in (None, "docker-0123abcd.scope"):
-            with self.subTest(unidade=unidade):
-                self.assertNotEqual(self.regra_de("congelar_processo", uid=1000, exe="/usr/sbin/cron",
-                                                  em_conteiner=True, unidade=unidade), "processo_protegido")
-        self.assertEqual(self.regra_de("congelar_processo", uid=0, exe="/usr/sbin/cron", em_conteiner=True,
-                                       unidade="docker-0123abcd.scope"), "processo_do_root")
+    # T2
+    def test_unidade_do_dono_so_pelo_caminho_do_cgroup(self):
+        cfg = copy.deepcopy(self.cfg)
+        cfg["protegidos"]["unidades"] = ["minha-api.service"]
+        a64 = "a" * 64
+        sim = ("/system.slice/minha-api.service", "/system.slice/system-apps.slice/minha-api.service",
+               "/apps.slice/minha-api.service", "/system.slice/minha-api.service/trabalhador")
+        nao = ("/user.slice/user-1000.slice/user@1000.service/app.slice/minha-api.service",
+               "/lxc.payload.c1/system.slice/minha-api.service",
+               "/machine.slice/systemd-nspawn@c1.service/payload/system.slice/minha-api.service",
+               "/system.slice/docker-" + a64 + ".scope/system.slice/minha-api.service",
+               "/docker/" + a64 + "/system.slice/minha-api.service",
+               "/kubepods.slice/kubepods-pod1.slice/cri-containerd-" + a64 + ".scope/system.slice/minha-api.service",
+               "/system.slice/outra.service/minha-api.service", None)  # "" o catálogo recusa: vai no teste abaixo
+        for cgroup in sim + nao:
+            for tipo in self.TIPOS:
+                with self.subTest(cgroup=cgroup, tipo=tipo):
+                    regra = self.regra_de(tipo, cfg=cfg, uid=1001, exe="/srv/api/bin/api", cgroup=cgroup,
+                                          unidade="minha-api.service")
+                    if cgroup in sim:
+                        self.assertEqual(regra, "processo_protegido")
+                    else:
+                        self.assertNotEqual(regra, "processo_protegido")
+                    root = self.regra_de(tipo, cfg=cfg, uid=0, exe="/srv/api/bin/api", cgroup=cgroup)
+                    self.assertEqual(root, "processo_do_root")
 
-    def test_root_e_unidade_continuam(self):
-        self.assertEqual(self.regra_de("congelar_processo", uid=0, exe="/tmp/sshd"), "processo_do_root")
-        self.assertEqual(self.regra_de("congelar_processo", uid=1000, exe="/tmp/x", unidade="ssh.service"),
-                         "processo_protegido")
-        self.assertEqual(self.regra_de("congelar_processo", uid=1000, exe="/tmp/x", unidade="docker-ab.scope"),
-                         "permitida")
+    def test_unidade_de_sistema(self):
+        self.assertEqual(politica._unidade_de_sistema("/system.slice/a.service/b.service"), "a.service")
+        for cgroup in (None, "", 5, "system.slice/a.service", "/a.scope/b.service", "/a.slice"):
+            with self.subTest(cgroup=cgroup):
+                self.assertIsNone(politica._unidade_de_sistema(cgroup))
+
+    # T3
+    def test_caminho_forjado_nao_protege(self):
+        caso = dict(uid=1000, exe="/usr/sbin/sshd", exe_confere=False, ppid=900)
+        self.livre(self.pai(), **caso)
+        self.do_root(self.pai(), **caso)
+        self.livre(uid=1000, exe="/usr/sbin/nginx", exe_confere=False)
+        self.protegido(uid=1000, exe="/usr/sbin/nginx")
+
+    def test_exe_provado(self):
+        self.assertTrue(politica._exe_provado({"exe": "/usr/sbin/sshd", "exe_confere": True}))
+        for dados in ({"exe": "/usr/sbin/sshd", "exe_confere": False}, {"exe": "/usr/sbin/sshd"},
+                      {"exe": "/usr/sbin/sshd", "exe_confere": 1}, {"exe": "sshd", "exe_confere": True},
+                      {"exe": "/usr/sbin/../../tmp/sshd", "exe_confere": True}, {"exe": None, "exe_confere": True},
+                      {"exe": ["/usr/sbin/sshd"], "exe_confere": True}):
+            with self.subTest(dados=dados):
+                self.assertFalse(politica._exe_provado(dados))
+
+    # T4
+    def test_familia_do_ssh_pelo_pai(self):
+        for exe in ("/usr/sbin/sshd", "/usr/lib/openssh/sshd-session", "/usr/lib/openssh/sshd-auth"):
+            filho = dict(uid=1000, exe=exe, ppid=900)
+            self.protegido(self.pai(), **filho)
+            self.do_root(self.pai(), **filho)
+            self.livre(self.pai(uid=1000), **filho)
+            self.livre(self.pai(exe="/tmp/sshd"), **filho)
+            self.livre(self.pai(exe_confere=False), **filho)
+            self.livre(**filho)  # pai fora da fotografia
+            self.livre(self.pai(pid=901), uid=1000, exe=exe, ppid=1)  # pai é o pid 1 de teste (fora da foto)
+        self.livre(self.proc(1, 5, uid=0, exe="/usr/lib/systemd/systemd", cgroup="/init.scope"),
+                   uid=1000, exe="/usr/sbin/sshd", ppid=1)
+        self.livre(self.pai(), uid=1000, exe="/tmp/sshd", ppid=900)
+
+    def test_pai_duvidoso_nao_prova_nada(self):
+        """REV7-02: dois fatos com o pid do pai, ou pai mais novo que o filho (pid reaproveitado), não protegem."""
+        filho = dict(uid=1000, exe="/usr/sbin/sshd", ppid=900)
+        intruso = self.proc(900, 1, uid=1000, exe="/tmp/a")  # mesmo pid, outra hora de início
+        self.protegido(self.pai(), **filho)
+        self.livre(self.pai(), intruso, **filho)
+        self.livre(intruso, self.pai(), **filho)
+        self.livre(self.pai(inicio=4), **filho)  # o alvo nasceu em 3
+        self.protegido(self.pai(inicio=3), **filho)
+
+    # T5
+    def test_ollama_so_na_unidade_dele(self):
+        caso = dict(uid=998, exe="/usr/local/bin/ollama")
+        self.protegido(cgroup="/system.slice/ollama.service", **caso)
+        for cgroup in ("/system.slice/cron.service", "/user.slice/user-1000.slice/session-3.scope",
+                       "/system.slice/php8.3-fpm.service"):
+            self.livre(cgroup=cgroup, **caso)
+            self.do_root(cgroup=cgroup, **caso)
+        self.livre(cgroup="/system.slice/ollama.service", exe="/usr/local/bin/ollama", uid=998, exe_confere=False)
+
+    # T6
+    def test_programa_do_systemd_so_na_unidade_dele(self):
+        caso = dict(uid=101, exe="/usr/lib/systemd/systemd-resolved")
+        self.protegido(cgroup="/system.slice/systemd-resolved.service", **caso)
+        self.livre(cgroup="/system.slice/php8.3-fpm.service", **caso)
+        self.do_root(cgroup="/system.slice/php8.3-fpm.service", **caso)
+
+    # T7
+    def test_conteiner_com_systemd_proprio(self):
+        caso = dict(uid=100000, unidade="evil.service", cgroup="/lxc.payload.c1/system.slice/evil.service",
+                    exe="/usr/sbin/sshd", exe_confere=False)
+        self.livre(**caso)
+        self.do_root(**caso)
+
+    # T8
+    def test_processo_comum_em_sessao(self):
+        self.livre(exe="/tmp/x")
+        self.do_root(exe="/tmp/x")
+
+    # T9: antes bastava o nome do programa ou da unidade
+    def test_nome_sozinho_nao_protege_mais(self):
+        for exe in ("/usr/bin/dockerd", "/usr/sbin/cron", "/usr/bin/containerd-shim-runc-v2",
+                    "/opt/guardiao/bin/python3", "/usr/sbin/sshd", "/usr/local/bin/ollama"):
+            self.livre(uid=998, exe=exe)
+            self.do_root(uid=998, exe=exe)
+        for unidade in ("ssh.service", "cron.service", "docker.service", "guardiao.service", "init.scope"):
+            self.livre(uid=1000, exe="/tmp/x", unidade=unidade)
+            self.livre(uid=1000, exe="/tmp/x", unidade=unidade,
+                       cgroup="/user.slice/user-1000.slice/user@1000.service/app.slice/" + unidade)
+
+    def test_executavel_do_dono_continua(self):
+        self.protegido(uid=998, exe="/usr/sbin/nginx")
+        self.livre(uid=998, exe="/tmp/usr/sbin/nginx")

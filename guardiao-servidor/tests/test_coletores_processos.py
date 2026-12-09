@@ -188,3 +188,15 @@ class TestColetor(Base):
         self.simples(40)
         c = self.coletar(tipos=("outro",))
         self.assertEqual((c.fatos, c.coletados), ([], ()))
+
+    def test_exe_confere(self):
+        self.sim.arquivo("/usr/bin/x", b"ELF", 0o755)
+        self.simples(50)                       # exe /usr/bin/x existe
+        self.simples(51, exe="/usr/bin/nao-existe")
+        self.simples(52, exe="/usr/bin/x (deleted)")
+        self.simples(53, exe="/memfd:mau (deleted)")
+        self.simples(54, exe=None)
+        d = self.por(self.coletar())
+        self.assertTrue(d["50-500"]["exe_confere"])
+        for chave in ("51-500", "52-500", "53-500", "54-500"):
+            self.assertIs(d[chave]["exe_confere"], False, chave)

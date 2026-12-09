@@ -140,12 +140,9 @@
   },
   "protegidos": {
     "unidades": [
-      "nginx.service",
       "mariadb.service"
     ],
-    "executaveis": [
-      "/usr/sbin/nginx"
-    ]
+    "executaveis": []
   },
   "quarentena": {
     "tamanho_max_mb": 50,

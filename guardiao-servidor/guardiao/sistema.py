@@ -1184,6 +1184,27 @@ class Leitor:
         with _resolver(self._raiz, caminho, False) as (pai, nome):
             return os.readlink(nome, dir_fd=pai)
 
+    def mesmo_arquivo(self, link: str, caminho: str) -> bool:
+        """O arquivo regular a que `link` leva é o mesmo (dispositivo, inode) que está em `caminho`.
+
+        O texto de /proc/<pid>/exe é forjável (namespace de montagem com outra pasta por cima);
+        o arquivo que o kernel entrega ao seguir o link, não. `caminho` não segue link.
+        Levanta OSError se não der para olhar um dos dois.
+        """
+        if self._raiz == "/":
+            with _resolver(self._raiz, link, False) as (pai, nome):
+                st = os.stat(nome, dir_fd=pai)  # quem segue é o kernel: chega no arquivo de verdade
+            if not stat.S_ISREG(st.st_mode):
+                return False
+            dispositivo, inode = st.st_dev, st.st_ino
+        else:  # raiz de teste: não há /proc de verdade, o link é resolvido dentro da raiz
+            alvo = self.estado(link, seguir_link=True)
+            if alvo.tipo != "arquivo":
+                return False
+            dispositivo, inode = alvo.dispositivo, alvo.inode
+        local = self.estado(caminho)
+        return local.tipo == "arquivo" and (local.dispositivo, local.inode) == (dispositivo, inode)
+
     def existe(self, caminho: str) -> bool:
         try:
             self.estado(caminho)

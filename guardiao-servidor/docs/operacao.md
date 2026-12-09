@@ -270,6 +270,15 @@ Se alguém trocar o modelo sem você, o guardião percebe pela impressão digita
 3. Se o guardião não subir: `sudo journalctl -u guardiao -n 50` mostra o motivo.
 4. O `configurar-telegram` guarda o config de antes em `config.json.anterior`, na mesma pasta. Para voltar: `sudo cp /etc/guardiao/config.json.anterior /etc/guardiao/config.json` e reinicie.
 
+### Proteger um programa meu
+
+Para o guardião nunca congelar nem encerrar um programa seu:
+
+1. Prefira `protegidos.unidades`, com o nome do serviço do systemd (por exemplo `"minha-api.service"`).
+2. Tudo que o serviço lançar fica protegido. Por isso NUNCA liste o servidor web (nginx, apache) nem o PHP. Um site invadido ficaria intocável.
+3. Use `protegidos.executaveis` só para um programa que apenas a conta do serviço consegue executar.
+4. Siga os passos de "Mudei o config, e agora?" acima.
+
 ### Meu site fica atrás de uma CDN
 
 CDN é um serviço que fica na frente do site (por exemplo, a Cloudflare). A Cloudflare já vem protegida de fábrica: uma lista de reputação que a toque é recusada inteira. Para outra CDN, abra o `/etc/guardiao/config.json`, ache o bloco `"web"` que já existe e troque só a linha `cdn_redes` dele pelas faixas de IP que a sua CDN publica. O resto do bloco fica como está:

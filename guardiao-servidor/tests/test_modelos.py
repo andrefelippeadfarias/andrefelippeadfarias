@@ -15,7 +15,7 @@ SHA = "a" * 64
 PROCESSO = {
     "pid": 4211, "ppid": 1, "inicio": 1893345, "uid": 33, "euid": 33, "usuario": "www-data", "exe": "/tmp/x",
     "exe_apagado": False, "exe_em_memoria": False, "comm": "x", "cmdline": "/tmp/x -o pool:3333 --senha=abc",
-    "cwd": "/tmp", "unidade": None, "cgroup": None, "em_conteiner": False, "fd0": "socket", "fd1": "socket",
+    "cwd": "/tmp", "unidade": None, "cgroup": None, "em_conteiner": False, "exe_confere": False, "fd0": "socket", "fd1": "socket",
     "fd2": "socket", "thread_de_kernel": False, "estado": "S", "cpu_ticks": 10, "cpu_pct": None, "mem_kb": 1000,
 }
 

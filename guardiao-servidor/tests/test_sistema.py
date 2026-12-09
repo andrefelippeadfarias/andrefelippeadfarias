@@ -587,6 +587,28 @@ class TestLeitorArquivos(BaseSimulada):
         self.assertGreaterEqual(espaco.total, espaco.livre)
         self.assertGreaterEqual(espaco.inodes, espaco.inodes_livres)
 
+    def test_mesmo_arquivo_compara_dispositivo_e_inode(self):
+        self.sim.arquivo("/usr/sbin/sshd", b"ELF-sshd", 0o755)
+        self.sim.arquivo("/usr/sbin/copia", b"ELF-sshd", 0o755)
+        self.sim.link("/proc/7/exe", "/usr/sbin/sshd")
+        self.assertTrue(self.leitor.mesmo_arquivo("/proc/7/exe", "/usr/sbin/sshd"))
+        self.assertFalse(self.leitor.mesmo_arquivo("/proc/7/exe", "/usr/sbin/copia"))  # mesmo conteúdo não basta
+        self.assertFalse(self.leitor.mesmo_arquivo("/proc/7/exe", "/usr/sbin"))  # pasta
+        with self.assertRaises(OSError):
+            self.leitor.mesmo_arquivo("/proc/7/exe", "/usr/sbin/nao-existe")
+        self.sim.link("/proc/8/exe", "/usr/sbin/sumiu")
+        with self.assertRaises(OSError):
+            self.leitor.mesmo_arquivo("/proc/8/exe", "/usr/sbin/sshd")
+
+    def test_mesmo_arquivo_nao_segue_link_no_caminho(self):
+        self.sim.arquivo("/usr/sbin/sshd", b"ELF-sshd", 0o755)
+        self.sim.link("/usr/sbin/atalho", "/usr/sbin/sshd")
+        self.sim.link("/proc/7/exe", "/usr/sbin/sshd")
+        try:
+            self.assertFalse(self.leitor.mesmo_arquivo("/proc/7/exe", "/usr/sbin/atalho"))
+        except OSError:
+            pass
+
 
 # ---------------------------------------------------------------------------
 # Efeitos

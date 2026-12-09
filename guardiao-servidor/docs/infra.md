@@ -59,6 +59,7 @@ resumo(caminho, max_bytes, seguir_link=False) -> str       # SHA-256; arquivo ma
 listar(diretorio, limite, seguir_link=False) -> list       # nomes em ordem; peça um a mais para saber se cortou
 estado(caminho, seguir_link=False) -> Estado
 link(caminho) -> str                                       # alvo do link, como está gravado
+mesmo_arquivo(link, caminho) -> bool                       # o link leva ao mesmo arquivo (dispositivo e inode) que está em `caminho`
 ler_exe(pid, inicio, max_bytes) -> bytes                   # executável do processo por /proc/<pid>/exe (ver abaixo)
 existe(caminho) -> bool                                    # False também quando há link no meio do caminho
 espaco(caminho, seguir_link=False) -> Espaco

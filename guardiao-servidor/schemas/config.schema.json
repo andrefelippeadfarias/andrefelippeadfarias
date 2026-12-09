@@ -404,9 +404,9 @@
      "minItems": 0,
      "maxItems": 64,
      "uniqueItems": true,
-     "items": {"type": "string", "pattern": "^[A-Za-z0-9_.@:-]{1,240}\\.(service|socket|timer)$"},
+     "items": {"type": "string", "pattern": "^[A-Za-z0-9_.@:-]{1,240}\\.service$"},
      "default": [],
-     "description": "Unidades cujos processos nunca são congelados nem encerrados."
+     "description": "Serviços do sistema cujos processos nunca são congelados nem encerrados; tudo que o serviço lançar fica protegido."
     },
     "executaveis": {
      "type": "array",
@@ -415,7 +415,7 @@
      "uniqueItems": true,
      "items": {"type": "string", "pattern": "^/[A-Za-z0-9._@%+=:,~/ -]{0,1023}$", "not": {"pattern": "(^|/)\\.\\.(/|$)"}},
      "default": [],
-     "description": "Executáveis que nunca são congelados nem encerrados."
+     "description": "Executáveis que nunca são congelados nem encerrados; só vale quando o arquivo em execução é o mesmo desse caminho."
     }
    }
   },

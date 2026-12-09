@@ -423,8 +423,9 @@ class TestCaminhosETextos(Base):
         self.assertVale("bancos.redis_portas", [])
 
     def test_unidades_e_repositorio(self):
-        self.assertVale("protegidos.unidades", ["nginx.service", "php8.3-fpm.service", "docker.socket", "getty@tty1.service"])
-        for ruim in ("nginx", "nginx.service; rm", "a b.service", ".service", "x.mount"):
+        self.assertVale("protegidos.unidades", ["minha-api.service", "mariadb.service", "getty@tty1.service"])
+        # só .service: é a unidade que a política reconhece no cgroup; .socket e .timer não protegeriam nada
+        for ruim in ("nginx", "nginx.service; rm", "a b.service", ".service", "x.mount", "docker.socket", "backup.timer"):
             self.assertRecusa("protegidos.unidades", [ruim])
         self.assertVale("backup.repositorio", "sftp:backup@cofre.exemplo.com:/srv/restic")
         self.assertRecusa("backup.repositorio", "com espaco")

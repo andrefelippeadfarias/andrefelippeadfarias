@@ -159,7 +159,19 @@ class TestBorg(_Base):
 class TestBorgRemoto(_Base):
     CONFIG = {"adaptadores": {"backup": True}, "backup": {"ferramenta": "borg", "repositorio": "ssh://u@h/repo"}}
 
-    def test_repositorio_remoto_recusado_pela_leitura(self):
+    def test_repositorio_remoto_e_lido(self):
+        self.sim.programar("borg_arquivos", self.amostra(REAIS + "borg-list-last-1.json").decode())
+        c = self.coletar()
+        self.assertEqual(c.erros, {})
+        d = self.unico(c)
+        self.assertEqual((d["estado"], d["ferramenta"], d["remoto"]), ("ok", "borg", True))
+        self.assertEqual(self.sim.comandos("borg_arquivos")[0].args["repositorio"], "ssh://u@h/repo")
+
+
+class TestBorgRepositorioRecusado(_Base):
+    CONFIG = {"adaptadores": {"backup": True}, "backup": {"ferramenta": "borg", "repositorio": "u@h:../segredo"}}
+
+    def test_repositorio_que_a_leitura_recusa(self):
         c = self.coletar()
         self.assertEqual(c.erros, {"backup": "repositório do borg fora dos caminhos aceitos"})
         self.assertEqual(self.sim.comandos("borg_arquivos"), [])

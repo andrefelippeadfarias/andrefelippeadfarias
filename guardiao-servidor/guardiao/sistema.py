@@ -282,6 +282,29 @@ def _v_caminho(p: Parametro, valor) -> str:
     raise ValueError("fora das pastas permitidas")
 
 
+_REPO_SSH = re.compile(r"ssh://[A-Za-z0-9][A-Za-z0-9._-]*@[A-Za-z0-9][A-Za-z0-9.-]*(?::([0-9]{1,5}))?/[A-Za-z0-9._@:/-]*")
+_REPO_SCP = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*@[A-Za-z0-9][A-Za-z0-9.-]*:[A-Za-z0-9._@:/-]+")
+
+
+def _v_repositorio(p: Parametro, valor) -> str:
+    """Repositório do borg: caminho local (como `caminho`, sob `prefixos`) ou remoto por ssh.
+
+    Remoto: `ssh://usuario@host[:porta]/caminho` ou `usuario@host:caminho`; só letras, dígitos e
+    `. _ - @ : /`, até 300 caracteres, sem começar por '-' e sem '..'.
+    """
+    texto = _texto(valor)
+    if texto.startswith("/"):
+        return _v_caminho(p, texto)
+    if len(texto) > 300 or texto.startswith("-") or ".." in texto or not re.fullmatch(r"[A-Za-z0-9._@:/-]+", texto):
+        raise ValueError("não é repositório limpo")
+    ssh = _REPO_SSH.fullmatch(texto)
+    if ssh is None and _REPO_SCP.fullmatch(texto) is None:
+        raise ValueError("não é repositório remoto na forma ssh://usuario@host/caminho ou usuario@host:caminho")
+    if ssh is not None and ssh.group(1) is not None and not 1 <= int(ssh.group(1)) <= 65535:
+        raise ValueError("porta fora de 1 a 65535")
+    return texto
+
+
 VALIDADORES: Mapping[str, Callable] = MappingProxyType({
     "porta": _v_porta,
     "ip": _v_ip,
@@ -289,6 +312,7 @@ VALIDADORES: Mapping[str, Callable] = MappingProxyType({
     "unidade": _por_molde(_UNIDADE, "nome de unidade do systemd"),
     "usuario": _por_molde(_USUARIO, "nome de usuário"),
     "caminho": _v_caminho,
+    "repositorio": _v_repositorio,
     "cursor": _por_molde(_CURSOR, "cursor do journald"),
     "conteiner": _por_molde(_CONTEINER, "id de contêiner"),
     "inteiro": _v_inteiro,
@@ -399,7 +423,7 @@ _SUSPEITO = Parametro("caminho", prefixos=("/var/www", "/home", "/srv", "/opt", 
 _CERTIFICADO = Parametro("caminho", prefixos=("/etc/letsencrypt", "/etc/ssl", "/etc/nginx", "/etc/apache2", "/etc/pki",
                                               "/etc/haproxy", "/etc/caddy", "/var/lib/caddy",
                                               "/usr/local/share/ca-certificates", "/opt", "/srv", "/home"))
-_REPOSITORIO = Parametro("caminho", prefixos=("/mnt", "/media", "/srv", "/backup", "/backups", "/var/backups",
+_REPOSITORIO = Parametro("repositorio", prefixos=("/mnt", "/media", "/srv", "/backup", "/backups", "/var/backups",
                                               "/var/lib", "/home", "/opt", "/data", "/root"))
 _YR = ("scan", "--output-format", "ndjson", "--threads", "1", "--timeout", "300")
 _WP = {"site": _SITE, "usuario": _USUARIO_P}
@@ -543,6 +567,8 @@ LEITURAS: Mapping[str, Comando] = _indexar(
          "-f=${Package}\\t${Version}\\t${Architecture}\\t${db:Status-Abbrev}\\n", tempo_s=30, max_bytes=4 * MEBI),
     _ler("dpkg_verificar", _bin("dpkg", *_USR), "--verify", prioridade_baixa=True, codigos_ok=(0, 1),
          tempo_s=900, max_bytes=2 * MEBI),
+    _ler("dpkg_dono", _bin("dpkg", *_USR), "-S", "{arquivo}", parametros={"arquivo": Parametro("caminho", prefixos=("/",))},
+         codigos_ok=(0, 1), tempo_s=10),
     _ler("needrestart", _bin("needrestart", "/usr/sbin", "/usr/bin"), "-b", tempo_s=60),
 
     # -----------------------------------------------------------------------
@@ -561,8 +587,8 @@ LEITURAS: Mapping[str, Comando] = _indexar(
     # banco (em geral `postgres`), passada em `usuario`; como root dá código 2.
     # O mysql roda como root pelo socket local. NOAUTH do redis sai com código 0.
     # -----------------------------------------------------------------------
-    _ler("redis_ping", _bin("redis-cli", *_USR, "/usr/local/bin"), "-h", "127.0.0.1", "PING",
-         tempo_s=5),
+    _ler("redis_ping", _bin("redis-cli", *_USR, "/usr/local/bin"), "-h", "127.0.0.1", "-p", "{porta}", "PING",
+         parametros={"porta": _PORTA}, tempo_s=5),
     _ler("psql_hba", _bin("psql", *_USR), "-XAt", "-c",
          "select type,database,user_name,address,netmask,auth_method,error from pg_hba_file_rules",
          parametros={"usuario": _USUARIO_P}, como_usuario=True),
@@ -604,6 +630,7 @@ LEITURAS: Mapping[str, Comando] = _indexar(
     _ler("cscli_alertas", _bin("cscli", *_LOCAL), "alerts", "list", "-o", "json", "--since", "1h",
          tempo_s=30, max_bytes=4 * MEBI),
     _ler("cscli_bloqueadores", _bin("cscli", *_LOCAL), "bouncers", "list", "-o", "json", tempo_s=30),
+    _ler("cscli_permitidos", _bin("cscli", *_LOCAL), "allowlists", "list", "-o", "json", codigos_ok=(0, 1), tempo_s=30),
 
     # -----------------------------------------------------------------------
     # FAIL2BAN
@@ -1066,6 +1093,47 @@ class Leitor:
                 partes.append(bloco)
                 falta -= len(bloco)
             return b"".join(partes)
+
+    def _inicio_de(self, pid: int) -> int:
+        with self._abrir(f"/proc/{pid}/stat", False) as fd:
+            conteudo = os.read(fd, 4096).decode("utf-8", "replace")
+        try:
+            return inicio_do_stat(conteudo)
+        except ValueError:
+            raise IdentidadeDivergente(f"o processo {pid} não tem início legível") from None
+
+    def ler_exe(self, pid: int, inicio: int, max_bytes: int) -> bytes:
+        """Até `max_bytes` do executável de um processo, pelo link do kernel `/proc/<pid>/exe`.
+
+        Funciona com binário apagado e com memfd (o kernel abre o arquivo mesmo sem nome).
+        A hora de início (campo 22 de `/proc/<pid>/stat`) é conferida antes e depois da leitura:
+        se não bater com `inicio`, `IdentidadeDivergente`. Só arquivo regular (conferido com fstat).
+        """
+        if isinstance(pid, bool) or not isinstance(pid, int) or pid < 1:
+            raise CaminhoRecusado(errno.EINVAL, "pid inválido")
+        if self._inicio_de(pid) != inicio:
+            raise IdentidadeDivergente(f"o processo {pid} não é mais o que foi visto")
+        with _resolver(self._raiz, f"/proc/{pid}", False) as (pai, nome):
+            pasta = os.open(nome, _O_PASTA, dir_fd=pai)
+        try:
+            fd = os.open("exe", os.O_RDONLY | os.O_NONBLOCK | os.O_CLOEXEC, dir_fd=pasta)  # o kernel segue o link
+        finally:
+            os.close(pasta)
+        try:
+            if not stat.S_ISREG(os.fstat(fd).st_mode):
+                raise CaminhoRecusado(errno.EINVAL, "não é arquivo regular")
+            partes, falta = [], max(0, int(max_bytes))
+            while falta > 0:
+                bloco = os.read(fd, min(falta, 1024 * 1024))
+                if not bloco:
+                    break
+                partes.append(bloco)
+                falta -= len(bloco)
+        finally:
+            os.close(fd)
+        if self._inicio_de(pid) != inicio:
+            raise IdentidadeDivergente(f"o processo {pid} não é mais o que foi visto")
+        return b"".join(partes)
 
     def ler_texto(self, caminho: str, max_bytes: int, seguir_link: bool = False) -> str:
         return self.ler(caminho, max_bytes, seguir_link).decode("utf-8", "replace")

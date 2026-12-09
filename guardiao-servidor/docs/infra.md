@@ -42,6 +42,15 @@ o que foi visto), todos filhos de `ErroSistema`; e `CaminhoRecusado`, que é um
 
 ### `Leitor(sistema, raiz="/")`
 
+`ler_exe(pid, inicio, max_bytes)` lê o executável de um processo pelo link do kernel
+`<raiz>/proc/<pid>/exe`, que abre até binário apagado (`... (deleted)`) e memfd. `pid` inteiro
+>= 1 (senão `CaminhoRecusado`). Confere o campo 22 de `/proc/<pid>/stat` com `inicio` antes e
+depois da leitura (`IdentidadeDivergente` se não bater ou se o stat for ilegível); só arquivo
+regular (fstat); lê no máximo `max_bytes`, como `ler`. Pid inexistente: `FileNotFoundError`. No
+simulador não há ajuda própria: o teste grava `/proc/<pid>/stat` com `sim.arquivo` e faz
+`/proc/<pid>/exe` ser um link com caminho REAL (no disco) para o arquivo, por exemplo
+`os.symlink(str(sim.arquivo("/.exe/1/x (deleted)", b"...")), sim.caminho("/proc/1/exe"))`.
+
 ```python
 rodar(nome, **args) -> Saida                               # só nomes de LEITURAS
 ler(caminho, max_bytes, seguir_link=False, inicio=0) -> bytes  # até max_bytes de arquivo regular, a partir do byte `inicio`
@@ -50,6 +59,7 @@ resumo(caminho, max_bytes, seguir_link=False) -> str       # SHA-256; arquivo ma
 listar(diretorio, limite, seguir_link=False) -> list       # nomes em ordem; peça um a mais para saber se cortou
 estado(caminho, seguir_link=False) -> Estado
 link(caminho) -> str                                       # alvo do link, como está gravado
+ler_exe(pid, inicio, max_bytes) -> bytes                   # executável do processo por /proc/<pid>/exe (ver abaixo)
 existe(caminho) -> bool                                    # False também quando há link no meio do caminho
 espaco(caminho, seguir_link=False) -> Espaco
 ```
@@ -131,6 +141,7 @@ com `-` nem ter caractere de controle. Tipos (lista fechada, `VALIDADORES`):
 | `unidade` | nome de unidade do systemd com sufixo conhecido (`ssh.service`), começando por letra ou dígito, sem barra invertida |
 | `usuario` | nome de conta; em comando que roda como a conta, ela tem de existir e não ter uid 0 |
 | `caminho` | caminho absoluto, sem `..`, sob um dos `prefixos` |
+| `repositorio` | caminho local como `caminho` (sob `prefixos`), ou remoto `ssh://usuario@host[:porta]/caminho` ou `usuario@host:caminho`: só letras, dígitos e `. _ - @ : /`, até 300 caracteres, sem começar por `-`, sem `..` |
 | `cursor` | cursor do journald (`s=...;i=...`) |
 | `conteiner` | identificador hexadecimal de 12 a 64 caracteres |
 | `enum` | um dos valores de `opcoes` |
@@ -150,7 +161,7 @@ Listas citadas nas tabelas:
 - `PROPRIEDADES_UNIDADE`: `Id`, `Names`, `Description`, `LoadState`, `ActiveState`, `SubState`, `UnitFileState`, `FragmentPath`, `DropInPaths`, `Type`, `ExecStart`, `User`, `Group`, `MainPID`, `Restart`, `NRestarts`, `ActiveEnterTimestamp`, `TriggeredBy`
 - `PROPRIEDADES_SESSAO`: `Id`, `Name`, `User`, `Type`, `Class`, `State`, `Active`, `Remote`, `RemoteHost`, `RemoteUser`, `Service`, `TTY`, `Leader`, `Scope`, `Timestamp`
 
-### `LEITURAS` (64 comandos)
+### `LEITURAS` (66 comandos)
 
 Uso: `leitor.rodar("nft_elemento_ip", conjunto="banidos4", ip="203.0.113.7")`.
 O código 0 é sempre aceito; a coluna de notas diz quando há outros.
@@ -196,12 +207,13 @@ O código 0 é sempre aceito; a coluna de notas diz quando há outros.
 | `apt_atualizaveis` | `apt-get -s -o Debug::NoLocking=true upgrade` | - | 120 s, 2 MiB | - |
 | `dpkg_pacotes` | `dpkg-query -W -f=${Package}\t${Version}\t${Architecture}\t${db:Status-Abbrev}\n` | - | 30 s, 4 MiB | - |
 | `dpkg_verificar` | `dpkg --verify` | - | 900 s, 2 MiB | códigos 0, 1; nice + ionice |
+| `dpkg_dono` | `dpkg -S {arquivo}` | `arquivo` (caminho /) | 10 s, 1 MiB | códigos 0, 1 (1 = nenhum pacote é dono) |
 | `needrestart` | `needrestart -b` | - | 60 s, 1 MiB | - |
 | **DOCKER** | | | | |
 | `docker_ids` | `docker ps -q` | - | 15 s, 1 MiB | - |
 | `docker_inspecionar` | `docker inspect {id}` | `id` (conteiner) | 15 s, 2 MiB | - |
 | **BANCOS** | | | | |
-| `redis_ping` | `redis-cli -h 127.0.0.1 PING` | - | 5 s, 1 MiB | - |
+| `redis_ping` | `redis-cli -h 127.0.0.1 -p {porta} PING` | `porta` (porta) | 5 s, 1 MiB | - |
 | `psql_hba` | `psql -XAt -c select type,database,user_name,address,netmask,auth_method,error from pg_hba_file_rules` | `usuario` (usuario) | 10 s, 1 MiB | roda como `usuario` |
 | `mysql_usuarios` | `mysql -B -N -e select user,host,plugin,authentication_string='' from mysql.user` | - | 10 s, 1 MiB | - |
 | **AUDITD** | | | | |
@@ -219,6 +231,7 @@ O código 0 é sempre aceito; a coluna de notas diz quando há outros.
 | `cscli_decisoes` | `cscli decisions list -o json -l 0` | - | 30 s, 8 MiB | - |
 | `cscli_alertas` | `cscli alerts list -o json --since 1h` | - | 30 s, 4 MiB | - |
 | `cscli_bloqueadores` | `cscli bouncers list -o json` | - | 30 s, 1 MiB | - |
+| `cscli_permitidos` | `cscli allowlists list -o json` | - | 30 s, 1 MiB | códigos 0, 1 (versão sem allowlists) |
 | **FAIL2BAN** | | | | |
 | `fail2ban_estado` | `fail2ban-client status` | - | 10 s, 1 MiB | - |
 | `fail2ban_jaula` | `fail2ban-client status {jaula}` | `jaula` (nome) | 10 s, 1 MiB | - |
@@ -231,7 +244,7 @@ O código 0 é sempre aceito; a coluna de notas diz quando há outros.
 | `yr_lista` | `yr scan --output-format ndjson --threads 1 --timeout 300 --scan-list {regras} {lista}` | `regras` (caminho REGRAS), `lista` (caminho sob /var/lib/guardiao) | 900 s, 4 MiB | nice + ionice |
 | **BACKUP** | | | | |
 | `restic_instantaneos` | `restic --repository-file=/etc/guardiao/segredos/restic-repositorio --password-file=/etc/guardiao/segredos/restic-senha --no-lock --no-cache snapshots --json --latest 1` | - | 120 s, 1 MiB | - |
-| `borg_arquivos` | `borg list --json --last 1 {repositorio}` | `repositorio` (caminho REPOSITORIO) | 120 s, 1 MiB | define BORG_PASSCOMMAND, BORG_BASE_DIR |
+| `borg_arquivos` | `borg list --json --last 1 {repositorio}` | `repositorio` (repositorio REPOSITORIO; local ou ssh) | 120 s, 1 MiB | define BORG_PASSCOMMAND, BORG_BASE_DIR |
 | **OUTROS** | | | | |
 | `openssl_certificado` | `openssl x509 -noout -enddate -subject -issuer -in {arquivo}` | `arquivo` (caminho CERTIFICADO) | 10 s, 1 MiB | - |
 | `find_suid` | `find {raiz} -xdev -type f ( -perm -4000 -o -perm -2000 ) -printf %m\t%U\t%G\t%s\t%p\0` | `raiz` (caminho sob /) | 900 s, 4 MiB | códigos 0, 1; nice + ionice |

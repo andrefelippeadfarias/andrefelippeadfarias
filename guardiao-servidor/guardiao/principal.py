@@ -29,7 +29,9 @@ VERSAO_ESTADO = 1
 MODOS_DO_DONO = ("observar", "proteger")  # os únicos que o dono escolhe; os outros são consequência
 # Pedidos que a linha de comando e o Telegram podem deixar na fila (estado.Pedidos).
 COMANDOS = ("parar", "retomar", "modo", "desfazer", "desbloquear", "soltar_tudo", "isolar", "encerrar",
-            "aprovar_base", "testar_alerta", "ensaio")
+            "aprovar_base", "testar_alerta", "ensaio", "registrar_avaliacao")
+VERSAO_MEMORIA = 1
+EFEITOS_DO_ENSAIO = frozenset({"nft_aplicar", "nft_desfazer"})
 
 
 class ModoRecusado(ErroEstado):
@@ -58,7 +60,9 @@ class Ambiente:
     `relogio()` devolve `datetime` em UTC; `dormir(segundos)`; `aleatorio` é um
     `random.Random`; `sistema` é o `Sistema` (ou o simulado); `transporte` é o da `Rede`;
     `raiz` é a raiz do sistema de arquivos vista pelo `Leitor`; `pasta_dados` é onde
-    ficam estado, diário, pedidos e o arquivo PARAR.
+    ficam estado, diário, pedidos e o arquivo PARAR. `memorias` é o `Armazem` de
+    `memoria.json` (a memória dos produtores, do vigia e do laço; não mora em `estado.json`)
+    e `memoria()` devolve o que está nele agora.
     """
 
     def __init__(self, cfg, *, relogio: Callable, dormir: Callable, aleatorio: random.Random, sistema,
@@ -76,6 +80,7 @@ class Ambiente:
         self.armazem = Armazem(self.pasta_dados, lambda: estado_inicial(cfg))
         self.diario = Diario(self.pasta_dados, modelos.REGISTROS, relogio)
         self.pedidos = Pedidos(self.pasta_dados / "pedidos", relogio, COMANDOS)
+        self.memorias = Armazem(self.pasta_dados, lambda: {"versao": VERSAO_MEMORIA}, nome="memoria.json")
 
     def agora(self):
         return self.relogio()
@@ -83,6 +88,15 @@ class Ambiente:
     def estado(self) -> tuple:
         """(estado, origem) como estão no disco agora."""
         return self.armazem.carregar()
+
+    def memoria(self) -> dict:
+        """A memória como está no disco agora (dict vazio se não houver ou não for dict).
+
+        O `Armazem` exige o campo `versao`; ele faz parte do dict devolvido e quem grava
+        de volta com `memorias.salvar` deve mantê-lo.
+        """
+        dados, _origem = self.memorias.carregar()
+        return dados if isinstance(dados, dict) else {}
 
     @property
     def arquivo_parar(self) -> Path:
@@ -139,6 +153,18 @@ def efeitos_do_modo(amb: Ambiente, validadores: Optional[Mapping[str, Callable]]
                    pastas_upload=amb.cfg["web"]["pastas_upload"])
 
 
+def efeitos_de_ensaio(amb: Ambiente, validadores: Optional[Mapping[str, Callable]] = None) -> Efeitos:
+    """O `Efeitos` do comando `ensaio` do dono, e só dele.
+
+    O ensaio é pré-requisito de `proteger`: precisa bloquear de verdade um IP de documentação
+    por 1 minuto e desfazer, para provar que o firewall obedece. Por isso libera exatamente
+    `nft_aplicar` e `nft_desfazer` mesmo em `observar`. Em `parado` e `contencao` nada é liberado.
+    """
+    modo = modo_efetivo(amb)
+    permitidos = frozenset() if modo in ("parado", "contencao") else EFEITOS_DO_ENSAIO
+    return Efeitos(amb.sistema, permitidos, validadores, pastas_upload=amb.cfg["web"]["pastas_upload"])
+
+
 def _registrar(amb: Ambiente, registro: str, antes, depois, motivo: str) -> None:
     """Grava no diário ANTES de mudar o estado. Se não gravar, `ErroDiario` sobe e nada muda."""
     amb.diario.registrar(registro, antes=antes, depois=depois, motivo=motivo)
@@ -184,5 +210,5 @@ def retomar(amb: Ambiente, motivo: str = "comando do dono") -> dict:
 
 
 __all__ = ["Ambiente", "ambiente_real", "ambiente_de_teste", "estado_inicial", "falta_para_proteger",
-           "modo_efetivo", "efeitos_do_modo", "mudar_modo", "acionar_disjuntor", "retomar", "ModoRecusado",
+           "modo_efetivo", "efeitos_do_modo", "efeitos_de_ensaio", "mudar_modo", "acionar_disjuntor", "retomar", "ModoRecusado",
            "ErroDiario", "COMANDOS", "ARQUIVO_PARAR"]

@@ -47,7 +47,7 @@ def exemplo(parametro: Parametro):
              "usuario": "www-data", "cursor": CURSOR, "conteiner": "0123456789ab", "nome": "sshd"}
     if parametro.tipo in fixos:
         return fixos[parametro.tipo]
-    if parametro.tipo == "caminho":
+    if parametro.tipo in ("caminho", "repositorio"):
         return "/home/x" if parametro.prefixos[0] == "/" else parametro.prefixos[0] + "/x"
     if parametro.tipo == "inteiro":
         return parametro.minimo
@@ -128,7 +128,9 @@ class TestTabelas(unittest.TestCase):
             "dpkg_verificar": ("--verify",),
             "docker_ids": ("ps", "-q"),
             "docker_inspecionar": ("inspect", "0123456789ab"),
-            "redis_ping": ("-h", "127.0.0.1", "PING"),
+            "redis_ping": ("-h", "127.0.0.1", "-p", "443", "PING"),
+            "cscli_permitidos": ("allowlists", "list", "-o", "json"),
+            "dpkg_dono": ("-S", "/home/x"),
             "psql_hba": ("-XAt", "-c",
                          "select type,database,user_name,address,netmask,auth_method,error from pg_hba_file_rules"),
             "mysql_usuarios": ("-B", "-N", "-e", "select user,host,plugin,authentication_string='' from mysql.user"),
@@ -1412,3 +1414,117 @@ class TestArquitetura(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def _stat(pid: int, inicio: int) -> str:
+    return f"{pid} (x) S " + " ".join(["0"] * 18 + [str(inicio)] + ["0"] * 5) + "\n"
+
+
+class TestFase3Leituras(unittest.TestCase):
+    def test_novas_leituras(self):
+        self.assertEqual(LEITURAS["cscli_permitidos"].codigos_ok, (0, 1))
+        self.assertEqual(LEITURAS["cscli_permitidos"].tempo_s, 30)
+        self.assertEqual(LEITURAS["dpkg_dono"].codigos_ok, (0, 1))
+        self.assertEqual(LEITURAS["dpkg_dono"].tempo_s, 10)
+        self.assertEqual(montar_argv(LEITURAS["dpkg_dono"], validar_parametros(
+            LEITURAS["dpkg_dono"], {"arquivo": "/usr/bin/ls"})), ("-S", "/usr/bin/ls"))
+        for ruim in ("usr/bin/ls", "-S", "/usr/../etc", "/a\nb"):
+            with self.assertRaises(ParametroInvalido):
+                validar_parametros(LEITURAS["dpkg_dono"], {"arquivo": ruim})
+
+    def test_redis_ping_com_porta(self):
+        self.assertIs(LEITURAS["redis_ping"].parametros["porta"], LEITURAS["ssh_audit"].parametros["porta"])
+        self.assertEqual(montar_argv(LEITURAS["redis_ping"], validar_parametros(LEITURAS["redis_ping"], {"porta": 6380})),
+                         ("-h", "127.0.0.1", "-p", "6380", "PING"))
+        for ruim in (0, 70000, "-1", "6379 x", None):
+            with self.assertRaises(ParametroInvalido):
+                validar_parametros(LEITURAS["redis_ping"], {"porta": ruim})
+
+    def test_borg_repositorio_aceito(self):
+        for bom in ("/mnt/backup/borg", "/var/backups/x", "ssh://borg@backup.example.com/./repo",
+                    "ssh://borg@backup.example.com:2222/srv/borg", "ssh://u_1@10.0.0.5/repo", "ssh://borg@h/",
+                    "borg@backup.example.com:repo", "borg@backup.example.com:/srv/borg-1", "u@h:a@b:c"):
+            with self.subTest(bom=bom):
+                self.assertEqual(validar_parametros(LEITURAS["borg_arquivos"], {"repositorio": bom}),
+                                 {"repositorio": bom})
+
+    def test_borg_repositorio_recusado(self):
+        for ruim in ("-oProxyCommand=x@h:p", "--rsh=x", "borg@backup:repo dois", "borg@host:'x'", 'borg@host:"x"',
+                     "borg@host:a\\b", "borg@host:../x", "ssh://borg@host/a/../b", "borg@host:a\nb", "borg@host:\x00",
+                     "a" * 290 + "@host:" + "b" * 10, "borg@-oProxyCommand:x", "-borg@host:x", "host:repo",
+                     "ssh://host/repo", "ssh://borg@host:99999/x", "/etc/borg", "relativo/repo", "borg@host:",
+                     "borg@host:x;id", "", 7, "/mnt/../etc", "borg@host:$(id)"):
+            with self.subTest(ruim=str(ruim)[:40]):
+                with self.assertRaises(ParametroInvalido):
+                    validar_parametros(LEITURAS["borg_arquivos"], {"repositorio": ruim})
+
+
+class TestLeitorExe(BaseSimulada):
+    def setUp(self):
+        super().setUp()
+        self.sim.arquivo("/proc/4242/stat", _stat(4242, 777))
+        self.sim.arquivo("/usr/bin/php-fpm", b"\x7fELF" + b"A" * 100)
+        self.sim.link("/proc/4242/exe", "/usr/bin/php-fpm")  # relativo à raiz falsa: aponta para o binário dela
+
+    def ligar(self, alvo_real: str, pid: int = 4242):
+        self.sim.caminho(f"/proc/{pid}/exe").unlink()
+        os.symlink(alvo_real, self.sim.caminho(f"/proc/{pid}/exe"))
+
+    def test_processo_normal(self):
+        self.ligar(str(self.sim.caminho("/usr/bin/php-fpm")))
+        self.assertEqual(self.leitor.ler_exe(4242, 777, 4), b"\x7fELF")
+        self.assertEqual(self.leitor.ler_exe(4242, 777, 10 ** 6), b"\x7fELF" + b"A" * 100)
+        self.assertEqual(self.leitor.ler_exe(4242, 777, 0), b"")
+
+    def test_binario_apagado(self):
+        apagado = self.sim.arquivo("/.exe/4242/mineiro (deleted)", b"\x7fELFmal")
+        self.ligar(str(apagado))
+        self.assertTrue(self.leitor.link("/proc/4242/exe").endswith(" (deleted)"))
+        self.assertEqual(self.leitor.ler_exe(4242, 777, 100), b"\x7fELFmal")
+
+    def test_inicio_que_nao_bate(self):
+        self.ligar(str(self.sim.caminho("/usr/bin/php-fpm")))
+        with self.assertRaises(IdentidadeDivergente):
+            self.leitor.ler_exe(4242, 778, 10)
+        self.sim.arquivo("/proc/4242/stat", "lixo")
+        with self.assertRaises(IdentidadeDivergente):
+            self.leitor.ler_exe(4242, 777, 10)
+
+    def test_inicio_muda_durante_a_leitura(self):
+        self.ligar(str(self.sim.caminho("/usr/bin/php-fpm")))
+        original = os.read
+        def trocar(fd, n):
+            dados = original(fd, n)
+            if dados.startswith(b"\x7fELF"):
+                self.sim.arquivo("/proc/4242/stat", _stat(4242, 999))
+            return dados
+        with mock.patch.object(sistema.os, "read", trocar):
+            with self.assertRaises(IdentidadeDivergente):
+                self.leitor.ler_exe(4242, 777, 10)
+
+    def test_pid_inexistente_e_invalido(self):
+        with self.assertRaises(FileNotFoundError):
+            self.leitor.ler_exe(5555, 1, 10)
+        for ruim in (0, -1, True, "4242", 1.5):
+            with self.assertRaises(CaminhoRecusado):
+                self.leitor.ler_exe(ruim, 777, 10)
+
+    def test_exe_que_nao_e_arquivo_regular(self):
+        self.ligar(str(self.sim.pasta("/usr/lib")))
+        with self.assertRaises(CaminhoRecusado):
+            self.leitor.ler_exe(4242, 777, 10)
+
+    def test_exe_quebrado(self):
+        self.ligar(str(self.sim.caminho("/nao/existe")))
+        with self.assertRaises(FileNotFoundError):
+            self.leitor.ler_exe(4242, 777, 10)
+
+
+class TestLeitorExeReal(unittest.TestCase):
+    def test_le_o_proprio_executavel(self):
+        with open("/proc/self/stat", encoding="utf-8") as f:
+            inicio = inicio_do_stat(f.read())
+        leitor = Leitor(Sistema(), "/")
+        self.assertEqual(leitor.ler_exe(os.getpid(), inicio, 4), b"\x7fELF")
+        with self.assertRaises(IdentidadeDivergente):
+            leitor.ler_exe(os.getpid(), inicio + 1, 4)

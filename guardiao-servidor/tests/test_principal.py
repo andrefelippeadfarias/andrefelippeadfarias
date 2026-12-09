@@ -296,3 +296,70 @@ class TestMudancas(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestFase3Principal(Base):
+    CONFIG = PRONTO
+
+    def preparar_proteger(self):
+        est, _ = self.amb.estado()
+        for secao, campo in (("linha_de_base", "aprovada_em"), ("telegram", "testado_em"), ("ensaio", "feito_em")):
+            est[secao][campo] = "2026-12-09T12:00:00Z"
+        self.amb.armazem.salvar(est)
+        principal.mudar_modo(self.amb, "proteger")
+
+    def test_registrar_avaliacao_e_o_ultimo_comando(self):
+        self.assertEqual(principal.COMANDOS[-1], "registrar_avaliacao")
+        self.amb.pedidos.deixar("registrar_avaliacao")
+        self.assertEqual([p["comando"] for p in self.amb.pedidos.consumir()], ["registrar_avaliacao"])
+
+    def test_memoria_vazia_sem_arquivo(self):
+        self.assertEqual(self.amb.memoria(), {"versao": principal.VERSAO_MEMORIA})
+        self.assertFalse((self.amb.pasta_dados / "memoria.json").exists())
+
+    def test_memoria_le_o_disco_agora(self):
+        mem = self.amb.memoria()
+        mem["vigia"] = {"x": 1}
+        self.amb.memorias.salvar(mem)
+        self.assertTrue((self.amb.pasta_dados / "memoria.json").exists())
+        self.assertEqual(self.amb.memoria()["vigia"], {"x": 1})
+        self.assertNotIn("memoria", self.amb.estado()[0])
+
+    def test_memoria_que_nao_e_dict(self):
+        with mock.patch.object(self.amb.memorias, "carregar", return_value=([1], "ok")):
+            self.assertEqual(self.amb.memoria(), {})
+
+    def test_memoria_corrompida_volta_ao_inicial(self):
+        (self.amb.pasta_dados / "memoria.json").write_text("[1, 2]")
+        self.assertEqual(self.amb.memoria(), {"versao": principal.VERSAO_MEMORIA})
+
+    def test_ensaio_em_observar_so_nft(self):
+        efeitos = principal.efeitos_de_ensaio(self.amb, {"nft_aplicar": lambda s: True})
+        self.assertIsInstance(efeitos, Efeitos)
+        self.assertEqual(efeitos.permitidos, frozenset({"nft_aplicar", "nft_desfazer"}))
+        self.sim.processo(4242, inicio=1)
+        with self.assertRaises(EfeitoNegado):
+            efeitos.sinalizar(4242, 1, "sinal_parar", self.sim.boot_id)
+        self.sim.programar("nft_aplicar", "")
+        efeitos.rodar("nft_aplicar", entrada="add element inet guardiao banidos4 { 192.0.2.123 }\n")
+        self.assertEqual(len(self.sim.efeitos_feitos()), 1)
+
+    def test_ensaio_em_proteger_tambem_so_nft(self):
+        self.preparar_proteger()
+        self.assertEqual(principal.efeitos_de_ensaio(self.amb).permitidos,
+                         frozenset({"nft_aplicar", "nft_desfazer"}))
+
+    def test_ensaio_parado_nada(self):
+        (self.amb.pasta_dados / "PARAR").write_text("")
+        efeitos = principal.efeitos_de_ensaio(self.amb, {"nft_aplicar": lambda s: True})
+        self.assertEqual(efeitos.permitidos, frozenset())
+        with self.assertRaises(EfeitoNegado):
+            efeitos.rodar("nft_aplicar", entrada="add element inet guardiao banidos4 { 192.0.2.123 }\n")
+        self.afirmar_zero_efeitos()
+
+    def test_ensaio_contencao_nada(self):
+        principal.acionar_disjuntor(self.amb, "teto")
+        self.assertEqual(principal.efeitos_de_ensaio(self.amb).permitidos, frozenset())
+
+    def test_ensaio_no_all(self):
+        self.assertIn("efeitos_de_ensaio", principal.__all__)

@@ -1927,14 +1927,21 @@
       "responsavel": "dono",
       "desde": "2026-12-08",
       "urgencia": 4,
-      "texto": "Plano de 24 meses (references/plano-24-meses.md, seção 8): decisões D-1 a D-14. As que mudam o cadastro: D-4 (Natal e Réveillon 2027 e 2028: uma proposta por ano e as estadias que ainda vendem fora do pacote), D-5 (feriados de quarta), D-6 (terça do Carnaval), D-10 (pico de julho 2028), D-14 (régua de preço de 01/03/2027: sem resposta vale a régua de 04/11). Seção 5: recomendações de personalização (piso de fds do anúncio a partir de 01/03/2027, Afrodite, estadia nos anúncios, Panorâmica II a R$ 995, conjunto da Balcony) só com o ok do dono. Pedido curto: ok para cadastrar os feriados de 2028 com as regras de hoje (sem os pacotes)."
+      "texto": "Plano de 24 meses (references/plano-24-meses.md, seção 8): decisões D-1 a D-14. As que mudam o cadastro: D-4 (Natal e Réveillon 2027 e 2028: uma proposta por ano e as estadias que ainda vendem fora do pacote), D-5 (feriados de quarta), D-6 (terça do Carnaval), D-10 (pico de julho 2028), D-14 (régua de preço de 01/03/2027: sem resposta vale a régua de 04/11). Seção 5: recomendações de personalização (piso de fds do anúncio a partir de 01/03/2027, Afrodite, estadia nos anúncios, Panorâmica II a R$ 995, conjunto da Balcony) só com o ok do dono. | 08/12 ~21:00: feriados de 2028 cadastrados com o ok do dono (sem Natal e Réveillon: D-4)."
     },
     {
       "id": "plano-24-meses-skill",
       "responsavel": "skill",
       "desde": "2026-12-08",
       "urgencia": 3,
-      "texto": "Plano de 24 meses: (1) revisão de segunda 14/12: medir no mesmo quarto e na mesma data o preço sem login e o Genius 1 da Villa (fator público 0,64 contra vitrine 0,647 não fecham) e o fator_real com o Genius 1 (~0,47/0,44; baixa o piso de feriado enviado sem mudar os R$ 1.000 no bolso); (2) revisão de 04/01: calibrar a elasticidade só com noites comuns e refazer as metas (pricelabs/plano-24-meses/README.md); (3) com o ok do dono, cadastrar feriados_2028 e periodos_2028 (com as substituições de dez/2027) e gravar no PriceLabs, até 31/05/2028, o piso de feriado e a estadia de Aniversário de SP, Carnaval, Páscoa, Tiradentes e 1º de Maio de 2028 e a Regra G da Balcony em 2028."
+      "texto": "Plano de 24 meses: (1) revisão de segunda 14/12: medir no mesmo quarto e na mesma data o preço sem login e o Genius 1 da Villa (fator público 0,64 contra vitrine 0,647 não fecham) e o fator_real com o Genius 1 (~0,47/0,44; baixa o piso de feriado enviado sem mudar os R$ 1.000 no bolso); (2) revisão de 04/01: calibrar a elasticidade só com noites comuns e refazer as metas (pricelabs/plano-24-meses/README.md); (3) com o ok do dono, cadastrar feriados_2028 e periodos_2028 (com as substituições de dez/2027) e gravar no PriceLabs, até 31/05/2028, o piso de feriado e a estadia de Aniversário de SP, Carnaval, Páscoa, Tiradentes e 1º de Maio de 2028 e a Regra G da Balcony em 2028. | 08/12 ~21:00: item (3) feito até 31/05/2028 (feriados de 2028 em quartos.json e sazonalidade.json; piso e estadia no PriceLabs de Aniversário de SP, Carnaval, Páscoa, Tiradentes e 1º de Maio). Falta: Corpus Christi, Namorados e 2º semestre de 2028 quando o calendário do PriceLabs alcançar (rotina mensal), e a Regra G da Balcony nas noites comuns de 2028."
+    },
+    {
+      "id": "testes-base-nova-0812",
+      "responsavel": "skill",
+      "desde": "2026-12-08",
+      "urgencia": 3,
+      "texto": "63 testes da skill falham desde a troca de base do dono em 08/12 (ex.: test_reveillon_250k, test_sombra_flutuacao: esperam a base antiga, como King Spa 2 R$ 1.270, porque leem a base real de quartos.json). Conferido em 08/12 ~21:00: as mesmas 63 falhas antes e depois do cadastro dos feriados de 2028. Corrigir os testes para usar a configuração de teste (config_de_teste.py) em vez da base real, sem mudar regra."
     }
   ],
   "versao": "2026-11-12T13"

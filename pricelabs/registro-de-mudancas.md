@@ -7921,6 +7921,27 @@ Fatores: público 0,607 (medido na colagem: R$ 762 para R$ 1.255), taxas +13,3%,
 - **Recanto 11 e 12/12: 10 de 16 vendidas** (Moinhos 2/7, Panorâmica I 5/6, Panorâmica II 2/2, Afrodite 1/1). Ordem `dono-2026-12-08-recanto-fds-concorrentes`: a tabela pede o degrau 2; um degrau por rotina, gravado o **degrau 1**: Moinhos R$ 1.088, Panorâmica II R$ 1.382, Panorâmica I R$ 1.499 enviados (piso = teto, estadia 2), antes R$ 1.002 / 1.288 / 1.386. Validador 0 erro; logs sem mudança manual; 3 chamadas conferidas.
 - **Passos de pace das outras noites vendidas** (Panorâmica I e II 10/12, Balcony 12/12, King Spa 2 15-17/12) ficam para a rotina das 07:53: recalcular agora gastaria a 3ª vaga de 24 h de cada quarto e a rotina completa ficaria sem recálculo (vagas reabrem 07:56-07:57 BRT). Panorâmica II 10/12 esgotou (proteção p90 na manhã, D2).
 
+## 08/12/2026 ~20:45-21:00 BRT — feriados de 2028 cadastrados (ok do dono)
+
+**Dono:** "Pode cadastrar os feriados de 2028".
+
+- `quartos.json` → `feriados`: +12 de 2028 (Aniversário de SP, Carnaval 25-29/02 com a terça, Páscoa, Tiradentes, 1º de Maio, Namorados, Corpus Christi, 7/9, 12/10, Finados, Proclamação com estadia 2, Consciência Negra). Piso real R$ 1.000 (R$ 800 no Aniversário de SP e na Proclamação).
+- `sazonalidade.json`: +90 períodos, de 01/01 a 21/12/2028 (`sazonalidade.py validar`: cada noite em um só período).
+- Ficam fora até a decisão D-4: Natal e Réveillon de 2027/28 e de 2028/29 (pacotes, sábados fechados).
+- Testes: as mesmas 63 falhas de antes do cadastro, que vêm da troca de base de hoje (pendência `testes-base-nova-0812`).
+
+**PriceLabs, até 31/05/2028:** 119 noites (17 noites de feriado × 7 quartos). Validador 0 erro e 0 aviso; logs sem mudança manual; 7 chamadas conferidas.
+
+| Quarto | Aniversário de SP (22-24/01) | Carnaval, Páscoa, Tiradentes, 1º de Maio |
+|---|---|---|
+| Moinhos, Panorâmica I, Panorâmica II, Afrodite | piso R$ 1.905 | piso R$ 2.381 |
+| King Spa 7 e 2 | piso R$ 2.051 | piso R$ 2.564 |
+| Balcony | R$ 1.509 a R$ 1.845 | R$ 1.887 a R$ 2.307 |
+
+- A Balcony fica entre o piso de vitrine e 90% do piso da King Spa (Regra G).
+- Estadia: 3 noites no Carnaval e 2 nos demais.
+- Esses valores passam por cima do piso de fim de semana gravado às 18:05 nas sextas e sábados de feriado.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

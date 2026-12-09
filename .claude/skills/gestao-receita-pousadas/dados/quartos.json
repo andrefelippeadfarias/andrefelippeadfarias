@@ -768,6 +768,102 @@
    "piso_real": 1000,
    "fonte": "sazonalidade.json (pesquisa de 13/10/2026)",
    "nota": "Piso padrão R$ 1.000 reais (regras.md, feriado novo); a Skill pode ajustar pelos dados, nunca abaixo de R$ 800. Natal e Réveillon são picos em qualquer dia da semana (exceção à regra do feriado em fim de semana)."
+  },
+  {
+   "nome": "Aniversário de São Paulo 2028 (ponte)",
+   "inicio": "2028-01-22",
+   "fim": "2028-01-24",
+   "piso_real": 800,
+   "fonte": "calendario_2027_2028.json (pesquisa de 08/12/2026: ANBIMA 2027/2028, InvestNews 19/10/2026, mercado realizado PriceLabs)",
+   "nota": "Piso R$ 800 reais: feriado fraco (nível média/baixa no calendário); dentro da regra (padrão R$ 1.000, ajustável pelos dados, nunca abaixo de R$ 800). Terça 25/1: só quem emenda a segunda viaja; confiança baixa. Sábado 22 fechado para entrada: vende sex 21→dom 23 e dom 23→ter 25. Cadastrado em 08/12/2026 com o ok do dono (\"Pode cadastrar os feriados de 2028\"), pelo plano de 24 meses; estadia pelo período em sazonalidade.json."
+  },
+  {
+   "nome": "Carnaval 2028",
+   "inicio": "2028-02-25",
+   "fim": "2028-02-29",
+   "piso_real": 1000,
+   "fonte": "calendario_2027_2028.json (pesquisa de 08/12/2026: ANBIMA 2027/2028, InvestNews 19/10/2026, mercado realizado PriceLabs)",
+   "nota": "Piso padrão R$ 1.000 reais (regras.md, feriado novo); a Skill pode ajustar pelos dados, nunca abaixo de R$ 800. Segunda 28/2 e terça 29/2 (ano bissexto), Cinzas 1/3. Terça 29/2 fora da janela (regra do dia). Cadastrado em 08/12/2026 com o ok do dono (\"Pode cadastrar os feriados de 2028\"), pelo plano de 24 meses; estadia pelo período em sazonalidade.json."
+  },
+  {
+   "nome": "Semana Santa / Páscoa 2028",
+   "inicio": "2028-04-13",
+   "fim": "2028-04-15",
+   "piso_real": 1000,
+   "fonte": "calendario_2027_2028.json (pesquisa de 08/12/2026: ANBIMA 2027/2028, InvestNews 19/10/2026, mercado realizado PriceLabs)",
+   "nota": "Piso padrão R$ 1.000 reais (regras.md, feriado novo); a Skill pode ajustar pelos dados, nunca abaixo de R$ 800. Sexta Santa 14/4 (Páscoa 16/4). Primeiro de três feriadões seguidos em abril de 2028. Cadastrado em 08/12/2026 com o ok do dono (\"Pode cadastrar os feriados de 2028\"), pelo plano de 24 meses; estadia pelo período em sazonalidade.json."
+  },
+  {
+   "nome": "Tiradentes 2028",
+   "inicio": "2028-04-20",
+   "fim": "2028-04-22",
+   "piso_real": 1000,
+   "fonte": "calendario_2027_2028.json (pesquisa de 08/12/2026: ANBIMA 2027/2028, InvestNews 19/10/2026, mercado realizado PriceLabs)",
+   "nota": "Piso padrão R$ 1.000 reais (regras.md, feriado novo); a Skill pode ajustar pelos dados, nunca abaixo de R$ 800. Sexta 21/4: feriado civil de sexta (1º de Maio 2026 e Consciência Negra 2026, também de sexta, deram 86-88% na sexta e no sábado). Cadastrado em 08/12/2026 com o ok do dono (\"Pode cadastrar os feriados de 2028\"), pelo plano de 24 meses; estadia pelo período em sazonalidade.json."
+  },
+  {
+   "nome": "Dia do Trabalho 2028 (feriadão) + Aniversário de Campos do Jordão",
+   "inicio": "2028-04-28",
+   "fim": "2028-04-30",
+   "piso_real": 1000,
+   "fonte": "calendario_2027_2028.json (pesquisa de 08/12/2026: ANBIMA 2027/2028, InvestNews 19/10/2026, mercado realizado PriceLabs)",
+   "nota": "Piso padrão R$ 1.000 reais (regras.md, feriado novo); a Skill pode ajustar pelos dados, nunca abaixo de R$ 800. Segunda 1/5; o aniversário da cidade (29/4) cai no sábado. Terceiro feriadão em 3 semanas: rever o piso a 30 dias pelo ritmo. Cadastrado em 08/12/2026 com o ok do dono (\"Pode cadastrar os feriados de 2028\"), pelo plano de 24 meses; estadia pelo período em sazonalidade.json."
+  },
+  {
+   "nome": "Dia dos Namorados 2028 (pico)",
+   "inicio": "2028-06-09",
+   "fim": "2028-06-10",
+   "piso_real": 1000,
+   "fonte": "calendario_2027_2028.json (pesquisa de 08/12/2026: ANBIMA 2027/2028, InvestNews 19/10/2026, mercado realizado PriceLabs); estrategia.md §3",
+   "nota": "Data comemorativa tratada como pico: Namorados na segunda 12/6, o casal antecipa para sex 9 e sáb 10. Domingo 11/6 fica fora (nível média, regra do dia). Não é feriado: pisos do dono por baixo. Cadastrado em 08/12/2026 com o ok do dono (\"Pode cadastrar os feriados de 2028\"), pelo plano de 24 meses; estadia pelo período em sazonalidade.json."
+  },
+  {
+   "nome": "Corpus Christi 2028",
+   "inicio": "2028-06-14",
+   "fim": "2028-06-17",
+   "piso_real": 1000,
+   "fonte": "calendario_2027_2028.json (pesquisa de 08/12/2026: ANBIMA 2027/2028, InvestNews 19/10/2026, mercado realizado PriceLabs)",
+   "nota": "Piso padrão R$ 1.000 reais (regras.md, feriado novo); a Skill pode ajustar pelos dados, nunca abaixo de R$ 800. Quinta 15/6, ponte na sexta, em plena temporada (como 2025: 91-94%). Três dias depois dos Namorados. Cadastrado em 08/12/2026 com o ok do dono (\"Pode cadastrar os feriados de 2028\"), pelo plano de 24 meses; estadia pelo período em sazonalidade.json."
+  },
+  {
+   "nome": "Independência, 7 de Setembro 2028 (ponte)",
+   "inicio": "2028-09-06",
+   "fim": "2028-09-09",
+   "piso_real": 1000,
+   "fonte": "calendario_2027_2028.json (pesquisa de 08/12/2026: ANBIMA 2027/2028, InvestNews 19/10/2026, mercado realizado PriceLabs)",
+   "nota": "Piso padrão R$ 1.000 reais (regras.md, feriado novo); a Skill pode ajustar pelos dados, nunca abaixo de R$ 800. Quinta 7/9 com ponte na sexta e Mostra das Nações. Feriado de quinta (Consciência Negra 2025): qui 81%, sex 90%, sáb 84%. Cadastrado em 08/12/2026 com o ok do dono (\"Pode cadastrar os feriados de 2028\"), pelo plano de 24 meses; estadia pelo período em sazonalidade.json."
+  },
+  {
+   "nome": "Nossa Senhora Aparecida / Dia das Crianças 2028 (ponte)",
+   "inicio": "2028-10-11",
+   "fim": "2028-10-14",
+   "piso_real": 1000,
+   "fonte": "calendario_2027_2028.json (pesquisa de 08/12/2026: ANBIMA 2027/2028, InvestNews 19/10/2026, mercado realizado PriceLabs)",
+   "nota": "Piso padrão R$ 1.000 reais (regras.md, feriado novo); a Skill pode ajustar pelos dados, nunca abaixo de R$ 800. Quinta 12/10 com ponte na sexta. Cadastrado em 08/12/2026 com o ok do dono (\"Pode cadastrar os feriados de 2028\"), pelo plano de 24 meses; estadia pelo período em sazonalidade.json."
+  },
+  {
+   "nome": "Finados 2028 (ponte)",
+   "inicio": "2028-11-01",
+   "fim": "2028-11-04",
+   "piso_real": 1000,
+   "fonte": "calendario_2027_2028.json (pesquisa de 08/12/2026: ANBIMA 2027/2028, InvestNews 19/10/2026, mercado realizado PriceLabs)",
+   "nota": "Piso padrão R$ 1.000 reais (regras.md, feriado novo); a Skill pode ajustar pelos dados, nunca abaixo de R$ 800. Quinta 2/11 com ponte na sexta; Natal FLMA. Estadia 3 pela regra do dono para Finados. Cadastrado em 08/12/2026 com o ok do dono (\"Pode cadastrar os feriados de 2028\"), pelo plano de 24 meses; estadia pelo período em sazonalidade.json."
+  },
+  {
+   "nome": "Proclamação da República 2028 (isolado, quarta)",
+   "inicio": "2028-11-14",
+   "fim": "2028-11-15",
+   "piso_real": 800,
+   "fonte": "calendario_2027_2028.json (pesquisa de 08/12/2026: ANBIMA 2027/2028, InvestNews 19/10/2026, mercado realizado PriceLabs)",
+   "nota": "Piso R$ 800 reais: feriado fraco (nível média/baixa no calendário); dentro da regra (padrão R$ 1.000, ajustável pelos dados, nunca abaixo de R$ 800). Quarta 15/11 isolada (como Tiradentes 2027). Cadastrado em 08/12/2026 com o ok do dono (\"Pode cadastrar os feriados de 2028\"), pelo plano de 24 meses; estadia pelo período em sazonalidade.json."
+  },
+  {
+   "nome": "Consciência Negra 2028 (feriadão)",
+   "inicio": "2028-11-17",
+   "fim": "2028-11-19",
+   "piso_real": 1000,
+   "fonte": "calendario_2027_2028.json (pesquisa de 08/12/2026: ANBIMA 2027/2028, InvestNews 19/10/2026, mercado realizado PriceLabs)",
+   "nota": "Piso padrão R$ 1.000 reais (regras.md, feriado novo); a Skill pode ajustar pelos dados, nunca abaixo de R$ 800. Segunda 20/11 (Lei 14.759/2023) com Natal FLMA. Cadastrado em 08/12/2026 com o ok do dono (\"Pode cadastrar os feriados de 2028\"), pelo plano de 24 meses; estadia pelo período em sazonalidade.json."
   }
  ],
  "feriados_nota": "Cada período lista as NOITES de feriado (data de entrada da diária). piso_real null = sem piso do dono; vale só o limite de segurança. Feriados de 2027 acrescentados em 14/10/2026 a partir de dados/sazonalidade.json (noites de hospedagem; só os que geram viagem: feriados municipais e os que caem em sábado ou domingo ficam de fora). Eventos e temporadas ficam em sazonalidade.json → datas. 14/10: Proclamação 2026 (dom 15/11) saiu da lista: é fim de semana comum (noites 13 e 14/11 seguem o padrão de sexta e sábado); feriados de dezembro de 2026 em diante receberam o piso padrão de R$ 1.000 reais. 14/10: Natal e Réveillon ficam na lista mesmo em sábado ou domingo (Prefeitura: 70% a 95% de ocupação). `estadia_minima` opcional por feriado (Finados 3); sem ela vale o calendário de sazonalidade ou 2.",

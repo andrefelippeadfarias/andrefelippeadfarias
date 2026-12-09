@@ -8025,6 +8025,35 @@ As três ficaram seguradas, como as 194 da manhã (pendência `subidas-seguradas
 
 **Envio aos canais:** o price1 do Beds24 ainda tem os preços de antes de hoje em todos os quartos. Exemplos: Moinhos 11/12 R$ 1.088 (gravado R$ 1.250), Natal da Moinhos R$ 2.805 (gravado R$ 2.452), Balcony 18/12 R$ 885 (gravado R$ 1.065). O último envio foi às 23:17 BRT de 08/12, que parece ser o horário do envio automático: sem Sync Now, o que foi gravado hoje chega aos canais esta noite. A skill não disparou o Sync Now; ele foi pedido ao dono no relatório (regras.md, cadência).
 
+## 09/12/2026 19:53 BRT — rotina leve: escada da Villa depois de 6 vendas; 4 voltas ao plano de 09/11 seguradas
+
+**Leitura (Beds24 desde 16:48 BRT):**
+- 3 novas da King Spa 7 pela Booking: 10/12 (D1, sobra 1), 11/12 (sobra 1) e 04-07/01.
+- 1 alterada: Moinhos 09/12, direta.
+- Vigia: só "reserva sem valor" (limite conhecido da leitura; contam pela ordem `dono-2026-12-04-reservas-validas`).
+- A King Spa 7 10/12 vendeu a R$ 841: o canal ainda tinha o preço de ontem, porque o degrau das 07:53 (R$ 1.011) não havia sido enviado.
+- Overbooking: King Spa 2 em 09/12 (-1) e King Spa 7 em 12/12 (-1), os dois ainda abertos.
+- Logs: sem mudança manual.
+
+**Recálculos às 19:54 BRT:** King Spa 7 (2 de 3 na cota), King Spa 2 (3 de 3) e Balcony (3 de 3). Plano com `--noites` nas vendas desta rodada e nas que ficaram da rodada anterior (King Spa 2 11/12, King Spa 7 03-04/01 e 08-09/01, Balcony 04-05/01).
+
+**Gravado e conferido (13 noites em 3 chamadas; validador 0 erro; revisão independente com 2 revisores):**
+- King Spa 7, degraus da escada por venda: 10/12 R$ 1.011 → R$ 1.219 (6/7); 03/01 R$ 1.021 → R$ 1.125; 04/01 R$ 1.143 → R$ 1.266; 05/01 R$ 1.040 → R$ 1.153; 06/01 R$ 1.021 → R$ 1.125.
+- King Spa 2, degraus pela ocupação da Villa (incluídos a pedido do revisor, que achou a omissão): 03/01 R$ 1.243 → R$ 1.370; 04/01 R$ 1.333 → R$ 1.469; 05/01 R$ 1.216 → R$ 1.342.
+- Balcony:
+  - 10/12: R$ 861 → R$ 681, pela regra dos 80% do plano de 09/11 (8/9 suítes com banheira vendidas; mercado do quarto sem banheira). Fica R$ 9 abaixo do mínimo do anúncio, dentro do limite de segurança.
+  - 03 e 06/01: R$ 873 → R$ 960, Regra G com a trava.
+  - 04/01: R$ 733 → R$ 902, escada mais a trava, que não corta abaixo do piso da ordem de faixa de 04/11.
+  - 05/01: R$ 890 → R$ 984.
+
+**Seguradas (pendência `subidas-seguradas-0912`):** voltas ao plano de 09/11 depois das vendas.
+- King Spa 7 11/12: R$ 1.635 → R$ 2.547.
+- King Spa 2 11/12: R$ 1.487 → R$ 2.239.
+- King Spa 7 08 e 09/01: R$ 1.323 → R$ 1.879.
+- A Balcony de 08-09/01 ficou na faixa atual.
+
+**Envio:** as noites de 10/12 (D1) precisam de Sync Now na Villa. Sem ele, entram no envio automático (o último saiu às 23:17 BRT de 08/12).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

@@ -1563,7 +1563,14 @@ class Validador:
         if campo == "min" and valor < self.piso_absoluto(q):
             self.erro(i, it, f"mínimo {valor:.0f} abaixo do limite de segurança {self.piso_absoluto(q):.0f}")
         if campo == "base" and valor < q["min"]:
-            self.erro(i, it, "base abaixo do mínimo")
+            # 10/12: o dono pôs pela tela bases abaixo do mínimo do anúncio (08/12) e aprovou a P10 (Panorâmica II de
+            # R$ 940 para R$ 995, ordem dono-2026-12-10-plano-janeiro): só passa com a ordem citada liberando base_<curto>
+            ordem = (self.ordens or {}).get(it.get("ordem_id") or "") or {}
+            if it.get("excecao") == "dono" and f"base_{q['curto'].lower()}" in (ordem.get("libera") or []):
+                self.aviso(i, it, f"base {valor:.0f} abaixo do mínimo do anúncio ({q['min']}) por ordem do dono "
+                                  f"({it.get('ordem_id')})")
+            else:
+                self.erro(i, it, "base abaixo do mínimo")
 
     def validar_ordem_do_anuncio(self, i, it, q, campo, valor) -> None:
         """Revisão de 16/11 (3ª verificação, R3-04): o item de anúncio com excecao 'dono' cita uma ordem que existe, cobre

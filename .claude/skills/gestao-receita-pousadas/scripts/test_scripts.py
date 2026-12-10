@@ -442,6 +442,27 @@ class TestValidador(unittest.TestCase):
         self.assertTrue(any("sem ordem registrada" in e for e in erros(
             [{"tipo": "anuncio", "quarto": "VK7", "campo": "min", "valor": 900, "motivo": "x", "excecao": "dono"}])))
 
+    def test_base_abaixo_do_minimo_so_com_ordem_que_libera_base_do_quarto(self):
+        # 10/12 (P10 do plano de janeiro): base abaixo do mínimo do anúncio só com ordem do dono que libera base_<curto>
+        import copy
+        cfg = copy.deepcopy(CFG)
+        mn = cfg["por_curto"]["Q2"]["min"]
+        cfg["referencia_semanal"]["valores"]["Q2"] = {"min": mn, "base": mn - 100}
+        ords = dict(ORDENS, **{"o-base": {"id": "o-base", "quartos": ["*"], "de": "2020-01-01", "ate": "2030-12-31",
+                                          "tipo": "regra", "libera": ["anuncio", "base_q2"]}})
+        it = {"tipo": "anuncio", "quarto": "Q2", "campo": "base", "valor": mn - 90, "motivo": "x", "excecao": "dono",
+              "ordem_id": "o-base"}
+        v = Validador(cfg, HOJE, {}, ordens=ords)
+        v.validar([it])
+        self.assertEqual(v.erros, [])
+        self.assertTrue(any("abaixo do mínimo do anúncio" in a for a in v.avisos))
+        v = Validador(cfg, HOJE, {}, ordens=ords)
+        v.validar([dict(it, ordem_id="teste-dono")])
+        self.assertTrue(any("base abaixo do mínimo" in e for e in v.erros))
+        v = Validador(cfg, HOJE, {}, ordens=ords)
+        v.validar([dict(it, quarto="Q7")])
+        self.assertTrue(any("base abaixo do mínimo" in e for e in v.erros))
+
     def test_proibidos(self):
         self.assertTrue(erros([{"tipo": "personalizacao", "quarto": "VK7", "descricao": "tirar oferta Genius",
                                 "motivo": "x", "como_desfazer": "y"}]))
@@ -4275,17 +4296,17 @@ class TestEstadiaDaOrdem(unittest.TestCase):
         self.assertIsNone(c12.estadia_da_ordem(ords, "Double", dt.date(2026, 11, 23)))
         sem = dict(o, libera=[])
         self.assertIsNone(c12.estadia_da_ordem(dict(ORDENS_FIXAS, **{"o-est": sem}), "Q7", dt.date(2026, 11, 23)))
-        # 10/12: ordem do tipo "regra" com mapa de estadia (plano de janeiro) também vale; sem o mapa, não
-        r = {"id": "o-regra", "tipo": "regra", "quartos": ["Q7", "Afrodite"], "de": "2026-12-10", "ate": "2027-01-31",
-             "libera": ["estadia"], "estadia": {"2027-01-11": {"Q7": 1, "Afrodite": 1}}, "criada_em": "2026-12-10"}
+        # 10/12: ordem do tipo "regra" com mapa de estadia (plano de janeiro; datas fora do mapa real) também vale; sem o mapa, não
+        r = {"id": "o-regra", "tipo": "regra", "quartos": ["Q7", "Afrodite"], "de": "2026-12-10", "ate": "2027-03-31",
+             "libera": ["estadia"], "estadia": {"2027-03-15": {"Q7": 1, "Afrodite": 1}}, "criada_em": "2026-12-10"}
         ordr = dict(ORDENS_FIXAS, **{"o-regra": r})
-        self.assertEqual(c12.estadia_da_ordem(ordr, "Afrodite", dt.date(2027, 1, 11)), (1, "o-regra"))
-        self.assertIsNone(c12.estadia_da_ordem(ordr, "Q7", dt.date(2027, 1, 12)))
-        self.assertIsNone(c12.estadia_da_ordem(ordr, "VK7", dt.date(2027, 1, 11)))
+        self.assertEqual(c12.estadia_da_ordem(ordr, "Afrodite", dt.date(2027, 3, 15)), (1, "o-regra"))
+        self.assertIsNone(c12.estadia_da_ordem(ordr, "Q7", dt.date(2027, 3, 16)))
+        self.assertIsNone(c12.estadia_da_ordem(ordr, "VK7", dt.date(2027, 3, 15)))
         self.assertIsNone(c12.estadia_da_ordem(dict(ORDENS_FIXAS, **{"o-regra": dict(r, estadia={})}), "Q7",
-                                               dt.date(2027, 1, 11)))
+                                               dt.date(2027, 3, 15)))
         self.assertIsNone(c12.estadia_da_ordem(dict(ORDENS_FIXAS, **{"o-regra": dict(r, libera=["data"])}), "Q7",
-                                               dt.date(2027, 1, 11)))
+                                               dt.date(2027, 3, 15)))
         av = {"numAvail": 3, "minStay": 1, "maxStay": 7, "override": "none"}
         inv = {"Q7": {"2026-11-23": dict(av)}}
         cl = c12.classificar_beds24(CFG, inv, dt.date(2026, 11, 23), dt.date(2026, 11, 23), ordens=ords)

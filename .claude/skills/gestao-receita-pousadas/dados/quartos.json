@@ -186,36 +186,36 @@
   }
  ],
  "referencia_semanal": {
-  "data": "2026-12-07",
-  "nota": "Base e mínimo de cada quarto no início da semana (lidos do PriceLabs em 07/12 07:56, get_listing_data da coleta). Mínimos de 03/12 pela ordem dono-2026-12-03-genius-1 (piso do Genius 1). A revisão de segunda atualiza; o validador barra mudança acima do limite semanal contra estes valores. Semana anterior: {\"Q7\": {\"min\": 1216, \"base\": 1173}, \"Double\": {\"min\": 1220, \"base\": 1480}, \"Afrodite\": {\"min\": 1500, \"base\": 2000}, \"Q2\": {\"min\": 1220, \"base\": 1590}, \"VK7\": {\"min\": 944, \"base\": 1480}, \"Balcony\": {\"min\": 690, \"base\": 1270}, \"VK2\": {\"min\": 944, \"base\": 1270}}",
+  "data": "2026-12-10",
+  "nota": "10/12 (antes da P10 do plano de janeiro, ordem dono-2026-12-10-plano-janeiro): bases atualizadas para as que o dono pôs pela tela em 08/12 (nota_base_2026_12_08: Q7 954, Double 1.034, Afrodite 1.680, Q2 940, VK7 945, Balcony 582, VK2 901); mínimos sem mudança. A referência de 07/12 ainda tinha as bases de antes da troca, o que barrava qualquer item de base. Valores de 07/12: {\"Q7\": {\"min\": 1085, \"base\": 1173}, \"Double\": {\"min\": 1085, \"base\": 1480}, \"Afrodite\": {\"min\": 1500, \"base\": 2000}, \"Q2\": {\"min\": 1085, \"base\": 1590}, \"VK7\": {\"min\": 839, \"base\": 1480}, \"Balcony\": {\"min\": 690, \"base\": 1270}, \"VK2\": {\"min\": 839, \"base\": 1270}} | Base e mínimo de cada quarto no início da semana (lidos do PriceLabs em 07/12 07:56, get_listing_data da coleta). Mínimos de 03/12 pela ordem dono-2026-12-03-genius-1 (piso do Genius 1). A revisão de segunda atualiza; o validador barra mudança acima do limite semanal contra estes valores. Semana anterior: {\"Q7\": {\"min\": 1216, \"base\": 1173}, \"Double\": {\"min\": 1220, \"base\": 1480}, \"Afrodite\": {\"min\": 1500, \"base\": 2000}, \"Q2\": {\"min\": 1220, \"base\": 1590}, \"VK7\": {\"min\": 944, \"base\": 1480}, \"Balcony\": {\"min\": 690, \"base\": 1270}, \"VK2\": {\"min\": 944, \"base\": 1270}}",
   "valores": {
    "Q7": {
     "min": 1085,
-    "base": 1173
+    "base": 954
    },
    "Double": {
     "min": 1085,
-    "base": 1480
+    "base": 1034
    },
    "Afrodite": {
     "min": 1500,
-    "base": 2000
+    "base": 1680
    },
    "Q2": {
     "min": 1085,
-    "base": 1590
+    "base": 940
    },
    "VK7": {
     "min": 839,
-    "base": 1480
+    "base": 945
    },
    "Balcony": {
     "min": 690,
-    "base": 1270
+    "base": 582
    },
    "VK2": {
     "min": 839,
-    "base": 1270
+    "base": 901
    }
   }
  },

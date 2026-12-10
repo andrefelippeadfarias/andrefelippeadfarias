@@ -8054,6 +8054,20 @@ As três ficaram seguradas, como as 194 da manhã (pendência `subidas-seguradas
 
 **Envio:** as noites de 10/12 (D1) precisam de Sync Now na Villa. Sem ele, entram no envio automático (o último saiu às 23:17 BRT de 08/12).
 
+## 09/12/2026 ~21:05 BRT — Sync Now do dono; preços de hoje no Beds24
+
+O dono avisou: "Sync feito". Às 21:09 BRT o price1 do Beds24 conferia com o gravado nas 11 noites de amostra:
+- King Spa 7 10/12: R$ 1.219.
+- Balcony 10/12: R$ 681.
+- Moinhos 11/12: R$ 1.250.
+- Panorâmica I 11/12: R$ 1.727.
+- Balcony 18/12: R$ 1.065.
+- Natal (23/12): Moinhos R$ 2.452 e Afrodite R$ 3.343.
+- 04/01: King Spa 7 R$ 1.266, King Spa 2 R$ 1.469 e Balcony R$ 902.
+- King Spa 7 15/12: R$ 1.361.
+
+Ledger: `pace.py marcar-envio --ate 2026-12-10T00:05:00Z` (48 passos chegaram ao canal). Conferência na Booking agendada para 21:40 BRT (30 min depois do sync, regra de 28/10).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

@@ -8101,6 +8101,32 @@ A versão 2 trouxe as medições novas e as correções. A revisão final pediu 
 
 **Pendências:** `analise-janeiro-2027-decisoes` (dono, 14 decisões) e `janeiro-correcoes-skill` (Balcony pela trava da Regra G e Panorâmica II acima da I, a partir da rotina das 07:53).
 
+## 09/12/2026 ~23:30 BRT — plano de janeiro aprovado pelo dono; P1 (Réveillon do Recanto) gravada
+
+**Decisão (literal):** "Sim para tudo e vamos aplicar o plano na integra".
+- Ordem `dono-2026-12-10-plano-janeiro`: as 14 decisões da análise de janeiro.
+- Ordem `dono-2026-12-10-recanto-fds-janeiro`: degraus de lotação nos fins de semana 08-09, 15-16 e 29-30/01, com gatilhos em 01/01, 08/01 e 22/01.
+- Linha nova em regras.md.
+
+**P1, Réveillon 01-02/01 do Recanto ao p65-p75:** ajustei a ordem `dono-2026-11-16-reveillon-250k`.
+- Novos alvos públicos do fim de semana: Moinhos 1.895, Panorâmica II 1.942, Panorâmica I 1.989 e Afrodite 2.286 (÷ 0,5832).
+- O piso do período passa a ser o alvo × 0,95², também em `restricoes.piso_periodo`, que é de onde o validador lê.
+- A descida do bloco do fim de semana fica só nos marcos de 29 e 31/12.
+- O "antes" de cada campo ficou em `alteracoes`.
+
+O `reveillon_250k.py` (plano, portão, órfãs, juntar, validador com 0 erro, payloads) gravou às 23:30 BRT, e as 8 noites foram conferidas na resposta:
+
+| Quarto | Antes | Depois | Percentual da base |
+|---|---|---|---|
+| Moinhos | R$ 4.369 | R$ 3.253 | +241% |
+| Panorâmica II | R$ 4.456 | R$ 3.328 | +254% |
+| Panorâmica I | R$ 4.539 | R$ 3.412 | +230% |
+| Afrodite | R$ 5.830 | R$ 3.931 | +134%, 15% acima da Panorâmica I |
+
+Estado registrado. A escada de +2% por pacote continua.
+
+**O resto do plano** (Villa, Afrodite, 24/01, Balcony, Panorâmicas, estadia de 1 noite, base da Panorâmica II, preço por tempo de estadia e materiais) está em preparo e revisão independente antes de gravar.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

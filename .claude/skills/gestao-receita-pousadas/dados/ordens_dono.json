@@ -10475,10 +10475,10 @@
     },
     "reveillon_nota": "Recanto no pedido de 09/11 (dados/regua_dono.json, pedido_0911); Villa sem mudança agora (VK7 4.988 e VK2 4.991 = reta de R$ 5.000 da escada de 01/11 colada no máximo; Balcony 4.483 = Regra G). Enviado = price1 no Beds24 = base × (1 + pct/100), pct inteiro.",
     "fds_publico": {
-     "Q7": 2550,
-     "Q2": 2600,
-     "Double": 2650,
-     "Afrodite": 3400,
+     "Q7": 1895.4,
+     "Q2": 1942.06,
+     "Double": 1988.71,
+     "Afrodite": 2286.14,
      "VK7": 2550,
      "VK2": 2550,
      "Balcony": 2295
@@ -10567,14 +10567,6 @@
      ],
      "fds": [
       [
-       "2026-12-25",
-       9
-      ],
-      [
-       "2026-12-27",
-       10
-      ],
-      [
        "2026-12-29",
        12
       ],
@@ -10603,10 +10595,10 @@
      "Balcony": 3651.43
     },
     "fds_publico": {
-     "Q7": 2076.99,
-     "Q2": 2117.72,
-     "Double": 2158.44,
-     "Afrodite": 2769.32,
+     "Q7": 1710.6,
+     "Q2": 1752.71,
+     "Double": 1794.81,
+     "Afrodite": 2063.24,
      "VK7": 2076.99,
      "VK2": 2076.99,
      "Balcony": 1869.29
@@ -10831,10 +10823,10 @@
       "Balcony": 3651.43
      },
      "fds_publico": {
-      "Q7": 2076.99,
-      "Q2": 2117.72,
-      "Double": 2158.44,
-      "Afrodite": 2769.32,
+      "Q7": 1710.6,
+      "Q2": 1752.71,
+      "Double": 1794.81,
+      "Afrodite": 2063.24,
       "VK7": 2076.99,
       "VK2": 2076.99,
       "Balcony": 1869.29
@@ -10909,7 +10901,52 @@
     "excecoes_abrem": "Revisão de 16/11 (3ª verificação, R3-13; execução da skill, para manter a trava aprovada '30→31 barrada' e '02→03 barrada'): a exceção 1 só abre (e fica aberta) com livres(29/12) ≥ livres(30/12) − livres(31/12), e a 2 com livres(03/01) ≥ livres(02/01) − livres(01/01); senão as próprias vendas 29→31 (02→04) esgotariam 29/12 (03/01) antes e a noite solta isolada passaria a 1 noite pela regra de dia órfão do PriceLabs. A venda direta pela recepção segue. Venda que esgota 29/12 ou 03/01 num quarto com a exceção aberta é urgente na rotina leve (orfas + editar-lote na hora). A confirmar com o dono no próximo relatório (4ª verificação de 16/11): a skill fecha a exceção nas OTAs quando a véspera (29/12) ou o domingo (03/01) não comporta todas as noites soltas do quarto, o que é mais restrito que o texto aprovado ('com vaga em 30/12 e 29/12', 'com vaga em 02/01 e 03/01'); a venda direta segue.",
     "receita_alarme": "Revisão de 16/11 (3ª verificação, R3-08): a receita das 4 noites da linha de alarme sai do próprio --reservas do plano (beds24.py reservas --json: receita de hospedagem de cada reserva confirmada ou nova, rateada por noite, a mesma conta do beds24.py livro); --receita só corrige à mão. A partir da primeira linha (23/11), sem receita a escada fica parada, com aviso.",
     "config_depois_de_gravar": "Revisão de 16/11 (3ª verificação, R3-06/R3-12): a config (quartos.json) do portão e das exceções só pelo `aplicar-config`, depois do editar-lote --aplicar sem erro (--resumo-beds24) e da gravação do PriceLabs conferida (--pricelabs, a resposta ou a releitura das regras); `orfas --aplicar-config` saiu. 4ª verificação (16/11): o resumo do editar-lote é conferido item a item (chave e estado de cada item, e o dia); abrir (portão, exceção) pede o lote sem erro e tudo conferido no Beds24 e no PriceLabs; fechar uma exceção entra na config com os itens dela conferidos no Beds24, mesmo sem o PriceLabs conferido (fechar é o lado seguro; a recusa manda regravar o PriceLabs); o portão de uma pousada fica de fora só por item do portão não conferido ou sem o ok do dono na ordem e na prova; a resposta do PriceLabs vale pela releitura da `verification` (o `data.overrides` é o eco do pedido) e o próprio pedido é recusado."
-   }
+   },
+   "alteracoes": [
+    {
+     "em": "2026-12-10T02:40:00Z",
+     "ordem": "dono-2026-12-10-plano-janeiro",
+     "o_que": "P1 da análise de janeiro: alvo público do fim de semana 01-02/01 do Recanto ao p65-p75 (enviados Moinhos 3.250, Panorâmica II 3.330, Panorâmica I 3.410, Afrodite 3.920 ÷ fator 0,5832), piso do período = alvo × 0,95² e descida do bloco fds só nos marcos de 29 e 31/12; restricoes.piso_periodo.fds_publico do Recanto = alvo × 0,95² (o validador lê daqui)",
+     "antes": {
+      "fds_publico": {
+       "Q7": 2550,
+       "Q2": 2600,
+       "Double": 2650,
+       "Afrodite": 3400
+      },
+      "pisos": {
+       "Q7": 2076.99,
+       "Q2": 2117.72,
+       "Double": 2158.44,
+       "Afrodite": 2769.32
+      },
+      "linhas_fds": [
+       [
+        "2026-12-25",
+        9
+       ],
+       [
+        "2026-12-27",
+        10
+       ],
+       [
+        "2026-12-29",
+        12
+       ],
+       [
+        "2026-12-31",
+        14
+       ]
+      ],
+      "restricoes_piso_periodo_fds_publico": {
+       "Q7": 2076.99,
+       "Q2": 2117.72,
+       "Double": 2158.44,
+       "Afrodite": 2769.32
+      }
+     }
+    }
+   ]
   },
   {
    "id": "dono-2026-11-16-lotar-19-23",
@@ -15942,6 +15979,126 @@
    "libera": [
     "data"
    ]
+  },
+  {
+   "id": "dono-2026-12-10-plano-janeiro",
+   "data": "2026-12-10",
+   "criada_em": "2026-12-10T02:40:00Z",
+   "texto": "Sim para tudo e vamos aplicar o plano na integra",
+   "contexto": "Resposta do dono à análise de janeiro de 2027 (pricelabs/analise-janeiro-2027.md, versão 3, seção 6: 14 decisões, cada uma com recomendação). 'Sim para tudo' = aprova a recomendação de cada uma das 14 decisões (não as alternativas) e o plano das seções 5.2 a 5.5; também aprova a página com gráficos oferecida no relatório.",
+   "quartos": [
+    "Q7",
+    "Double",
+    "Afrodite",
+    "Q2",
+    "VK7",
+    "Balcony",
+    "VK2"
+   ],
+   "de": "2026-12-10",
+   "ate": "2027-01-31",
+   "tipo": "regra",
+   "libera": [
+    "data",
+    "fixo",
+    "estadia",
+    "anuncio",
+    "base_q2"
+   ],
+   "decisoes": {
+    "1_reveillon_recanto": "P1: 01-02/01 do Recanto no p65-p75: Moinhos 3.250, Panorâmica II 3.330, Panorâmica I 3.410, Afrodite 3.920 enviados; escada de +2% por pacote continua; descida só em 29 e 31/12 (−5% cada) se a pousada estiver abaixo da linha; piso 0,95² do alvo (Moinhos 2.933). Aplicado na ordem dono-2026-11-16-reveillon-250k (alvos.fds_publico, pisos_periodo.fds_publico, descida.linhas.fds).",
+    "2_villa_01_03": "P2: dono tira as promoções/planos 432138662 e 419782010 e explica o 447656299; no mesmo dia a skill mede o fator, põe King Spa 7 e King Spa 2 a ~R$ 2.050 no card (~R$ 2.930 enviados) e a Balcony a 90% da King Spa; 01→03 abre com 01/01 aberto e mínimo 2 no Beds24 (precisa da escrita do Beds24); dono confere na extranet o mapeamento de restrições (06/01 e 01→03).",
+    "3_subidas_seguradas": "P3, janeiro, noite a noite (seção 5.5): Recanto segura tudo, exceto Afrodite fds 08-09, 15-16, 29-30/01 a R$ 2.045 (15% acima da Panorâmica I); Villa: sobem King Spa 7 domingo-quinta da S2-S3 (07, 10-14, 17/01) e King Spa 2 (10, 13, 17/01) pelo motor até a mediana; King Spa 7 08-09/01 a R$ 1.745; King Spa 2 09/01 a R$ 1.867 (mediana + 7%, 1 de 2 vendida) e 15-16/01 a R$ 1.720; Balcony segue a King Spa pela Regra G com a trava; o resto segue segurado. Dezembro: segue segurado (fora da análise).",
+    "4_fds_recanto_degraus": "P4: fins de semana 08-09, 15-16 e 29-30/01 com degraus de lotação a partir de 7 dias da sexta (gatilhos 01/01, 08/01, 22/01): com menos de 8 de 16 vendidas, degrau 0 (Moinhos 1.250, Panorâmica II 1.400, Panorâmica I 1.500, Afrodite 1.725); 8-9: 1.350/1.510/1.620/1.865; 10-11: 1.450/1.625/1.740/2.000; 12+: até o preço de hoje (Moinhos 1.603-1.660, Panorâmicas 1.778, Afrodite 2.045). Um degrau por rotina; cancelamento desce. Ordem própria: dono-2026-12-10-recanto-fds-janeiro.",
+    "5_aniversario_sp": "P5: (a) domingo 24/01 ao preço do sábado (Moinhos e Panorâmica II 1.908, Panorâmica I 1.913, Afrodite 2.200, King Spa 7 2.060); (b) depois da medição de 14/12, piso de R$ 800 no bolso convertido pelo fator_real medido (limite de segurança não muda); (c) estadia de 3 noites com preço por estadia (LOS), nunca abaixo do piso.",
+    "6_meio_semana_recanto": "P6: (a) oferta direta 'Meio de semana na serra' estendida a 10-28/01: Moinhos R$ 650/noite com café e late checkout, só em lista fechada (WhatsApp de clientes, Instagram Melhores amigos); (b) estadia de 1 noite também na segunda e na quarta 11, 13, 18, 20, 25 e 27/01 no Recanto (exceção à ordem dono-2026-11-04-estadia-dia-chegada).",
+    "7_los": "P7 (decisão 7 da seção 6): preço por tempo de estadia no PriceLabs: −5% por noite em estadias de 3 noites ou mais, domingo a quinta e no feriadão de SP, nunca abaixo dos pisos; em teste em janeiro.",
+    "8_taxa_13": "Dono confere na extranet a taxa de 13,3% exibida à parte no Recanto e a conversão; se a conversão estiver abaixo, embute a taxa e a skill sobe os enviados 13,3% no mesmo dia.",
+    "9_airbnb": "Dono corrige o repasse do Airbnb (Villa e +R$ 120 da Moinhos) para ~62-65% do enviado, sem promoção do Airbnb.",
+    "10_nao_reembolsavel": "Dono cria a tarifa não reembolsável 7-10% abaixo da flexível depois da medição do Genius 1 (14/12); a skill sobe os pisos enviados para manter R$ 500 e R$ 850.",
+    "11_panoramica_ii_995": "Base da Panorâmica II de R$ 940 para R$ 995; a skill reconverte as regras por data para os reais não mudarem.",
+    "12_beds24": "Dono cadastra invite code com escrita de inventário e token com leitura financeira.",
+    "13_visibilidade": "Site com motor do Beds24 no preço de tabela, Google Hotel Center e Perfil do Google corrigido (dono). Impulsionador de visibilidade da Booking continua em 'não aplicar'.",
+    "14_duplicidade": "Recepção confere a possível duplicidade da Panorâmica I (01-02/01 e 31/01)."
+   }
+  },
+  {
+   "id": "dono-2026-12-10-recanto-fds-janeiro",
+   "data": "2026-12-10",
+   "criada_em": "2026-12-10T02:45:00Z",
+   "texto": "Sim para tudo e vamos aplicar o plano na integra",
+   "contexto": "Decisão 4 da análise de janeiro (P4), aprovada pelo dono. Modelo da ordem dono-2026-12-08-recanto-fds-concorrentes, que levou o fim de semana 11-12/12 de 4 para 12 de 16 vendidas.",
+   "quartos": [
+    "Q7",
+    "Double",
+    "Q2",
+    "Afrodite"
+   ],
+   "de": "2027-01-08",
+   "ate": "2027-01-30",
+   "noites": [
+    "2027-01-08",
+    "2027-01-09",
+    "2027-01-15",
+    "2027-01-16",
+    "2027-01-29",
+    "2027-01-30"
+   ],
+   "tipo": "preco_por_data",
+   "libera": [
+    "data",
+    "fixo",
+    "abaixo_piso"
+   ],
+   "gatilhos": {
+    "2027-01-08": "2027-01-01",
+    "2027-01-09": "2027-01-01",
+    "2027-01-15": "2027-01-08",
+    "2027-01-16": "2027-01-08",
+    "2027-01-29": "2027-01-22",
+    "2027-01-30": "2027-01-22"
+   },
+   "degraus": [
+    {
+     "degrau": 0,
+     "recanto_vendidas_min": 0,
+     "Q7": 1250,
+     "Q2": 1400,
+     "Double": 1500,
+     "Afrodite": 1725,
+     "nota": "0-7 de 16"
+    },
+    {
+     "degrau": 1,
+     "recanto_vendidas_min": 8,
+     "Q7": 1350,
+     "Q2": 1510,
+     "Double": 1620,
+     "Afrodite": 1865,
+     "nota": "8-9 de 16 (+8%)"
+    },
+    {
+     "degrau": 2,
+     "recanto_vendidas_min": 10,
+     "Q7": 1450,
+     "Q2": 1625,
+     "Double": 1740,
+     "Afrodite": 2000,
+     "nota": "10-11 de 16 (+16%)"
+    },
+    {
+     "degrau": 3,
+     "recanto_vendidas_min": 12,
+     "Q7": "preco_antes",
+     "Q2": "preco_antes",
+     "Double": "preco_antes",
+     "Afrodite": 2045,
+     "nota": "12+ de 16 (+25%, até o preço de antes da ordem: Moinhos 1.603-1.660, Panorâmicas 1.778, Afrodite 2.045)"
+    }
+   ],
+   "degrau_atual": {},
+   "como_aplicar": "Só a partir do gatilho (7 dias antes da sexta) e só se o Recanto tiver menos de 8 de 16 vendidas na noite nesse dia: grava o degrau da tabela pela lotação (piso = teto, excecao 'dono', este ordem_id). Depois, em cada rotina (leve e completa) até a noite: se a lotação mudou de faixa, um degrau por noite por rotina (venda sobe, cancelamento desce). Com 8 ou mais vendidas no gatilho, a ordem não entra e a noite segue o motor. Nunca abaixo de R$ 1.000 enviados (padrão de qualidade), nunca fora da ordem do Recanto (Moinhos ≤ Panorâmica II ≤ Panorâmica I; Afrodite 15% acima da Panorâmica I e no mínimo R$ 1.500).",
+   "historico_degraus": []
   }
  ]
 }

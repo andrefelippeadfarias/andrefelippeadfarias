@@ -8080,6 +8080,27 @@ Conector oficial da Booking, `accommodations_room_search`, 2 adultos, sem login.
 
 Todas as razões ficam dentro da faixa de alerta (0,42 a 0,72). Sem alerta de segurança.
 
+## 10/12/2026 ~00:00 BRT — análise de janeiro de 2027 (pedido do dono)
+
+Pedido do dono: "dê uma analisada aí de como estamos para o mês de janeiro agora, com todas as reservas que já temos... números e performance, o que podemos fazer para melhorar e uma análise dos nossos concorrentes para tomarmos a decisão correta."
+
+**Relatório:** `pricelabs/analise-janeiro-2027.md`, versão 3. Só leitura: nada gravado nem recalculado. Medições de concorrência em `pricelabs/pesquisa-booking/janeiro-2027/` (22 hotéis com hidro, conector oficial da Booking): 06/01, 08-10/01, 10-12/01, 15-17/01, 22-25/01, 29-31/01, 30/12-01/01 e 01-03/01.
+
+**Como foi revisado:** a versão 1 foi reprovada por 2 revisores independentes:
+- o Réveillon não tinha sido medido;
+- duas ações quebravam a Regra G e a ordem do Recanto;
+- o "fator velho" era, na verdade, a taxa de 13,3% exibida à parte;
+- os impactos não tinham conta.
+
+A versão 2 trouxe as medições novas e as correções. A revisão final pediu mais 10 ajustes, todos aplicados e conferidos.
+
+**Números:**
+- Livro: 101 de 961 quarto-noites (10,5%), R$ 76.884, 29% da meta do plano (R$ 264,2 mil).
+- Projeção sem mudança: R$ 205 a R$ 240 mil.
+- Ações propostas: +R$ 39 mil no caso central.
+
+**Pendências:** `analise-janeiro-2027-decisoes` (dono, 14 decisões) e `janeiro-correcoes-skill` (Balcony pela trava da Regra G e Panorâmica II acima da I, a partir da rotina das 07:53).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

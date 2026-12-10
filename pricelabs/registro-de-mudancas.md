@@ -8214,6 +8214,10 @@ Ordem `dono-2026-12-10-plano-janeiro`, decisão 11. Conversor corrigido pela con
 - Sexta 11/12 (D1) da King Spa 7 (esgotada) e da King Spa 2 (1 livre, sábado esgotado): 1 → 2, apesar da regra por data com estadia 1; o PriceLabs mostra a da King Spa 2 como "não reservável". A unidade órfã só vende com o sábado 12/12 aberto para saída (`noCheckIn`) e estadia 1 em 11/12 no Beds24, que estão no lote não aplicado por falta de credencial de escrita. Vai ao dono.
 - King Spa 2 09/01 (sábado órfão): 1 → 2. Na rotina de amanhã, com a efetiva certa, entra a estadia 1 por data.
 
+## 10/12/2026 19:53 BRT — rotina leve: sem reservas novas nem cancelamentos; nada gravado
+
+Beds24 desde 16:53: só 2 alterações de reservas da King Spa 7 com entrada hoje (status). Inventário igual ao das 16:53: o overbooking da King Spa 7 em 12/12 (8 para 7) e a King Spa 2 de 11/12 com estadia 2 e sábado fechado para saída seguem. Vigia: só "reserva sem valor". Nenhuma abaixo do planejado. Sem chamadas ao PriceLabs (plano de redução de chamadas).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

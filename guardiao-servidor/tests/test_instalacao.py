@@ -16,6 +16,7 @@ import stat
 import subprocess
 import tempfile
 import unittest
+from unittest import mock
 from contextlib import redirect_stdout, redirect_stderr
 from pathlib import Path
 
@@ -305,6 +306,22 @@ class TestConfigGerado(RaizFalsa):
             self.assertNotIn(exemplo, bruto)
         self.assertIn("fica para você preencher", texto)
         self.assertIn("- ollama.uids_extras:", texto)  # Ollama encontrado: a linha aparece
+
+    def test_ip_da_sessao_ssh_nao_vira_administrador_sozinho(self):
+        # Achado do teste em VPS: o dono respondeu "não" no instalador e o IP da sessão entrou mesmo assim.
+        with mock.patch.dict(os.environ, {"SSH_CONNECTION": "8.8.4.4 50000 203.0.113.9 22"}):
+            codigo, saida, texto = self.gerar()
+        self.assertEqual(codigo, 0, texto)
+        self.assertEqual(json.loads(saida.read_text(encoding="utf-8"))["administradores"]["ips"], [])
+        self.assertIn("Seu IP de administrador: não definido (preencha depois)", texto)
+        self.assertIn("- administradores.ips:", texto)
+        self.assertNotIn("8.8.4.4", saida.read_text(encoding="utf-8"))
+
+    def test_ip_pedido_vale_mesmo_com_outra_sessao_ssh(self):
+        with mock.patch.dict(os.environ, {"SSH_CONNECTION": "8.8.4.4 50000 203.0.113.9 22"}):
+            codigo, saida, _ = self.gerar("--admin-ip", "1.1.1.1")
+        self.assertEqual(codigo, 0)
+        self.assertEqual(json.loads(saida.read_text(encoding="utf-8"))["administradores"]["ips"], ["1.1.1.1"])
 
     def test_ip_privado_nao_vira_administrador(self):
         codigo, saida, _ = self.gerar("--admin-ip", "192.168.0.7")

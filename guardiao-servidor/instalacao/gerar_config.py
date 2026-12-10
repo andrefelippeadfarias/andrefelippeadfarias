@@ -6,6 +6,7 @@ Uso:
                                        [--codigo PASTA_DO_PROJETO]
 
 - Nunca sobrescreve um arquivo que já existe (sai com 0 dizendo que manteve).
+- Só registra IP de administrador quando recebe --admin-ip. Nunca lê o IP da sessão SSH por conta própria.
 - Grava com permissão 0600 (só o root lê).
 - Valida o resultado com guardiao/config.py antes de gravar; se não validar, mostra o erro e sai com 1.
 
@@ -305,7 +306,7 @@ def resumo(d: dict, c: dict) -> str:
     linhas = [
         "O que foi encontrado neste servidor:",
         f"- Portas do SSH: {lista(d['portas_ssh'])}",
-        f"- Seu IP de administrador: {d['ip_admin'] or 'não detectado (preencha depois)'}",
+        f"- Seu IP de administrador: {d['ip_admin'] or 'não definido (preencha depois)'}",
         f"- Sites WordPress: {lista([s['caminho'] for s in d['sites_wordpress']])}",
         f"- Pastas de upload vigiadas: {lista(d['pastas_upload'])}",
         f"- Logs do site: {lista(d['logs_web'])}",
@@ -371,8 +372,9 @@ def principal(argv=None) -> int:
 
     if a.admin_ip is not None and ip_admin(a.admin_ip) is None:
         print(f"Aviso: {a.admin_ip} não é um IP público; não vou usá-lo como administrador.")
-    conexao = a.admin_ip if a.admin_ip is not None else os.environ.get("SSH_CONNECTION")
-    d = detectar(a.raiz, _sshd_t(a.raiz), conexao, time.localtime().tm_gmtoff)
+    # Só vira administrador o IP pedido de propósito com --admin-ip. O IP da sessão SSH (variável
+    # SSH_CONNECTION) nunca entra sozinho: quem pergunta ao dono é o instalador, e o "não" dele vale.
+    d = detectar(a.raiz, _sshd_t(a.raiz), a.admin_ip, time.localtime().tm_gmtoff)
     config = montar(exemplo, d)
     erro = validar(config, a.codigo)
     if erro:

@@ -8127,6 +8127,33 @@ Estado registrado. A escada de +2% por pacote continua.
 
 **O resto do plano** (Villa, Afrodite, 24/01, Balcony, Panorâmicas, estadia de 1 noite, base da Panorâmica II, preço por tempo de estadia e materiais) está em preparo e revisão independente antes de gravar.
 
+## 10/12/2026 ~07:00 BRT: plano de janeiro aprovado, pacote A1 gravado (71 noites em 7 quartos)
+
+Ordem `dono-2026-12-10-plano-janeiro` ("Sim para tudo e vamos aplicar o plano na integra"). Conferência independente antes de gravar (3 revisores); validador: 71 itens, 0 erro. Logs do PriceLabs sem mudança desde 02:30 UTC; Beds24 sem reservas novas desde 09:10 UTC. Gravado às 09:57-09:58 UTC e conferido na resposta da API, noite a noite.
+
+| Quarto | Noites | Antes → depois (enviado) | Decisão |
+|---|---|---|---|
+| Afrodite | 08, 09, 15, 16, 29, 30/01 | R$ 1.932 → R$ 2.050 (+22%) | P3 (15% acima da Panorâmica I) |
+| Afrodite | 24/01 | R$ 2.520 → R$ 2.201 | P5(a) domingo ao preço do sábado |
+| King Spa 7 | 08-09/01 | R$ 1.323 → R$ 1.748 | P3 (mediana) |
+| King Spa 7 | 07, 10-14, 17/01 | R$ 1.021-1.200 → R$ 1.077-1.323 | P3 (valor do motor de 09/12) |
+| King Spa 7 | 24/01 | R$ 2.136 → R$ 2.060 | P5(a) |
+| King Spa 2 | 09/01 | R$ 1.433 → R$ 1.865 (107%, dentro dos R$ 1.867 aprovados) | P3 |
+| King Spa 2 | 15-16/01 | R$ 1.487 → R$ 1.721 | P3 |
+| King Spa 2 | 10, 13, 17/01 | R$ 1.234-1.243 → R$ 1.297-1.306; 13/01 estadia 1 (órfã) | P3 e S9 |
+| Panorâmica II | 05, 06, 07, 12/01 | R$ 1.372-1.495 → R$ 1.363-1.485 (igual à Panorâmica I) | S2 |
+| Moinhos e Panorâmica II | 22-23/01 | R$ 1.918-1.927 → R$ 1.880-1.908 | S2 (abaixo da Panorâmica I, acima do piso de R$ 1.905) |
+| Moinhos, Panorâmicas | 24/01 | R$ 2.375-2.389 → R$ 1.908-1.913 | P5(a) |
+| Balcony | 04, 07/01 | R$ 902 → R$ 989 | S1 (trava +10%) |
+| Balcony | 08-09/01 | R$ 1.135 → R$ 1.245 | S1 (trava +10%) |
+| Balcony | 10, 11, 13, 14 / 12 / 17-19/01 | R$ 873-902 → R$ 914 / R$ 943 / R$ 902 | S1 (trava +5%, piso F2) |
+| Balcony | 24/01 | R$ 1.746 → R$ 1.804 | S1 (proteger picos de 08/12) |
+| Moinhos, Panorâmicas, Afrodite | 11, 13, 18, 20, 25, 27/01 | estadia mínima 2 → 1 | P6(b) |
+
+- **Não gravado de propósito:** Panorâmica II de 08-09, 15-16 e 29-30/01 fica em R$ 1.786. Com base R$ 940, 89% daria R$ 1.776,60, R$ 1,64 abaixo do piso de R$ 850 no Genius 1 (R$ 1.778,24 enviados), limite que só o dono muda. Acerta na troca da base para R$ 995 (79% = R$ 1.781).
+- **Estadia 1 de segunda e quarta protegida:** `calendario_12m.estadia_da_ordem` passou a aceitar ordem do tipo "regra" com mapa de estadia (teste novo); a ordem do plano de janeiro ganhou o mapa das 6 noites. Sem isso, a rotina de 07:53 voltaria essas noites a 2.
+- Os percentuais são sobre a base (percent_base, piso = teto); o envio aos canais sai no próximo push do PriceLabs.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

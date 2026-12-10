@@ -16020,7 +16020,46 @@
     "12_beds24": "Dono cadastra invite code com escrita de inventário e token com leitura financeira.",
     "13_visibilidade": "Site com motor do Beds24 no preço de tabela, Google Hotel Center e Perfil do Google corrigido (dono). Impulsionador de visibilidade da Booking continua em 'não aplicar'.",
     "14_duplicidade": "Recepção confere a possível duplicidade da Panorâmica I (01-02/01 e 31/01)."
-   }
+   },
+   "estadia": {
+    "2027-01-11": {
+     "Q7": 1,
+     "Double": 1,
+     "Q2": 1,
+     "Afrodite": 1
+    },
+    "2027-01-13": {
+     "Q7": 1,
+     "Double": 1,
+     "Q2": 1,
+     "Afrodite": 1
+    },
+    "2027-01-18": {
+     "Q7": 1,
+     "Double": 1,
+     "Q2": 1,
+     "Afrodite": 1
+    },
+    "2027-01-20": {
+     "Q7": 1,
+     "Double": 1,
+     "Q2": 1,
+     "Afrodite": 1
+    },
+    "2027-01-25": {
+     "Q7": 1,
+     "Double": 1,
+     "Q2": 1,
+     "Afrodite": 1
+    },
+    "2027-01-27": {
+     "Q7": 1,
+     "Double": 1,
+     "Q2": 1,
+     "Afrodite": 1
+    }
+   },
+   "nota_estadia": "10/12: mapa da decisão 6(b) (estadia 1 na segunda e na quarta do Recanto em janeiro). O calendario_12m.estadia_da_ordem passou a aceitar ordem do tipo 'regra' com mapa de estadia, para a rotina não subir essas noites a 2."
   },
   {
    "id": "dono-2026-12-10-recanto-fds-janeiro",

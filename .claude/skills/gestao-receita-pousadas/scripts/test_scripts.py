@@ -4275,6 +4275,17 @@ class TestEstadiaDaOrdem(unittest.TestCase):
         self.assertIsNone(c12.estadia_da_ordem(ords, "Double", dt.date(2026, 11, 23)))
         sem = dict(o, libera=[])
         self.assertIsNone(c12.estadia_da_ordem(dict(ORDENS_FIXAS, **{"o-est": sem}), "Q7", dt.date(2026, 11, 23)))
+        # 10/12: ordem do tipo "regra" com mapa de estadia (plano de janeiro) também vale; sem o mapa, não
+        r = {"id": "o-regra", "tipo": "regra", "quartos": ["Q7", "Afrodite"], "de": "2026-12-10", "ate": "2027-01-31",
+             "libera": ["estadia"], "estadia": {"2027-01-11": {"Q7": 1, "Afrodite": 1}}, "criada_em": "2026-12-10"}
+        ordr = dict(ORDENS_FIXAS, **{"o-regra": r})
+        self.assertEqual(c12.estadia_da_ordem(ordr, "Afrodite", dt.date(2027, 1, 11)), (1, "o-regra"))
+        self.assertIsNone(c12.estadia_da_ordem(ordr, "Q7", dt.date(2027, 1, 12)))
+        self.assertIsNone(c12.estadia_da_ordem(ordr, "VK7", dt.date(2027, 1, 11)))
+        self.assertIsNone(c12.estadia_da_ordem(dict(ORDENS_FIXAS, **{"o-regra": dict(r, estadia={})}), "Q7",
+                                               dt.date(2027, 1, 11)))
+        self.assertIsNone(c12.estadia_da_ordem(dict(ORDENS_FIXAS, **{"o-regra": dict(r, libera=["data"])}), "Q7",
+                                               dt.date(2027, 1, 11)))
         av = {"numAvail": 3, "minStay": 1, "maxStay": 7, "override": "none"}
         inv = {"Q7": {"2026-11-23": dict(av)}}
         cl = c12.classificar_beds24(CFG, inv, dt.date(2026, 11, 23), dt.date(2026, 11, 23), ordens=ords)

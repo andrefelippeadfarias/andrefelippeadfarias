@@ -92,7 +92,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from comum import (DIAS_SEMANA, abrir_dia, aguardando_dono, carregar_quartos, data_de_pacote, estadia_do_dia,  # noqa: E402
                    mascara_valida, orfa_permitida, periodo_feriado, regra_dia_chegada, sexta_reaberta, valor_por_quarto,
                    vendidas_total)
-from ordens import carregar_ordens, ordem_valida, ordens_por_data, piso_da_ordem  # noqa: E402
+from ordens import carregar_ordens, cobre, ordem_valida, ordens_por_data, piso_da_ordem  # noqa: E402
 from validar_plano import (estadia_exigida, estadia_planejada, noite_orfa_decide, periodo_temporada,  # noqa: E402
                            regra_do_dia_decide)
 import vender_janelas  # noqa: E402
@@ -351,9 +351,13 @@ def nome_temporada(p: dict | None) -> str | None:
 
 def estadia_da_ordem(ordens: dict | None, quarto: str, d: dt.date) -> tuple[int, str] | None:
     """(estadia, ordem_id) quando uma ordem do dono por data, vigente para o quarto e a noite, fixa a estadia dela
-    (`estadia` {noite: {quarto: n}}) e libera 'estadia'. A mais nova vence."""
+    (`estadia` {noite: {quarto: n}}) e libera 'estadia'. A mais nova vence. Desde 10/12 vale também a ordem do tipo
+    "regra" com o mapa `estadia` (plano de janeiro de 2027: estadia 1 na segunda e na quarta do Recanto, decisão 6b)."""
     achadas = []
-    for o in ordens_por_data(ordens or {}, quarto, d):
+    cand = list(ordens_por_data(ordens or {}, quarto, d))
+    cand += [o for o in (ordens or {}).values() if isinstance(o, dict) and o.get("tipo") == "regra"
+             and o.get("estadia") and cobre(o, quarto, d)]
+    for o in cand:
         n = ((o.get("estadia") or {}).get(d.isoformat()) or {}).get(quarto)
         if n is not None and "estadia" in (o.get("libera") or []):
             achadas.append((str(o.get("criada_em") or o.get("data") or ""), int(n), o["id"]))

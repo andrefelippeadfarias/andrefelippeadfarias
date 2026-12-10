@@ -1,8 +1,8 @@
 {
  "_doc": "Âncora de mercado do motor de pace: percentis do preço público por noite dos hotéis com hidro na Booking (2 adultos). p50 e max medidos; p75/p90/p25 aproximados (ver ancora_mercado.py). Noite sem busca própria usa `por_tipo` do mesmo tipo e mês.",
- "atualizado_em": "2026-12-04",
+ "atualizado_em": "2026-12-10",
  "fontes": [
-  "/tmp/claude-0/-home-user-andrefelippeadfarias/02bd5933-6de8-57dc-9e2b-aeb0b12a4913/scratchpad/c0412/ancora_comparaveis.json"
+  "/tmp/claude-0/-home-user-andrefelippeadfarias/02bd5933-6de8-57dc-9e2b-aeb0b12a4913/scratchpad/r1012/coleta.json"
  ],
  "noites": {
   "2026-10-31": {
@@ -479,6 +479,19 @@
    "tipo": "fds",
    "fonte": "comparáveis 2026-12-11→2026-12-13",
    "busca_em": "2026-12-04"
+  },
+  "2026-12-14": {
+   "p25": 236,
+   "p50": 330,
+   "p75": 330,
+   "p90": 457,
+   "max": 504,
+   "n": 19,
+   "n_comparaveis": 7,
+   "p50_medido": false,
+   "tipo": "semana",
+   "fonte": "seg 14-15/12",
+   "busca_em": "2026-12-10"
   },
   "2026-12-15": {
    "p25": 532,

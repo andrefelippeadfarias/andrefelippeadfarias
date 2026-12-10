@@ -8165,6 +8165,28 @@ Ordem `dono-2026-12-10-plano-janeiro`, decisão 11. Conversor corrigido pela con
 - Último envio aos canais: 09/12 23:10 UTC, antes da troca. Nenhum envio no meio; o próximo leva tudo. Sync Now não é preciso.
 - Base dos dados: `quartos.json` Q2 `base` 995 (`base_antes_2026_12_10` 940).
 
+## 10/12/2026 07:53 BRT — rotina completa: proteção da King Spa 7 em 15/12, escada de 17/01, Natal da Villa descendo pelo pace
+
+**Leitura:** Beds24 desde 09/12 19:53 BRT: 5 reservas novas (Moinhos 11/12 e 20/12; Balcony 18/12; King Spa 7 15/12 e 17/01) e 1 cancelamento (King Spa 7, 20/12). Nenhuma abaixo do planejado. Vigia: só "reserva sem valor" (limite conhecido da leitura do Beds24). **Overbooking segue: King Spa 7 em 12/12 com 8 reservas para 7 unidades.** Logs do PriceLabs: só as gravações da skill (P1, A1, P10). Ocupação real (Beds24): Recanto 40% / 35% / 27% / 16% em 7 / 15 / 30 / 60 dias; Villa 57% / 42% / 34% / 21%. Recanto 11-12/12 com 13 de 16 vendidas: degrau 3 (topo) mantido.
+
+**Recálculo:** as 7 chamadas de `refresh_listing_pricing` voltaram "success false" sem erro, mas o PriceLabs recalculou (last_refreshed_at de 11:02 a 11:09 UTC). Os calendários frescos vieram do `get_listing_prices` (13 meses) e foram montados no formato do recálculo; nas noites sem regra por data, piso, teto, máscara e estadia vieram do recálculo real de 09/12 (personalizações sem mudança; Panorâmica II no fim de semana pela base nova).
+
+**Gravado e conferido na resposta da API (22 noites em 4 chamadas, mais 1 exclusão), às 11:16-11:17 UTC; vai no envio de hoje (~08:47 BRT):**
+
+| Mudança | Onde | Antes | Depois | Como desfazer |
+|---|---|---|---|---|
+| Proteção da noite esgotada (7/7) | King Spa 7 15/12 | R$ 1.361 (teto apagado antes) | piso R$ 2.967, sem teto, estadia 1 | regravar R$ 1.361 |
+| Escada (venda nova) | King Spa 7 17/01; King Spa 2 15/12 e 17/01 | R$ 1.200; R$ 1.054; R$ 1.297 | R$ 1.266; R$ 1.216; R$ 1.369 | voltar o % anterior |
+| Pace (atrás/muito atrás), Natal | King Spa 7 25-26/12; King Spa 2 24-26/12; Balcony 23-26/12 | R$ 2.712; R$ 3.000; R$ 2.427-2.933 | R$ 2.570; R$ 2.829 e R$ 2.703; R$ 2.188-2.642 | voltar o % anterior |
+| Regra G (referência vigente) | Balcony 17/12, 28/12, 05/01, 17/01 | R$ 890, 1.042, 984, 902 | R$ 1.019, 1.141, 1.001, 949 | voltar o % anterior |
+| Ordem do Recanto | Panorâmica II 29/12 e Carnaval 05-08/02 | R$ 1.930; R$ 2.030 | R$ 1.920; R$ 2.020 | voltar o % anterior |
+
+**Seguradas, sem gravar (129 noites; 83 em janeiro):** subidas do motor de volta a pisos de antes da base nova (escada sem venda nova, plano de 09/11). Em janeiro, o plano aprovado (P3) libera só as noites escolhidas e segura o resto; fora de janeiro vale a decisão de 08/12 ("Cair, mas proteger picos"). Regra G de 18-19/12, 15-16/01 e 29-30/01 ficou de fora porque usava a King Spa com essas subidas.
+
+**Réveillon:** 0 itens (tudo já vigente; Villa em 01-02/01 espera a promoção sair e o fator novo). Linha de alarme: 49 quarto-noites contra 51, escada parada; receita aparece zerada porque a leitura do Beds24 não traz valores. Exceção 1 (saída em 31/12) da King Spa 7 e da Balcony só em simulação: sem credencial de escrita do Beds24.
+
+**12 meses:** 5 itens (piso de Carnaval da Balcony), segurados como ontem (ficariam acima de 90% da King Spa). Beds24: 72 correções na auditoria (sábados, estadia pelo dia de chegada, estadia máxima dos pacotes de Natal), não aplicadas: sem credencial de escrita.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

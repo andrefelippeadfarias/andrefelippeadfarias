@@ -8203,6 +8203,17 @@ Ordem `dono-2026-12-10-plano-janeiro`, decisão 11. Conversor corrigido pela con
 
 **Motor (noites com venda nova, ocupação do Beds24 no calendário da manhã):** 6 itens, nenhum gravado: King Spa 7 18/12 R$ 1.380 → 2.299 e 19/12 → 2.460, King Spa 2 18-19/12 R$ 1.532 → 2.149 (voltas ao plano de 09/11, seguradas pela decisão de 08/12) e a Balcony de 18-19/12, que dependia dessas subidas. A King Spa 7 de 18-19/12 vendeu 4 diárias hoje a R$ 1.380: sinal de preço baixo para o fim de semana; vai ao dono.
 
+## 10/12/2026 16:53 BRT — rotina leve: Panorâmica I de hoje esgotou; envio das 14:04 saiu; estadias de sábado e da sexta 11/12 da Villa a acertar; nada gravado
+
+**Beds24 desde 13:53:** 2 reservas novas da Panorâmica I para hoje (Booking e direta): 10/12 esgotou (6/6, D0, sem ação). O resto são alterações de reservas antigas. Vigia: só "reserva sem valor". Nenhuma abaixo do planejado.
+
+**Envio:** saiu às 14:04 BRT (King Spa 2 lida: `last_date_pushed` 17:04 UTC). Com ele chegaram aos canais a P1, o A1, a P10 e a rotina das 07:53, e o Beds24 recebeu a estadia 1 de segunda e quarta de janeiro no Recanto (P6b).
+
+**Estadias depois do envio (Beds24):**
+- Sábados de janeiro da Moinhos (09, 16 e 30/01) e da Panorâmica II (09, 16, 22, 23 e 30/01): 2 → 1. A regra por data não tem estadia e o PriceLabs manda 1; o `get_listing_prices` da manhã já mostrava 1 e a rotina das 07:53 trocou pelo 2 do recálculo de 09/12 (erro meu: aprendizado corrigido). Sem risco de venda de 1 noite: os sábados seguem fechados para entrada e saída no Beds24. A rotina de amanhã grava a estadia 2 explícita.
+- Sexta 11/12 (D1) da King Spa 7 (esgotada) e da King Spa 2 (1 livre, sábado esgotado): 1 → 2, apesar da regra por data com estadia 1; o PriceLabs mostra a da King Spa 2 como "não reservável". A unidade órfã só vende com o sábado 12/12 aberto para saída (`noCheckIn`) e estadia 1 em 11/12 no Beds24, que estão no lote não aplicado por falta de credencial de escrita. Vai ao dono.
+- King Spa 2 09/01 (sábado órfão): 1 → 2. Na rotina de amanhã, com a efetiva certa, entra a estadia 1 por data.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

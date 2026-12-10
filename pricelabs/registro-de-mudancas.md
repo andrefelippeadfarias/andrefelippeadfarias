@@ -8158,7 +8158,7 @@ Ordem `dono-2026-12-10-plano-janeiro` ("Sim para tudo e vamos aplicar o plano na
 
 Ordem `dono-2026-12-10-plano-janeiro`, decisão 11. Conversor corrigido pela conferência independente (V2): nunca desce abaixo de piso do dono que o valor antigo já furava; para desfazer, as fatias primeiro e a base por último (`reverter/99_...`); só preços (estadia e motivo ficam). Leituras de Q2, Moinhos e Panorâmica I atualizadas com o que o A1 gravou. Referência semanal dos 7 quartos atualizada para as bases de 08/12 (a de 07/12 barrava qualquer item de base). Validador: 0 erro (aviso: base abaixo do mínimo do anúncio de R$ 1.085, liberada pela ordem).
 
-- Base gravada às 10:03 UTC (`update_listing_data`); as 10 fatias (438 noites) entre 10:08 e 10:12 UTC. Resposta da API conferida noite a noite: 0 divergência.
+- Base gravada entre 10:03 e 10:08 UTC (`update_listing_data`; a chamada esperou a sua permissão); as 10 fatias (438 noites) entre 10:08 e 10:12 UTC. Resposta da API conferida noite a noite: 0 divergência.
 - Em reais, nada muda além do arredondamento: 215 noites +R$ 5, as demais de −R$ 5 a +R$ 6; Carnaval (05-09/02) +R$ 9 pelo piso de feriado; Réveillon R$ 4.975; 01-02/01 R$ 3.333; 22-24/01 R$ 1.910.
 - Fins de semana de 08-09, 15-16 e 29-30/01: R$ 1.786 → R$ 1.781 (79%), acima do piso de R$ 1.778 e R$ 2,57 acima da Panorâmica I (fecha a S2).
 - Conflitos de arredondamento (dentro de R$ 5): 21/12 R$ 1.353 (entre a Moinhos e a Panorâmica I; o piso de faixa de 04/11, R$ 1.400, já estava abaixo); 10/02 R$ 1.274 (R$ 4 abaixo da Moinhos); 17-18/12/2027 R$ 1.781 (R$ 3 abaixo da Moinhos).

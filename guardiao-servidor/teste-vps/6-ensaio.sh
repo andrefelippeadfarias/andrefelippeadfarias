@@ -102,6 +102,7 @@ if grep -qF "pedido registrado" "$DESTINO/ensaio.txt"; then
         ensaio_terminou && break
         if [ "$passou" -ge "$espera_ensaio" ]; then
             echo "AVISO: o serviço não registrou o fim do ensaio em $espera_ensaio s"
+            echo "       Se o serviço recusou o ensaio, o motivo só chega pelo Telegram do dono (se estiver ligado): pergunte a ele."
             break
         fi
         sleep 5

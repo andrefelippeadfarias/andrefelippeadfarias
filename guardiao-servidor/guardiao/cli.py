@@ -644,7 +644,7 @@ def _cmd_diagnostico(amb, args, saida, entrada) -> int:
     if defeitos:
         _escrever(saida, "Coletas com erro:")
         for tipo in defeitos:
-            _escrever(saida, f"  {tipo}: {erros[tipo]}")
+            _escrever(saida, f"  {higiene.limpar(tipo, 200)}: {higiene.limpar(str(erros[tipo]), 200)}")
     else:
         _escrever(saida, "Coletas: nenhuma com erro")
     if ausentes:

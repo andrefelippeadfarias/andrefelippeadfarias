@@ -96,7 +96,7 @@ O que ele faz: grava em `/root/guardiao-teste/saidas/retrato/` a versão do sist
 
 **Esperado:**
 
-- uma linha por item no formato `[R-xx] descrição -> código N` (ou `-> ausente`). **Código diferente de 0 num item é normal** (por exemplo, programa que não existe neste servidor); não é motivo para parar;
+- uma linha por item no formato `[R-xx] descrição -> código N` (ou `-> ausente (... não existe)`). **Código diferente de 0 num item é normal** e não é motivo para parar: `ausente` e o código 127 querem dizer só que aquele programa não existe neste servidor;
 - no item dos testes (`R-30`), a linha do resumo `Testes: Ran N tests in ...s / OK`, com N acima de 2.100 (o número exato está na seção 9). O que importa é o `OK`; pode haver `skipped`;
 - um quadro `RESUMO PARA DECISÃO` (também gravado em `RESUMO.txt`);
 - no fim, a linha `Retrato concluído`.
@@ -319,7 +319,7 @@ Se aparecer `AVISO: o contêiner NOME alcança o servidor; confirme com o dono q
 - `Modo: observar` e `Para proteger falta: nada` (se as etapas da Fase 4 deram certo; se não, só os itens delas);
 - `[F6-ollama] Ollama responde ao root depois do ensaio -> código 0` (se o Ollama está instalado).
 
-Se algum `Ensaio: ... -> NÃO` aparecer, ou `AVISO: o serviço não registrou o fim do ensaio em 120 s`, ou `Ensaio: o diário registrou falha: ...`, ou `Outras tabelas: DIFERENTES`: anote o texto exato, faça as conferências à mão abaixo e siga para a Fase 7. **O ensaio não é repetido.**
+Se algum `Ensaio: ... -> NÃO` aparecer, ou `AVISO: o serviço não registrou o fim do ensaio em 120 s`, ou `Ensaio: o diário registrou falha: ...`, ou `Outras tabelas: DIFERENTES`: anote o texto exato, faça as conferências à mão abaixo e siga para a Fase 7. No caso do `AVISO`: se o serviço recusou o ensaio, o motivo só chega pelo Telegram do dono (se estiver ligado), então pergunte a ele se chegou mensagem e qual; guarde também o registro do serviço, que mostra se houve erro (`sudo journalctl -u guardiao -n 50 --no-pager | sudo tee /root/guardiao-teste/saidas/F6-registro-do-servico.txt`). **O ensaio não é repetido.**
 
 **Logo depois, confira à mão e anote:**
 
@@ -342,7 +342,7 @@ sudo tail -f /root/guardiao-teste/saidas/F7-console.txt
 | # | O que o script faz | O que o Guardião deve registrar |
 |---|---|---|
 | A1 | Copia o programa `sleep` do sistema para `/tmp/guardiao-teste-sleep` e o deixa rodando por 4 minutos com a conta `nobody` | Evento `DPR-01` (processo rodando de pasta temporária); no diário, `faria` com `congelar_processo` |
-| A2 | Abre a porta TCP 8099 em todas as interfaces por 4 minutos, sem atender conexão nenhuma | Evento `DPO-01` (porta pública fora da linha de base); `faria` com `fechar_porta`. Só é feito se a linha de base foi aprovada |
+| A2 | Abre a porta TCP 8099 (ou 18099, ou 28099, se a anterior já estiver em uso) em todas as interfaces por 4 minutos, sem atender conexão nenhuma | Evento `DPO-01` (porta pública fora da linha de base); `faria` com `fechar_porta`. Só é feito se a linha de base foi aprovada |
 | A3 | Cria `/etc/cron.d/guardiao-teste` com uma linha que nunca roda (30 de fevereiro) | Evento `DPE-01` (agendamento novo). Só é feito se a linha de base foi aprovada |
 | A4 | Cria um arquivo `.php` inofensivo (só um comentário) na primeira pasta de upload do config, se houver | Evento `DWE-01` (PHP em pasta de upload); `faria` com `quarentena_arquivo`. Pode levar até 17 minutos |
 
@@ -462,7 +462,7 @@ DÚVIDAS que o roteiro não respondeu
 | `saidas/F4-*.txt`, `F5-*.txt` | Linha de base, teste de alerta, avaliação do modelo |
 | `saidas/ensaio/` | Firewall de antes e de depois do ensaio, a comparação, as linhas novas do diário (`diario-novas.txt`) e a tabela do Guardião |
 | `saidas/ataques/` e `saidas/F7-console.txt` | O que o Guardião registrou em cada ataque de mentira, e o `QUADRO.txt` |
-| `LEIA-ME.txt` | Data, nome do servidor, versão do Guardião e a listagem de `saidas/` |
+| `LEIA-ME.txt` | Data, nome do servidor, versão do pacote e a listagem de `saidas/` |
 
 Pasta `ensaio/` ou `ataques/` vazia ou ausente quer dizer que a fase foi recusada ou pulada: diga o motivo no relatório.
 

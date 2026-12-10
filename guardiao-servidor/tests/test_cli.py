@@ -593,6 +593,16 @@ class TestDiagnostico(BaseCli):
         self.assertIn("Ollama: indisponível", texto)
         self.assertIn("Telegram: não configurado", texto)
 
+    def test_erro_de_coleta_sai_curto(self):
+        # Texto com caractere de controle nem chega aqui: o contrato da fotografia recusa antes.
+        self.coleta(erros={"processo": "falha   com    espaços " + "x" * 450})
+        codigo, texto = self.rodar("diagnostico")
+        self.assertEqual(codigo, 0)
+        linha = next(parte for parte in texto.split("\n") if parte.startswith("  processo: "))
+        self.assertIn("falha com espaços x", linha)
+        self.assertTrue(linha.endswith("…"))
+        self.assertLessEqual(len(linha), len("  processo: ") + 200)
+
     def test_sem_erro_e_nao_gravavel(self):
         self.coleta()
         with mock.patch.object(cli, "_pasta_gravavel", return_value=False):

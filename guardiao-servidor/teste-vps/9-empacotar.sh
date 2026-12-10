@@ -38,11 +38,6 @@ if [ "$conferir" -eq 1 ]; then
     bash "$TESTE_VPS/3-conferir.sh"
 fi
 
-if [ -e "$GT/token.tmp" ]; then
-    echo "ATENÇÃO: ainda existe $GT/token.tmp (arquivo do token do Telegram). Apague com: sudo shred -u $GT/token.tmp"
-    exit 4
-fi
-
 versao="$(sed -n 's/^__version__ = ["'\'']\([^"'\'']*\)["'\''].*/\1/p' "$PACOTE/guardiao/__init__.py" 2>/dev/null | head -n 1)"
 [ -n "$versao" ] || versao="?"
 

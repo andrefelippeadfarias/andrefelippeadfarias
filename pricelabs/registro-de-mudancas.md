@@ -8068,6 +8068,18 @@ O dono avisou: "Sync feito". Às 21:09 BRT o price1 do Beds24 conferia com o gra
 
 Ledger: `pace.py marcar-envio --ate 2026-12-10T00:05:00Z` (48 passos chegaram ao canal). Conferência na Booking agendada para 21:40 BRT (30 min depois do sync, regra de 28/10).
 
+## 09/12/2026 21:40 BRT — conferência na Booking 30 min depois do Sync Now
+
+Conector oficial da Booking, `accommodations_room_search`, 2 adultos, sem login. Id e nome conferem nas duas pousadas.
+
+- **Villa (id 14824789), 10→11/12:**
+  - Suíte King com Banheira (1 vaga): R$ 848,18 com café e cancelamento grátis, razão 0,70 sobre os R$ 1.219 enviados; tarifa mais barata R$ 685,71, razão 0,56.
+  - Suíte King com Varanda (6 vagas): R$ 473,84, razão 0,70 sobre os R$ 681 enviados.
+  - Os dois preços novos já estão na vitrine. Com os enviados antigos (R$ 841 e R$ 861), a vitrine estaria em ~R$ 585 e ~R$ 600.
+- **Recanto (id 7562933), 11→13/12:** Suíte com Vista para a Montanha (Moinhos, 4 vagas) a R$ 1.774,29 pelas 2 noites com café (R$ 887 por noite, razão 0,71 sobre os R$ 1.250 enviados do degrau 3). Sem café: R$ 1.629,45 (razão 0,65).
+
+Todas as razões ficam dentro da faixa de alerta (0,42 a 0,72). Sem alerta de segurança.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

@@ -8197,6 +8197,12 @@ Ordem `dono-2026-12-10-plano-janeiro`, decisão 11. Conversor corrigido pela con
 
 **Motor (só as noites com movimento):** 3 itens, nenhum gravado. King Spa 7 11/12 (esgotada) R$ 1.635 → 2.547 e 18/12 R$ 1.380 → 2.149 são voltas ao plano de 09/11 (seguradas pela decisão de 08/12, pendência `subidas-seguradas-0912`); Balcony 18/12 usava como referência a King Spa 2 a R$ 1.532 em vez da King Spa 7 a R$ 1.380 (segurada).
 
+## 10/12/2026 13:53 BRT — rotina leve: King Spa 7 vendeu mais 2 em 18-19/12 e Balcony 1 em 11-12/12; nada gravado
+
+**Beds24 desde 10:53:** 4 reservas novas da Booking: King Spa 7 18→20/12 (duas; agora 4/7 em 18/12 e 5/7 em 19/12), King Spa 7 25/04/2027 e Balcony 11→13/12 (2/6 e 3/6). Os 3 "cancelamentos" da Moinhos (13, 18 e 20/12) que apareceram como alterados já estavam cancelados: o inventário não mudou. Vigia: só "reserva sem valor". Nenhuma abaixo do planejado. Sem chamada ao PriceLabs fora do motor local (plano de redução de chamadas).
+
+**Motor (noites com venda nova, ocupação do Beds24 no calendário da manhã):** 6 itens, nenhum gravado: King Spa 7 18/12 R$ 1.380 → 2.299 e 19/12 → 2.460, King Spa 2 18-19/12 R$ 1.532 → 2.149 (voltas ao plano de 09/11, seguradas pela decisão de 08/12) e a Balcony de 18-19/12, que dependia dessas subidas. A King Spa 7 de 18-19/12 vendeu 4 diárias hoje a R$ 1.380: sinal de preço baixo para o fim de semana; vai ao dono.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

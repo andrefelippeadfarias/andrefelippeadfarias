@@ -8154,6 +8154,17 @@ Ordem `dono-2026-12-10-plano-janeiro` ("Sim para tudo e vamos aplicar o plano na
 - **Estadia 1 de segunda e quarta protegida:** `calendario_12m.estadia_da_ordem` passou a aceitar ordem do tipo "regra" com mapa de estadia (teste novo); a ordem do plano de janeiro ganhou o mapa das 6 noites. Sem isso, a rotina de 07:53 voltaria essas noites a 2.
 - Os percentuais são sobre a base (percent_base, piso = teto); o envio aos canais sai no próximo push do PriceLabs.
 
+## 10/12/2026 07:03-07:12 BRT: P10, base da Panorâmica II de R$ 940 para R$ 995
+
+Ordem `dono-2026-12-10-plano-janeiro`, decisão 11. Conversor corrigido pela conferência independente (V2): nunca desce abaixo de piso do dono que o valor antigo já furava; para desfazer, as fatias primeiro e a base por último (`reverter/99_...`); só preços (estadia e motivo ficam). Leituras de Q2, Moinhos e Panorâmica I atualizadas com o que o A1 gravou. Referência semanal dos 7 quartos atualizada para as bases de 08/12 (a de 07/12 barrava qualquer item de base). Validador: 0 erro (aviso: base abaixo do mínimo do anúncio de R$ 1.085, liberada pela ordem).
+
+- Base gravada às 10:03 UTC (`update_listing_data`); as 10 fatias (438 noites) entre 10:08 e 10:12 UTC. Resposta da API conferida noite a noite: 0 divergência.
+- Em reais, nada muda além do arredondamento: 215 noites +R$ 5, as demais de −R$ 5 a +R$ 6; Carnaval (05-09/02) +R$ 9 pelo piso de feriado; Réveillon R$ 4.975; 01-02/01 R$ 3.333; 22-24/01 R$ 1.910.
+- Fins de semana de 08-09, 15-16 e 29-30/01: R$ 1.786 → R$ 1.781 (79%), acima do piso de R$ 1.778 e R$ 2,57 acima da Panorâmica I (fecha a S2).
+- Conflitos de arredondamento (dentro de R$ 5): 21/12 R$ 1.353 (entre a Moinhos e a Panorâmica I; o piso de faixa de 04/11, R$ 1.400, já estava abaixo); 10/02 R$ 1.274 (R$ 4 abaixo da Moinhos); 17-18/12/2027 R$ 1.781 (R$ 3 abaixo da Moinhos).
+- Último envio aos canais: 09/12 23:10 UTC, antes da troca. Nenhum envio no meio; o próximo leva tudo. Sync Now não é preciso.
+- Base dos dados: `quartos.json` Q2 `base` 995 (`base_antes_2026_12_10` 940).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

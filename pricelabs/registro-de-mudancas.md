@@ -8187,6 +8187,16 @@ Ordem `dono-2026-12-10-plano-janeiro`, decisão 11. Conversor corrigido pela con
 
 **12 meses:** 5 itens (piso de Carnaval da Balcony), segurados como ontem (ficariam acima de 90% da King Spa). Beds24: 72 correções na auditoria (sábados, estadia pelo dia de chegada, estadia máxima dos pacotes de Natal), não aplicadas: sem credencial de escrita.
 
+## 10/12/2026 10:53 BRT — rotina leve: rajada de 4 cancelamentos da Booking com 4 reservas diretas da King Spa 7; King Spa 7 11/12 esgotou; nada gravado
+
+**Beds24 desde 07:53:** 4 reservas diretas novas da King Spa 7 (10/12 duas, 18/12 e 04/01) e 4 cancelamentos da Booking em 1h18 (King Spa 7 10/12 duas e 04/01; Balcony 18/12). **Vigia: "rajada de cancelamentos" (3+ do mesmo canal em 3 h).** O par cancela-na-Booking e entra-direto nas mesmas noites (10/12 e 04/01) parece troca de canal pela recepção; vai ao dono para confirmar. Saldo: King Spa 7 11/12 esgotou (7/7, D1), 18/12 1 → 2 de 7; Balcony 18/12 2 → 1 de 6; 10/12 e 04/01 sem mudança líquida. Overbooking da King Spa 7 em 12/12 segue (8 para 7). Nenhuma reserva abaixo do planejado.
+
+**PriceLabs:** sem mudança manual. **Envio:** o último continua de 09/12 20:10 BRT (o de hoje de manhã não saiu); as gravações de hoje (P1, A1, P10 e a rotina das 07:53) chegam aos canais no próximo envio. Nada em D0-D3 depende disso, então não pedi Sync Now. Booking (13→14/12): Recanto 7562933 R$ 439 (razão 0,58 contra a Moinhos a R$ 763); Villa 14824789 R$ 597 (0,52 contra a Balcony a R$ 1.141); ids, nomes e endereços conferem.
+
+**Recálculo da King Spa 7:** "success false" e desta vez não recalculou (last_refreshed_at segue 11:08); cota do dia esgotada. Ocupação das noites afetadas pelo Beds24 no calendário da manhã.
+
+**Motor (só as noites com movimento):** 3 itens, nenhum gravado. King Spa 7 11/12 (esgotada) R$ 1.635 → 2.547 e 18/12 R$ 1.380 → 2.149 são voltas ao plano de 09/11 (seguradas pela decisão de 08/12, pendência `subidas-seguradas-0912`); Balcony 18/12 usava como referência a King Spa 2 a R$ 1.532 em vez da King Spa 7 a R$ 1.380 (segurada).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

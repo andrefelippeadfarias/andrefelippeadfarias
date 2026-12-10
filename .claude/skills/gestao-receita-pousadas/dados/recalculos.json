@@ -2502,6 +2502,13 @@
    "resultado": "falha",
    "erro": "success false, erro vazio (resposta perdida; ver last_refreshed_at)",
    "registrado_em": "2026-12-10T11:09:38Z"
+  },
+  {
+   "quarto": "VK7",
+   "em": "2026-12-10T13:55:12Z",
+   "resultado": "falha",
+   "erro": "success false; last_refreshed_at não mudou (11:08:33)",
+   "registrado_em": "2026-12-10T13:55:12Z"
   }
  ]
 }

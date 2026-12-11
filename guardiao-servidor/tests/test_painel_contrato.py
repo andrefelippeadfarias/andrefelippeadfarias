@@ -203,7 +203,8 @@ class TestPedidosERespostas(unittest.TestCase):
         self.assertEqual(contrato.ENDERECO, "127.0.0.1")
 
     def test_somente_cli_protege_os_segredos_e_o_proprio_painel(self):
-        for chave in ("telegram.arquivo_token", "painel.ligado", "painel.porta", "painel.conta", "painel.pasta_troca"):
+        for chave in ("telegram.arquivo_token", "telegram.id_dono", "ollama.url", "painel.ligado", "painel.porta",
+                      "painel.conta", "painel.pasta_troca"):
             self.assertIn(chave, contrato.SOMENTE_CLI)
         # As chaves que já existem no config têm de existir de verdade (as de `painel.` chegam com a seção nova).
         conhecidas = config.chaves()

@@ -79,8 +79,17 @@ E_ID_PEDIDO = re.compile(r"[0-9a-f]{32}")
 E_NOME_PEDIDO = re.compile(r"[0-9a-f]{32}\.json")
 E_CODIGO = re.compile(r"[0-9]{6}")
 # Chaves do config que o painel nunca muda: só a linha de comando ou o editor de texto do dono.
-SOMENTE_CLI = ("dados.pasta", "telegram.arquivo_token", "backup.arquivo_senha", "batimento.arquivo_url",
+# `telegram.id_dono` está aqui porque é para ele que vão os códigos de confirmação: quem o trocasse
+# passaria a confirmar sozinho tudo o que o painel pede. `ollama.url` e `ollama.uid` definem com quem o
+# cérebro fala e quem a regra de firewall deixa falar com ele.
+SOMENTE_CLI = ("dados.pasta", "telegram.id_dono", "telegram.arquivo_token", "backup.arquivo_senha",
+               "batimento.arquivo_url", "ollama.url", "ollama.uid", "ollama.uids_extras",
                "painel.ligado", "painel.porta", "painel.conta", "painel.pasta_troca", "painel.arquivo_senha")
+# Tetos contra incômodo: quantas vezes por hora um painel (talvez invadido) faz o vigia falar com o dono.
+MAX_PENDENCIAS_HORA = 6          # pendências criadas por hora (cada uma manda um código ao Telegram)
+INTERVALO_TESTE_ALERTA_S = 600   # testar_alerta vindo do painel: no máximo um a cada tanto
+PRAZO_CABECALHOS_S = 10          # tempo total para receber a linha do pedido e os cabeçalhos
+PRAZO_CORPO_S = 30               # tempo total para receber o corpo de um POST
 
 # -- séries por minuto ---------------------------------------------------------------------
 SERIES = ("ssh_falhas", "ssh_entradas", "eventos", "eventos_graves", "acoes", "bloqueios", "web_erros",

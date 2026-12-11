@@ -2558,6 +2558,13 @@
    "resultado": "falha",
    "erro": "success false, error vazio",
    "registrado_em": "2026-12-11T10:59:29Z"
+  },
+  {
+   "quarto": "VK7",
+   "em": "2026-12-11T13:54:23Z",
+   "resultado": "ok",
+   "id_ms": 1796997263281,
+   "registrado_em": "2026-12-11T13:54:30Z"
   }
  ]
 }

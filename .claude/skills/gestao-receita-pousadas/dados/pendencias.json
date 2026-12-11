@@ -1770,7 +1770,9 @@
       "tipo": "dono",
       "urgencia": 0,
       "aberta_em": "2026-11-30",
-      "texto": "Beds24 (30/11 15:05): King Spa 7 no sábado 12/12 com 9 reservas para 7 suítes (numAvail -2), e Balcony 12/12 com 2 unidades fora de venda sem reserva. A recepção precisa resolver."
+      "texto": "Beds24 (30/11 15:05): King Spa 7 no sábado 12/12 com 9 reservas para 7 suítes (numAvail -2), e Balcony 12/12 com 2 unidades fora de venda sem reserva. A recepção precisa resolver. | 11/12 10:53: overbooking desfeito por 2 cancelamentos da Booking em 12/12 (Beds24 numAvail 1: 6 reservas para 7). A Balcony de 12/12 segue com 1 unidade fechada sem reserva: o dono confirma com a recepção se é o hóspede realocado.",
+      "resolvido_em": "2026-12-11",
+      "atualizado_em": "2026-12-11"
     },
     {
       "id": "aplique-tudo-d3-trava-moinhos-20261130",
@@ -1876,7 +1878,8 @@
       "desde": "2026-12-02",
       "urgencia": 0,
       "atualizado_em": "2026-12-11",
-      "texto": "Overbooking na King Spa 7 em 12/12 (sábado): numAvail -1 no Beds24. A reserva 96650101 (Booking, feita em 24/11, 10→13/12) foi trocada pela Booking da Balcony para a King Spa 7 às 16:42 BRT de 02/12, com a King Spa 7 já esgotada no sábado. Vagas em 12/12: Balcony 4, Moinhos 6, Panorâmica I 3, Panorâmica II 2; King Spa 2 0. Recepção decide a realocação (ex.: noite de 12/12 na Balcony, o quarto reservado na origem). A skill não altera reservas. | 11/12 07:53: segue (Beds24 numAvail −1, 8 reservas para 7). A Balcony de 12/12 tem 1 unidade fechada sem reserva (PriceLabs 3 ocupadas, Beds24 2 reservas): pode ser a realocação da recepção; confirmar."
+      "texto": "Overbooking na King Spa 7 em 12/12 (sábado): numAvail -1 no Beds24. A reserva 96650101 (Booking, feita em 24/11, 10→13/12) foi trocada pela Booking da Balcony para a King Spa 7 às 16:42 BRT de 02/12, com a King Spa 7 já esgotada no sábado. Vagas em 12/12: Balcony 4, Moinhos 6, Panorâmica I 3, Panorâmica II 2; King Spa 2 0. Recepção decide a realocação (ex.: noite de 12/12 na Balcony, o quarto reservado na origem). A skill não altera reservas. | 11/12 07:53: segue (Beds24 numAvail −1, 8 reservas para 7). A Balcony de 12/12 tem 1 unidade fechada sem reserva (PriceLabs 3 ocupadas, Beds24 2 reservas): pode ser a realocação da recepção; confirmar. | 11/12 10:53: overbooking desfeito por 2 cancelamentos da Booking em 12/12 (Beds24 numAvail 1: 6 reservas para 7). A Balcony de 12/12 segue com 1 unidade fechada sem reserva: o dono confirma com a recepção se é o hóspede realocado.",
+      "resolvido_em": "2026-12-11"
     },
     {
       "id": "overbooking-vk2-20261203",
@@ -1982,6 +1985,22 @@
       "desde": "2026-12-11",
       "urgencia": 3,
       "texto": "Booking (coleta de 11/12): a Villa aparece em 14→15/12 (segunda) por R$ 540 para 1 noite, mas a única suíte livre, a Balcony (R$ 687 enviados), tem estadia mínima 2 nessa noite no Beds24. Razão 0,79, acima da faixa de segurança (0,42 a 0,72). Conferir na extranet da Booking (Tarifas e disponibilidade, 14/12) se a estadia mínima chegou e se há tarifa ou promoção nova. A skill não entra na extranet.",
+      "atualizado_em": "2026-12-11"
+    },
+    {
+      "id": "protecao-reaberta-1112",
+      "responsavel": "skill",
+      "desde": "2026-12-11",
+      "urgencia": 4,
+      "texto": "Noite com proteção de esgotada que reabre por cancelamento fica com o piso de proteção (King Spa 7 14/12: R$ 3.043 com 1 livre em D3; 12/12: R$ 2.552 com 1 livre em D1). O pace não devolve o preço de antes e o validador exige a Balcony da noite na regra dos 80% junto. Proposta: o pace gerar a volta ao preço de antes da proteção (com a Balcony da noite) quando a noite protegida reabre, em qualquer D. Rotina de 12/12 07:53: decidir 14/12.",
+      "atualizado_em": "2026-12-11"
+    },
+    {
+      "id": "rajada-cancelamentos-vk7-1112",
+      "responsavel": "dono",
+      "desde": "2026-12-11",
+      "urgencia": 4,
+      "texto": "Vigia (11/12 10:53): 3 cancelamentos da Booking na King Spa 7 em 1h30 (12→14/12, 11→15/12 e 19→21/02/2027), junto com 6 reservas antigas alteradas. Confirmar com a recepção ou com os hóspedes se foram eles (Booking foi invadida em 03/11). Os cancelamentos desfizeram o overbooking de 12/12.",
       "atualizado_em": "2026-12-11"
     }
   ],

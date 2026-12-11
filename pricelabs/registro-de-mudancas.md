@@ -8263,6 +8263,28 @@ Público aproximado (×0,59): King Spa 7 ~R$ 870, Balcony ~R$ 690. Chega aos can
 
 **12 meses / Beds24:** auditoria com 49 itens no lote (sábados, estadia pelo dia de chegada e estadia máxima dos pacotes de Natal), não aplicados: sem credencial de escrita. Revisão de 12 meses em dia (01/12).
 
+## 11/12/2026 10:53 BRT — rotina leve: rajada de 3 cancelamentos da Booking na King Spa 7; overbooking de 12/12 desfeito; estadias de 11 e 14/12 acertadas
+
+**Beds24 desde 07:53:** nenhuma reserva nova. 3 cancelamentos da Booking na King Spa 7 em 1h30 (11:34 a 13:04 UTC): 12→14/12, 11→15/12 e 19→21/02/2027. **Vigia: "rajada de cancelamentos" (3 ou mais do mesmo canal em 3 h)**; vai ao dono confirmar com a recepção ou com os hóspedes. Seis reservas antigas da King Spa 7 (10 a 17/12) foram alteradas sem mudar o saldo: parece realocação feita pela recepção. Nenhuma reserva abaixo do planejado.
+
+**Saldo da King Spa 7 (Beds24):** 11/12 6/7 (1 livre, hoje); 12/12 6/7 (**o overbooking de 8 para 7 acabou**; a Balcony de 12/12 segue com 1 unidade fechada sem reserva); 13/12 4/7; 14/12 6/7, com 15/12 esgotada. Ocupação real da Villa: 51% / 40% / 34% / 21% em 7 / 15 / 30 / 60 dias.
+
+**PriceLabs:** sem mudança manual nos logs. O envio de hoje ainda não saiu (último em 10/12 14:04 BRT). King Spa 7 recalculada (último recálculo das 24 h; este voltou completo).
+
+**Gravado e conferido (2 datas, 13:57-13:58 UTC):**
+
+| Mudança | Onde | Antes | Depois | Como desfazer |
+|---|---|---|---|---|
+| Estadia pelo dia de chegada (sexta 2), com a noite reaberta | King Spa 7 11/12 | 1 | 2 | regravar 1 |
+| Noite órfã (15/12 esgotada) | King Spa 7 14/12 | 2 | 1 | regravar 2 |
+
+**Não gravado:**
+- **King Spa 7 12/12 fica a R$ 2.552.** O valor veio da proteção da noite esgotada (rotina das 07:53) e coincide com o plano de 09/11 para 6 de 7 vendidas, que o motor mantém. Baixar para os R$ 1.635 de antes exigiria subir a Balcony de 12/12 de R$ 693 para o mercado (R$ 1.036, regra dos 80%), e o validador barra uma sem a outra. O preço alto também segura a unidade livre enquanto a recepção acerta o hóspede que estava na Balcony. Vai ao dono.
+- **King Spa 7 14/12 (D3) segue a R$ 3.043** (proteção de noite esgotada; agora 1 livre). Pela regra, a noite que reabre em D2 ou mais entra no plano de amanhã. O motor mantém a proteção ("à frente"), então a rotina das 07:53 decide o preço: aprendizado e pendência da Skill.
+- King Spa 7 13/12: o motor pedia +20% (R$ 1.332 → 1.599) com 2 cancelamentos na noite; segurado.
+
+**Booking (13→14/12):** Recanto 7562933 R$ 439 (razão 0,58 contra a Moinhos a R$ 763); Villa 14824789 R$ 597 (0,52 contra a Balcony a R$ 1.141). Ids, nomes e endereços conferem.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

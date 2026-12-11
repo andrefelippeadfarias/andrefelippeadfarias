@@ -30,6 +30,12 @@ Veja como pesquisar em `mercado.md`. Não serve para mudar nada.
   `{"hoje": "AAAA-MM-DD", "fim": "<hoje+59>", "desde": "<data UTC do início da rodada anterior menos 15 min>", "modo": "rotina" | "completo", "buscas": [{"label", "checkin", "checkout"}], "eventos": false}`. Desde 07/11 o `desde` serve só aos logs.
 - O contexto da coleta (passo 1 do plano de redução de chamadas, 07/11) faz 2 leituras: `get_user_logs` (`contexto.logs`) e `get_listing_data` (`contexto.sync`, a única leitura de status da manhã). Saíram o `get_pms_reservations` (`contexto.bookings` não existe mais; as reservas vêm do Beds24) e o `get_listings` (os agentes recebem o pedido de não chamá-lo).
 - Se o nome não for encontrado, use `scriptPath: ".claude/workflows/coleta-pricelabs.js"` (a partir da raiz do repositório).
+- Modelos (escala do dono, 11/12; `SKILL.md`): todos os agentes da coleta rodam no Haiku (`model: 'haiku'`). Se a coleta vier com quarto faltando ou JSON quebrado duas vezes, rode de novo só aquele quarto no nível de cima (`sonnet`) e anote em `aprendizados.md`.
+
+## Leitor barato (`.claude/agents/leitor-dados.md`)
+- Leituras da rotina (regras por data de 12 meses, `get_listing_prices` de 13 meses, logs, status, personalizações) e buscas da Booking: um pedido só ao `leitor-dados` (Haiku), com o caminho de destino de cada leitura no rascunho. Ele copia o arquivo salvo pela ferramenta com `cp`, confere o JSON e devolve só os caminhos.
+- Sessão aberta antes de 11/12 (o tipo não aparece): `Agent` com `subagent_type: "general-purpose"`, `model: "haiku"` e "siga as instruções de .claude/agents/leitor-dados.md".
+- `refresh_listing_pricing` e toda gravação ficam na sessão.
 - Roda em segundo plano. Quando terminar, a notificação traz o caminho do arquivo de saída (`.../tasks/<id>.output`). Passe esse arquivo para `scripts/ocupacao.py` e `scripts/validar_plano.py --precos`.
 - O modo "completo" acrescenta o mercado e, se `buscas` vier preenchido, os concorrentes; `eventos: true` acrescenta a pesquisa web. É bem mais caro; use 1 vez ao dia (07:53) ou em pedido do dono.
 - Se o Workflow não estiver disponível, chame `get_listing_prices` dos 7 quartos direto. A leitura é mais pesada, mas funciona.

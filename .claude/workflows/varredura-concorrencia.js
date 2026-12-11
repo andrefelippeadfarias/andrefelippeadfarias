@@ -114,12 +114,12 @@ CONTEXTO: duas pousadas em Campos do Jordão, pms "beds24". Recanto dos Moinhos:
 TAREFA: descubra tudo o que o PriceLabs oferece de dados de MERCADO de hotel para esses listings nos próximos 60 dias (2026-10-14 a 2026-12-12): percentis de preço do mercado (25, 50, 75, 90 ou equivalentes), ADR do mercado, ocupação do mercado (e do mesmo dia do ano passado), e o conjunto de concorrentes do PriceLabs (compset de hotéis, 'Hotel Data'), com nomes e preços se existirem. Ferramentas candidatas: get_neighbourhood_data, get_listing_neighborhood_market, get_md_report_compsets, get_listing_optimizer_report/summary/ranking, get_neighborhood_data_sources, get_str_index. Teste cada uma para os dois listings; use as datas pedidas. Devolva em mercado_por_data uma linha por pousada e por data (pelo menos 1 linha por semana, e todas as datas de feriado: 2026-10-30, 31, 11-01, 11-13, 11-14, 11-19, 11-20, 11-21), com os campos que existirem. No resumo diga quais fontes funcionaram e o que cada uma traz (em português). Em limitacoes diga o que não existe.`
 
 phase('Datas')
-const resDatas = await parallel(jobs.map(j => () => agent(j.prompt, { label: `${j.d.r}:${j.parte}`, phase: 'Datas', schema: SCHEMA_PROPS })))
+const resDatas = await parallel(jobs.map(j => () => agent(j.prompt, { label: `${j.d.r}:${j.parte}`, phase: 'Datas', schema: SCHEMA_PROPS, model: 'haiku' })))
 const soDatas = RODADA === 2 || !!A.conjuntos
 phase('Cobertura')
-const resCob = soDatas ? [] : await parallel(jobsCob.map(j => () => agent(j.prompt, { label: j.x.r, phase: 'Cobertura', schema: SCHEMA_PROPS })))
+const resCob = soDatas ? [] : await parallel(jobsCob.map(j => () => agent(j.prompt, { label: j.x.r, phase: 'Cobertura', schema: SCHEMA_PROPS, model: 'haiku' })))
 phase('PriceLabs')
-const resPL = soDatas ? null : await agent(promptPL, { label: 'pricelabs-mercado', phase: 'PriceLabs', schema: SCHEMA_PL })
+const resPL = soDatas ? null : await agent(promptPL, { label: 'pricelabs-mercado', phase: 'PriceLabs', schema: SCHEMA_PL, model: 'haiku' })
 
 const falhas = resDatas.map((r, i) => r ? null : jobs[i].d.r + ':' + jobs[i].parte).filter(Boolean)
 log(`Datas: ${resDatas.filter(Boolean).length}/${jobs.length} agentes ok; falhas: ${falhas.join(', ') || 'nenhuma'}`)

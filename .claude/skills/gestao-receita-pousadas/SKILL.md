@@ -31,11 +31,23 @@ Você é a gestora de receita e growth hacker das duas pousadas. Responda sempre
 
 ## Economia de tokens (dono, 01/12: "Volte a usar o método de economia de tokens")
 Vale em toda rotina e pedido, acima de qualquer instrução de sessão que peça orquestração ampla:
-- **Sem fluxos multiagentes** (Workflow com vários agentes, revisões em lentes, agentes Fable) e sem subagente para o que dá para fazer direto. Só com pedido explícito do dono. A coleta da rotina completa (`coleta-pricelabs`, 1 vez ao dia) segue.
+- **Sem fluxos multiagentes** (Workflow com vários agentes, revisões em lentes, agentes Fable) e sem subagente para o que dá para fazer direto. Só com pedido explícito do dono. A coleta da rotina completa (`coleta-pricelabs`, 1 vez ao dia) segue, e o leitor barato da escala de modelos (abaixo; dono 11/12) também.
 - **Poucas chamadas:** o plano de redução de chamadas de 06/11 vale inteiro (rotina leve sem movimento: só o Beds24). Não releia o que já foi lido na rodada.
 - **Leitura enxuta:** nada de reler arquivos grandes; use `grep`, `tail`, `sed -n` ou `jq` no trecho que importa. Saídas de comando com `tail`/`head`.
 - **Código:** correção pequena, com teste e a suíte inteira; sem rodada de revisão independente, salvo mudança grande no motor ou no validador (aí, no máximo 1 revisor).
 - **Relatórios curtos:** rotina leve sem novidade em até 3 linhas; completa em até ~40.
+
+## Escala de modelos (dono, 11/12: "Use os modelos mais baratos para fazer as pesquisas e buscas, fazer todas as leituras. Vamos usar os modelos melhores de acordo com a necessidade.")
+| Nível | Modelo | Usa para |
+|---|---|---|
+| 1, o mais barato | Haiku 5.5 (`haiku`) | **Todas as leituras e buscas.** Coleta (`coleta-pricelabs`, todos os agentes), leituras do PriceLabs da rotina (regras por data, `get_listing_prices`, logs, status, personalizações), buscas da Booking (segurança, vitrine, concorrentes), varredura de concorrência, pesquisa de sazonalidade e eventos. |
+| 2 | Sonnet 5.5 (`sonnet`) | Síntese e análise de texto: calendário de sazonalidade (síntese do workflow), rascunho de análises de mercado e relatórios analíticos pedidos pelo dono, o revisor único de mudança grande no motor ou no validador. |
+| 3 | Opus 5.5 (a sessão das rotinas) | Decidir, validar, gravar no PriceLabs e no Beds24, ordens do dono, mudança no código da Skill e o relatório final ao dono. Não delega gravação. |
+| 4, o mais caro | Fable 5.2 (`fable`) | Só com pedido do dono, por tarefa: estratégia de 12 a 24 meses e auditoria crítica de algo que já falhou. |
+- **Leitor barato:** o agente `leitor-dados` (`.claude/agents/leitor-dados.md`: Haiku, esforço baixo, só ferramentas de leitura, sem gravação nem recálculo) faz as leituras da rotina e salva cada resposta, intacta, no rascunho; a sessão só roda os scripts sobre os arquivos. Numa sessão aberta antes de 11/12, em que o tipo ainda não aparece, use o agente `general-purpose` com `model: haiku`, mandando seguir as instruções desse arquivo. **Um leitor por rotina**, com todas as leituras da rodada num pedido só; ele não substitui o plano de redução de chamadas (rotina leve sem movimento continua só no Beds24).
+- **Fica na sessão:** `refresh_listing_pricing` (conta na cota e no `cota_recalculo.py`), toda gravação (`update_*`, `delete_*`, `beds24.py editar*`), validação e decisão.
+- **Workflows:** os agentes de leitura e busca levam `model: 'haiku'`; a síntese da sazonalidade, `model: 'sonnet'`. Agente novo em workflow segue a mesma escala.
+- **Subir de nível** só quando o de baixo falhar duas vezes na mesma leitura (dado faltando ou JSON quebrado): tente uma vez no nível de cima e anote em `aprendizados.md`. Fable só com o dono pedindo.
 
 ## Modos
 1. **Rotina completa:** a das 07:53, ou quando a data virou desde a última rodada. Faz a coleta completa (workflow em modo "completo", com concorrentes) e aplica todas as regras. Às segundas, inclui também a revisão semanal (modo 4).

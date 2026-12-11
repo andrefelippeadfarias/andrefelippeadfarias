@@ -39,7 +39,7 @@ TAREFA: descreva a SAZONALIDADE anual do turismo em Campos do Jordão por perío
 CONTEXTO: pms "beds24". Recanto dos Moinhos: listing 350362___722805 (Queen 7), grupo 124405, 4 tipos de quarto (listings 350362___722805, 722806, 722807, 722808). Villa Dolce Amore: 350364___722813 (King Spa 7), 722814, 722815.
 TAREFA: (1) com get_neighbourhood_data (e get_listing_neighborhood_market, se existir) pegue a ocupação do mercado por dia dos próximos 365 dias e do mesmo dia do ano passado para os dois listings principais; agregue por MÊS (média) de 2026-10 a 2027-10 e liste os 15 maiores picos diários (data, ocupação, motivo provável: feriado/evento). (2) com get_account_review_report (start_date 2025-10-01, end_date 2026-10-13, recommended_actions false) e get_listing_performance_metrics ou get_bookings_report, pegue a NOSSA ocupação, ADR e receita por mês nos últimos 12 meses, por pousada (se der por listing, some/média por pousada). (3) teste get_str_index e market_research para "Campos do Jordão, SP" com pergunta "ocupação e ADR por mês dos últimos 12 meses e sazonalidade"; se market_research devolver requires_selection, NÃO escolha opção: apenas registre as opções em limitacoes. Devolva uma linha por pousada e mês em mensal, os picos, as fontes que funcionaram e o que não existe.` },
 ]
-const res = await parallel(tarefas.map(t => () => agent(t.prompt, { label: t.label, phase: 'Pesquisa', schema: t.schema })))
+const res = await parallel(tarefas.map(t => () => agent(t.prompt, { label: t.label, phase: 'Pesquisa', schema: t.schema, model: 'haiku' })))
 const [feriados, eventos, estacoes, pl] = res
 log(`Pesquisa: ${res.filter(Boolean).length}/4 ok`)
 
@@ -65,5 +65,5 @@ PESQUISAS:
 FERIADOS: ${JSON.stringify(feriados)}
 EVENTOS: ${JSON.stringify(eventos)}
 ESTAÇÕES: ${JSON.stringify(estacoes)}
-PRICELABS: ${JSON.stringify(pl)}`, { label: 'sintese-calendario', phase: 'Síntese', schema: S_CAL })
+PRICELABS: ${JSON.stringify(pl)}`, { label: 'sintese-calendario', phase: 'Síntese', schema: S_CAL, model: 'sonnet' })
 return { feriados, eventos, estacoes, pricelabs: pl, sintese }

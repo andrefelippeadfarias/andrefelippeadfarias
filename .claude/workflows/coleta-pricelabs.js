@@ -25,6 +25,7 @@ const ROOMS = A.rooms || [
   { id: '350364___722815', short: 'VK2', name: 'Villa King Spa (2)', units: 2 },
 ]
 
+// Escala de modelos (dono, 11/12): leituras e buscas no Haiku (o mais barato); decisão e gravação ficam na sessão.
 if (!HOJE || !FIM) throw new Error('args.hoje e args.fim sao obrigatorios')
 
 const READONLY = `REGRA ABSOLUTA: somente leitura. Use apenas ferramentas get_* do PriceLabs e a busca do Booking.com. NUNCA chame update_*, delete_*, refresh_listing_pricing, accept_nudge, update_customizations, map/unmap ou set_*. Carregue as ferramentas MCP com ToolSearch (ex.: "select:mcp__PriceLabs__get_listing_prices"). Se o servidor MCP estiver desconectado, chame ToolSearch de novo (ele espera reconectar) e tente ate 3 vezes. Copie numeros exatamente como vieram; nao invente. NAO chame get_listings: os listing_id e o pms (beds24) ja estao neste pedido (plano de reducao de chamadas, 07/11: o get_listings nao traz last_date_pushed nem last_refreshed_at, entao nao serve de leitura de status).`
@@ -164,7 +165,7 @@ Tarefa: dados do quarto "${r.name}" (listing_id "${r.id}", pms "beds24") no Pric
 1) mcp__PriceLabs__get_listing_prices com listing_id="${r.id}", pms_name="beds24", date_from="${HOJE}", date_to="${FIM}". Se vier LISTING_NO_DATA ou erro, tente mais uma vez; se persistir, devolva days vazio e explique em error.
 2) mcp__PriceLabs__get_listing_date_overrides com listing_id="${r.id}", pms="beds24", start_date="${HOJE}", end_date="${FIM}".
 Devolva TODOS os dias de ${HOJE} a ${FIM} com: date, price, user_price, uncustomized_price, min_stay, min_price e max_price (piso e teto vigentes do dia, em reais), multi_unit_occupancy (string "vendidas/total"; vazia se nao existir), booking_status (pode ser vazia), unbookable, demand_desc. Em overrides: date, price (string), price_type, min_price, min_stay e reason (ate 80 caracteres). last_refreshed_at = campo do topo da resposta de precos.`,
-  { label: `quarto:${r.short}`, phase: 'Coleta', schema: LISTING_SCHEMA, effort: 'low' }
+  { label: `quarto:${r.short}`, phase: 'Coleta', schema: LISTING_SCHEMA, model: 'haiku', effort: 'low' }
 ))
 
 tarefas.push(() => agent(
@@ -174,7 +175,7 @@ Tarefa: contexto operacional no PriceLabs (pms "beds24"). Sao so 2 chamadas, uma
 A) mcp__PriceLabs__get_user_logs com log_type="listing", start_date="${DESDE}", end_date="${HOJE}", limit=200. Em "logs": created_at, action, listing_id (entity.listing_id), device_type (metadata.device_type) e via_api (true se a action comecar com "api_"). NAO copie e-mails.
 B) mcp__PriceLabs__get_listing_data (question qualquer, sem listing_id: 1 chamada traz os 7 quartos); e a unica leitura de status da rotina. Em "sync", para cada um dos 7 quartos: listing_id, push_enabled, last_date_pushed, last_refreshed_at, min, base, max.
 Em notes: qualquer erro.`,
-  { label: 'contexto', phase: 'Coleta', schema: CONTEXTO_SCHEMA, effort: 'low' }
+  { label: 'contexto', phase: 'Coleta', schema: CONTEXTO_SCHEMA, model: 'haiku', effort: 'low' }
 ))
 
 const completo = MODO === 'completo'
@@ -183,7 +184,7 @@ if (completo) {
     `${READONLY}
 
 Tarefa: ocupacao do mercado no PriceLabs. Chame mcp__PriceLabs__get_neighbourhood_data com listing_id="350362___722805" e pms="beds24" (leia o schema; peca ocupacao futura se houver opcao). Os dados podem vir aninhados (data.data...). Extraia, para cada data de ${HOJE} ate 30 dias depois, market_occupancy (0 a 100) e, se houver, market_occupancy_stly (mesmo periodo do ano passado). Em notes, de onde saiu cada numero.`,
-    { label: 'mercado', phase: 'Coleta', schema: MARKET_SCHEMA, effort: 'low' }
+    { label: 'mercado', phase: 'Coleta', schema: MARKET_SCHEMA, model: 'haiku', effort: 'low' }
   ))
   const buscas = (A.buscas || []).map(b => `- "${b.label}": checkin ${b.checkin}, checkout ${b.checkout}`).join('\n')
   if (buscas) {
@@ -194,13 +195,13 @@ Tarefa: concorrentes na Booking.com para Campos do Jordao (SP), 2 adultos, 1 qua
 Buscas:
 ${buscas}
 Para cada busca faca (a) busca geral e (b) busca com facilities HOT_TUB_JACUZZI. Calcule min, mediana e max do preco TOTAL entre os concorrentes distintos (sem os nossos). Liste ate 8 comparaveis do nosso nivel (boutique/romantico, hidro ou spa, nota alta): nome, nota, preco total, hidro/spa. Para os NOSSOS: o Recanto e o anuncio id 7562933 ("Recanto dos Moinhos - Boutique Hotel"; desde o sync do dono de 28/10 e ele que recebe os precos do Beds24, publico ~0,58-0,63 do enviado), achado SO por coordinates {latitude: -22.728453, longitude: -45.556345, radius: 0.3} (em 09/11 a busca por hotel_names tambem devolveu o 7562933; o antigo 15459723 nao aparece mais; se o 15459723 aparecer com preco, informe em notes). A Villa e o id 14824789, por hotel_names "Villa Dolce Amore" com destination "Campos do Jordao, Brazil" (ou coordinates -22.737153, -45.555665, radius 0.3). Diga available (true/false), price_total e posicao/observacao. Resultado "hotel_names_no_availability" significa indisponivel. Em notes, limitacoes.`,
-      { label: 'concorrentes', phase: 'Coleta', schema: COMP_SCHEMA }
+      { label: 'concorrentes', phase: 'Coleta', schema: COMP_SCHEMA, model: 'haiku' }
     ))
   }
   if (A.eventos) {
     tarefas.push(() => agent(
       `Pesquisa na web (WebSearch/WebFetch; carregue com ToolSearch "select:WebSearch,WebFetch"). Contexto: pousadas boutique de casais em Campos do Jordao (SP). Hoje e ${HOJE}. Liste eventos em Campos do Jordao nos proximos 30 dias, feriados e emendas escolares (SP, RJ, MG) e previsao de frio/chuva relevante. Para cada achado: o que, datas, relevancia para hospedagem e fonte (URL). Nao invente; se nao achar, diga.`,
-      { label: 'eventos', phase: 'Coleta' }
+      { label: 'eventos', phase: 'Coleta', model: 'haiku', effort: 'low' }
     ))
   }
 }

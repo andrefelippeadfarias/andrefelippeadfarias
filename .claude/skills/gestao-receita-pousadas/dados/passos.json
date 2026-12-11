@@ -30086,7 +30086,7 @@
    "base": "quarto",
    "total": 7,
    "gravado_em": "2026-12-11T01:06:51+00:00",
-   "chegou_ao_canal": false
+   "chegou_ao_canal": "2026-12-11T16:43+00:00"
   },
   {
    "quarto": "VK7",
@@ -30099,7 +30099,7 @@
    "base": "quarto",
    "total": 7,
    "gravado_em": "2026-12-11T01:06:51+00:00",
-   "chegou_ao_canal": false
+   "chegou_ao_canal": "2026-12-11T16:43+00:00"
   },
   {
    "quarto": "Balcony",
@@ -30112,7 +30112,7 @@
    "base": "quarto",
    "total": 6,
    "gravado_em": "2026-12-11T11:23:48+00:00",
-   "chegou_ao_canal": false
+   "chegou_ao_canal": "2026-12-11T16:43+00:00"
   },
   {
    "quarto": "VK7",
@@ -30125,7 +30125,7 @@
    "base": "quarto",
    "total": 7,
    "gravado_em": "2026-12-11T11:23:48+00:00",
-   "chegou_ao_canal": false
+   "chegou_ao_canal": "2026-12-11T16:43+00:00"
   },
   {
    "quarto": "VK2",
@@ -30138,7 +30138,7 @@
    "base": "quarto",
    "total": 2,
    "gravado_em": "2026-12-11T11:23:48+00:00",
-   "chegou_ao_canal": false
+   "chegou_ao_canal": "2026-12-11T16:43+00:00"
   },
   {
    "quarto": "VK7",
@@ -30151,7 +30151,7 @@
    "base": "quarto",
    "total": 7,
    "gravado_em": "2026-12-11T11:23:48+00:00",
-   "chegou_ao_canal": false
+   "chegou_ao_canal": "2026-12-11T16:43+00:00"
   },
   {
    "quarto": "VK7",
@@ -30164,7 +30164,7 @@
    "base": "quarto",
    "total": 7,
    "gravado_em": "2026-12-11T11:23:48+00:00",
-   "chegou_ao_canal": false
+   "chegou_ao_canal": "2026-12-11T16:43+00:00"
   },
   {
    "quarto": "VK7",
@@ -30177,7 +30177,7 @@
    "base": "quarto",
    "total": 7,
    "gravado_em": "2026-12-11T11:23:48+00:00",
-   "chegou_ao_canal": false
+   "chegou_ao_canal": "2026-12-11T16:43+00:00"
   },
   {
    "quarto": "VK7",
@@ -30190,6 +30190,71 @@
    "base": "quarto",
    "total": 7,
    "gravado_em": "2026-12-11T11:23:48+00:00",
+   "chegou_ao_canal": "2026-12-11T16:43+00:00"
+  },
+  {
+   "quarto": "VK7",
+   "noite": "2026-12-14",
+   "de": 1483.65,
+   "para": 1776.6,
+   "direcao": "sobe",
+   "status": "ritmo",
+   "vendidas": 4,
+   "base": "quarto",
+   "total": 7,
+   "gravado_em": "2026-12-11T16:59:02+00:00",
+   "chegou_ao_canal": false
+  },
+  {
+   "quarto": "VK7",
+   "noite": "2026-12-16",
+   "de": 1483.65,
+   "para": 1710.45,
+   "direcao": "sobe",
+   "status": "frente",
+   "vendidas": 6,
+   "base": "quarto",
+   "total": 7,
+   "gravado_em": "2026-12-11T16:59:02+00:00",
+   "chegou_ao_canal": false
+  },
+  {
+   "quarto": "VK7",
+   "noite": "2026-12-18",
+   "de": 1474.0,
+   "para": 1615.95,
+   "direcao": "sobe",
+   "status": "plano",
+   "vendidas": 5,
+   "base": "quarto",
+   "total": 7,
+   "gravado_em": "2026-12-11T16:59:02+00:00",
+   "chegou_ao_canal": false
+  },
+  {
+   "quarto": "VK7",
+   "noite": "2026-12-19",
+   "de": 1474.0,
+   "para": 1615.95,
+   "direcao": "sobe",
+   "status": "plano",
+   "vendidas": 6,
+   "base": "quarto",
+   "total": 7,
+   "gravado_em": "2026-12-11T16:59:02+00:00",
+   "chegou_ao_canal": false
+  },
+  {
+   "quarto": "Balcony",
+   "noite": "2026-12-16",
+   "de": 652.0,
+   "para": 890.46,
+   "direcao": "sobe",
+   "status": "muito_atras",
+   "vendidas": 0,
+   "base": "quarto",
+   "total": 6,
+   "gravado_em": "2026-12-11T16:59:02+00:00",
    "chegou_ao_canal": false
   }
  ]

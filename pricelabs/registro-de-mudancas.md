@@ -8285,6 +8285,27 @@ Público aproximado (×0,59): King Spa 7 ~R$ 870, Balcony ~R$ 690. Chega aos can
 
 **Booking (13→14/12):** Recanto 7562933 R$ 439 (razão 0,58 contra a Moinhos a R$ 763); Villa 14824789 R$ 597 (0,52 contra a Balcony a R$ 1.141). Ids, nomes e endereços conferem.
 
+## 11/12/2026 13:53 BRT — rotina leve: mais 4 cancelamentos da Booking (rajada), 2 reservas diretas; noites reabertas da King Spa 7 saem da proteção
+
+**Beds24 desde 10:53:** 2 reservas diretas novas: King Spa 7 18→20/12 e Moinhos 11→13/12 (Recanto agora com 14 de 16 vendidas no fim de semana; degrau 3 mantido). 4 cancelamentos da Booking entre 12:14 e 13:37 BRT: King Spa 7 13→15/12 e 14/12, King Spa 7 16/12 e Panorâmica I 28→30/12. **Vigia: nova "rajada de cancelamentos"** (a segunda do dia). Várias reservas antigas foram alteradas sem mudar o saldo; a Balcony de 12/12 não tem mais unidade fechada sem reserva. Nenhuma reserva abaixo do planejado.
+
+**Saldo da King Spa 7:** 13/12 3/7; 14/12 4/7 (3 livres); 15/12 7/7; 16/12 6/7 (1 livre); 18/12 5/7; 19/12 6/7. **Envio de hoje:** 13:43 BRT; levou aos canais a rotina das 07:53 e as estadias das 10:53 (passos marcados). King Spa 7 e Panorâmica I recalculadas (a King Spa 7 fica sem cota até amanhã 07:57).
+
+**Gravado e conferido (8 datas, 13:58 BRT):**
+
+| Mudança | Onde | Antes | Depois | Como desfazer |
+|---|---|---|---|---|
+| Noite reaberta sai da proteção de esgotada para a escada (4/7) | King Spa 7 14/12 | R$ 3.043 (piso, sem teto) | R$ 1.777 (88%) | voltar a piso 222% sem teto |
+| Noite reaberta sai da proteção (6/7) | King Spa 7 16/12 | R$ 3.043 | R$ 1.710 (81%) | voltar a piso 222% sem teto |
+| Escada, um degrau (venda direta nova) | King Spa 7 18 e 19/12 | R$ 1.474 | R$ 1.616 (71%) | voltar a 56% |
+| Regra G com trava (King Spa livre) | Balcony 14/12; 16/12; 18/12; 19/12 | R$ 687; R$ 652; R$ 1.170; R$ 1.170 | R$ 890; R$ 890; R$ 1.344; R$ 1.286 | voltar o % anterior |
+
+O preço de 14/12 e 16/12 é o da escada do motor para a ocupação de cada noite, calculado sem a proteção. A Balcony sobe pela Regra G porque, com a King Spa 7 reaberta, a regra dos 80% deixou de valer nessas noites.
+
+**Segurado:** King Spa 7 13/12 (+15% com cancelamento na noite) e 17/12; volta ao plano de 09/11 em 18-19/12 (R$ 2.460-2.632); Moinhos, Panorâmica I e II e Afrodite em 28/12 (plano de 09/11, mesmo com o cancelamento da Panorâmica I); Balcony 17/12 e 28/12.
+
+**Booking (14→16/12):** Recanto 7562933 R$ 1.249 (razão 0,58 contra a Panorâmica I a R$ 2.172); Villa 14824789 R$ 1.065 (0,66 contra a Balcony a R$ 1.618). Ids e endereços conferem.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

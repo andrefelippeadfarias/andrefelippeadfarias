@@ -102,6 +102,22 @@ async function principal() {
       });
     }
 
+    await passo('visão geral começa pelo veredito', async () => {
+      await ir(page, 'geral');
+      const frase = await page.textContent('.veredito .veredito-frase', { timeout: 5000 });
+      if (!frase || frase.length < 10) throw new Error(`veredito vazio: ${frase}`);
+      const primeiro = await page.evaluate(() => document.querySelector('#conteudo').firstElementChild.className);
+      if (!/veredito/.test(primeiro)) throw new Error(`o primeiro bloco é ${primeiro}`);
+    });
+
+    await passo('ao vivo: texto de fora em linha, com a legenda', async () => {
+      await ir(page, 'aovivo');
+      await page.waitForSelector('.tabela .de-fora', { timeout: 8000 });
+      await page.waitForSelector('.legenda-de-fora:not([hidden]):text("pode ter sido escolhido por um invasor")');
+      const vazio = await page.evaluate(() => document.querySelector('#conteudo').innerText.includes('(vazio)'));
+      if (vazio) throw new Error('"(vazio)" aparece no Ao vivo');
+    });
+
     await passo('detalhe de evento abre e fecha', async () => {
       await ir(page, 'eventos');
       await page.click('.item-evento');
@@ -142,6 +158,7 @@ async function principal() {
       await page.click('.topo-acoes button:has-text("Soltar tudo")');
       await page.waitForSelector('dialog.dialogo[open] code.comando');
       await page.click('dialog.dialogo button:has-text("Pedir para soltar tudo")');
+      await page.waitForSelector('.aviso-titulo:text("Pedido guardado")', { timeout: 5000 });
       await page.waitForSelector('.pendencia:not([hidden])', { timeout: 20000 });
       const prazo1 = await page.textContent('.pendencia-prazo');
       await page.waitForTimeout(2100);
@@ -152,7 +169,9 @@ async function principal() {
     await passo('config: mudar, conferir, antes e depois', async () => {
       await ir(page, 'config');
       await page.waitForSelector('.campo-config');
-      const campo = page.locator('.campo-config input[type=number]:not([disabled])').nth(1);
+      // "Versão do formato do config" (de 1 a 1) aparece como texto, sem caixa de edição
+      await page.waitForSelector('.campo-config .valor-fixo');
+      const campo = page.locator('.campo-config input[type=number]:not([disabled])').first();
       const atual = Number(await campo.inputValue());
       await campo.fill(String(atual === 0 ? 1 : atual - 1));
       await page.waitForSelector('.barra-config-contagem:text("1 mudança")');
@@ -182,6 +201,19 @@ async function principal() {
       await page.click('.topo-acoes .botao-icone');
     });
     await ctx.close();
+
+    await passo('celular: o botão Mais dá acesso às outras telas', async () => {
+      const c = await navegador.newContext({ viewport: { width: 390, height: 844 }, colorScheme: 'dark' });
+      const p = await c.newPage();
+      vigiar(p, 'celular mais');
+      await entrar(p);
+      const visiveis = await p.locator('.lateral .menu .menu-item:visible').count();
+      if (visiveis !== 5) throw new Error(`${visiveis} botões na barra inferior`);
+      await p.click('.lateral .menu-item:has-text("Mais")');
+      await p.click('.menu-mais-painel .menu-item:has-text("Sistema")');
+      await p.waitForSelector('.cabecalho-tela h1:text-is("Sistema")', { timeout: 5000 });
+      await c.close();
+    });
 
     // -- fotos: 8 telas x 2 tamanhos x 2 temas -------------------------------------------------
     for (const [tam, viewport] of [['computador', { width: 1440, height: 900 }], ['celular', { width: 390, height: 844 }]]) {

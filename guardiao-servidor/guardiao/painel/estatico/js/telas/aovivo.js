@@ -107,7 +107,7 @@ const QUADROS = [
     id: 'saida', titulo: 'Conexões de saída', icone: 'rede', tipos: ['conexao_saida'],
     corpo(fatos, mem) {
       const lista = itens(fatos, 'conexao_saida');
-      return tabela(['Programa', 'Destino', 'Alcance', 'Conexões'], lista.map((i) => [
+      return tabela(['Programa', 'Destino', 'Alcance', 'Qtd.'], lista.map((i) => [
         cel(i, 'exe', nomeDoPrograma),
         `${i.dados.ip_remoto ?? '—'}:${i.dados.porta_remota ?? '—'}`,
         alcance(i.dados.alcance_remoto),
@@ -117,7 +117,7 @@ const QUADROS = [
     },
   },
   {
-    id: 'processos', titulo: 'Processos', icone: 'processador', tipos: ['processo'],
+    id: 'processos', titulo: 'Processos', icone: 'processador', tipos: ['processo'], largo: true,
     corpo(fatos, mem) {
       const lista = itens(fatos, 'processo').slice()
         .sort((a, b) => (b.dados.cpu_pct || 0) - (a.dados.cpu_pct || 0) || (b.dados.mem_kb || 0) - (a.dados.mem_kb || 0));
@@ -157,7 +157,7 @@ const QUADROS = [
         cel(i, 'usuario'),
         i.dados.ip_origem ? cel(i, 'ip_origem') : cel(i, 'terminal'),
         i.dados.remota ? pastilha('aviso', `remota · ${i.dados.servico || ''}`) : pastilha('neutro', 'no console'),
-        cel(i, 'desde', (v) => formato.idade(v)),
+        hostil(i, 'desde') ? cel(i, 'desde') : el('span', { classe: 'quebra', texto: i.dados.desde ? formato.idade(i.dados.desde) : '—' }),
       ]), { max: 8, memoria: mem, rotulo: 'Sessões abertas', chave: (n) => lista[n].chave, vazio: 'Ninguém conectado agora.' });
     },
   },
@@ -176,7 +176,7 @@ const QUADROS = [
         ]), { max: 6, numericas: [1], memoria: mem.contas, rotulo: 'Contas', chave: (n) => contas[n].chave }),
         subtitulo('Chaves SSH autorizadas'),
         tabela(['Conta', 'Tipo', 'Impressão'], chaves.map((i) => [
-          cel(i, 'usuario'), cel(i, 'tipo'), cel(i, 'impressao', (v) => (String(v).length > 26 ? `${String(v).slice(0, 26)}…` : String(v))),
+          cel(i, 'usuario'), cel(i, 'tipo'), cel(i, 'impressao', (v) => (String(v).length > 20 ? `${String(v).slice(0, 20)}…` : String(v))),
         ]), { max: 6, memoria: mem.chaves, rotulo: 'Chaves SSH', chave: (n) => chaves[n].chave, vazio: 'Nenhuma chave autorizada.' }),
       ];
     },
@@ -184,7 +184,7 @@ const QUADROS = [
     rotuloContagem: 'chaves',
   },
   {
-    id: 'agendamentos', titulo: 'Agendamentos', icone: 'relogio', tipos: ['agendamento', 'unidade_systemd'],
+    id: 'agendamentos', titulo: 'Agendamentos', icone: 'relogio', tipos: ['agendamento', 'unidade_systemd'], largo: true,
     corpo(fatos, mem) {
       const lista = itens(fatos, 'agendamento');
       const timers = itens(fatos, 'unidade_systemd').filter((i) => i.dados.tipo === 'timer');
@@ -258,7 +258,7 @@ const QUADROS = [
     rotuloContagem: 'bloqueados',
   },
   {
-    id: 'docker', titulo: 'Docker', icone: 'docker', tipos: ['docker', 'conteiner'],
+    id: 'docker', titulo: 'Docker', icone: 'docker', tipos: ['docker', 'conteiner'], largo: true,
     corpo(fatos, mem) {
       const dk = itens(fatos, 'docker')[0];
       const lista = itens(fatos, 'conteiner');
@@ -497,12 +497,12 @@ export default {
       el('h1', { texto: 'Ao vivo' }),
       el('p', { texto: 'Tudo o que o Guardião vigia. Portas e processos a cada 10 s, sessões a cada minuto, o resto a cada 15 min.' }),
     ]));
-    const grade = el('div', { classe: 'grade-auto' });
+    const grade = el('div', { classe: 'grade-auto grade-quadros' });
     partes = { quadros: {}, seq: null };
     for (const q of QUADROS) {
       const atualizado = el('span', { classe: 'cartao-meta' });
       const contagem = el('span', { classe: 'quadro-contagem' });
-      const c = cartao({ titulo: q.titulo, icone: q.icone, extra: el('span', { classe: 'quadro-estado' }, [contagem, atualizado]) });
+      const c = cartao({ titulo: q.titulo, icone: q.icone, classe: q.largo ? 'quadro-largo' : '', extra: el('span', { classe: 'quadro-estado' }, [contagem, atualizado]) });
       c.corpo.append(esqueleto(3));
       grade.append(c.cartao);
       partes.quadros[q.id] = { corpo: c.corpo, atualizado, contagem, mem: {}, prazos: [], sig: null, quando: null };

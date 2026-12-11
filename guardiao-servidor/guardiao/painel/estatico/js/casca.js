@@ -54,20 +54,57 @@ export function criarCasca(raiz, opcoes) {
   limpar(raiz);
   const { estado } = opcoes;
 
-  // -- barra lateral --------------------------------------------------------------------
+  // -- barra lateral (no celular: barra inferior com 4 telas e o botão "Mais" com as outras) ---
+  const PRINCIPAIS = 4;
   const itens = new Map();
+  const itensMais = new Map();
   const menu = el('ul', { classe: 'menu' });
-  for (const tela of opcoes.telas) {
-    const item = el('button', { classe: 'menu-item', atributos: { type: 'button' } }, [
-      icone(tela.icone), el('span', { classe: 'menu-rotulo', texto: tela.curto || tela.titulo }),
-    ]);
-    item.addEventListener('click', () => opcoes.aoIr(tela.id));
-    itens.set(tela.id, item);
-    menu.append(el('li', {}, item));
+  const painelMais = el('ul', { classe: 'menu-mais-painel', atributos: { id: 'menu-mais', hidden: true,
+    'aria-label': 'Mais telas' } });
+  const botaoMais = el('button', { classe: 'menu-item', atributos: { type: 'button', 'aria-expanded': 'false',
+    'aria-controls': 'menu-mais' } }, [icone('mais'), el('span', { classe: 'menu-rotulo', texto: 'Mais' })]);
+  function abrirMais(abrir) {
+    painelMais.hidden = !abrir;
+    botaoMais.setAttribute('aria-expanded', abrir ? 'true' : 'false');
   }
+  botaoMais.addEventListener('click', (ev) => {
+    ev.stopPropagation();
+    abrirMais(painelMais.hidden);
+  });
+  document.addEventListener('click', (ev) => {
+    if (!painelMais.hidden && !painelMais.contains(ev.target)) abrirMais(false);
+  });
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape' && !painelMais.hidden) {
+      abrirMais(false);
+      botaoMais.focus();
+    }
+  });
+  opcoes.telas.forEach((tela, n) => {
+    const criar = () => {
+      const b = el('button', { classe: 'menu-item', atributos: { type: 'button' } }, [
+        icone(tela.icone), el('span', { classe: 'menu-rotulo', texto: tela.curto || tela.titulo }),
+      ]);
+      b.addEventListener('click', () => {
+        abrirMais(false);
+        opcoes.aoIr(tela.id);
+      });
+      return b;
+    };
+    const item = criar();
+    itens.set(tela.id, item);
+    menu.append(el('li', { classe: n >= PRINCIPAIS ? 'menu-extra' : '' }, item));
+    if (n >= PRINCIPAIS) {
+      const extra = criar();
+      itensMais.set(tela.id, extra);
+      painelMais.append(el('li', {}, extra));
+    }
+  });
+  menu.append(el('li', { classe: 'menu-li-mais' }, botaoMais));
   const lateral = el('nav', { classe: 'lateral', atributos: { 'aria-label': 'Telas do painel' } }, [
     el('div', { classe: 'marca' }, [icone('escudo'), el('span', { texto: 'Guardião' })]),
     menu,
+    painelMais,
     el('div', { classe: 'lateral-rodape', texto: estado.sessao && estado.sessao.versao ? `versão ${estado.sessao.versao}` : '' }),
   ]);
 
@@ -210,10 +247,14 @@ export function criarCasca(raiz, opcoes) {
   }
 
   function marcar(id) {
-    for (const [chave, item] of itens) {
-      if (chave === id) item.setAttribute('aria-current', 'page');
-      else item.removeAttribute('aria-current');
+    for (const mapa of [itens, itensMais]) {
+      for (const [chave, item] of mapa) {
+        if (chave === id) item.setAttribute('aria-current', 'page');
+        else item.removeAttribute('aria-current');
+      }
     }
+    if (itensMais.has(id)) botaoMais.setAttribute('aria-current', 'page');
+    else botaoMais.removeAttribute('aria-current');
   }
 
   return { conteudo, avisar, atualizar, tique, marcar, desenharBotaoTema };

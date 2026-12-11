@@ -164,10 +164,21 @@ function controleListaObjeto(campo, idCampo) {
   return caixa;
 }
 
+/** Campo de um valor só (mínimo igual ao máximo): não há o que escolher. */
+function valorFixo(campo) {
+  return campo.tipo === 'int' && Number.isFinite(campo.minimo) && campo.minimo === campo.maximo;
+}
+
 function controle(campo, idCampo) {
   const valor = atual(campo.caminho);
   const desligado = campo.somente_cli === true;
   let c;
+  if (valorFixo(campo)) {
+    return el('p', { classe: 'valor-fixo mono', atributos: { id: idCampo } }, [
+      el('strong', { texto: String(valor ?? campo.minimo) }),
+      el('span', { classe: 'pequeno texto-2', texto: ' · valor fixo, não se muda' }),
+    ]);
+  }
   if (campo.tipo === 'bool') {
     c = el('input', { atributos: { type: 'checkbox', role: 'switch', id: idCampo, checked: valor === true } });
     c.addEventListener('change', () => mudar(campo.caminho, c.checked));
@@ -200,6 +211,7 @@ function controle(campo, idCampo) {
 }
 
 function faixaDoCampo(campo) {
+  if (valorFixo(campo)) return null;
   if (campo.tipo !== 'int' || campo.minimo === null || campo.maximo === null) return null;
   return `de ${campo.minimo} a ${campo.maximo}${campo.nulo ? '; vazio para não usar' : ''}`;
 }
@@ -213,7 +225,8 @@ function desenharCampo(campo) {
   const faixa = faixaDoCampo(campo);
   const no = el('div', { classe: `campo-config${Object.hasOwn(partes.mudancas, campo.caminho) ? ' alterado' : ''}` }, [
     el('div', { classe: 'campo-config-cabecalho' }, [
-      el('label', { classe: 'campo-config-rotulo', texto: campo.rotulo, atributos: { for: idCampo } }), marcas,
+      valorFixo(campo) ? el('span', { classe: 'campo-config-rotulo', texto: campo.rotulo })
+        : el('label', { classe: 'campo-config-rotulo', texto: campo.rotulo, atributos: { for: idCampo } }), marcas,
     ]),
     el('p', { classe: 'pequeno texto-2', texto: campo.ajuda, atributos: { id: idAjuda } }),
     el('div', { classe: 'campo-config-controle' }, controle(campo, idCampo)),

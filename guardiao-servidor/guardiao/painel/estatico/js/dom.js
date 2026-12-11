@@ -12,7 +12,7 @@ const ICONES = {
   alerta: '#i-alerta', relogio: '#i-relogio', rede: '#i-rede', disco: '#i-disco', processador: '#i-processador',
   memoria: '#i-memoria', porta: '#i-porta', chave: '#i-chave', usuario: '#i-usuario', docker: '#i-docker',
   banco: '#i-banco', certificado: '#i-certificado', pacote: '#i-pacote', ferramenta: '#i-ferramenta',
-  cerebro: '#i-cerebro', sair: '#i-sair', arquivo: '#i-arquivo', olho: '#i-olho',
+  cerebro: '#i-cerebro', sair: '#i-sair', arquivo: '#i-arquivo', olho: '#i-olho', mais: '#i-mais',
 };
 
 // Atributos que nunca passam por el(): eventos, links, estilo embutido.
@@ -215,15 +215,23 @@ export function tabela(colunas, linhas, opcoes = {}) {
         const td = el('td', { classe: numericas.has(j) ? 'num' : '' });
         if (celula instanceof Node) {
           td.append(celula);
-          if (celula.classList && celula.classList.contains('de-fora')) temDeFora = true;
+          if (celula.classList && celula.classList.contains('de-fora')) {
+            temDeFora = true;
+            td.classList.add('td-de-fora');
+          }
+          if (celula.classList && celula.classList.contains('caixa-invasor')) td.classList.add('td-caixa');
         } else if (hostis.has(j) && opcoes.hostisEmCaixa) {
           td.append(caixaDoInvasor(celula, { compacta: true }));
+          td.classList.add('td-caixa');
         } else if (hostis.has(j)) {
           td.append(deFora(celula));
           td.classList.add('td-de-fora');
           temDeFora = true;
+        } else {
+          const t = celula === null || celula === undefined ? '—' : String(celula);
+          td.textContent = t;
+          if (t.length > 22) td.classList.add('longa');
         }
-        else td.textContent = celula === null || celula === undefined ? '—' : String(celula);
         tr.append(td);
       });
       corpo.append(tr);

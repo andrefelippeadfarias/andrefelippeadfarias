@@ -548,6 +548,66 @@
     }
    }
   }
+,
+  "ia": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "servicos_publicos_aceitos": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 20,
+     "uniqueItems": true,
+     "items": {"type": "string", "pattern": "^(anythingllm|chroma|comfyui|dify|flowise|jupyter|langflow|litellm|llama_cpp|lm_studio|localai|mcp|milvus|mlflow|n8n|ollama|open_webui|openclaw|qdrant|ray|text_generation_webui|vllm|weaviate)$"},
+     "default": [],
+     "description": "Serviços de IA (nomes de ia.SERVICOS) que o dono expõe de propósito."
+    },
+    "clientes_aceitos": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 20,
+     "uniqueItems": true,
+     "items": {"type": "string", "pattern": "^(/[A-Za-z0-9._/+-]{1,254}|[A-Za-z0-9_.@:-]{1,240}\\.service)$", "not": {"pattern": "\\.\\."}},
+     "default": [],
+     "description": "Programas ou serviços do systemd que podem usar a IA local."
+    },
+    "agentes_aceitos": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 20,
+     "uniqueItems": true,
+     "items": {"type": "string", "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]{0,63}$"},
+     "default": [],
+     "description": "Serviços ou contas onde um agente de IA pode rodar sem confirmações."
+    },
+    "ferramentas_aceitas": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 20,
+     "uniqueItems": true,
+     "items": {"type": "string", "pattern": "^(anydesk|atera|bore|chisel|cyberstrike|dwagent|feroxbuster|ffuf|frpc|frps|gitleaks|gobuster|gost|hexstrike|hydra|lazagne|ligolo|linpeas|localtunnel|masscan|medusa|meshagent|mimipenguin|msfconsole|msfvenom|ngrok|noseyparker|nuclei|pentagi|pinggy|pspy|rustdesk|screenconnect|sliver|splashtop|sqlmap|teamviewer|trufflehog|wpscan|zmap)$"},
+     "default": [],
+     "description": "Ferramentas da lista (ia.FERRAMENTAS) que o dono usa de verdade."
+    },
+    "pastas_de_projeto": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 20,
+     "uniqueItems": true,
+     "items": {"type": "string", "pattern": "^/[A-Za-z0-9._@%+=:,~/ -]{0,1023}$", "not": {"pattern": "(^|/)\\.\\.(/|$)"}},
+     "default": [],
+     "description": "Pastas onde mais procurar arquivos de agente de IA e chaves de API."
+    },
+    "limiar_sondas": {"type": "integer", "minimum": 2, "maximum": 100, "default": 5, "description": "Sondagens de IA ou de segredos de um IP, na janela web, que viram evento."},
+    "limiar_plugins": {"type": "integer", "minimum": 5, "maximum": 200, "default": 15, "description": "Plugins distintos do WordPress sondados por um IP na janela web."},
+    "rastreadores_limiar": {"type": "integer", "minimum": 50, "maximum": 100000, "default": 600, "description": "Pedidos de rastreadores de IA na janela web que pesam no site."},
+    "lenta_janela_h": {"type": "integer", "minimum": 1, "maximum": 24, "default": 6, "description": "Janela da pulverização lenta de senhas, em horas."},
+    "lenta_ips": {"type": "integer", "minimum": 5, "maximum": 1000, "default": 25, "description": "IPs distintos, cada um com poucas tentativas, que contam como pulverização."},
+    "lenta_max_por_ip": {"type": "integer", "minimum": 1, "maximum": 20, "default": 4, "description": "Tentativas por IP que ainda contam como poucas."},
+    "rajada_janela_s": {"type": "integer", "minimum": 60, "maximum": 3600, "default": 600, "description": "Janela da invasão em velocidade de máquina, em segundos."},
+    "rajada_grupos": {"type": "integer", "minimum": 2, "maximum": 6, "default": 3, "description": "Grupos distintos de detector com alerta grave na janela da rajada."}
+   }
+  }
  },
  "allOf": [
   {

@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 
 import guardiao
-from guardiao import comandos, config, fotografia, higiene, modelos, principal as princ, sistema, tempo
+from guardiao import comandos, config, fotografia, higiene, iscas_ia, modelos, principal as princ, sistema, tempo
 from guardiao.acoes.executor import Executor
 from guardiao.alertas import mensagens, relatorio, telegram
 from guardiao.cerebro import avaliacao
@@ -970,6 +970,55 @@ def _recarregar_config(amb):
     return amb.cfg
 
 
+# -- iscas-ia -----------------------------------------------------------------------------
+def _cmd_iscas_ia(amb, args, saida, entrada) -> int:
+    """Mostra (ou, com --confirmar, cria) as iscas de chave de IA e as põe em iscas.arquivos."""
+    itens = iscas_ia.planejar_iscas(amb.cfg, iscas_ia.contas_do_sistema(amb))
+    no_config = set(amb.cfg["iscas"]["arquivos"])
+    faltam = [i for i in itens if not iscas_ia.existe(amb, i["caminho"])]
+    existentes = [i for i in itens if i not in faltam]
+    if not args.confirmar:
+        _escrever(saida, "Iscas de chave de IA: arquivos falsos que ninguém de bem abre. Se alguém abrir, você é avisado.")
+        for i in existentes:
+            vigiada = "já vigiada" if i["caminho"] in no_config else "existe, mas não está no config"
+            _escrever(saida, f"  já existe: {i['caminho']} ({vigiada})")
+        for i in faltam:
+            _escrever(saida, f"  criaria:   {i['caminho']} (modo {i['modo']:04o}, dono {i['conta']})")
+        if faltam:
+            _escrever(saida, "Nada foi mudado. Para criar, rode: sudo guardiao iscas-ia --confirmar")
+        return 0
+    criadas = []
+    for i in faltam:
+        try:
+            iscas_ia.criar_isca(amb, i)
+        except iscas_ia.IscaRecusada as e:
+            _escrever(saida, f"  não criei {i['caminho']}: {e}")
+            continue
+        except OSError as e:
+            _escrever(saida, f"  não criei {i['caminho']} ({type(e).__name__})")
+            continue
+        criadas.append(i["caminho"])
+        _escrever(saida, f"  criei {i['caminho']}")
+    for i in existentes:
+        if i["caminho"] not in no_config:
+            _escrever(saida, f"  {i['caminho']} já existia e não é minha: não mexi nem pus no config")
+    arquivo = amb.arquivo_config if amb.arquivo_config is not None else Path(args.config)
+    try:
+        acrescentados, sobra = iscas_ia.acrescentar_no_config(amb, arquivo, criadas)
+    except (config.ConfigInvalida, OSError, ValueError) as e:
+        raise _Falha(f"as iscas foram criadas, mas não consegui gravar o config ({type(e).__name__}); "
+                     f"ponha os caminhos em iscas.arquivos à mão") from None
+    for caminho in sobra:
+        _escrever(saida, f"  {caminho} não coube em iscas.arquivos (máximo {iscas_ia.MAX_ISCAS_NO_CONFIG})")
+    if acrescentados:
+        _escrever(saida, f"Config gravado: {len(acrescentados)} iscas novas em iscas.arquivos.")
+    if not criadas and not faltam:
+        _escrever(saida, "Todas as iscas já existem. Nada a criar.")
+    _escrever(saida, "Falta um passo: carregar as regras de vigia e reiniciar o Guardião:")
+    _escrever(saida, f"  {iscas_ia.PASSO_FINAL}")
+    return 0
+
+
 # -- argumentos ----------------------------------------------------------------------------
 def _parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="guardiao", description="Guardião do Servidor")
@@ -1012,6 +1061,8 @@ def _parser() -> argparse.ArgumentParser:
     novo("avisar-falha", help="uso do systemd: avisa pelo Telegram que o serviço caiu")
     s = novo("ensaio", help="ensaio do firewall")
     s.add_argument("--confirmar", action="store_true")
+    s = novo("iscas-ia", help="mostra ou cria as iscas de chave de IA")
+    s.add_argument("--confirmar", action="store_true", help="cria as que faltam e grava o config")
     return p
 
 
@@ -1039,6 +1090,7 @@ COMANDOS = {
     "testar-alerta": _simples("testar_alerta"),
     "ensaio": _cmd_ensaio,
     "avisar-falha": _cmd_avisar_falha,
+    "iscas-ia": _cmd_iscas_ia,
 }
 
 

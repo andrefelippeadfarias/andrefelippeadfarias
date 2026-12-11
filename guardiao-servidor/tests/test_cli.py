@@ -223,7 +223,7 @@ class TestChecklist(BaseCli):
         self.assertEqual(codigo, 1)
         lista = json.loads(texto)
         resultados = [modelos.Resultado.de_dict(d) for d in lista]
-        self.assertEqual(len(resultados), 100)
+        self.assertEqual(len(resultados), 106)
         ssh = next(r for r in resultados if r.id == "SSH-01")
         self.assertEqual(ssh.veredito, "falhou")
 
@@ -246,7 +246,7 @@ class TestChecklist(BaseCli):
     def test_coleta_real_no_simulador(self):
         codigo, texto = self.rodar("checklist", "--json")
         self.assertIn(codigo, (0, 1))
-        self.assertEqual(len(json.loads(texto)), 100)
+        self.assertEqual(len(json.loads(texto)), 106)
 
 
 class TestLinhaDeBase(BaseCli):

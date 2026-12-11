@@ -1,14 +1,20 @@
 # Ataques com inteligência artificial: estudo e defesas do Guardião (versão 1.2)
 
-Este documento responde a um pedido do dono: estudar os ataques com inteligência artificial que estão acontecendo e aprimorar o Guardião contra eles. Ele tem três partes: o que a pesquisa encontrou, o que o Guardião já fazia e o que passa a fazer.
+Este documento responde a um pedido do dono: estudar os ataques com inteligência artificial que estão acontecendo e aprimorar o Guardião contra eles. Ele tem três partes: o que a pesquisa encontrou, o que o Guardião já fazia e o que ele faz agora.
 
 ## Para o dono (leia só esta parte)
 
 1. **A IA não inventou ataques novos. Ela deixou os ataques de sempre mais rápidos e mais baratos.** É o que dizem os órgãos públicos de segurança (CISA, NCSC) e os relatórios dos fabricantes. Uma falha de plugin de WordPress hoje é explorada em horas, não em dias. Um invasor conduzido por IA faz em minutos o que levava uma tarde.
 2. **O seu servidor tem três pontos que os atacantes com IA procuram:** os sites WordPress, os serviços de IA e de automação (Ollama, n8n) e os agentes de IA de programação que rodam com acesso ao servidor.
 3. **O desenho do Guardião já estava certo para esse cenário**, e a pesquisa confirma: ele decide por regra fixa e age sozinho na hora; a IA dele só responde uma letra e nunca libera nada; texto de log é tratado como texto do invasor. Tudo isso é exatamente o que as fontes recomendam contra ataques na velocidade da máquina e contra quem tenta enganar a IA do defensor.
-4. **O que entra agora:** doze detectores novos (grupo "Ataques com IA"), seis verificações novas no checklist, iscas de chave de IA prontas e avisos melhores nas mensagens de confirmação. A lista está na seção 4.
+4. **O que já está pronto:** doze detectores novos (grupo "Ataques com IA"), seis verificações novas no checklist, iscas de chave de IA e avisos melhores nas mensagens de confirmação. A lista está na seção 4.
 5. **O que continua na sua mão**, porque nenhum programa dentro do servidor resolve: manter WordPress, plugins e n8n atualizados; ligar a senha de duas etapas do seu Telegram; nunca colar no terminal um comando que veio de página ou de mensagem; nunca passar código de confirmação por telefone, WhatsApp ou e-mail.
+
+**Depois de atualizar o Guardião, faça três coisas:**
+
+1. Rode o checklist: `sudo guardiao checklist`. Veja a categoria IA.
+2. Crie as iscas de chave de IA: `sudo guardiao iscas-ia`, depois `sudo guardiao iscas-ia --confirmar` e, por fim, `sudo /opt/guardiao/instalacao/instalar.sh --regras`.
+3. Abra o painel e olhe o quadro "IA no servidor" na tela Ao vivo.
 
 ## 1. Como a pesquisa foi feita, e os limites dela
 
@@ -35,7 +41,7 @@ As três situações usadas nas tabelas: **em uso real** (há caso documentado),
 | Enganar a IA do defensor | Demonstrado em laboratório: texto plantado em log engana ferramentas de defesa com IA em 26% a 88% dos testes | Não há caso real público. E não afeta um defensor cuja IA não decide nem libera nada |
 | Golpes contra o dono | "ClickFix" (convencer a colar um comando) virou um dos principais meios de infecção; roubo de conta de WhatsApp e Telegram pelo código lidera as reclamações no Brasil | Vídeo falso em tempo real contra dono de servidor pequeno ainda é raro |
 
-## 3. Os 63 ataques, o que o Guardião já tinha e o que entra
+## 3. Os 63 ataques, o que o Guardião já tinha e o que ele faz agora
 
 Os códigos (DAC-01, DIA-07, IA-03…) são os dos detectores e das verificações do Guardião. Os do grupo DIA e da categoria IA são novos.
 
@@ -143,18 +149,18 @@ Os códigos (DAC-01, DIA-07, IA-03…) são os dos detectores e das verificaçõ
 
 | Código | O que detecta | Ataque que motivou | O que o Guardião faz |
 |---|---|---|---|
-| DIA-01 | Serviço de IA ou de automação escutando em endereço público (Ollama, n8n, Langflow, Open WebUI, ComfyUI, Jupyter, LiteLLM, MCP, banco vetorial) | PoeLLM, Ollama sequestrado, n8n e Langflow explorados | Avisa; fecha a porta do Ollama por prazo |
-| DIA-02 | Programa que não é da lista falando com a IA local | PromptLock (malware que usa o Ollama da vítima para escrever os próprios comandos) | Avisa e guarda evidências; congela se for conta de site ou programa em pasta temporária |
+| DIA-01 | Serviço de IA ou de automação escutando em endereço público (Ollama, n8n, Langflow, Open WebUI, ComfyUI, Jupyter, LiteLLM, MCP, banco vetorial) | PoeLLM, Ollama sequestrado, n8n e Langflow explorados | Só avisa (com urgência máxima se for o Ollama). A porta do Ollama já fica fechada pela tabela do Guardião; os outros serviços você fecha. O que é aberto de propósito vai em `ia.servicos_publicos_aceitos` |
+| DIA-02 | Programa que não é da lista falando com a IA local | PromptLock (malware que usa o Ollama da vítima para escrever os próprios comandos) | Avisa e guarda evidências; congela por prazo se for conta de site, programa em pasta temporária ou programa apagado do disco |
 | DIA-03 | Modelo novo, apagado ou trocado no Ollama | Uso gratuito e troca de modelo em Ollama invadido | Avisa |
-| DIA-04 | Agente de IA de linha de comando rodando sem confirmações, ou iniciado por outro programa e não por uma pessoa | s1ngularity: o malware chamou os agentes instalados com as opções que pulam as confirmações | Congela e avisa (se não foi uma pessoa que iniciou); só avisa se foi |
-| DIA-05 | Arquivo de regras ou de configuração de agente de IA com texto invisível, com comando de rede, com endereço de API trocado, ou alterado desde a linha de base | "Rules file backdoor" e configurações que executam antes do pedido de confiança | Avisa |
-| DIA-06 | Chave de API de IA em arquivo dentro de um site ou legível por outras contas | Roubo de chaves de IA (LLMjacking) | Avisa, sem nunca guardar a chave |
-| DIA-07 | Um IP sondando serviços de IA, arquivos de segredo ou muitos plugins nos sites | Varredura automática antes da invasão | Bloqueia o IP (se o bloqueio pelos sites estiver ligado) e avisa |
+| DIA-04 | Agente de IA de linha de comando rodando sem confirmações, ou iniciado por outro programa e não por uma pessoa | s1ngularity: o malware chamou os agentes instalados com as opções que pulam as confirmações | Avisa e guarda evidências; congela por prazo se ninguém iniciou o agente num terminal. O que é de propósito vai em `ia.agentes_aceitos` |
+| DIA-05 | Arquivo de regras ou de configuração de agente de IA com texto invisível, com comando de rede, com endereço de API trocado, ou alterado desde a linha de base | "Rules file backdoor" e configurações que executam antes do pedido de confiança | Avisa; com urgência maior se há texto invisível, endereço de API trocado ou comando de rede que roda sozinho |
+| DIA-06 | Chave de API de IA em arquivo dentro de um site ou legível por outras contas | Roubo de chaves de IA (LLMjacking) | Avisa, sem nunca guardar a chave; com urgência maior se o site entrega o arquivo para qualquer um |
+| DIA-07 | Um IP sondando serviços de IA, arquivos de segredo ou muitos plugins nos sites | Varredura automática antes da invasão | Avisa; bloqueia o IP só se `web.bloqueio_automatico` estiver ligado |
 | DIA-08 | Rastreadores de IA pesando nos sites | Raspadores que derrubam sites pequenos | Avisa, com o que fazer |
 | DIA-09 | Tentativas de senha espalhadas por muitos IPs, poucas por IP, ao longo de horas (SSH e WordPress) | Pulverização "baixa e lenta" por redes de proxies | Avisa |
-| DIA-10 | Vários tipos de sinal em poucos minutos (acesso, processo, persistência, contas) | Invasão na velocidade da máquina | Avisa com urgência e sugere isolar |
-| DIA-11 | Ferramenta de ataque, de caça a segredos ou de acesso remoto em execução | Ferramentas ofensivas com agentes; vermes de pacotes; golpe do suporte falso | Avisa; congela se for conta de site |
-| DIA-12 | Comando que baixa algo da internet e executa na hora | ClickFix e scripts de instalação maliciosos | Avisa; congela se for conta de site |
+| DIA-10 | Vários tipos de sinal em poucos minutos (acesso, processo, persistência, contas) | Invasão na velocidade da máquina | Avisa com urgência máxima e sugere isolar com `/isolar`. Não age sozinho |
+| DIA-11 | Ferramenta de ataque, de caça a segredos ou de acesso remoto em execução | Ferramentas ofensivas com agentes; vermes de pacotes; golpe do suporte falso | Avisa e guarda evidências; congela por prazo se for conta de site, pasta temporária ou programa apagado. O que você usa vai em `ia.ferramentas_aceitas` |
+| DIA-12 | Comando que baixa algo da internet e executa na hora | ClickFix e scripts de instalação maliciosos | Avisa e guarda evidências; congela por prazo se for conta de site ou filho do servidor web |
 
 ### Checklist (categoria IA)
 
@@ -162,22 +168,30 @@ Os códigos (DAC-01, DIA-07, IA-03…) são os dos detectores e das verificaçõ
 |---|---|
 | IA-01 | Nenhum serviço de IA ou de automação escuta em endereço público |
 | IA-02 | Só programas conhecidos usam a IA local |
-| IA-03 | Nenhuma chave de API de IA dentro dos sites nem legível por outras contas |
+| IA-03 | Nenhuma chave de API de IA exposta (dentro dos sites ou legível por outras contas) |
 | IA-04 | Nenhum agente de IA configurado para pular as confirmações |
-| IA-05 | Arquivos de regras e de configuração de agentes sem texto invisível nem comando de rede |
+| IA-05 | Arquivos de agentes sem texto invisível, comando de rede nem endereço trocado |
 | IA-06 | Há pelo menos uma isca de chave de IA vigiada |
 
 ### Iscas de chave de IA
 
-Um comando novo do Guardião (`iscas-ia`, descrito no guia de operação quando estiver pronto) cria arquivos falsos com chaves de IA falsas nos lugares onde malware e agentes atacantes procuram. Ninguém legítimo lê esses arquivos; quem ler aciona o alarme mais confiável do Guardião (DAU-01). Cada isca traz também uma linha dirigida a agentes de IA, dizendo que o arquivo é uma armadilha e mandando parar: a pesquisa mostra que isso atrapalha agentes atacantes em laboratório, mas é uma camada a mais e experimental, não uma garantia.
+O comando `iscas-ia` cria arquivos falsos com chaves de IA falsas nos lugares onde malware e agentes atacantes procuram. Ninguém legítimo lê esses arquivos. Quem ler aciona o alarme mais confiável do Guardião (DAU-01). Cada isca traz também uma linha dirigida a agentes de IA, dizendo que o arquivo é uma armadilha e mandando parar. A pesquisa mostra que isso atrapalha agentes atacantes em laboratório, mas é uma camada a mais e experimental, não uma garantia.
+
+Passo a passo:
+
+1. Veja o que seria criado (não muda nada): `sudo guardiao iscas-ia`
+2. Crie as iscas e grave os caminhos em `iscas.arquivos` do config: `sudo guardiao iscas-ia --confirmar`
+3. Carregue as regras de vigia e reinicie o Guardião: `sudo /opt/guardiao/instalacao/instalar.sh --regras`
+
+Sem o passo 3, as iscas existem mas ninguém vigia a leitura delas. O guia de operação (`docs/operacao.md`) tem os detalhes.
 
 ### A IA do próprio Guardião
 
-Nada muda no desenho. A pesquisa confirmou as quatro escolhas que já estavam feitas: quem decide é a regra fixa; a IA responde só uma letra; ela pode agravar um caso, mas nunca absolver; e texto vindo de fora vai entre marcadores, depois de procurar sinais de injeção. Entram padrões novos na detecção de injeção (marcas de modelo de conversa e caracteres invisíveis de etiqueta).
+Nada mudou no desenho. A pesquisa confirmou as quatro escolhas que já estavam feitas: quem decide é a regra fixa; a IA responde só uma letra; ela pode agravar um caso, mas nunca absolver; e texto vindo de fora vai entre marcadores, depois de procurar sinais de injeção. A detecção de injeção ganhou padrões novos (marcas de modelo de conversa e caracteres invisíveis de etiqueta).
 
 ### Confirmações
 
-As mensagens de confirmação do painel passam a dizer, sempre: "O Guardião nunca pede este código por ligação, WhatsApp ou e-mail. Só responda aqui, nesta conversa." Os tetos contra bombardeio de pedidos já entraram com o painel (seis pedidos por hora, uma pendência por vez, três códigos errados cancelam).
+As mensagens de confirmação do painel dizem, sempre: "O Guardião nunca pede este código por ligação, WhatsApp ou e-mail. Só responda aqui, nesta conversa." Os tetos contra bombardeio de pedidos já entraram com o painel (seis pedidos por hora, uma pendência por vez, três códigos errados cancelam).
 
 ## 5. O que fica de fora desta versão, e por quê
 

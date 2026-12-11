@@ -14,7 +14,7 @@ import math
 from datetime import timedelta
 
 import guardiao
-from guardiao import comandos, higiene, modelos, principal, tempo
+from guardiao import comandos, higiene, ia, modelos, principal, tempo
 from guardiao.estado import Armazem
 from guardiao.painel import contrato
 from guardiao.vigia import linha_de_base
@@ -366,6 +366,106 @@ def _guardiao(g, est, partida_em, medidas) -> dict:
     }
 
 
+# -- IA no servidor ------------------------------------------------------------------------
+TIPOS_DE_IA = ("escuta", "cliente_ia", "ollama_modelo", "arquivo_agente", "chave_ia")
+MOTIVOS_DE_AGENTE = contrato.MOTIVOS_DE_AGENTE
+
+
+def _int_ou_nulo(valor):
+    return valor if _e_inteiro(valor) else None
+
+
+def _e_inteiro(valor) -> bool:
+    return isinstance(valor, int) and not isinstance(valor, bool)
+
+
+def _texto_ou_nulo(valor):
+    return _texto(valor) if isinstance(valor, str) and valor else None
+
+
+def _motivos_de_agente(dados: dict) -> list:
+    """Os nomes fixos dos problemas de um arquivo de agente (as regras absolutas do DIA-05)."""
+    motivos = []
+    if _int(dados.get("invisiveis")) > 0:
+        motivos.append("texto_invisivel")
+    if dados.get("url_base_fora") is True:
+        motivos.append("endereco_de_api_trocado")
+    if dados.get("comando_de_rede") is True and dados.get("executa") is True:
+        motivos.append("comando_de_rede")
+    if dados.get("pula_confirmacoes") is True:
+        motivos.append("pula_confirmacoes")
+    return motivos
+
+
+def bloco_ia(por_tipo: dict, cfg) -> dict:
+    """O bloco "ia" do instantâneo, só com texto seguro (nomes fixos, caminhos e números).
+
+    `por_tipo`: tipo de fato -> {"quando": instante ou None, "itens": [dados, ...]}. Tipo ausente é tipo não
+    coletado e vira lista vazia. A linha de comando dos processos só serve para reconhecer o serviço; nunca sai.
+    Usado também pela demonstração, com os fatos de mentira dela.
+    """
+    def itens(tipo):
+        bloco = por_tipo.get(tipo) if isinstance(por_tipo, dict) else None
+        lista = bloco.get("itens") if isinstance(bloco, dict) else None
+        return [d for d in lista if isinstance(d, dict)] if isinstance(lista, list) else []
+
+    cmdlines = {}
+    for p in itens("processo"):
+        if _e_inteiro(p.get("pid")) and isinstance(p.get("cmdline"), str):
+            cmdlines[p["pid"]] = p["cmdline"]
+    teto = contrato.MAX_ITENS_IA
+    servicos = []
+    for e in itens("escuta"):
+        nome = ia.servico_de(e.get("exe"), e.get("unidade"), cmdlines.get(e.get("pid")), None)
+        if nome is None:
+            continue
+        titulo = next((s["titulo"] for s in ia.SERVICOS if s["nome"] == nome), nome)
+        servicos.append({"servico": _texto(nome), "titulo": _texto(titulo), "proto": _texto(e.get("proto")),
+                         "porta": _int(e.get("porta")), "endereco": _texto(e.get("endereco")),
+                         "alcance": _texto(e.get("alcance")), "publico": e.get("alcance") != "loopback",
+                         "aceito": ia.servico_aceito(nome, cfg)})
+    servicos.sort(key=lambda s: (not (s["publico"] and not s["aceito"]), not s["publico"], s["porta"], s["proto"]))
+    clientes = [{"exe": _texto_ou_nulo(c.get("exe")), "unidade": _texto_ou_nulo(c.get("unidade")),
+                 "uid": _int_ou_nulo(c.get("uid")), "conexoes": _int(c.get("conexoes")),
+                 "aceito": ia.cliente_aceito(c.get("exe"), c.get("unidade"), cfg)} for c in itens("cliente_ia")]
+    clientes.sort(key=lambda c: (c["aceito"], -c["conexoes"]))
+    modelos_ = [{"nome": _texto(m.get("nome")), "tamanho": _int_ou_nulo(m.get("tamanho")),
+                 "carregado": m.get("carregado") if isinstance(m.get("carregado"), bool) else None}
+                for m in itens("ollama_modelo")]
+    modelos_.sort(key=lambda m: (m["carregado"] is not True, m["nome"]))
+    agentes = []
+    for a in itens("arquivo_agente"):
+        motivos = _motivos_de_agente(a)
+        if motivos:
+            agentes.append({"caminho": _texto(a.get("caminho")), "classe": _texto(a.get("classe")),
+                            "motivos": motivos})
+    agentes.sort(key=lambda a: a["caminho"])
+    chaves = [{"caminho": _texto(c.get("caminho")),
+               "familias": [_texto(f) for f in c.get("familias") or () if isinstance(f, str)],
+               "exposta_na_web": c.get("exposta_na_web") is True,
+               "legivel_por_outros": c.get("legivel_por_outros") is True} for c in itens("chave_ia")]
+    chaves.sort(key=lambda c: (not c["exposta_na_web"], not c["legivel_por_outros"], c["caminho"]))
+    iscas_cfg = cfg.get("iscas") if isinstance(cfg, dict) else None
+    arquivos = iscas_cfg.get("arquivos") if isinstance(iscas_cfg, dict) else None
+    iscas = sum(1 for c in arquivos or () if isinstance(c, str) and ia.e_isca_de_ia(c))
+    quandos = [por_tipo[t].get("quando") for t in TIPOS_DE_IA
+               if isinstance(por_tipo.get(t), dict) and tempo.valido(por_tipo[t].get("quando"))]
+    return {"servicos": servicos[:teto], "clientes": clientes[:teto], "modelos": modelos_[:teto],
+            "agentes": agentes[:teto], "agentes_total": len(agentes), "chaves": chaves[:teto], "iscas": iscas,
+            "quando": max(quandos) if quandos else None}
+
+
+def _ia(retrato, cfg) -> dict:
+    por_tipo = {}
+    for tipo, fatos in retrato.tipos_de_estado().items():
+        if tipo in TIPOS_DE_IA or tipo == "processo":
+            fatos = list(fatos)
+            quandos = [f.quando for f in fatos if tempo.valido(f.quando)]
+            por_tipo[tipo] = {"quando": max(quandos) if quandos else None,
+                              "itens": [modelos.descongelar(f.dados) for f in fatos]}
+    return bloco_ia(por_tipo, cfg)
+
+
 def _nas_24h(ts, limite) -> bool:
     instante = tempo.ler(ts) if isinstance(ts, str) else None
     return instante is not None and instante >= limite
@@ -416,6 +516,7 @@ def montar(g, *, sequencia: int, partida_em: str, anel, series, pendencias: list
         "config": config,
         "config_sha": hashlib.sha256(modelos.canonico(config).encode("utf-8")).hexdigest(),
         "pendencias": list(pendencias),
+        "ia": _ia(g.retrato, config),
     }
     problemas = contrato.conferir_instantaneo(resultado)
     if problemas:
@@ -426,4 +527,4 @@ def montar(g, *, sequencia: int, partida_em: str, anel, series, pendencias: list
     return resultado
 
 
-__all__ = ["AnelDeEventos", "texto_hostil", "montar"]
+__all__ = ["AnelDeEventos", "texto_hostil", "bloco_ia", "montar"]

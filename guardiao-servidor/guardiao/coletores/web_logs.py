@@ -8,16 +8,18 @@ from __future__ import annotations
 import re
 from datetime import datetime, timedelta, timezone
 
-from guardiao import higiene, tempo
+from guardiao import higiene, ia, tempo
 from guardiao.coletores.comum import Coleta
 
-TIPOS = ("web_ip", "web_log")
+TIPOS = ("web_ip", "web_log", "web_total")
 
 MAX_BYTES = 4 * 1024 * 1024   # por arquivo e por ciclo
 MAX_IPS = 500                 # fatos web_ip por ciclo (os de mais pedidos)
 MINIMO_PEDIDOS = 1            # pedidos de um IP no ciclo para virar fato
 MAX_CAMINHOS = 4096           # caminhos distintos contados por IP
 MAX_HOSTIL = 400
+MAX_WP_LOGIN_IPS = 256      # IPs em web_total.wp_login_ips
+MAX_PLUGINS = 1024          # plugins distintos contados por IP
 
 _MESES = {m: i for i, m in enumerate(("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov",
                                       "Dec"), start=1)}
@@ -52,10 +54,12 @@ def _analisar_linha(linha: str):
         return None
     pedido = _PEDIDO.fullmatch(m.group(3))
     metodo = pedido.group("metodo") if pedido else None
-    caminho = pedido.group("alvo").split("?", 1)[0] if pedido else None
+    alvo = pedido.group("alvo") if pedido else None
+    caminho = alvo.split("?", 1)[0] if pedido else None
     agente = m.group(6)
     return {"ip": ip, "quando": quando, "status": int(m.group("st")), "metodo": metodo, "caminho": caminho,
-            "agente": agente if agente not in (None, "-") else None}
+            "agente": agente if agente not in (None, "-") else None,
+            "enumera_wp": ia.enumera_wp(alvo) if alvo is not None else False}
 
 
 def _linhas_completas(dados: bytes):
@@ -75,6 +79,12 @@ class _PorIp:
         self.erros: dict = {}
         self.agente = None
         self.inicio = self.fim = None
+        self.sondas_ia = self.sondas_segredo = self.enumeracao_wp = 0
+        self.plugins: set = set()
+        self.rastreador = None
+
+    def sondou(self) -> bool:
+        return self.sondas_ia + self.sondas_segredo + len(self.plugins) + self.enumeracao_wp > 0
 
     def somar(self, p: dict) -> None:
         self.total += 1
@@ -94,9 +104,17 @@ class _PorIp:
                 self.caminhos.add(caminho)
             if st >= 400 and (caminho in self.erros or len(self.erros) < MAX_CAMINHOS):
                 self.erros[caminho] = self.erros.get(caminho, 0) + 1
+            classe_sonda = ia.classe_de_sonda(caminho)
+            self.sondas_ia += classe_sonda == "ia"
+            self.sondas_segredo += classe_sonda == "segredo"
+            plugin = ia.plugin_de(caminho) if st == 404 else None
+            if plugin is not None and len(self.plugins) < MAX_PLUGINS:
+                self.plugins.add(plugin)
+        self.enumeracao_wp += bool(p.get("enumera_wp"))
         self.posts += p["metodo"] == "POST"
         if p["agente"] is not None:
             self.agente = p["agente"]
+            self.rastreador = ia.rastreador_ia(p["agente"])
         q = p["quando"]
         self.inicio = q if self.inicio is None or q < self.inicio else self.inicio
         self.fim = q if self.fim is None or q > self.fim else self.fim
@@ -110,7 +128,47 @@ class _PorIp:
             "negados": self.negados, "nao_encontrados": self.nao_encontrados, "wp_login": self.wp_login,
             "xmlrpc": self.xmlrpc, "posts": self.posts, "caminhos_distintos": len(self.caminhos),
             "caminho": None if caminho is None else higiene.limpar(caminho, MAX_HOSTIL),
-            "agente": None if self.agente is None else higiene.limpar(self.agente, MAX_HOSTIL)}
+            "agente": None if self.agente is None else higiene.limpar(self.agente, MAX_HOSTIL),
+            "sondas_ia": self.sondas_ia, "sondas_segredo": self.sondas_segredo,
+            "plugins_sondados": len(self.plugins), "enumeracao_wp": self.enumeracao_wp,
+            "rastreador": self.rastreador}
+
+
+class _Total:
+    """Soma de todos os pedidos válidos do ciclo (fato web_total). Só guarda IPs e nomes nossos."""
+
+    def __init__(self):
+        self.total = self.s5xx = self.rastreadores_ia = 0
+        self.ips: set = set()
+        self.por_rastreador: dict = {}
+        self.wp_login_ips: list = []
+        self.inicio = self.fim = None
+
+    def somar(self, p: dict) -> None:
+        self.total += 1
+        self.ips.add(p["ip"])
+        self.s5xx += p["status"] // 100 == 5
+        nome = ia.rastreador_ia(p["agente"])
+        if nome is not None:
+            self.rastreadores_ia += 1
+            self.por_rastreador[nome] = self.por_rastreador.get(nome, 0) + 1
+        caminho = p["caminho"]
+        if (p["metodo"] == "POST" and p["status"] == 200 and caminho is not None
+                and caminho.rsplit("/", 1)[-1].lower() == "wp-login.php"
+                and p["ip"] not in self.wp_login_ips and len(self.wp_login_ips) < MAX_WP_LOGIN_IPS):
+            self.wp_login_ips.append(p["ip"])
+        q = p["quando"]
+        self.inicio = q if self.inicio is None or q < self.inicio else self.inicio
+        self.fim = q if self.fim is None or q > self.fim else self.fim
+
+    def dados(self) -> dict:
+        rastreador = None
+        if self.por_rastreador:
+            rastreador = max(sorted(self.por_rastreador), key=lambda k: self.por_rastreador[k])
+        return {"janela_s": max(1, int((self.fim - self.inicio).total_seconds())),
+                "inicio": tempo.iso(self.inicio), "fim": tempo.iso(self.fim), "total": self.total,
+                "ips": len(self.ips), "s5xx": self.s5xx, "rastreadores_ia": self.rastreadores_ia,
+                "rastreador": rastreador, "wp_login_ips": list(self.wp_login_ips)}
 
 
 def _teto(cfg) -> int:
@@ -120,7 +178,7 @@ def _teto(cfg) -> int:
         return 5000
 
 
-def _ler_arquivo(leitor, caminho: str, guardado, orcamento: int, por_ip: dict):
+def _ler_arquivo(leitor, caminho: str, guardado, orcamento: int, por_ip: dict, soma_total=None):
     """Lê o que é novo em um log. Devolve (dados do web_log, posição nova, linhas usadas)."""
     est = leitor.estado(caminho)
     if est.tipo != "arquivo":
@@ -150,6 +208,8 @@ def _ler_arquivo(leitor, caminho: str, guardado, orcamento: int, por_ip: dict):
                 invalidas += 1
                 continue
             por_ip.setdefault(p["ip"], _PorIp()).somar(p)
+            if soma_total is not None:
+                soma_total.somar(p)
     dados = {"caminho": higiene.caminho_seguro(caminho), "inode": est.inode, "tamanho": est.tamanho,
              "posicao": posicao, "linhas": linhas, "invalidas": invalidas, "descartadas": descartadas,
              "rotacionou": rotacionou}
@@ -167,9 +227,11 @@ def coletar(leitor, cfg, agora, tipos=None, memoria=None, rede=None) -> Coleta:
         logs = []
     guardados = mem.get("arquivos") if isinstance(mem.get("arquivos"), dict) else {}
     novos, por_ip, orcamento, ausentes = {}, {}, _teto(cfg), 0
+    soma_total = _Total()
     for caminho in logs:
         try:
-            dados, posicao, usadas = _ler_arquivo(leitor, caminho, guardados.get(caminho), orcamento, por_ip)
+            dados, posicao, usadas = _ler_arquivo(leitor, caminho, guardados.get(caminho), orcamento, por_ip,
+                                                  soma_total)
         except (OSError, ValueError, KeyError, IndexError):
             ausentes += 1
             if caminho in guardados:  # se voltar com outro inode, é rotação: lê do começo
@@ -183,10 +245,14 @@ def coletar(leitor, cfg, agora, tipos=None, memoria=None, rede=None) -> Coleta:
     if ausentes and c.quer("web_log"):
         c.erro("web_log", f"{ausentes} log(s) ilegível(is) ou ausente(s)")
     if c.quer("web_ip"):
-        ordem = sorted(por_ip.items(), key=lambda kv: (-kv[1].total, kv[0]))
+        # quem sondou vem primeiro: a sonda de poucos pedidos não pode ser cortada pelo barulho
+        ordem = sorted(por_ip.items(), key=lambda kv: (not kv[1].sondou(), -kv[1].total, kv[0]))
         for ip, soma in ordem[:MAX_IPS]:
             if soma.total < MINIMO_PEDIDOS:
                 continue
             dados = soma.dados(ip)
             c.fato("web_ip", f"{ip}/{tempo.epoch(soma.fim)}", dados, dados["fim"])
+    if c.quer("web_total") and soma_total.total > 0:
+        dados = soma_total.dados()
+        c.fato("web_total", str(tempo.epoch(soma_total.fim)), dados, dados["fim"])
     return c

@@ -23,7 +23,7 @@ TIPOS_DA_BASE = (
     "pacote_alterado", "servico", "servico_exposicao", "protecao", "apparmor", "ollama", "ollama_modelo",
     "auditd", "lynis", "lynis_achado", "crowdsec", "fail2ban", "fail2ban_jaula", "wpcli", "wp_site",
     "wp_arquivo", "wp_plugin", "yarax", "yara_achado", "ssh_audit", "backup", "docker", "conteiner",
-    "bancos", "redis", "pg_hba_regra", "mysql_conta",
+    "bancos", "redis", "pg_hba_regra", "mysql_conta", "arquivo_agente",
 )
 
 _CHAVES = frozenset(("versao", "criada_em", "aprovada_em", "boot_id", "fatos", "impressao"))

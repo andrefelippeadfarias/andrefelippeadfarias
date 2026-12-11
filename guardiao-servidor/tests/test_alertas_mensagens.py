@@ -197,3 +197,44 @@ class TestPendenciasDemais(unittest.TestCase):
         texto = mensagens.pendencias_demais()
         self.assertIn("O painel pediu confirmações demais nesta hora.", texto)
         self.assertIn("sudo guardiao painel-senha", texto)
+
+
+class TestMensagensDIA(Base):
+    # campos de resumo dos 12 detectores DIA (contrato 1.2, seção 4)
+    CAMPOS_DIA = ("servico", "titulo", "endereco", "alcance", "origem", "unidade", "exe", "usuario", "conexoes",
+                  "sinais", "modelo", "mudanca", "agente", "opcoes", "interativo", "classe", "motivos",
+                  "invisiveis", "em_site", "familias", "quantas", "exposta_na_web", "legivel_por_outros", "modo",
+                  "ip", "sondas_ia", "sondas_segredo", "plugins_sondados", "enumeracao_wp", "total", "janela_s",
+                  "bloqueio_automatico", "rastreador", "pedidos", "fatia_pct", "alvo", "ips", "tentativas",
+                  "janela_h", "max_por_ip", "grupos", "eventos", "ferramenta", "padrao")
+
+    def test_frase_e_nota_de_todos(self):
+        self.assertIn("DIA", mensagens.FRASES)
+        for n in range(1, 13):
+            self.assertIn(f"DIA-{n:02d}", mensagens.NOTAS)
+
+    def test_dia10_manda_isolar(self):
+        t = mensagens.texto("DIA-10", evento("DIA-10"), None, [], self.cfg)
+        self.assertIn("/isolar 30", t)
+
+    def test_dia06_manda_trocar_a_chave(self):
+        t = mensagens.texto("DIA-06", evento("DIA-06", resumo={"familias": ["openai"], "quantas": 1}), None, [],
+                            self.cfg)
+        self.assertIn("Troque a chave no fornecedor", t)
+        self.assertIn("fornecedores: openai", t)
+
+    def test_todo_campo_tem_rotulo(self):
+        for campo in self.CAMPOS_DIA:
+            self.assertIn(campo, mensagens.NOMES_RESUMO, campo)
+            self.assertNotEqual(mensagens.NOMES_RESUMO[campo], campo.replace("_", " ") + "_", campo)
+        resumo = {c: 1 for c in self.CAMPOS_DIA}
+        t = mensagens.texto("DIA-01", evento("DIA-01", resumo=resumo), None, [], self.cfg)
+        for linha in t.splitlines():
+            if linha.startswith("- "):
+                rotulo = linha[2:].split(":")[0]
+                self.assertNotIn("_", rotulo, linha)
+
+    def test_confirmacao_termina_com_a_linha_fixa(self):
+        t = mensagens.pendencia_do_painel("parar", [], "012345")
+        self.assertTrue(t.endswith("O Guardião nunca pede este código por ligação, WhatsApp ou e-mail. "
+                                   "Só responda aqui, nesta conversa."))

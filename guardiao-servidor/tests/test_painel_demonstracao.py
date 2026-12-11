@@ -152,12 +152,14 @@ class TestInstantaneo(unittest.TestCase):
         self.assertTrue(d["guardiao"]["telegram"]["configurado"])
         self.assertEqual((d["cerebro"]["modelo"], d["cerebro"]["liberadas"]), ("qwen3:4b", ["P-00"]))
         self.assertEqual(f["maquina"]["itens"][0]["dados"]["hostname"], "servidor-exemplo")
-        quantos = {"disco": 2, "escuta": 12, "conexao_saida": 8, "processo": 60, "sessao": 2, "usuario": 6,
+        quantos = {"disco": 2, "escuta": 13, "conexao_saida": 8, "processo": 60, "sessao": 2, "usuario": 6,
                    "chave_autorizada": 3, "agendamento": 14, "servico": 5, "nft_elemento": 2, "conteiner": 6,
                    "ollama_modelo": 2, "certificado": 3, "fail2ban_jaula": 1}
         for tipo, n in quantos.items():
             self.assertEqual(len(f[tipo]["itens"]), n, tipo)
         self.assertEqual(f["processo"]["total"], 187)
+        for tipo, n in {"cliente_ia": 2, "arquivo_agente": 2, "chave_ia": 2}.items():
+            self.assertEqual(len(f[tipo]["itens"]), n, tipo)
         portas = {i["dados"]["porta"] for i in f["escuta"]["itens"]}
         self.assertTrue({22, 80, 443, 3306, 5432, 6379, 11434, 8787, 8080} <= portas)
         self.assertEqual(sum(1 for i in f["conteiner"]["itens"] if i["dados"]["docker_sock"]), 1)
@@ -176,6 +178,26 @@ class TestInstantaneo(unittest.TestCase):
         quandos = [e["quando"] for e in d["eventos"]]
         self.assertEqual(quandos, sorted(quandos, reverse=True))
         self.assertGreaterEqual(min(quandos), "2026-12-10T12:00:00Z")
+
+    def test_bloco_ia(self):
+        d, _ = self.fonte.instantaneo()
+        ia = d["ia"]
+        self.assertEqual(contrato.conferir_instantaneo(d), [])
+        self.assertEqual([(s["servico"], s["porta"], s["publico"], s["aceito"]) for s in ia["servicos"]],
+                         [("n8n", 5678, True, False), ("ollama", 11434, False, False)])
+        self.assertEqual([(c["exe"], c["aceito"]) for c in ia["clientes"]],
+                         [("/tmp/.cache/kworkerd", False), ("/usr/bin/python3.12", True)])
+        self.assertEqual([m["nome"] for m in ia["modelos"]], ["qwen3:4b", "nomic-embed-text:latest"])
+        self.assertEqual(ia["agentes"], [{"caminho": "/home/deploy/projeto/CLAUDE.md", "classe": "regras",
+                                          "motivos": ["texto_invisivel", "comando_de_rede"]}])
+        self.assertTrue(ia["chaves"][0]["exposta_na_web"])
+        # o cliente estranho é ocasional: some e volta
+        self.relogio.andar(30 * 10)
+        d2, _ = self.fonte.instantaneo()
+        self.assertEqual([c["exe"] for c in d2["ia"]["clientes"]], ["/usr/bin/python3.12"])
+        self.relogio.andar(60 * 10)
+        d3, _ = self.fonte.instantaneo()
+        self.assertEqual(len(d3["ia"]["clientes"]), 2)
 
     def test_fatos_seguem_o_catalogo(self):
         catalogo = {t["tipo"]: t for t in _catalogo("fatos.json")["tipos"]}
@@ -208,8 +230,8 @@ class TestInstantaneo(unittest.TestCase):
                 self.assertIn(a["tipo"], acoes)
         resultados = d["checklist"]["resultados"]
         self.assertEqual([r["id"] for r in resultados], verificacoes)
-        self.assertEqual(len(resultados), 100)
-        self.assertEqual(d["checklist"]["resumo"], {"passou": 60, "falhou": 28, "nao_se_aplica": 8, "erro": 4})
+        self.assertEqual(len(resultados), 106)
+        self.assertEqual(d["checklist"]["resumo"], {"passou": 66, "falhou": 28, "nao_se_aplica": 8, "erro": 4})
 
     def test_textos_do_invasor_presentes(self):
         for passo in (0, 30 * 3600):

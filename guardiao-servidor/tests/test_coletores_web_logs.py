@@ -246,5 +246,105 @@ class TestTetos(BaseWeb):
         self.assertEqual(len(c.fatos), wl.MAX_IPS)
 
 
+class TestSondasDeIA(BaseWeb):
+    CONFIG = {"web": {"logs": [LOG, LOG2]}, "registros": {"max_linhas_ciclo": 5000}}
+
+    def total(self, c):
+        lista = self.de(c, "web_total")
+        self.assertLessEqual(len(lista), 1)
+        return lista[0] if lista else None
+
+    def test_contadores(self):
+        self.iniciar()
+        sonda = "198.51.100.40"
+        self.anexar(LOG, "".join([
+            linha(ip=sonda, alvo="/api/tags", status=404, ua="python-requests/2.31"),
+            linha(ip=sonda, alvo="/v1/models?x=1", status=404),
+            linha(ip=sonda, alvo="/loja/.env", status=404),
+            linha(ip=sonda, alvo="/.git/config", status=403),
+            linha(ip=sonda, alvo="/wp-content/plugins/akismet/readme.txt", status=404),
+            linha(ip=sonda, alvo="/wp-content/plugins/elementor/readme.txt", status=404),
+            linha(ip=sonda, alvo="/wp-content/plugins/elementor/x.js", status=404),
+            linha(ip=sonda, alvo="/wp-content/plugins/woocommerce/readme.txt", status=200),
+            linha(ip=sonda, alvo="/?author=1", status=301),
+            linha(ip=sonda, alvo="/wp-json/wp/v2/users", status=200),
+            linha(ip=sonda, alvo="/?rest_route=%2Fwp%2Fv2%2Fusers", status=200),
+            linha(ip="203.0.113.50", alvo="/blog/", ua="Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)"),
+            linha(ip="203.0.113.50", alvo="/sobre/", ua="Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)"),
+            linha(ip="203.0.113.51", alvo="/", ua="Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)"),
+            linha(ip="203.0.113.52", alvo="/", status=502),
+        ]))
+        c = self.coletar()
+        self.assertEqual(c.erros, {})
+        d = self.ips(c)[sonda].dados
+        self.assertEqual((d["sondas_ia"], d["sondas_segredo"], d["plugins_sondados"], d["enumeracao_wp"]),
+                         (2, 2, 2, 3))
+        self.assertIsNone(d["rastreador"])
+        self.assertEqual(self.ips(c)["203.0.113.50"].dados["rastreador"], "gptbot")
+        self.assertEqual(self.ips(c)["203.0.113.51"].dados["rastreador"], "claudebot")
+        self.assertEqual(self.ips(c)["203.0.113.52"].dados["sondas_ia"], 0)
+        t = self.total(c)
+        self.assertEqual(t.chave, str(1796817480))
+        self.assertEqual((t.dados["total"], t.dados["ips"], t.dados["s5xx"], t.dados["rastreadores_ia"],
+                          t.dados["rastreador"], t.dados["wp_login_ips"]), (15, 4, 1, 3, "gptbot", []))
+        self.assertFalse(t.hostil)
+
+    def test_wp_login_ips_so_post_com_200(self):
+        self.iniciar()
+        self.anexar(LOG, "".join([
+            linha(ip="198.51.100.3", alvo="/wp-login.php", metodo="POST", status=200),
+            linha(ip="198.51.100.1", alvo="/wp-login.php", metodo="POST", status=200),
+            linha(ip="198.51.100.3", alvo="/wp-login.php", metodo="POST", status=200),
+            linha(ip="198.51.100.4", alvo="/wp-login.php", metodo="GET", status=200),
+            linha(ip="198.51.100.5", alvo="/wp-login.php", metodo="POST", status=302),
+            linha(ip="198.51.100.6", alvo="/blog/wp-login.php?redirect_to=x", metodo="POST", status=200),
+        ]))
+        t = self.total(self.coletar())
+        self.assertEqual(t.dados["wp_login_ips"], ["198.51.100.3", "198.51.100.1", "198.51.100.6"])
+
+    def test_wp_login_ips_teto(self):
+        self.iniciar()
+        self.anexar(LOG, "".join(linha(ip=f"10.1.{i // 250}.{i % 250}", alvo="/wp-login.php", metodo="POST")
+                                 for i in range(300)))
+        self.assertEqual(len(self.total(self.coletar()).dados["wp_login_ips"]), wl.MAX_WP_LOGIN_IPS)
+
+    def test_sonda_de_poucos_pedidos_nao_e_cortada(self):
+        self.iniciar()
+        barulho = "".join(linha(ip=f"10.0.{i // 250}.{i % 250}") * 2 for i in range(600))
+        sondas = "".join(linha(ip="198.51.100.77", alvo=a, status=404) for a in ("/.env", "/api/tags", "/mcp"))
+        self.anexar(LOG, barulho + sondas)
+        c = self.coletar(tipos=("web_ip",))
+        self.assertEqual(len(c.fatos), wl.MAX_IPS)
+        self.assertIn("198.51.100.77", self.ips(c))
+        self.assertEqual(self.ips(c)["198.51.100.77"].dados["total"], 3)
+
+    def test_web_total_nao_sai_sem_linha_valida(self):
+        c = self.iniciar()
+        self.assertIsNone(self.total(c))
+        self.anexar(LOG, "lixo que nao e linha\n")
+        c = self.coletar()
+        self.assertIsNone(self.total(c))
+        self.assertEqual(c.erros, {})
+        self.anexar(LOG, linha())
+        self.assertIsNotNone(self.total(self.coletar(tipos=("web_total",))))
+
+    def test_texto_do_visitante_so_em_campo_hostil(self):
+        self.iniciar()
+        marca = "XyZ-marca-do-visitante"
+        self.anexar(LOG, "".join([
+            linha(ip="198.51.100.8", alvo=f"/wp-content/plugins/{marca.lower()}/a?author=1&q={marca}", status=404,
+                  ua=f"GPTBot {marca}"),
+            linha(ip="198.51.100.8", alvo=f"/.env?{marca}", status=404, ua=f"{marca} ClaudeBot"),
+            linha(ip="198.51.100.8", alvo="/wp-login.php", metodo="POST", ua=marca),
+        ]))
+        c = self.coletar()
+        for f in c.fatos:
+            for campo, valor in f.dados.items():
+                if campo in f.hostil:
+                    continue
+                self.assertNotIn(marca.lower(), str(valor).lower(), (f.tipo, campo))
+        self.assertEqual(self.ips(c)["198.51.100.8"].dados["rastreador"], None)  # último agente não é rastreador
+
+
 if __name__ == "__main__":
     unittest.main()

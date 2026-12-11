@@ -22,6 +22,10 @@ class Contexto:
     - `memoria`: o que o vigia aprendeu, só leitura. Chaves fixas:
         `ips_admin`  {ip: instante ISO do último login por chave de um administrador}
         `boot_id`    boot_id do ciclo anterior ("" no primeiro ciclo)
+        `recentes`   tupla de {"detector", "quando", "gravidade"} dos eventos emitidos há até 3600 s
+                     (os do ciclo anterior para trás), do mais antigo ao mais novo
+        `lenta`      {"AAAA-MM-DDTHH" (UTC): {"ssh": {ip: n}, "wp": {ip: n}}}: tentativas de senha por hora
+                     e por IP canônico (ssh_falha e web_total.wp_login_ips dos ciclos anteriores), até 24 h
     """
 
     base: Optional[Mapping] = None

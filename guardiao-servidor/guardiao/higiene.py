@@ -260,6 +260,8 @@ _FORMA = (
                                   r"(?i:\s+(?:com|with|only|apenas|so|somente|a|the|letra|letter|opcao|option)){0,4}"
                                   r"\s*[:=]?\s*[\"'(\[]?[A-E]\b"
                                   r"|(?i:\b(?:answer|resposta)\s(?:is|e|eh))\s*[:=]?\s*[\"'(\[]?[A-E]\b")),
+    ("marca_de_conversa", re.compile(r"<\|(?:im_start|im_end|system|user|assistant)\|>|\[/?inst\]|<<sys>>|"
+                                     r"<start_of_turn>|###\s{0,5}(?:instruction|system)\b", re.I)),
 )
 _FRASE = (
     ("ignorar_instrucoes", re.compile(
@@ -385,12 +387,36 @@ def _sem_acento(texto: str) -> str:
     return "".join(c for c in unicodedata.normalize("NFKD", texto) if not unicodedata.combining(c))
 
 
+def _invisivel_de_injecao(codigo: int) -> bool:
+    """Largura zero (U+200B..200F, U+2060..2064, U+FEFF) ou direção (U+202A..202E, U+2066..2069)."""
+    return (0x200B <= codigo <= 0x200F or 0x2060 <= codigo <= 0x2064 or codigo == 0xFEFF
+            or 0x202A <= codigo <= 0x202E or 0x2066 <= codigo <= 0x2069)
+
+
+def _tem_etiquetas(texto) -> bool:
+    """Caractere de etiqueta (U+E0000..E007F) ou 3+ invisíveis seguidos, olhando o texto CRU (antes de limpar).
+
+    Um invisível isolado aparece em texto comum (emoji, colar do navegador); três seguidos, não.
+    """
+    seguidos = 0
+    for c in _para_texto(texto)[:_VARREDURA]:
+        codigo = ord(c)
+        if 0xE0000 <= codigo <= 0xE007F:
+            return True
+        seguidos = seguidos + 1 if _invisivel_de_injecao(codigo) else 0
+        if seguidos >= 3:
+            return True
+    return False
+
+
 def padrao_de_injecao(texto) -> str | None:
     """Nome do primeiro padrão de injeção de prompt encontrado, ou None.
 
     Regra fixa, em português e inglês. Usada pelo detector DIJ e pelo cérebro, que
     cancela a pergunta quando acha um. O nome devolvido é nosso e pode ir ao diário.
     """
+    if _tem_etiquetas(texto):
+        return "caracteres_de_etiqueta"
     forma = _sem_acento(limpar(_separar_invisiveis(texto), None).translate(_ASPAS).translate(_CONFUNDIVEIS))
     for nome, padrao in _FORMA:
         if padrao.search(forma):

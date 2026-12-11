@@ -78,6 +78,7 @@ Regras de texto: toda string passa por `higiene.limpar` (sem caracteres de contr
 | `noturna` | `quando`, `erros` | `noturna.json` |
 | `config`, `config_sha` | o config em vigor (não contém segredo: tokens ficam em arquivos à parte) e o SHA-256 de `modelos.canonico` dele | `amb.cfg` |
 | `pendencias` | pedidos à espera de confirmação: `tipo` (o comando), `id_pedido`, `criada_em`, `expira_em`, `mudancas` (linhas curtas que descrevem o pedido). Nunca traz o código | memória do vigia |
+| `ia` (1.2, opcional) | `servicos` [{`servico`, `titulo`, `proto`, `porta`, `endereco`, `alcance`, `publico`, `aceito`}] (toda escuta de serviço de IA, pública ou não), `clientes` [{`exe`, `unidade`, `uid`, `conexoes`, `aceito`}] (quem fala com o Ollama local), `modelos` [{`nome`, `tamanho`, `carregado`}], `agentes` [{`caminho`, `classe`, `motivos`}] (só arquivos de agente com algum motivo: `texto_invisivel`, `endereco_de_api_trocado`, `comando_de_rede`, `pula_confirmacoes`), `agentes_total`, `chaves` [{`caminho`, `familias`, `exposta_na_web`, `legivel_por_outros`}], `iscas` (iscas de IA em `iscas.arquivos`), `quando`. Cada lista até 50. Só nomes fixos, caminhos e números: nunca linha de comando, conteúdo de arquivo nem valor de chave. Instantâneo antigo sem o bloco continua válido | fatos `escuta`, `processo` (só para reconhecer o serviço), `cliente_ia`, `ollama_modelo`, `arquivo_agente`, `chave_ia`, com `ia.servico_de`, `ia.servico_aceito`, `ia.cliente_aceito` e `ia.e_isca_de_ia`; tipo não coletado vira lista vazia |
 
 `saida/config.json` é uma cópia de `{"config": …, "config_sha": …}`, publicada na partida do vigia, para o painel saber a porta antes do primeiro instantâneo.
 
@@ -250,6 +251,7 @@ Intenções obrigatórias (cada uma com pelo menos seis frases de exemplo):
 | Manutenção | tem atualização pendente?; o backup rodou?; disco cheio?; o que eu preciso corrigir? (checklist); como corrigir a verificação X? |
 | Ações | parar; retomar; mudar o modo; soltar tudo; isolar por N minutos; testar o alerta; rodar o checklist; propor e aprovar a linha de base |
 | Ajuda | o que você sabe fazer?; o que é linha de base, modo observar, modo proteger, disjuntor, quarentena, ensaio |
+| IA no servidor (1.2) | tem alguma IA exposta?; quem está usando o Ollama?; tem chave de IA vazada? (responde com os números do bloco `ia` e manda para o quadro "IA no servidor" da tela Ao vivo) |
 
 ## 8. A tela
 
@@ -262,11 +264,13 @@ Uma página só, com rotas por `#`. Em português. Tema escuro de sala de contro
 | Ao vivo | um quadro por ponto de monitoramento: portas em escuta, conexões de saída, processos, sessões e entradas, contas e chaves, agendamentos, arquivos críticos e uploads, firewall e bloqueios, Docker, bancos, certificados e backup, atualizações, ferramentas (auditd, CrowdSec, fail2ban, Lynis, YARA-X, wp-cli), Ollama |
 | Eventos | lista com filtro por gravidade, detector e texto; detalhe com o texto do invasor rotulado |
 | Ações | diário das ações; desfazer, desbloquear, soltar tudo, isolar |
-| Checklist | as 100 verificações por categoria, com o passo a passo de correção; rodar de novo |
+| Checklist | as 106 verificações por categoria, com o passo a passo de correção; rodar de novo |
 | Linha de base | o que é normal neste servidor; diferenças; criar proposta e aprovar |
 | Configurações | formulários por assunto, com ajuda em cada campo; conferir, ver o antes e depois, pedir a aplicação |
 | Sistema | saúde do próprio Guardião, IA local, ferramentas, versão |
 | Conversa | botão flutuante no canto inferior direito, em todas as telas; abre um painel de conversa |
+
+Quadro "IA no servidor" (1.2), na tela Ao vivo: lê o bloco `ia` do instantâneo e tem quatro partes. Serviços de IA em escuta, com a etiqueta "de fora" em laranja (`--grave`) quando o serviço é público e não foi aceito em `ia.servicos_publicos_aceitos`, "aceito" quando foi, e "local" quando só escuta no próprio servidor. Quem está usando a IA local, com "desconhecido" para o programa que não é aceito. Modelos instalados. Alertas de arquivos: chaves de IA expostas na web ou legíveis por outras contas e arquivos de agente com problema, com os motivos em palavras ("texto invisível", "endereço de API trocado", "comando de rede", "pula confirmações"). A linha de resumo diz "Nenhum serviço de IA exposto." quando não há nada de fora, e cada parte vazia tem a sua frase. Instantâneo sem o bloco mostra "Ainda não coletado".
 
 Barra superior: selo do modo, "ciclo há N s", estado da ligação com o servidor, a pendência de confirmação (com contagem regressiva e "Cancelar pedido") e o botão de emergência "Soltar tudo".
 

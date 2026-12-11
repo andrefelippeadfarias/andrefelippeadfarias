@@ -1,10 +1,10 @@
-"""Registro fechado dos detectores: junta os 13 grupos."""
+"""Registro fechado dos detectores: junta os 14 grupos."""
 
 from __future__ import annotations
 
-from guardiao.vigia.detectores import dac, dar, dau, dch, dco, ddo, dfe, dij, din, dpe, dpo, dpr, dwe
+from guardiao.vigia.detectores import dac, dar, dau, dch, dco, ddo, dfe, dia, dij, din, dpe, dpo, dpr, dwe
 
-_GRUPOS = (dac, dar, dau, dch, dco, ddo, dfe, dij, din, dpe, dpo, dpr, dwe)
+_GRUPOS = (dac, dar, dau, dch, dco, ddo, dfe, dia, dij, din, dpe, dpo, dpr, dwe)
 
 
 def _juntar() -> dict:

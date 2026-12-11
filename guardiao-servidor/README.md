@@ -8,8 +8,10 @@ Uma IA pequena, que roda no próprio servidor (Ollama), só dá segunda opinião
 
 **Faz:**
 
-- **Confere cerca de 100 proteções** (o "checklist"): atualizações, SSH, firewall, portas, contas, arquivos, backup e outras. Para cada falha, mostra o passo a passo para você corrigir.
-- **Vigia o servidor sem parar:** portas abertas, programas rodando, logins, arquivos importantes e tarefas agendadas.
+- **Confere 106 proteções, em 16 categorias** (o "checklist"): atualizações, SSH, firewall, portas, contas, arquivos, backup e outras. Para cada falha, mostra o passo a passo para você corrigir.
+- **Vigia o servidor sem parar:** portas abertas, programas rodando, logins, arquivos importantes e tarefas agendadas. São 62 detectores, em 14 grupos.
+- **Defende contra ataques com IA:** avisa quando um serviço de IA (Ollama, n8n e outros) fica aberto para a internet, quando um agente de IA roda sem pedir confirmação, quando há ferramenta de ataque ou chave de IA exposta, e quando muitos alertas graves chegam juntos. Detalhes em `docs/ataques-com-ia.md`.
+- **Arma iscas de chave de IA:** arquivos falsos que ninguém de bem abre (`sudo guardiao iscas-ia`). Quem abrir dispara o alarme.
 - **Bloqueia sozinho, com prazo:** um IP que tenta adivinhar a senha fica bloqueado por 1 hora (depois 24 horas, depois 7 dias). Todo bloqueio vence sozinho.
 - **Avisa pelo Telegram:** o que houve, o que ele fez e como desfazer. Uma vez por dia manda um resumo.
 - **Usa a IA local só como segunda opinião:** ela responde com uma letra a perguntas fechadas, como "este comando parece malicioso? A, B ou C".
@@ -21,6 +23,8 @@ Uma IA pequena, que roda no próprio servidor (Ollama), só dá segunda opinião
 - matar programa do root (o usuário administrador do Linux), nem o SSH, o systemd, o próprio guardião ou o Ollama;
 - corrigir o checklist sozinho. Ele mostra o caminho; quem muda é você;
 - isolar o servidor inteiro da internet sem você mandar;
+- guardar ou mandar para fora uma chave de API que encontrou. Ele só diz onde ela está;
+- abrir os arquivos-isca. Quem abre é o ladrão;
 - abrir porta ou mandar dados para fora, a não ser para o Telegram e, se você ligar, para o aviso de queda (healthchecks.io) e para a lista de redes criminosas (Spamhaus).
 
 **Aviso honesto:**
@@ -28,6 +32,7 @@ Uma IA pequena, que roda no próprio servidor (Ollama), só dá segunda opinião
 - **Não é garantia.** Ele diminui o risco; não zera.
 - **Quem vira root desliga o guardião.** Se um invasor conseguir o controle total do servidor, ele pode parar ou enganar o programa.
 - **Ele não vê tudo.** Coisas muito rápidas e a leitura de dados por quem já entrou podem passar.
+- **A lista de nomes de programas de IA é fácil de driblar.** Quem renomeia uma ferramenta de ataque ou um agente de IA escapa desses alertas. As iscas e o alerta de muitos alertas graves juntos não dependem de nome.
 - **A IA pequena erra.** Por isso ela nunca decide sozinha e nunca "perdoa" o que uma regra condenou.
 - **Vai haver bloqueio errado de vez em quando:** um IP legítimo por até 1 hora, um arquivo na quarentena (uma pasta separada e segura), um programa encerrado. Quase tudo se desfaz com um comando. Programa encerrado não volta.
 - **Programa suspeito volta a rodar depois de 1 hora** se não foi confirmado como ameaça. O congelamento tem prazo, ajustável no config (`congelamento.prazo`, de 15 minutos a 24 horas). O guardião avisa e continua alertando. Só congela o mesmo programa de novo se aparecer prova mais forte. Com o guardião desligado, ninguém descongela.

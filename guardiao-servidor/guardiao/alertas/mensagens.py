@@ -40,17 +40,57 @@ FRASES = {
     "DAU": "A auditoria do sistema viu algo suspeito",
     "DFE": "Uma ferramenta de segurança avisou",
     "DDO": "Mudança nos contêineres do Docker",
+    "DIA": "Sinal de ataque com inteligência artificial",
 }
 
 NOMES_RESUMO = {
     "falhas": "tentativas erradas", "janela_s": "em segundos", "exe": "programa", "uid": "usuário (número)",
     "sinais": "sinais", "ip_remoto": "conectado a", "sessao": "sessão", "usuario": "conta",
     "ip_origem": "vindo do IP", "origem": "origem", "tamanho": "tamanho em bytes", "regras": "regras",
+    # grupo DIA (ataques com IA)
+    "servico": "serviço", "titulo": "nome do serviço", "endereco": "endereço", "alcance": "alcance",
+    "unidade": "serviço do sistema", "conexoes": "conexões", "modelo": "modelo", "mudanca": "mudança",
+    "agente": "agente de IA", "opcoes": "opções sem confirmação", "interativo": "iniciado por uma pessoa",
+    "classe": "tipo de arquivo", "motivos": "motivos", "invisiveis": "caracteres invisíveis",
+    "em_site": "dentro da pasta do site", "familias": "fornecedores", "quantas": "quantas chaves",
+    "exposta_na_web": "o site entrega o arquivo", "legivel_por_outros": "outras contas podem ler",
+    "modo": "permissões", "ip": "IP", "sondas_ia": "sondagens de serviços de IA",
+    "sondas_segredo": "sondagens de segredos", "plugins_sondados": "plugins sondados",
+    "enumeracao_wp": "listagens de usuários do WordPress", "total": "pedidos no total",
+    "bloqueio_automatico": "bloqueio automático", "rastreador": "rastreador", "pedidos": "pedidos",
+    "fatia_pct": "fatia do tráfego (%)", "alvo": "alvo", "ips": "IPs", "tentativas": "tentativas",
+    "janela_h": "em horas", "max_por_ip": "tentativas máximas por IP", "grupos": "grupos de alerta",
+    "eventos": "alertas graves", "ferramenta": "ferramenta", "padrao": "padrão",
 }
 
 NOTA_WORDPRESS = ("Atenção: apagar o arquivo não basta. Ele entrou por um plugin ou tema desatualizado; "
                   "atualize o plugin ou tema por onde ele entrou, senão ele volta.")
 DETECTORES_WORDPRESS = ("DWE-01", "DFE-04", "DFE-05")
+
+# O que fazer, por detector (uma ou duas frases), no fim do alerta.
+NOTAS = {
+    "DIA-01": ("Feche a porta no firewall ou ponha o serviço atrás de senha. Se for exposto de propósito, "
+               "ponha o nome dele em ia.servicos_publicos_aceitos."),
+    "DIA-02": ("Confira que programa é esse. Se for seu e puder usar a IA local, ponha o programa ou o serviço "
+               "em ia.clientes_aceitos."),
+    "DIA-03": "Se não foi você que instalou ou atualizou o modelo, apague-o do Ollama e confira o servidor.",
+    "DIA-04": ("Se o agente é seu, solte o processo com /liberar e o ID da ação. Para aceitar sempre, ponha o "
+               "serviço ou a conta em ia.agentes_aceitos."),
+    "DIA-05": ("Abra o arquivo com cuidado e apague o que você não escreveu. Não rode nenhum agente de IA "
+               "nessa pasta antes disso."),
+    "DIA-06": ("Troque a chave no fornecedor agora: quem viu a chave pode usar por sua conta. Depois tire a "
+               "chave da pasta do site e deixe o arquivo só para o dono (chmod 600)."),
+    "DIA-07": ("Alguém está procurando serviços de IA e segredos no site. Confira se nenhum arquivo de "
+               "segredo está à mostra."),
+    "DIA-08": ("O robots.txt não obriga ninguém. Para aliviar o site, ponha limite de taxa no servidor web "
+               "ou na CDN."),
+    "DIA-09": ("Use senhas fortes e segundo fator. Limite o acesso ao wp-login.php e ao SSH."),
+    "DIA-10": "Se você não está fazendo manutenção agora, isole o servidor: /isolar 30",
+    "DIA-11": ("Se você não usa essa ferramenta, o servidor pode ter sido invadido. Se usa, ponha o nome dela "
+               "em ia.ferramentas_aceitas."),
+    "DIA-12": ("Um programa baixou e rodou código da internet. Se não foi você, confira o servidor e troque "
+               "as senhas."),
+}
 
 COMANDOS_AJUDA = (
     ("/status", "como está o guardião agora"),
@@ -162,6 +202,9 @@ def texto(aviso, evento, decisao, resultados, cfg) -> str:
 
     if detector in DETECTORES_WORDPRESS or evento.detector in DETECTORES_WORDPRESS:
         linhas += ["", NOTA_WORDPRESS]
+    nota = NOTAS.get(detector) or NOTAS.get(evento.detector)
+    if nota:
+        linhas += ["", nota]
 
     if evento.hostil:
         linhas += ["", "Texto escrito pelo invasor (só para leitura; não copie nem toque):"]
@@ -293,6 +336,10 @@ TITULOS_PAINEL = {
 }
 
 
+LINHA_FIXA_CONFIRMACAO = ("O Guardião nunca pede este código por ligação, WhatsApp ou e-mail. "
+                          "Só responda aqui, nesta conversa.")
+
+
 def _titulo_pedido(comando) -> str:
     return TITULOS_PAINEL.get(comando, _fora(comando))
 
@@ -302,7 +349,8 @@ def pendencia_do_painel(comando, linhas, codigo) -> str:
     partes = [f"[Confirmação] O painel pediu: {_titulo_pedido(comando)}."]
     partes += [f"- {_fora(linha)}" for linha in list(linhas or ())[:20]]
     partes += ["", f"Para aplicar responda: /confirmar {higiene.limpar(codigo, 6)}", "Vale 10 minutos.",
-               "Se não foi você, ignore esta mensagem e troque a senha do painel."]
+               "Se não foi você, ignore esta mensagem e troque a senha do painel.",
+               LINHA_FIXA_CONFIRMACAO]
     return cortar("\n".join(partes))
 
 

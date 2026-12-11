@@ -21,6 +21,10 @@
      "exemplos": ["a IA está funcionando?", "a inteligência artificial está ligada?", "o ollama está rodando?", "o cérebro está disponível?", "qual modelo de ia ele usa?", "a ia ta ativa?"],
      "palavras": ["ia", "inteligencia", "artificial", "ollama", "cerebro", "modelo", "llm"],
      "sugestoes": ["O Guardião está funcionando?", "Está tudo bem?"]},
+    {"id": "ia_no_servidor", "grupo": "IA no servidor", "titulo": "IA no servidor",
+     "exemplos": ["tem alguma IA exposta?", "quem está usando o ollama?", "tem chave de IA vazada?", "algum serviço de IA aberto pra internet?", "chave de api da openai exposta", "quem usa a ia local?", "chaves de api expostas?", "arquivo de agente com problema"],
+     "palavras": ["exposta", "vazada", "vazou", "usando", "usa", "n8n", "api", "agente", "agentes", "openai", "anthropic", "isca", "iscas"],
+     "sugestoes": ["A IA está funcionando?", "Quais portas estão expostas na internet?"]},
 
     {"id": "aconteceu_hoje", "grupo": "Acontecimentos", "titulo": "O que aconteceu hoje",
      "exemplos": ["o que aconteceu hoje?", "o que rolou hoje?", "novidades de hoje", "teve alguma coisa hoje?", "resumo do dia", "acontecimentos das últimas 24 horas"],

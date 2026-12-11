@@ -150,7 +150,7 @@ class TestColetor(Base):
 
     def test_ferramenta_ausente(self):
         c = self.coletar()
-        self.assertEqual(set(c.erros), {"escuta", "conexao_saida", "interface", "rota_padrao", "dns"})
+        self.assertEqual(set(c.erros), {"escuta", "conexao_saida", "cliente_ia", "interface", "rota_padrao", "dns"})
         self.assertEqual(c.erros["escuta"], "ferramenta ausente")
         self.assertEqual(self.sim.comandos("ss_conexoes"), [])
 
@@ -161,7 +161,7 @@ class TestColetor(Base):
         self.sim.programar("ip_rotas", codigo=2, args={"familia": "6"})
         c = self.coletar()
         self.assertEqual(c.erros, {"escuta": "código de saída 1", "conexao_saida": "código de saída 1",
-                                   "interface": "código de saída 1", "rota_padrao": "código de saída 2"})
+                                   "cliente_ia": "código de saída 1", "interface": "código de saída 1", "rota_padrao": "código de saída 2"})
         self.preparar()
         self.sim.programar("ss_conexoes", codigo=1)
         self.assertEqual(self.coletar(tipos=("conexao_saida",)).erros, {"conexao_saida": "código de saída 1"})
@@ -209,3 +209,102 @@ class TestColetor(Base):
         self.preparar()
         c = self.coletar(tipos=("escuta",))
         self.assertFalse(any("servico de test" in str(f.dados) or "a (b" in str(f.dados) for f in c.fatos))
+
+
+# Conexões estabelecidas no formato do `ss -H -n -t -p state established` (sem protocolo e estado).
+SS_ESCUTA_OLLAMA = (
+    'tcp   LISTEN 0      4096       127.0.0.1:11434      0.0.0.0:*    users:(("ollama",pid=900,fd=3)) uid:998 ino:1 sk:1\n'
+    'tcp   LISTEN 0      4096       127.0.0.1:8080       0.0.0.0:*    users:(("ollama",pid=901,fd=3)) uid:998 ino:2 sk:2\n')
+SS_CLIENTES_IA = (
+    '0      0          127.0.0.1:40001   127.0.0.1:11434 users:(("node",pid=2000,fd=21))\n'
+    '0      0          127.0.0.1:40002   127.0.0.1:11434 users:(("node",pid=2000,fd=22))\n'
+    '0      0          127.0.0.1:11434   127.0.0.1:40001 users:(("ollama",pid=900,fd=9))\n'
+    '0      0          127.0.0.1:11434   127.0.0.1:40002 users:(("ollama",pid=900,fd=10))\n'
+    '0      0          127.0.0.1:40003   127.0.0.1:11434 users:(("ollama",pid=900,fd=11))\n'
+    '0      0          [::1]:40004       [::1]:11434     users:(("python3",pid=2100,fd=5))\n'
+    '0      0          127.0.0.1:40005   127.0.0.1:8080  users:(("curl",pid=2200,fd=3))\n'
+    '0      0          192.0.2.2:40006   192.0.2.9:11434 users:(("curl",pid=2300,fd=3))\n')
+
+
+class TestClienteIA(Base):
+    def coletar(self, **kw):
+        return rede_local.coletar(self.amb.leitor, self.cfg, self.agora, tipos=("cliente_ia",), **kw)
+
+    def por(self, c):
+        return {f.chave: f.dados for f in c.fatos if f.tipo == "cliente_ia"}
+
+    def processo(self, pid, inicio, exe, uid=1000, cgroup="0::/system.slice/n8n.service\n"):
+        self.sim.arquivo(f"/proc/{pid}/stat", STAT.format(pid=pid, inicio=inicio))
+        self.sim.link(f"/proc/{pid}/exe", exe)
+        self.sim.arquivo(f"/proc/{pid}/cgroup", cgroup)
+        self.sim.arquivo(f"/proc/{pid}/status", f"Name:\tx\nUid:\t{uid}\t{uid}\t{uid}\t{uid}\n")
+
+    def preparar(self, conexoes=SS_CLIENTES_IA):
+        self.sim.programar("ss_escutando", SS_ESCUTA_OLLAMA)
+        self.sim.programar("ss_conexoes", conexoes)
+        self.processo(900, 100, "/usr/local/bin/ollama", uid=998)
+        self.processo(2000, 5000, "/usr/bin/node")
+        self.processo(2100, 6000, "/usr/bin/python3.12", uid=0, cgroup="0::/user.slice/user-0.slice/session-1.scope\n")
+        self.processo(2200, 7000, "/usr/bin/curl")
+
+    def test_cliente_estranho_e_servidor_fora(self):
+        self.preparar()
+        c = self.coletar()
+        self.assertEqual(c.erros, {})
+        self.assertEqual(self.por(c), {
+            "2000-5000": {"pid": 2000, "inicio": 5000, "exe": "/usr/bin/node", "uid": 1000, "unidade": "n8n.service",
+                          "porta": 11434, "conexoes": 2},
+            "2100-6000": {"pid": 2100, "inicio": 6000, "exe": "/usr/bin/python3.12", "uid": 0,
+                          "unidade": "session-1.scope", "porta": 11434, "conexoes": 1}})
+
+    def test_conexao_saida_nao_muda(self):
+        self.preparar()
+        c = rede_local.coletar(self.amb.leitor, self.cfg, self.agora, tipos=("conexao_saida", "cliente_ia"))
+        self.assertEqual([f for f in c.fatos if f.tipo == "conexao_saida"][0].dados["ip_remoto"], "192.0.2.9")
+        self.assertEqual(len(self.sim.comandos("ss_conexoes")), 1)  # uma leitura do ss para os dois tipos
+
+    def test_porta_lida_do_config(self):
+        self.preparar()
+        self.cfg = self.montar_config({"ollama": {"url": "http://127.0.0.1:8080"}})
+        c = self.coletar()
+        self.assertEqual(list(self.por(c)), ["2200-7000"])
+        self.assertEqual(self.por(c)["2200-7000"]["porta"], 8080)
+        self.assertEqual(rede_local._porta_da_url("http://[::1]:9000/"), 9000)
+        self.assertEqual(rede_local._porta_da_url("http://127.0.0.1"), 11434)
+        self.assertEqual(rede_local._porta_da_url("http://[::1]/api"), 11434)
+        self.assertEqual(rede_local._porta_da_url(None), 11434)
+
+    def test_proprio_guardiao_fora(self):
+        self.preparar()
+        with mock.patch.object(rede_local.os, "getpid", return_value=2000):
+            self.assertEqual(list(self.por(self.coletar())), ["2100-6000"])
+
+    def test_sem_root(self):
+        self.preparar(conexoes='0 0 127.0.0.1:40001 127.0.0.1:11434\n')
+        c = self.coletar()
+        self.assertIn("root", c.erros["cliente_ia"])
+        self.assertEqual(c.fatos, [])
+
+    def test_processo_que_saiu_e_uid_ilegivel(self):
+        self.preparar()
+        self.sim.caminho("/proc/2100/stat").unlink()
+        self.sim.caminho("/proc/2000/status").unlink()
+        dados = self.por(self.coletar())
+        self.assertEqual(list(dados), ["2000-5000"])
+        self.assertIsNone(dados["2000-5000"]["uid"])
+
+    def test_teto(self):
+        linhas = []
+        for i in range(250):
+            pid = 3000 + i
+            self.processo(pid, 10 + i, "/usr/bin/node")
+            linhas.append(f'0 0 127.0.0.1:{41000 + i} 127.0.0.1:11434 users:(("node",pid={pid},fd=3))\n')
+        self.preparar(conexoes="".join(linhas))
+        c = self.coletar()
+        self.assertEqual(len(self.por(c)), rede_local.MAX_CLIENTES_IA)
+        self.assertEqual(c.erros, {})
+
+    def test_falha_do_ss(self):
+        self.preparar()
+        self.sim.programar("ss_conexoes", codigo=1)
+        self.assertEqual(self.coletar().erros, {"cliente_ia": "código de saída 1"})

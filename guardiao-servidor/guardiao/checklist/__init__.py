@@ -1,12 +1,12 @@
-"""Registro fechado do checklist: junta as verificações e correções dos 15 módulos de categoria."""
+"""Registro fechado do checklist: junta as verificações e correções dos 16 módulos de categoria."""
 
 from __future__ import annotations
 
-from guardiao.checklist import arq, atu, bkp, con, doc, fw, gua, ker, log, per, por, ssh, tls, web
+from guardiao.checklist import arq, atu, bkp, con, doc, fw, gua, ia, ker, log, per, por, ssh, tls, web
 from guardiao.checklist import int as int_
 from guardiao.checklist.registro import executar as rodar_itens
 
-_MODULOS = (arq, atu, bkp, con, doc, fw, gua, int_, ker, log, per, por, ssh, tls, web)
+_MODULOS = (arq, atu, bkp, con, doc, fw, gua, ia, int_, ker, log, per, por, ssh, tls, web)
 
 
 def _juntar(atributo: str) -> dict:

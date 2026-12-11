@@ -1,5 +1,6 @@
 // Ao vivo: um quadro por ponto de monitoramento, com "atualizado há N s", contagem e tabela compacta.
-// Os dados vêm de instantaneo.fatos.<tipo> = {quando, total, itens: [{chave, dados, hostis}]}.
+// Os dados vêm de instantaneo.fatos.<tipo> = {quando, total, itens: [{chave, dados, hostis}]}; o quadro
+// "IA no servidor" lê o bloco instantaneo.ia (só texto seguro: nomes fixos, caminhos e números).
 // Campo listado em `hostis` é texto de fora: nas tabelas aparece em linha, tracejado (deFora, com a legenda
 // abaixo da tabela); na linha de comando do processo e nos uploads suspeitos, na caixa grande com rótulo.
 
@@ -81,6 +82,25 @@ function estadoFerramenta(estado) {
   if (estado === 'ok') return pastilha('ok', 'ativa');
   if (estado === 'ausente' || estado === null || estado === undefined) return pastilha('neutro', 'ausente');
   return pastilha('aviso', String(estado));
+}
+
+// -- IA no servidor -------------------------------------------------------------------------
+// Motivos de um arquivo de agente: nomes fixos do vigia, ditos em palavras. Nome fora da lista vira "problema".
+const MOTIVOS_IA = {
+  texto_invisivel: 'texto invisível',
+  endereco_de_api_trocado: 'endereço de API trocado',
+  comando_de_rede: 'comando de rede',
+  pula_confirmacoes: 'pula confirmações',
+};
+
+function lista(valor) {
+  return Array.isArray(valor) ? valor.filter((i) => i && typeof i === 'object') : [];
+}
+
+function etiquetaDoServico(s) {
+  if (s.publico && !s.aceito) return pastilha('grave', 'de fora');
+  if (s.aceito) return pastilha('ok', 'aceito');
+  return pastilha('neutro', s.publico ? 'de fora' : 'local');
 }
 
 // -- os quadros ---------------------------------------------------------------------------
@@ -414,6 +434,74 @@ const QUADROS = [
     rotuloContagem: 'modelos',
   },
   {
+    // Este quadro lê o bloco "ia" do instantâneo (montado pelo vigia só com nomes fixos, caminhos e números).
+    id: 'ia_servidor', titulo: 'IA no servidor', icone: 'cerebro', bloco: 'ia', largo: true,
+    corpo(ia, mem) {
+      mem.s = mem.s || {};
+      mem.c = mem.c || {};
+      mem.m = mem.m || {};
+      mem.a = mem.a || {};
+      const servicos = lista(ia.servicos);
+      const clientes = lista(ia.clientes);
+      const modelos = lista(ia.modelos);
+      const expostos = servicos.filter((s) => s.publico && !s.aceito).length;
+      const estranhos = clientes.filter((c) => !c.aceito).length;
+      const alertas = [];
+      for (const c of lista(ia.chaves)) {
+        if (!c.exposta_na_web && !c.legivel_por_outros) continue;
+        const familias = Array.isArray(c.familias) && c.familias.length ? c.familias.join(', ') : 'IA';
+        alertas.push({ chave: `c:${c.caminho}`, caminho: c.caminho, oque: `chave de ${familias}`,
+          sinais: [c.exposta_na_web ? pastilha('critico', 'exposta na web') : null,
+            c.legivel_por_outros ? pastilha('aviso', 'legível por outros') : null] });
+      }
+      for (const a of lista(ia.agentes)) {
+        alertas.push({ chave: `a:${a.caminho}`, caminho: a.caminho, oque: 'arquivo de agente',
+          sinais: (Array.isArray(a.motivos) ? a.motivos : []).map((m) => pastilha('grave', Object.hasOwn(MOTIVOS_IA, m) ? MOTIVOS_IA[m] : 'problema')) });
+      }
+      return [
+        linhaResumo([
+          expostos ? pastilha('grave', formato.plural(expostos, 'serviço de fora', 'serviços de fora'))
+            : pastilha('ok', 'Nenhum serviço de IA exposto.'),
+          estranhos ? pastilha('grave', formato.plural(estranhos, 'programa desconhecido', 'programas desconhecidos'))
+            : null,
+          alertas.length ? pastilha('critico', formato.plural(alertas.length, 'arquivo com problema', 'arquivos com problema'))
+            : null,
+          pastilha(ia.iscas ? 'acento' : 'neutro', ia.iscas ? formato.plural(ia.iscas, 'isca de IA vigiada', 'iscas de IA vigiadas')
+            : 'sem iscas de IA'),
+        ]),
+        subtitulo('Serviços de IA em escuta'),
+        tabela(['Serviço', 'Porta', 'Alcance'], servicos.map((s) => [
+          String(s.titulo || s.servico || '—'),
+          `${s.porta ?? '—'}/${s.proto || 'tcp'}`,
+          etiquetaDoServico(s),
+        ]), { max: 6, numericas: [1], memoria: mem.s, rotulo: 'Serviços de IA em escuta',
+          chave: (n) => `${servicos[n].proto}/${servicos[n].endereco}/${servicos[n].porta}`,
+          vazio: 'Nenhum serviço de IA exposto.' }),
+        subtitulo('Quem está usando a IA local'),
+        tabela(['Programa', 'Conexões', 'Situação'], clientes.map((c) => [
+          c.unidade ? `${nomeDoPrograma(c.exe)} (${c.unidade})` : nomeDoPrograma(c.exe), String(c.conexoes ?? '—'),
+          c.aceito ? pastilha('ok', 'conhecido') : pastilha('grave', 'desconhecido'),
+        ]), { max: 6, numericas: [1], memoria: mem.c, rotulo: 'Quem usa a IA local',
+          chave: (n) => `${clientes[n].exe}|${clientes[n].unidade}`, vazio: 'Ninguém usando a IA local agora.' }),
+        subtitulo('Modelos instalados'),
+        tabela(['Modelo', 'Tamanho', 'Na memória'], modelos.map((m) => [
+          String(m.nome || '—'), Number.isFinite(m.tamanho) ? formato.bytes(m.tamanho) : '—',
+          m.carregado ? pastilha('ok', 'sim') : pastilha('neutro', 'não'),
+        ]), { max: 6, numericas: [1], memoria: mem.m, rotulo: 'Modelos instalados', chave: (n) => String(modelos[n].nome),
+          vazio: 'Nenhum modelo instalado.' }),
+        subtitulo('Alertas de arquivos'),
+        tabela(['Arquivo', 'Problema'], alertas.map((a) => [
+          el('div', {}, [el('div', { classe: 'mono quebra', texto: String(a.caminho || '—') }),
+            el('div', { classe: 'pequeno texto-2', texto: a.oque })]),
+          el('span', { classe: 'resumo-linha' }, a.sinais),
+        ]), { max: 6, memoria: mem.a, rotulo: 'Alertas de arquivos de IA', chave: (n) => alertas[n].chave,
+          vazio: 'Nenhuma chave de IA exposta nem arquivo de agente com problema.' }),
+      ];
+    },
+    contar: (ia) => lista(ia.servicos).filter((s) => s.publico && !s.aceito).length,
+    rotuloContagem: 'de fora',
+  },
+  {
     id: 'maquina', titulo: 'Máquina e discos', icone: 'servidor', tipos: ['maquina', 'disco'],
     corpo(fatos, mem) {
       const m = itens(fatos, 'maquina')[0];
@@ -444,7 +532,32 @@ function assinatura(fatos, erros, q) {
   return JSON.stringify(q.tipos.map((t) => [fatos[t] || null, erros[t] || null]));
 }
 
+/** Quadro que lê um bloco próprio do instantâneo (não os fatos). Instantâneo antigo sem o bloco: "Ainda não coletado". */
+function desenharQuadroDeBloco(q, d) {
+  const p = partes.quadros[q.id];
+  const b = d[q.bloco] && typeof d[q.bloco] === 'object' && !Array.isArray(d[q.bloco]) ? d[q.bloco] : null;
+  const sig = JSON.stringify(b);
+  if (p.sig === sig) return;
+  p.sig = sig;
+  p.prazos = [];
+  limpar(p.corpo);
+  const ms = b ? formato.emMs(b.quando) : NaN;
+  p.quando = Number.isFinite(ms) ? ms : null;
+  texto(p.atualizado, p.quando === null ? '' : `atualizado ${formato.idade(p.quando)}`);
+  const total = b && q.contar ? q.contar(b) : null;
+  texto(p.contagem, Number.isFinite(total) ? `${formato.numero(total, 0)}${q.rotuloContagem ? ` ${q.rotuloContagem}` : ''}` : '');
+  if (!b) {
+    p.corpo.append(el('p', { classe: 'vazio', texto: 'Ainda não coletado.' }));
+    return;
+  }
+  for (const no of [].concat(q.corpo(b, p.mem))) if (no) p.corpo.append(no);
+}
+
 function desenharQuadro(q, d) {
+  if (q.bloco) {
+    desenharQuadroDeBloco(q, d);
+    return;
+  }
   const p = partes.quadros[q.id];
   const fatos = d.fatos || {};
   const erros = d.erros_de_coleta || {};

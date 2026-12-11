@@ -2017,5 +2017,80 @@
     "Desbloquear o IP 192.0.2.200"
    ]
   }
- ]
+ ],
+ "ia": {
+  "servicos": [
+   {
+    "servico": "n8n",
+    "titulo": "n8n",
+    "proto": "tcp",
+    "porta": 5678,
+    "endereco": "0.0.0.0",
+    "alcance": "todas",
+    "publico": true,
+    "aceito": false
+   },
+   {
+    "servico": "ollama",
+    "titulo": "Ollama",
+    "proto": "tcp",
+    "porta": 11434,
+    "endereco": "127.0.0.1",
+    "alcance": "loopback",
+    "publico": false,
+    "aceito": false
+   }
+  ],
+  "clientes": [
+   {
+    "exe": "/tmp/.cache/kworkerd",
+    "unidade": null,
+    "uid": 33,
+    "conexoes": 3,
+    "aceito": false
+   },
+   {
+    "exe": "/usr/bin/python3.12",
+    "unidade": "guardiao.service",
+    "uid": 0,
+    "conexoes": 1,
+    "aceito": true
+   }
+  ],
+  "modelos": [
+   {
+    "nome": "qwen3:4b",
+    "tamanho": 2620000000,
+    "carregado": true
+   },
+   {
+    "nome": "nomic-embed-text:latest",
+    "tamanho": 274000000,
+    "carregado": false
+   }
+  ],
+  "agentes": [
+   {
+    "caminho": "/home/deploy/projeto/CLAUDE.md",
+    "classe": "regras",
+    "motivos": [
+     "texto_invisivel",
+     "comando_de_rede"
+    ]
+   }
+  ],
+  "agentes_total": 1,
+  "chaves": [
+   {
+    "caminho": "/var/www/loja/.env",
+    "familias": [
+     "openai"
+    ],
+    "exposta_na_web": true,
+    "legivel_por_outros": true
+   }
+  ],
+  "iscas": 0,
+  "quando": "2026-12-11T12:00:00Z"
+ }
 }

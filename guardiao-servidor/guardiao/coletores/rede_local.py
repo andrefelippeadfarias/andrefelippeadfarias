@@ -7,12 +7,13 @@ from __future__ import annotations
 
 import ipaddress
 import json
+import os
 import re
 
 from guardiao import higiene
 from guardiao.coletores.comum import Coleta, motivo
 
-TIPOS = ("escuta", "interface", "rota_padrao", "dns", "conexao_saida")
+TIPOS = ("escuta", "interface", "rota_padrao", "dns", "conexao_saida", "cliente_ia")
 
 _ERROS = (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError)
 _PID = re.compile(r"\bpid=([0-9]{1,10})\b")
@@ -22,6 +23,8 @@ MAX_ENDERECOS = 256
 MAX_DNS = 16
 MAX_LINHAS = 100000
 _STUBS = ("127.0.0.53", "127.0.0.54")
+MAX_CLIENTES_IA = 200
+PORTA_OLLAMA_PADRAO = 11434
 
 
 # ---------------------------------------------------------------------------
@@ -163,6 +166,28 @@ def _unidade_de_cgroup(texto: str):
     return caminho, unidade
 
 
+def _porta_da_url(url) -> int:
+    """'http://127.0.0.1:11434' -> 11434; '[::1]:8080' -> 8080; sem porta ou estranha -> 11434."""
+    if not isinstance(url, str):
+        return PORTA_OLLAMA_PADRAO
+    resto = url.split("://", 1)[-1].split("/", 1)[0].split("?", 1)[0]
+    if resto.startswith("["):
+        resto = resto[resto.find("]") + 1:] if "]" in resto else ""
+    if ":" not in resto:
+        return PORTA_OLLAMA_PADRAO
+    texto = resto.rsplit(":", 1)[1]
+    if texto.isdigit() and 1 <= int(texto) <= 65535:
+        return int(texto)
+    return PORTA_OLLAMA_PADRAO
+
+
+def _uid_do_status(texto: str) -> int:
+    for linha in texto.splitlines():
+        if linha.startswith("Uid:"):
+            return int(linha.split()[1])
+    raise ValueError("status sem Uid")
+
+
 def _inicio_do_stat(texto: str) -> int:
     """Campo 22 de /proc/<pid>/stat; o nome entre parênteses pode conter ')', então corta no último."""
     campos = texto[texto.rindex(")") + 2:].split()
@@ -210,8 +235,9 @@ def _escuta(c: Coleta, leitor, escutas: list, cache: dict) -> None:
                                  **_dono(leitor, item["pid"], cache)})
 
 
-def _conexao_saida(c: Coleta, leitor, escutas: list, cache: dict) -> None:
-    s = leitor.rodar("ss_conexoes")
+def _conexao_saida(c: Coleta, leitor, escutas: list, cache: dict, s=None) -> None:
+    if s is None:
+        s = leitor.rodar("ss_conexoes")
     if motivo(s):
         c.erro("conexao_saida", motivo(s))
         return
@@ -230,6 +256,47 @@ def _conexao_saida(c: Coleta, leitor, escutas: list, cache: dict) -> None:
         c.fato("conexao_saida", f"{pid}/tcp/{remoto}/{porta}", {
             "pid": pid, "inicio": dono["inicio"], "exe": dono["exe"], "proto": "tcp", "ip_remoto": remoto,
             "porta_remota": porta, "alcance_remoto": higiene.alcance(remoto), "conexoes": quantas})
+
+
+def _cliente_ia(c: Coleta, leitor, escutas: list, cache: dict, s, porta: int) -> None:
+    """Processos ligados à IA local: loopback e porta remota igual à do Ollama.
+
+    Fora: quem escuta na porta (o próprio servidor da IA) e o guardião. Soma por (pid, inicio).
+    """
+    if motivo(s):
+        c.erro("cliente_ia", motivo(s))
+        return
+    servidores = {e["pid"] for e in escutas if e["proto"] == "tcp" and e["porta"] == porta and e["pid"]}
+    proprio = os.getpid()
+    somas: dict = {}
+    for con in _analisar_ss_conexoes(s.saida):
+        if con["porta_remota"] != porta or higiene.alcance(con["remoto"]) != "loopback":
+            continue
+        if con["pid"] is None:
+            c.erro("cliente_ia", "dono da conexão não visível (falta root)")
+            return
+        if con["pid"] in servidores or con["pid"] == proprio:
+            continue
+        somas[con["pid"]] = somas.get(con["pid"], 0) + 1
+    contados: dict = {}
+    uids: dict = {}
+    for pid, quantas in sorted(somas.items()):
+        dono = _dono(leitor, pid, cache)
+        if dono["inicio"] is None:
+            continue  # o processo já saiu
+        chave = (pid, dono["inicio"])
+        if chave not in contados:
+            try:
+                uids[chave] = _uid_do_status(leitor.ler_texto(f"/proc/{pid}/status", 65536))
+            except _ERROS:
+                uids[chave] = None
+            contados[chave] = {"dono": dono, "conexoes": 0}
+        contados[chave]["conexoes"] += quantas
+    for (pid, inicio), item in sorted(contados.items())[:MAX_CLIENTES_IA]:
+        dono = item["dono"]
+        c.fato("cliente_ia", f"{pid}-{inicio}", {
+            "pid": pid, "inicio": inicio, "exe": dono["exe"], "uid": uids[(pid, inicio)],
+            "unidade": dono["unidade"], "porta": porta, "conexoes": item["conexoes"]})
 
 
 def _interface(c: Coleta, leitor) -> None:
@@ -273,8 +340,8 @@ def _dns(c: Coleta, leitor) -> None:
 def coletar(leitor, cfg, agora, tipos=None, memoria=None, rede=None) -> Coleta:
     c = Coleta(TIPOS, tipos, agora)
     cache: dict = {}
-    if c.quer("escuta", "conexao_saida"):
-        querem = [t for t in ("escuta", "conexao_saida") if c.quer(t)]
+    if c.quer("escuta", "conexao_saida", "cliente_ia"):
+        querem = [t for t in ("escuta", "conexao_saida", "cliente_ia") if c.quer(t)]
         s = leitor.rodar("ss_escutando")
         escutas = None
         if motivo(s):
@@ -286,11 +353,20 @@ def coletar(leitor, cfg, agora, tipos=None, memoria=None, rede=None) -> Coleta:
                 _escuta(c, leitor, escutas, cache)
             except _ERROS:
                 c.erro("escuta", "leitura indisponível")
+        conexoes = None
+        if escutas is not None and c.quer("conexao_saida", "cliente_ia"):
+            conexoes = leitor.rodar("ss_conexoes")
         if escutas is not None and c.quer("conexao_saida"):
             try:
-                _conexao_saida(c, leitor, escutas, cache)
+                _conexao_saida(c, leitor, escutas, cache, conexoes)
             except _ERROS:
                 c.erro("conexao_saida", "leitura indisponível")
+        if escutas is not None and c.quer("cliente_ia"):
+            try:
+                porta = _porta_da_url(((cfg or {}).get("ollama") or {}).get("url"))
+                _cliente_ia(c, leitor, escutas, cache, conexoes, porta)
+            except _ERROS:
+                c.erro("cliente_ia", "leitura indisponível")
     for tipo, funcao in (("interface", _interface), ("rota_padrao", _rota_padrao), ("dns", _dns)):
         if c.quer(tipo):
             try:

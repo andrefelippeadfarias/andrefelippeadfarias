@@ -25,7 +25,8 @@
   "DOC": {"titulo": "Docker", "quantidade": 2},
   "TLS": {"titulo": "Certificados", "quantidade": 3},
   "BKP": {"titulo": "Backup", "quantidade": 2},
-  "GUA": {"titulo": "O próprio guardião e o Ollama", "quantidade": 14}
+  "GUA": {"titulo": "O próprio guardião e o Ollama", "quantidade": 14},
+  "IA": {"titulo": "Inteligência artificial no servidor", "quantidade": 6}
  },
  "verificacoes": [
   {
@@ -1230,6 +1231,78 @@
    "campo": "estado",
    "tambem": ["batimento.ultimo_ok"],
    "config": ["adaptadores.batimento"],
+   "usa_base": false
+  },
+  {
+   "id": "IA-01",
+   "categoria": "IA",
+   "titulo": "Nenhum serviço de IA ou de automação escuta em endereço público",
+   "gravidade": "alta",
+   "fato": "escuta",
+   "chave": null,
+   "campo": "alcance",
+   "tambem": ["escuta.porta", "escuta.exe", "escuta.unidade", "processo.cmdline", "conteiner.imagem", "conteiner.publicadas"],
+   "config": ["ia.servicos_publicos_aceitos"],
+   "usa_base": false
+  },
+  {
+   "id": "IA-02",
+   "categoria": "IA",
+   "titulo": "Só programas conhecidos usam a IA local",
+   "gravidade": "media",
+   "fato": "cliente_ia",
+   "chave": null,
+   "campo": "exe",
+   "tambem": ["cliente_ia.unidade", "cliente_ia.uid", "ollama.alcance"],
+   "config": ["ia.clientes_aceitos"],
+   "usa_base": false
+  },
+  {
+   "id": "IA-03",
+   "categoria": "IA",
+   "titulo": "Nenhuma chave de API de IA exposta",
+   "gravidade": "alta",
+   "fato": "chave_ia",
+   "chave": null,
+   "campo": "exposta_na_web",
+   "tambem": ["chave_ia.legivel_por_outros", "chave_ia.familias"],
+   "config": [],
+   "usa_base": false
+  },
+  {
+   "id": "IA-04",
+   "categoria": "IA",
+   "titulo": "Nenhum agente de IA configurado para pular as confirmações",
+   "gravidade": "alta",
+   "fato": "arquivo_agente",
+   "chave": null,
+   "campo": "pula_confirmacoes",
+   "tambem": ["arquivo_agente.classe"],
+   "config": [],
+   "usa_base": false
+  },
+  {
+   "id": "IA-05",
+   "categoria": "IA",
+   "titulo": "Arquivos de agentes sem texto invisível, comando de rede nem endereço trocado",
+   "gravidade": "alta",
+   "fato": "arquivo_agente",
+   "chave": null,
+   "campo": "invisiveis",
+   "tambem": ["arquivo_agente.url_base_fora", "arquivo_agente.comando_de_rede", "arquivo_agente.executa"],
+   "config": [],
+   "usa_base": false
+  },
+  {
+   "id": "IA-06",
+   "categoria": "IA",
+   "titulo": "Há pelo menos uma isca de chave de IA vigiada",
+   "gravidade": "baixa",
+   "fato": "auditd",
+   "chave": null,
+   "campo": "regras_guardiao",
+   "tambem": ["auditd.estado"],
+   "config": ["iscas.arquivos"],
    "usa_base": false
   }
  ]

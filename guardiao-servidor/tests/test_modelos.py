@@ -495,10 +495,10 @@ class TestCatalogos(unittest.TestCase):
         self.assertIs(fatos, m.catalogo("fatos"))
         with self.assertRaises(TypeError):
             fatos["tipos"].append({})
-        self.assertEqual(len(m.ids_do_catalogo("detectores")), 50)
+        self.assertEqual(len(m.ids_do_catalogo("detectores")), 62)
         self.assertEqual(len(m.ids_do_catalogo("acoes")), 13)
         self.assertEqual(m.ids_do_catalogo("perguntas"), ("P-00", "P-01", "P-02", "P-03"))
-        self.assertEqual(len(m.ids_do_catalogo("verificacoes")), 100)
+        self.assertEqual(len(m.ids_do_catalogo("verificacoes")), 106)
         self.assertEqual(m.do_catalogo("detectores", "DAC-01")["nome_curto"], "forca_bruta_ssh")
         self.assertEqual(m.tipo_de_fato("processo")["coletor"], "processos")
 

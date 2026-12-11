@@ -30,6 +30,7 @@ OBRIGATORIAS = {
     "Ações": ["parar", "retomar", "mudar_modo", "soltar_tudo", "isolar", "testar_alerta", "rodar_checklist",
               "propor_base", "aprovar_base"],
     "Ajuda": ["ajuda"],
+    "IA no servidor": ["ia_no_servidor"],
 }
 GLOSSARIO = ["linha_de_base", "modo_observar", "modo_proteger", "disjuntor", "quarentena", "ensaio"]
 REVISAO = {
@@ -360,6 +361,30 @@ class TestRespostas(unittest.TestCase):
         self.assertIn("disjuntor", r["linhas"][-1])
         self.assertIn("parado", r["linhas"][-1])
         self.assertTrue(any("11/12 08:00" in x for x in r["linhas"]))
+
+    def test_ia_no_servidor(self):
+        for frase in ("tem alguma IA exposta?", "quem está usando o ollama?", "tem chave de IA vazada?"):
+            self.assertEqual(conversa.escolher(frase), ("ia_no_servidor", []), frase)
+        r = conversa.responder("tem alguma IA exposta?", exemplo(), None, AGORA)
+        self.assertEqual(r["intencao"], "ia_no_servidor")
+        self.assertEqual(r["linhas"][0], "1 serviço de IA aberto para fora sem você ter aceitado.")
+        self.assertEqual(r["linhas"][1], "2 programas usam a IA local agora; 1 desconhecido.")
+        self.assertEqual(r["linhas"][2], "1 chave de IA exposta e 1 arquivo de agente com problema.")
+        self.assertIn("Ao vivo", r["linhas"][-1])
+        celulas = [c for linha in r["tabela"]["linhas"] for c in linha]
+        self.assertIn("exposta na web", celulas)
+        self.assertIn("texto invisível, comando de rede", celulas)
+        self.assertIn("kworkerd", celulas)
+        self.assertEqual(r["tabela"]["colunas_hostis"], [])
+        calmo = exemplo()
+        calmo["ia"].update(servicos=[], clientes=[], chaves=[], agentes=[], agentes_total=0)
+        r = conversa.responder("tem alguma IA exposta?", calmo, None, AGORA)
+        self.assertEqual(r["linhas"][0], "Nenhum serviço de IA exposto.")
+        self.assertIsNone(r["tabela"])
+        antigo = exemplo()
+        del antigo["ia"]
+        r = conversa.responder("tem alguma IA exposta?", antigo, None, AGORA)
+        self.assertIn("ainda não publicou", r["linhas"][0])
 
     def test_por_que_bloqueou(self):
         inst = exemplo()

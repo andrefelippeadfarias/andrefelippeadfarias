@@ -560,6 +560,42 @@ def _r_ia_funcionando(inst, vitais, ctx) -> dict:
     return _resposta("ia_funcionando", "A IA local está funcionando?", linhas)
 
 
+_MOTIVOS_AGENTE = {"texto_invisivel": "texto invisível", "endereco_de_api_trocado": "endereço de API trocado",
+                   "comando_de_rede": "comando de rede", "pula_confirmacoes": "pula confirmações"}
+
+
+def _r_ia_no_servidor(inst, vitais, ctx) -> dict:
+    ia = inst.get("ia")
+    if not isinstance(ia, dict):
+        return _resposta("ia_no_servidor", "IA no servidor",
+                         ["O Guardião ainda não publicou o quadro de IA. Ele aparece depois da próxima coleta."])
+    servicos = [s for s in _l(ia.get("servicos")) if isinstance(s, dict)]
+    clientes = [c for c in _l(ia.get("clientes")) if isinstance(c, dict)]
+    chaves = [c for c in _l(ia.get("chaves")) if isinstance(c, dict)
+              and (c.get("exposta_na_web") is True or c.get("legivel_por_outros") is True)]
+    agentes = [a for a in _l(ia.get("agentes")) if isinstance(a, dict)]
+    expostos = [s for s in servicos if s.get("publico") is True and s.get("aceito") is not True]
+    estranhos = [c for c in clientes if c.get("aceito") is not True]
+    linhas = [f"{_plural(len(expostos), 'serviço de IA aberto', 'serviços de IA abertos')} para fora sem você ter aceitado."
+              if expostos else "Nenhum serviço de IA exposto.",
+              f"{_plural(len(clientes), 'programa usa', 'programas usam')} a IA local agora; "
+              f"{_plural(len(estranhos), 'desconhecido', 'desconhecidos')}.",
+              f"{_plural(len(chaves), 'chave de IA exposta', 'chaves de IA expostas')} e "
+              f"{_plural(_int(ia.get('agentes_total')), 'arquivo de agente', 'arquivos de agente')} com problema.",
+              f"{_plural(_int(ia.get('iscas')), 'isca de IA vigiada', 'iscas de IA vigiadas')}.",
+              "Veja o quadro IA no servidor na tela Ao vivo."]
+    registros = [[_limpo(s.get("titulo") or s.get("servico"), 60), f"porta {_int(s.get('porta'))}",
+                  "exposto" if s in expostos else ("aceito" if s.get("aceito") is True else "só no servidor")]
+                 for s in servicos]
+    registros += [[_base(c.get("exe")) or _limpo(c.get("unidade"), 60) or "?", "usa a IA local",
+                   "desconhecido" if c in estranhos else "conhecido"] for c in estranhos]
+    registros += [[_limpo(c.get("caminho"), MAX_CELULA), "chave de IA",
+                   "exposta na web" if c.get("exposta_na_web") is True else "legível por outros"] for c in chaves]
+    registros += [[_limpo(a.get("caminho"), MAX_CELULA), "arquivo de agente",
+                   ", ".join(_MOTIVOS_AGENTE.get(m, "problema") for m in _l(a.get("motivos")))] for a in agentes]
+    return _com_tabela("ia_no_servidor", "IA no servidor", linhas, ["O quê", "Tipo", "Situação"], registros)
+
+
 # -- respostas: Acontecimentos -------------------------------------------------------------
 def _r_aconteceu_hoje(inst, vitais, ctx) -> dict:
     contagem = _d(_d(inst.get("contagens")).get("eventos_24h"))

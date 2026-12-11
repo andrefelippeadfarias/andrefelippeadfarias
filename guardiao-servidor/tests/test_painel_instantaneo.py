@@ -16,6 +16,7 @@ from guardiao.vigia import linha_de_base
 from tests.test_laco import BaseLaco
 
 SENHA = "segredo123"
+CANARIO_IA = "canario-ia-7f3a"
 CMD_HOSTIL = f"/tmp/x --password={SENHA} <script>alert(1)</script>\x07fim"
 MEDIDAS = {"ciclo": {"numero": 7, "inicio": "2026-12-09T12:00:00Z", "duracao_ms": 41, "cadencias": ["rapida"],
                      "falhas": {}},
@@ -140,6 +141,74 @@ class TestInstantaneo(BaseLaco):
         self.assertEqual(inst["noturna"], {"quando": None, "erros": {}})
         self.assertEqual(inst["guardiao"]["modo"], "observar")
         self.assertFalse(inst["guardiao"]["linha_de_base"]["ha_proposta"])
+
+    def test_ia_sem_fatos_coletados(self):
+        inst = self.montar()
+        self.assertEqual(inst["ia"], {"servicos": [], "clientes": [], "modelos": [], "agentes": [],
+                                      "agentes_total": 0, "chaves": [], "iscas": 0, "quando": None})
+
+    def test_ia_no_servidor(self):
+        cfg = modelos.descongelar(self.g.cfg)
+        cfg.setdefault("ia", {})["clientes_aceitos"] = ["/usr/bin/aceito"]
+        cfg["iscas"]["arquivos"] = ["/root/.anthropic/credentials.old", "/home/ana/.env.old", "/root/.aws/x"]
+        self.g.cfg = cfg
+        n8n = self.processo(pid=700, cmdline=f"node /usr/lib/node_modules/n8n/bin/n8n start {CANARIO_IA}")
+        fatos = {
+            "processo": [n8n],
+            "escuta": [self.fato("escuta", chave_="tcp/0.0.0.0/5678", proto="tcp", endereco="0.0.0.0", porta=5678,
+                                 alcance="todas", pid=700, exe="/usr/bin/node", unidade=None),
+                       self.fato("escuta", chave_="tcp/127.0.0.1/11434", proto="tcp", endereco="127.0.0.1",
+                                 porta=11434, alcance="loopback", pid=10, exe="/usr/local/bin/ollama",
+                                 unidade="ollama.service"),
+                       self.fato("escuta", chave_="tcp/0.0.0.0/22", proto="tcp", endereco="0.0.0.0", porta=22,
+                                 alcance="todas", pid=11, exe="/usr/sbin/sshd", unidade="ssh.service")],
+            "cliente_ia": [self.fato("cliente_ia", chave_="40-1", pid=40, inicio=1, exe="/tmp/.x/minerador",
+                                     uid=33, unidade=None, porta=11434, conexoes=3),
+                           self.fato("cliente_ia", chave_="41-1", pid=41, inicio=1, exe="/usr/bin/aceito",
+                                     uid=0, unidade=None, porta=11434, conexoes=1)],
+            "ollama_modelo": [self.fato("ollama_modelo", chave_="qwen3:4b", nome="qwen3:4b", tamanho=2620000000,
+                                        carregado=True)],
+            "arquivo_agente": [
+                self.fato("arquivo_agente", chave_="/home/ana/CLAUDE.md", caminho="/home/ana/CLAUDE.md",
+                          classe="regras", invisiveis=4, comando_de_rede=True, executa=True,
+                          pula_confirmacoes=False, url_base_fora=False),
+                self.fato("arquivo_agente", chave_="/home/ana/AGENTS.md", caminho="/home/ana/AGENTS.md",
+                          classe="regras", invisiveis=0, comando_de_rede=True, executa=False,
+                          pula_confirmacoes=False, url_base_fora=False)],
+            "chave_ia": [self.fato("chave_ia", chave_="/var/www/loja/.env", caminho="/var/www/loja/.env",
+                                   familias=["openai"], quantas=1, exposta_na_web=True, legivel_por_outros=True)],
+        }
+        self.g.retrato.juntar(fatos, {})
+        inst = self.montar()
+        self.assertEqual(contrato.conferir_instantaneo(inst), [])
+        ia = inst["ia"]
+        self.assertEqual([(s["servico"], s["porta"], s["publico"], s["aceito"]) for s in ia["servicos"]],
+                         [("n8n", 5678, True, False), ("ollama", 11434, False, False)])
+        self.assertEqual([(c["exe"], c["aceito"]) for c in ia["clientes"]],
+                         [("/tmp/.x/minerador", False), ("/usr/bin/aceito", True)])
+        self.assertEqual(ia["modelos"], [{"nome": "qwen3:4b", "tamanho": 2620000000, "carregado": True}])
+        self.assertEqual(ia["agentes"], [{"caminho": "/home/ana/CLAUDE.md", "classe": "regras",
+                                          "motivos": ["texto_invisivel", "comando_de_rede"]}])
+        self.assertEqual(ia["agentes_total"], 1)
+        self.assertEqual(ia["chaves"], [{"caminho": "/var/www/loja/.env", "familias": ["openai"],
+                                         "exposta_na_web": True, "legivel_por_outros": True}])
+        self.assertEqual(ia["iscas"], 2)
+        self.assertEqual(ia["quando"], tempo.iso(self.agora))
+        # a linha de comando só serve para reconhecer o serviço: nunca vai para o bloco
+        self.assertNotIn(CANARIO_IA, json.dumps(ia))
+
+    def test_ia_aceito_e_teto(self):
+        cfg = modelos.descongelar(self.g.cfg)
+        cfg.setdefault("ia", {})["servicos_publicos_aceitos"] = ["ollama"]
+        self.g.cfg = cfg
+        escutas = [self.fato("escuta", chave_=f"tcp/0.0.0.0/{p}", proto="tcp", endereco="0.0.0.0", porta=p,
+                             alcance="todas", pid=10, exe="/usr/local/bin/ollama", unidade="ollama.service")
+                   for p in range(20000, 20060)]
+        self.g.retrato.juntar({"escuta": escutas}, {})
+        inst = self.montar()
+        self.assertEqual(contrato.conferir_instantaneo(inst), [])
+        self.assertEqual(len(inst["ia"]["servicos"]), contrato.MAX_ITENS_IA)
+        self.assertTrue(all(s["aceito"] and s["publico"] for s in inst["ia"]["servicos"]))
 
     def test_cerebro_com_defeito_e_acoes_valendo(self):
         self.cerebro.disponivel = mock.Mock(side_effect=RuntimeError("x"))

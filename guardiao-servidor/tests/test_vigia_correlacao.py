@@ -61,7 +61,7 @@ class TestCorrelacao(Base):
         ctx = co.montar_contexto({"usuario": {}}, mem, self.cfg, self.agora)
         self.assertEqual(ctx.historico, ())
         self.assertEqual(dict(ctx.anterior), {})
-        self.assertEqual(dict(ctx.memoria), {"ips_admin": {}, "boot_id": ""})
+        self.assertEqual(dict(ctx.memoria), {"ips_admin": {}, "boot_id": "", "recentes": (), "lenta": {}})
         self.assertTrue(ctx.tem_base("usuario"))
         self.assertEqual(co.montar_contexto(None, None, self.cfg, self.agora).historico, ())
 
@@ -126,3 +126,72 @@ class TestCorrelacao(Base):
         self.assertEqual(co.filtrar([e], mem, self.cfg, self.agora), [e])
         self.assertEqual(set(mem["emitidos"]), {e.impressao})
         ida_e_volta(mem)
+
+
+class TestMemoriaIA(Base):
+    """Memória da 1.2: `recentes` (DIA-10) e `lenta` (DIA-09)."""
+
+    def hora(self):
+        return tempo.iso(self.agora)[:13]
+
+    def falha(self, n, ip):
+        return self.fato("ssh_falha", chave_=f"{n:016x}", ip=ip)
+
+    def test_lenta_soma_por_hora_e_por_ip(self):
+        mem = {}
+        foto = self.fotografia(self.falha(1, "203.0.113.5"), self.falha(2, "203.0.113.5"),
+                               self.falha(3, "203.0.113.6"),
+                               self.fato("web_total", chave_="1", wp_login_ips=["198.51.100.9", "198.51.100.9"]))
+        co.avancar(mem, foto, self.cfg, self.agora)
+        hora = self.hora()
+        self.assertEqual(mem["lenta"][hora]["ssh"], {"203.0.113.5": 2, "203.0.113.6": 1})
+        self.assertEqual(mem["lenta"][hora]["wp"], {"198.51.100.9": 2})
+        # mesma fotografia de novo não conta duas vezes; hora seguinte tem chave própria
+        co.avancar(mem, foto, self.cfg, self.agora)
+        self.assertEqual(mem["lenta"][hora]["ssh"]["203.0.113.5"], 2)
+        self.avancar(3600)
+        co.avancar(mem, self.fotografia(self.falha(4, "203.0.113.5")), self.cfg, self.agora)
+        self.assertEqual(mem["lenta"][self.hora()]["ssh"], {"203.0.113.5": 1})
+        ctx = co.montar_contexto(None, ida_e_volta(mem), self.cfg, self.agora)
+        self.assertEqual(len(ctx.memoria["lenta"]), 2)
+        ctx.memoria["lenta"].clear()  # é cópia
+        self.assertEqual(len(mem["lenta"]), 2)
+
+    def test_lenta_teto_por_hora(self):
+        mem = {}
+        fatos = [self.falha(i, f"10.{i // 65536}.{i // 256 % 256}.{i % 256}") for i in range(co.LENTA_MAX_IPS + 10)]
+        co.avancar(mem, self.fotografia(*fatos), self.cfg, self.agora)
+        self.assertEqual(len(mem["lenta"][self.hora()]["ssh"]), co.LENTA_MAX_IPS)
+
+    def test_lenta_limpa_depois_de_24_horas(self):
+        mem = {}
+        co.avancar(mem, self.fotografia(self.falha(1, "203.0.113.5")), self.cfg, self.agora)
+        velha = self.hora()
+        self.avancar(24 * 3600 + 1)
+        co.avancar(mem, self.fotografia(), self.cfg, self.agora)
+        self.assertNotIn(velha, mem["lenta"])
+
+    def test_lenta_estragada_e_refeita(self):
+        for lixo in ("x", [], {"nao-hora": {}}, {"2026-12-11T10": "x"},
+                     {"2026-12-11T10": {"ssh": {"nao ip": 1, "::ffff:10.0.0.1": 2, HOSTIL: 3, "10.0.0.2": "3"}}}):
+            mem = {"lenta": lixo}
+            ctx = co.montar_contexto(None, mem, self.cfg, self.agora)
+            co.avancar(mem, self.fotografia(), self.cfg, self.agora)
+            texto = json.dumps(ida_e_volta(mem)) + json.dumps(dict(ctx.memoria["lenta"]))
+            self.assertNotIn(HOSTIL, texto)
+            self.assertNotIn("nao ip", texto)
+            self.assertNotIn("::ffff", texto)
+            self.assertIsInstance(mem["lenta"], dict)
+
+    def test_recentes_com_detector_e_ate_uma_hora(self):
+        mem = {}
+        e = modelos.novo_evento("DAC-01", tempo.iso(self.agora), "alta", {"tipo": "ip", "ip": "203.0.113.9"})
+        co.filtrar([e], mem, self.cfg, self.agora)
+        self.assertEqual(mem["emitidos"][e.impressao]["detector"], "DAC-01")
+        mem["emitidos"]["antigo"] = {"quando": tempo.iso(self.agora), "gravidade": "alta"}  # sem detector
+        self.avancar(60)
+        ctx = co.montar_contexto(None, ida_e_volta(mem), self.cfg, self.agora)
+        self.assertEqual(ctx.memoria["recentes"],
+                         ({"detector": "DAC-01", "quando": e.quando, "gravidade": "alta"},))
+        self.avancar(co.RECENTES_S)
+        self.assertEqual(co.montar_contexto(None, mem, self.cfg, self.agora).memoria["recentes"], ())

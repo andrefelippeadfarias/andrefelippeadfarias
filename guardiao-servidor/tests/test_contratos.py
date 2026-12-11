@@ -164,7 +164,7 @@ Validador = Draft202012Validator or MiniValidador
 
 # Contagem por categoria do Anexo D do projeto.
 ANEXO_D = {"ATU": 6, "SSH": 10, "FW": 8, "POR": 6, "CON": 9, "ARQ": 9, "KER": 13, "LOG": 6, "INT": 3, "PER": 6,
-           "WEB": 3, "DOC": 2, "TLS": 3, "BKP": 2, "GUA": 14}
+           "WEB": 3, "DOC": 2, "TLS": 3, "BKP": 2, "GUA": 14, "IA": 6}
 
 AMOSTRA_POR_FORMATO = {"caminho": "/etc/exemplo", "instante": QUANDO, "ip": "203.0.113.7", "duracao": "1h",
                        "modo": "0644", "sha256": "a" * 64}
@@ -532,7 +532,7 @@ class TestCatalogos(unittest.TestCase):
         contagem = Counter(v["categoria"] for v in cat["verificacoes"])
         self.assertEqual(dict(contagem), ANEXO_D)
         self.assertEqual({k: c["quantidade"] for k, c in cat["categorias"].items()}, ANEXO_D)
-        self.assertEqual(sum(contagem.values()), 100)
+        self.assertEqual(sum(contagem.values()), 106)
 
     def test_detectores(self):
         cat = modelos.catalogo("detectores")

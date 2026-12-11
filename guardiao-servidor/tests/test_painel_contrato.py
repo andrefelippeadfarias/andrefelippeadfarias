@@ -148,6 +148,36 @@ class TestConferidor(unittest.TestCase):
         self.acusa(lambda d: d["pendencias"][0].update(codigo="123456"), "chave fora do contrato")
         self.acusa(lambda d: d["pendencias"].append(dict(pendencia, id_pedido="curto")), "id_pedido")
 
+    def test_bloco_ia_e_opcional(self):
+        d = exemplo()
+        self.assertIn("ia", d)
+        del d["ia"]
+        self.assertEqual(contrato.conferir_instantaneo(d), [])
+
+    def test_bloco_ia(self):
+        self.acusa(lambda d: d.update(ia=[]), "ia: esperado dict")
+        self.acusa(lambda d: d["ia"].pop("iscas"), "ia: falta a chave iscas")
+        self.acusa(lambda d: d["ia"].update(extra=1), "ia: chave fora do contrato")
+        self.acusa(lambda d: d["ia"].update(quando="ontem"), "ia.quando")
+        self.acusa(lambda d: d["ia"]["servicos"][0].update(publico="sim"), "ia.servicos[0].publico")
+        self.acusa(lambda d: d["ia"]["servicos"][0].update(cmdline="x"), "ia.servicos[0]: chave fora do contrato")
+        self.acusa(lambda d: d["ia"]["clientes"][0].pop("aceito"), "ia.clientes[0]: falta a chave aceito")
+        self.acusa(lambda d: d["ia"]["chaves"][0].update(valor="sk-x"), "ia.chaves[0]: chave fora do contrato")
+        self.acusa(lambda d: d["ia"]["chaves"][0].update(familias=[1]), "ia.chaves[0].familias")
+        self.acusa(lambda d: d["ia"]["agentes"][0].update(motivos=["inventado"]), "ia.agentes[0].motivos")
+        self.acusa(lambda d: d["ia"].update(agentes_total=0), "ia.agentes_total")
+        self.acusa(lambda d: d["ia"].update(iscas=-1), "ia.iscas")
+        self.acusa(lambda d: d["ia"].update(modelos=[copy.deepcopy(d["ia"]["modelos"][0]) for _ in range(51)]),
+                   "ia.modelos: mais de 50")
+        self.acusa(lambda d: d["ia"]["agentes"][0].update(caminho="a\x00b"), "caractere de controle")
+
+    def test_o_exemplo_traz_o_quadro_de_ia_completo(self):
+        ia = exemplo()["ia"]
+        self.assertTrue(any(s["publico"] and not s["aceito"] for s in ia["servicos"]))
+        self.assertTrue(any(not c["aceito"] for c in ia["clientes"]))
+        self.assertTrue(any(c["exposta_na_web"] for c in ia["chaves"]))
+        self.assertTrue(any("texto_invisivel" in a["motivos"] for a in ia["agentes"]))
+
     def test_no_maximo_50_problemas(self):
         d = exemplo()
         d["eventos"] = ["x"] * 200

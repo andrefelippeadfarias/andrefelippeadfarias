@@ -40,6 +40,8 @@ MAX_EVENTOS = 300
 MAX_ACOES = 300
 MAX_ITENS_PADRAO = 200
 MAX_ITENS = {"processo": 400, "escuta": 300, "conexao_saida": 300}
+MAX_ITENS_IA = 50                # cada lista do bloco "ia"
+MOTIVOS_DE_AGENTE = ("texto_invisivel", "endereco_de_api_trocado", "comando_de_rede", "pula_confirmacoes")
 MAX_PONTOS_SERIE = 1440          # 24 h de minutos
 PASSO_SERIE_S = 60
 MAX_PEDIDOS_POR_CICLO = 20
@@ -139,6 +141,17 @@ _ITEM = {
                              "esperado": "str", "detalhe": "str"},
     "fatos.itens": {"chave": "str", "dados": "dict", "hostis": "lista"},
 }
+# O bloco "ia" (versão 1.2) é opcional: um instantâneo antigo, sem ele, continua válido.
+_IA = {"servicos": "lista", "clientes": "lista", "modelos": "lista", "agentes": "lista", "agentes_total": "int",
+       "chaves": "lista", "iscas": "int", "quando": "instante?"}
+_ITEM_IA = {
+    "servicos": {"servico": "str", "titulo": "str", "proto": "str", "porta": "int", "endereco": "str",
+                 "alcance": "str", "publico": "bool", "aceito": "bool"},
+    "clientes": {"exe": "str?", "unidade": "str?", "uid": "int?", "conexoes": "int", "aceito": "bool"},
+    "modelos": {"nome": "str", "tamanho": "int?", "carregado": "bool?"},
+    "agentes": {"caminho": "str", "classe": "str", "motivos": "lista"},
+    "chaves": {"caminho": "str", "familias": "lista", "exposta_na_web": "bool", "legivel_por_outros": "bool"},
+}
 _DECISAO = {"gravidade_final": "str", "origem": "str", "acoes": "lista", "aviso": "str"}
 _FATOS = {"quando": "instante?", "total": "int", "itens": "lista"}
 _TETO_LISTA = {"eventos": MAX_EVENTOS, "acoes": MAX_ACOES}
@@ -221,7 +234,8 @@ def _conferir_lista(itens, espec: dict, onde: str, problemas: list) -> None:
 def conferir_instantaneo(d) -> list:
     """Problemas do instantâneo, em texto curto. Lista vazia: pode publicar e pode mostrar."""
     problemas: list = []
-    if not _conferir_chaves(d, _FORMA[""], "", problemas):
+    forma = dict(_FORMA[""], ia="dict") if isinstance(d, dict) and "ia" in d else _FORMA[""]
+    if not _conferir_chaves(d, forma, "", problemas):
         return problemas
     if problemas:
         return problemas[:50]
@@ -318,9 +332,37 @@ def conferir_instantaneo(d) -> list:
         if isinstance(pendencia, dict) and isinstance(pendencia.get("id_pedido"), str) \
                 and not E_ID_PEDIDO.fullmatch(pendencia["id_pedido"]):
             problemas.append(f"pendencias[{n}].id_pedido: esperado 32 hexadecimais")
+    if "ia" in d:
+        _conferir_ia(d["ia"], problemas)
     if not problemas:
         _conferir_textos(d, "instantaneo", problemas)
     return problemas[:50]
+
+
+def _conferir_ia(bloco, problemas: list) -> None:
+    if not _conferir_chaves(bloco, _IA, "ia", problemas):
+        return
+    for nome, espec in _ITEM_IA.items():
+        itens = bloco.get(nome)
+        if not isinstance(itens, list):
+            continue
+        if len(itens) > MAX_ITENS_IA:
+            problemas.append(f"ia.{nome}: mais de {MAX_ITENS_IA} itens")
+        _conferir_lista(itens, espec, f"ia.{nome}", problemas)
+    for n, item in enumerate(bloco["agentes"] if isinstance(bloco.get("agentes"), list) else []):
+        motivos = item.get("motivos") if isinstance(item, dict) else None
+        if isinstance(motivos, list) and not all(m in MOTIVOS_DE_AGENTE for m in motivos):
+            problemas.append(f"ia.agentes[{n}].motivos: fora da lista")
+    for n, item in enumerate(bloco["chaves"] if isinstance(bloco.get("chaves"), list) else []):
+        familias = item.get("familias") if isinstance(item, dict) else None
+        if isinstance(familias, list) and not all(isinstance(f, str) for f in familias):
+            problemas.append(f"ia.chaves[{n}].familias: esperada lista de textos")
+    for nome in ("agentes_total", "iscas"):
+        if _e_int(bloco.get(nome)) and bloco[nome] < 0:
+            problemas.append(f"ia.{nome}: esperado zero ou mais")
+    if _e_int(bloco.get("agentes_total")) and isinstance(bloco.get("agentes"), list) \
+            and bloco["agentes_total"] < len(bloco["agentes"]):
+        problemas.append("ia.agentes_total: menor que a quantidade de itens")
 
 
 def pedido_valido(pedido) -> bool:
@@ -347,4 +389,5 @@ __all__ = ["VERSAO_INSTANTANEO", "ENDERECO", "PORTA_PADRAO", "PORTA_DEMONSTRACAO
            "ARQUIVO_SENHA_PADRAO", "CONTA_PADRAO", "RECARREGAR", "PASTA_SAIDA", "PASTA_PEDIDOS", "PASTA_RESPOSTAS",
            "ARQUIVO_INSTANTANEO", "ARQUIVO_CONFIG", "ORIGEM", "COMANDOS_DO_PAINEL", "COMANDOS_COM_CONFIRMACAO",
            "COMANDOS_DIRETOS", "COMANDOS_INTERNOS", "COMANDOS_SO_DO_PAINEL", "COMANDOS_DE_CONFIRMACAO",
-           "TIPOS_DE_AVISO", "SOMENTE_CLI", "SERIES", "conferir_instantaneo", "pedido_valido", "resposta_valida"]
+           "TIPOS_DE_AVISO", "SOMENTE_CLI", "SERIES", "MAX_ITENS_IA", "MOTIVOS_DE_AGENTE", "conferir_instantaneo",
+           "pedido_valido", "resposta_valida"]

@@ -547,3 +547,30 @@ class TestDiaSimuladoReinicio(BaseDia):
 
 if __name__ == "__main__":  # pragma: no cover
     unittest.main()
+
+
+class TestClienteIAPonta(BaseDia):
+    """1.2: programa estranho da conta do site conversando com o Ollama local, em modo observar."""
+
+    def test_estranho_na_ia_local_so_faria_congelar(self):
+        self.CANARIO = "CANARIOia01"
+        self.guardiao()
+        self.ciclo()
+        pid, inicio = 6200, 4200
+        dia.processo_suspeito(self, pid, f"python3 /tmp/x.py {self.CANARIO}", inicio=inicio, exe="/usr/bin/python3",
+                              socket=False)
+        self.sim.arquivo(f"/proc/{pid}/status", "Uid:\t33\t33\t33\t33\nVmRSS:\t 42 kB\n")
+        self.sim.programar("ss_escutando", 'tcp   LISTEN 0      4096       127.0.0.1:11434      0.0.0.0:*    '
+                                           'users:(("ollama",pid=900,fd=3)) uid:998 ino:1 sk:1\n')
+        self.sim.programar("ss_conexoes", f'0      0          127.0.0.1:40001   127.0.0.1:11434 '
+                                          f'users:(("python3",pid={pid},fd=21))\n')
+        r = self.ciclo()
+        self.assertEqual(r["modo"], "observar")
+        eventos = [x["depois"] for x in self.g.eventos.ultimos(50) if x["registro"] == "evento"]
+        dia02 = [e for e in eventos if e["detector"] == "DIA-02"]
+        self.assertEqual([(e["entidade"]["pid"], e["gravidade"]) for e in dia02], [(pid, "alta")])
+        faria = [x["acao"] for x in self.registros("faria", "congelar_processo")]
+        self.assertTrue(any(a["alvo"]["pid"] == pid for a in faria))
+        self.assertEqual(self.registros("feito", "congelar_processo"), [])
+        self.assertEqual(self.sim.processos[pid].estado, "vivo")
+        self.afirmar_zero_efeitos()

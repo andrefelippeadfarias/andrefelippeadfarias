@@ -229,6 +229,26 @@
         "painel.conversa.explicar": {"rotulo": "Explicação da IA na conversa", "ajuda": "Pede à IA local uma explicação curta abaixo de cada resposta. Usa o orçamento da IA."},
         "painel.conversa.orcamento_hora": {"rotulo": "Explicações da IA por hora", "ajuda": "Quantas explicações a conversa pode pedir à IA por hora. Zero desliga as explicações sem desligar a conversa."}
       }
+    },
+    {
+      "id": "inteligencia_artificial",
+      "titulo": "Inteligência artificial",
+      "descricao": "Defesas contra ataques feitos com IA e contra o mau uso das ferramentas de IA deste servidor.",
+      "chaves": {
+        "ia.servicos_publicos_aceitos": {"rotulo": "Serviços de IA abertos de propósito", "ajuda": "Serviços de IA que você deixa abertos para a internet de propósito, como n8n ou open_webui. Os outros, abertos, geram alerta. Deixe vazio se não sabe."},
+        "ia.clientes_aceitos": {"rotulo": "Programas que podem usar a IA local", "ajuda": "Programas ou serviços que podem conversar com o Ollama deste servidor. Exemplo: /usr/bin/n8n ou n8n.service. Os outros geram alerta."},
+        "ia.agentes_aceitos": {"rotulo": "Onde um agente de IA pode agir sozinho", "ajuda": "Serviços ou contas em que um agente de IA (como Claude Code ou Codex) pode rodar sem pedir confirmação. Fora daqui, isso gera alerta."},
+        "ia.ferramentas_aceitas": {"rotulo": "Ferramentas que você usa de verdade", "ajuda": "Ferramentas de teste de invasão, de túnel ou de acesso remoto que você mesmo usa neste servidor, como ngrok ou anydesk. As outras geram alerta."},
+        "ia.pastas_de_projeto": {"rotulo": "Pastas de projeto", "ajuda": "Pastas onde o Guardião também procura arquivos de agentes de IA e chaves de API esquecidas, além das pastas pessoais e dos sites."},
+        "ia.limiar_sondas": {"rotulo": "Sondagens de um IP até alertar", "ajuda": "Quantos pedidos a endereços de IA ou de segredos (como /.env) um mesmo IP pode fazer na janela dos sites antes do alerta."},
+        "ia.limiar_plugins": {"rotulo": "Plugins sondados por um IP até alertar", "ajuda": "Quantos plugins diferentes do WordPress, que não existem no site, um mesmo IP pode procurar antes do alerta."},
+        "ia.rastreadores_limiar": {"rotulo": "Pedidos de robôs de IA até alertar", "ajuda": "Quantos pedidos de robôs de IA (como GPTBot ou ClaudeBot) na janela dos sites geram aviso de que eles estão pesando no servidor."},
+        "ia.lenta_janela_h": {"rotulo": "Janela da tentativa lenta de senhas", "ajuda": "Horas em que o Guardião soma tentativas de senha espalhadas por muitos IPs, cada um tentando pouco para não ser notado."},
+        "ia.lenta_ips": {"rotulo": "IPs para contar como ataque lento", "ajuda": "Quantos IPs diferentes, cada um com poucas tentativas, contam como um mesmo ataque lento de senhas."},
+        "ia.lenta_max_por_ip": {"rotulo": "Poucas tentativas por IP", "ajuda": "Até quantas tentativas de um IP ainda contam como poucas no ataque lento de senhas."},
+        "ia.rajada_janela_s": {"rotulo": "Janela da invasão rápida", "ajuda": "Segundos em que o Guardião junta alertas graves de tipos diferentes. Muitos tipos juntos indicam uma invasão automática, feita por máquina."},
+        "ia.rajada_grupos": {"rotulo": "Tipos de alerta para invasão rápida", "ajuda": "Quantos tipos diferentes de alerta grave na mesma janela contam como invasão em velocidade de máquina."}
+      }
     }
   ]
 }

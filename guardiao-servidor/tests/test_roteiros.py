@@ -61,7 +61,7 @@ class TestRoteiros(Base):
     # -- todos os detectores --------------------------------------------------------
     def test_todos_os_detectores_dao_decisao_valida(self):
         ids = modelos.ids_do_catalogo("detectores")
-        self.assertEqual(len(ids), 50)
+        self.assertEqual(len(ids), 62)
         for det in ids:
             with self.subTest(det=det):
                 ev = self.evento(det)
@@ -208,6 +208,12 @@ class TestRoteiros(Base):
         cfg = self.montar_config({"web": {"bloqueio_automatico": True}})
         self.assertEqual(self.tipos(self.decidir(ev, cfg=cfg)), ["bloquear_ip", "alertar"])
 
+    def test_dia_07_depende_do_bloqueio_automatico(self):
+        ev = self.evento("DIA-07")
+        self.assertEqual(self.tipos(self.decidir(ev)), ["alertar"])
+        cfg = self.montar_config({"web": {"bloqueio_automatico": True}})
+        self.assertEqual(self.tipos(self.decidir(ev, cfg=cfg)), ["bloquear_ip", "alertar"])
+
     def test_congelar_usa_o_prazo_da_config(self):
         ev = self.evento("DPR-01")
         congelar = lambda dec: next(a for a in dec.acoes if a.tipo == "congelar_processo")  # noqa: E731
@@ -281,3 +287,23 @@ class TestRoteiros(Base):
     def test_letra_fora_do_catalogo_e_recusada(self):
         with self.assertRaises(modelos.ContratoInvalido):
             roteiros._resposta_do_catalogo("P-01", "Z")
+
+
+class TestRoteirosDIA(Base):
+    """DIA-02 e DIA-04: média só guarda evidência e avisa; alta também congela."""
+
+    def evento(self, detector, gravidade):
+        entidade = {"tipo": "processo", "pid": 4242, "inicio": 99, "boot_id": "boot-1"}
+        return modelos.novo_evento(detector, tempo.iso(self.agora), gravidade, entidade,
+                                   {"sinais": [], "usuario": "joao"}, {"cmdline": HOSTIL})
+
+    def test_media_nao_congela_e_alta_congela(self):
+        for detector in ("DIA-02", "DIA-04"):
+            media = [a.tipo for a in roteiros.decidir(self.evento(detector, "media"), self.cfg, self.agora,
+                                                      None, 0).acoes]
+            self.assertIn("coletar_evidencias", media, detector)
+            self.assertIn("alertar", media, detector)
+            self.assertNotIn("congelar_processo", media, detector)
+            alta = [a.tipo for a in roteiros.decidir(self.evento(detector, "alta"), self.cfg, self.agora,
+                                                     None, 0).acoes]
+            self.assertIn("congelar_processo", alta, detector)

@@ -191,5 +191,20 @@
       "explicar": true,
       "orcamento_hora": 30
     }
+  },
+  "ia": {
+    "servicos_publicos_aceitos": [],
+    "clientes_aceitos": [],
+    "agentes_aceitos": [],
+    "ferramentas_aceitas": [],
+    "pastas_de_projeto": [],
+    "limiar_sondas": 5,
+    "limiar_plugins": 15,
+    "rastreadores_limiar": 600,
+    "lenta_janela_h": 6,
+    "lenta_ips": 25,
+    "lenta_max_por_ip": 4,
+    "rajada_janela_s": 600,
+    "rajada_grupos": 3
   }
 }

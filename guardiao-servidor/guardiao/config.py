@@ -16,7 +16,7 @@ import ipaddress
 import re
 from pathlib import Path
 
-from . import higiene, tempo
+from . import higiene, ia, tempo
 from .modelos import ContratoInvalido, Lista, Mapa, json_estrito
 
 TAMANHO_MAX = 262144          # bytes do arquivo de config
@@ -50,6 +50,11 @@ PADROES = {
     # Nome de DNS sem porta: rótulos de 1 a 63 caracteres, sem hífen na ponta, até 253 no total.
     "host": (r"^(?=.{1,253}$)[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?"
              r"(\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*$"),
+    # Caminho de programa ou nome de serviço do systemd (clientes aceitos da IA local).
+    "programa_ou_unidade": r"^(/[A-Za-z0-9._/+-]{1,254}|[A-Za-z0-9_.@:-]{1,240}\.service)$",
+    # Listas fechadas de guardiao/ia.py: só os nomes de lá valem.
+    "servico_ia": "^(" + "|".join(sorted(ia.NOMES_DE_SERVICOS)) + ")$",
+    "ferramenta_ia": "^(" + "|".join(sorted(ia.FERRAMENTAS)) + ")$",
 }
 _SUBIDA = re.compile(r"(^|/)\.\.(/|$)")  # segmento `..` em caminho; o schema recusa com a mesma expressão
 PADRAO_SUBIDA = _SUBIDA.pattern
@@ -68,6 +73,9 @@ _FORMATO = {
     "rede": f"esperado IP ou prefixo de /{PREFIXO_MIN_V4} a /32 (IPv4) ou de /{PREFIXO_MIN_V6} a /128 (IPv6)",
     "rede_cdn": f"esperado IP ou prefixo de /{CDN_MIN_V4} a /32 (IPv4) ou de /{CDN_MIN_V6} a /128 (IPv6)",
     "host": "esperado nome de endereço, como painel.exemplo.com.br (sem porta, sem barra e sem espaço)",
+    "programa_ou_unidade": "esperado caminho absoluto de programa ou nome de serviço terminado em .service",
+    "servico_ia": "esperado um de " + ", ".join(sorted(ia.NOMES_DE_SERVICOS)),
+    "ferramenta_ia": "esperado um de " + ", ".join(sorted(ia.FERRAMENTAS)),
 }
 
 
@@ -266,6 +274,26 @@ ESPEC = {
             "orcamento_hora": _int(30, 0, 120, "Explicações da IA por hora pedidas pela conversa."),
         },
     },
+    "ia": {
+        "servicos_publicos_aceitos": _lista(_texto("servico_ia", None, "serviço"), 20,
+                                            "Serviços de IA (nomes de ia.SERVICOS) que o dono expõe de propósito."),
+        "clientes_aceitos": _lista(_texto("programa_ou_unidade", None, "programa ou serviço"), 20,
+                                   "Programas ou serviços do systemd que podem usar a IA local."),
+        "agentes_aceitos": _lista(_texto("nome", None, "serviço ou conta"), 20,
+                                  "Serviços ou contas onde um agente de IA pode rodar sem confirmações."),
+        "ferramentas_aceitas": _lista(_texto("ferramenta_ia", None, "ferramenta"), 20,
+                                      "Ferramentas da lista (ia.FERRAMENTAS) que o dono usa de verdade."),
+        "pastas_de_projeto": _lista(_texto("caminho", None, "pasta"), 20,
+                                    "Pastas onde mais procurar arquivos de agente de IA e chaves de API."),
+        "limiar_sondas": _int(5, 2, 100, "Sondagens de IA ou de segredos de um IP, na janela web, que viram evento."),
+        "limiar_plugins": _int(15, 5, 200, "Plugins distintos do WordPress sondados por um IP na janela web."),
+        "rastreadores_limiar": _int(600, 50, 100000, "Pedidos de rastreadores de IA na janela web que pesam no site."),
+        "lenta_janela_h": _int(6, 1, 24, "Janela da pulverização lenta de senhas, em horas."),
+        "lenta_ips": _int(25, 5, 1000, "IPs distintos, cada um com poucas tentativas, que contam como pulverização."),
+        "lenta_max_por_ip": _int(4, 1, 20, "Tentativas por IP que ainda contam como poucas."),
+        "rajada_janela_s": _int(600, 60, 3600, "Janela da invasão em velocidade de máquina, em segundos."),
+        "rajada_grupos": _int(3, 2, 6, "Grupos distintos de detector com alerta grave na janela da rajada."),
+    },
 }
 
 
@@ -312,7 +340,7 @@ def _texto_ok(forma: str, valor, onde: str, problemas: list):
     if forma in ("caminho", "caminho_ou_vazio") and _SUBIDA.search(valor):
         problemas.append(f"{onde}: caminho não pode ter `..`")
         return None
-    if forma == "programa" and ".." in valor:
+    if forma in ("programa", "programa_ou_unidade") and ".." in valor:
         problemas.append(f"{onde}: caminho não pode ter `..`")
         return None
     if forma == "url_loopback":

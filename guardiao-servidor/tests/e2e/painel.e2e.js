@@ -253,6 +253,23 @@ async function principal() {
       if (injetado) throw new Error(`${injetado} elementos injetados`);
     });
 
+    await passo('ao vivo: quadro "IA no servidor"', async () => {
+      await ir(page, 'aovivo');
+      const quadro = page.locator('section.cartao:has(h2:has-text("IA no servidor"))');
+      await quadro.waitFor({ timeout: 8000 });
+      await quadro.scrollIntoViewIfNeeded();
+      const t = await quadro.evaluate((no) => no.textContent);
+      for (const esperado of ['Serviços de IA em escuta', 'Quem está usando a IA local', 'Modelos instalados',
+        'Alertas de arquivos', 'n8n', 'de fora', 'qwen3:4b', 'exposta na web', 'texto invisível', 'comando de rede']) {
+        if (!t.includes(esperado)) throw new Error(`falta "${esperado}" no quadro`);
+      }
+      // o cliente estranho da demonstração é ocasional: quando está lá, aparece como desconhecido
+      if (t.includes('kworkerd') && !t.includes('desconhecido')) throw new Error('cliente estranho sem "desconhecido"');
+      const arquivo = path.join(FOTOS, 'aovivo-ia-computador-escuro.png');
+      await quadro.screenshot({ path: arquivo });
+      resumo.fotos.push(arquivo);
+    });
+
     await passo('troca de tema', async () => {
       const antes = await page.getAttribute('html', 'data-tema');
       await page.click('.topo-acoes .botao-icone');

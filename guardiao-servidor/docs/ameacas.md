@@ -19,6 +19,19 @@ Este é o "modelo de ameaças": a lista honesta do que o guardião protege, de c
 | Ataque de enxurrada de tráfego (DDoS) | Não | — | Use a proteção do provedor ou uma CDN |
 | Falta de backup | Só alerta | Lê a idade do último backup (restic ou borg) | Não faz backup |
 | Servidor desligado | Só com aviso de queda ligado | Sinal para o healthchecks.io | Sem ele, só a falta do resumo diário denuncia |
+| Serviço de IA ou de automação aberto para a internet (Ollama, n8n, Open WebUI) | Sim, só alerta | DIA-01 e checklist IA-01. A porta do Ollama já fica fechada pela tabela do guardião | Não fecha os outros serviços sozinho |
+| Malware usando a IA local (Ollama) para pensar | Sim | DIA-02: avisa, guarda evidências e congela se for conta de site ou pasta temporária | Programa aceito em `ia.clientes_aceitos` não é visto |
+| Modelo do Ollama trocado | Sim, só alerta | DIA-03 compara com a linha de base | Não sabe se o modelo novo é bom |
+| Agente de IA sequestrado ou rodando sem confirmação | Em parte | DIA-04 (agente sem confirmações) e DIA-05 (arquivo de regras com texto invisível, comando de rede ou endereço trocado) | Reconhece pelo nome do programa e por padrões fixos. Agente renomeado ou instrução escrita de outro jeito passa |
+| Roubo de chave de API de IA | Em parte | DIA-06 avisa chave em site ou legível por outros; as iscas de chave (`iscas-ia`) disparam o DAU-01 quando lidas | A chave nunca é guardada. Chave em lugar não procurado passa. Iscas só valem depois do passo `--regras` |
+| Varredura atrás de IA, de segredos e de plugins | Sim | DIA-07: avisa; bloqueia o IP se o bloqueio pelos sites estiver ligado | Varredura muito lenta, abaixo do limiar, passa |
+| Robôs de IA pesando nos sites | Só alerta | DIA-08 | Não limita o tráfego. Isso é com o servidor web ou a CDN |
+| Senhas tentadas devagar por muitos IPs | Só alerta | DIA-09 (SSH e WordPress) | Não bloqueia: cada IP sozinho parece inocente |
+| Invasão na velocidade da máquina | Só alerta | DIA-10: vários alertas graves de tipos diferentes em poucos minutos. Não depende de nome de programa | Sugere isolar; não isola sozinho |
+| Ferramenta de ataque, túnel ou acesso remoto rodando | Em parte | DIA-11: avisa e congela se for conta de site | Lista fixa de nomes: ferramenta renomeada passa |
+| Comando que baixa e roda programa da internet (ClickFix) | Em parte | DIA-12: avisa e congela se veio do site | Padrões fixos; comando escrito de outro jeito ou que dura menos de um segundo pode passar |
+| Vazamento de dados para serviços de IA de fora | Não | — | O guardião não controla a saída de rede por programa. Fica para outra versão |
+| Golpe contra você (voz falsa, mensagem falsa pedindo código ou comando) | Não | A mensagem de confirmação lembra que o guardião nunca pede código por ligação, WhatsApp ou e-mail | Depende de você: não cole comando que veio de mensagem e ligue a verificação em duas etapas do Telegram |
 
 ## 2. Como ele não tranca você para fora, e como um invasor não o usa como arma
 
@@ -110,6 +123,7 @@ Um invasor pode escrever o que quiser em logs e nomes de arquivo, e a IA lê ess
 - **O Ollama tem histórico de falhas graves quando exposto à internet.** O guardião confere a versão e fecha a porta, mas não o atualiza.
 - **Alerta de "ordem escondida para a IA" pode disparar à toa.** Um nome de arquivo ou de opção como `ignore_previous=1` ou `disregard_all_previous_warnings` parece uma ordem para a IA. O efeito é só um alerta a mais e a pergunta à IA cancelada (vale a regra fixa). Nenhuma ação é tomada por causa disso.
 - **Máscara de senha não é perfeita.** Senha dentro de um endereço (`mysql://usuario:senha@servidor`) é escondida antes de sair do servidor, inclusive quando o texto é cortado no meio dela. Se a senha tiver espaço, barra ou quebra de linha (o que o padrão de endereços não permite), só o primeiro pedaço é escondido. Em troca, um endereço como `docker://imagem:etiqueta` no fim de um texto pode aparecer com a etiqueta escondida.
+- **Defesas contra IA por lista de nomes são fáceis de driblar.** Quem renomeia o programa escapa do DIA-04 e do DIA-11. As iscas de chave, o DIA-02 e o DIA-10 não dependem de nome. O que ficou de fora e por quê está nas seções 5 e 6 de `docs/ataques-com-ia.md`: saída de rede por programa, reconhecer malware pelo destino, conferir o nginx e o WordPress por dentro, reconhecer um agente pelo ritmo dos comandos, conferir modelos baixados e um segundo fator além do Telegram.
 - **Não substitui** backup fora do servidor, atualizações, chave SSH forte, firewall do provedor e CDN.
 - **Listas fixas envelhecem** e o programa é novo: terá defeitos e pede manutenção.
 - **Cada ferramenta extra é mais uma peça** que pode ter defeito ou vir adulterada. O instalador fixa as versões e confere as somas, e o guardião funciona sem elas.

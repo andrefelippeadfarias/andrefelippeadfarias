@@ -34,6 +34,9 @@ EXEMPLOS = {
     "rede": "203.0.113.0/24",
     "rede_cdn": "173.245.48.0/20",
     "host": "painel.exemplo.com.br",
+    "programa_ou_unidade": "n8n.service",
+    "servico_ia": "n8n",
+    "ferramenta_ia": "ngrok",
 }
 _E_CAMINHO = re.compile(r"^([A-Za-z0-9_.]+)(\[[0-9]+\])?")
 _cache: dict = {}

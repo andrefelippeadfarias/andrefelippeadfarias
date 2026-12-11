@@ -149,6 +149,7 @@ _PROGRAMAS = (
      1, 1.2),
     ("python3", "/usr/bin/python3.12", "guardiao-painel", 995, "guardiao-painel.service",
      "/usr/bin/python3 -E -s -B -m guardiao.painel --troca /run/guardiao-painel", 1, 0.4),
+    ("node", "/usr/bin/node", "n8n", 996, "n8n.service", "node /usr/lib/node_modules/n8n/bin/n8n start", 1, 0.8),
     ("ollama", "/usr/local/bin/ollama", "ollama", 998, "ollama.service", "/usr/local/bin/ollama serve", 1, 0.2),
     ("ollama", "/usr/local/bin/ollama", "ollama", 998, "ollama.service",
      "/usr/local/bin/ollama runner --model /usr/share/ollama/.ollama/models/blobs/sha256-qwen3 --port 41231", 1, 4.0),
@@ -418,6 +419,7 @@ class FonteDemonstracao:
                    ("tcp", "127.0.0.1", 11434, "loopback", p("ollama")),
                    ("tcp", "127.0.0.1", 8787, "loopback", p("python3", "guardiao-painel.service")),
                    ("tcp", "0.0.0.0", 8080, "todas", p("docker-proxy")),
+                   ("tcp", "0.0.0.0", 5678, "todas", p("node", "n8n.service")),
                    ("tcp", "127.0.0.1", 9000, "loopback", p("php-fpm8.3")),
                    ("tcp", "127.0.0.53", 53, "loopback", p("systemd-resolve")),
                    ("udp", "127.0.0.53", 53, "loopback", p("systemd-resolve")))
@@ -552,6 +554,28 @@ class FonteDemonstracao:
                                "carregado": True, "modificado_em": _iso(self.inicio - 900000)}),
             _item("nomic-embed-text:latest", {"nome": "nomic-embed-text:latest", "digest": _hex(s, 64, "nomic"),
                                               "tamanho": 274000000, "carregado": False, "modificado_em": None})])
+
+        # IA no servidor: o guardião usa o Ollama; o minerador aparece de vez em quando falando com ele
+        clientes = [(812, "/usr/bin/python3.12", 0, "guardiao.service", 1)]
+        if (passos // 30) % 3 == 0:
+            clientes.append((40211, "/tmp/.cache/kworkerd", 33, None, 2 + _num(s, "cia", passos // 30) % 4))
+        f["cliente_ia"] = _bloco(q, [_item(f"{pid}-{1000 + pid * 3}", {
+            "pid": pid, "inicio": 1000 + pid * 3, "exe": exe, "uid": uid, "unidade": unidade, "porta": 11434,
+            "conexoes": conexoes}) for pid, exe, uid, unidade, conexoes in clientes])
+        agentes = (("/home/deploy/projeto/CLAUDE.md", "regras", 1000, "0644", 3, True, False, False, True),
+                   ("/home/deploy/.claude/settings.json", "config", 1000, "0600", 0, False, False, False, False))
+        f["arquivo_agente"] = _bloco(q_lenta, [_item(caminho, {
+            "caminho": caminho, "classe": classe, "uid": uid, "modo": modo, "tamanho": 1840,
+            "sha256": _hex(s, 64, "agente", caminho), "modificado_em": _iso(self.inicio - 7200),
+            "invisiveis": invisiveis, "comando_de_rede": rede, "pula_confirmacoes": pula, "url_base_fora": url,
+            "executa": executa, "em_site": False})
+            for caminho, classe, uid, modo, invisiveis, rede, pula, url, executa in agentes])
+        chaves = (("/var/www/loja/.env", ["openai"], 33, "0644", True, True),
+                  ("/home/deploy/.bashrc", ["anthropic"], 1000, "0600", False, False))
+        f["chave_ia"] = _bloco(q_lenta, [_item(caminho, {
+            "caminho": caminho, "familias": familias, "quantas": 1, "uid": uid, "modo": modo,
+            "legivel_por_outros": legivel, "exposta_na_web": exposta})
+            for caminho, familias, uid, modo, exposta, legivel in chaves])
 
         certs = (("loja.example.com", 61), ("blog.example.com", 9), ("api.example.net", 83))
         f["certificado"] = _bloco(q_lenta, [_item(f"/etc/letsencrypt/live/{nome}/fullchain.pem", {
@@ -770,8 +794,16 @@ class FonteDemonstracao:
             "config": json.loads(json.dumps(self._config)),
             "config_sha": self._config_sha,
             "pendencias": self._pendencias(agora),
+            "ia": self._ia(fatos),
         }
         return d, float(max(0, agora - gerado))
+
+    def _ia(self, fatos: dict) -> dict:
+        """O bloco "ia" tirado dos fatos de mentira, pela mesma função que o vigia usa."""
+        from guardiao.painel import instantaneo  # import tardio: o processo do painel só precisa dele aqui
+        por_tipo = {tipo: {"quando": bloco["quando"], "itens": [i["dados"] for i in bloco["itens"]]}
+                    for tipo, bloco in fatos.items()}
+        return instantaneo.bloco_ia(por_tipo, self._config)
 
     def config(self) -> dict:
         """{"config": ..., "config_sha": ...} da demonstração."""

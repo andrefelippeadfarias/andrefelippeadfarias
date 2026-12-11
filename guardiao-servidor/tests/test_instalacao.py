@@ -116,6 +116,20 @@ class TestScriptsTexto(unittest.TestCase):
                     else:
                         self.assertTrue(c == "/opt/guardiao" or c.startswith(permitidos), f"{nome}: {linha}")
 
+    def test_opcao_regras_so_carrega_regras_e_reinicia(self):
+        t = self.texto("instalar.sh")
+        self.assertIn("--regras) REGRAS=1 ;;", t)
+        self.assertIn("--regras   só carrega as regras do auditd", t)
+        corpo = re.search(r"so_regras\(\) \{\n(.*?)\n\}", t, re.S).group(1)
+        comandos = [l.strip() for l in corpo.splitlines() if l.strip() and not l.strip().startswith("#")]
+        self.assertIn("instalar_regras_auditd", comandos)
+        self.assertIn("systemctl try-restart guardiao.service || aviso \"não consegui reiniciar o guardião\"",
+                      comandos)
+        for outra in ("copiar_codigo", "gerar_config", "instalar_unidades", "instalar_kit", "ligar_servicos"):
+            self.assertNotIn(outra, corpo)
+        principal = re.search(r"main\(\) \{\n(.*?)\n\}", t, re.S).group(1)
+        self.assertRegex(principal, r'ler_opcoes "\$@"\n\s+if \[ "\$REGRAS" -eq 1 \]; then\n\s+so_regras\n\s+exit 0')
+
     def test_desinstalar_pede_apagar(self):
         t = self.texto("desinstalar.sh")
         self.assertIn('"APAGAR"', t)

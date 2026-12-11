@@ -12,11 +12,13 @@ import ipaddress
 import re
 from datetime import datetime
 
-from guardiao import higiene, modelos, tempo
+from guardiao import higiene, ia, modelos, tempo
 from guardiao.coletores.comum import Coleta, motivo
+from guardiao.coletores.contas import _analisar_passwd, _shell_de_login
 from guardiao.sistema import ErroSistema
 
-TIPOS = ("arquivo_critico", "arquivo_log", "suid", "upload_suspeito", "web_exposto", "wp_config", "certificado")
+TIPOS = ("arquivo_critico", "arquivo_log", "suid", "upload_suspeito", "web_exposto", "wp_config", "certificado",
+         "arquivo_agente", "chave_ia")
 _ERROS = (OSError, ValueError, KeyError, IndexError)
 
 MAX_SOMA = 64 * 1024 * 1024        # arquivo maior que isto fica sem soma
@@ -31,6 +33,16 @@ MAX_RAIZ_SITE = 2000
 MAX_WP_CONFIG = 256 * 1024
 MAX_CERT = 256 * 1024
 AMOSTRA = 1500
+MAX_AGENTE = 256 * 1024            # bytes lidos por arquivo de agente ou de chave
+MAX_ARQUIVOS_IA = 400              # arquivos de agente e de chave examinados por coleta
+MAX_CONTAS_IA = 50                 # pastas pessoais olhadas
+MAX_PASSWD = 4 * 1024 * 1024
+MAX_PASTA_DE_REGRAS = 200          # nomes listados em .cursor/rules/ antes de filtrar
+NOMES_COM_CHAVE = (".env", ".env.local", ".env.production", ".env.prod", ".env.development", ".bashrc", ".profile",
+                   ".zshrc", ".bash_profile", ".netrc", ".claude.json", ".config/openai/config.json",
+                   ".openai/auth.json", ".anthropic/config.json", ".codex/auth.json", ".gemini/.env",
+                   "docker-compose.yml", "docker-compose.yaml", "config.json", "settings.json", "wp-config.php",
+                   ".npmrc")
 
 CRITICOS = (
     ("/etc/passwd", "contas"), ("/etc/shadow", "contas"), ("/etc/group", "contas"), ("/etc/gshadow", "contas"),
@@ -514,6 +526,103 @@ def _coletar_certificados(c: Coleta, leitor, cfg, agora) -> None:
             "chave_caminho": chave_caminho, "chave_modo": chave_modo})
 
 
+# -- arquivos de agente de IA e chaves de API ---------------------------------------
+def _lugares_ia(leitor, cfg) -> list:
+    """Pastas onde procurar: pessoais (contas com shell de login e root), sites e pasta-mãe, pastas de projeto."""
+    lugares = ["/root"]
+    try:
+        contas = _analisar_passwd(leitor.ler_texto("/etc/passwd", MAX_PASSWD))
+    except FileNotFoundError:
+        contas = []
+    pessoais = [conta["home"] for conta in contas
+                if (conta["uid"] == 0 or _shell_de_login(conta["shell"])) and conta["home"].startswith("/")]
+    lugares += pessoais[:MAX_CONTAS_IA]
+    for site in _sites(cfg):
+        lugares += [site, site.rstrip("/").rsplit("/", 1)[0] or "/"]
+    lugares += list(cfg.get("ia", {}).get("pastas_de_projeto", []))
+    vistos, saida = set(), []
+    for lugar in lugares:
+        lugar = lugar.rstrip("/") or "/"
+        if lugar not in vistos and lugar != "/":
+            vistos.add(lugar)
+            saida.append(lugar)
+    return saida
+
+
+def _candidatos_ia(leitor, lugar: str, e_isca) -> list:
+    """[(caminho, classe de agente ou None, procura chave)] de um lugar. Isca nunca entra (nem estado)."""
+    itens: dict = {}
+    for relativo, classe in ia.ARQUIVOS_DE_AGENTE:
+        if relativo.endswith("/"):
+            pasta = lugar + "/" + relativo.rstrip("/")
+            try:
+                if leitor.estado(pasta).tipo != "pasta":
+                    continue
+                nomes = leitor.listar(pasta, MAX_PASTA_DE_REGRAS)
+            except OSError:
+                continue
+            nomes = [n for n in nomes if n.lower().endswith(ia.EXTENSOES_DE_PASTA_DE_REGRAS)]
+            for nome in nomes[:ia.MAX_ARQUIVOS_EM_PASTA_DE_REGRAS]:
+                itens.setdefault(pasta + "/" + nome, [None, False])[0] = classe
+        else:
+            itens.setdefault(lugar + "/" + relativo, [None, False])[0] = classe
+    for relativo in NOMES_COM_CHAVE:
+        itens.setdefault(lugar + "/" + relativo, [None, False])[1] = True
+    return [(caminho, classe, chave) for caminho, (classe, chave) in itens.items() if not e_isca(caminho)]
+
+
+def _dentro(caminho: str, pastas) -> bool:
+    return any(caminho.startswith(p.rstrip("/") + "/") for p in pastas)
+
+
+def _coletar_ia(c: Coleta, leitor, cfg) -> None:
+    iscas = set(cfg.get("iscas", {}).get("arquivos", []))
+
+    def e_isca(caminho: str) -> bool:
+        return caminho in iscas or ia.e_isca_de_ia(caminho)
+
+    sites = _sites(cfg)
+    vistos, examinados = set(), 0
+    for lugar in _lugares_ia(leitor, cfg):
+        for caminho, classe, procura_chave in _candidatos_ia(leitor, lugar, e_isca):
+            if caminho in vistos:
+                continue
+            vistos.add(caminho)
+            if examinados >= MAX_ARQUIVOS_IA:
+                return
+            try:
+                st = leitor.estado(caminho)  # lstat: link fica como link e nunca é seguido
+                if st.tipo != "arquivo":
+                    continue
+                examinados += 1
+                bruto = leitor.ler(caminho, MAX_AGENTE + 1)
+            except OSError:
+                continue  # ausente, sem permissão ou com link no meio do caminho
+            grande = st.tamanho > MAX_AGENTE or len(bruto) > MAX_AGENTE
+            texto = bruto[:MAX_AGENTE].decode("utf-8", "replace")
+            soma = None if grande else hashlib.sha256(bruto).hexdigest()
+            del bruto
+            seguro = higiene.caminho_seguro(caminho)
+            em_site = _dentro(caminho, sites)
+            if classe is not None and c.quer("arquivo_agente"):
+                sinais = ia.analisar_arquivo_de_agente(texto, classe)
+                c.fato("arquivo_agente", seguro, {
+                    "caminho": seguro, "classe": classe, "uid": st.uid, "modo": _modo(st.modo),
+                    "tamanho": st.tamanho, "sha256": soma, "modificado_em": _instante(st.mtime),
+                    "invisiveis": sinais["invisiveis"], "comando_de_rede": sinais["comando_de_rede"],
+                    "pula_confirmacoes": sinais["pula_confirmacoes"], "url_base_fora": sinais["url_base_fora"],
+                    "executa": sinais["executa"], "em_site": em_site})
+            if procura_chave and c.quer("chave_ia"):
+                achadas = ia.chaves_em(texto)
+                quantas = sum(achadas.values())
+                if quantas >= 1:
+                    c.fato("chave_ia", seguro, {
+                        "caminho": seguro, "familias": sorted(achadas), "quantas": quantas, "uid": st.uid,
+                        "modo": _modo(st.modo), "legivel_por_outros": bool(st.modo & 0o004),
+                        "exposta_na_web": em_site and not caminho.lower().endswith(".php")})
+            del texto
+
+
 # -- coleta -----------------------------------------------------------------------
 def coletar(leitor, cfg, agora, tipos=None, memoria=None, rede=None) -> Coleta:
     c = Coleta(TIPOS, tipos, agora)
@@ -531,4 +640,10 @@ def coletar(leitor, cfg, agora, tipos=None, memoria=None, rede=None) -> Coleta:
             passo()
         except _ERROS as e:
             c.erro(tipo, f"falha de leitura ({type(e).__name__})")
+    if c.quer("arquivo_agente", "chave_ia"):
+        try:
+            _coletar_ia(c, leitor, cfg)
+        except _ERROS as e:
+            c.erro_em([t for t in ("arquivo_agente", "chave_ia") if c.quer(t)],
+                      f"falha de leitura ({type(e).__name__})")
     return c

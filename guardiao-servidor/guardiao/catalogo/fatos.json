@@ -303,6 +303,25 @@
    "hostis": []
   },
   {
+   "tipo": "cliente_ia",
+   "coletor": "rede_local",
+   "natureza": "estado",
+   "cadencia": "rapida",
+   "unico": false,
+   "chave": "<pid>-<inicio>",
+   "descricao": "Processo conectado à IA local (loopback, porta do Ollama), somado por processo. Fora: o próprio servidor da IA e o guardião.",
+   "campos": {
+    "pid": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 1},
+    "inicio": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "exe": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "caminho"},
+    "uid": {"tipo": "int", "obrigatorio": true, "nulo": true, "minimo": 0},
+    "unidade": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "unidade do systemd, ex.: n8n.service"},
+    "porta": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 1, "maximo": 65535, "descricao": "porta da IA local"},
+    "conexoes": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 1}
+   },
+   "hostis": []
+  },
+  {
    "tipo": "processo",
    "coletor": "processos",
    "natureza": "estado",
@@ -712,6 +731,50 @@
     "amostra": {"tipo": "str", "obrigatorio": false, "nulo": true, "maximo": 1500, "descricao": "primeiros 1.500 caracteres do arquivo; texto do invasor, só para o cérebro julgar (P-03)"}
    },
    "hostis": ["nome", "amostra"]
+  },
+  {
+   "tipo": "arquivo_agente",
+   "coletor": "arquivos",
+   "natureza": "estado",
+   "cadencia": "lenta",
+   "unico": false,
+   "chave": "caminho",
+   "descricao": "Arquivo de regras, de config ou de MCP de agente de IA (ia.ARQUIVOS_DE_AGENTE) nas pastas pessoais, nos sites e nas pastas de projeto. Só arquivo regular, sem seguir link; o texto nunca é guardado.",
+   "campos": {
+    "caminho": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "caminho"},
+    "classe": {"tipo": "str", "obrigatorio": true, "nulo": false, "valores": ["regras", "config", "mcp"]},
+    "uid": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "modo": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "modo"},
+    "tamanho": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "sha256": {"tipo": "str", "obrigatorio": true, "nulo": true, "formato": "sha256", "descricao": "nulo se o arquivo passa do teto de leitura"},
+    "modificado_em": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "instante"},
+    "invisiveis": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0, "descricao": "caracteres invisíveis (largura zero, direção, etiqueta)"},
+    "comando_de_rede": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "pula_confirmacoes": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "url_base_fora": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "endereço da API trocado para host fora de ia.HOSTS_OFICIAIS"},
+    "executa": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "o arquivo manda rodar programa (hooks, command)"},
+    "em_site": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "dentro da pasta de um site WordPress do config"}
+   },
+   "hostis": []
+  },
+  {
+   "tipo": "chave_ia",
+   "coletor": "arquivos",
+   "natureza": "estado",
+   "cadencia": "lenta",
+   "unico": false,
+   "chave": "caminho",
+   "descricao": "Arquivo com pelo menos uma chave de API de IA (ia.chaves_em). O valor da chave nunca é guardado, nem pedaço.",
+   "campos": {
+    "caminho": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "caminho"},
+    "familias": {"tipo": "lista_str", "obrigatorio": true, "nulo": false, "maximo": 32, "descricao": "fornecedores das chaves achadas (ia.FAMILIAS_DE_CHAVE)"},
+    "quantas": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 1},
+    "uid": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "modo": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "modo"},
+    "legivel_por_outros": {"tipo": "bool", "obrigatorio": true, "nulo": false},
+    "exposta_na_web": {"tipo": "bool", "obrigatorio": true, "nulo": false, "descricao": "dentro da pasta de um site e o nome não termina em .php"}
+   },
+   "hostis": []
   },
   {
    "tipo": "arquivo_log",
@@ -1218,9 +1281,35 @@
     "posts": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0, "descricao": "pedidos POST"},
     "caminhos_distintos": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
     "caminho": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "caminho mais pedido com erro"},
-    "agente": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "último agente (User-Agent)"}
+    "agente": {"tipo": "str", "obrigatorio": true, "nulo": true, "descricao": "último agente (User-Agent)"},
+    "sondas_ia": {"tipo": "int", "obrigatorio": false, "nulo": false, "minimo": 0, "descricao": "pedidos a caminhos de serviços de IA (ia.SONDAS_IA); fato antigo sem o campo vale 0"},
+    "sondas_segredo": {"tipo": "int", "obrigatorio": false, "nulo": false, "minimo": 0, "descricao": "pedidos a caminhos de segredos (ia.SONDAS_SEGREDO)"},
+    "plugins_sondados": {"tipo": "int", "obrigatorio": false, "nulo": false, "minimo": 0, "descricao": "plugins distintos do WordPress pedidos com resposta 404"},
+    "enumeracao_wp": {"tipo": "int", "obrigatorio": false, "nulo": false, "minimo": 0, "descricao": "pedidos que listam as contas do WordPress (ia.enumera_wp)"},
+    "rastreador": {"tipo": "str", "obrigatorio": false, "nulo": true, "maximo": 64, "descricao": "nome nosso do rastreador de IA (ia.rastreador_ia), nunca o texto do visitante"}
    },
    "hostis": ["caminho", "agente"]
+  },
+  {
+   "tipo": "web_total",
+   "coletor": "web_logs",
+   "natureza": "evento",
+   "cadencia": "rapida",
+   "unico": false,
+   "chave": "<epoch do fim da janela>",
+   "descricao": "Soma de todos os pedidos dos logs de acesso numa janela, um por coleta com pelo menos uma linha válida.",
+   "campos": {
+    "janela_s": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 1},
+    "inicio": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "instante"},
+    "fim": {"tipo": "str", "obrigatorio": true, "nulo": false, "formato": "instante"},
+    "total": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "ips": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0, "descricao": "IPs distintos"},
+    "s5xx": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0},
+    "rastreadores_ia": {"tipo": "int", "obrigatorio": true, "nulo": false, "minimo": 0, "descricao": "pedidos de rastreadores de IA (ia.rastreador_ia)"},
+    "rastreador": {"tipo": "str", "obrigatorio": true, "nulo": true, "maximo": 64, "descricao": "nome nosso do rastreador de IA com mais pedidos"},
+    "wp_login_ips": {"tipo": "lista_str", "obrigatorio": true, "nulo": false, "formato": "ip", "descricao": "IPs com POST a wp-login.php respondido com 200 (tentativa que não entrou), em ordem, até 256"}
+   },
+   "hostis": []
   },
   {
    "tipo": "web_log",

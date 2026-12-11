@@ -374,3 +374,86 @@ Como ler a mensagem de confirmação: ela mostra cada item que entra e cada item
 Sem Telegram, confirme pelo terminal do servidor: `sudo guardiao painel-confirmar` (ou `sudo guardiao painel-confirmar --cancelar`).
 
 Se `sudo guardiao status` mostrar uma linha "Painel: ..." com problema, as pastas da troca não conferem. Rode `sudo systemctl restart guardiao-painel-pastas guardiao` e veja de novo.
+
+## 9. Defesas contra ataques com IA
+
+Os alertas do grupo DIA ("Ataques com IA") existem desde a versão 1.2. O motivo de cada um está em `docs/ataques-com-ia.md`. Duas palavras usadas aqui:
+
+- **Agente de IA:** um programa de IA que roda comandos sozinho no servidor (por exemplo, Claude Code, Codex, Gemini CLI, Aider).
+- **Chave de API:** a senha que um programa usa para falar com um serviço de IA pago. Quem a rouba gasta por sua conta.
+
+### O que cada alerta quer dizer
+
+| Alerta | O que significa | O que fazer |
+|---|---|---|
+| DIA-01 | Um serviço de IA ou de automação (Ollama, n8n, Open WebUI, Jupyter e outros) está aberto para a internet. O Guardião só avisa. A porta do Ollama já fica fechada pela tabela do Guardião. | Se não é de propósito, feche o serviço para a internet (no próprio serviço ou no firewall do provedor). Se é de propósito, ponha o nome em `ia.servicos_publicos_aceitos`. |
+| DIA-02 | Um programa que não está na lista usou a IA local (o Ollama). Malware pode usar a sua IA para escrever os próprios comandos. Ele guardou evidências. Se for conta de site, pasta temporária ou programa apagado, congelou o programa por um prazo. | Veja qual programa é em `sudo guardiao eventos`. Se é seu, ponha o caminho do programa ou o nome do serviço em `ia.clientes_aceitos`. Se não é, trate como processo suspeito (seção DPR). |
+| DIA-03 | Apareceu, sumiu ou foi trocado um modelo no Ollama. | Se foi você que instalou ou atualizou, aprove a nova linha de base (seção 3). Se não foi, confira o Ollama com `ollama list`. |
+| DIA-04 | Um agente de IA está rodando sem pedir confirmação antes de agir. Se ninguém o iniciou num terminal (outro programa o chamou), o Guardião também o congelou por um prazo. | Se é seu e de propósito, ponha o serviço ou a conta em `ia.agentes_aceitos`. Num servidor de produção, prefira não usar esse modo. Se não foi você, trate como invasão. |
+| DIA-05 | Um arquivo de regras ou de configuração de agente de IA (como `CLAUDE.md`, `AGENTS.md`, `.mcp.json`) tem texto invisível, comando de rede, ordem para pular confirmações ou endereço de API trocado. | Abra o arquivo com um editor e leia. Se você não escreveu aquilo, apague o trecho e descubra quem mexeu. Não rode o agente nessa pasta antes disso. |
+| DIA-06 | Uma chave de API de IA está num arquivo dentro de um site ou que outras contas conseguem ler. O Guardião nunca guarda a chave. É mais grave se o site entrega o arquivo para qualquer um. | Troque a chave no site do fornecedor (a antiga deve ser considerada roubada). Tire o arquivo da pasta do site e deixe-o legível só pelo dono. |
+| DIA-07 | Um IP está procurando serviços de IA, arquivos de segredo (como `.env`) ou muitos plugins do WordPress. É a varredura antes de um ataque. | Nada, em geral. Com `web.bloqueio_automatico` ligado, o IP já foi bloqueado. Confira que os arquivos procurados não existem nos sites. |
+| DIA-08 | Robôs de IA estão fazendo pedidos demais aos sites. | Ponha um limite de pedidos por minuto no servidor web ou na CDN, e cache de página. |
+| DIA-09 | Tentativas de senha espalhadas por muitos IPs, poucas por IP, ao longo de horas (SSH e WordPress). Cada IP sozinho não chega a ser bloqueado. | Confira que as senhas são fortes, que o SSH só aceita chave e que o WordPress tem segundo fator e limite de tentativas no `wp-login`. |
+| DIA-10 | Vários alertas graves de tipos diferentes em poucos minutos. É o jeito de uma invasão conduzida por IA. | Se não é manutenção sua, isole o servidor com `/isolar` no Telegram e siga a seção 7. |
+| DIA-11 | Está rodando uma ferramenta de ataque, de caça a senhas, de túnel ou de acesso remoto (como sqlmap, ngrok, anydesk). Evidências guardadas; congelado por um prazo se for conta de site, pasta temporária ou programa apagado. | Se é sua, ponha o nome em `ia.ferramentas_aceitas`. Se não é, trate como invasão. |
+| DIA-12 | Um comando baixou algo da internet e rodou na hora (por exemplo, `curl` ligado direto ao `bash`). Evidências guardadas; congelado por um prazo se for conta de site ou filho do servidor web. | Se foi você instalando algo, nada. Se não foi, ou se veio de um site, trate como invasão. Nunca cole no terminal um comando que veio de página ou de mensagem. |
+
+### Aceitar o que é de propósito
+
+Cinco listas da seção `ia` do config dizem ao Guardião o que é seu:
+
+- `ia.servicos_publicos_aceitos`: serviços de IA que você deixa abertos para a internet.
+- `ia.clientes_aceitos`: programas ou serviços que podem usar a IA local.
+- `ia.agentes_aceitos`: serviços ou contas onde um agente de IA pode rodar sem confirmações.
+- `ia.ferramentas_aceitas`: ferramentas de ataque, túnel ou acesso remoto que você usa.
+- `ia.pastas_de_projeto`: pastas a mais onde procurar arquivos de agente e chaves de API.
+
+Dois jeitos de mudar:
+
+1. **Pelo painel**, na tela do config. Mudar o config pelo painel sempre pede confirmação: o código chega no seu Telegram (ou use `sudo guardiao painel-confirmar` no terminal). Nada muda antes disso.
+2. **Pelo arquivo** `/etc/guardiao/config.json`, com um editor. Depois, veja a seção "Mudei o config, e agora?".
+
+### Iscas de chave de IA
+
+Iscas são arquivos falsos com chaves de IA falsas, nos lugares onde ladrões de chave procuram. Ninguém de bem abre. Se alguém abrir, você recebe o alerta DAU-01.
+
+1. Veja o que seria criado. Este comando não muda nada:
+
+```
+sudo guardiao iscas-ia
+```
+
+2. Crie as iscas. O comando grava os caminhos em `iscas.arquivos` no config:
+
+```
+sudo guardiao iscas-ia --confirmar
+```
+
+3. Carregue as regras de vigia e reinicie o Guardião. Sem este passo, ninguém vigia as iscas:
+
+```
+sudo /opt/guardiao/instalacao/instalar.sh --regras
+```
+
+4. Rode `sudo guardiao checklist`. A verificação IA-06 deve passar.
+
+Arquivo que já existia e não é do Guardião nunca é mexido. Não abra as iscas você mesmo: abrir dispara o alarme.
+
+### Ajustes da seção `ia` do config
+
+| Chave | Padrão | Faixa | O que é |
+|---|---|---|---|
+| `servicos_publicos_aceitos` | vazia | até 20 nomes | Serviços de IA abertos de propósito |
+| `clientes_aceitos` | vazia | até 20 | Programas ou serviços que podem usar a IA local |
+| `agentes_aceitos` | vazia | até 20 | Onde um agente pode rodar sem confirmações |
+| `ferramentas_aceitas` | vazia | até 20 | Ferramentas da lista que você usa |
+| `pastas_de_projeto` | vazia | até 20 pastas | Onde mais procurar arquivos de agente e chaves |
+| `limiar_sondas` | 5 | 2 a 100 | Sondagens de IA ou de segredos de um IP, na janela web, que viram alerta (DIA-07) |
+| `limiar_plugins` | 15 | 5 a 200 | Plugins diferentes do WordPress sondados por um IP na janela web (DIA-07) |
+| `rastreadores_limiar` | 600 | 50 a 100000 | Pedidos de robôs de IA na janela web que pesam no site (DIA-08) |
+| `lenta_janela_h` | 6 | 1 a 24 | Janela da tentativa lenta de senhas, em horas (DIA-09) |
+| `lenta_ips` | 25 | 5 a 1000 | IPs diferentes, cada um com poucas tentativas, que contam como ataque (DIA-09) |
+| `lenta_max_por_ip` | 4 | 1 a 20 | Tentativas por IP que ainda contam como poucas (DIA-09) |
+| `rajada_janela_s` | 600 | 60 a 3600 | Janela da invasão em velocidade de máquina, em segundos (DIA-10) |
+| `rajada_grupos` | 3 | 2 a 6 | Tipos diferentes de alerta grave na janela que disparam o DIA-10 |

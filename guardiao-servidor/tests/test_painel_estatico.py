@@ -13,6 +13,8 @@ import subprocess
 import unittest
 from pathlib import Path
 
+from guardiao.painel import contrato
+
 PASTA = Path(__file__).resolve().parent.parent / "guardiao" / "painel" / "estatico"
 MAX_BYTES = 300 * 1024
 
@@ -183,6 +185,17 @@ class TestPainelEstatico(unittest.TestCase):
         self.assertIn("top: var(--avisos-topo", bloco)
         self.assertIn("overflow-y: auto", bloco)
         self.assertIn("--avisos-topo", (PASTA / "js" / "casca.js").read_text(encoding="utf-8"))
+
+    def test_14_quadro_ia_no_servidor(self):
+        """1.2: o quadro lê o bloco "ia", diz os motivos em palavras e tem estado vazio claro."""
+        texto = (PASTA / "js" / "telas" / "aovivo.js").read_text(encoding="utf-8")
+        self.assertIn("titulo: 'IA no servidor'", texto)
+        self.assertIn("bloco: 'ia'", texto)
+        for frase in ("'texto invisível'", "'endereço de API trocado'", "'comando de rede'", "'pula confirmações'",
+                      "'Nenhum serviço de IA exposto.'", "'desconhecido'", "'de fora'", "'aceito'", "'local'"):
+            self.assertIn(frase, texto)
+        for motivo in contrato.MOTIVOS_DE_AGENTE:
+            self.assertIn(f"{motivo}: '", texto)
 
 
 @unittest.skipIf(shutil.which("node") is None, "sem node")

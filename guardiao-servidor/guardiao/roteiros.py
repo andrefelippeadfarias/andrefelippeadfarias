@@ -125,7 +125,7 @@ def _alcanca(acao_cat, final_i: int, regra_i: int) -> bool:
 
 
 def _permitida_pela_config(tipo: str, detector_id: str, cfg) -> bool:
-    if detector_id == "DWE-02" and tipo == "bloquear_ip":
+    if detector_id in ("DWE-02", "DIA-07") and tipo == "bloquear_ip":
         return bool(_secao(cfg, "web").get("bloqueio_automatico", False))
     return True
 

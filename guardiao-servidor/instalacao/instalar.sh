@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Instalador do Guardião do Servidor (Ubuntu/Debian).
-# Uso: sudo ./instalacao/instalar.sh [--sim] [--kit | --sem-kit] [--forcar] [--ajuda]
+# Uso: sudo ./instalacao/instalar.sh [--sim] [--kit | --sem-kit] [--forcar] [--regras] [--ajuda]
 # Rodar de novo atualiza o código e as unidades e reinicia o serviço,
 # sem tocar no config, nos segredos nem nos dados.
 set -euo pipefail
@@ -12,6 +12,7 @@ CONFIG="/etc/guardiao/config.json"
 SIM=0
 KIT="perguntar"
 FORCAR=0
+REGRAS=0
 
 ajuda() {
     cat <<'TEXTO'
@@ -23,6 +24,7 @@ Uso: sudo ./instalacao/instalar.sh [opções]
   --kit      instala todas as ferramentas do kit (auditd, lynis, ssh-audit, needrestart)
   --sem-kit  não instala nenhuma ferramenta do kit
   --forcar   instala mesmo se o sistema não for Ubuntu nem Debian
+  --regras   só carrega as regras do auditd (iscas novas) e reinicia o guardião
   --ajuda    mostra este texto
 
 Rodar de novo atualiza o programa e reinicia o serviço.
@@ -55,6 +57,7 @@ ler_opcoes() {
             --kit) KIT="todos" ;;
             --sem-kit) KIT="nenhum" ;;
             --forcar) FORCAR=1 ;;
+            --regras) REGRAS=1 ;;
             --ajuda|-h|--help) ajuda; exit 0 ;;
             *) ajuda; erro "opção desconhecida: $1" ;;
         esac
@@ -599,8 +602,22 @@ Config: /etc/guardiao/config.json   Dados: /var/lib/guardiao
 TEXTO
 }
 
+so_regras() {
+    # --regras: depois de "sudo guardiao iscas-ia --confirmar". Não muda mais nada do instalador.
+    [ "$(id -u)" -eq 0 ] || erro "rode como root: sudo /opt/guardiao/instalacao/instalar.sh --regras"
+    instalar_regras_auditd
+    if command -v systemctl >/dev/null 2>&1; then
+        systemctl try-restart guardiao.service || aviso "não consegui reiniciar o guardião"
+    fi
+    echo "Pronto: regras carregadas."
+}
+
 main() {
     ler_opcoes "$@"
+    if [ "$REGRAS" -eq 1 ]; then
+        so_regras
+        exit 0
+    fi
     conferir_sistema
     copiar_codigo
     criar_pastas

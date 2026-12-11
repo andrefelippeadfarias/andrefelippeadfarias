@@ -39,7 +39,7 @@ gravação, `memoria["vigia"]["anterior"]` fica de fora (é grande e se refaz no
 
 - `guardiao/checklist/__init__.py`: `VERIFICACOES` e `CORRECOES` (juntam os 15 módulos de categoria,
   por import explícito) e `verificar(foto, base, cfg) -> list[Resultado]`.
-- `guardiao/vigia/detectores/__init__.py`: `DETECTORES` (junta os 13 grupos).
+- `guardiao/vigia/detectores/__init__.py`: `DETECTORES` (junta os 14 grupos).
 - `guardiao/vigia/__init__.py`: `detectar(foto, cfg, agora, ctx) -> tuple[list[Evento], dict]`:
   roda todos os detectores em ordem de id; exceção de um detector não derruba os outros e entra no
   segundo valor como `{id: nome da classe da exceção}`.

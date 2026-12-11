@@ -19,7 +19,7 @@ Instalador do Guardião do Servidor.
 
 Uso: sudo ./instalacao/instalar.sh [opções]
 
-  --sim      não pergunta nada; responde "sim" a tudo
+  --sim      não pergunta nada; responde "sim" a tudo (menos à conta de túnel do SSH)
   --kit      instala todas as ferramentas do kit (auditd, lynis, ssh-audit, needrestart)
   --sem-kit  não instala nenhuma ferramenta do kit
   --forcar   instala mesmo se o sistema não for Ubuntu nem Debian
@@ -193,6 +193,224 @@ for p in c.get("web", {}).get("pastas_upload", []):
     } > "/etc/systemd/system/guardiao.service.d/uploads.conf"
     chmod 0644 "/etc/systemd/system/guardiao.service.d/uploads.conf"
     echo "Drop-in de uploads criado."
+}
+
+# 5b) Painel no navegador (opcional) -----------------------------------------
+PAINEL_CONTA="guardiao-painel"
+PAINEL_DADOS="/var/lib/guardiao-painel"
+PAINEL_MONTAGEM_RESERVA='run-guardiao\x2dpainel.mount'
+TUNEL_CONTA="painel-tunel"
+TUNEL_CHAVE="/root/guardiao-painel-chave"
+TUNEL_SSHD="/etc/ssh/sshd_config.d/60-guardiao-painel.conf"
+
+nome_da_montagem() {
+    # Nome da unidade de montagem de /run/guardiao-painel (o hífen vira \x2d).
+    local nome=""
+    if command -v systemd-escape >/dev/null 2>&1; then
+        nome="$(systemd-escape -p --suffix=mount /run/guardiao-painel 2>/dev/null || true)"
+    fi
+    [ -n "$nome" ] || nome="$PAINEL_MONTAGEM_RESERVA"
+    printf '%s' "$nome"
+}
+
+porta_do_painel() {
+    # painel.porta do config (8787 se faltar ou estiver fora do padrão).
+    /usr/bin/python3 -E -s -B - "$CONFIG" <<'PORTA' 2>/dev/null || printf '8787'
+import json, sys
+try:
+    porta = json.load(open(sys.argv[1], encoding="utf-8")).get("painel", {}).get("porta", 8787)
+except (OSError, ValueError, AttributeError):
+    porta = 8787
+print(porta if isinstance(porta, int) and not isinstance(porta, bool) and 1024 <= porta <= 65535 else 8787, end="")
+PORTA
+}
+
+ligar_painel_no_config() {
+    # Muda só painel.ligado para true. Confere com o validador do guardião antes de gravar.
+    /usr/bin/python3 -E -s -B - "$CONFIG" "/opt/guardiao" <<'PAINEL_CONFIG'
+import json, os, sys
+
+caminho, codigo = sys.argv[1], sys.argv[2]
+sys.path.insert(0, codigo)
+from guardiao import config as modulo
+
+with open(caminho, encoding="utf-8") as f:
+    dados = json.load(f)
+if not isinstance(dados, dict):
+    print("AVISO: o config não é um objeto JSON. Nada foi gravado.", file=sys.stderr)
+    sys.exit(1)
+if not isinstance(dados.get("painel"), dict):
+    # Config de uma instalação anterior, sem a seção do painel: entra com os padrões.
+    dados["painel"] = json.loads(json.dumps(modulo.padrao()["painel"]))
+dados["painel"]["ligado"] = True
+try:
+    modulo.validar(dados)
+except modulo.ConfigInvalida as e:
+    print(f"AVISO: o config não passou na conferência. Nada foi gravado. {e}", file=sys.stderr)
+    sys.exit(1)
+pasta = os.path.dirname(caminho) or "."
+temporario = os.path.join(pasta, ".config.json.painel")
+try:
+    os.unlink(temporario)
+except FileNotFoundError:
+    pass
+fd = os.open(temporario, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+with os.fdopen(fd, "w", encoding="utf-8") as f:
+    json.dump(dados, f, ensure_ascii=False, indent=2)
+    f.write("\n")
+    f.flush()
+    os.fsync(f.fileno())
+os.chmod(temporario, 0o600)
+os.replace(temporario, caminho)
+print("Painel ligado no config (painel.ligado = true).")
+PAINEL_CONFIG
+}
+
+instalar_painel() {
+    titulo "Painel no navegador (opcional)"
+    echo "O painel mostra no navegador tudo o que o guardião vigia, com dados ao vivo."
+    echo "Ele roda com uma conta própria, sem poderes, e só escuta dentro do servidor (127.0.0.1)."
+    echo "O que afrouxa a proteção só vale depois da sua confirmação pelo Telegram ou pelo terminal."
+    if ! perguntar "Instalar o painel no navegador?"; then
+        echo "Painel não instalado. Dá para instalar depois rodando este instalador de novo."
+        return 0
+    fi
+
+    echo "1) Conta do sistema '$PAINEL_CONTA': sem senha, sem login e sem pasta pessoal."
+    if id -u "$PAINEL_CONTA" >/dev/null 2>&1; then
+        echo "   A conta já existe. Mantida."
+    elif getent group "$PAINEL_CONTA" >/dev/null 2>&1; then
+        useradd --system --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin \
+            --gid "$PAINEL_CONTA" "$PAINEL_CONTA" || erro "não consegui criar a conta $PAINEL_CONTA."
+    else
+        useradd --system --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin \
+            --user-group "$PAINEL_CONTA" || erro "não consegui criar a conta $PAINEL_CONTA."
+    fi
+    local gid
+    gid="$(getent group "$PAINEL_CONTA" | cut -d: -f3)"
+    case "$gid" in
+        ''|*[!0-9]*) erro "não achei o número do grupo $PAINEL_CONTA." ;;
+    esac
+
+    echo "2) Pasta $PAINEL_DADOS: guarda o resumo da senha do painel (o painel só lê)."
+    install -d -m 0750 -o root -g "$PAINEL_CONTA" "$PAINEL_DADOS"
+
+    echo "3) Serviços do painel: a montagem de 24 MB, as pastas da troca, o painel e o ajuste do vigia."
+    local montagem
+    montagem="$(nome_da_montagem)"
+    sed "s/@GID@/$gid/g" "$INSTALACAO/run-guardiao-painel.mount.modelo" > "/etc/systemd/system/$montagem"
+    chown root:root "/etc/systemd/system/$montagem"
+    chmod 0644 "/etc/systemd/system/$montagem"
+    install -m 0644 -o root -g root "$INSTALACAO/guardiao-painel-pastas.service" \
+        "/etc/systemd/system/guardiao-painel-pastas.service"
+    install -m 0644 -o root -g root "$INSTALACAO/guardiao-painel.service" "/etc/systemd/system/guardiao-painel.service"
+    install -d -m 0755 -o root -g root "/etc/systemd/system/guardiao.service.d"
+    install -m 0644 -o root -g root "$INSTALACAO/guardiao-painel-vigia.conf" \
+        "/etc/systemd/system/guardiao.service.d/painel.conf"
+
+    echo "4) Config: liga painel.ligado (o resto do config fica como está)."
+    ligar_painel_no_config || aviso "não liguei o painel no config. Confira com: sudo guardiao diagnostico"
+
+    echo "5) Liga a montagem, as pastas e o painel."
+    systemctl daemon-reload
+    systemctl enable --now "$montagem" || aviso "a montagem não ligou. Veja: sudo systemctl status '$montagem'"
+    systemctl enable --now guardiao-painel-pastas.service \
+        || aviso "as pastas do painel não foram criadas. Veja: sudo systemctl status guardiao-painel-pastas"
+    systemctl enable --now guardiao-painel.service \
+        || aviso "o painel não ligou. Veja: sudo journalctl -u guardiao-painel -n 50"
+    # O guardião pega o drop-in e o config novos na etapa "Ligando o guardião" (restart).
+    if systemctl is-active --quiet guardiao.service; then
+        echo "   O guardião já estava rodando: ele reinicia logo adiante para ler o ajuste novo."
+    fi
+
+    echo
+    echo "Defina a senha do painel: sudo guardiao painel-senha"
+    echo "Para abrir: veja docs/painel-acesso.md"
+    criar_tunel_do_painel
+}
+
+perguntar_sem_atalho() {
+    # Como perguntar, mas o --sim não responde por você: esta pergunta mexe no SSH.
+    local resposta
+    read -r -p "$1 [s/N] " resposta || resposta=""
+    case "$resposta" in
+        s|S|sim|Sim|SIM|y|Y) return 0 ;;
+        *) return 1 ;;
+    esac
+}
+
+criar_tunel_do_painel() {
+    local porta
+    porta="$(porta_do_painel)"
+    echo
+    echo "A conta de túnel deixa você abrir o painel do seu computador sem abrir porta nenhuma."
+    echo "Ela não tem senha nem terminal: com a chave dela só se chega a 127.0.0.1:$porta (a tela de senha)."
+    if ! perguntar_sem_atalho "Criar a conta de túnel SSH só para o painel (painel-tunel)?"; then
+        echo "Conta de túnel não criada. O guia docs/painel-acesso.md mostra outros caminhos."
+        return 0
+    fi
+
+    echo "Criando a conta '$TUNEL_CONTA' (sem senha, sem terminal)."
+    if ! id -u "$TUNEL_CONTA" >/dev/null 2>&1; then
+        useradd --create-home --shell /usr/sbin/nologin "$TUNEL_CONTA" \
+            || { aviso "não consegui criar a conta $TUNEL_CONTA. Seguindo sem túnel."; return 0; }
+    fi
+    passwd -l "$TUNEL_CONTA" >/dev/null || aviso "não consegui travar a senha de $TUNEL_CONTA."
+
+    echo "Gerando a chave do túnel em $TUNEL_CHAVE (só se ainda não existe)."
+    if [ ! -e "$TUNEL_CHAVE" ]; then
+        ssh-keygen -q -t ed25519 -N "" -C painel-tunel -f "$TUNEL_CHAVE" \
+            || { aviso "não consegui gerar a chave. Seguindo sem túnel."; return 0; }
+    fi
+    [ -r "$TUNEL_CHAVE.pub" ] || { aviso "falta a chave pública $TUNEL_CHAVE.pub. Seguindo sem túnel."; return 0; }
+
+    echo "Autorizando a chave: ela só pode encaminhar para 127.0.0.1:$porta."
+    local casa
+    casa="$(getent passwd "$TUNEL_CONTA" | cut -d: -f6)"
+    case "$casa" in
+        /home/*) ;;
+        *) aviso "pasta pessoal de $TUNEL_CONTA fora do padrão ($casa). Seguindo sem túnel."; return 0 ;;
+    esac
+    install -d -m 0700 -o "$TUNEL_CONTA" -g "$TUNEL_CONTA" "$casa/.ssh"
+    printf 'restrict,port-forwarding,permitopen="127.0.0.1:%s" %s\n' "$porta" "$(cat "$TUNEL_CHAVE.pub")" \
+        > "$casa/.ssh/authorized_keys"
+    chown "$TUNEL_CONTA:$TUNEL_CONTA" "$casa/.ssh/authorized_keys"
+    chmod 0600 "$casa/.ssh/authorized_keys"
+
+    echo "Gravando a regra do SSH em $TUNEL_SSHD e conferindo com 'sshd -t'."
+    install -d -m 0755 -o root -g root "/etc/ssh/sshd_config.d"
+    sed "s/@PORTA@/$porta/g" > "$TUNEL_SSHD" <<'SSHD'
+# Gerado pelo instalar.sh do Guardião: a conta painel-tunel só encaminha para o painel.
+Match User painel-tunel
+    AllowTcpForwarding local
+    PermitOpen 127.0.0.1:@PORTA@
+    PermitTTY no
+    X11Forwarding no
+    AllowAgentForwarding no
+    ForceCommand /bin/false
+    AuthenticationMethods publickey
+    PasswordAuthentication no
+SSHD
+    chmod 0644 "$TUNEL_SSHD"
+    if sshd -t; then
+        systemctl reload ssh 2>/dev/null || systemctl reload sshd \
+            || aviso "o SSH não recarregou. Veja: sudo systemctl status ssh"
+        echo "Regra do SSH valendo."
+    else
+        rm -f -- "$TUNEL_SSHD"
+        aviso "o SSH recusou a regra (sshd -t). Apaguei o arquivo e o SSH segue como estava. Seguindo sem túnel."
+        return 0
+    fi
+    local inclui='^[[:space:]]*Include[[:space:]]+/etc/ssh/sshd_config\.d'
+    if ! grep -Eqs "$inclui" /etc/ssh/sshd_config; then
+        aviso "o seu /etc/ssh/sshd_config não lê a pasta sshd_config.d. A regra do túnel pode não valer."
+    fi
+
+    echo
+    echo "Chave particular do túnel: $TUNEL_CHAVE"
+    echo "Copie esse arquivo para o seu computador e depois APAGUE do servidor:"
+    echo "  sudo rm $TUNEL_CHAVE"
+    echo "Passo a passo (Windows, Mac e Linux): docs/painel-acesso.md"
 }
 
 # 6) Ollama ------------------------------------------------------------------
@@ -382,6 +600,7 @@ main() {
     criar_pastas
     gerar_config
     instalar_unidades
+    instalar_painel
     configurar_ollama
     instalar_kit
     instalar_regras_auditd

@@ -101,6 +101,8 @@ Faça na ordem. Não pule para o modo proteger antes do passo 8.
 | `/encerrar ID` | Encerra um programa que foi congelado |
 | `/isolar MIN` | Isola o servidor por MIN minutos (até 60). O SSH continua aberto |
 | `/soltar_tudo` | Remove todos os bloqueios do guardião |
+| `/confirmar CÓDIGO` | Aplica o pedido do painel que espera confirmação (o código vem na mensagem) |
+| `/cancelar` | Cancela o pedido do painel que espera confirmação |
 | `/ajuda` | Mostra esta lista |
 
 **No servidor** (sempre com `sudo guardiao` na frente):
@@ -125,11 +127,23 @@ Faça na ordem. Não pule para o modo proteger antes do passo 8.
 | `testar-alerta` | Manda uma mensagem de teste |
 | `ensaio --confirmar` | Testa o firewall com um IP de mentira |
 | `configurar-telegram` | Guarda o token do robô e o seu número de dono |
+| `painel-senha` | Define a senha do painel no navegador |
+| `painel-confirmar [--cancelar]` | Confirma (ou cancela) o pedido do painel que espera confirmação |
 | `vigiar` | O laço do vigia. Quem roda é o serviço; você não precisa |
 | `noturno` | A rotina pesada da madrugada. Quem roda é a agenda noturna |
 | `avisar-falha` | Uso do systemd: avisa pelo Telegram que o serviço caiu |
 
 Com o guardião rodando, os comandos que mudam algo viram um pedido, atendido em até 10 segundos.
+
+## Painel no navegador
+
+O painel é opcional (versão 1.1). É uma tela no navegador que mostra, ao vivo, o que o guardião vigia: modo, eventos, ações, portas, programas, checklist e os sinais vitais do servidor. Dá para mudar as configurações por formulários e conversar com o guardião.
+
+- **Como ligar:** rode o instalador e responda `s` em "Instalar o painel no navegador?". Depois defina a senha com `sudo guardiao painel-senha`.
+- **Como abrir:** o painel só escuta dentro do servidor. Você entra por um túnel SSH (no Windows, com o arquivo `instalacao/abrir-painel.bat`) ou por um endereço próprio com HTTPS.
+- **A regra da confirmação:** tudo o que afrouxa a proteção (mudar configuração, aprovar a linha de base, parar, mudar o modo, soltar, isolar, desbloquear, desfazer) só vale depois de você responder `/confirmar CÓDIGO` no Telegram, ou rodar `sudo guardiao painel-confirmar` no servidor. Quem roubar a senha do painel não desliga o guardião.
+
+Passo a passo, riscos e o que o painel não faz: `docs/painel-acesso.md`.
 
 ## Como ler um alerta
 

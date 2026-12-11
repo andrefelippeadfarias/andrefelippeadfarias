@@ -13,7 +13,8 @@ Desinstalador do Guardião do Servidor.
 Uso: sudo ./instalacao/desinstalar.sh [opções]
 
   --apagar-dados  apaga também o config, o token do Telegram e os dados
-                  (/etc/guardiao e /var/lib/guardiao). Pede confirmação.
+                  (/etc/guardiao e /var/lib/guardiao), a senha do painel
+                  (/var/lib/guardiao-painel) e as contas do painel. Pede confirmação.
   --ajuda         mostra este texto
 TEXTO
 }
@@ -38,6 +39,42 @@ parar_unidades() {
     systemctl disable --now guardiao-noturno.timer guardiao.service 2>/dev/null || true
     systemctl stop guardiao-noturno.service guardiao-falha.service 2>/dev/null || true
     echo "Serviços parados."
+}
+
+PAINEL_MONTAGEM_RESERVA='run-guardiao\x2dpainel.mount'
+TUNEL_SSHD="/etc/ssh/sshd_config.d/60-guardiao-painel.conf"
+
+nome_da_montagem() {
+    local nome=""
+    if command -v systemd-escape >/dev/null 2>&1; then
+        nome="$(systemd-escape -p --suffix=mount /run/guardiao-painel 2>/dev/null || true)"
+    fi
+    [ -n "$nome" ] || nome="$PAINEL_MONTAGEM_RESERVA"
+    printf '%s' "$nome"
+}
+
+remover_painel() {
+    titulo "Removendo o painel no navegador"
+    local montagem
+    montagem="$(nome_da_montagem)"
+    systemctl disable --now guardiao-painel.service 2>/dev/null || true
+    systemctl disable --now guardiao-painel-pastas.service 2>/dev/null || true
+    systemctl disable --now "$montagem" 2>/dev/null || true
+    rm -f -- "/etc/systemd/system/guardiao-painel.service" \
+             "/etc/systemd/system/guardiao-painel-pastas.service" \
+             "/etc/systemd/system/$montagem" \
+             "/etc/systemd/system/guardiao.service.d/painel.conf"
+    if [ -f "$TUNEL_SSHD" ]; then
+        rm -f -- "$TUNEL_SSHD"
+        if sshd -t; then
+            systemctl reload ssh 2>/dev/null || systemctl reload sshd \
+                || aviso "o SSH não recarregou. Veja: sudo systemctl status ssh"
+            echo "Regra do túnel do painel removida do SSH."
+        else
+            aviso "o SSH acusou um problema que não é do guardião (sshd -t). Não recarreguei o SSH."
+        fi
+    fi
+    echo "Serviços do painel removidos."
 }
 
 apagar_firewall() {
@@ -89,10 +126,20 @@ apagar_dados() {
     titulo "Apagar config e dados"
     echo "Isto apaga /etc/guardiao (config e token do Telegram) e /var/lib/guardiao"
     echo "(diário, evidências e arquivos em quarentena). Não tem volta."
+    echo "Do painel: apaga /var/lib/guardiao-painel (senha do painel), a chave do túnel em /root"
+    echo "e as contas guardiao-painel e painel-tunel (com a pasta pessoal do túnel)."
     local resposta
     read -r -p "Digite APAGAR para confirmar: " resposta || resposta=""
     if [ "$resposta" = "APAGAR" ]; then
         rm -rf -- "/etc/guardiao" "/var/lib/guardiao"
+        rm -rf -- "/var/lib/guardiao-painel"
+        rm -f -- "/root/guardiao-painel-chave" "/root/guardiao-painel-chave.pub"
+        if id -u painel-tunel >/dev/null 2>&1; then
+            userdel -r painel-tunel 2>/dev/null || aviso "não consegui apagar a conta painel-tunel."
+        fi
+        if id -u guardiao-painel >/dev/null 2>&1; then
+            userdel guardiao-painel 2>/dev/null || aviso "não consegui apagar a conta guardiao-painel."
+        fi
         echo "Config e dados apagados."
         return 0
     fi
@@ -104,6 +151,7 @@ main() {
     ler_opcoes "$@"
     [ "$(id -u)" -eq 0 ] || erro "rode como root: sudo ./instalacao/desinstalar.sh"
     parar_unidades
+    remover_painel
     apagar_firewall
     remover_unidades
     remover_auditd
@@ -117,6 +165,9 @@ main() {
         echo "Ficaram guardados:"
         echo "  /etc/guardiao      (config e token do Telegram)"
         echo "  /var/lib/guardiao  (diário, evidências e quarentena)"
+        echo "  /var/lib/guardiao-painel  (senha do painel), se o painel foi instalado"
+        echo "  as contas guardiao-painel e painel-tunel, se existem (sem serviço nem regra do SSH,"
+        echo "  a conta de túnel não abre mais o painel), e a chave em /root/guardiao-painel-chave, se ficou"
         echo "Para apagar também: sudo ./instalacao/desinstalar.sh --apagar-dados"
     else
         echo "Nada do guardião ficou no servidor."

@@ -1,0 +1,19 @@
+# Montagem própria da pasta de troca do painel: memória (tmpfs) com teto de 24 MB.
+# Modelo: o instalar.sh troca @GID@ pelo número do grupo guardiao-painel e grava em
+# /etc/systemd/system/run-guardiao\x2dpainel.mount (o hífen do caminho vira \x2d no nome).
+# Com teto próprio, uma conta do painel invadida não consegue encher o /run do sistema.
+
+[Unit]
+Description=Pasta de troca do painel do Guardiao (tmpfs de 24 MB)
+DefaultDependencies=no
+Conflicts=umount.target
+Before=umount.target
+
+[Mount]
+What=tmpfs
+Where=/run/guardiao-painel
+Type=tmpfs
+Options=size=24m,nr_inodes=4096,mode=0750,uid=0,gid=@GID@,nosuid,nodev,noexec
+
+[Install]
+WantedBy=multi-user.target

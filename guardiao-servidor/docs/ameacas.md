@@ -113,3 +113,19 @@ Um invasor pode escrever o que quiser em logs e nomes de arquivo, e a IA lê ess
 - **Não substitui** backup fora do servidor, atualizações, chave SSH forte, firewall do provedor e CDN.
 - **Listas fixas envelhecem** e o programa é novo: terá defeitos e pede manutenção.
 - **Cada ferramenta extra é mais uma peça** que pode ter defeito ou vir adulterada. O instalador fixa as versões e confere as somas, e o guardião funciona sem elas.
+
+## 5. Painel
+
+O painel no navegador (opcional, `docs/painel-acesso.md`) é mais uma porta. Cada caminho de ataque e a trava dele:
+
+| Risco | Trava |
+|---|---|
+| Sessão roubada (cookie copiado) | O cookie é `HttpOnly` e `SameSite=Strict`, cai depois de 30 minutos parado e em 12 horas de qualquer jeito, e só vive na memória do painel. Com a sessão, o ladrão vê e pede, mas nada que afrouxa a proteção vale sem o código do seu Telegram ou o terminal do root |
+| Painel invadido (o programa do painel) | Roda com a conta `guardiao-painel`, sem poderes, sem ler `/etc/guardiao` nem `/var/lib/guardiao`, e só grava na fila de pedidos. O guardião confere cada pedido como se viesse de um desconhecido, numa lista fechada. O que afrouxa a proteção pede a sua confirmação por outro canal |
+| Força bruta na senha | Mínimo de 12 caracteres, resumo scrypt. Depois de cada erro, o intervalo até a próxima tentativa dobra até 30 segundos. Na quinta errada seguida você recebe aviso no Telegram. Pelo túnel, a tela de senha nem fica na internet |
+| SSRF: um site do servidor com falha chama `127.0.0.1:8787` | O painel exige senha mesmo dentro do servidor; não existe senha de fábrica. `POST` sem `Origin` igual ao `Host` é recusado |
+| Texto do invasor na tela (nome de processo, linha de comando, usuário, caminho) | Vai para a tela só como texto, numa caixa marcada "texto do invasor", nunca como código nem link. A política de conteúdo do navegador proíbe script embutido |
+| Fila enchida de propósito | No máximo 20 pedidos por ciclo e 240 por hora; pedido velho ou do futuro é descartado; a pasta da troca é uma montagem própria de 24 MB, então não enche o `/run` do sistema |
+| DNS rebinding (um site de fora se faz passar por `localhost`) | O painel só aceita o `Host` `127.0.0.1:8787`, `localhost:8787` ou um nome que você pôs em `painel.nomes`. Outro nome: recusado |
+| Proxy mal configurado (painel exposto sem HTTPS, ou com nome errado) | O painel só escuta em `127.0.0.1`, fixo no código, e a unidade do systemd barra qualquer outro endereço. Atrás de proxy, só o nome de `painel.nomes` passa, e com `painel.https` o cookie só anda por HTTPS. Honestidade: um proxy que publica o painel sem HTTPS deixa a senha passar aberta; isso o guardião não consegue impedir |
+| Chave do túnel roubada | A conta `painel-tunel` não tem senha nem terminal, e o SSH só deixa essa conta encaminhar para `127.0.0.1:8787`. Com a chave, chega-se só à tela de senha |

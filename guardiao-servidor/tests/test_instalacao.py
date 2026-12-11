@@ -98,7 +98,7 @@ class TestScriptsTexto(unittest.TestCase):
 
     def test_rm_recursivo_so_em_caminho_fixo(self):
         permitidos = ("/opt/guardiao", "/etc/systemd/system/")
-        de_dados = ("/etc/guardiao", "/var/lib/guardiao")
+        de_dados = ("/etc/guardiao", "/var/lib/guardiao", "/var/lib/guardiao-painel")
         for nome in SCRIPTS:
             t = self.texto(nome)
             funcao = re.search(r"apagar_dados\(\) \{\n(.*?)\n\}", t, re.S)
@@ -126,7 +126,8 @@ class TestScriptsTexto(unittest.TestCase):
         for opcao in ("--sim", "--kit", "--sem-kit", "--forcar", "--ajuda"):
             self.assertIn(opcao, t)
         self.assertIn('exec /usr/bin/python3 -E -s -B -m guardiao --config /etc/guardiao/config.json "$@"', t)
-        self.assertNotIn("enable --now", t)
+        # o vigia é ligado com enable e restart (reinstalação); só as unidades do painel usam enable --now
+        self.assertNotRegex(t, r"enable --now[^\n]*guardiao(\.service|-noturno)")
         self.assertIn("systemctl enable guardiao.service guardiao-noturno.timer ||", t)
         self.assertIn("systemctl start guardiao-noturno.timer ||", t)
         self.assertIn("systemctl restart guardiao.service ||", t)

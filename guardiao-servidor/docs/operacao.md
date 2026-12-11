@@ -354,3 +354,20 @@ Desbloquear, desfazer, liberar e soltar tudo funcionam em qualquer modo, inclusi
 5. Troque todas as senhas e chaves (SSH, painel, banco, WordPress, token do robô do Telegram no @BotFather com `/revoke`).
 
 **WordPress: a reinfecção é o padrão.** Apagar o arquivo malicioso não basta. Ele entrou por um plugin ou tema desatualizado. Atualize ou remova o plugin ou tema por onde ele entrou, senão ele volta em horas ou dias.
+
+## 8. Avisos do painel no navegador
+
+Só chegam se o painel está instalado (`docs/painel-acesso.md`).
+
+| Aviso no Telegram | O que significa | O que fazer |
+|---|---|---|
+| "Alguém entrou no painel do guardião com a senha certa." | Uma entrada no painel deu certo. | Se foi você, nada. Se não foi, troque a senha já: `sudo guardiao painel-senha` (todas as sessões caem). |
+| "[Gravidade ALTA] Várias senhas erradas seguidas no painel do guardião." | Cinco senhas erradas em seguida. O painel passou a esperar até 30 segundos entre tentativas. | Se não foi você, alguém está tentando adivinhar a senha. Confira que ela é longa e só do painel. O guardião segue protegendo. Se você usa endereço próprio com HTTPS, pense em voltar só para o túnel. |
+| "[Confirmação] O painel pediu: ..." com `/confirmar 123456` | Alguém pediu no painel algo que afrouxa a proteção. Nada foi aplicado ainda. | Se foi você e as linhas batem com o que pediu: responda `/confirmar` com o código. Se não foi: não confirme, mande `/cancelar` e troque a senha do painel. O pedido vence sozinho em 10 minutos. |
+| "Pedido do painel aplicado: ..." | O pedido foi confirmado e aplicado. | Confira no painel ou com `sudo guardiao status`. |
+| "Pedido do painel não aplicado: ..." ou "Pedido do painel cancelado" | O pedido foi cancelado, venceu ou não passou na conferência. Nada mudou. | Leia o motivo na mensagem. Se quiser, peça de novo pelo painel. |
+| "Código errado. ..." | O código enviado não confere. Três erros cancelam o pedido. | Copie o código exatamente da mensagem de confirmação. |
+
+Sem Telegram, confirme pelo terminal do servidor: `sudo guardiao painel-confirmar` (ou `sudo guardiao painel-confirmar --cancelar`).
+
+Se `sudo guardiao status` mostrar uma linha "Painel: ..." com problema, as pastas da troca não conferem. Rode `sudo systemctl restart guardiao-painel-pastas guardiao` e veja de novo.

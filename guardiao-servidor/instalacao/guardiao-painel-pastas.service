@@ -1,0 +1,20 @@
+# Cria as pastas da troca entre o vigia e o painel, logo depois da montagem.
+# Instalado em /etc/systemd/system/guardiao-painel-pastas.service pelo instalar.sh.
+# O vigia nunca cria pasta nenhuma ali: só confere donos e modos (docs/painel.md, seção 3).
+
+[Unit]
+Description=Pastas da troca do painel do Guardiao
+Requires=run-guardiao\x2dpainel.mount
+After=run-guardiao\x2dpainel.mount
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# saida/ e saida/respostas/: o vigia (root) grava, o painel lê.
+ExecStart=/usr/bin/install -d -m 0750 -o root -g guardiao-painel /run/guardiao-painel/saida
+ExecStart=/usr/bin/install -d -m 0750 -o root -g guardiao-painel /run/guardiao-painel/saida/respostas
+# pedidos/: o painel grava, o vigia lê.
+ExecStart=/usr/bin/install -d -m 0700 -o guardiao-painel -g guardiao-painel /run/guardiao-painel/pedidos
+
+[Install]
+WantedBy=multi-user.target

@@ -6,7 +6,7 @@
 
 **Como foi feito:**
 - O Haiku fez 28 buscas na Booking e leu o mercado do PriceLabs.
-- A simulação de probabilidade (Monte Carlo) roda por script: `pricelabs/simulacao-semana-fev-2027.py` e `pricelabs/simulacao-semana-fev-2027-extensoes.py`.
+- A simulação de probabilidade (Monte Carlo) roda por script: `pricelabs/simulacao_semana_fev_2027.py` e `pricelabs/simulacao_semana_fev_2027_extensoes.py`.
 - A análise ficou com o Opus.
 
 ## 1. O tamanho do desafio

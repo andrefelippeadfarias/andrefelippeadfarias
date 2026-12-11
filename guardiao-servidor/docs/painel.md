@@ -107,7 +107,7 @@ Ele é root lendo uma pasta de outra conta. Tudo por descritor da pasta `pedidos
 2. Abre com `O_RDONLY | O_NOFOLLOW | O_CLOEXEC | O_NONBLOCK` e confere **no descritor** (`fstat`): arquivo regular, um só vínculo, dono igual à conta do painel, até 300 KiB.
 3. Lê no máximo 300 KiB + 1 byte, apaga o arquivo e só então interpreta: JSON estrito, chaves exatas, `comando` na lista, `id` igual ao nome.
 4. Pedido com `quando` de mais de 2 minutos atrás, ou no futuro, é descartado.
-5. No máximo 20 pedidos por ciclo e 240 por hora. Passou disso: apaga sem atender e registra uma vez por hora no diário (registro `painel`).
+5. No máximo 20 pedidos por ciclo e 240 por hora. Passou disso: apaga sem atender e registra uma vez por hora no diário (registro `painel`). Para uma fila enchida de propósito não gastar a memória do vigia, ele vê no máximo 2.048 nomes e abre no máximo 64 arquivos por ciclo; o resto é apagado sem ler.
 6. Ao ligar (partida com `painel.ligado`), o vigia esvazia a fila antes de começar.
 7. A origem gravada no diário é `painel`. Os comandos novos só são aceitos com essa origem; `confirmar` e `cancelar` só do Telegram e da linha de comando.
 
@@ -124,7 +124,7 @@ Em `saida/respostas/<id>.json`:
 ### Confirmação por outro canal
 
 1. Chega um pedido com confirmação. O vigia valida tudo o que dá para validar sem aplicar (para `config_aplicar`: `base_sha` igual ao do config em vigor, `config.validar` aceita, nenhuma chave de `SOMENTE_CLI` mudou). Se não passa: `recusado`.
-2. **Uma pendência por vez.** Se já há uma aberta, o pedido novo é `recusado` ("já há um pedido aguardando confirmação"). A pendência some por confirmação, por cancelamento (`/cancelar` no Telegram, `cancelar_pendencia` pelo painel, ou a linha de comando) ou por prazo (10 minutos).
+2. **Uma pendência por vez.** Se já há uma aberta, o pedido novo é `recusado` ("já há um pedido aguardando confirmação"). A aprovação da linha de base vale só para a proposta que estava no disco na hora do pedido: se a proposta for trocada antes da confirmação, nada é aprovado; e com uma aprovação aguardando, `propor_base` é recusado. A pendência some por confirmação, por cancelamento (`/cancelar` no Telegram, `cancelar_pendencia` pelo painel, ou a linha de comando) ou por prazo (10 minutos).
 3. O vigia sorteia um código de 6 dígitos, novo a cada pendência, guarda em memória e responde `aguardando_confirmacao`.
 4. Se o Telegram está configurado, manda ao dono: o que foi pedido, em linhas curtas (para o config: cada caminho com o valor de antes e o de depois; para a linha de base: a contagem por tipo e as diferenças), e a frase `/confirmar 123456`. O código só viaja pelo Telegram.
 5. Sem Telegram, ou se o dono preferir: `sudo guardiao painel-confirmar` mostra a pendência no terminal e pergunta "Aplicar? [s/N]".
@@ -227,8 +227,8 @@ A conversa responde com os dados do instantâneo e dos sinais vitais. O caminho 
 1. **Comandos exatos**, com a mesma gramática do Telegram (`/status`, `/desbloquear IP`, `/isolar MIN`, `/liberar ID`…).
 2. **Catálogo de intenções** (`guardiao/painel/dados/conversa.json`): cada intenção tem exemplos de frases e palavras-chave. A escolha é por pontuação de palavras em comum, sem acento e sem maiúsculas. É código, não IA.
 3. **Dúvida**: quando duas ou três intenções empatam, a resposta é "Você quis dizer:" com as opções clicáveis. Quando nada casa, "Não entendi" com sugestões. A conversa não inventa resposta fora do catálogo.
-4. **A resposta** é montada por código: `{intencao, titulo, linhas, tabela, acao_proposta, sugestoes}`. Chega na hora.
-5. **Explicação da IA** (opcional, `painel.conversa.explicar`): o painel deixa o pedido `explicar` com a pergunta do dono e as linhas da resposta, **sem os campos hostis**. O vigia confere o tamanho (até 4 KiB), procura sinais de injeção (`higiene.parece_injecao`; se achar, não explica), põe o texto entre marcadores e pede ao Ollama um texto de até 600 caracteres. Isso só roda quando a fila de perguntas de segurança está vazia, com prazo de 45 segundos e orçamento próprio (`painel.conversa.orcamento_hora`, 30). A explicação chega depois (de 5 a 60 segundos em servidor sem placa de vídeo) e aparece **abaixo** das linhas da resposta, com o rótulo "Explicação da IA local (pode conter erro)".
+4. **A resposta** é montada por código: `{intencao, titulo, linhas, tabela, acao_proposta, opcoes, sugestoes}` (formato na seção 12). Chega na hora.
+5. **Explicação da IA** (opcional, `painel.conversa.explicar`): o painel deixa o pedido `explicar` com a pergunta do dono e as linhas da resposta, **sem os campos hostis**. O vigia confere o tamanho (até 4 KiB), procura sinais de injeção (`higiene.parece_injecao`; se achar, não explica), põe o texto entre marcadores e pede ao Ollama um texto de até 600 caracteres. Isso só roda quando a fila de perguntas de segurança está vazia, com prazo de 45 segundos e orçamento próprio (`painel.conversa.orcamento_hora`, 30). A explicação chega depois (de 5 a 60 segundos em servidor sem placa de vídeo), pode vir em mais de uma linha (a tela respeita as quebras) e aparece **abaixo** das linhas da resposta, com o rótulo "Explicação da IA local (pode conter erro)".
 
 Sem IA (Ollama parado, modelo não disponível ou orçamento gasto) a conversa funciona igual, sem o passo 5.
 

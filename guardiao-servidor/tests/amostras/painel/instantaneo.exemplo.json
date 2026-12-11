@@ -397,8 +397,7 @@
      },
      "hostis": [
       "cmdline",
-      "comm",
-      "cwd"
+      "comm"
      ]
     },
     {
@@ -431,8 +430,7 @@
      },
      "hostis": [
       "cmdline",
-      "comm",
-      "cwd"
+      "comm"
      ]
     }
    ]

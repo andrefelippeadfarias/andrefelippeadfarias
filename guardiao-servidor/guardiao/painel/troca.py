@@ -24,6 +24,9 @@ _O_LER = os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC | os.O_NONBLOCK
 _FOLGA_FUTURO_S = 60
 _IDADE_TEMPORARIO_S = 60
 _HORA_S = 3600
+# Uma conta invadida pode encher a fila: o vigia nunca lista nem lê além destes tetos numa chamada.
+_MAX_NOMES = 2048        # nomes da pasta vistos por chamada
+_MAX_LIDOS = 64          # arquivos de pedido abertos e lidos por chamada (o resto é apagado sem ler)
 
 
 class ErroDeTroca(Exception):
@@ -55,6 +58,17 @@ def _ler_fd(fd: int, maximo: int) -> bytes:
     return b"".join(partes)
 
 
+def _nomes(dir_fd: int, teto: int = _MAX_NOMES) -> list:
+    """Até `teto` nomes da pasta, em ordem, sem carregar uma listagem gigante inteira."""
+    nomes = []
+    with os.scandir(dir_fd) as entradas:
+        for entrada in entradas:
+            nomes.append(entrada.name)
+            if len(nomes) >= teto:
+                break
+    return sorted(nomes)
+
+
 def _apagar(nome: str, dir_fd: int) -> bool:
     """Apaga arquivo ou pasta vazia pelo nome; devolve se saiu."""
     try:
@@ -74,6 +88,13 @@ def _gravar_em(dir_fd: int, nome: str, dados: bytes, modo: int, grupo: int = -1)
     temporario = ".tmp-" + nome
     try:
         fd = os.open(temporario, _O_NOVO, modo, dir_fd=dir_fd)
+    except FileExistsError:
+        # Sobra de uma gravação interrompida (a pasta é só do vigia): tira e tenta uma vez mais.
+        try:
+            os.unlink(temporario, dir_fd=dir_fd)
+            fd = os.open(temporario, _O_NOVO, modo, dir_fd=dir_fd)
+        except OSError:
+            raise ErroDeTroca("não consegui criar o arquivo temporário") from None
     except OSError:
         raise ErroDeTroca("não consegui criar o arquivo temporário") from None
     try:
@@ -189,7 +210,7 @@ class Troca:
         try:
             agora = self.relogio().timestamp()
             vivas = []
-            for nome in os.listdir(fd):
+            for nome in _nomes(fd, 4 * _MAX_NOMES):
                 if not contrato.E_NOME_PEDIDO.fullmatch(nome):
                     continue
                 try:
@@ -220,11 +241,17 @@ class Troca:
         if fd is None:
             return 0
         try:
-            try:
-                nomes = os.listdir(fd)
-            except OSError:
-                return 0
-            return sum(_apagar(nome, fd) for nome in nomes)
+            apagados = 0
+            for _rodada in range(64):  # fila gigante sai em rodadas; o que sobrar sai nos próximos ciclos
+                try:
+                    nomes = _nomes(fd)
+                except OSError:
+                    break
+                saiu = sum(_apagar(nome, fd) for nome in nomes)
+                apagados += saiu
+                if not nomes or saiu == 0:
+                    break
+            return apagados
         finally:
             os.close(fd)
 
@@ -276,9 +303,10 @@ class Troca:
         try:
             agora = self.relogio()
             try:
-                nomes = sorted(os.listdir(fd))
+                nomes = _nomes(fd)
             except OSError:
                 return [], 0
+            abertos = 0
             for nome in nomes:
                 try:
                     if nome.startswith("."):
@@ -288,6 +316,12 @@ class Troca:
                         _apagar(nome, fd)
                         descartados += 1
                         continue
+                    if abertos >= _MAX_LIDOS:  # fila cheia demais: sai sem ler, para não gastar a memória do vigia
+                        _apagar(nome, fd)
+                        descartados += 1
+                        self.excedeu = True
+                        continue
+                    abertos += 1
                     lido = self._ler_pedido(nome, fd)
                     if lido is None:
                         descartados += 1

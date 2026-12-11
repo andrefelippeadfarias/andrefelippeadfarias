@@ -355,6 +355,11 @@ class Guardiao:
         elif comando == "explicar":
             self._pedido_de_explicacao(pedido)
         else:
+            aberta = self._pendencias.aberta(self.amb.relogio())
+            if comando == "propor_base" and aberta is not None and aberta["pedido"].get("comando") == "aprovar_base":
+                self._responder(pedido, "recusado", "há uma aprovação de linha de base aguardando confirmação; "
+                                                    "cancele esse pedido antes de criar outra proposta")
+                return
             texto = self._funcao_atender()(self.amb, self.executor, comando, dict(argumentos), contrato.ORIGEM,
                                            self._foto_atual(), self.memoria)
             self._responder(pedido, "recusado" if self._recusou(comando, texto) else "atendido", texto)
@@ -470,6 +475,21 @@ class Guardiao:
             linhas.append(linha)
         return True, "", linhas[:MAX_LINHAS_BASE]
 
+    def _impressao_da_proposta(self):
+        """A impressão da proposta de linha de base que está no disco agora, ou None."""
+        from guardiao import comandos
+        try:
+            propostas = Armazem(self.amb.pasta_dados, lambda: {"versao": linha_de_base.VERSAO},
+                                nome=comandos.ARQUIVO_PROPOSTA)
+            if not propostas.arquivo.exists():
+                return None
+            proposta, origem = propostas.carregar()
+            if origem != "ok" or not linha_de_base.integra(proposta):
+                return None
+            return proposta["impressao"]
+        except Exception:  # noqa: BLE001 - proposta ilegível: sem impressão, nada é aprovado
+            return None
+
     def _pedir_confirmacao(self, pedido, comando, argumentos) -> None:
         ok, texto, linhas = self._validar_pendencia(comando, argumentos)
         if not ok:
@@ -480,7 +500,10 @@ class Guardiao:
             self._responder(pedido, "recusado", TEXTO_JA_HA)
             return
         self.amb.diario.registrar("painel", depois={"comando": comando}, motivo=f"pendência criada: {comando}")
-        pendencia = self._pendencias.criar(pedido, linhas, agora, self.amb.aleatorio)
+        if comando == "aprovar_base":
+            # A aprovação vale para ESTA proposta: se o arquivo for trocado até a confirmação, nada é aprovado.
+            pedido = {**pedido, "argumentos": {"impressao": self._impressao_da_proposta()}}
+        pendencia = self._pendencias.criar(pedido, linhas, agora, self.amb.sorteio)
         self._responder(pedido, "aguardando_confirmacao", TEXTO_AGUARDANDO)
         if pendencia is not None and self._telegram_ligado:
             self._avisar(mensagens.pendencia_do_painel(comando, linhas, pendencia["codigo"]), urgente=True)
@@ -535,10 +558,13 @@ class Guardiao:
                 self.memoria.setdefault("painel", {})["config_em"] = tempo.iso(agora)
                 self._gravar = True
             return ok, texto
+        if comando == "aprovar_base":
+            esperada = argumentos.pop("impressao", None)
+            if not isinstance(esperada, str) or esperada != self._impressao_da_proposta():
+                return False, "a proposta de linha de base mudou depois do pedido; nada foi aprovado. Peça de novo."
         texto = self._funcao_atender()(self.amb, self.executor, comando, argumentos, contrato.ORIGEM,
                                        self._foto_atual(), self.memoria)
-        recusado = not isinstance(texto, str) or texto in (comandos.TEXTO_DESCONHECIDO, comandos.TEXTO_DIARIO) \
-            or "erro interno (" in texto or "recusado" in texto
+        recusado = self._recusou(comando, texto) or "erro interno (" in texto or "recusado" in texto
         return not recusado, texto if isinstance(texto, str) else ""
 
     def _encerrar_pendencias(self) -> None:
@@ -1006,6 +1032,10 @@ class Guardiao:
         self.executor.conciliar()
         self._avisar_soltos()
         self._avisar(mensagens.inicio(guardiao.__version__, principal.modo_efetivo(self.amb)))
+        recado = getattr(self.amb, "aviso_de_partida", None)
+        if isinstance(recado, str) and recado:
+            self.amb.aviso_de_partida = None
+            self._avisar(higiene.limpar(recado, 400), urgente=True)
         if self._painel_ligado:
             self._partida_do_painel()
 
@@ -1022,8 +1052,9 @@ class Guardiao:
         except Exception:  # noqa: BLE001 - o painel nunca impede o vigia de partir
             pass
 
-    def _laco_cerebro(self, parar) -> None:
-        while not parar.is_set():
+    def _laco_cerebro(self, parar, fim=None) -> None:
+        """A thread do cérebro. `fim` é marcado quando ESTE laço termina (a recarga do config cria outro)."""
+        while not parar.is_set() and not (fim is not None and fim.is_set()):
             try:
                 atendeu = self.atender_cerebro()
             except Exception:  # noqa: BLE001 - a thread do cérebro nunca morre por um pedido
@@ -1062,7 +1093,9 @@ class Guardiao:
             except Exception:  # noqa: BLE001 - sem aviso de início o vigia ainda roda
                 pass
             sistema.notificar_systemd("READY=1")
-            threading.Thread(target=self._laco_cerebro, args=(parar,), daemon=True, name="guardiao-cerebro").start()
+            fim = threading.Event()
+            threading.Thread(target=self._laco_cerebro, args=(parar, fim), daemon=True,
+                             name="guardiao-cerebro").start()
             codigo, seguidas = 0, 0
             while not parar.is_set():
                 inicio = self.amb.relogio()
@@ -1088,6 +1121,8 @@ class Guardiao:
                 pass
             return codigo
         finally:
+            if "fim" in locals():
+                fim.set()  # a thread do cérebro deste laço para de pegar trabalho
             trava.__exit__(None, None, None)
 
 

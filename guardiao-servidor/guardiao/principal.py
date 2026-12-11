@@ -74,12 +74,16 @@ class Ambiente:
 
     def __init__(self, cfg, *, relogio: Callable, dormir: Callable, aleatorio: random.Random, sistema,
                  transporte: Callable, raiz: str = "/", pasta_dados: Optional[str] = None,
-                 arquivo_config=None):
+                 arquivo_config=None, sorteio=None):
         self.cfg = cfg
         self.arquivo_config = Path(arquivo_config) if arquivo_config is not None else None
         self.relogio = relogio
         self.dormir = dormir
         self.aleatorio = aleatorio
+        # Sorteio que ninguém prevê (código de confirmação do painel). Nos testes é o mesmo `aleatorio`.
+        self.sorteio = sorteio if sorteio is not None else aleatorio
+        # Recado que o laço manda ao dono na partida (ex.: o config novo não carregou). O laço apaga depois de mandar.
+        self.aviso_de_partida: Optional[str] = None
         self.sistema = sistema
         self.transporte = transporte
         self.raiz = raiz
@@ -115,7 +119,8 @@ class Ambiente:
 def ambiente_real(cfg, arquivo_config=None) -> Ambiente:
     """O ambiente de produção: relógio, sono, aleatório, sistema e rede de verdade."""
     return Ambiente(cfg, relogio=tempo.agora, dormir=time.sleep, aleatorio=random.Random(),
-                    sistema=Sistema(), transporte=transporte_urllib, raiz="/", arquivo_config=arquivo_config)
+                    sistema=Sistema(), transporte=transporte_urllib, raiz="/", arquivo_config=arquivo_config,
+                    sorteio=random.SystemRandom())
 
 
 def ambiente_de_teste(cfg, sistema, transporte, relogio: Callable, pasta_dados, dormir: Optional[Callable] = None,

@@ -146,10 +146,14 @@ class TestPublicar(BaseTroca):
         self.assertEqual(sorted(os.listdir(self.saida)), ["config.json", "respostas"])
 
     def test_temporario_preso_e_pasta_sumida(self):
-        (self.saida / (".tmp-" + contrato.ARQUIVO_CONFIG)).write_text("x")
+        # Um temporário que não sai (aqui, uma pasta com o nome dele) é erro; arquivo velho é só tirado
+        # (veja TestTemporarioVelho).
+        os.mkdir(self.saida / (".tmp-" + contrato.ARQUIVO_CONFIG))
+        (self.saida / (".tmp-" + contrato.ARQUIVO_CONFIG) / "dentro").write_text("x")
         with self.assertRaises(troca.ErroDeTroca):
             self.troca.publicar(contrato.ARQUIVO_CONFIG, {"v": 1})
-        os.unlink(self.saida / (".tmp-" + contrato.ARQUIVO_CONFIG))
+        os.unlink(self.saida / (".tmp-" + contrato.ARQUIVO_CONFIG) / "dentro")
+        os.rmdir(self.saida / (".tmp-" + contrato.ARQUIVO_CONFIG))
         os.mkdir(self.saida / contrato.ARQUIVO_CONFIG)  # destino é pasta: replace falha
         with self.assertRaises(troca.ErroDeTroca):
             self.troca.publicar(contrato.ARQUIVO_CONFIG, {"v": 1})
@@ -301,6 +305,49 @@ class TestLimites(BaseTroca):
         self.pedido()
         pedidos, _ = self.troca.consumir()
         self.assertEqual(len(pedidos), 1)
+
+
+class TestFilaGigante(BaseTroca):
+    """Uma conta do painel invadida enche a fila: o vigia não lê tudo nem guarda tudo na memória."""
+
+    def test_so_abre_um_tanto_por_chamada_e_apaga_o_resto(self):
+        for _ in range(90):
+            self.pedido()
+        pedidos, descartados = self.troca.consumir()
+        self.assertEqual(len(pedidos), contrato.MAX_PEDIDOS_POR_CICLO)
+        self.assertEqual(descartados, 90 - contrato.MAX_PEDIDOS_POR_CICLO)
+        self.assertTrue(self.troca.excedeu)
+        self.assertEqual(os.listdir(self.pedidos), [])
+
+    def test_listagem_tem_teto(self):
+        for _ in range(30):
+            self.pedido()
+        self.assertEqual(len(troca._nomes(os.open(self.pedidos, os.O_RDONLY | os.O_DIRECTORY), teto=10)), 10)
+
+    def test_o_descritor_da_pasta_continua_valendo_depois_de_listar(self):
+        self.pedido()
+        fd = os.open(self.pedidos, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            nomes = troca._nomes(fd)
+            self.assertEqual(len(nomes), 1)
+            os.close(os.open(nomes[0], os.O_RDONLY, dir_fd=fd))  # ainda dá para abrir por ele
+            self.assertEqual(troca._nomes(fd), nomes)             # e para listar de novo
+        finally:
+            os.close(fd)
+
+    def test_esvaziar_fila_gigante(self):
+        for _ in range(150):
+            self.pedido()
+        self.assertEqual(self.troca.esvaziar_fila(), 150)
+        self.assertEqual(os.listdir(self.pedidos), [])
+
+
+class TestTemporarioVelho(BaseTroca):
+    def test_sobra_de_gravacao_interrompida_nao_trava_a_publicacao(self):
+        (self.saida / (".tmp-" + contrato.ARQUIVO_CONFIG)).write_text("lixo")
+        self.troca.publicar(contrato.ARQUIVO_CONFIG, {"config": {}, "config_sha": "0" * 64})
+        self.assertEqual(json.loads((self.saida / contrato.ARQUIVO_CONFIG).read_text())["config_sha"], "0" * 64)
+        self.assertEqual([n for n in os.listdir(self.saida) if n.startswith(".tmp-")], [])
 
 
 class TestRespostas(BaseTroca):

@@ -891,9 +891,11 @@ def _cmd_vigiar(amb, args, saida, entrada, injetado: bool = True) -> int:
         cfg = _recarregar_config(amb)
         if cfg is amb.cfg:
             continue
+        recado = amb.aviso_de_partida
         try:
             amb = _ambiente_recarregado(amb, cfg) if injetado else princ.ambiente_real(
                 cfg, arquivo_config=amb.arquivo_config)
+            amb.aviso_de_partida = recado
         except Exception as e:  # noqa: BLE001 - segue com o ambiente que já funcionava
             _aviso(f"guardião: não consegui montar o ambiente com o config novo ({type(e).__name__}); "
                    "sigo com o anterior")
@@ -908,7 +910,7 @@ def _ambiente_recarregado(amb, cfg):
     """Ambiente igual ao `amb`, com o config novo (relógio, sistema, rede e pastas reaproveitados)."""
     return princ.Ambiente(cfg, relogio=amb.relogio, dormir=amb.dormir, aleatorio=amb.aleatorio, sistema=amb.sistema,
                           transporte=amb.transporte, raiz=amb.raiz, pasta_dados=str(amb.pasta_dados),
-                          arquivo_config=amb.arquivo_config)
+                          arquivo_config=amb.arquivo_config, sorteio=amb.sorteio)
 
 
 def _copias_anteriores(arquivo: Path) -> list:
@@ -943,6 +945,10 @@ def _restaurar(copia: Path, arquivo: Path) -> None:
         raise
 
 
+AVISO_CONFIG_VOLTOU = ("O config novo não carregou. O guardião voltou para o config anterior e segue vigiando. "
+                       "Confira o arquivo de config no servidor.")
+
+
 def _recarregar_config(amb):
     """O config relido de `amb.arquivo_config`; se não carregar, a cópia anterior; senão, o de memória."""
     arquivo = amb.arquivo_config
@@ -957,8 +963,10 @@ def _recarregar_config(amb):
         except (config.ConfigInvalida, OSError):
             break
         _aviso(f"guardião: o config novo não carregou; voltei para a cópia {higiene.limpar(copia.name, 120)}")
+        amb.aviso_de_partida = AVISO_CONFIG_VOLTOU
         return cfg
     _aviso("guardião: o config novo não carregou e não há cópia que sirva; sigo com o config anterior")
+    amb.aviso_de_partida = AVISO_CONFIG_VOLTOU
     return amb.cfg
 
 

@@ -36,6 +36,13 @@ class TestExemplo(unittest.TestCase):
                 with self.subTest(tipo=tipo, chave=item["chave"]):
                     self.assertEqual(set(item["dados"]) - campos, set())
 
+    def test_campos_hostis_do_exemplo_sao_os_do_catalogo(self):
+        for tipo, bloco in exemplo()["fatos"].items():
+            do_catalogo = set(modelos.tipo_de_fato(tipo).get("hostis") or ())
+            for item in bloco["itens"]:
+                with self.subTest(tipo=tipo, chave=item["chave"]):
+                    self.assertEqual(set(item["hostis"]), do_catalogo & set(item["dados"]))
+
     def test_detectores_e_verificacoes_do_exemplo_existem(self):
         d = exemplo()
         for evento in d["eventos"]:

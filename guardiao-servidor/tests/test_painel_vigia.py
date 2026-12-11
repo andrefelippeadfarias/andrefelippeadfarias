@@ -311,6 +311,56 @@ class TestConfirmacao(BasePainel):
         linhas = self.troca.instantaneos()[-1]["pendencias"][0]["mudancas"]
         self.assertTrue(any("em relação à base aprovada" in linha for linha in linhas), linhas)
 
+    def test_proposta_trocada_depois_do_pedido_nao_e_aprovada(self):
+        # Um painel invadido pede a aprovação e, antes de o dono confirmar, troca a proposta por outra.
+        self.gravar_proposta()
+        p = self.pedido("aprovar_base")
+        self.g.ciclo()
+        codigo = self.codigo()
+        foto = self.fotografia(self.fato("escuta"), self.fato("escuta", chave_="tcp/0.0.0.0/4444", porta=4444),
+                               vazios=("usuario",))
+        Armazem(self.amb.pasta_dados, lambda: {"versao": linha_de_base.VERSAO},
+                nome=comandos.ARQUIVO_PROPOSTA).salvar(linha_de_base.criar(foto, self.agora))
+        self.telegram(f"/confirmar {codigo}")
+        self.avancar(10)
+        self.g.ciclo()
+        self.assertEqual(self.resposta(p)["estado"], "recusado", self.resposta(p))
+        self.assertIn("mudou depois do pedido", self.resposta(p)["texto"])
+        self.assertFalse((Path(self.dados) / comandos.ARQUIVO_BASE).exists())
+
+    def test_propor_base_recusado_com_aprovacao_pendente(self):
+        self.gravar_proposta()
+        self.pedido("aprovar_base")
+        self.g.ciclo()
+        antes = (Path(self.dados) / comandos.ARQUIVO_PROPOSTA).read_bytes()
+        p = self.pedido("propor_base")
+        self.avancar(10)
+        self.g.ciclo()
+        self.assertEqual(self.resposta(p)["estado"], "recusado")
+        self.assertEqual((Path(self.dados) / comandos.ARQUIVO_PROPOSTA).read_bytes(), antes)
+
+    def test_codigo_sai_do_sorteio_seguro(self):
+        class Sorteio:
+            def randrange(self, *_a):
+                return 424242
+        self.amb.sorteio = Sorteio()
+        self.pedido("parar")
+        self.g.ciclo()
+        self.assertEqual(self.codigo(), "424242")
+
+    def test_recado_de_partida_vai_ao_dono_uma_vez(self):
+        self.amb.aviso_de_partida = "O config novo não carregou."
+        self.g.partida()
+        self.assertTrue(any("O config novo não carregou." in t for t in self.enviadas()))
+        self.assertIsNone(self.amb.aviso_de_partida)
+
+    def test_thread_do_cerebro_para_quando_o_laco_termina(self):
+        import threading
+        parar, fim = threading.Event(), threading.Event()
+        fim.set()
+        self.g._laco_cerebro(parar, fim)  # volta na hora: este laço terminou, mesmo sem `parar`
+        self.assertFalse(parar.is_set())
+
     def test_confirmar_parar_pelo_telegram(self):
         p = self.pedido("parar")
         self.g.ciclo()

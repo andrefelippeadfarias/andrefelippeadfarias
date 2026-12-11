@@ -16162,6 +16162,282 @@
     }
    },
    "nota": "Balcony acompanha pela Regra G com a trava (King Spa 7 livre mais barata a R$ 1.474)."
+  },
+  {
+   "id": "dono-2026-12-11-fevereiro-dias-semana",
+   "data": "2026-12-11",
+   "criada_em": "2026-12-11T18:40:00Z",
+   "texto": "Vamos la , pode fazer",
+   "contexto": "Aprovação do plano 'Dias de semana de fevereiro de 2027 a 100% (Moinhos e Mansão)' (pricelabs/plano-dias-de-semana-fevereiro-2027.md), pedido do dono em 11/12: 'Vamos fazer de tudo para a moinhos e a Mansão venderem 100% Para dias de semana e conseguirmos chegar ao melhor resultado possível nesse mês'. Liberações aprovadas, só em fevereiro e só nessas duas suítes: (1) vitrine de dia de semana Moinhos R$ 400 e Mansão R$ 350 (abaixo do piso de R$ 500 no Genius 1, do mínimo do anúncio e da regra dos 80% da King Spa 2); (2) estadia mínima de 1 noite em todos os dias de semana; (3) ofertas da Booking (última hora, mobile, estadia longa) nessas suítes; (4) tarifas especiais de grupo, semana e extensões abaixo do piso. Janeiro não muda (alta temporada).",
+   "quartos": [
+    "Q7",
+    "Balcony"
+   ],
+   "de": "2027-02-01",
+   "ate": "2027-02-28",
+   "noites": [
+    "2027-02-01",
+    "2027-02-02",
+    "2027-02-03",
+    "2027-02-04",
+    "2027-02-10",
+    "2027-02-11",
+    "2027-02-14",
+    "2027-02-15",
+    "2027-02-16",
+    "2027-02-17",
+    "2027-02-18",
+    "2027-02-21",
+    "2027-02-22",
+    "2027-02-23",
+    "2027-02-24",
+    "2027-02-25",
+    "2027-02-28"
+   ],
+   "tipo": "preco_por_data",
+   "libera": [
+    "data",
+    "fixo",
+    "abaixo_piso",
+    "regra_g",
+    "estadia",
+    "ofertas_booking"
+   ],
+   "precos_enviados": {
+    "2027-02-01": {
+     "Q7": 696.42,
+     "Balcony": 523.8
+    },
+    "2027-02-02": {
+     "Q7": 696.42,
+     "Balcony": 523.8
+    },
+    "2027-02-03": {
+     "Q7": 696.42,
+     "Balcony": 523.8
+    },
+    "2027-02-04": {
+     "Q7": 696.42,
+     "Balcony": 523.8
+    },
+    "2027-02-10": {
+     "Q7": 696.42,
+     "Balcony": 523.8
+    },
+    "2027-02-11": {
+     "Q7": 696.42,
+     "Balcony": 523.8
+    },
+    "2027-02-14": {
+     "Q7": 696.42,
+     "Balcony": 523.8
+    },
+    "2027-02-15": {
+     "Q7": 696.42,
+     "Balcony": 523.8
+    },
+    "2027-02-16": {
+     "Q7": 696.42,
+     "Balcony": 523.8
+    },
+    "2027-02-17": {
+     "Q7": 696.42,
+     "Balcony": 523.8
+    },
+    "2027-02-18": {
+     "Q7": 696.42,
+     "Balcony": 523.8
+    },
+    "2027-02-21": {
+     "Q7": 696.42,
+     "Balcony": 523.8
+    },
+    "2027-02-22": {
+     "Q7": 696.42,
+     "Balcony": 523.8
+    },
+    "2027-02-23": {
+     "Q7": 696.42,
+     "Balcony": 523.8
+    },
+    "2027-02-24": {
+     "Q7": 696.42,
+     "Balcony": 523.8
+    },
+    "2027-02-25": {
+     "Q7": 696.42,
+     "Balcony": 523.8
+    },
+    "2027-02-28": {
+     "Q7": 696.42,
+     "Balcony": 523.8
+    }
+   },
+   "vitrine_alvo": {
+    "Q7": 400,
+    "Balcony": 350,
+    "fator_vitrine": {
+     "Q7": 0.575,
+     "Balcony": 0.67
+    }
+   },
+   "estadia": {
+    "2027-02-01": {
+     "Q7": 1,
+     "Balcony": 1
+    },
+    "2027-02-02": {
+     "Q7": 1,
+     "Balcony": 1
+    },
+    "2027-02-03": {
+     "Q7": 1,
+     "Balcony": 1
+    },
+    "2027-02-04": {
+     "Q7": 1,
+     "Balcony": 1
+    },
+    "2027-02-10": {
+     "Q7": 1,
+     "Balcony": 1
+    },
+    "2027-02-11": {
+     "Q7": 1,
+     "Balcony": 1
+    },
+    "2027-02-14": {
+     "Q7": 1,
+     "Balcony": 1
+    },
+    "2027-02-15": {
+     "Q7": 1,
+     "Balcony": 1
+    },
+    "2027-02-16": {
+     "Q7": 1,
+     "Balcony": 1
+    },
+    "2027-02-17": {
+     "Q7": 1,
+     "Balcony": 1
+    },
+    "2027-02-18": {
+     "Q7": 1,
+     "Balcony": 1
+    },
+    "2027-02-21": {
+     "Q7": 1,
+     "Balcony": 1
+    },
+    "2027-02-22": {
+     "Q7": 1,
+     "Balcony": 1
+    },
+    "2027-02-23": {
+     "Q7": 1,
+     "Balcony": 1
+    },
+    "2027-02-24": {
+     "Q7": 1,
+     "Balcony": 1
+    },
+    "2027-02-25": {
+     "Q7": 1,
+     "Balcony": 1
+    },
+    "2027-02-28": {
+     "Q7": 1,
+     "Balcony": 1
+    }
+   },
+   "degraus": {
+    "regra": "por noite, pelas vendidas da suíte: 0-2 = entrada; 3-4 = +8%; 5 ou mais = +15%; última unidade = o preço de antes da ordem (Moinhos R$ 1.202 / Mansão R$ 786). Só sobe; cancelamento desce pela mesma tabela.",
+    "Q7": {
+     "entrada": 696.42,
+     "degrau_3": 752.13,
+     "degrau_5": 800.88,
+     "ultima": 1202
+    },
+    "Balcony": {
+     "entrada": 523.8,
+     "degrau_3": 565.7,
+     "degrau_5": 602.37,
+     "ultima": 786
+    }
+   },
+   "degrau_atual": {
+    "2027-02-01": {
+     "Q7": 0,
+     "Balcony": 0
+    },
+    "2027-02-02": {
+     "Q7": 0,
+     "Balcony": 0
+    },
+    "2027-02-03": {
+     "Q7": 0,
+     "Balcony": 0
+    },
+    "2027-02-04": {
+     "Q7": 0,
+     "Balcony": 0
+    },
+    "2027-02-10": {
+     "Q7": 0,
+     "Balcony": 0
+    },
+    "2027-02-11": {
+     "Q7": 0,
+     "Balcony": 0
+    },
+    "2027-02-14": {
+     "Q7": 0,
+     "Balcony": 0
+    },
+    "2027-02-15": {
+     "Q7": 0,
+     "Balcony": 0
+    },
+    "2027-02-16": {
+     "Q7": 0,
+     "Balcony": 0
+    },
+    "2027-02-17": {
+     "Q7": 0,
+     "Balcony": 0
+    },
+    "2027-02-18": {
+     "Q7": 0,
+     "Balcony": 0
+    },
+    "2027-02-21": {
+     "Q7": 0,
+     "Balcony": 0
+    },
+    "2027-02-22": {
+     "Q7": 0,
+     "Balcony": 0
+    },
+    "2027-02-23": {
+     "Q7": 0,
+     "Balcony": 0
+    },
+    "2027-02-24": {
+     "Q7": 0,
+     "Balcony": 0
+    },
+    "2027-02-25": {
+     "Q7": 0,
+     "Balcony": 0
+    },
+    "2027-02-28": {
+     "Q7": 0,
+     "Balcony": 0
+    }
+   },
+   "como_aplicar": "Rotina leve e completa: noite desta lista com venda nova ou cancelamento na Moinhos ou na Mansão -> conte as vendidas no Beds24, escolha o degrau da tabela e grave piso = teto em percent_base com excecao 'dono' e este ordem_id; atualize degrau_atual. O motor de pace não mexe nestas noites (preco_por_data). Coerência do Recanto: as Panorâmicas e a Afrodite não descem por causa da Moinhos. Regra G da Mansão suspensa nestas noites.",
+   "nota": "Entrada: Moinhos -27% da base 954 = R$ 696 enviados (vitrine ~R$ 400; Genius 1 ~R$ 333); Mansão -10% da base 582 = R$ 524 enviados (vitrine ~R$ 351). Tarifas fora do PriceLabs (dono e recepção, materiais em pricelabs/materiais-fevereiro-2027.md): grupo Moinhos R$ 320 / Mansão R$ 280 por suíte e noite; 'Semana na serra' dom->sex R$ 1.750 / R$ 1.500; 'Estique o Carnaval' (10-11/02) e 'Domingo estendido' (14, 21, 28/02) R$ 250 / R$ 220 por noite."
   }
  ]
 }

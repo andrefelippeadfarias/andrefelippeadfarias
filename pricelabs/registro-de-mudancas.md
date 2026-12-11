@@ -8306,6 +8306,53 @@ O preço de 14/12 e 16/12 é o da escada do motor para a ocupação de cada noit
 
 **Booking (14→16/12):** Recanto 7562933 R$ 1.249 (razão 0,58 contra a Panorâmica I a R$ 2.172); Villa 14824789 R$ 1.065 (0,66 contra a Balcony a R$ 1.618). Ids e endereços conferem.
 
+## 11/12/2026 16:30 BRT — pedido do dono: fevereiro de 2027, Moinhos e Mansão na entrada nos dias de semana
+
+**Ordem:** "Vamos la , pode fazer", que aprova o plano `pricelabs/plano-dias-de-semana-fevereiro-2027.md` (ordem `dono-2026-12-11-fevereiro-dias-semana`).
+- Vale só para fevereiro e só para a Moinhos (Q7) e a Mansão (Balcony).
+- Cobre 17 noites de dia de semana: 01-04, 10-11, 14-18, 21-25 e 28/02.
+- Libera preço por data, abaixo do piso, Regra G da Mansão, estadia e ofertas da Booking. As ofertas ficam com o dono, na extranet.
+- O limite de segurança da Balcony nessas noites é R$ 520 (`quartos.json`, `limites_seguranca.excecoes_dono`).
+
+**Antes de gravar:**
+- Logs desde a rotina das 13:53: só gravações da skill.
+- Moinhos e Mansão recalculadas às 16:24 BRT. Sobra 1 recálculo para cada uma até amanhã.
+- Validador: 34 itens, 0 erro e 21 avisos (Regra G suspensa pela ordem e preço abaixo do piso pela ordem).
+
+**Gravado e conferido às 16:26 BRT:** 34 itens; na releitura, 17 datas por quarto e 0 diferença.
+
+| Mudança | Onde | Antes | Depois | Como desfazer |
+|---|---|---|---|---|
+| Entrada de fevereiro, piso = teto, estadia 1 | Moinhos, 17 noites | R$ 1.202 (+26%); 10/02 R$ 1.278 (+34%); estadia pelo dia de chegada | R$ 696 enviados (−27%), cerca de R$ 400 na vitrine | voltar a +26% (10/02 +34%), mín = máx, e a estadia do dia de chegada |
+| Entrada de fevereiro, Regra G suspensa, estadia 1 | Mansão, 17 noites | R$ 786 (35-41%); 03-04/02 R$ 861 (48-54%); 10/02 R$ 839 (43-50%); 11/02 R$ 821 | R$ 524 enviados (−10%), cerca de R$ 350 na vitrine | voltar aos % de antes (Regra G) e à estadia do dia de chegada |
+
+**Escada da ordem**, por noite e pelas unidades vendidas da suíte. Só sobe; um cancelamento desce pela mesma tabela.
+
+| Vendidas na noite | Moinhos | Mansão |
+|---|---|---|
+| 0 a 2 | R$ 696 (entrada) | R$ 524 (entrada) |
+| 3 a 4 | R$ 752 (+8%) | R$ 566 (+8%) |
+| 5 ou mais | R$ 801 (+15%) | R$ 602 (+15%) |
+| Última unidade | R$ 1.202 (preço de antes) | R$ 786 (preço de antes) |
+
+A rotina aplica o degrau em cada venda ou cancelamento dessas noites. O motor de pace não mexe nelas.
+
+**Ficou como estava:**
+- Fins de semana: Moinhos a +64%; Mansão flutuando na Regra G.
+- Carnaval (05-09/02): Moinhos a +101%, Mansão a +219%, estadia 3.
+- King Spa 7, Panorâmicas e Afrodite.
+
+**Conferido nos scripts:**
+- A auditoria do Beds24 e o calendário de 12 meses leem a estadia 1 da ordem só na Moinhos e na Mansão.
+- O validador aceita a Mansão abaixo da Regra G nessas noites pela ordem, sem travar mudanças na King Spa 7.
+- Os preços chegam aos canais no próximo envio diário.
+
+**Materiais para a recepção e o dono:** `pricelabs/materiais-fevereiro-2027.md`, com:
+- a proposta e o e-mail para empresas;
+- as mensagens de WhatsApp "Estique o Carnaval", "Domingo estendido", "Semana na serra" e "Fevereiro em home office";
+- o texto do Instagram;
+- o passo a passo da extranet.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

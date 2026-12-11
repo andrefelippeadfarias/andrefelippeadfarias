@@ -2579,6 +2579,20 @@
    "resultado": "ok",
    "id_ms": 1797008153154,
    "registrado_em": "2026-12-11T16:56:26Z"
+  },
+  {
+   "quarto": "Q7",
+   "em": "2026-12-11T19:24:21Z",
+   "resultado": "ok",
+   "id_ms": 1797017061800,
+   "registrado_em": "2026-12-11T19:24:34Z"
+  },
+  {
+   "quarto": "Balcony",
+   "em": "2026-12-11T19:24:28Z",
+   "resultado": "ok",
+   "id_ms": 1797017068574,
+   "registrado_em": "2026-12-11T19:24:34Z"
   }
  ]
 }

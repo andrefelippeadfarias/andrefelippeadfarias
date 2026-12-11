@@ -245,6 +245,41 @@
     "ate": "2026-11-08",
     "limite": 800,
     "ordem": "Dono, 26/10: \"Vamos completar as reservas. Valor mínimo de diária de 300 reais\"; R$ 300 = o que o hóspede Genius 3 paga (\"Ninguém paga menos de 300\"); Afrodite \"Seguir a ordem\" (5% acima da Panorâmica I). Dias de semana em aberto até 08/11."
+   },
+   {
+    "quarto": "Balcony",
+    "de": "2027-02-01",
+    "ate": "2027-02-04",
+    "limite": 520,
+    "ordem": "Dono, 11/12 (\"Vamos la , pode fazer\", ordem dono-2026-12-11-fevereiro-dias-semana): Mansão nos dias de semana de fevereiro a ~R$ 350 na vitrine (R$ 524 enviados)."
+   },
+   {
+    "quarto": "Balcony",
+    "de": "2027-02-10",
+    "ate": "2027-02-11",
+    "limite": 520,
+    "ordem": "Dono, 11/12 (\"Vamos la , pode fazer\", ordem dono-2026-12-11-fevereiro-dias-semana): Mansão nos dias de semana de fevereiro a ~R$ 350 na vitrine (R$ 524 enviados)."
+   },
+   {
+    "quarto": "Balcony",
+    "de": "2027-02-14",
+    "ate": "2027-02-18",
+    "limite": 520,
+    "ordem": "Dono, 11/12 (\"Vamos la , pode fazer\", ordem dono-2026-12-11-fevereiro-dias-semana): Mansão nos dias de semana de fevereiro a ~R$ 350 na vitrine (R$ 524 enviados)."
+   },
+   {
+    "quarto": "Balcony",
+    "de": "2027-02-21",
+    "ate": "2027-02-25",
+    "limite": 520,
+    "ordem": "Dono, 11/12 (\"Vamos la , pode fazer\", ordem dono-2026-12-11-fevereiro-dias-semana): Mansão nos dias de semana de fevereiro a ~R$ 350 na vitrine (R$ 524 enviados)."
+   },
+   {
+    "quarto": "Balcony",
+    "de": "2027-02-28",
+    "ate": "2027-02-28",
+    "limite": 520,
+    "ordem": "Dono, 11/12 (\"Vamos la , pode fazer\", ordem dono-2026-12-11-fevereiro-dias-semana): Mansão nos dias de semana de fevereiro a ~R$ 350 na vitrine (R$ 524 enviados)."
    }
   ],
   "excecoes_dono_nota": "Exceção ao limite de segurança por quarto e período, só por ordem expressa do dono (cite a ordem). O validador usa o 'limite' no lugar de 70% do mínimo de referência dentro do período; fora dele volta o limite normal."

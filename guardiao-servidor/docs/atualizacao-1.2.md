@@ -83,7 +83,7 @@ O seu papel é o mesmo da 1.0: **executar exatamente o que está aqui, guardar a
 
 ## 4. As fases
 
-Tempo total de trabalho: cerca de 1 hora e meia, mais 24 horas de espera na Fase 5. Ordem obrigatória.
+Tempo total de trabalho: cerca de 2 horas, mais 24 horas de espera na Fase 5. Ordem obrigatória.
 
 ### Fase 0: fechar o teste da 1.0 e preparar (15 min; não muda o servidor)
 
@@ -112,7 +112,7 @@ cd /root
 sha256sum NOME-DO-PACOTE
 ```
 
-**Esperado:** a soma igual à linha SHA-256 da seção 8. **Se for diferente: PARE.**
+**Esperado:** a soma igual à coluna SHA-256 da seção 8. **Se for diferente: PARE.**
 
 4. Extraia e entre na pasta:
 
@@ -205,7 +205,7 @@ Com `--sem-painel`: `Painel: não instalado (--sem-painel)`, `Config: igual` e `
 | `A rodada anterior não terminou. Rodando o instalador de novo.` | Normal só se você rodou de novo depois de uma queda (veja "Se a conexão cair no meio"). Siga e relate a queda. Se você não sabia de rodada anterior, relate também |
 | `AVISO: já existe uma cópia em /root/guardiao-teste/copia-antes-da-atualizacao (versão 1.0.0). Mantida como está: vale a primeira.` | É o certo numa segunda rodada. Siga, e diga no relatório por que rodou de novo. Se a versão entre parênteses não é `1.0.0`, relate |
 | `Saídas da rodada anterior movidas para ...` | Normal numa segunda rodada. As saídas da primeira ficam guardadas. Anote |
-| `Firewall: DIFERENTE antes e depois (veja .../firewall.diff)` | Abra o arquivo. Se a diferença é só em tabelas de outro programa que bane IP sozinho (fail2ban, CrowdSec), anote e siga. Qualquer outra: **pare o Guardião e o painel (seção 5)**, não desfaça nada, relate |
+| `Firewall: DIFERENTE antes e depois (veja .../firewall.diff)` | Abra o arquivo. Se a diferença é só em tabelas de outro programa que bane IP sozinho (fail2ban, CrowdSec) ou só em cadeias do Docker (veja "Perguntas comuns"), anote e siga. Qualquer outra: **pare o Guardião e o painel (seção 5)**, não desfaça nada, relate |
 | `Modo: MUDOU de observar para ...` | **Seção 5** já. Relate |
 | `Serviço guardiao:` diferente de `active` | Não conserte. Rode a Fase 2 (ela guarda o motivo) e relate |
 | `Painel: ATENÇÃO, o serviço está ...` | Não conserte. Guarde `sudo journalctl -u guardiao-painel -n 50 --no-pager`, desligue só o painel (seção 5) e relate. Pule a Fase 3 |
@@ -230,7 +230,7 @@ sudo bash teste-vps/3-conferir.sh
 sudo bash teste-vps/8b-conferir-atualizacao.sh
 ```
 
-O `3-conferir.sh` é o mesmo da 1.0 e grava numa pasta nova `saidas/conferir-AAAAMMDD-HHMMSS/`. O `8b-conferir-atualizacao.sh` grava em `saidas/atualizacao-conferir-AAAAMMDD-HHMMSS/` um arquivo por item (`U-01.txt` a `U-10.txt`) e imprime `RESUMO DA CONFERÊNCIA DA ATUALIZAÇÃO`. Os dois podem rodar quantas vezes quiser.
+O `3-conferir.sh` é o mesmo da 1.0 e grava numa pasta nova `saidas/conferir-AAAAMMDD-HHMMSS/`. O `8b-conferir-atualizacao.sh` grava em `saidas/atualizacao-conferir-AAAAMMDD-HHMMSS/` um arquivo por item (`U-01.txt` a `U-12.txt`) e imprime `RESUMO DA CONFERÊNCIA DA ATUALIZAÇÃO`. Os dois podem rodar quantas vezes quiser.
 
 **Esperado no `3-conferir.sh`:** no `guardiao status` (`C-04.txt`) a primeira linha `Modo: observar`; no diagnóstico (`C-05.txt`) `Config: válido` e `Laço do vigia: rodando`; no checklist em texto (`C-12a.txt`) a primeira linha começa com `Checklist: 106 itens.` (na 1.0 eram 100). Código de saída 1 no checklist é normal.
 
@@ -248,8 +248,12 @@ O `3-conferir.sh` é o mesmo da 1.0 e grava numa pasta nova `saidas/conferir-AAA
 | U-08 | `nenhum erro nos tipos novos` |
 | U-09 | `registro gravado` |
 | U-10 | `existe` |
+| U-11 | `N linha(s) de diferença`: as diferenças da linha de base (veja a Fase 2b). Depois da aprovação, o esperado em `U-11.txt` é `Nada mudou desde a linha de base aprovada.` |
+| U-12 | antes da aprovação: `N linha(s) com alertas esperados (veja U-12.txt)`, com DIN-05, DAR-01, DCO-01 e DPE-02 (os alertas causados pela própria atualização). Pode vir `nenhum` se o primeiro ciclo ainda não rodou |
 
 Se U-08 mostrar `VEJA U-08.txt`: uma coleta nova deu erro neste servidor. É resultado importante, não motivo para parar: anote o arquivo.
+
+Se U-02 mostrar `não instalado` para `guardiao.service` ou `guardiao-noturno.timer`: PARE e relate, com o arquivo `U-02.txt`. Para `guardiao-painel.service`, `não instalado` só é normal com `--sem-painel`; com painel, anote e relate. Se U-06 mostrar `não consegui ler as verificações IA (veja U-06.txt)`: abra `U-06.txt`, copie o que ele traz no relatório e siga (o `C-12a.txt` do `3-conferir.sh` também traz as verificações IA). Qualquer item com `(código` diferente de `0)`: abra o `U-XX.txt` dele, anote e relate.
 
 **As seis verificações IA (U-06), o resultado provável NESTE servidor:**
 
@@ -266,15 +270,81 @@ Se U-08 mostrar `VEJA U-08.txt`: uma coleta nova deu erro neste servidor. É res
 
 **Eventos DIA prováveis nos primeiros ciclos** (U-07, e `sudo guardiao eventos -n 50`):
 
-- **DIA-01** (serviço de IA aberto para a internet), **DIA-02** (programa fora da lista usando o Ollama), **DIA-05** (arquivo de agente suspeito), **DIA-06** (chave de API exposta): retratos do que já existe;
+- **DIA-01** ("Serviço de IA ou de automação escutando fora do próprio servidor"; veja a Fase 2b), **DIA-02** (programa fora da lista usando o Ollama), **DIA-05** (arquivo de agente suspeito), **DIA-06** (chave de API exposta): retratos do que já existe;
 - **DIA-07** (IP sondando serviços de IA ou `.env`), **DIA-08** (robôs de IA pesando nos sites), **DIA-09** (tentativas de senha espalhadas): vêm do tráfego normal da internet contra os sites;
-- **DIA-03** (modelo novo no Ollama) **não** deve sair: ele compara com a linha de base, e a linha de base atual é da 1.0. **Não crie nem aprove linha de base nova** nesta atualização sem o dono.
+- **DIA-03** (modelo novo no Ollama) **não** deve sair: ele compara com a linha de base, e o modelo do Ollama não muda com a atualização.
 
 Em modo observar **nenhum deles age**: no máximo aparece `faria` no diário (`sudo guardiao acoes -n 20`). Anote cada evento com data e gravidade.
 
-Se a linha de base da 1.0 estava aprovada, a conta nova `guardiao-painel` e a escuta `127.0.0.1:8787` podem aparecer como novidade: é a própria atualização. Anote, não aprove nada.
+Os alertas DIN-05, DAR-01, DCO-01 e DPE-02 (U-12) são causados pela própria atualização. A Fase 2b trata deles.
 
 **Limitação conhecida, para anotar no relatório:** programa **dentro de contêiner** que usa o Ollama não aparece em "quem usa a IA local" (nem no DIA-02, nem na IA-02, nem no painel). O Guardião só vê as conexões do próprio sistema.
+
+### Fase 2b: nova linha de base (15 min, mais 20 de espera; com o dono; muda só a linha de base)
+
+Logo depois da Fase 2. Sem a linha de base nova, o alerta crítico "Código, config ou unidade do guardião alterados" volta a cada 15 minutos.
+
+1. **Leia as diferenças.**
+
+```
+cat /root/guardiao-teste/saidas/atualizacao/base-novidades.txt
+```
+
+   E o `U-11.txt` da pasta `saidas/atualizacao-conferir-...` da Fase 2. O primeiro traz as diferenças que surgiram com a atualização; o segundo, todas as diferenças desde a linha de base da 1.0. As linhas vêm assim: `novo: TIPO NOME`, `sumiu: TIPO NOME` ou `mudou: TIPO NOME (campos)`.
+
+2. **Compare com a lista do que é ESPERADO** (tudo vem da própria atualização; os nomes estão no instalador):
+   - o programa em `/opt/guardiao`;
+   - `/etc/guardiao/config.json` (se o painel foi instalado);
+   - `/etc/passwd` e `/etc/group` (a conta nova);
+   - a conta `guardiao-painel`;
+   - as unidades `guardiao-painel.service` e `guardiao-painel-pastas.service`, a montagem de `/run/guardiao-painel` (`run-guardiao\x2dpainel.mount`), o ajuste `guardiao.service.d/painel.conf` e a própria `guardiao.service`;
+   - a escuta `127.0.0.1:8787` do painel.
+
+   **Qualquer diferença FORA dessa lista** (outra conta, outra porta, outro arquivo, outra unidade, contêiner) é mostrada ao dono antes de aprovar. Copie a linha no relatório. Diferenças que já existiam antes da atualização aparecem só no U-11, não no `base-novidades.txt`: mostre-as ao dono também.
+
+3. **Pergunte ao dono** (U5): "Estas são as diferenças. As esperadas vêm da atualização. Estas outras (se houver) não. Posso aprovar a linha de base nova?" **Sem o sim dele, não aprove.**
+
+4. **Crie, mostre e aprove** (os mesmos comandos da Fase 4 do `docs/teste-vps.md`):
+
+```
+sudo guardiao linha-de-base criar   | sudo tee /root/guardiao-teste/saidas/U5-base-criar.txt
+sudo guardiao linha-de-base mostrar | sudo tee /root/guardiao-teste/saidas/U5-base-mostrar.txt
+```
+
+   O `criar` imprime `Proposta de linha de base gravada. Fatos por tipo:`, uma linha por tipo e `Revise com 'guardiao linha-de-base mostrar' e aprove com 'guardiao linha-de-base aprovar'.` O `mostrar` começa com `Linha de base proposta (ainda não aprovada), criada em ...` e lista portas, contas, quem tem poder de root, chaves SSH, agendamentos e contêineres. Mostre ao dono. Com o sim dele:
+
+```
+sudo guardiao linha-de-base aprovar | sudo tee /root/guardiao-teste/saidas/U5-base-aprovar.txt
+```
+
+   **Esperado:** `pedido registrado; o guardião atende em até 10 segundos. ...`. Anote a hora.
+
+5. **Confira.** Espere 20 segundos e rode `sudo guardiao status`. **Esperado:** a linha `Linha de base: aprovada em <data>`, com a data de agora. Depois rode de novo `sudo bash teste-vps/8b-conferir-atualizacao.sh`: em `U-11.txt` o esperado é `Nada mudou desde a linha de base aprovada.`
+
+6. **Espere 20 minutos** e rode `sudo guardiao eventos -n 50`. O alerta `[critica] DIN-05 Código, config ou unidade do guardião alterados` **não pode voltar** depois da hora da aprovação. Pergunte ao dono se ele parou de chegar no Telegram. Se voltou: anote a hora e relate. Não aprove de novo sem orientação.
+
+**Se U5 = não, ou o dono não está:** pule os passos 3 a 6. Os alertas continuam chegando a cada 15 minutos. O dono precisa saber disso **antes** de atualizar (Fase 0, passo 1). Combine com ele uma hora para fazer esta fase.
+
+**O alerta do Ollama.** O alerta "Serviço de IA ou de automação escutando fora do próprio servidor" (DIA-01) pode chegar para o Ollama. Compare com o `U0-ollama-escuta.txt` da Fase 0. É um achado **real**, não defeito: em endereço público a gravidade é crítica para o Ollama; só em rede interna (por exemplo a dos contêineres) é média. Ele volta no máximo a cada 6 horas. Ele não depende da linha de base: aprovar não o faz parar. **Você NÃO muda o Ollama nem o firewall.** Ofereça ao dono:
+
+- **(a)** deixar como está e receber o lembrete;
+- **(b)** aceitar de propósito, pondo `"ollama"` (ou o nome do serviço do alerta) em `ia.servicos_publicos_aceitos`. Só com o sim do dono:
+
+```
+sudo cp -a /etc/guardiao/config.json /etc/guardiao/config.json.antes-do-ollama
+sudo python3 - <<'PY'
+import json
+caminho = "/etc/guardiao/config.json"
+config = json.load(open(caminho, encoding="utf-8"))
+for nome in ["ollama"]:
+    if nome not in config["ia"]["servicos_publicos_aceitos"]:
+        config["ia"]["servicos_publicos_aceitos"].append(nome)
+json.dump(config, open(caminho, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+PY
+sudo guardiao diagnostico
+```
+
+   **Esperado:** `Config: válido`. Então o config novo passa a valer com `sudo systemctl restart guardiao` (como em "Mudei o config, e agora?" do `docs/operacao.md`). Se não for válido: devolva a cópia com `sudo cp -a /etc/guardiao/config.json.antes-do-ollama /etc/guardiao/config.json`, anote e relate. Mudar o config muda o resumo de `/etc/guardiao/config.json`: faça isto **antes** do passo 4 desta fase, ou o alerta crítico do config alterado volta até uma nova aprovação.
 
 ### Fase 3: painel (20 min; com o dono presente; só se U1 = sim e U2 = sim)
 
@@ -304,6 +374,8 @@ Anote o que o dono viu. Ele **não** muda configuração pelo painel nesta fase.
 4. **O painel só existe em `127.0.0.1`.** **Nunca** abra a porta 8787 no firewall, **nunca** publique o painel por proxy (nginx) nesta fase, e não crie a conta de túnel.
 
 ### Fase 4: iscas de chave de IA (20 min; opcional; MUDA o servidor; só se U3 = sim)
+
+Só depois da linha de base nova aprovada (Fase 2b). Esta fase reinicia o Guardião.
 
 1. **O auditd está instalado?**
 
@@ -370,7 +442,9 @@ Se aparecer `O auditd não está instalado, então as iscas não ficam vigiadas.
 sudo cat /root/.config/openai/api_key.bak > /dev/null
 ```
 
-Em até um minuto rode `sudo guardiao eventos -n 20`. **Esperado:** um evento **DAU-01** com o caminho da isca. Em `sudo guardiao acoes -n 20`, se houver ação para ele, ela vem só como `faria` (modo observar). Pergunte ao dono se o alerta chegou no Telegram. Anote e **não repita**. Não abra as outras iscas.
+Antes da leitura, rode `sudo guardiao status`: a primeira linha tem de ser `Modo: observar`. Se não for, não leia a isca: PARE e relate.
+
+Em até um minuto rode `sudo guardiao eventos -n 20`. **Esperado:** uma linha `... [critica] DAU-01 Um arquivo-isca foi lido ...` com o caminho da isca. Em `sudo guardiao acoes -n 20`, o congelamento vem só como `faria` (linha `... faria congelar_processo ...`). A coleta de evidências pode aparecer como `intencao coletar_evidencias ...` seguida de `falhou coletar_evidencias ... - o processo não existe mais`: isso é normal, porque o processo que leu (o `cat`) já terminou. Pergunte ao dono se o alerta chegou no Telegram. Anote e **não repita**. Não abra as outras iscas.
 
 7. `sudo guardiao checklist`: a verificação **IA-06** deve passar.
 
@@ -402,7 +476,11 @@ sudo systemctl stop guardiao.service guardiao-noturno.timer
 
 Com isso o servidor fica como estava antes de ter Guardião: nada fica bloqueado (em modo observar nada foi bloqueado). Anote a hora, o que estava fazendo e a mensagem de erro.
 
-**A cópia de antes da atualização** fica em `/root/guardiao-teste/copia-antes-da-atualizacao`: `config.json` (o config da 1.0), `dados.tar.gz` (a pasta `/var/lib/guardiao`; se ela passava de 1 GiB, sem `evidencias/` e `quarentena/`), `programa.tar.gz` (a pasta `/opt/guardiao` da 1.0), `unidades.tar.gz` (as unidades `guardiao*` do systemd) e `versao.txt` (versão, modo e data). **NÃO restaure nada por conta própria.** Mande as saídas e espere orientação.
+**A cópia de antes da atualização** fica em `/root/guardiao-teste/copia-antes-da-atualizacao`: `config.json` (o config da 1.0), `dados.tar.gz` (a pasta `/var/lib/guardiao`, sempre sem `evidencias/` e sem `quarentena/`: o instalador não toca nelas), `programa.tar.gz` (a pasta `/opt/guardiao` da 1.0), `unidades.tar.gz` (as unidades `guardiao*` do systemd) e `versao.txt` (versão, modo e data). O instalador não apaga nem troca os dados; só confirma as permissões das pastas.
+
+**NÃO restaure nada por conta própria.** Voltar para a 1.0 **não** funciona só reinstalando o pacote antigo: o config com a seção do painel não é aceito pela 1.0, e o Guardião não sobe. Por isso o caminho de emergência é **parar o Guardião** (comandos acima) e relatar. Mande as saídas e espere orientação.
+
+**Até quando guardar a cópia.** Guarde até o desenvolvedor aprovar o resultado. Depois, só com o dono pedindo, apague com `sudo rm -rf /root/guardiao-teste/copia-antes-da-atualizacao`.
 
 **Desligar só o painel** (o Guardião continua vigiando):
 
@@ -415,6 +493,7 @@ Com isso o servidor fica como estava antes de ter Guardião: nada fica bloqueado
 | O painel escuta fora de `127.0.0.1` | `sudo systemctl disable --now guardiao-painel.service`; relate |
 | O Guardião pesa no servidor | Os dois comandos acima; relate |
 | Perdi o SSH | O dono abre o terminal do navegador do provedor e roda os dois comandos acima |
+| Alerta "Muitos alertas graves de tipos diferentes em pouco tempo" com a sugestão de isolar, logo depois da atualização | **Não isole.** São os alertas da própria atualização. Siga a Fase 2b e anote |
 | Nada resolve | O dono decide; quem desenvolveu o Guardião orienta |
 
 ## 6. O relatório que eu preciso receber
@@ -431,11 +510,13 @@ U1 instalar o painel:
 U2 abrir o painel agora:
 U3 iscas de IA (e auditd: já estava / instalado com autorização / não):
 U4 programa de backup ou varredura (qual e caminho):
+U5 aprovar a nova linha de base logo depois:
 
 FASE 0
 Pacote final da 1.0 (já entregue / gerado agora: nome e SHA-256):
 SHA-256 do pacote novo conferiu? (sim/não):
 Bateria de testes (Ran N tests, OK? skipped?):
+Escuta da porta 11434 antes de atualizar (U0-ollama-escuta.txt):
 
 FASE 1
 Bloco Resultado do 8-atualizar.sh (copie inteiro):
@@ -453,7 +534,15 @@ Checklist: total de itens (esperado 106):
 | IA-06 | | | |
 Motivo de cada "erro" numa IA:
 Eventos DIA (um por linha: data e hora, código, gravidade, resumo):
-Resumo do 8b (U-01 a U-10):
+Resumo do 8b (U-01 a U-12):
+
+FASE 2b linha de base
+Diferenças esperadas que apareceram (uma por linha):
+Diferenças FORA da lista (uma por linha, e o que o dono disse de cada uma):
+Aprovada? (sim / não e por quê) Hora da aprovação (com fuso):
+Linha "Linha de base:" do status depois da aprovação:
+O alerta crítico DIN-05 parou? (sem DIN-05 nos 20 minutos depois da aprovação: sim/não; hora do último):
+Alerta do Ollama (DIA-01): veio? gravidade? escolha do dono (a: deixar / b: aceitar em ia.servicos_publicos_aceitos):
 
 FASE 3 painel (feita / pulada e por quê; o que o dono viu; modo no topo; quadro "IA no servidor"; números batem com o status?):
 
@@ -479,6 +568,10 @@ DÚVIDAS que o roteiro não respondeu
 |---|---|
 | `saidas/retrato/`, `saidas/instalacao/`, `saidas/conferir-*/`, `saidas/F4-*.txt` e as outras da 1.0 | O que já havia do teste da 1.0 (a atualização não apaga) |
 | `saidas/U0-testes.txt` | O fim da bateria de testes do pacote novo |
+| `saidas/U0-ollama-escuta.txt` | A escuta da porta 11434 antes de atualizar |
+| `saidas/atualizacao/base-novidades.txt`, `antes-base.txt`, `depois-base.txt` | As diferenças da linha de base antes e depois da atualização, e as que surgiram com ela |
+| `saidas/U5-base-*.txt` | Criação, revisão e aprovação da linha de base nova (se U5 = sim), com a hora da aprovação |
+| `saidas/atualizacao-anterior-*/` | As saídas de uma rodada anterior do `8-atualizar.sh`, se houve |
 | `saidas/atualizacao/RESULTADO.txt` | O bloco Resultado do `8-atualizar.sh` |
 | `saidas/atualizacao/instalador.txt` e `instalador-codigo.txt` | A saída inteira do instalador e o código dele |
 | `saidas/atualizacao/antes-*.txt`, `depois-*.txt`, `firewall.diff` | Firewall, escutas, contêineres, unidades, versão e modo, antes e depois |
@@ -490,14 +583,32 @@ DÚVIDAS que o roteiro não respondeu
 | `saidas/F4-iscas-*.txt` | Simulação, criação e regras das iscas (se a Fase 4 foi feita) |
 | `LEIA-ME.txt` | Data, nome do servidor, versão do pacote e a listagem de `saidas/` |
 
+No relatório espero também: a resposta U5, as diferenças da linha de base (as esperadas e as fora da lista), a hora da aprovação e a confirmação de que o alerta crítico do programa alterado parou.
+
 A cópia de antes (`/root/guardiao-teste/copia-antes-da-atualizacao`) **não** vai no pacote: ela tem o config inteiro e fica no servidor.
 
 O que **não** pode estar no arquivo: nada de `/etc/guardiao/segredos/`, nenhum token, senha ou chave privada, e nada do conteúdo das iscas.
 
-## 8. Soma SHA-256 do pacote
+## Perguntas comuns
 
-Arquivo: @@ARQUIVO@@
+**Como o pacote chega ao servidor?** O dono entrega o arquivo a você. Você copia para o servidor pelo mesmo meio que usou na 1.0, numa pasta NOVA (`/root/guardiao-pacote-1.2`), sem apagar a antiga.
 
-SHA-256: @@SHA256@@
+**O que faço com a pasta do pacote antigo (`/root/guardiao-pacote`)?** Mantenha até o fim. Não apague.
 
-A cópia deste roteiro que está dentro do pacote (`docs/atualizacao-1.2.md`) não tem como trazer a soma do arquivo que a contém. Se você só tem a cópia de dentro, peça a outra ao dono antes de começar.
+**Quais scripts uso depois de atualizar?** Sempre os do pacote NOVO (`/root/guardiao-pacote-1.2/guardiao-servidor/teste-vps/`). O do pacote antigo só serve no passo 2 da Fase 0.
+
+**O dono não está para a Fase 3. E agora?** A Fase 3 pode ficar para depois. Anote no relatório e siga.
+
+**Quando faço a Fase 4?** Só depois da linha de base nova aprovada (Fase 2b). Ela reinicia o Guardião.
+
+**O firewall saiu diferente porque um contêiner foi recriado no meio.** Abra o `firewall.diff`. Se as linhas diferentes são só de cadeias do Docker (nomes como `DOCKER`, `DOCKER-USER`, `DOCKER-ISOLATION`), anote e siga. Qualquer outra linha: PARE e relate.
+
+**Quando a tarefa acaba?** Acabou quando o pacote da Fase 5 e o relatório forem entregues ao dono.
+
+## 8. Pacote, soma SHA-256 e total de testes
+
+| Arquivo | SHA-256 | Total de testes |
+|---|---|---|
+| @@ARQUIVO@@ | @@SHA256@@ | @@TESTES@@ |
+
+A cópia deste roteiro que está dentro do pacote (`docs/atualizacao-1.2.md`) não tem como trazer a soma do arquivo que a contém. Se a tabela acima ainda mostra marcadores com @@, esta não é a cópia de entrega: PARE e peça ao dono o arquivo ROTEIRO-ATUALIZACAO-1.2.md que veio junto com o pacote.

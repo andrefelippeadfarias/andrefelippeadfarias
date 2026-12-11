@@ -521,5 +521,42 @@ class TestSenhaDeUrlSemFuga(unittest.TestCase):
         self.assertLess(time.monotonic() - inicio, 2)
 
 
+
+class TestSenhaDeLoginEHtpasswd(unittest.TestCase):
+    """P-04: docker/podman login -p e htpasswd -b deixavam a senha passar."""
+
+    def test_login_mascara(self):
+        casos = {
+            "docker login -u u -p SEGREDO": "docker login -u u -p ***",
+            'docker login -u u -p "SEG REDO" reg': "docker login -u u -p *** reg",
+            "docker login -u u -p 'SEGREDO' reg": "docker login -u u -p *** reg",
+            "podman login --password=SEGREDO reg": "podman login --password=*** reg",
+            "sudo docker login reg --password SEGREDO": "sudo docker login reg --password ***",
+            "podman  login -u u --password SEGREDO": "podman  login -u u --password ***",
+        }
+        for linha, esperado in casos.items():
+            with self.subTest(linha=linha):
+                self.assertEqual(higiene.mascarar_segredos(linha), esperado)
+                self.assertNotIn("SEG", higiene.mascarar_segredos(linha))
+
+    def test_htpasswd_mascara(self):
+        casos = {
+            "htpasswd -b arquivo usuario SEGREDO": "htpasswd -b arquivo usuario ***",
+            "htpasswd -bB arquivo usuario SEGREDO": "htpasswd -bB arquivo usuario ***",
+            "htpasswd -nb usuario SEGREDO": "htpasswd -nb usuario ***",
+            "htpasswd -cb arquivo usuario 'SEG REDO'": "htpasswd -cb arquivo usuario ***",
+            'htpasswd -B -b arquivo usuario "SEG REDO"; ls': "htpasswd -B -b arquivo usuario ***; ls",
+        }
+        for linha, esperado in casos.items():
+            with self.subTest(linha=linha):
+                self.assertEqual(higiene.mascarar_segredos(linha), esperado)
+
+    def test_linhas_inocentes_nao_mudam(self):
+        for linha in ("docker login registry.exemplo.com", "htpasswd arquivo usuario", "htpasswd -c arquivo usuario",
+                      "docker ps -p 80", "echo -p x", "docker login -u usuario registry.exemplo.com"):
+            with self.subTest(linha=linha):
+                self.assertEqual(higiene.mascarar_segredos(linha), linha)
+
+
 if __name__ == "__main__":
     unittest.main()

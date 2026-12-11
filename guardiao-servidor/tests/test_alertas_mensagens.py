@@ -190,3 +190,10 @@ class TestTetoAtingido(unittest.TestCase):
                 t = mensagens.teto_atingido(tipo, teto)
                 self.assertIn("uma ação", t)
                 self.assertIn("fez isso na última hora", t)
+
+
+class TestPendenciasDemais(unittest.TestCase):
+    def test_texto(self):
+        texto = mensagens.pendencias_demais()
+        self.assertIn("O painel pediu confirmações demais nesta hora.", texto)
+        self.assertIn("sudo guardiao painel-senha", texto)

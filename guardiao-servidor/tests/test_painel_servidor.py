@@ -41,6 +41,8 @@ class FonteQueQuebra:
 class BaseServidor(unittest.TestCase):
     REAL = True
     TIMEOUT = 2.0
+    PRAZO_CABECALHOS = contrato.PRAZO_CABECALHOS_S
+    PRAZO_CORPO = contrato.PRAZO_CORPO_S
     FONTE = None
 
     def setUp(self):
@@ -58,7 +60,9 @@ class BaseServidor(unittest.TestCase):
         fonte = self.FONTE() if self.FONTE else FonteDemonstracao(tempo.agora, random.Random(1).randbytes, semente=3)
         self.srv, self.api, self.historico = criar_servidor(fonte=fonte, porta=0, estatico=self.pasta,
                                                             demonstracao=True, com_threads=False,
-                                                            timeout_s=self.TIMEOUT, registrar=self.linhas.append)
+                                                            timeout_s=self.TIMEOUT, registrar=self.linhas.append,
+                                                            prazo_cabecalhos_s=self.PRAZO_CABECALHOS,
+                                                            prazo_corpo_s=self.PRAZO_CORPO)
         self.porta = self.srv.server_address[1]
         self.host = f"127.0.0.1:{self.porta}"
         t = threading.Thread(target=self.srv.serve_forever, kwargs={"poll_interval": 0.05}, daemon=True)
@@ -185,6 +189,93 @@ class TestLimites(BaseServidor):
         resposta = self.cru(f"GET / HTTP/1.0\r\nHost: {self.host}\r\n\r\n".encode())
         self.assertTrue(resposta.startswith(b"HTTP/1.0 503"), resposta[:60])
         self.assertIn(b'"cheio"', resposta)
+
+
+class TestDevagar(BaseServidor):
+    """Prazo total por pedido (W-02): quem manda um byte de cada vez não segura a vaga."""
+
+    REAL = True
+    TIMEOUT = 0.5
+    PRAZO_CABECALHOS = 1.0
+    PRAZO_CORPO = 1.0
+
+    def _gotejar(self, inicio: bytes, gota: bytes, intervalo=0.2, limite=4.0) -> tuple:
+        s = socket.create_connection(("127.0.0.1", self.porta), timeout=5)
+        self.addCleanup(s.close)
+        s.sendall(inicio)
+        comeco = time.monotonic()
+        s.settimeout(intervalo)
+        recebido = b""
+        while time.monotonic() - comeco < limite:
+            try:
+                s.sendall(gota)
+            except OSError:
+                break
+            try:
+                bloco = s.recv(65536)
+            except socket.timeout:
+                continue
+            except OSError:
+                break
+            if not bloco:
+                break
+            recebido += bloco
+        return time.monotonic() - comeco, recebido
+
+    def test_cabecalhos_gota_a_gota(self):
+        duracao, recebido = self._gotejar(f"GET / HTTP/1.0\r\nHost: {self.host}\r\nX-A: ".encode(), b"a")
+        self.assertLess(duracao, 2.0)
+        self.assertTrue(recebido == b"" or recebido.startswith(b"HTTP/1.0 408"), recebido[:60])
+
+    def test_corpo_gota_a_gota(self):
+        inicio = (f"POST /api/entrar HTTP/1.0\r\nHost: {self.host}\r\nOrigin: http://{self.host}\r\n"
+                  f"Content-Length: 60000\r\n\r\n").encode()
+        duracao, recebido = self._gotejar(inicio, b"a")
+        self.assertLess(duracao, 2.0)
+        self.assertTrue(recebido == b"" or recebido.startswith(b"HTTP/1.0 408"), recebido[:60])
+        if recebido:
+            self.assertIn(b'"devagar"', recebido)
+
+    def test_pedido_rapido_continua(self):
+        r, corpo = self.pedir("GET", "/api/sessao")
+        self.assertEqual(r.status, 200)
+        r, _ = self.pedir("POST", "/api/entrar", {"senha": "errada-errada-x"})
+        self.assertEqual(r.status, 401)
+
+
+class TestDevagarVagas(BaseServidor):
+    """33 conexões lentas (mais que as 32 vagas): o prazo total devolve as vagas."""
+
+    REAL = True
+    TIMEOUT = 3.0  # prazo sem dados bem maior que o intervalo das gotas: só o prazo total as derruba
+    PRAZO_CABECALHOS = 1.0
+    PRAZO_CORPO = 1.0
+
+    def test_33_lentas_liberam_as_vagas(self):
+        lentas = []
+        for _ in range(33):
+            s = socket.create_connection(("127.0.0.1", self.porta), timeout=5)
+            self.addCleanup(s.close)
+            s.sendall(b"GET / HTTP/1.0\r\n")
+            lentas.append(s)
+        parar = threading.Event()
+
+        def gotejar():  # mais rápido que o prazo sem dados, e sem parar enquanto o teste corre
+            while not parar.is_set():
+                for s in lentas:
+                    try:
+                        s.sendall(b"X")
+                    except OSError:
+                        pass
+                parar.wait(0.2)
+
+        t = threading.Thread(target=gotejar, daemon=True)
+        t.start()
+        self.addCleanup(t.join, 2)
+        self.addCleanup(parar.set)
+        time.sleep(2.0)
+        r, _ = self.pedir("GET", "/")
+        self.assertEqual(r.status, 200)
 
 
 class TestErroInterno(BaseServidor):

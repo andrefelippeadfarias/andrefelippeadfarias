@@ -4,8 +4,11 @@ from __future__ import annotations
 
 import json
 import random
+import threading
+import time
 import unittest
 from datetime import datetime, timedelta, timezone
+from unittest import mock
 
 from guardiao.painel import api as api_mod
 from guardiao.painel import autenticacao, contrato, formulario, vitais
@@ -120,7 +123,7 @@ class BaseApi(unittest.TestCase):
 class TestRotasFelizes(BaseApi):
     def test_sessao_sem_e_com_entrada(self):
         r = self.pedir("GET", "/api/sessao")
-        self.assertEqual(r.dados, {"autenticado": False, "csrf": None, "versao": "1.1.0", "demonstracao": False,
+        self.assertEqual(r.dados, {"autenticado": False, "csrf": None, "versao": None, "demonstracao": False,
                                    "senha_definida": True, "sessao_s": 0})
         e = self.entrar()
         self.assertEqual(set(e.dados), {"autenticado", "csrf"})
@@ -129,6 +132,7 @@ class TestRotasFelizes(BaseApi):
         self.assertTrue(r.dados["autenticado"])
         self.assertEqual(r.dados["csrf"], self.csrf)
         self.assertEqual(r.dados["sessao_s"], 1800)
+        self.assertEqual(r.dados["versao"], "1.1.0")
 
     def test_sair_e_presente(self):
         self.entrar()
@@ -319,6 +323,13 @@ class TestConversa(BaseApi):
         r = self.pedir("POST", "/api/conversa", {"mensagem": "quais portas estão abertas?"})
         self.assertEqual(r.status, 200)
 
+    def test_mensagem_com_controle_ou_substituto(self):
+        for ruim in ("oi\u0000tudo", "\ud800 portas", "a\x1bb", "a\x7fb", "linha\rnova"):
+            corpo = json.dumps({"mensagem": ruim}).encode("utf-8")
+            self.assertErro(self.pedir("POST", "/api/conversa", corpo), 400, "pedido_invalido")
+        for boa in ("Como estão as portas? 🔒", "linha um\nlinha\tdois"):
+            self.assertEqual(self.pedir("POST", "/api/conversa", {"mensagem": boa}).status, 200, boa)
+
     def test_desligada_e_mensagem_ruim(self):
         for ruim in ({"mensagem": ""}, {"mensagem": "x" * 501}, {"mensagem": 3}, {"outra": "a"}):
             self.assertErro(self.pedir("POST", "/api/conversa", ruim), 400, "pedido_invalido")
@@ -358,6 +369,65 @@ class TestEntrada(BaseApi):
         self.assertEqual(r.dados["espere_s"], 1)
         self.assertEqual(chamadas, [])
         self.assertIsNone(r.cookie)
+
+    def _conferir_lento(self, chamadas, comecou=None, soltar=None):
+        original = api_mod.conferir_senha
+
+        def lento(registro, senha):
+            chamadas.append(senha)
+            if comecou is not None:
+                comecou.set()
+                soltar.wait(5)
+            else:
+                time.sleep(0.2)
+            return original(registro, senha)
+        return lento
+
+    def test_uma_senha_avaliada_por_vez(self):
+        chamadas, respostas = [], []
+        barreira = threading.Barrier(20)
+
+        def tentar():
+            barreira.wait(5)
+            respostas.append(self.pedir("POST", "/api/entrar", {"senha": "errada-errada"}, cookie=None))
+
+        with mock.patch.object(api_mod, "conferir_senha", self._conferir_lento(chamadas)):
+            threads = [threading.Thread(target=tentar) for _ in range(20)]
+            for t in threads:
+                t.start()
+            for t in threads:
+                t.join(10)
+        self.assertEqual(len(chamadas), 1)
+        self.assertEqual(sorted(r.status for r in respostas), [401] + [423] * 19)
+        for r in respostas:
+            self.assertGreaterEqual(r.dados["espere_s"], 1)
+            self.assertIsNone(r.cookie)
+        # a sequência normal de espera continua: 1, 2, 4
+        esperas = [next(r for r in respostas if r.status == 401).dados["espere_s"]]
+        for _ in range(2):
+            self.avancar(esperas[-1])
+            r = self.pedir("POST", "/api/entrar", {"senha": "errada-errada"}, cookie=None)
+            self.assertErro(r, 401, "senha_errada")
+            esperas.append(r.dados["espere_s"])
+        self.assertEqual(esperas, [1, 2, 4])
+
+    def test_senha_certa_durante_avaliacao_de_outra_recebe_423(self):
+        chamadas, comecou, soltar = [], threading.Event(), threading.Event()
+        resultado = []
+        with mock.patch.object(api_mod, "conferir_senha", self._conferir_lento(chamadas, comecou, soltar)):
+            t = threading.Thread(target=lambda: resultado.append(
+                self.pedir("POST", "/api/entrar", {"senha": "errada-errada"}, cookie=None)))
+            t.start()
+            self.assertTrue(comecou.wait(5))
+            r = self.pedir("POST", "/api/entrar", {"senha": SENHA}, cookie=None)
+            soltar.set()
+            t.join(10)
+        self.assertErro(r, 423, "entrada_travada")
+        self.assertEqual(r.dados["espere_s"], 1)
+        self.assertIsNone(r.cookie)
+        self.assertEqual(chamadas, ["errada-errada"])
+        self.assertEqual(resultado[0].status, 401)
+        self.assertEqual(self.sessoes.restante(None), 0)
 
     def test_aviso_que_falha_nao_derruba(self):
         self.fonte.falhar_aviso = True
@@ -502,6 +572,31 @@ class TestSeguranca(BaseApi):
         for corpo in (b"{", b"[]", b"\xff", b'{"comando": 1}', b'{"comando": "retomar", "x": 1}'):
             self.avancar(0.1)
             self.assertErro(self.pedir("POST", "/api/comando", corpo), 400, "pedido_invalido")
+
+    def test_numero_nao_finito_e_aninhamento_viram_400(self):
+        self.entrar()
+        ruins = [b"Infinity", b"-Infinity", b"NaN", b"1e400", b"-1e400"]
+        for numero in ruins:
+            casos = [("/api/comando", b'{"comando": "isolar", "argumentos": {"minutos": ' + numero + b"}}"),
+                     ("/api/config/conferir", b'{"mudancas": {"ssh.limiar_falhas": ' + numero + b"}}"),
+                     ("/api/conversa", b'{"mensagem": "oi", "x": ' + numero + b"}")]
+            for rota, corpo in casos:
+                self.assertErro(self.pedir("POST", rota, corpo), 400, "pedido_invalido")
+        fundo = b"[" * 100000 + b"]" * 100000
+        for rota, chave in (("/api/comando", b"comando"), ("/api/config/conferir", b"mudancas"),
+                            ("/api/conversa", b"mensagem")):
+            self.assertErro(self.pedir("POST", rota, b'{"' + chave + b'": ' + fundo + b"}"), 400, "pedido_invalido")
+        r = self.pedir("POST", "/api/config/conferir", {"mudancas": {"ssh.limiar_falhas": 10.5}})
+        self.assertEqual(r.status, 200)
+
+    def test_ip_de_desbloquear_tem_de_ser_ip(self):
+        self.entrar()
+        for ruim in ("1.2.3.4; rm -rf /", "nao-e-ip", "1.2.3.4/24", "999.1.1.1"):
+            r = self.pedir("POST", "/api/comando", {"comando": "desbloquear", "argumentos": {"ip": ruim}})
+            self.assertErro(r, 400, "pedido_invalido")
+        for bom in ("2001:db8::1", "203.0.113.9"):
+            r = self.pedir("POST", "/api/comando", {"comando": "desbloquear", "argumentos": {"ip": bom}})
+            self.assertEqual(r.status, 200, bom)
 
     def test_excecao_vira_500_sem_detalhe(self):
         self.entrar()

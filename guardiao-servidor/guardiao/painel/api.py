@@ -14,7 +14,7 @@ import re
 import threading
 from dataclasses import dataclass, field
 
-from guardiao import modelos
+from guardiao import higiene, modelos
 from guardiao.painel import contrato, conversa, formulario
 from guardiao.painel.autenticacao import conferir_senha
 from guardiao.painel.troca import ErroDeTroca
@@ -120,10 +120,21 @@ def _erro(status: int, erro: str, mensagem: str | None = None, **extras) -> Resp
     return Resposta(status, dados)
 
 
+def _recusar_constante(_nome):
+    raise ValueError("constante não finita")
+
+
+def _float_finito(texto: str) -> float:
+    numero = float(texto)
+    if not math.isfinite(numero):
+        raise ValueError("número não finito")
+    return numero
+
+
 def _json_objeto(corpo: bytes) -> dict:
-    """O corpo como objeto JSON; senão, 400."""
+    """O corpo como objeto JSON; senão, 400. Recusa Infinity, NaN, 1e400 e aninhamento absurdo."""
     try:
-        dados = json.loads(corpo.decode("utf-8"))
+        dados = json.loads(corpo.decode("utf-8"), parse_constant=_recusar_constante, parse_float=_float_finito)
     except (UnicodeDecodeError, ValueError, RecursionError):
         raise _Recusa(400, "pedido_invalido") from None
     if not isinstance(dados, dict):
@@ -143,7 +154,8 @@ def argumentos_validos(comando: str, argumentos) -> bool:
         return set(argumentos) == {"modo"} and argumentos["modo"] in ("observar", "proteger")
     if comando == "desbloquear":
         ip = argumentos.get("ip")
-        return set(argumentos) == {"ip"} and isinstance(ip, str) and 0 < len(ip) <= 45
+        return set(argumentos) == {"ip"} and isinstance(ip, str) and 0 < len(ip) <= 45 \
+            and higiene.ip_canonico(ip) is not None
     if comando == "isolar":
         minutos = argumentos.get("minutos")
         return set(argumentos) == {"minutos"} and _e_int(minutos) and 1 <= minutos <= 60
@@ -151,6 +163,15 @@ def argumentos_validos(comando: str, argumentos) -> bool:
         id_ = argumentos.get("id")
         return set(argumentos) == {"id"} and isinstance(id_, str) and _E_ACAO.fullmatch(id_) is not None
     return argumentos == {}
+
+
+def _mensagem_limpa(mensagem: str) -> bool:
+    """Sem caracteres de controle (fora quebra de linha e tabulação) e sem substitutos soltos."""
+    try:
+        mensagem.encode("utf-8")
+    except UnicodeEncodeError:
+        return False
+    return not any((ord(c) < 0x20 and c not in "\n\t") or c == "\x7f" for c in mensagem)
 
 
 def _descongelado(valor):
@@ -222,6 +243,7 @@ class Api:
         self.demonstracao = bool(demonstracao)
         self.relogio_s = relogio_s if relogio_s is not None else (lambda: 0.0)
         self._trava = threading.Lock()
+        self._trava_entrada = threading.Lock()  # uma senha avaliada por vez (W-01)
         self._catalogo = None
         self.https = False
         self.nomes: tuple = ()
@@ -365,7 +387,7 @@ class Api:
         sessao = self.sessoes.validar(cookie, renovar=False)
         definida = True if self.demonstracao else self.ler_senha() is not None
         return Resposta(200, {"autenticado": sessao is not None, "csrf": sessao["csrf"] if sessao else None,
-                              "versao": self.versao, "demonstracao": self.demonstracao,
+                              "versao": self.versao if sessao else None, "demonstracao": self.demonstracao,
                               "senha_definida": definida,
                               "sessao_s": self.sessoes.restante(cookie) if sessao else 0})
 
@@ -379,6 +401,18 @@ class Api:
             registro = self.ler_senha()
             if registro is None:
                 return _erro(503, "senha_nao_definida")
+        espera = self.porteiro.espera()
+        if espera > 0:
+            return _erro(423, "entrada_travada", espere_s=max(1, math.ceil(espera)))
+        if not self._trava_entrada.acquire(blocking=False):
+            return _erro(423, "entrada_travada", espere_s=1)
+        try:
+            return self._avaliar_senha(registro, senha)
+        finally:
+            self._trava_entrada.release()
+
+    def _avaliar_senha(self, registro, senha: str) -> Resposta:
+        """Só com a trava de entrada na mão: reconfere a espera, avalia e registra o resultado."""
         espera = self.porteiro.espera()
         if espera > 0:
             return _erro(423, "entrada_travada", espere_s=max(1, math.ceil(espera)))
@@ -500,6 +534,8 @@ class Api:
                 or not 1 <= len(mensagem) <= contrato.MAX_MENSAGEM_CONVERSA:
             raise _Recusa(400, "pedido_invalido",
                           f"A mensagem deve ter de 1 a {contrato.MAX_MENSAGEM_CONVERSA} caracteres.")
+        if not _mensagem_limpa(mensagem):
+            raise _Recusa(400, "pedido_invalido", "A mensagem tem caracteres que o painel não aceita.")
         if not self.conversa_ligada:
             return _erro(403, "comando_interno", "a conversa está desligada")
         d, _ = self.fonte.instantaneo()

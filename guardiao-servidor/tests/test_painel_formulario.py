@@ -187,6 +187,14 @@ class TestConferir(unittest.TestCase):
         self.assertFalse(r["ok"])
         self.assertIn("cadências", r["problemas"][0])
 
+    def test_numero_nao_finito_vira_problema(self):
+        for ruim in (float("inf"), float("-inf"), float("nan"), [float("inf")], {"a": [float("nan")]}):
+            r = formulario.conferir(self.atual, {"ssh.limiar_falhas": ruim})
+            self.assertFalse(r["ok"])
+            self.assertIsNone(r["candidato"])
+            self.assertIn("finito", r["problemas"][0])
+            json.dumps(r, allow_nan=False)
+
     def test_nada_mudou(self):
         r = formulario.conferir(self.atual, {"ssh.limiar_falhas": 8})
         self.assertFalse(r["ok"])

@@ -126,6 +126,39 @@ _MASCARAS = (
 _CLIENTES = re.compile(r"(?i)(?<![A-Za-z0-9])(mysql\w*|mariadb[\w-]*|sshpass|redis-cli|mongo\w*|psql|pg_dump)\b")
 _SENHA_COLADA = re.compile(r"""(\s-p)(?![\s*])(?:"[^"]{0,500}"|'[^']{0,500}'|\S+)""")
 _SENHA_SEPARADA = re.compile(r"""(\s-[ap]\s+)(?![-*])(?:"[^"]{0,500}"|'[^']{0,500}'|\S+)""")
+# docker/podman login -p SENHA, --password SENHA, --password=SENHA (só depois do "login").
+_LOGIN = re.compile(r"(?i)(?<![A-Za-z0-9])(?:docker|podman)\s+login\b")
+_SENHA_DE_LOGIN = re.compile(r"""(\s(?:-p|--password)(?:\s+|=))(?![-*])(?:"[^"]{0,500}"|'[^']{0,500}'|\S+)""")
+# htpasswd com a opção b (-b, -bB, -nb, -cb...): a senha é o último argumento do comando.
+_HTPASSWD = re.compile(r"(?<![A-Za-z0-9])htpasswd\b")
+_FIM_DE_COMANDO = re.compile(r"[;|&\n]")
+_ARGUMENTO = re.compile(r"""\S*"[^"]{0,500}"\S*|\S*'[^']{0,500}'\S*|\S+""")
+_OPCAO_B = re.compile(r"-[A-Za-z]{0,10}b[A-Za-z]{0,10}")
+
+
+def _mascarar_login(t: str) -> str:
+    m = _LOGIN.search(t)
+    if m is None:
+        return t
+    return t[:m.end()] + _SENHA_DE_LOGIN.sub(r"\1" + MASCARA, t[m.end():])
+
+
+def _mascarar_htpasswd(t: str) -> str:
+    inicio = 0
+    for _volta in range(20):
+        m = _HTPASSWD.search(t, inicio)
+        if m is None:
+            break
+        fim = _FIM_DE_COMANDO.search(t, m.end())
+        fim = len(t) if fim is None else fim.start()
+        argumentos = list(_ARGUMENTO.finditer(t, m.end(), fim))
+        if len(argumentos) >= 2 and not argumentos[-1].group().startswith("-") \
+                and any(_OPCAO_B.fullmatch(a.group()) for a in argumentos[:-1]):
+            ultimo = argumentos[-1]
+            t = t[:ultimo.start()] + MASCARA + t[ultimo.end():]
+            fim = ultimo.start() + len(MASCARA)
+        inicio = max(fim, m.end())
+    return t
 
 
 def mascarar_segredos(texto) -> str:
@@ -136,6 +169,9 @@ def mascarar_segredos(texto) -> str:
     if _CLIENTES.search(t):
         t = _SENHA_COLADA.sub(r"\1" + MASCARA, t)
         t = _SENHA_SEPARADA.sub(r"\1" + MASCARA, t)
+    t = _mascarar_login(t)
+    if _HTPASSWD.search(t):
+        t = _mascarar_htpasswd(t)
     return t
 
 

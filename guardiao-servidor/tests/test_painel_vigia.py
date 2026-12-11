@@ -260,6 +260,7 @@ class TestConfirmacao(BasePainel):
                 self.assertIn(f"pendência criada: {comando}", self.registros_painel())
                 self.assertTrue(_CODIGO.search(self.enviadas()[-1]))
                 self.g._pendencias.cancelar(self.agora)
+                self.g._criadas_em.clear()  # o teto de pendências por hora tem teste próprio
         self.assertFalse(self.amb.arquivo_parar.exists())
         self.afirmar_zero_efeitos()
         self.assertFalse((Path(self.dados) / comandos.ARQUIVO_BASE).exists())
@@ -463,6 +464,105 @@ class TestConfirmacao(BasePainel):
                                  comandos.TEXTO_DESCONHECIDO)
 
 
+class TestIncomodoComLimite(BasePainel):
+    """P-03: um painel invadido não faz o vigia falar com o dono sem limite."""
+
+    def setUp(self):
+        super().setUp()
+        self.transporte.responder("telegram_eu", {"ok": True, "result": {"id": 1, "is_bot": True}})
+
+    def test_ataque_de_uma_hora(self):
+        from guardiao.alertas import mensagens
+        self.g.ciclo()
+        antes = len(self.enviadas())
+        respostas = []
+        for i in range(240):
+            if i % 2 == 0:
+                respostas.append(self.pedido("testar_alerta"))
+            else:
+                respostas.append(self.pedido("parar"))
+                self.pedido("cancelar_pendencia")
+            self.g.ciclo()
+            self.avancar(15)
+        novas = self.enviadas()[antes:]
+        codigos = [t for t in novas if _CODIGO.search(t)]
+        testes = [t for t in novas if t == mensagens.teste()]
+        excesso = [t for t in novas if t == mensagens.pendencias_demais()]
+        self.assertLessEqual(len(codigos), contrato.MAX_PENDENCIAS_HORA)
+        self.assertGreaterEqual(len(codigos), 1)
+        self.assertLessEqual(len(testes), 3600 // contrato.INTERVALO_TESTE_ALERTA_S)
+        self.assertGreaterEqual(len(testes), 1)
+        self.assertEqual(len(excesso), 1)
+        self.assertLessEqual(len(novas), len(codigos) + len(testes) + len(excesso), novas)
+        estados = [(self.resposta(p)["estado"], self.resposta(p)["texto"]) for p in respostas]
+        self.assertIn(("recusado", laco.TEXTO_PENDENCIAS_DEMAIS), estados)
+        self.assertIn(("recusado", laco.TEXTO_TESTE_RECENTE), estados)
+        self.assertEqual(self.registros_painel().count("pendências demais nesta hora"), 1)
+
+    def test_pendencias_voltam_depois_da_hora(self):
+        for _ in range(contrato.MAX_PENDENCIAS_HORA):
+            self.pedido("parar")
+            self.pedido("cancelar_pendencia")
+            self.g.ciclo()
+            self.avancar(1)
+        p = self.pedido("parar")
+        self.g.ciclo()
+        self.assertEqual(self.resposta(p)["estado"], "recusado")
+        self.avancar(3600)
+        p = self.pedido("parar")
+        self.g.ciclo()
+        self.assertEqual(self.resposta(p)["estado"], "aguardando_confirmacao")
+
+    def test_testar_alerta_do_painel_espacado(self):
+        p1 = self.pedido("testar_alerta")
+        self.g.ciclo()
+        p2 = self.pedido("testar_alerta")
+        self.g.ciclo()
+        self.assertEqual(self.resposta(p1)["estado"], "atendido")
+        self.assertEqual((self.resposta(p2)["estado"], self.resposta(p2)["texto"]),
+                         ("recusado", laco.TEXTO_TESTE_RECENTE))
+        # a linha de comando não tem esse limite
+        self.assertFalse(comandos.atender(self.amb, self.g.executor, "testar_alerta", {}, "cli").startswith(
+            "testar_alerta:"))
+        self.avancar(contrato.INTERVALO_TESTE_ALERTA_S)
+        p3 = self.pedido("testar_alerta")
+        self.g.ciclo()
+        self.assertEqual(self.resposta(p3)["estado"], "atendido")
+
+
+class TestRestosNaFila(BasePainel):
+    def test_restos_registrados_uma_vez_por_hora(self):
+        self.troca.restos = True
+        for _ in range(5):
+            self.g.ciclo()
+            self.avancar(60)
+        self.assertEqual(self.registros_painel().count("restos na fila do painel que não saem"), 1)
+        self.avancar(3600)
+        self.g.ciclo()
+        self.assertEqual(self.registros_painel().count("restos na fila do painel que não saem"), 2)
+
+
+class TestExplicarNaRecarga(BasePainel):
+    def test_pedidos_na_espera_expiram(self):
+        """P-07: a recarga do config responde "expirado" às explicações que esperavam."""
+        args = {"pergunta": "o que é isso?", "linhas": ["porta 22 aberta"]}
+        pedidos = [self.pedido("explicar", args), self.pedido("explicar", args)]
+        self.g.ciclo()
+        self.assertEqual(len(self.g._explicar), 2)
+        self.g._recarregar = True
+        parar = PararFalso(lambda: [], None)
+        with mock.patch.object(laco.sistema, "notificar_systemd"), \
+                mock.patch.object(laco.Guardiao, "_laco_cerebro"), mock.patch.object(laco.Guardiao, "ciclo",
+                                                                                     return_value={"falhas": {}}):
+            codigo = self.g.rodar(parar)
+        parar._evento.set()
+        self.assertEqual(codigo, contrato.RECARREGAR)
+        for p in pedidos:
+            self.assertEqual((self.resposta(p)["estado"], self.resposta(p)["texto"]),
+                             ("expirado", laco.TEXTO_RECARREGOU))
+        self.assertEqual(len(self.g._explicar), 0)
+
+
 class TestConfig(BasePainel):
     def test_config_aplicado_e_recarrega(self):
         self.coleta.fatos = {"ssh_falha": self.falhas_ssh(n=2)}
@@ -527,7 +627,8 @@ class TestConfig(BasePainel):
         novo = self.config_mudado(ssh__limiar_falhas=12, administradores__ips=[f"198.51.100.{n}" for n in range(8)])
         ok, texto, linhas = comandos.conferir_config(self.amb, novo, comandos.sha_do_config(self.cfg))
         self.assertTrue(ok, texto)
-        self.assertIn('administradores.ips: ["198.51.100.0/24"] -> 8 itens', linhas)
+        self.assertIn("administradores.ips: sai 198.51.100.0/24 (256 endereços)", linhas)
+        self.assertIn("administradores.ips: entra 198.51.100.7/32", linhas)
         for n in range(12):
             self.agora += timedelta(seconds=1)
             ok, texto, caminhos = comandos.aplicar_config(self.amb, novo, comandos.sha_do_config(self.amb.cfg))
@@ -538,6 +639,52 @@ class TestConfig(BasePainel):
             novo["administradores"]["ips"] = [f"198.51.100.{k}" for k in range(8)]
         copias = list(self.arquivo_config.parent.glob("config.json.antes-*"))
         self.assertEqual(len(copias), comandos.MAX_COPIAS_CONFIG)
+
+    def _conferir(self, novo):
+        return comandos.conferir_config(self.amb, novo, comandos.sha_do_config(self.cfg))
+
+    def test_confirmacao_mostra_cada_item(self):
+        """P-01: o ataque dos 11 IPs inocentes mais um /8 aparece inteiro, com o tamanho do /8."""
+        self.amb.cfg = self.cfg = config.validar(dict(modelos.descongelar(self.cfg),
+                                                     administradores={"ips": []}))
+        ips = [f"198.51.100.{n}" for n in range(11)] + ["45.0.0.0/8"]
+        ok, texto, linhas = self._conferir(self.config_mudado(administradores__ips=ips))
+        self.assertTrue(ok, texto)
+        entram = [x for x in linhas if x.startswith("administradores.ips: entra ")]
+        self.assertEqual(len(entram), 12, linhas)
+        self.assertIn("administradores.ips: entra 45.0.0.0/8 (16.777.216 endereços)", linhas)
+        self.assertIn("administradores.ips: entra 198.51.100.3/32", linhas)
+        self.assertFalse(any("itens" in x for x in linhas), linhas)
+
+    def test_lista_que_perde_item(self):
+        self.amb.cfg = self.cfg = config.validar(dict(modelos.descongelar(self.cfg),
+                                                     administradores={"ips": ["198.51.100.1", "203.0.113.0/24"]}))
+        ok, texto, linhas = self._conferir(self.config_mudado(administradores__ips=["203.0.113.0/24"]))
+        self.assertTrue(ok, texto)
+        self.assertEqual(linhas, ["administradores.ips: sai 198.51.100.1/32"])
+
+    def test_lista_de_objetos(self):
+        site = {"caminho": "/var/www/site", "usuario": "site"}
+        ok, texto, linhas = self._conferir(self.config_mudado(web__sites_wordpress=[site]))
+        self.assertTrue(ok, texto)
+        self.assertEqual(linhas, ['web.sites_wordpress: entra {"caminho":"/var/www/site","usuario":"site"}'])
+
+    def test_mudanca_gigante_recusada(self):
+        ips = [f"10.{n}.0.0/16" for n in range(40)]
+        ok, texto, linhas = self._conferir(self.config_mudado(administradores__ips=ips))
+        self.assertFalse(ok)
+        self.assertEqual(texto, comandos.GRANDE_DEMAIS)
+        self.assertEqual(linhas, [])
+
+    def test_chaves_novas_somente_cli(self):
+        casos = {"telegram.id_dono": 987654, "ollama.url": "http://127.0.0.1:11435", "ollama.uid": 1234,
+                 "ollama.uids_extras": [1001]}
+        for caminho, valor in casos.items():
+            with self.subTest(caminho=caminho):
+                ok, texto, linhas = self._conferir(self.config_mudado(**{caminho.replace(".", "__"): valor}))
+                self.assertFalse(ok)
+                self.assertIn("só mudam pela linha de comando", texto)
+                self.assertIn(caminho, texto)
 
     def test_sem_arquivo_de_config(self):
         self.amb.arquivo_config = None

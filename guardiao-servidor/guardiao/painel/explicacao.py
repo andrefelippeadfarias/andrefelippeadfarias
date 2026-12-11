@@ -53,6 +53,9 @@ def montar_dado(pergunta: str, linhas: list, sorteio) -> str | None:
     if any(higiene.parece_injecao(x) for x in [pergunta_limpa, *limpas]):
         return None
     texto = f"Pergunta do dono: {pergunta_limpa}. Resposta mostrada: " + " / ".join(limpas)
+    # A frase pode vir partida entre linhas: confere também o texto já juntado, com e sem o separador.
+    if higiene.parece_injecao(texto) or higiene.parece_injecao(" ".join([pergunta_limpa, *limpas])):
+        return None
     if len(texto.encode("utf-8")) > contrato.MAX_PEDIDO_EXPLICAR:
         return None
     marcado = higiene.marcar_dado(texto, sorteio, contrato.MAX_PEDIDO_EXPLICAR)

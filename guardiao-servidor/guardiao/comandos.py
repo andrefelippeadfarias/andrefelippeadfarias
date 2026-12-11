@@ -7,8 +7,10 @@ erro vira texto curto com o nome do comando e a classe do erro, nunca a mensagem
 """
 from __future__ import annotations
 
+import collections
 import hashlib
 import hmac
+import ipaddress
 import json
 import os
 import re
@@ -36,7 +38,10 @@ _ID = re.compile(r"[a-z0-9-]{1,64}")
 ARQUIVO_CHECKLIST = "checklist.json"
 MAX_COPIAS_CONFIG = 10
 MAX_RESUMO = 60
-MAX_ITENS_RESUMO = 5
+MAX_ITEM_LISTA = 80          # cada item de lista mostrado na confirmação
+MAX_LINHAS_CONFIRMAR = 30    # acima disso a mudança não se confirma pelo painel
+MAX_TEXTO_CONFIRMAR = 3000
+GRANDE_DEMAIS = "mudança grande demais para confirmar pelo painel: mude em partes ou pela linha de comando"
 ORIGENS_DE_CONFIRMACAO = ("telegram", "cli")
 
 TEXTO_DIARIO = "o diário não grava: nada foi feito"
@@ -307,13 +312,70 @@ def _folha(dados, caminho: str):
 
 
 def _resumir(valor) -> str:
-    if isinstance(valor, (list, tuple)) and len(valor) > MAX_ITENS_RESUMO:
-        return f"{len(valor)} itens"
     try:
         texto = json.dumps(valor, ensure_ascii=False, sort_keys=True, default=str)
     except (TypeError, ValueError):
         texto = "?"
     return higiene.limpar(texto, MAX_RESUMO)
+
+
+def _e_lista_de_redes(caminho: str) -> bool:
+    espec = config_mod.chaves().get(caminho) or {}
+    item = espec.get("item") if espec.get("tipo") == "lista" else None
+    return isinstance(item, dict) and item.get("tipo") == "texto" and item.get("forma") in ("rede", "rede_cdn")
+
+
+def _item_de_lista(item, redes: bool) -> str:
+    """Um item de lista como o dono vê: texto limpo, objeto em JSON canônico, rede larga com o tamanho."""
+    if isinstance(item, str):
+        texto = higiene.limpar(item, MAX_ITEM_LISTA)
+        if redes:
+            try:
+                rede = ipaddress.ip_network(item, strict=False)
+            except ValueError:
+                rede = None
+            if rede is not None and rede.num_addresses > 1:
+                texto += f" ({rede.num_addresses:,} endereços)".replace(",", ".")
+        return texto
+    try:
+        bruto = json.dumps(item, ensure_ascii=False, sort_keys=True, separators=(",", ":"), default=str)
+    except (TypeError, ValueError):
+        bruto = "?"
+    return higiene.limpar(bruto, MAX_ITEM_LISTA)
+
+
+def _chave_de_item(item) -> str:
+    try:
+        return json.dumps(item, ensure_ascii=False, sort_keys=True, default=str)
+    except (TypeError, ValueError):
+        return repr(item)
+
+
+def _linhas_de_lista(caminho: str, antes, depois) -> list:
+    """Diferença item a item ("entra" e "sai"); nunca resume em "N itens"."""
+    antes = list(antes) if isinstance(antes, (list, tuple)) else []
+    depois = list(depois) if isinstance(depois, (list, tuple)) else []
+    redes = _e_lista_de_redes(caminho)
+    sobra_antes = collections.Counter(_chave_de_item(i) for i in antes)
+    sobra_depois = collections.Counter(_chave_de_item(i) for i in depois)
+    comuns = sobra_antes & sobra_depois
+    saem, entram = [], []
+    for origem, destino in ((antes, saem), (depois, entram)):
+        ja = collections.Counter()
+        for item in origem:
+            chave = _chave_de_item(item)
+            ja[chave] += 1
+            if ja[chave] > comuns[chave]:
+                destino.append(item)
+    linhas = [f"{caminho}: sai {_item_de_lista(i, redes)}" for i in saem]
+    linhas += [f"{caminho}: entra {_item_de_lista(i, redes)}" for i in entram]
+    return linhas or [f"{caminho}: os mesmos itens em outra ordem"]
+
+
+def _linhas_da_mudanca(caminho: str, antes, depois) -> list:
+    if isinstance(antes, (list, tuple)) or isinstance(depois, (list, tuple)):
+        return _linhas_de_lista(caminho, antes, depois)
+    return [f"{caminho}: {_resumir(antes)} -> {_resumir(depois)}"]
 
 
 def conferir_config(amb, config_novo, base_sha) -> tuple:
@@ -342,7 +404,9 @@ def _conferir(amb, config_novo, base_sha) -> tuple:
         return False, "estas chaves só mudam pela linha de comando: " + ", ".join(proibidas), None, []
     if not mudaram:
         return False, "nada mudou no config", None, []
-    linhas = [f"{c}: {_resumir(_folha(antes, c))} -> {_resumir(_folha(depois, c))}" for c in mudaram]
+    linhas = [linha for c in mudaram for linha in _linhas_da_mudanca(c, _folha(antes, c), _folha(depois, c))]
+    if len(linhas) > MAX_LINHAS_CONFIRMAR or sum(len(x) + 1 for x in linhas) > MAX_TEXTO_CONFIRMAR:
+        return False, GRANDE_DEMAIS, None, []
     return True, f"{len(mudaram)} mudanças conferidas", depois, linhas
 
 

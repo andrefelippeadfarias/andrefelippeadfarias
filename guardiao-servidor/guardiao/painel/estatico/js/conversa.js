@@ -4,6 +4,7 @@
 
 import { get, post, idValido } from './api.js';
 import { el, icone, limpar, tabela, botao, caixaDoInvasor } from './dom.js';
+import { pedirComConfirmacao, tituloDoComando } from './pedidos.js';
 
 const MAX_MENSAGEM = 500;
 const INTERVALO_EXPLICACAO_MS = 3000;
@@ -11,7 +12,7 @@ const PRAZO_EXPLICACAO_MS = 150000;
 
 /**
  * Cria o botão redondo e o painel da conversa dentro de `raiz` (normalmente document.body).
- * opcoes: {estado, pedir(comando, argumentos) -> id|null, avisar}
+ * opcoes: {estado, pedir(comando, argumentos) -> id|null, avisar, confirmar(opcoes) -> promessa de true/false}
  * Devolve {abrir, fechar, atualizar(estado, chaves), destruir}.
  */
 export function criarConversa(raiz, opcoes) {
@@ -117,12 +118,27 @@ export function criarConversa(raiz, opcoes) {
     if (ligada) mostrarSugestoes(estado.catalogo && estado.catalogo.conversa && estado.catalogo.conversa.sugestoes);
   }
 
+  /** Só pede o diálogo quando o catálogo diz que o comando exige confirmação por outro canal. */
+  function comandoComConfirmacao(comando) {
+    const c = estado.catalogo && estado.catalogo.comandos && Object.hasOwn(estado.catalogo.comandos, comando)
+      ? estado.catalogo.comandos[comando] : null;
+    return !!c && c.confirmacao === true && typeof opcoes.confirmar === 'function';
+  }
+
   function blocoAcao(acao) {
     const caixa = el('div', { classe: 'acao-proposta' }, [el('p', { texto: acao.texto || 'Posso fazer um pedido.' })]);
     const pedirBotao = botao({ texto: 'Pedir', tipo: 'primario' });
     pedirBotao.addEventListener('click', async () => {
       pedirBotao.disabled = true;
-      const id = await opcoes.pedir(acao.comando, acao.argumentos && typeof acao.argumentos === 'object' ? acao.argumentos : {});
+      const argumentos = acao.argumentos && typeof acao.argumentos === 'object' ? acao.argumentos : {};
+      const id = comandoComConfirmacao(acao.comando)
+        ? await pedirComConfirmacao({ estado, confirmar: opcoes.confirmar, pedir: opcoes.pedir }, acao.comando, argumentos, {
+          titulo: `${tituloDoComando(estado, acao.comando)}?`,
+          frase: acao.texto || 'O Guardião vai fazer este pedido.',
+          confirmar: 'Pedir',
+          tipo: 'primario',
+        })
+        : await opcoes.pedir(acao.comando, argumentos);
       if (id) {
         pedirBotao.replaceWith(el('p', { classe: 'pequeno texto-2',
           texto: 'Pedido enviado. A resposta do Guardião aparece nos avisos, no alto da tela.' }));

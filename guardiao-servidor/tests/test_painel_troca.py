@@ -481,5 +481,65 @@ class TestEsvaziar(BaseTroca):
         self.assertEqual(os.listdir(self.pedidos), ["cheia"])
 
 
+
+class TestPastaCheiaNaFila(BaseTroca):
+    """P-05: pasta não vazia dentro de pedidos/ sai em profundidade limitada, sem seguir link."""
+
+    def _arvore(self, base: Path, niveis: int) -> None:
+        atual = base
+        for i in range(niveis):
+            atual.mkdir()
+            (atual / f"arq{i}").write_text("x")
+            os.chown(atual / f"arq{i}", UID_PAINEL, UID_PAINEL)
+            os.chown(atual, UID_PAINEL, UID_PAINEL)
+            atual = atual / f"sub{i}"
+
+    def test_pasta_com_subpastas_some(self):
+        self._arvore(self.pedidos / "lixo", 3)
+        (self.pedidos / "lixo" / "outra").mkdir()
+        (self.pedidos / "lixo" / "outra" / "a").write_text("y")
+        self.troca.consumir()
+        self.assertEqual(os.listdir(self.pedidos), [])
+        self.assertFalse(self.troca.restos)
+
+    def test_link_dentro_some_e_alvo_fica(self):
+        fora = Path(self._tmp.name) / "fora.txt"
+        fora.write_text("importante")
+        pasta = self.pedidos / "lixo"
+        pasta.mkdir()
+        os.symlink(fora, pasta / "link")
+        os.symlink(Path(self._tmp.name), pasta / "link_pasta")
+        os.chown(pasta, UID_PAINEL, UID_PAINEL)
+        self.troca.consumir()
+        self.assertEqual(os.listdir(self.pedidos), [])
+        self.assertEqual(fora.read_text(), "importante")
+        self.assertTrue(self.saida.is_dir())
+
+    def test_profundidade_dez_deixa_restos(self):
+        self._arvore(self.pedidos / "fundo", 10)
+        pedidos, _ = self.troca.consumir()
+        self.assertEqual(pedidos, [])
+        self.assertTrue(self.troca.restos)
+        self.assertTrue((self.pedidos / "fundo").exists())
+
+    def test_restos_zera_no_proximo_consumir(self):
+        self._arvore(self.pedidos / "fundo", 10)
+        self.troca.consumir()
+        self.assertTrue(self.troca.restos)
+        import shutil
+        shutil.rmtree(self.pedidos / "fundo")
+        self.troca.consumir()
+        self.assertFalse(self.troca.restos)
+
+    def test_pasta_com_nome_de_pedido_some(self):
+        nome = "a" * 32 + ".json"
+        self._arvore(self.pedidos / nome, 3)
+        pedidos, descartados = self.troca.consumir()
+        self.assertEqual(pedidos, [])
+        self.assertEqual(descartados, 1)
+        self.assertEqual(os.listdir(self.pedidos), [])
+        self.assertFalse(self.troca.restos)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -58,7 +58,7 @@ CABECALHOS_SEGURANCA = (
     ("Cross-Origin-Opener-Policy", "same-origin"),
 )
 _RAZOES = {200: "OK", 304: "Not Modified", 400: "Bad Request", 401: "Unauthorized", 403: "Forbidden",
-           404: "Not Found", 405: "Method Not Allowed", 409: "Conflict", 411: "Length Required",
+           404: "Not Found", 405: "Method Not Allowed", 408: "Request Timeout", 409: "Conflict", 411: "Length Required",
            413: "Payload Too Large", 421: "Misdirected Request", 423: "Locked", 429: "Too Many Requests",
            431: "Request Header Fields Too Large", 500: "Internal Server Error", 503: "Service Unavailable"}
 _ERRO_POR_STATUS = {400: "pedido_invalido", 404: "nao_encontrado", 405: "metodo", 408: "pedido_invalido",
@@ -72,6 +72,7 @@ _MENSAGEM_POR_ERRO = {
     "grande_demais": "Pedido grande demais.",
     "cabecalho_grande": "Cabeçalhos grandes demais.",
     "cheio": "Conexões demais ao mesmo tempo. Tente de novo.",
+    "devagar": "O pedido demorou demais para chegar.",
     "host": "Endereço do painel fora da lista.",
     "erro_interno": "Algo deu errado no painel. Tente de novo.",
 }
@@ -185,6 +186,75 @@ class _Limitado:
         return getattr(self.original, nome)
 
 
+class _Devagar(Exception):
+    """O prazo total do pedido estourou."""
+
+
+class _Cronometrado:
+    """Leitor em volta do rfile com prazo TOTAL (medido com time.monotonic), não só por leitura.
+
+    Antes de cada leitura do socket calcula o que resta do prazo e ajusta o timeout para
+    min(prazo sem dados, resto). Lê no máximo um bloco do socket por vez (read1), então quem
+    manda um byte a cada pouco não estica o prazo. Estourado: levanta _Devagar.
+    """
+
+    def __init__(self, original, conexao, sem_dados_s: float, prazo_s: float):
+        self.original = original
+        self.conexao = conexao
+        self.sem_dados_s = sem_dados_s
+        self.buffer = b""
+        self.novo_prazo(prazo_s)
+
+    def novo_prazo(self, prazo_s: float) -> None:
+        self.fim = time.monotonic() + prazo_s
+
+    def _encher(self) -> bool:
+        """Lê mais um bloco. False no fim da conexão."""
+        resto = self.fim - time.monotonic()
+        if resto <= 0:
+            raise _Devagar()
+        try:
+            self.conexao.settimeout(max(0.001, min(self.sem_dados_s, resto)))
+            bloco = self.original.read1(65536)
+        except (TimeoutError, socket.timeout):
+            if time.monotonic() >= self.fim:
+                raise _Devagar() from None
+            raise
+        if not bloco:
+            return False
+        self.buffer += bloco
+        return True
+
+    def readline(self, tamanho: int = -1) -> bytes:
+        limite = None if tamanho is None or tamanho < 0 else tamanho
+        while True:
+            fim_linha = self.buffer.find(b"\n")
+            if fim_linha >= 0 and (limite is None or fim_linha < limite):
+                corte = fim_linha + 1
+                break
+            if limite is not None and len(self.buffer) >= limite:
+                corte = limite
+                break
+            if not self._encher():
+                corte = len(self.buffer) if limite is None else min(limite, len(self.buffer))
+                break
+        linha, self.buffer = self.buffer[:corte], self.buffer[corte:]
+        return linha
+
+    def read(self, tamanho: int = -1) -> bytes:
+        if tamanho is None or tamanho < 0:
+            while self._encher():
+                pass
+            tamanho = len(self.buffer)
+        while len(self.buffer) < tamanho and self._encher():
+            pass
+        dados, self.buffer = self.buffer[:tamanho], self.buffer[tamanho:]
+        return dados
+
+    def __getattr__(self, nome):
+        return getattr(self.original, nome)
+
+
 class Manipulador(BaseHTTPRequestHandler):
     """Um pedido por conexão. Respostas montadas inteiras, sempre com os cabeçalhos de segurança."""
 
@@ -192,6 +262,8 @@ class Manipulador(BaseHTTPRequestHandler):
     server_version = "guardiao-painel"
     sys_version = ""
     timeout = TEMPO_SOCKET_S
+    prazo_cabecalhos_s = contrato.PRAZO_CABECALHOS_S
+    prazo_corpo_s = contrato.PRAZO_CORPO_S
 
     def version_string(self) -> str:
         return "guardiao-painel"
@@ -237,6 +309,8 @@ class Manipulador(BaseHTTPRequestHandler):
     # -- o pedido --------------------------------------------------------------------------
     def handle_one_request(self) -> None:
         self.close_connection = True
+        cronometrado = _Cronometrado(self.rfile, self.connection, self.timeout, self.prazo_cabecalhos_s)
+        self.rfile = cronometrado
         original = self.rfile
         limitado = _Limitado(original, LIMITE_CABECALHOS)
         try:
@@ -260,7 +334,12 @@ class Manipulador(BaseHTTPRequestHandler):
             if self.command not in ("GET", "POST"):
                 self._enviar_erro(405)
                 return
+            cronometrado.novo_prazo(self.prazo_corpo_s)
             self._atender()
+        except _Devagar:
+            if not hasattr(self, "command") or self.command is None:
+                self.command, self.path = "-", "-"
+            self._enviar_erro(408, "devagar")
         except (TimeoutError, socket.timeout, ConnectionError):
             self.close_connection = True
         except Exception:  # noqa: BLE001 - nunca devolve traceback
@@ -478,7 +557,9 @@ def _escrever_stderr(linha: str) -> None:
 
 def criar_servidor(*, fonte, porta: int, estatico=PASTA_ESTATICA, ler_senha=None, arquivo_senha=None,
                    demonstracao: bool = False, com_threads: bool = True, timeout_s: float = TEMPO_SOCKET_S,
-                   max_conexoes: int = MAX_CONEXOES, registrar=_escrever_stderr, painel_cfg=None):
+                   max_conexoes: int = MAX_CONEXOES, registrar=_escrever_stderr, painel_cfg=None,
+                   prazo_cabecalhos_s: float = contrato.PRAZO_CABECALHOS_S,
+                   prazo_corpo_s: float = contrato.PRAZO_CORPO_S):
     """Monta (servidor, api, historico). Escuta sempre em contrato.ENDERECO."""
     historico = vitais.Historico()
     sessoes = autenticacao.Sessoes(time.monotonic, secrets.token_bytes, inatividade_s=30 * 60)
@@ -488,7 +569,8 @@ def criar_servidor(*, fonte, porta: int, estatico=PASTA_ESTATICA, ler_senha=None
     api = Api(fonte=fonte, sessoes=sessoes, porteiro=porteiro, historico=historico, ler_senha=ler_senha,
               agora_iso=lambda: tempo.iso(tempo.agora()), versao=VERSAO, porta=porta, demonstracao=demonstracao,
               relogio_s=time.monotonic)
-    manipulador = type("ManipuladorDoPainel", (Manipulador,), {"timeout": timeout_s})
+    manipulador = type("ManipuladorDoPainel", (Manipulador,), {
+        "timeout": timeout_s, "prazo_cabecalhos_s": prazo_cabecalhos_s, "prazo_corpo_s": prazo_corpo_s})
     servidor = Servidor((contrato.ENDERECO, porta), manipulador, api=api, estatico=estatico,
                         max_conexoes=max_conexoes, registrar=registrar)
     api.porta = servidor.server_address[1]

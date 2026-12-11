@@ -335,3 +335,8 @@ def trava_no_painel() -> str:
     return cortar("[Gravidade ALTA] Várias senhas erradas seguidas no painel do guardião.\n"
                   "A entrada ficou mais lenta. Se não foi você, alguém está tentando adivinhar a senha. "
                   "O guardião segue protegendo.")
+
+
+def pendencias_demais() -> str:
+    return cortar("O painel pediu confirmações demais nesta hora. "
+                  "Se não foi você, troque a senha do painel: sudo guardiao painel-senha")

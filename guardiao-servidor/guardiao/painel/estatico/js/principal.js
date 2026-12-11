@@ -354,7 +354,7 @@ async function iniciarPainel() {
     aoSoltarTudo: soltarTudo,
     aoCancelarPendencia: cancelarPendencia,
   });
-  conversa = criarConversa(document.body, { estado, pedir, avisar });
+  conversa = criarConversa(document.body, { estado, pedir, avisar, confirmar });
   cancelarAssinatura = assinar((est, chaves) => {
     if (!casca || minhaGeracao !== geracao) return;
     casca.atualizar(est);

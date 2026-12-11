@@ -53,6 +53,10 @@ MAX_LINHA_RESPOSTA = 500
 TEXTO_AGUARDANDO = ("Pedido guardado. Para aplicar, responda ao Guardião no Telegram com o código que ele acabou de "
                     "mandar. Sem Telegram: rode sudo guardiao painel-confirmar no servidor.")
 TEXTO_JA_HA = "já há um pedido aguardando confirmação"
+TEXTO_PENDENCIAS_DEMAIS = "pedidos demais nesta hora; tente mais tarde"
+TEXTO_TESTE_RECENTE = "o alerta de teste já foi mandado há pouco; espere alguns minutos"
+TEXTO_RECARREGOU = "o guardião recarregou; pergunte de novo"
+HORA_S = 3600
 TEXTO_EXPLICAR = "explicação indisponível"
 MAX_ESPERA_EXPLICAR = 3
 IDADE_MAX_EXPLICAR_S = 90
@@ -150,6 +154,10 @@ class Guardiao:
         self._recarregar = False
         self._avisos_painel: dict = {}
         self._excesso_em = None
+        self._criadas_em: collections.deque = collections.deque()  # instantes das pendências criadas na última hora
+        self._pendencias_demais_em = None   # último aviso ao dono de pendências demais
+        self._teste_alerta_em = None        # último testar_alerta vindo do painel
+        self._restos_em = None              # último registro de restos na fila
 
     # -- memória --------------------------------------------------------------------
     def _memoria_inicial(self) -> dict:
@@ -302,6 +310,11 @@ class Guardiao:
             if self._troca.conferir() is not None:
                 return []
             pedidos, _descartados = self._troca.consumir()
+            if getattr(self._troca, "restos", False):
+                agora = self._ciclo["_agora"]
+                if self._restos_em is None or not 0 <= tempo.idade(self._restos_em, agora) < HORA_S:
+                    self._restos_em = agora
+                    self.amb.diario.registrar("painel", motivo="restos na fila do painel que não saem")
             if self._troca.excedeu:
                 agora = self._ciclo["_agora"]
                 if self._excesso_em is None or not 0 <= tempo.idade(self._excesso_em, agora) < EXCESSO_S:
@@ -356,6 +369,9 @@ class Guardiao:
             self._pedido_de_explicacao(pedido)
         else:
             aberta = self._pendencias.aberta(self.amb.relogio())
+            if comando == "testar_alerta" and not self._teste_alerta_livre():
+                self._responder(pedido, "recusado", TEXTO_TESTE_RECENTE)
+                return
             if comando == "propor_base" and aberta is not None and aberta["pedido"].get("comando") == "aprovar_base":
                 self._responder(pedido, "recusado", "há uma aprovação de linha de base aguardando confirmação; "
                                                     "cancele esse pedido antes de criar outra proposta")
@@ -363,6 +379,36 @@ class Guardiao:
             texto = self._funcao_atender()(self.amb, self.executor, comando, dict(argumentos), contrato.ORIGEM,
                                            self._foto_atual(), self.memoria)
             self._responder(pedido, "recusado" if self._recusou(comando, texto) else "atendido", texto)
+
+    def _teste_alerta_livre(self) -> bool:
+        """testar_alerta do painel: no máximo um a cada INTERVALO_TESTE_ALERTA_S (marca quando libera)."""
+        agora = self.amb.relogio()
+        if self._teste_alerta_em is not None \
+                and 0 <= tempo.idade(self._teste_alerta_em, agora) < contrato.INTERVALO_TESTE_ALERTA_S:
+            return False
+        self._teste_alerta_em = agora
+        return True
+
+    def _pendencias_livres(self, agora) -> bool:
+        """No máximo MAX_PENDENCIAS_HORA pendências por hora corrida; passou, registra e avisa uma vez por hora."""
+        while self._criadas_em and not 0 <= tempo.idade(self._criadas_em[0], agora) < HORA_S:
+            self._criadas_em.popleft()
+        if len(self._criadas_em) < contrato.MAX_PENDENCIAS_HORA:
+            return True
+        if self._pendencias_demais_em is None or not 0 <= tempo.idade(self._pendencias_demais_em, agora) < HORA_S:
+            self._pendencias_demais_em = agora
+            self.amb.diario.registrar("painel", motivo="pendências demais nesta hora")
+            self._avisar(mensagens.pendencias_demais(), urgente=True)
+        return False
+
+    def _expirar_explicacoes(self) -> None:
+        """Responde "expirado" a cada explicação que ainda espera (o laço vai acabar)."""
+        while self._explicar:
+            try:
+                pedido, _quando = self._explicar.popleft()
+            except IndexError:
+                break
+            self._responder(pedido, "expirado", TEXTO_RECARREGOU)
 
     def _pedido_de_explicacao(self, pedido) -> None:
         """Guarda o pedido para a thread do cérebro; sem resposta, o painel vê "pendente"."""
@@ -499,6 +545,10 @@ class Guardiao:
         if self._pendencias.aberta(agora) is not None:
             self._responder(pedido, "recusado", TEXTO_JA_HA)
             return
+        if not self._pendencias_livres(agora):
+            self._responder(pedido, "recusado", TEXTO_PENDENCIAS_DEMAIS)
+            return
+        self._criadas_em.append(agora)
         self.amb.diario.registrar("painel", depois={"comando": comando}, motivo=f"pendência criada: {comando}")
         if comando == "aprovar_base":
             # A aprovação vale para ESTA proposta: se o arquivo for trocado até a confirmação, nada é aprovado.
@@ -1115,6 +1165,8 @@ class Guardiao:
                 resta = self.cfg["vigia"]["rapida_s"] - tempo.idade(inicio, self.amb.relogio())
                 if resta > 0 and not parar.is_set():
                     self.amb.dormir(resta)
+            fim.set()  # antes de responder: a thread do cérebro deste laço não pega mais nada
+            self._expirar_explicacoes()
             try:
                 self.encerrar()
             except Exception:  # noqa: BLE001

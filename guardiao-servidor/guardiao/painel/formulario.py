@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import math
 import re
 from pathlib import Path
 
@@ -184,6 +185,19 @@ def _resposta(ok, problemas, diferencas, candidato, base) -> dict:
     return {"ok": ok, "problemas": problemas, "diferencas": diferencas, "candidato": candidato, "base_sha": base}
 
 
+def _tem_nao_finito(valor, fundo: int = 0) -> bool:
+    """Verdadeiro se houver float não finito (inf, nan) dentro do valor, ou aninhamento absurdo."""
+    if fundo > 32:
+        return True
+    if isinstance(valor, float):
+        return not math.isfinite(valor)
+    if isinstance(valor, dict):
+        return any(_tem_nao_finito(v, fundo + 1) for v in valor.values())
+    if isinstance(valor, (list, tuple)):
+        return any(_tem_nao_finito(v, fundo + 1) for v in valor)
+    return False
+
+
 def conferir(config_atual: dict, mudancas) -> dict:
     """Confere mudanças de config sem aplicar nada. Devolve ok, problemas, diferenças e o candidato."""
     base = sha(config_atual)
@@ -199,6 +213,8 @@ def conferir(config_atual: dict, mudancas) -> dict:
             problemas.append(f"{nome}: campo desconhecido.")
         elif caminho in contrato.SOMENTE_CLI:
             problemas.append(f"{rotulos[caminho]} ({nome}): só pela linha de comando.")
+        elif _tem_nao_finito(mudancas[caminho]):
+            problemas.append(f"{rotulos[caminho]} ({nome}): número inválido (precisa ser finito).")
     if problemas:
         return _resposta(False, problemas, [], None, base)
     trabalho = modelos.descongelar(config_atual)  # cópia nova; as folhas são imutáveis

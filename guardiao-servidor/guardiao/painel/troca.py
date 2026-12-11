@@ -27,6 +27,9 @@ _HORA_S = 3600
 # Uma conta invadida pode encher a fila: o vigia nunca lista nem lê além destes tetos numa chamada.
 _MAX_NOMES = 2048        # nomes da pasta vistos por chamada
 _MAX_LIDOS = 64          # arquivos de pedido abertos e lidos por chamada (o resto é apagado sem ler)
+# Pasta não vazia dentro da fila sai em profundidade limitada; o que sobrar fica para depois (restos).
+_PROFUNDIDADE_MAX = 4
+_MAX_ENTRADAS_REMOCAO = 4096
 
 
 class ErroDeTroca(Exception):
@@ -76,6 +79,49 @@ def _apagar(nome: str, dir_fd: int) -> bool:
         return True
     except OSError:
         pass  # pode ser pasta: tenta rmdir
+    try:
+        os.rmdir(nome, dir_fd=dir_fd)
+        return True
+    except OSError:
+        return False
+
+
+def _remover_dentro(fd: int, profundidade: int, orcamento: list) -> bool:
+    """Esvazia a pasta aberta em `fd`, sem seguir link. Devolve se ficou vazia."""
+    tudo = True
+    with os.scandir(fd) as entradas:
+        nomes = []
+        for entrada in entradas:
+            if orcamento[0] <= 0:
+                return False
+            orcamento[0] -= 1
+            nomes.append(entrada.name)
+    for nome in nomes:
+        if not _remover_arvore(nome, fd, profundidade, orcamento):
+            tudo = False
+    return tudo
+
+
+def _remover_arvore(nome: str, dir_fd: int, profundidade: int = 0, orcamento: list | None = None) -> bool:
+    """Apaga `nome` (arquivo, link ou pasta com conteúdo) por descritor, até _PROFUNDIDADE_MAX níveis
+    e _MAX_ENTRADAS_REMOCAO entradas. Link é só apagado, nunca seguido. Devolve se saiu."""
+    if orcamento is None:
+        orcamento = [_MAX_ENTRADAS_REMOCAO]
+    if _apagar(nome, dir_fd):
+        return True
+    if profundidade >= _PROFUNDIDADE_MAX:
+        return False
+    try:
+        fd = os.open(nome, _O_PASTA, dir_fd=dir_fd)
+    except OSError:
+        return False
+    try:
+        if not _remover_dentro(fd, profundidade + 1, orcamento):
+            return False
+    except OSError:
+        return False
+    finally:
+        os.close(fd)
     try:
         os.rmdir(nome, dir_fd=dir_fd)
         return True
@@ -135,6 +181,7 @@ class Troca:
         self.relogio = relogio
         self.uid_vigia = os.geteuid() if uid_vigia is None else uid_vigia
         self.excedeu = False
+        self.restos = False      # algo na fila que não saiu nem com a remoção em profundidade
         self._aceitos = deque()  # instantes (s) dos pedidos aceitos na última hora
 
     # -- conferência ---------------------------------------------------------------------------
@@ -260,7 +307,7 @@ class Troca:
         try:
             fd = os.open(nome, _O_LER, dir_fd=fd_pasta)
         except OSError:
-            _apagar(nome, fd_pasta)
+            self._tirar(nome, fd_pasta)
             return None
         try:
             st = os.fstat(fd)
@@ -275,7 +322,7 @@ class Troca:
             return None
         finally:
             os.close(fd)
-            _apagar(nome, fd_pasta)  # apaga antes de interpretar
+            self._tirar(nome, fd_pasta)  # apaga antes de interpretar
 
     def _interpretar(self, nome: str, bruto: bytes, agora):
         try:
@@ -295,6 +342,7 @@ class Troca:
     def consumir(self):
         """(pedidos válidos em ordem de modificação, quantos itens foram descartados)."""
         self.excedeu = False
+        self.restos = False
         fd = self._abrir_fila()
         if fd is None:
             return [], 0
@@ -313,11 +361,11 @@ class Troca:
                         self._temporario(nome, fd, agora.timestamp())
                         continue
                     if not contrato.E_NOME_PEDIDO.fullmatch(nome):
-                        _apagar(nome, fd)
+                        self._tirar(nome, fd)
                         descartados += 1
                         continue
                     if abertos >= _MAX_LIDOS:  # fila cheia demais: sai sem ler, para não gastar a memória do vigia
-                        _apagar(nome, fd)
+                        self._tirar(nome, fd)
                         descartados += 1
                         self.excedeu = True
                         continue
@@ -350,6 +398,21 @@ class Troca:
             return pedidos, descartados
         finally:
             os.close(fd)
+
+    def _tirar(self, nome: str, fd: int) -> None:
+        """Apaga um item da fila, pasta cheia inclusive; o que não sai marca `restos`."""
+        try:
+            saiu = _remover_arvore(nome, fd)
+        except Exception:  # noqa: BLE001 - nunca levanta por causa de um item da fila
+            saiu = False
+        if not saiu:
+            try:
+                os.stat(nome, dir_fd=fd, follow_symlinks=False)
+            except FileNotFoundError:
+                return  # já não existe
+            except OSError:
+                pass
+            self.restos = True
 
     @staticmethod
     def _temporario(nome: str, fd: int, agora_s: float) -> None:

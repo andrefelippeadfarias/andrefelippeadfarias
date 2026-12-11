@@ -413,10 +413,15 @@ class TestSeguranca(BaseApi):
         self.assertEqual(len(self.fonte.deixados), 1)
 
     def test_host(self):
-        for host in ("evil.com", "127.0.0.1:9999", "", None, "127.0.0.1", "localhost", "painel.exemplo.com"):
+        # Nome de fora, IP de fora, nome parecido e porta impossível: recusados (barra a troca de DNS).
+        for host in ("evil.com", "", None, "painel.exemplo.com", "10.0.0.5:8787", "127.0.0.1.evil.com", "localhost.evil.com",
+                     "evil.com:8787", "127.0.0.2:8787", "localhost:0", "localhost:99999", "localhost:abc", "localhost:",
+                     "[::1]:8787", "127.0.0.1:8787@evil.com", "x" * 400):
             self.assertErro(self.pedir("GET", "/api/sessao", host=host), 421, "host")
-        for host in (HOST, f"localhost:{PORTA}", f"LOCALHOST:{PORTA}"):
-            self.assertEqual(self.pedir("GET", "/api/sessao", host=host).status, 200)
+        # localhost e 127.0.0.1 valem com qualquer porta: o túnel pode usar outra porta no computador do dono.
+        for host in (HOST, f"localhost:{PORTA}", f"LOCALHOST:{PORTA}", "localhost:8790", "127.0.0.1:9999", "localhost",
+                     "127.0.0.1"):
+            self.assertEqual(self.pedir("GET", "/api/sessao", host=host).status, 200, host)
         self.api.configurar({"nomes": ["painel.exemplo.com"]})
         for host in ("painel.exemplo.com", "Painel.Exemplo.com:443", f"painel.exemplo.com:{PORTA}"):
             self.assertEqual(self.pedir("GET", "/api/sessao", host=host).status, 200)

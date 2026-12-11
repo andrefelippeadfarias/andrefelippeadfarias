@@ -22,13 +22,14 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+import guardiao
 from guardiao import higiene, tempo
 from guardiao.painel import autenticacao, contrato, vitais
 from guardiao.painel.api import Api, Pedido
 from guardiao.painel.demonstracao import FonteDemonstracao
 from guardiao.painel.troca import FonteReal
 
-VERSAO = "1.1.0"
+VERSAO = guardiao.__version__
 PASTA_ESTATICA = Path(__file__).resolve().parent / "estatico"
 LIMITE_CABECALHOS = 16 * 1024
 MAX_ARQUIVO = 2 * 1024 * 1024

@@ -3,5 +3,7 @@
 *.service text eol=lf
 *.timer text eol=lf
 *.rules text eol=lf
+# o atalho do Windows precisa de CRLF
+*.bat text eol=crlf
 # amostras reais ficam byte a byte como foram capturadas (o sshd escreve CRLF)
 tests/amostras/** -text

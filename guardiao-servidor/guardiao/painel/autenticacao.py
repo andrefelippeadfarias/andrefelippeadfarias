@@ -258,6 +258,12 @@ class Sessoes:
             return None, None
         return achado, sessao
 
+    def ajustar_inatividade(self, segundos: int) -> None:
+        """Muda o prazo sem uso (vale para as próximas renovações; as sessões abertas seguem até renovar)."""
+        if isinstance(segundos, int) and not isinstance(segundos, bool) and segundos > 0:
+            with self._trava:
+                self._inatividade_s = segundos
+
     def abrir(self) -> tuple:
         """Abre uma sessão e devolve (cookie, csrf). No máximo, derruba a mais antiga."""
         cookie = bytes(self._sorteio(32)).hex()

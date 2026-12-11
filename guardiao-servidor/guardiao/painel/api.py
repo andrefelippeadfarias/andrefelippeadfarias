@@ -26,6 +26,7 @@ MAX_PULSO = 60
 TENTATIVA_DE_TRAVA = 5
 _E_ACAO = re.compile(r"ac-[0-9a-f]{12}")
 _E_CONVERSA = re.compile(r"/api/conversa/([0-9a-f]{32})")
+_E_HOST_LOCAL = re.compile(r"(?:127\.0\.0\.1|localhost)(?::[0-9]{1,5})?")
 _ESTADOS_FINAIS = ("atendido", "recusado", "expirado")
 
 # rota -> (método, exige sessão, renova o prazo)
@@ -71,7 +72,7 @@ _MENSAGENS = {
     "comando_interno": "Esse pedido não pode ser feito pela tela.",
     "nao_encontrado": "Não achei o que foi pedido.",
     "metodo": "Método não aceito nesta rota.",
-    "host": "Endereço do painel fora da lista. Use 127.0.0.1 ou um nome de painel.nomes.",
+    "host": "Endereço do painel fora da lista. Use localhost, 127.0.0.1 ou um nome de painel.nomes.",
     "devagar": "Pedidos demais. Espere um pouco.",
     "sem_instantaneo": "O Guardião ainda não publicou nada.",
     "senha_nao_definida": "A senha do painel ainda não foi definida. Rode: sudo guardiao painel-senha",
@@ -236,8 +237,9 @@ class Api:
         minutos = painel_cfg.get("sessao_min")
         if _e_int(minutos) and 1 <= minutos <= 24 * 60:
             self.sessao_min = minutos
-            if hasattr(self.sessoes, "_inatividade_s"):
-                self.sessoes._inatividade_s = minutos * 60  # noqa: SLF001 - Sessoes não expõe o ajuste
+            ajustar = getattr(self.sessoes, "ajustar_inatividade", None)
+            if callable(ajustar):
+                ajustar(minutos * 60)
         self.https = painel_cfg.get("https") is True
         nomes = painel_cfg.get("nomes")
         if isinstance(nomes, (list, tuple)):
@@ -253,11 +255,19 @@ class Api:
 
     # -- conferências ----------------------------------------------------------------------
     def host_valido(self, host) -> bool:
-        """Host aceito: 127.0.0.1 e localhost na porta, ou um nome de painel.nomes."""
-        if not isinstance(host, str) or not host:
+        """Host aceito: 127.0.0.1 e localhost (com qualquer porta), ou um nome de painel.nomes.
+
+        A porta de 127.0.0.1 e de localhost é livre porque o túnel SSH pode usar outra porta no computador
+        do dono. A troca de DNS (rebinding) continua barrada: o navegador da vítima manda o nome do site
+        do atacante, que nunca é `localhost` nem `127.0.0.1`.
+        """
+        if not isinstance(host, str) or not host or len(host) > 300:
             return False
         host = host.strip().lower()
-        aceitos = {f"127.0.0.1:{self.porta}", f"localhost:{self.porta}"}
+        if _E_HOST_LOCAL.fullmatch(host):
+            porta = host.partition(":")[2]
+            return not porta or 1 <= int(porta) <= 65535
+        aceitos = set()
         for nome in self.nomes:
             aceitos.update((nome, f"{nome}:{self.porta}", f"{nome}:443"))
         return host in aceitos

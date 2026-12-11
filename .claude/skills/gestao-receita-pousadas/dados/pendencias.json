@@ -2002,6 +2002,14 @@
       "urgencia": 4,
       "texto": "Vigia (11/12 10:53): 3 cancelamentos da Booking na King Spa 7 em 1h30 (12→14/12, 11→15/12 e 19→21/02/2027), junto com 6 reservas antigas alteradas. Confirmar com a recepção ou com os hóspedes se foram eles (Booking foi invadida em 03/11). Os cancelamentos desfizeram o overbooking de 12/12. | 13:53: segunda rajada: 4 cancelamentos da Booking entre 12:14 e 13:37 BRT (King Spa 7 13→15/12, 14/12 e 16/12; Panorâmica I 28→30/12), junto com 2 reservas diretas novas (King Spa 7 18→20/12, Moinhos 11→13/12). Padrão de ontem: troca de canal pela recepção? Confirmar.",
       "atualizado_em": "2026-12-11"
+    },
+    {
+      "id": "estudo-fev-2027-suites-entrada",
+      "responsavel": "dono",
+      "desde": "2026-12-11",
+      "urgencia": 4,
+      "texto": "Estudo de fevereiro de 2027 (pricelabs/estudo-fevereiro-2027-suites-de-entrada.md): vender primeiro a Moinhos e a Mansão, R$ 50 mil em cada hotel. Nada gravado. Decisões do dono antes de implementar: (1) Mansão a 80% da King Spa 2 ou pode ficar abaixo; (2) 50 mil = faturamento ou líquido; (3) preços de entrada e escada (libera a Moinhos abaixo do F2 de R$ 1.220 e troca a Regra G da Mansão em fevereiro); (4) estadia 1 noite seg/qua nas duas; (5) extranet: hidromassagem nas comodidades da Villa e estadia mínima. O Carnaval vende com 30 a 60 dias: decidir até ~18/12.",
+      "atualizado_em": "2026-12-11"
     }
   ],
   "versao": "2026-11-12T13"

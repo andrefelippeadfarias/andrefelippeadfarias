@@ -44,7 +44,15 @@ class TestExemplo(unittest.TestCase):
             self.assertIn(resultado["id"], modelos.ids_do_catalogo("verificacoes"))
 
     def test_o_exemplo_traz_texto_de_invasor_para_os_testes_da_tela(self):
-        self.assertIn("<img src=x onerror=alert(1)>", json.dumps(exemplo(), ensure_ascii=False))
+        texto = json.dumps(exemplo(), ensure_ascii=False)
+        for isca in ("<img src=x onerror=alert(1)>", "<script>alert(2)</script>", "<svg onload=alert(4)>",
+                     "onerror=alert(5)", "<i>teste</i>"):
+            self.assertIn(isca, texto)
+
+    def test_o_exemplo_traz_uma_pendencia_sem_codigo(self):
+        pendencias = exemplo()["pendencias"]
+        self.assertEqual(len(pendencias), 1)
+        self.assertNotIn("codigo", pendencias[0])
 
 
 class TestConferidor(unittest.TestCase):
@@ -97,11 +105,12 @@ class TestConferidor(unittest.TestCase):
     def test_fatos(self):
         self.acusa(lambda d: d["fatos"].update({"Tipo Ruim": d["fatos"]["maquina"]}), "nome de tipo inválido")
         self.acusa(lambda d: d["fatos"]["processo"]["itens"][0].update(hostis=["nao_existe"]), "hostis")
-        self.acusa(lambda d: d["fatos"]["processo"]["itens"][0]["dados"].update(cmdline="x" * 401), "hostis")
+        self.acusa(lambda d: d["fatos"]["processo"]["itens"][0]["dados"].update(cmdline="x" * 201), "hostis")
         self.acusa(lambda d: d["fatos"]["maquina"].pop("total"), "falta a chave total")
 
     def test_hostil_do_evento_tem_teto(self):
-        self.acusa(lambda d: d["eventos"][0]["hostil"].update(cmdline="x" * 401), "eventos[0].hostil")
+        self.acusa(lambda d: d["eventos"][0]["hostil"].update(cmdline="x" * 201), "eventos[0].hostil")
+        self.acusa(lambda d: d["eventos"][0].pop("do_diario"), "falta a chave do_diario")
 
     def test_series(self):
         self.acusa(lambda d: d["series"].update(passo_s=10), "series.passo_s")
@@ -127,8 +136,9 @@ class TestConferidor(unittest.TestCase):
         pendencia = {"tipo": "config", "id_pedido": "f" * 32, "criada_em": "2026-12-11T12:00:00Z",
                      "expira_em": "2026-12-11T12:10:00Z", "mudancas": ["ssh.limiar_falhas"]}
         d = exemplo()
-        d["pendencias"].append(dict(pendencia))
+        d["pendencias"] = [dict(pendencia)]
         self.assertEqual(contrato.conferir_instantaneo(d), [])
+        self.acusa(lambda d: d["pendencias"][0].update(codigo="123456"), "chave fora do contrato")
         self.acusa(lambda d: d["pendencias"].append(dict(pendencia, id_pedido="curto")), "id_pedido")
 
     def test_no_maximo_50_problemas(self):
@@ -163,8 +173,21 @@ class TestPedidosERespostas(unittest.TestCase):
 
     def test_listas_de_comandos(self):
         self.assertEqual(len(set(contrato.COMANDOS_DO_PAINEL)), len(contrato.COMANDOS_DO_PAINEL))
-        self.assertLessEqual(set(contrato.COMANDOS_SEM_REFORCO), set(contrato.COMANDOS_DO_PAINEL))
-        self.assertLessEqual(set(contrato.COMANDOS_INTERNOS), set(contrato.COMANDOS_DO_PAINEL))
+        self.assertEqual(set(contrato.COMANDOS_DO_PAINEL), set(contrato.COMANDOS_COM_CONFIRMACAO)
+                         | set(contrato.COMANDOS_DIRETOS) | set(contrato.COMANDOS_INTERNOS))
+        self.assertLessEqual(set(contrato.COMANDOS_SO_DO_PAINEL), set(contrato.COMANDOS_DO_PAINEL))
+        # Confirmar e cancelar nunca vêm do painel: é o outro canal.
+        self.assertEqual(set(contrato.COMANDOS_DE_CONFIRMACAO) & set(contrato.COMANDOS_DO_PAINEL), set())
+
+    def test_tudo_o_que_afrouxa_a_protecao_pede_confirmacao(self):
+        for comando in ("config_aplicar", "aprovar_base", "parar", "modo", "soltar_tudo", "isolar", "desbloquear",
+                        "desfazer"):
+            with self.subTest(comando):
+                self.assertIn(comando, contrato.COMANDOS_COM_CONFIRMACAO)
+        # Os comandos antigos do vigia que o painel pode pedir sem confirmação só apertam ou não mudam a proteção.
+        from guardiao import principal
+        antigos_diretos = set(contrato.COMANDOS_DIRETOS) & set(principal.COMANDOS)
+        self.assertEqual(antigos_diretos, {"retomar", "encerrar", "testar_alerta"})
         # O ensaio do firewall e a avaliação do modelo ficam só na linha de comando.
         self.assertNotIn("ensaio", contrato.COMANDOS_DO_PAINEL)
         self.assertNotIn("registrar_avaliacao", contrato.COMANDOS_DO_PAINEL)
@@ -173,7 +196,7 @@ class TestPedidosERespostas(unittest.TestCase):
         self.assertEqual(contrato.ENDERECO, "127.0.0.1")
 
     def test_somente_cli_protege_os_segredos_e_o_proprio_painel(self):
-        for chave in ("telegram.arquivo_token", "painel.ligado", "painel.porta", "painel.confirmar_pelo_telegram"):
+        for chave in ("telegram.arquivo_token", "painel.ligado", "painel.porta", "painel.conta", "painel.pasta_troca"):
             self.assertIn(chave, contrato.SOMENTE_CLI)
         # As chaves que já existem no config têm de existir de verdade (as de `painel.` chegam com a seção nova).
         conhecidas = config.chaves()

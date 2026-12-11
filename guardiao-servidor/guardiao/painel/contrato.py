@@ -15,6 +15,10 @@ VERSAO_INSTANTANEO = 1
 # -- onde as coisas ficam ------------------------------------------------------------------
 ENDERECO = "127.0.0.1"  # fixo de propósito: o painel nunca escuta fora do próprio servidor
 PORTA_PADRAO = 8787
+PORTA_DEMONSTRACAO = 8788
+SENHA_DEMONSTRACAO = "demonstracao"  # só vale com --demonstracao, que não tem dado nem comando de verdade
+CONTA_PADRAO = "guardiao-painel"
+RECARREGAR = 75                  # código com que o laço pede ao comando `vigiar` para recarregar o config
 PASTA_TROCA_PADRAO = "/run/guardiao-painel"
 ARQUIVO_SENHA_PADRAO = "/var/lib/guardiao-painel/senha.json"
 PASTA_SAIDA = "saida"            # o vigia grava, o painel lê
@@ -30,7 +34,7 @@ MAX_INSTANTANEO = 4 * KIBI * KIBI
 MAX_PEDIDO = 300 * KIBI          # o config inteiro (até 256 KiB) cabe num pedido
 MAX_CORPO_HTTP = 300 * KIBI
 MAX_TEXTO = 8192                 # maior string aceita dentro do instantâneo
-MAX_HOSTIL = 400                 # corte de um campo hostil antes de ir ao navegador
+MAX_HOSTIL = 200                 # corte de um campo hostil antes de ir ao navegador
 MAX_PROFUNDIDADE = 8
 MAX_EVENTOS = 300
 MAX_ACOES = 300
@@ -40,20 +44,33 @@ MAX_PONTOS_SERIE = 1440          # 24 h de minutos
 PASSO_SERIE_S = 60
 MAX_PEDIDOS_POR_CICLO = 20
 MAX_PEDIDOS_HORA = 240
+IDADE_MAX_PEDIDO_S = 120         # pedido mais velho que isto (ou do futuro) é descartado
 MAX_RESPOSTAS = 200
 VALIDADE_RESPOSTA_S = 3600
 VALIDADE_CONFIRMACAO_S = 600
+MAX_ERROS_DE_CODIGO = 3          # códigos errados que cancelam a pendência
+INTERVALO_CONFIG_S = 120         # no máximo uma aplicação de config a cada tanto
+MAX_AVISOS_POR_MINUTO = 1        # avisos de cada tipo que o vigia repassa ao Telegram
 MAX_MENSAGEM_CONVERSA = 500
+MAX_PEDIDO_EXPLICAR = 4 * KIBI   # pergunta do dono mais as linhas da resposta
 MAX_EXPLICACAO = 600
+PRAZO_EXPLICAR_S = 45
 
 # -- pedidos -------------------------------------------------------------------------------
-COMANDOS_DO_PAINEL = ("parar", "retomar", "modo", "desfazer", "desbloquear", "soltar_tudo", "isolar", "encerrar",
-                      "aprovar_base", "testar_alerta", "propor_base", "rodar_checklist", "config_aplicar",
-                      "aviso_painel")
-# Pedidos que a tela faz sem a sessão reforçada (não mudam proteção nenhuma).
-COMANDOS_SEM_REFORCO = ("testar_alerta", "propor_base", "rodar_checklist")
-# Só o próprio servidor do painel deixa este pedido; a rota /api/comando o recusa.
-COMANDOS_INTERNOS = ("aviso_painel",)
+# Tudo o que afrouxa a proteção: o vigia guarda como pendência e só aplica com a confirmação de
+# outro canal (o código pelo Telegram do dono, ou `guardiao painel-confirmar` no terminal de root).
+COMANDOS_COM_CONFIRMACAO = ("config_aplicar", "aprovar_base", "parar", "modo", "soltar_tudo", "isolar",
+                            "desbloquear", "desfazer")
+# Atendidos no ciclo, sem confirmação.
+COMANDOS_DIRETOS = ("retomar", "encerrar", "testar_alerta", "propor_base", "rodar_checklist", "cancelar_pendencia")
+# Só o próprio servidor do painel deixa estes pedidos; a rota /api/comando os recusa.
+COMANDOS_INTERNOS = ("aviso_painel", "explicar")
+COMANDOS_DO_PAINEL = COMANDOS_COM_CONFIRMACAO + COMANDOS_DIRETOS + COMANDOS_INTERNOS
+# Comandos que não existiam antes do painel: o vigia só os aceita com a origem "painel".
+COMANDOS_SO_DO_PAINEL = ("propor_base", "rodar_checklist", "config_aplicar", "cancelar_pendencia", "aviso_painel",
+                         "explicar")
+# Confirmação e cancelamento da pendência: só do Telegram do dono e da linha de comando.
+COMANDOS_DE_CONFIRMACAO = ("confirmar", "cancelar")
 TIPOS_DE_AVISO = ("entrada", "trava")
 CAMPOS_PEDIDO = ("id", "comando", "argumentos", "quando")
 CAMPOS_RESPOSTA = ("id", "comando", "quando", "estado", "texto")
@@ -63,8 +80,7 @@ E_NOME_PEDIDO = re.compile(r"[0-9a-f]{32}\.json")
 E_CODIGO = re.compile(r"[0-9]{6}")
 # Chaves do config que o painel nunca muda: só a linha de comando ou o editor de texto do dono.
 SOMENTE_CLI = ("dados.pasta", "telegram.arquivo_token", "backup.arquivo_senha", "batimento.arquivo_url",
-               "painel.ligado", "painel.porta", "painel.pasta_troca", "painel.arquivo_senha",
-               "painel.confirmar_pelo_telegram")
+               "painel.ligado", "painel.porta", "painel.conta", "painel.pasta_troca", "painel.arquivo_senha")
 
 # -- séries por minuto ---------------------------------------------------------------------
 SERIES = ("ssh_falhas", "ssh_entradas", "eventos", "eventos_graves", "acoes", "bloqueios", "web_erros",
@@ -103,7 +119,7 @@ _FORMA = {
 }
 _ITEM = {
     "eventos": {"id": "str", "detector": "str", "titulo": "str", "quando": "instante", "gravidade": "str",
-                "entidade": "dict", "resumo": "dict", "hostil": "dict", "decisao": "dict?"},
+                "entidade": "dict", "resumo": "dict", "hostil": "dict", "do_diario": "bool", "decisao": "dict?"},
     "acoes": {"seq": "int", "ts": "instante", "registro": "str", "tipo": "str?", "titulo": "str", "alvo": "dict",
               "id": "str?", "motivo": "str", "origem": "str?", "evento": "str?"},
     "valendo": {"id": "str", "tipo": "str", "titulo": "str", "alvo": "dict", "desde": "instante",
@@ -318,7 +334,8 @@ def resposta_valida(resposta) -> bool:
             and _CONTROLE.search(resposta["texto"]) is None)
 
 
-__all__ = ["VERSAO_INSTANTANEO", "ENDERECO", "PORTA_PADRAO", "PASTA_TROCA_PADRAO", "ARQUIVO_SENHA_PADRAO",
-           "PASTA_SAIDA", "PASTA_PEDIDOS", "PASTA_RESPOSTAS", "ARQUIVO_INSTANTANEO", "ARQUIVO_CONFIG", "ORIGEM",
-           "COMANDOS_DO_PAINEL", "COMANDOS_SEM_REFORCO", "COMANDOS_INTERNOS", "TIPOS_DE_AVISO", "SOMENTE_CLI",
-           "SERIES", "conferir_instantaneo", "pedido_valido", "resposta_valida"]
+__all__ = ["VERSAO_INSTANTANEO", "ENDERECO", "PORTA_PADRAO", "PORTA_DEMONSTRACAO", "PASTA_TROCA_PADRAO",
+           "ARQUIVO_SENHA_PADRAO", "CONTA_PADRAO", "RECARREGAR", "PASTA_SAIDA", "PASTA_PEDIDOS", "PASTA_RESPOSTAS",
+           "ARQUIVO_INSTANTANEO", "ARQUIVO_CONFIG", "ORIGEM", "COMANDOS_DO_PAINEL", "COMANDOS_COM_CONFIRMACAO",
+           "COMANDOS_DIRETOS", "COMANDOS_INTERNOS", "COMANDOS_SO_DO_PAINEL", "COMANDOS_DE_CONFIRMACAO",
+           "TIPOS_DE_AVISO", "SOMENTE_CLI", "SERIES", "conferir_instantaneo", "pedido_valido", "resposta_valida"]

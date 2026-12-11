@@ -8353,6 +8353,29 @@ A rotina aplica o degrau em cada venda ou cancelamento dessas noites. O motor de
 - o texto do Instagram;
 - o passo a passo da extranet.
 
+## 11/12/2026 16:53 BRT — rotina leve: reserva direta trocada de quarto e de datas (King Spa 2 de 15-17/12 para King Spa 7 de 12-14/01); Mansão de 16/12 sobe um passo pela Regra G
+
+**Beds24 desde 13:53:**
+- Nenhuma reserva nova e nenhum cancelamento.
+- 3 reservas diretas antigas alteradas, duas com chegada hoje (Panorâmica I e King Spa 7).
+- Uma delas (97387346, 3 noites) trocou de quarto e de datas: no inventário, a King Spa 2 liberou 1 unidade em 15, 16 e 17/12 (agora 0/2 vendidas) e a King Spa 7 vendeu 1 em 12, 13 e 14/01 (2/7).
+- Vigia: só "reserva sem valor" (limite conhecido da leitura). Nenhuma reserva abaixo do planejado.
+- Logs do PriceLabs: só gravações da skill (a última, a de fevereiro, às 16:26).
+
+**King Spa 2 recalculada** às 16:58 (resta 1 recálculo até amanhã 07:57).
+- O motor propôs subir 15-17/12 (R$ 1.216 → R$ 1.399, R$ 1.478 → R$ 1.700, R$ 1.370 → R$ 1.576), porque a Villa segue à frente da curva.
+- **Segurado:** a noite teve unidade reaberta, não venda nova. Pela ordem de 08/12, a subida só vale em noite com venda nova, como fiz às 13:53 com a King Spa 7.
+
+**King Spa 7, 12-14/01 (venda):** não conferido (limite de recálculo: sem cota até 07:57). O degrau fica para a rotina completa de amanhã.
+
+**Gravado e conferido (1 data, 17:04 BRT):**
+
+| Mudança | Onde | Antes | Depois | Como desfazer |
+|---|---|---|---|---|
+| Regra G com trava (a King Spa 2 reaberta virou a suíte com banheira livre mais barata, a R$ 1.478; a Regra G pede R$ 1.330) | Mansão 16/12 | R$ 890 (53%) | R$ 1.018 (75%), estadia 2 mantida | voltar a 53% |
+
+Mansão de 15/12 (R$ 931, preço da ordem do dono) e de 17/12 (R$ 1.170) ficam como estão.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

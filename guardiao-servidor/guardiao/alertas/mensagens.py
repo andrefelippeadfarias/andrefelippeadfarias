@@ -83,7 +83,7 @@ NOTAS = {
     "DIA-07": ("Alguém está procurando serviços de IA e segredos no site. Confira se nenhum arquivo de "
                "segredo está à mostra."),
     "DIA-08": ("O robots.txt não obriga ninguém. Para aliviar o site, ponha limite de taxa no servidor web "
-               "ou na CDN."),
+               "ou na CDN. O nome vem do que o visitante declara; pode ser alguém se passando por ele."),
     "DIA-09": ("Use senhas fortes e segundo fator. Limite o acesso ao wp-login.php e ao SSH."),
     "DIA-10": "Se você não está fazendo manutenção agora, isole o servidor: /isolar 30",
     "DIA-11": ("Se você não usa essa ferramenta, o servidor pode ter sido invadido. Se usa, ponha o nome dela "

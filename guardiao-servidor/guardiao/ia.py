@@ -421,7 +421,7 @@ _BAIXADORES = {"curl": "curl_para_shell", "wget": "wget_para_shell", "fetch": "d
 _PREFIXOS_DE_COMANDO = {"sudo": ("-u", "-g", "-h", "-p", "-c", "-r", "-t", "-d"), "doas": ("-u", "-c"),
                         "env": ("-u", "-c", "-s"), "nohup": (), "nice": ("-n",), "ionice": ("-c", "-n", "-p"),
                         "timeout": ("-s", "-k", "--signal", "--kill-after"), "stdbuf": ("-i", "-o", "-e"),
-                        "setsid": (), "time": ("-f", "-o"), "command": (), "exec": ("-a",)}
+                        "setsid": (), "time": ("-f", "-o"), "command": (), "exec": ("-a",), "busybox": ()}
 _LIMPAR = _ASPAS + "{}"
 _TETO_DE_TRECHO = 300
 
@@ -792,7 +792,7 @@ def contar_invisiveis(texto: str) -> int:
 
 
 _RE_COMANDO_DE_REDE = re.compile(
-    r"(?:^|[^a-z0-9_-])(?:curl|wget)\s+[-\"'$h]"
+    r"(?:^|[^a-z0-9_-])(?:curl|wget|aria2c)\s+\S"
     r"|(?:^|[^a-z0-9_-])n(?:c|cat)\s+[-0-9]"
     r"|(?:^|[^a-z0-9_-])(?:ba)?sh\s+-c\b"
     r"|(?:^|[^a-z0-9_-])powershell(?:\.exe)?\s+[-/]|(?:^|[^a-z0-9_-])iex(?![a-z0-9_-])|invoke-expression"
@@ -882,6 +882,19 @@ def _tem_comando(item) -> bool:
     return isinstance(item, dict) and any(str(k).lower() == "command" and v for k, v in item.items())
 
 
+# Chaves cujo valor é um comando a rodar (além de "command", que também marca `executa`).
+_CHAVES_DE_COMANDO = frozenset(("cmd", "run", "script", "shell", "exec", "program"))
+
+
+def _comando_em_texto(valor) -> str:
+    """O comando de uma chave de comando, em texto: aceita texto ou lista de textos. Vazio se não for nenhum."""
+    if isinstance(valor, str):
+        return valor.strip()
+    if isinstance(valor, list) and valor and all(isinstance(x, str) for x in valor):
+        return " ".join(valor).strip()
+    return ""
+
+
 def _analisar_json(texto: str) -> dict | None:
     """Sinais olhando a ESTRUTURA de um JSON: comandos e endereços só nos valores, nunca nos nomes das chaves.
     None quando não é JSON (objeto ou lista) ou passa dos limites de profundidade e de nós."""
@@ -904,8 +917,17 @@ def _analisar_json(texto: str) -> dict | None:
                 nome = str(k).lower()
                 if nome == "hooks" and v:
                     sinais["executa"] = True
-                elif nome == "command" and isinstance(v, str) and v.strip():
+                elif nome == "command" and _comando_em_texto(v):
                     sinais["executa"] = True
+                    argumentos = valor.get("args")
+                    junto = " ".join([_comando_em_texto(v)] + ([x for x in argumentos if isinstance(x, str)]
+                                                               if isinstance(argumentos, list) else []))
+                    if baixa_e_executa(junto) or _RE_COMANDO_DE_REDE.search(junto.lower()):
+                        sinais["comando_de_rede"] = True
+                elif nome in _CHAVES_DE_COMANDO and _comando_em_texto(v):
+                    junto = _comando_em_texto(v)
+                    if baixa_e_executa(junto) or _RE_COMANDO_DE_REDE.search(junto.lower()):
+                        sinais["comando_de_rede"] = True
                 elif nome in _CHAVES_DE_SERVIDORES:
                     itens = v.values() if isinstance(v, dict) else v if isinstance(v, list) else ()
                     if any(_tem_comando(item) for item in itens):
@@ -917,15 +939,10 @@ def _analisar_json(texto: str) -> dict | None:
                     sinais["pula_confirmacoes"] = True
                 pilha.append((v, nome, profundidade + 1))
         elif isinstance(valor, list):
-            textos = [x for x in valor if isinstance(x, str)]
-            if len(textos) > 1 and _RE_COMANDO_DE_REDE.search(" ".join(textos).lower()):
-                sinais["comando_de_rede"] = True
             for item in valor:
                 pilha.append((item, chave, profundidade + 1))
         elif isinstance(valor, str):
             baixo = valor.lower()
-            if _RE_COMANDO_DE_REDE.search(baixo):
-                sinais["comando_de_rede"] = True
             if any(m in baixo for m in _MARCAS_SEM_CONFIRMACAO) or (chave == "approval_policy" and baixo == "never"):
                 sinais["pula_confirmacoes"] = True
             if chave is not None and any(chave.endswith(n) for n in VARIAVEIS_DE_URL_BASE):

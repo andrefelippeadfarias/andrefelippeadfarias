@@ -197,8 +197,56 @@ class TestCriar(BaseIscas):
         self.assertEqual(codigo, 0, texto)
         arquivos = self.ler_config()["iscas"]["arquivos"]
         self.assertEqual(len(arquivos), 32)
-        self.assertIn("não coube em iscas.arquivos", texto)
+        self.assertIn("iscas.arquivos já está cheio (máximo 32)", texto)
+        self.assertEqual(texto.count("  criei "), 1)
         config.carregar(self.arquivo_config)
+
+    def test_config_com_30_cria_so_duas(self):
+        # V4-07: cria só as que cabem, na ordem do plano, e avisa das outras.
+        cheio = [f"/srv/isca{i}" for i in range(30)]
+        self.gravar_config({"dados": {"pasta": self.dados}, **self.CONFIG, "iscas": {"arquivos": cheio}})
+        plano = [i["caminho"] for i in self.plano()]
+        codigo, texto = self.rodar("--confirmar")
+        self.assertEqual(codigo, 0, texto)
+        for caminho in plano[:2]:
+            self.assertTrue(os.path.lexists(self.real(caminho)), caminho)
+            self.assertIn(f"criei {caminho}", texto)
+        for caminho in plano[2:]:
+            self.assertFalse(os.path.lexists(self.real(caminho)), caminho)
+            self.assertIn(f"não criei {caminho}: iscas.arquivos já está cheio (máximo 32). "
+                          f"Tire uma isca antiga do config e rode de novo.", texto)
+        self.assertEqual(self.ler_config()["iscas"]["arquivos"], cheio + plano[:2])
+        self.assertNotIn("não coube", texto)
+        self.assertIn(iscas_ia.PASSO_FINAL, texto)
+
+
+class TestConfigCheio(BaseIscas):
+    def cheio(self):
+        cheio = [f"/srv/isca{i}" for i in range(32)]
+        self.gravar_config({"dados": {"pasta": self.dados}, **self.CONFIG, "iscas": {"arquivos": cheio}})
+
+    def test_confirmar_com_32_nao_cria_nada(self):
+        self.cheio()
+        antes = self.ler_config()
+        codigo, texto = self.rodar("--confirmar")
+        self.assertEqual(codigo, 0, texto)
+        for i in self.plano():
+            self.assertFalse(os.path.lexists(self.real(i["caminho"])), i["caminho"])
+            self.assertIn(f"não criei {i['caminho']}: iscas.arquivos já está cheio (máximo 32). "
+                          f"Tire uma isca antiga do config e rode de novo.", texto)
+        self.assertFalse(os.path.exists(self.real("/root/.config")))
+        self.assertFalse(os.path.exists(self.real("/root/.anthropic")))
+        self.assertNotIn(iscas_ia.PASSO_FINAL, texto)
+        self.assertNotIn("criei ", texto.replace("não criei ", ""))
+        self.assertEqual(self.ler_config(), antes)
+
+    def test_simulacao_com_32_avisa(self):
+        self.cheio()
+        codigo, texto = self.rodar()
+        self.assertEqual(codigo, 0, texto)
+        self.assertNotIn("criaria:", texto)
+        self.assertIn("não criei /root/.anthropic/credentials.old: iscas.arquivos já está cheio (máximo 32).", texto)
+        self.assertNotIn("--confirmar", texto)
 
 
 if __name__ == "__main__":

@@ -605,6 +605,10 @@ TEXTO
 so_regras() {
     # --regras: depois de "sudo guardiao iscas-ia --confirmar". Não muda mais nada do instalador.
     [ "$(id -u)" -eq 0 ] || erro "rode como root: sudo /opt/guardiao/instalacao/instalar.sh --regras"
+    if ! command -v augenrules >/dev/null 2>&1 || [ ! -d "/etc/audit/rules.d" ]; then
+        echo "O auditd não está instalado, então as iscas não ficam vigiadas. Instale com: sudo apt install auditd. Depois rode de novo: sudo /opt/guardiao/instalacao/instalar.sh --regras" >&2
+        exit 1
+    fi
     instalar_regras_auditd
     if command -v systemctl >/dev/null 2>&1; then
         systemctl try-restart guardiao.service || aviso "não consegui reiniciar o guardião"

@@ -130,6 +130,23 @@ class TestScriptsTexto(unittest.TestCase):
         principal = re.search(r"main\(\) \{\n(.*?)\n\}", t, re.S).group(1)
         self.assertRegex(principal, r'ler_opcoes "\$@"\n\s+if \[ "\$REGRAS" -eq 1 \]; then\n\s+so_regras\n\s+exit 0')
 
+    def test_opcao_regras_sem_auditd_falha(self):
+        # V4-05: sem auditd, --regras não diz "Pronto" nem reinicia: avisa e sai com 1.
+        t = self.texto("instalar.sh")
+        corpo = re.search(r"so_regras\(\) \{\n(.*?)\n\}", t, re.S).group(1)
+        checa = 'if ! command -v augenrules >/dev/null 2>&1 || [ ! -d "/etc/audit/rules.d" ]; then'
+        self.assertIn(checa, corpo)
+        bloco = corpo[corpo.index(checa):corpo.index("\n    fi", corpo.index(checa))]
+        self.assertIn("O auditd não está instalado, então as iscas não ficam vigiadas. Instale com: "
+                      "sudo apt install auditd. Depois rode de novo: "
+                      "sudo /opt/guardiao/instalacao/instalar.sh --regras", bloco)
+        self.assertIn("exit 1", bloco)
+        self.assertNotIn("systemctl", bloco)
+        self.assertLess(corpo.index(checa), corpo.index("instalar_regras_auditd"))
+        self.assertLess(corpo.index(checa), corpo.index("systemctl"))
+        funcao = re.search(r"instalar_regras_auditd\(\) \{\n(.*?)\n\}", t, re.S).group(1)
+        self.assertNotIn("exit 1", funcao)  # na instalação completa o auditd continua opcional
+
     def test_desinstalar_pede_apagar(self):
         t = self.texto("desinstalar.sh")
         self.assertIn('"APAGAR"', t)

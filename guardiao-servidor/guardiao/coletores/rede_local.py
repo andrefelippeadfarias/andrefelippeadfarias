@@ -69,10 +69,11 @@ def _analisar_ss_escuta(texto: str) -> list:
     return itens
 
 
-def _analisar_ss_conexoes(texto: str) -> list:
+def _analisar_ss_conexoes(texto: str, todos_pids: bool = False) -> list:
     """`ss -H -n -t -p state established` -> [{'local','porta_local','remoto','porta_remota','pid'}].
 
-    Com `state established` as colunas de protocolo e estado não existem.
+    Com `state established` as colunas de protocolo e estado não existem. Com `todos_pids`, cada item
+    ganha 'pids': todos os pids da linha (um socket herdado aparece em vários processos).
     """
     itens = []
     for linha in texto.splitlines()[:MAX_LINHAS]:
@@ -86,9 +87,13 @@ def _analisar_ss_conexoes(texto: str) -> list:
             remoto, porta_remota = _endereco_porta(partes[3])
         except ValueError:
             continue
-        pid, _ = _pid_e_uid(" ".join(partes[4:]))
-        itens.append({"local": local, "porta_local": porta_local, "remoto": remoto, "porta_remota": porta_remota,
-                      "pid": pid})
+        resto = " ".join(partes[4:])
+        pid, _ = _pid_e_uid(resto)
+        item = {"local": local, "porta_local": porta_local, "remoto": remoto, "porta_remota": porta_remota,
+                "pid": pid}
+        if todos_pids:
+            item["pids"] = sorted({int(m.group(1)) for m in _PID.finditer(resto) if int(m.group(1)) >= 1})
+        itens.append(item)
     return itens
 
 
@@ -259,7 +264,8 @@ def _conexao_saida(c: Coleta, leitor, escutas: list, cache: dict, s=None) -> Non
 
 
 def _cliente_ia(c: Coleta, leitor, escutas: list, cache: dict, s, porta: int) -> None:
-    """Processos ligados à IA local: loopback e porta remota igual à do Ollama.
+    """Processos ligados à IA local: porta remota igual à do Ollama e remoto que é desta máquina
+    (loopback, o próprio endereço local da linha ou um endereço local visto nesta coleta).
 
     Fora: quem escuta na porta (o próprio servidor da IA) e o guardião. Soma por (pid, inicio).
     """
@@ -269,15 +275,22 @@ def _cliente_ia(c: Coleta, leitor, escutas: list, cache: dict, s, porta: int) ->
     servidores = {e["pid"] for e in escutas if e["proto"] == "tcp" and e["porta"] == porta and e["pid"]}
     proprio = os.getpid()
     somas: dict = {}
-    for con in _analisar_ss_conexoes(s.saida):
-        if con["porta_remota"] != porta or higiene.alcance(con["remoto"]) != "loopback":
+    conexoes = _analisar_ss_conexoes(s.saida, todos_pids=True)
+    locais = {e["endereco"] for e in escutas} | {con["local"] for con in conexoes}
+    locais -= {"0.0.0.0", "::"}
+    for con in conexoes:
+        if con["porta_remota"] != porta:
             continue
-        if con["pid"] is None:
+        remoto = con["remoto"]
+        if higiene.alcance(remoto) != "loopback" and remoto != con["local"] and remoto not in locais:
+            continue
+        if not con["pids"]:
             c.erro("cliente_ia", "dono da conexão não visível (falta root)")
             return
-        if con["pid"] in servidores or con["pid"] == proprio:
-            continue
-        somas[con["pid"]] = somas.get(con["pid"], 0) + 1
+        for pid in con["pids"]:
+            if pid in servidores or pid == proprio:
+                continue
+            somas[pid] = somas.get(pid, 0) + 1
     contados: dict = {}
     uids: dict = {}
     for pid, quantas in sorted(somas.items()):

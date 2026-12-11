@@ -308,3 +308,28 @@ class TestClienteIA(Base):
         self.preparar()
         self.sim.programar("ss_conexoes", codigo=1)
         self.assertEqual(self.coletar().erros, {"cliente_ia": "código de saída 1"})
+
+    def test_ollama_pelo_endereco_da_propria_maquina(self):
+        # V4-03: Ollama em 0.0.0.0, cliente conectando em 10.0.0.5:11434.
+        self.processo(904, 8000, "/usr/bin/python3")
+        self.preparar(conexoes=(
+            '0 0 10.0.0.5:50004 10.0.0.5:11434 users:(("python3",pid=904,fd=3))\n'
+            '0 0 10.0.0.5:11434 10.0.0.5:50004 users:(("ollama",pid=900,fd=9))\n'
+            '0 0 10.0.0.5:50010 203.0.113.9:11434 users:(("curl",pid=2200,fd=3))\n'))
+        c = self.coletar()
+        self.assertEqual(c.erros, {})
+        self.assertEqual(list(self.por(c)), ["904-8000"])
+
+    def test_remoto_e_endereco_local_de_outra_linha(self):
+        self.processo(904, 8000, "/usr/bin/python3")
+        self.preparar(conexoes=(
+            '0 0 127.0.0.1:50004 10.0.0.5:11434 users:(("python3",pid=904,fd=3))\n'
+            '0 0 10.0.0.5:22 192.0.2.50:40000 users:(("sshd",pid=700,fd=3))\n'))
+        self.assertEqual(list(self.por(self.coletar())), ["904-8000"])
+
+    def test_varios_processos_na_mesma_linha(self):
+        # V4-04: cada pid da linha conta.
+        self.processo(905, 8100, "/usr/bin/bash")
+        self.processo(906, 8200, "/usr/bin/python3")
+        self.preparar(conexoes='0 0 127.0.0.1:50005 127.0.0.1:11434 users:(("bash",pid=905,fd=3),("python3",pid=906,fd=3))\n')
+        self.assertEqual(sorted(self.por(self.coletar())), ["905-8100", "906-8200"])

@@ -975,20 +975,42 @@ def _cmd_iscas_ia(amb, args, saida, entrada) -> int:
     """Mostra (ou, com --confirmar, cria) as iscas de chave de IA e as põe em iscas.arquivos."""
     itens = iscas_ia.planejar_iscas(amb.cfg, iscas_ia.contas_do_sistema(amb))
     no_config = set(amb.cfg["iscas"]["arquivos"])
+    arquivo = amb.arquivo_config if amb.arquivo_config is not None else Path(args.config)
+    with contextlib.suppress(config.ConfigInvalida, OSError, KeyError, TypeError):
+        no_config |= set(config.carregar(arquivo)["iscas"]["arquivos"])  # o que será gravado é o do arquivo
     faltam = [i for i in itens if not iscas_ia.existe(amb, i["caminho"])]
     existentes = [i for i in itens if i not in faltam]
+    # Só cria o que cabe em iscas.arquivos: isca fora do config fica no disco sem vigia.
+    vagas = max(0, iscas_ia.MAX_ISCAS_NO_CONFIG - len(no_config))
+    cabem, nao_cabem = [], []
+    for i in faltam:
+        if i["caminho"] in no_config:
+            cabem.append(i)
+        elif vagas > 0:
+            cabem.append(i)
+            vagas -= 1
+        else:
+            nao_cabem.append(i)
+    cheio = [f"  não criei {i['caminho']}: iscas.arquivos já está cheio (máximo {iscas_ia.MAX_ISCAS_NO_CONFIG}). "
+             f"Tire uma isca antiga do config e rode de novo." for i in nao_cabem]
     if not args.confirmar:
         _escrever(saida, "Iscas de chave de IA: arquivos falsos que ninguém de bem abre. Se alguém abrir, você é avisado.")
         for i in existentes:
             vigiada = "já vigiada" if i["caminho"] in no_config else "existe, mas não está no config"
             _escrever(saida, f"  já existe: {i['caminho']} ({vigiada})")
-        for i in faltam:
+        for i in cabem:
             _escrever(saida, f"  criaria:   {i['caminho']} (modo {i['modo']:04o}, dono {i['conta']})")
-        if faltam:
+        for linha in cheio:
+            _escrever(saida, linha)
+        if cabem:
             _escrever(saida, "Nada foi mudado. Para criar, rode: sudo guardiao iscas-ia --confirmar")
         return 0
+    for linha in cheio:
+        _escrever(saida, linha)
+    if nao_cabem and not cabem:
+        return 0
     criadas = []
-    for i in faltam:
+    for i in cabem:
         try:
             iscas_ia.criar_isca(amb, i)
         except iscas_ia.IscaRecusada as e:
@@ -1002,7 +1024,6 @@ def _cmd_iscas_ia(amb, args, saida, entrada) -> int:
     for i in existentes:
         if i["caminho"] not in no_config:
             _escrever(saida, f"  {i['caminho']} já existia e não é minha: não mexi nem pus no config")
-    arquivo = amb.arquivo_config if amb.arquivo_config is not None else Path(args.config)
     try:
         acrescentados, sobra = iscas_ia.acrescentar_no_config(amb, arquivo, criadas)
     except (config.ConfigInvalida, OSError, ValueError) as e:

@@ -16,9 +16,9 @@ PACOTE = Path(__file__).resolve().parent.parent / "guardiao"
 # módulo importado -> arquivos onde pode aparecer
 IMPORTS_RESTRITOS = {
     "subprocess": {"sistema.py"},
-    "socket": {"rede.py", "sistema.py"},  # sistema.py: sd_notify
+    "socket": {"rede.py", "sistema.py", "painel/servidor.py"},  # sistema.py: sd_notify; painel: o servidor HTTP
     "urllib": {"rede.py"},
-    "http": {"rede.py"},
+    "http": {"rede.py", "painel/servidor.py"},
     "ssl": {"rede.py"},
 }
 SINAIS = {("os", "kill"), ("os", "killpg"), ("os", "pidfd_open"), ("signal", "pidfd_send_signal")}
@@ -28,7 +28,8 @@ PROIBIDAS_CHAMADAS = {"eval", "exec", "compile", "__import__"}
 PROIBIDOS_ATRIBUTOS = {("os", "system"), ("os", "popen"), ("importlib", "import_module")}
 RELOGIO = {("datetime", "now"), ("datetime", "utcnow"), ("datetime", "today"), ("time", "time"),
            ("time", "sleep"), ("uuid", "uuid1"), ("uuid", "uuid4"), ("os", "urandom")}
-ONDE_RELOGIO = {"principal.py", "tempo.py"}
+# painel/servidor.py é o "principal" do processo do painel: cria relógio e sorteio e os entrega aos outros.
+ONDE_RELOGIO = {"principal.py", "tempo.py", "painel/servidor.py"}
 # O Sistema real por trás de Leitor/Efeitos: ninguém fora daqui o alcança (A1).
 ATRIBUTOS_DO_SISTEMA = {"_sistema", "executar"}
 ONDE_SISTEMA = {"sistema.py", "principal.py"}

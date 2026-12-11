@@ -1,0 +1,2009 @@
+{
+ "versao": 1,
+ "gerado_em": "2026-12-11T12:00:10Z",
+ "sequencia": 4821,
+ "guardiao": {
+  "versao": "1.1.0",
+  "modo": "observar",
+  "modo_guardado": "observar",
+  "parado": false,
+  "falta_para_proteger": [
+   "ensaio feito"
+  ],
+  "disjuntor": {
+   "aberto": false,
+   "desde": null,
+   "motivo": ""
+  },
+  "linha_de_base": {
+   "aprovada_em": "2026-12-10T01:48:14Z",
+   "ha_proposta": false
+  },
+  "telegram": {
+   "configurado": true,
+   "testado_em": "2026-12-10T02:05:00Z"
+  },
+  "ensaio_feito_em": null,
+  "partida_em": "2026-12-10T01:42:08Z",
+  "ciclo": {
+   "numero": 12345,
+   "inicio": "2026-12-11T12:00:09Z",
+   "duracao_ms": 412,
+   "cadencias": [
+    "rapida"
+   ],
+   "falhas": {}
+  },
+  "proprio": {
+   "pid": 812,
+   "rss_kb": 61240,
+   "cpu_s": 318.4
+  }
+ },
+ "cerebro": {
+  "ligado": true,
+  "disponivel": true,
+  "motivo": "",
+  "modelo": "qwen3:4b",
+  "avaliado_em": "2026-12-10T03:10:00Z",
+  "liberadas": [
+   "P-00"
+  ],
+  "fila": 0,
+  "usado_na_hora": 2,
+  "orcamento_hora": 120,
+  "contas": {
+   "perguntas": 14,
+   "validas": 13,
+   "invalidas": 1,
+   "cache": 3
+  }
+ },
+ "contagens": {
+  "eventos_24h": {
+   "info": 0,
+   "baixa": 3,
+   "media": 2,
+   "alta": 1,
+   "critica": 0
+  },
+  "acoes_24h": {
+   "faria": 4,
+   "feito": 0,
+   "negado": 1,
+   "falhou": 0
+  },
+  "valendo": 1,
+  "bloqueios": 1,
+  "aguardando_cerebro": 0
+ },
+ "eventos": [
+  {
+   "id": "ev-0a1b2c3d4e5f",
+   "detector": "DPR-01",
+   "titulo": "Programa rodando de pasta temporária",
+   "quando": "2026-12-11T11:58:40Z",
+   "gravidade": "alta",
+   "entidade": {
+    "tipo": "processo",
+    "pid": 40211,
+    "inicio": 99887766,
+    "exe": "/tmp/.x/minerd"
+   },
+   "resumo": {
+    "usuario": "www-data",
+    "sinais": [
+     "pasta_temporaria"
+    ]
+   },
+   "hostil": {
+    "cmdline": "/tmp/.x/minerd -o pool.exemplo:3333 --pass *** <img src=x onerror=alert(1)>"
+   },
+   "decisao": {
+    "gravidade_final": "alta",
+    "origem": "regra",
+    "acoes": [
+     "coletar_evidencias",
+     "congelar_processo",
+     "alertar"
+    ],
+    "aviso": ""
+   }
+  },
+  {
+   "id": "ev-1b2c3d4e5f6a",
+   "detector": "DAC-01",
+   "titulo": "Força bruta no SSH",
+   "quando": "2026-12-11T11:41:02Z",
+   "gravidade": "media",
+   "entidade": {
+    "tipo": "ip",
+    "ip": "198.51.100.77"
+   },
+   "resumo": {
+    "falhas": 14,
+    "janela_s": 600
+   },
+   "hostil": {
+    "usuario": "admin'; DROP TABLE--"
+   },
+   "decisao": {
+    "gravidade_final": "media",
+    "origem": "regra",
+    "acoes": [
+     "bloquear_ip",
+     "alertar"
+    ],
+    "aviso": ""
+   }
+  },
+  {
+   "id": "ev-2c3d4e5f6a7b",
+   "detector": "DPE-01",
+   "titulo": "Agendamento novo",
+   "quando": "2026-12-11T09:15:30Z",
+   "gravidade": "baixa",
+   "entidade": {
+    "tipo": "arquivo",
+    "caminho": "/etc/cron.d/backup-site"
+   },
+   "resumo": {
+    "origem": "cron.d"
+   },
+   "hostil": {},
+   "decisao": null
+  }
+ ],
+ "acoes": [
+  {
+   "seq": 918,
+   "ts": "2026-12-11T11:58:41Z",
+   "registro": "faria",
+   "tipo": "congelar_processo",
+   "titulo": "Congelar processo",
+   "alvo": {
+    "pid": 40211,
+    "inicio": 99887766
+   },
+   "id": "ac-aa11bb22cc33",
+   "motivo": "modo observar",
+   "origem": "regra",
+   "evento": "ev-0a1b2c3d4e5f"
+  },
+  {
+   "seq": 917,
+   "ts": "2026-12-11T11:41:03Z",
+   "registro": "faria",
+   "tipo": "bloquear_ip",
+   "titulo": "Bloquear IP",
+   "alvo": {
+    "ip": "198.51.100.77"
+   },
+   "id": "ac-bb22cc33dd44",
+   "motivo": "modo observar",
+   "origem": "regra",
+   "evento": "ev-1b2c3d4e5f6a"
+  },
+  {
+   "seq": 902,
+   "ts": "2026-12-11T08:02:11Z",
+   "registro": "negado",
+   "tipo": "bloquear_ip",
+   "titulo": "Bloquear IP",
+   "alvo": {
+    "ip": "203.0.113.7"
+   },
+   "id": "ac-cc33dd44ee55",
+   "motivo": "ip_de_administrador",
+   "origem": "regra",
+   "evento": null
+  },
+  {
+   "seq": 880,
+   "ts": "2026-12-10T01:48:14Z",
+   "registro": "base_aprovada",
+   "tipo": null,
+   "titulo": "Linha de base aprovada",
+   "alvo": {},
+   "id": null,
+   "motivo": "",
+   "origem": null,
+   "evento": null
+  }
+ ],
+ "valendo": [
+  {
+   "id": "ac-dd44ee55ff66",
+   "tipo": "bloquear_ip",
+   "titulo": "Bloquear IP",
+   "alvo": {
+    "ip": "192.0.2.200"
+   },
+   "desde": "2026-12-11T11:30:00Z",
+   "expira_em": "2026-12-11T12:30:00Z",
+   "evento": null
+  }
+ ],
+ "fatos": {
+  "maquina": {
+   "quando": "2026-12-11T12:00:00Z",
+   "total": 1,
+   "itens": [
+    {
+     "chave": "maquina",
+     "dados": {
+      "boot_id": "3f2a9c1e5b7d4a60",
+      "hostname": "srv-exemplo",
+      "kernel": "6.8.0-48-generic",
+      "arquitetura": "x86_64",
+      "distro_id": "ubuntu",
+      "distro_versao": "24.04",
+      "distro_nome": "Ubuntu 24.04.1 LTS",
+      "boot_em": "2026-11-28T03:10:00Z",
+      "ligado_s": 1154400,
+      "cpus": 2,
+      "carga_1m": 0.42,
+      "mem_total_kb": 8040000,
+      "mem_disponivel_kb": 4920000,
+      "swap_total_kb": 2097148,
+      "swap_livre_kb": 2097148,
+      "reinicio_pendente": false
+     },
+     "hostis": []
+    }
+   ]
+  },
+  "disco": {
+   "quando": "2026-12-11T12:00:00Z",
+   "total": 1,
+   "itens": [
+    {
+     "chave": "/",
+     "dados": {
+      "montagem": "/",
+      "dispositivo": "/dev/sda1",
+      "tipo_fs": "ext4",
+      "total_kb": 100000000,
+      "livre_kb": 61000000,
+      "uso_pct": 39,
+      "inodes_uso_pct": 8,
+      "somente_leitura": false
+     },
+     "hostis": []
+    }
+   ]
+  },
+  "escuta": {
+   "quando": "2026-12-11T12:00:09Z",
+   "total": 4,
+   "itens": [
+    {
+     "chave": "tcp/0.0.0.0/22",
+     "dados": {
+      "proto": "tcp",
+      "endereco": "0.0.0.0",
+      "porta": 22,
+      "alcance": "todas",
+      "pid": 911,
+      "inicio": 2210,
+      "exe": "/usr/sbin/sshd",
+      "unidade": "ssh.service",
+      "uid": 0
+     },
+     "hostis": []
+    },
+    {
+     "chave": "tcp/0.0.0.0/443",
+     "dados": {
+      "proto": "tcp",
+      "endereco": "0.0.0.0",
+      "porta": 443,
+      "alcance": "todas",
+      "pid": 1404,
+      "inicio": 3350,
+      "exe": "/usr/sbin/nginx",
+      "unidade": "nginx.service",
+      "uid": 0
+     },
+     "hostis": []
+    },
+    {
+     "chave": "tcp/127.0.0.1/11434",
+     "dados": {
+      "proto": "tcp",
+      "endereco": "127.0.0.1",
+      "porta": 11434,
+      "alcance": "loopback",
+      "pid": 1200,
+      "inicio": 3001,
+      "exe": "/usr/local/bin/ollama",
+      "unidade": "ollama.service",
+      "uid": 998
+     },
+     "hostis": []
+    },
+    {
+     "chave": "tcp/127.0.0.1/8787",
+     "dados": {
+      "proto": "tcp",
+      "endereco": "127.0.0.1",
+      "porta": 8787,
+      "alcance": "loopback",
+      "pid": 1777,
+      "inicio": 4100,
+      "exe": "/usr/bin/python3.12",
+      "unidade": "guardiao-painel.service",
+      "uid": 995
+     },
+     "hostis": []
+    }
+   ]
+  },
+  "conexao_saida": {
+   "quando": "2026-12-11T12:00:09Z",
+   "total": 1,
+   "itens": [
+    {
+     "chave": "812/tcp/149.154.167.220/443",
+     "dados": {
+      "pid": 812,
+      "inicio": 2100,
+      "exe": "/usr/bin/python3.12",
+      "proto": "tcp",
+      "ip_remoto": "149.154.167.220",
+      "porta_remota": 443,
+      "alcance_remoto": "publica",
+      "conexoes": 1
+     },
+     "hostis": []
+    }
+   ]
+  },
+  "processo": {
+   "quando": "2026-12-11T12:00:09Z",
+   "total": 212,
+   "itens": [
+    {
+     "chave": "40211-99887766",
+     "dados": {
+      "pid": 40211,
+      "ppid": 1,
+      "inicio": 99887766,
+      "uid": 33,
+      "euid": 33,
+      "usuario": "www-data",
+      "exe": "/tmp/.x/minerd",
+      "exe_apagado": false,
+      "exe_em_memoria": false,
+      "comm": "minerd",
+      "cmdline": "/tmp/.x/minerd -o pool.exemplo:3333 --pass *** <img src=x onerror=alert(1)>",
+      "cwd": "/tmp/.x",
+      "unidade": null,
+      "cgroup": "/system.slice/php8.3-fpm.service",
+      "em_conteiner": false,
+      "exe_confere": true,
+      "fd0": "/dev/null",
+      "fd1": "socket",
+      "fd2": "socket",
+      "thread_de_kernel": false,
+      "estado": "R",
+      "cpu_ticks": 88123,
+      "cpu_pct": 96.5,
+      "mem_kb": 20480
+     },
+     "hostis": [
+      "cmdline",
+      "comm",
+      "cwd"
+     ]
+    },
+    {
+     "chave": "1404-3350",
+     "dados": {
+      "pid": 1404,
+      "ppid": 1,
+      "inicio": 3350,
+      "uid": 0,
+      "euid": 0,
+      "usuario": "root",
+      "exe": "/usr/sbin/nginx",
+      "exe_apagado": false,
+      "exe_em_memoria": false,
+      "comm": "nginx",
+      "cmdline": "nginx: master process /usr/sbin/nginx -g daemon on; master_process on;",
+      "cwd": "/",
+      "unidade": "nginx.service",
+      "cgroup": "/system.slice/nginx.service",
+      "em_conteiner": false,
+      "exe_confere": true,
+      "fd0": "/dev/null",
+      "fd1": "/dev/null",
+      "fd2": "/var/log/nginx/error.log",
+      "thread_de_kernel": false,
+      "estado": "S",
+      "cpu_ticks": 420,
+      "cpu_pct": 0.0,
+      "mem_kb": 9120
+     },
+     "hostis": [
+      "cmdline",
+      "comm",
+      "cwd"
+     ]
+    }
+   ]
+  },
+  "sessao": {
+   "quando": "2026-12-11T12:00:00Z",
+   "total": 1,
+   "itens": [
+    {
+     "chave": "42",
+     "dados": {
+      "id": "42",
+      "usuario": "root",
+      "uid": 0,
+      "terminal": "pts/0",
+      "ip_origem": "203.0.113.7",
+      "remota": true,
+      "tipo": "tty",
+      "servico": "sshd",
+      "classe": "user",
+      "estado": "active",
+      "desde": "2026-12-11T11:20:00Z",
+      "lider_pid": 39001
+     },
+     "hostis": []
+    }
+   ]
+  },
+  "chave_autorizada": {
+   "quando": "2026-12-11T12:00:00Z",
+   "total": 1,
+   "itens": [
+    {
+     "chave": "root/SHA256:abcDEF123",
+     "dados": {
+      "usuario": "root",
+      "arquivo": "/root/.ssh/authorized_keys",
+      "impressao": "SHA256:abcDEF123",
+      "tipo": "ssh-ed25519",
+      "bits": 256,
+      "opcoes": [],
+      "modo": "0600",
+      "dono_uid": 0
+     },
+     "hostis": []
+    }
+   ]
+  },
+  "agendamento": {
+   "quando": "2026-12-11T12:00:00Z",
+   "total": 1,
+   "itens": [
+    {
+     "chave": "9f8e7d6c5b4a3921",
+     "dados": {
+      "origem": "cron.d",
+      "arquivo": "/etc/cron.d/backup-site",
+      "usuario": "root",
+      "horario": "15 3 * * *",
+      "comando": "/usr/local/bin/backup-site.sh",
+      "sha256": null
+     },
+     "hostis": [
+      "comando"
+     ]
+    }
+   ]
+  },
+  "firewall": {
+   "quando": "2026-12-11T11:50:00Z",
+   "total": 1,
+   "itens": [
+    {
+     "chave": "firewall",
+     "dados": {
+      "ufw_instalado": true,
+      "ufw_ativo": true,
+      "ufw_entrada": "deny",
+      "ufw_saida": "allow",
+      "ufw_registro": true,
+      "ufw_ipv6": true,
+      "nft_disponivel": true,
+      "tabelas": [
+       "ip filter",
+       "ip nat",
+       "inet guardiao"
+      ],
+      "entrada_padrao": "drop"
+     },
+     "hostis": []
+    }
+   ]
+  },
+  "tabela_guardiao": {
+   "quando": "2026-12-11T12:00:09Z",
+   "total": 1,
+   "itens": [
+    {
+     "chave": "tabela_guardiao",
+     "dados": {
+      "presente": true,
+      "cadeias": [
+       "entrada",
+       "saida"
+      ],
+      "conjuntos": [
+       "admins4",
+       "banidos4",
+       "portas_ssh"
+      ],
+      "regras": 22,
+      "elementos": {
+       "banidos4": 1,
+       "admins4": 1
+      }
+     },
+     "hostis": []
+    }
+   ]
+  },
+  "nft_elemento": {
+   "quando": "2026-12-11T12:00:00Z",
+   "total": 1,
+   "itens": [
+    {
+     "chave": "banidos4/192.0.2.200",
+     "dados": {
+      "conjunto": "banidos4",
+      "elemento": "192.0.2.200",
+      "prazo_s": 3600,
+      "restante_s": 1790
+     },
+     "hostis": []
+    }
+   ]
+  },
+  "docker": {
+   "quando": "2026-12-11T12:00:00Z",
+   "total": 1,
+   "itens": [
+    {
+     "chave": "docker",
+     "dados": {
+      "estado": "ativo",
+      "versao": "29.0.1",
+      "conteineres": 2,
+      "soquete_modo": "0660",
+      "soquete_gid": 999,
+      "api_tcp": false
+     },
+     "hostis": []
+    }
+   ]
+  },
+  "conteiner": {
+   "quando": "2026-12-11T12:00:00Z",
+   "total": 1,
+   "itens": [
+    {
+     "chave": "a1b2c3d4e5f6",
+     "dados": {
+      "id": "a1b2c3d4e5f6",
+      "nome": "site-wordpress",
+      "imagem": "wordpress:6.7",
+      "rodando": true,
+      "privilegiado": false,
+      "capacidades": [],
+      "modo_pid": "",
+      "modo_rede": "bridge",
+      "montagens": [
+       "/srv/site:/var/www/html"
+      ],
+      "docker_sock": false,
+      "publicadas": [
+       "0.0.0.0:8080->80/tcp"
+      ],
+      "opcoes_seguranca": [],
+      "usuario": "",
+      "somente_leitura": false,
+      "criado_em": "2026-10-02T10:00:00Z"
+     },
+     "hostis": []
+    }
+   ]
+  },
+  "ollama": {
+   "quando": "2026-12-11T11:50:00Z",
+   "total": 1,
+   "itens": [
+    {
+     "chave": "ollama",
+     "dados": {
+      "instalado": true,
+      "ativo": true,
+      "responde": true,
+      "versao": "0.41.2",
+      "enderecos": [
+       "127.0.0.1"
+      ],
+      "porta": 11434,
+      "alcance": "loopback",
+      "uid": 998,
+      "unidade": "ollama.service",
+      "variaveis": {
+       "OLLAMA_NUM_PARALLEL": "1"
+      },
+      "exe": "/usr/local/bin/ollama",
+      "exe_sha256": null
+     },
+     "hostis": []
+    }
+   ]
+  },
+  "certificado": {
+   "quando": "2026-12-11T09:00:00Z",
+   "total": 1,
+   "itens": [
+    {
+     "chave": "/etc/letsencrypt/live/exemplo.com.br/fullchain.pem",
+     "dados": {
+      "caminho": "/etc/letsencrypt/live/exemplo.com.br/fullchain.pem",
+      "sujeito": "exemplo.com.br",
+      "emissor": "R11",
+      "nomes": [
+       "exemplo.com.br",
+       "www.exemplo.com.br"
+      ],
+      "inicio": "2026-11-01T00:00:00Z",
+      "fim": "2027-01-30T00:00:00Z",
+      "dias_restantes": 50,
+      "autoassinado": false,
+      "chave_caminho": null,
+      "chave_modo": null
+     },
+     "hostis": []
+    }
+   ]
+  },
+  "backup": {
+   "quando": "2026-12-11T11:50:00Z",
+   "total": 1,
+   "itens": [
+    {
+     "chave": "backup",
+     "dados": {
+      "estado": "ok",
+      "ferramenta": "restic",
+      "ultimo": "2026-12-11T03:20:00Z",
+      "idade_h": 9,
+      "copias": 31,
+      "remoto": true
+     },
+     "hostis": []
+    }
+   ]
+  },
+  "pacotes": {
+   "quando": "2026-12-11T09:00:00Z",
+   "total": 1,
+   "itens": [
+    {
+     "chave": "pacotes",
+     "dados": {
+      "pendentes": 12,
+      "pendentes_seguranca": 3,
+      "lista_seguranca": [
+       "openssl",
+       "libssl3",
+       "curl"
+      ],
+      "automaticas_instaladas": true,
+      "automaticas_ligadas": true,
+      "idade_lista_h": 6,
+      "reinicio_pendente": true,
+      "needrestart": true,
+      "kernel_pendente": true,
+      "servicos_pendentes": [
+       "nginx.service"
+      ]
+     },
+     "hostis": []
+    }
+   ]
+  },
+  "protecao": {
+   "quando": "2026-12-11T12:00:00Z",
+   "total": 2,
+   "itens": [
+    {
+     "chave": "fail2ban",
+     "dados": {
+      "nome": "fail2ban",
+      "instalada": true,
+      "ativa": true,
+      "habilitada": true,
+      "unidade": "fail2ban.service"
+     },
+     "hostis": []
+    },
+    {
+     "chave": "crowdsec",
+     "dados": {
+      "nome": "crowdsec",
+      "instalada": false,
+      "ativa": false,
+      "habilitada": null,
+      "unidade": null
+     },
+     "hostis": []
+    }
+   ]
+  }
+ },
+ "erros_de_coleta": {
+  "pg_hba_regra": "leitura recusada",
+  "lynis": "ferramenta ausente"
+ },
+ "series": {
+  "passo_s": 60,
+  "fim": "2026-12-11T12:00:00Z",
+  "dados": {
+   "ssh_falhas": [
+    0,
+    2,
+    4,
+    1,
+    3,
+    0,
+    2,
+    4,
+    1,
+    3,
+    0,
+    2,
+    4,
+    1,
+    3,
+    0,
+    2,
+    4,
+    1,
+    3,
+    0,
+    2,
+    4,
+    1,
+    3,
+    0,
+    2,
+    4,
+    1,
+    3,
+    0,
+    2,
+    4,
+    1,
+    3,
+    0,
+    2,
+    4,
+    1,
+    3,
+    0,
+    2,
+    4,
+    1,
+    3,
+    0,
+    2,
+    4,
+    1,
+    3,
+    0,
+    2,
+    4,
+    1,
+    3,
+    0,
+    2,
+    4,
+    1,
+    3,
+    0,
+    2,
+    4,
+    1,
+    3,
+    0,
+    2,
+    4,
+    1,
+    3,
+    0,
+    2,
+    4,
+    1,
+    3,
+    0,
+    2,
+    4,
+    1,
+    3,
+    0,
+    2,
+    4,
+    1,
+    3,
+    0,
+    2,
+    4,
+    1,
+    3,
+    0,
+    2,
+    4,
+    1,
+    3,
+    0,
+    2,
+    4,
+    1,
+    3,
+    0,
+    16,
+    4,
+    1,
+    3,
+    0,
+    2,
+    4,
+    1,
+    3,
+    0,
+    2,
+    4,
+    1,
+    3,
+    0,
+    2,
+    4,
+    1,
+    3
+   ],
+   "ssh_entradas": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "eventos": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "eventos_graves": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "acoes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "bloqueios": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "web_erros": [
+    0,
+    3,
+    2,
+    1,
+    0,
+    3,
+    2,
+    1,
+    0,
+    3,
+    2,
+    1,
+    0,
+    3,
+    2,
+    1,
+    0,
+    3,
+    2,
+    1,
+    0,
+    3,
+    2,
+    1,
+    0,
+    3,
+    2,
+    1,
+    0,
+    3,
+    2,
+    1,
+    0,
+    3,
+    2,
+    1,
+    0,
+    3,
+    2,
+    1,
+    0,
+    3,
+    2,
+    1,
+    0,
+    3,
+    2,
+    1,
+    0,
+    3,
+    2,
+    1,
+    0,
+    3,
+    2,
+    1,
+    0,
+    3,
+    2,
+    1,
+    0,
+    3,
+    2,
+    1,
+    0,
+    3,
+    2,
+    1,
+    0,
+    3,
+    2,
+    1,
+    0,
+    3,
+    2,
+    1,
+    0,
+    3,
+    2,
+    1,
+    0,
+    3,
+    2,
+    1,
+    0,
+    3,
+    2,
+    1,
+    0,
+    3,
+    2,
+    1,
+    0,
+    3,
+    2,
+    1,
+    0,
+    3,
+    2,
+    1,
+    0,
+    3,
+    2,
+    1,
+    0,
+    3,
+    2,
+    1,
+    0,
+    3,
+    2,
+    1,
+    0,
+    3,
+    2,
+    1,
+    0,
+    3,
+    2,
+    1
+   ],
+   "perguntas_cerebro": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ]
+  }
+ },
+ "checklist": {
+  "quando": "2026-12-11T09:00:05Z",
+  "resumo": {
+   "passou": 2,
+   "falhou": 2,
+   "nao_se_aplica": 1,
+   "erro": 1
+  },
+  "resultados": [
+   {
+    "id": "SSH-01",
+    "veredito": "falhou",
+    "gravidade": "alta",
+    "encontrado": "PermitRootLogin yes",
+    "esperado": "prohibit-password ou no",
+    "detalhe": ""
+   },
+   {
+    "id": "FW-01",
+    "veredito": "passou",
+    "gravidade": "alta",
+    "encontrado": "ufw ativo",
+    "esperado": "firewall ativo",
+    "detalhe": ""
+   },
+   {
+    "id": "ATU-01",
+    "veredito": "falhou",
+    "gravidade": "media",
+    "encontrado": "3 atualizações de segurança pendentes",
+    "esperado": "0",
+    "detalhe": "openssl, libssl3, curl"
+   },
+   {
+    "id": "KER-01",
+    "veredito": "passou",
+    "gravidade": "baixa",
+    "encontrado": "1",
+    "esperado": "1",
+    "detalhe": ""
+   },
+   {
+    "id": "POR-05",
+    "veredito": "erro",
+    "gravidade": "alta",
+    "encontrado": "",
+    "esperado": "",
+    "detalhe": "leitura recusada"
+   },
+   {
+    "id": "WEB-01",
+    "veredito": "nao_se_aplica",
+    "gravidade": "media",
+    "encontrado": "",
+    "esperado": "",
+    "detalhe": "sem pasta de upload"
+   }
+  ]
+ },
+ "base": {
+  "aprovada_em": "2026-12-10T01:48:14Z",
+  "contagem": {
+   "escuta": 4,
+   "usuario": 31,
+   "chave_autorizada": 1,
+   "agendamento": 23,
+   "conteiner": 2
+  },
+  "diferencas": {
+   "total": 1,
+   "por_tipo": {
+    "agendamento": 1
+   }
+  }
+ },
+ "noturna": {
+  "quando": "2026-12-11T06:31:00Z",
+  "erros": {
+   "lynis": "ferramenta ausente"
+  }
+ },
+ "config": {
+  "versao": 1,
+  "modo_inicial": "observar",
+  "fuso_utc": -3,
+  "administradores": {
+   "ips": [
+    "203.0.113.7",
+    "198.51.100.0/24",
+    "2001:db8:1234::/48"
+   ],
+   "usuarios": [
+    "admin"
+   ],
+   "aprender_por_chave": true,
+   "validade_aprendido_dias": 30
+  },
+  "ssh": {
+   "portas": [
+    22
+   ],
+   "limiar_falhas": 8,
+   "janela_s": 600,
+   "limiar_distribuida": 30
+  },
+  "bloqueio": {
+   "primeiro": "1h",
+   "segundo": "24h",
+   "teto": "7d"
+  },
+  "tetos": {
+   "bloqueios_hora": 60,
+   "desbloqueios_hora": 120,
+   "fechamentos_hora": 10,
+   "saidas_hora": 20,
+   "congelamentos_hora": 10,
+   "encerramentos_hora": 5,
+   "sessoes_hora": 5,
+   "evidencias_hora": 20,
+   "alertas_hora": 30,
+   "recriacoes_hora": 6
+  },
+  "ollama": {
+   "ligado": true,
+   "url": "http://127.0.0.1:11434",
+   "modelo": "qwen3:4b",
+   "digest": "",
+   "uid": 998,
+   "uids_extras": [],
+   "orcamento_hora": 120,
+   "fila": 50,
+   "tempo_limite_s": 60,
+   "tempo_conexao_s": 3
+  },
+  "telegram": {
+   "id_dono": 123456789,
+   "arquivo_token": "/etc/guardiao/segredos/telegram",
+   "tempo_limite_s": 20
+  },
+  "web": {
+   "pastas_upload": [
+    "/var/www/exemplo.com.br/wp-content/uploads"
+   ],
+   "sites_wordpress": [
+    {
+     "caminho": "/var/www/exemplo.com.br",
+     "usuario": "www-data"
+    }
+   ],
+   "logs": [
+    "/var/log/nginx/access.log"
+   ],
+   "usuarios_web": [
+    "www-data"
+   ],
+   "comandos_aceitos": [
+    "/usr/sbin/sendmail"
+   ],
+   "cdn_redes": [],
+   "bloqueio_automatico": false,
+   "limiar_erros": 100,
+   "janela_s": 300
+  },
+  "docker": {
+   "privilegiados_permitidos": [],
+   "sock_permitido": [
+    "portainer"
+   ]
+  },
+  "bancos": {
+   "redis_portas": [
+    6379
+   ],
+   "postgres": true,
+   "mysql": true
+  },
+  "adaptadores": {
+   "auditd": true,
+   "lynis": true,
+   "crowdsec": true,
+   "fail2ban": true,
+   "wpcli": true,
+   "yarax": true,
+   "ssh_audit": true,
+   "docker": true,
+   "bancos": true,
+   "backup": true,
+   "reputacao": false,
+   "batimento": false
+  },
+  "iscas": {
+   "arquivos": [
+    "/root/.aws/credentials",
+    "/home/admin/.ssh/id_rsa_antiga"
+   ],
+   "excecoes": [
+    "/usr/bin/restic"
+   ]
+  },
+  "backup": {
+   "ferramenta": "restic",
+   "repositorio": "sftp:backup@cofre.exemplo.com.br:/srv/restic/servidor",
+   "arquivo_senha": "/etc/guardiao/segredos/restic",
+   "idade_max_h": 26
+  },
+  "reputacao": {
+   "idade_max_h": 72
+  },
+  "batimento": {
+   "arquivo_url": "/etc/guardiao/segredos/batimento",
+   "intervalo_s": 60
+  },
+  "essenciais": {
+   "dns": [
+    "1.1.1.1"
+   ],
+   "gateway": [],
+   "extras": [
+    "192.0.2.10"
+   ]
+  },
+  "protegidos": {
+   "unidades": [
+    "mariadb.service"
+   ],
+   "executaveis": []
+  },
+  "quarentena": {
+   "tamanho_max_mb": 50,
+   "teto_hora": 20
+  },
+  "isolamento": {
+   "max_min": 60
+  },
+  "congelamento": {
+   "prazo": "1h"
+  },
+  "dados": {
+   "pasta": "/var/lib/guardiao"
+  },
+  "vigia": {
+   "rapida_s": 10,
+   "media_s": 60,
+   "lenta_s": 900,
+   "hora_diaria": 6
+  },
+  "disco": {
+   "uso_max_pct": 90
+  },
+  "registros": {
+   "max_linhas_ciclo": 5000,
+   "enxurrada_por_min": 3000
+  },
+  "arquivos": {
+   "criticos_extras": [],
+   "certificados": [
+    "/etc/letsencrypt/live/exemplo.com.br/fullchain.pem"
+   ],
+   "aviso_certificado_dias": 14
+  },
+  "painel": {
+   "ligado": true,
+   "porta": 8787,
+   "pasta_troca": "/run/guardiao-painel",
+   "arquivo_senha": "/var/lib/guardiao-painel/senha.json",
+   "sessao_min": 30,
+   "https": false,
+   "nomes": [],
+   "confirmar_pelo_telegram": true,
+   "conversa": {
+    "ligada": true,
+    "explicar": true,
+    "orcamento_hora": 60
+   }
+  }
+ },
+ "config_sha": "732d6055e84a61898a26387aa2b539691aa997717de3fce64e1bea6c5ab494ab",
+ "pendencias": []
+}

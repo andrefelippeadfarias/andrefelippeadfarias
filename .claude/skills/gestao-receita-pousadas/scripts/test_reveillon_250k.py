@@ -13,7 +13,6 @@ from datetime import date, datetime, timezone
 import config_de_teste
 import reveillon_250k as R
 from comum import maximo_da_noite
-from ordens import carregar_ordens
 from validar_plano import Validador, em_reais, piso_pct
 
 # a config real muda com a operação (16/11 16:35 BRT: portão do 01→03 do Recanto aberto, `*_por_quarto` em
@@ -24,7 +23,8 @@ CFG = config_de_teste.carregar()
 CFG6 = copy.deepcopy(CFG)
 for _q in ("Q7", "Double", "Q2", "VK7", "VK2", "Balcony"):
     CFG6["por_curto"][_q]["max"] = 6000
-ORDENS = carregar_ordens()
+# 11/12: as ordens da config de teste (a do Réveillon como antes da P1 de 10/12), não as do arquivo real
+ORDENS = config_de_teste.carregar_ordens()
 ORDEM = R.ordem_do_dono(ORDENS)
 # 4ª condição do portão (revisão de 16/11, 3ª verificação, R3-03): o dono AINDA NÃO respondeu sobre 01→04 e 01→05. Os
 # testes que abrem o portão usam uma CÓPIA da ordem com um ok fictício de teste (não é resposta do dono)

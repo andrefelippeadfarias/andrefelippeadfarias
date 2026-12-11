@@ -25,9 +25,10 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sombra_flutuacao as sf  # noqa: E402
-from comum import carregar_quartos  # noqa: E402
+import config_de_teste  # noqa: E402
 
-CFG_REAL = carregar_quartos()
+# 11/12: a config de teste (bases de 07/12 fixas), não a real: a base do dono mudou em 08/12 e os cenários usam a antiga
+CFG_REAL = config_de_teste.carregar()
 FERIADO_TESTE = {"nome": "Feriado do teste", "inicio": "2026-11-19", "fim": "2026-11-20", "piso_real": 800}
 PACOTE_TESTE = "2026-11-22"
 

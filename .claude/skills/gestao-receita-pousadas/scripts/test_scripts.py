@@ -774,6 +774,12 @@ class TestModoFaturamento(unittest.TestCase):
 
 class TestPisosPercentual(unittest.TestCase):
     """Conversão das regras antigas (piso/teto em reais) para variação % sobre a base (dono, 14/10)."""
+
+    def setUp(self):
+        # 11/12: o pisos_percentual.py lê o quartos.json; os casos usam as bases de 07/12 (config de teste fixa)
+        ctx = config_de_teste.quartos_em_arquivo()
+        ctx.__enter__()
+        self.addCleanup(ctx.__exit__, None, None, None)
     ANTES = [
         {"date": "2026-10-21", "price": "-24", "price_type": "percent", "min_price": 765, "min_price_type": "fixed",
          "currency": "BRL", "max_price": 765, "max_price_type": "fixed", "reason": "teto"},

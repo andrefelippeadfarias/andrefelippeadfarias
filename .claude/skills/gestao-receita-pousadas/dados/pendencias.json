@@ -1941,7 +1941,8 @@
       "responsavel": "skill",
       "desde": "2026-12-08",
       "urgencia": 3,
-      "texto": "63 testes da skill falham desde a troca de base do dono em 08/12 (ex.: test_reveillon_250k, test_sombra_flutuacao: esperam a base antiga, como King Spa 2 R$ 1.270, porque leem a base real de quartos.json). Conferido em 08/12 ~21:00: as mesmas 63 falhas antes e depois do cadastro dos feriados de 2028. Corrigir os testes para usar a configuração de teste (config_de_teste.py) em vez da base real, sem mudar regra."
+      "texto": "63 testes da skill falham desde a troca de base do dono em 08/12 (ex.: test_reveillon_250k, test_sombra_flutuacao: esperam a base antiga, como King Spa 2 R$ 1.270, porque leem a base real de quartos.json). Conferido em 08/12 ~21:00: as mesmas 63 falhas antes e depois do cadastro dos feriados de 2028. Corrigir os testes para usar a configuração de teste (config_de_teste.py) em vez da base real, sem mudar regra. | RESOLVIDO 11/12: eram 83 falhas (34+2 aplique_tudo, 37 reveillon, 9 scripts, 1 sombra), por 4 causas: bases de 08/12 e 10/12, ordem do Réveillon mudada pela P1, ordens novas de 05 a 10/12 (a de lotar tirou a Balcony de 14/12 do motor: 9 testes do aplique_tudo já falhavam desde 05/12) e testes de linha de comando lendo o quartos.json e o ordens_dono.json reais. config_de_teste.py fixa as bases de 07/12 (BASES_FIXAS, também na referência semanal), corta as ordens em 05/12 19:00 BRT (CORTE_DEZ), devolve a ordem do Réveillon a antes da P1 e o Natal a antes do passo aplicado, e ganhou ordens_em_arquivo(); 4 suítes passaram a usar a config de teste. Nenhuma regra nem asserção mudou. 11 suítes, 613 testes, todas verdes.",
+      "resolvido_em": "2026-12-11"
     },
     {
       "id": "subidas-seguradas-0912",

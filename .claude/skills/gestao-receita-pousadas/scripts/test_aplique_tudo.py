@@ -16,10 +16,26 @@ from datetime import date
 import config_de_teste
 import pace
 import plano_dono as PD
-from ordens import carregar_ordens
 from validar_plano import Validador, juntar_item_data
 
-ORDENS_REAIS = carregar_ordens()
+# 11/12: as ordens da config de teste (retrato antes de 05/12 19:00 BRT), não as do arquivo real (ordens de 05 a 10/12)
+ORDENS_REAIS = config_de_teste.carregar_ordens()
+_ARQUIVOS_FIXOS = None
+
+
+def setUpModule():
+    """11/12: os testes de linha de comando (pace.py e validar_plano.py main) leem o quartos.json e o ordens_dono.json:
+    na suíte inteira, os da config de teste (bases de 07/12 e ordens de antes de 05/12), não os reais."""
+    global _ARQUIVOS_FIXOS
+    import contextlib
+    _ARQUIVOS_FIXOS = contextlib.ExitStack()
+    _ARQUIVOS_FIXOS.enter_context(config_de_teste.quartos_em_arquivo())
+    _ARQUIVOS_FIXOS.enter_context(config_de_teste.ordens_em_arquivo())
+
+
+def tearDownModule():
+    if _ARQUIVOS_FIXOS is not None:
+        _ARQUIVOS_FIXOS.close()
 PLANO = {PD.ORDEM_ID: ORDENS_REAIS[PD.ORDEM_ID]}
 SEM_PLANO = {k: o for k, o in ORDENS_REAIS.items() if k != PD.ORDEM_ID}  # sem o plano do dono (e a regra dos 80%)
 PROTECAO = ("Proteção da noite esgotada (7/7; Regra J desligada pelo dono em 31/10): piso no p90 do mercado com hidro, "

@@ -1,0 +1,3 @@
+notAfter=Jan  8 07:25:29 2027 GMT
+subject=CN = teste.example.com
+issuer=CN = teste.example.com

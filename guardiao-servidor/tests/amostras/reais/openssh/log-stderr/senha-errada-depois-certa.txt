@@ -1,0 +1,2 @@
+Failed password for teste_guardiao from 127.0.0.1 port 55004 ssh2
+Accepted password for teste_guardiao from 127.0.0.1 port 55004 ssh2

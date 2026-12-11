@@ -1,0 +1,210 @@
+{
+  "versao": 1,
+  "modo_inicial": "observar",
+  "fuso_utc": -3,
+  "administradores": {
+    "ips": [
+      "203.0.113.7",
+      "198.51.100.0/24",
+      "2001:db8:1234::/48"
+    ],
+    "usuarios": [
+      "admin"
+    ],
+    "aprender_por_chave": true,
+    "validade_aprendido_dias": 30
+  },
+  "ssh": {
+    "portas": [
+      22
+    ],
+    "limiar_falhas": 8,
+    "janela_s": 600,
+    "limiar_distribuida": 30
+  },
+  "bloqueio": {
+    "primeiro": "1h",
+    "segundo": "24h",
+    "teto": "7d"
+  },
+  "tetos": {
+    "bloqueios_hora": 60,
+    "desbloqueios_hora": 120,
+    "fechamentos_hora": 10,
+    "saidas_hora": 20,
+    "congelamentos_hora": 10,
+    "encerramentos_hora": 5,
+    "sessoes_hora": 5,
+    "evidencias_hora": 20,
+    "alertas_hora": 30,
+    "recriacoes_hora": 6
+  },
+  "ollama": {
+    "ligado": true,
+    "url": "http://127.0.0.1:11434",
+    "modelo": "qwen3:4b",
+    "digest": "",
+    "uid": 998,
+    "uids_extras": [],
+    "orcamento_hora": 120,
+    "fila": 50,
+    "tempo_limite_s": 60,
+    "tempo_conexao_s": 3
+  },
+  "telegram": {
+    "id_dono": 123456789,
+    "arquivo_token": "/etc/guardiao/segredos/telegram",
+    "tempo_limite_s": 20
+  },
+  "web": {
+    "pastas_upload": [
+      "/var/www/exemplo.com.br/wp-content/uploads"
+    ],
+    "sites_wordpress": [
+      {
+        "caminho": "/var/www/exemplo.com.br",
+        "usuario": "www-data"
+      }
+    ],
+    "logs": [
+      "/var/log/nginx/access.log"
+    ],
+    "usuarios_web": [
+      "www-data"
+    ],
+    "comandos_aceitos": [
+      "/usr/sbin/sendmail"
+    ],
+    "cdn_redes": [],
+    "bloqueio_automatico": false,
+    "limiar_erros": 100,
+    "janela_s": 300
+  },
+  "docker": {
+    "privilegiados_permitidos": [],
+    "sock_permitido": [
+      "portainer"
+    ]
+  },
+  "bancos": {
+    "redis_portas": [
+      6379
+    ],
+    "postgres": true,
+    "mysql": true
+  },
+  "adaptadores": {
+    "auditd": true,
+    "lynis": true,
+    "crowdsec": true,
+    "fail2ban": true,
+    "wpcli": true,
+    "yarax": true,
+    "ssh_audit": true,
+    "docker": true,
+    "bancos": true,
+    "backup": true,
+    "reputacao": false,
+    "batimento": false
+  },
+  "iscas": {
+    "arquivos": [
+      "/root/.aws/credentials",
+      "/home/admin/.ssh/id_rsa_antiga"
+    ],
+    "excecoes": [
+      "/usr/bin/restic"
+    ]
+  },
+  "backup": {
+    "ferramenta": "restic",
+    "repositorio": "sftp:backup@cofre.exemplo.com.br:/srv/restic/servidor",
+    "arquivo_senha": "/etc/guardiao/segredos/restic",
+    "idade_max_h": 26
+  },
+  "reputacao": {
+    "idade_max_h": 72
+  },
+  "batimento": {
+    "arquivo_url": "/etc/guardiao/segredos/batimento",
+    "intervalo_s": 60
+  },
+  "essenciais": {
+    "dns": [
+      "1.1.1.1"
+    ],
+    "gateway": [],
+    "extras": [
+      "192.0.2.10"
+    ]
+  },
+  "protegidos": {
+    "unidades": [
+      "mariadb.service"
+    ],
+    "executaveis": []
+  },
+  "quarentena": {
+    "tamanho_max_mb": 50,
+    "teto_hora": 20
+  },
+  "isolamento": {
+    "max_min": 60
+  },
+  "congelamento": {
+    "prazo": "1h"
+  },
+  "dados": {
+    "pasta": "/var/lib/guardiao"
+  },
+  "vigia": {
+    "rapida_s": 10,
+    "media_s": 60,
+    "lenta_s": 900,
+    "hora_diaria": 6
+  },
+  "disco": {
+    "uso_max_pct": 90
+  },
+  "registros": {
+    "max_linhas_ciclo": 5000,
+    "enxurrada_por_min": 3000
+  },
+  "arquivos": {
+    "criticos_extras": [],
+    "certificados": [
+      "/etc/letsencrypt/live/exemplo.com.br/fullchain.pem"
+    ],
+    "aviso_certificado_dias": 14
+  },
+  "painel": {
+    "ligado": false,
+    "porta": 8787,
+    "conta": "guardiao-painel",
+    "pasta_troca": "/run/guardiao-painel",
+    "arquivo_senha": "/var/lib/guardiao-painel/senha.json",
+    "sessao_min": 30,
+    "https": false,
+    "nomes": [],
+    "conversa": {
+      "ligada": true,
+      "explicar": true,
+      "orcamento_hora": 30
+    }
+  },
+  "ia": {
+    "servicos_publicos_aceitos": [],
+    "clientes_aceitos": [],
+    "agentes_aceitos": [],
+    "ferramentas_aceitas": [],
+    "pastas_de_projeto": [],
+    "limiar_sondas": 5,
+    "limiar_plugins": 15,
+    "rastreadores_limiar": 600,
+    "lenta_janela_h": 6,
+    "lenta_ips": 50,
+    "lenta_max_por_ip": 4,
+    "rajada_janela_s": 600,
+    "rajada_grupos": 3
+  }
+}

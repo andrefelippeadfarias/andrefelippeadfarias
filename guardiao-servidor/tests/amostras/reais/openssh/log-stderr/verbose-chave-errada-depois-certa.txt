@@ -1,0 +1,10 @@
+Connection from 127.0.0.1 port 41402 on 127.0.0.1 port 2224 rdomain ""
+Failed publickey for teste_guardiao from 127.0.0.1 port 41402 ssh2: ED25519 SHA256:EIy3kbLh8IWwEWfpqsz+Z7JNKHt+El5xeJ9igZriUUU
+Accepted key ED25519 SHA256:0DQpn1sSnp5dz4Qsf7V+2JO9H4P2d3jhyhh4MsP775s found at /home/teste_guardiao/.ssh/authorized_keys:1
+Postponed publickey for teste_guardiao from 127.0.0.1 port 41402 ssh2 [preauth]
+Accepted key ED25519 SHA256:0DQpn1sSnp5dz4Qsf7V+2JO9H4P2d3jhyhh4MsP775s found at /home/teste_guardiao/.ssh/authorized_keys:1
+Accepted publickey for teste_guardiao from 127.0.0.1 port 41402 ssh2: ED25519 SHA256:0DQpn1sSnp5dz4Qsf7V+2JO9H4P2d3jhyhh4MsP775s
+User child is on pid 5865
+Starting session: command for teste_guardiao from 127.0.0.1 port 41402 id 0
+Received disconnect from 127.0.0.1 port 41402:11: disconnected by user
+Disconnected from user teste_guardiao 127.0.0.1 port 41402

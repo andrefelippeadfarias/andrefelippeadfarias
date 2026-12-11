@@ -1,0 +1,2 @@
+maximum authentication attempts exceeded for teste_guardiao from 127.0.0.1 port 41776 ssh2 [preauth]
+Disconnecting authenticating user teste_guardiao 127.0.0.1 port 41776: Too many authentication failures [preauth]

@@ -1,0 +1,3 @@
+Error: This does not seem to be a WordPress installation.
+The used path is: /home/teste_guardiao/site-vazio/
+Pass --path=`path/to/wordpress` or run `wp core download`.

@@ -1,0 +1,3 @@
+??5?????? c /etc/issue.net
+missing     /usr/share/doc/base-files/README
+missing     /usr/share/doc/base-files/README.FHS

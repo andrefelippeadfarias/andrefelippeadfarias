@@ -1,0 +1,16 @@
+local|{all}|{all}|||peer|
+host|{all}|{all}|127.0.0.1|255.255.255.255|scram-sha-256|
+host|{all}|{all}|::1|ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff|scram-sha-256|
+local|{replication}|{all}|||peer|
+host|{replication}|{all}|127.0.0.1|255.255.255.255|scram-sha-256|
+host|{replication}|{all}|::1|ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff|scram-sha-256|
+host|{all}|{all}|0.0.0.0|0.0.0.0|trust|
+host|{loja}|{app_loja}|192.0.2.0|255.255.255.0|scram-sha-256|
+host|{all}|{all}|198.51.100.7|255.255.255.255|md5|
+hostssl|{all}|{all}|203.0.113.0|255.255.255.0|scram-sha-256|hostssl record cannot match because SSL is disabled
+host|{all}|{all}|2001:db8::|ffff:ffff::|trust|
+host|{"banco com espaco"}|{"usuario, com virgula"}|192.0.2.99|255.255.255.255|reject|
+local|{replication}|{all}|||trust|
+host|{all}|{+grupo_teste}|samenet||password|
+||||||invalid authentication method "metodo_que_nao_existe"
+||||||invalid connection type "linha"

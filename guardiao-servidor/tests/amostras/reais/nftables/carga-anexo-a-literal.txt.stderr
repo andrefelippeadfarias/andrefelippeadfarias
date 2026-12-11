@@ -1,0 +1,30 @@
+/dev/stdin:2:56-58: Error: syntax error, unexpected set, expecting newline or semicolon
+  set admins4 { type ipv4_addr; flags interval; }      set admins6 { type ipv6_addr; flags interval; }
+                                                       ^^^
+/dev/stdin:3:56-58: Error: syntax error, unexpected set, expecting newline or semicolon
+  set essenciais4 { type ipv4_addr; flags interval; }  set essenciais6 { type ipv6_addr; flags interval; }
+                                                       ^^^
+/dev/stdin:5:64-66: Error: syntax error, unexpected set, expecting newline or semicolon
+  set banidos4 { type ipv4_addr; flags timeout; size 65536; }  set banidos6 { type ipv6_addr; flags timeout; size 65536; }
+                                                               ^^^
+/dev/stdin:6:64-66: Error: syntax error, unexpected set, expecting newline or semicolon
+  set saida4 { type ipv4_addr; flags timeout; size 4096; }     set saida6 { type ipv6_addr; flags timeout; size 4096; }
+                                                               ^^^
+/dev/stdin:7:66-68: Error: syntax error, unexpected set, expecting newline or semicolon
+  set portas_tcp { type inet_service; flags timeout; size 256; } set portas_udp { type inet_service; flags timeout; size 256; }
+                                                                 ^^^
+/dev/stdin:22:69-69: Error: syntax error, unexpected '}', expecting newline or semicolon
+    meta nfproto @isolamento meta l4proto != ipv6-icmp counter drop }
+                                                                    ^
+/dev/stdin:23:3-7: Error: syntax error, unexpected chain
+  chain saida { type filter hook output priority 0; policy accept;
+  ^^^^^
+/dev/stdin:23:53-65: Error: you cannot set chain policy twice
+  chain saida { type filter hook output priority 0; policy accept;
+                                                    ^^^^^^^^^^^^^
+/dev/stdin:32:91-91: Error: syntax error, unexpected '}', expecting newline or semicolon
+    meta nfproto @isolamento ct direction original meta l4proto != ipv6-icmp counter drop }
+                                                                                          ^
+/dev/stdin:34:1-1: Error: syntax error, unexpected end of file
+}
+^

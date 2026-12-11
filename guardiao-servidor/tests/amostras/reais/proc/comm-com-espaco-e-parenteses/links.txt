@@ -1,0 +1,5 @@
+lrwxrwxrwx 1 root root  0 Dec  9 01:04 /proc/4563/cwd -> /tmp/claude-0/s/134226392302/scratchpad/amostras-trabalho/proc
+lrwxrwxrwx 1 root root  0 Dec  9 01:04 /proc/4563/exe -> /usr/local/bin/python3.13
+lrwx------ 1 root root 64 Dec  9 01:04 /proc/4563/fd/0 -> socket:[10997]
+l-wx------ 1 root root 64 Dec  9 01:04 /proc/4563/fd/1 -> /dev/null
+l-wx------ 1 root root 64 Dec  9 01:04 /proc/4563/fd/2 -> /dev/null

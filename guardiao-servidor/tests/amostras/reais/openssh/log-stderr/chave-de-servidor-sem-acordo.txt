@@ -1,0 +1,1 @@
+Unable to negotiate with 127.0.0.1 port 59702: no matching host key type found. Their offer: ssh-dss [preauth]

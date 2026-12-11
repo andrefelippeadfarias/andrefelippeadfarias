@@ -1,0 +1,1 @@
+ssh_dispatch_run_fatal: Connection from 127.0.0.1 port 55596: invalid format [preauth]

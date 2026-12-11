@@ -1,0 +1,6 @@
+/dev/sda1 / ext4 rw,relatime 0 0
+tmpfs /dev/shm tmpfs rw,nosuid,nodev 0 0
+/dev/sda2 /var/tmp ext4 rw,nosuid,nodev,noexec,relatime 0 0
+/dev/loop0 /snap/core/1 squashfs ro,nodev,relatime 0 0
+/dev/sdb1 /mnt/com\040espaco xfs ro,relatime 0 0
+linha quebrada

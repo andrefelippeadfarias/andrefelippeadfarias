@@ -1,0 +1,37 @@
+# Rotina noturna do guardião: as verificações pesadas (Lynis, varreduras).
+# Só lê o sistema e escreve em /var/lib/guardiao. Disparada pelo guardiao-noturno.timer.
+
+[Unit]
+Description=Guardiao do Servidor: rotina noturna (verificacoes pesadas)
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -E -s -B -m guardiao --config /etc/guardiao/config.json noturno
+WorkingDirectory=/opt/guardiao
+Environment=PYTHONUNBUFFERED=1
+# Prioridade mínima: o site e os clientes vêm primeiro.
+Nice=19
+IOSchedulingClass=idle
+CPUQuota=50%
+MemoryMax=600M
+TimeoutStartSec=3h
+
+# Endurecimento (o mesmo do serviço principal, menos o que só serve para agir)
+NoNewPrivileges=yes
+# CAP_SETUID e CAP_SETGID: só para rodar wp-cli e psql com a conta do site ou do banco, nunca como root
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_DAC_READ_SEARCH CAP_DAC_OVERRIDE CAP_FOWNER CAP_CHOWN CAP_SYS_PTRACE CAP_SETUID CAP_SETGID
+ProtectSystem=full
+ProtectHome=read-only
+# PrivateTmp=no de propósito: as varreduras precisam ver o /tmp de verdade.
+PrivateTmp=no
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictNamespaces=yes
+# MemoryDenyWriteExecute fica de fora de propósito: os programas chamados (yr do YARA-X, php do wp-cli) compilam código na hora e parariam de funcionar.
+SystemCallFilter=@system-service
+UMask=0077
+TasksMax=64
+ReadWritePaths=/var/lib/guardiao

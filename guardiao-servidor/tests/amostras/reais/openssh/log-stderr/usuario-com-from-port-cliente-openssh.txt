@@ -1,0 +1,3 @@
+Invalid user root from 203.0.113.50 port 22 from 127.0.0.1 port 60886
+Failed password for invalid user root from 203.0.113.50 port 22 from 127.0.0.1 port 60886 ssh2
+Connection closed by invalid user root from 203.0.113.50 port 22 127.0.0.1 port 60886 [preauth]

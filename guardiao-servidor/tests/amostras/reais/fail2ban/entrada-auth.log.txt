@@ -1,0 +1,12 @@
+Dec  9 01:17:11 vm sshd[4242]: Failed password for root from 203.0.113.77 port 51001 ssh2
+Dec  9 01:17:11 vm sshd[4242]: Failed password for root from 203.0.113.77 port 51002 ssh2
+Dec  9 01:17:11 vm sshd[4242]: Failed password for root from 203.0.113.77 port 51003 ssh2
+Dec  9 01:17:11 vm sshd[4242]: Failed password for root from 203.0.113.77 port 51004 ssh2
+Dec  9 01:17:11 vm sshd[4243]: Failed password for invalid user admin from 198.51.100.44 port 52001 ssh2
+Dec  9 01:17:11 vm sshd[4243]: Failed password for invalid user admin from 198.51.100.44 port 52002 ssh2
+Dec  9 01:17:11 vm sshd[4243]: Failed password for invalid user admin from 198.51.100.44 port 52003 ssh2
+Dec  9 01:17:11 vm sshd[4244]: Invalid user teste from 2001:db8::bad port 53001
+Dec  9 01:17:11 vm sshd[4244]: Failed password for invalid user teste from 2001:db8::bad port 53001 ssh2
+Dec  9 01:17:11 vm sshd[4244]: Failed password for invalid user teste from 2001:db8::bad port 53002 ssh2
+Dec  9 01:17:11 vm sshd[4244]: Failed password for invalid user teste from 2001:db8::bad port 53003 ssh2
+Dec  9 01:17:11 vm sshd[4245]: Failed password for root from 192.0.2.201 port 54001 ssh2

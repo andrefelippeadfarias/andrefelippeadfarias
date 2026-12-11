@@ -1,0 +1,5 @@
+adduser	3.137ubuntu1	all	ii 
+unattended-upgrades	2.9.1	all	rc 
+sudo	1.9.15p5-3ubuntu5	amd64	ii 
+linha quebrada
+openssl:amd64	3.0.13-0ubuntu3.4	amd64	ii 

@@ -1,0 +1,2 @@
+Failed password for root from 127.0.0.1 port 37862 ssh2
+Connection closed by authenticating user root 127.0.0.1 port 37862 [preauth]

@@ -1,0 +1,3 @@
+Invalid user x\033[31mverm\033[0m	tabsino\177del from 127.0.0.1 port 50026
+Failed password for invalid user x\033[31mverm\033[0m	tabsino\177del from 127.0.0.1 port 50026 ssh2
+Connection closed by invalid user x\\033[31mverm\\033[0m	tabsino\\177del 127.0.0.1 port 50026 [preauth]

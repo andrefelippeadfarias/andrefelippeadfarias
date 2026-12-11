@@ -1,0 +1,17 @@
+Status: active
+Logging: off
+Default: reject (incoming), deny (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+OpenSSH                    ALLOW IN    Anywhere                  
+Nginx Full                 ALLOW IN    198.51.100.0/24           
+Anywhere on eth0           ALLOW IN    Anywhere                  
+22                         LIMIT IN    Anywhere                  
+192.0.2.5 3306/tcp         ALLOW IN    192.0.2.0/24              
+Perfil Estranho            ALLOW IN    Anywhere                  
+OpenSSH (v6)               ALLOW IN    Anywhere (v6)             
+22 (v6)                    LIMIT IN    Anywhere (v6)             
+Anywhere (v6)              DENY IN     2001:db8::/32             
+8080/tcp                   ALLOW FWD   Anywhere                  

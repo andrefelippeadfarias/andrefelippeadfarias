@@ -1,0 +1,2 @@
+-a always,exit -F arch=b64 -S execve -F uid=33 -F key=guardiao_exec_web
+-w /etc/passwd -p wa -k identidade

@@ -1,0 +1,8 @@
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to bus: Host is down
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to bus: Host is down
+grep: /etc/kernel-img.conf: No such file or directory
+2026-12-09 01:13:22,566 fail2ban.configreader   [11444]: WARNING 'allowipv6' not defined in 'Definition'. Using default one: 'auto'
+pgrep: pattern that searches for process name longer than 15 characters will result in zero matches
+Try `pgrep -f' option to match against the complete command line.

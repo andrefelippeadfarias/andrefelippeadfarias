@@ -1,0 +1,3 @@
+Error opening config file (Permission denied)
+NOTE - using built-in logs: /var/log/audit/audit.log
+Error opening /var/log/audit/audit.log (Permission denied)

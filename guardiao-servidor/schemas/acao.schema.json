@@ -1,0 +1,237 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://guardiao.invalid/schemas/acao.schema.json",
+ "title": "Acao",
+ "description": "Forma de modelos.Acao.para_dict(). As formas de `alvo` e `parametros` por tipo espelham guardiao/catalogo/acoes.json.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["id", "tipo", "alvo", "parametros", "evento", "origem"],
+ "properties": {
+  "id": {"type": "string", "pattern": "^ac-[0-9a-f]{12}$"},
+  "tipo": {
+   "type": "string",
+   "enum": [
+    "bloquear_ip",
+    "desbloquear_ip",
+    "fechar_porta",
+    "bloquear_saida",
+    "congelar_processo",
+    "encerrar_processo",
+    "encerrar_sessao",
+    "quarentena_arquivo",
+    "coletar_evidencias",
+    "alertar",
+    "recriar_tabela",
+    "isolar_servidor",
+    "soltar_tudo"
+   ]
+  },
+  "alvo": {"type": "object"},
+  "parametros": {"type": "object"},
+  "evento": {"type": "string", "pattern": "^(ev-[0-9a-f]{12})?$"},
+  "origem": {"type": "string", "enum": ["regra", "regra+cerebro", "dono"]}
+ },
+ "allOf": [
+  {
+   "if": {"properties": {"tipo": {"const": "bloquear_ip"}}, "required": ["tipo"]},
+   "then": {
+    "properties": {
+     "alvo": {"type": "object", "additionalProperties": false, "required": ["ip"], "properties": {"ip": {"type": "string", "pattern": "^[0-9a-f:.]{2,45}$"}}},
+     "parametros": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["duracao"],
+      "properties": {"duracao": {"type": "string", "enum": ["1min", "5min", "15min", "30min", "1h", "2h", "6h", "12h", "24h", "2d", "3d", "7d"]}}
+     },
+     "origem": {"enum": ["regra", "regra+cerebro", "dono"]}
+    }
+   }
+  },
+  {
+   "if": {"properties": {"tipo": {"const": "desbloquear_ip"}}, "required": ["tipo"]},
+   "then": {
+    "properties": {
+     "alvo": {"type": "object", "additionalProperties": false, "required": ["ip"], "properties": {"ip": {"type": "string", "pattern": "^[0-9a-f:.]{2,45}$"}}},
+     "parametros": {"type": "object", "additionalProperties": false, "required": [], "properties": {}},
+     "origem": {"enum": ["regra", "dono"]}
+    }
+   }
+  },
+  {
+   "if": {"properties": {"tipo": {"const": "fechar_porta"}}, "required": ["tipo"]},
+   "then": {
+    "properties": {
+     "alvo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["proto", "porta"],
+      "properties": {"proto": {"type": "string", "enum": ["tcp", "udp"]}, "porta": {"type": "integer", "minimum": 1, "maximum": 65535}}
+     },
+     "parametros": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["duracao"],
+      "properties": {"duracao": {"type": "string", "enum": ["1min", "5min", "15min", "30min", "1h", "2h", "6h", "12h", "24h", "2d", "3d", "7d"]}}
+     },
+     "origem": {"enum": ["regra", "regra+cerebro", "dono"]}
+    }
+   }
+  },
+  {
+   "if": {"properties": {"tipo": {"const": "bloquear_saida"}}, "required": ["tipo"]},
+   "then": {
+    "properties": {
+     "alvo": {"type": "object", "additionalProperties": false, "required": ["ip"], "properties": {"ip": {"type": "string", "pattern": "^[0-9a-f:.]{2,45}$"}}},
+     "parametros": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["duracao"],
+      "properties": {"duracao": {"type": "string", "enum": ["1min", "5min", "15min", "30min", "1h", "2h", "6h", "12h", "24h", "2d", "3d", "7d"]}}
+     },
+     "origem": {"enum": ["regra", "regra+cerebro", "dono"]}
+    }
+   }
+  },
+  {
+   "if": {"properties": {"tipo": {"const": "congelar_processo"}}, "required": ["tipo"]},
+   "then": {
+    "properties": {
+     "alvo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pid", "inicio", "boot_id"],
+      "properties": {
+       "pid": {"type": "integer", "minimum": 1},
+       "inicio": {"type": "integer", "minimum": 0},
+       "boot_id": {"type": "string", "minLength": 1, "maxLength": 255}
+      }
+     },
+     "parametros": {"type": "object", "additionalProperties": false, "required": [], "properties": {}},
+     "origem": {"enum": ["regra", "regra+cerebro", "dono"]}
+    }
+   }
+  },
+  {
+   "if": {"properties": {"tipo": {"const": "encerrar_processo"}}, "required": ["tipo"]},
+   "then": {
+    "properties": {
+     "alvo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pid", "inicio", "boot_id"],
+      "properties": {
+       "pid": {"type": "integer", "minimum": 1},
+       "inicio": {"type": "integer", "minimum": 0},
+       "boot_id": {"type": "string", "minLength": 1, "maxLength": 255}
+      }
+     },
+     "parametros": {"type": "object", "additionalProperties": false, "required": [], "properties": {}},
+     "origem": {"enum": ["regra", "regra+cerebro", "dono"]}
+    }
+   }
+  },
+  {
+   "if": {"properties": {"tipo": {"const": "encerrar_sessao"}}, "required": ["tipo"]},
+   "then": {
+    "properties": {
+     "alvo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sessao", "usuario"],
+      "properties": {"sessao": {"type": "string", "minLength": 1, "maxLength": 40}, "usuario": {"type": "string", "minLength": 1, "maxLength": 64}}
+     },
+     "parametros": {"type": "object", "additionalProperties": false, "required": [], "properties": {}},
+     "origem": {"enum": ["regra", "regra+cerebro", "dono"]}
+    }
+   }
+  },
+  {
+   "if": {"properties": {"tipo": {"const": "quarentena_arquivo"}}, "required": ["tipo"]},
+   "then": {
+    "properties": {
+     "alvo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["caminho"],
+      "properties": {"caminho": {"type": "string", "pattern": "^/([A-Za-z0-9/._+:=,@~-]|%[0-9A-F]{2})*$", "maxLength": 12288}}
+     },
+     "parametros": {"type": "object", "additionalProperties": false, "required": [], "properties": {}},
+     "origem": {"enum": ["regra", "regra+cerebro", "dono"]}
+    }
+   }
+  },
+  {
+   "if": {"properties": {"tipo": {"const": "coletar_evidencias"}}, "required": ["tipo"]},
+   "then": {
+    "properties": {
+     "alvo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pid", "inicio", "boot_id"],
+      "properties": {
+       "pid": {"type": "integer", "minimum": 1},
+       "inicio": {"type": "integer", "minimum": 0},
+       "boot_id": {"type": "string", "minLength": 1, "maxLength": 255}
+      }
+     },
+     "parametros": {"type": "object", "additionalProperties": false, "required": [], "properties": {}},
+     "origem": {"enum": ["regra", "regra+cerebro", "dono"]}
+    }
+   }
+  },
+  {
+   "if": {"properties": {"tipo": {"const": "alertar"}}, "required": ["tipo"]},
+   "then": {
+    "properties": {
+     "alvo": {"type": "object", "additionalProperties": false, "required": [], "properties": {}},
+     "parametros": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["aviso", "urgente"],
+      "properties": {"aviso": {"type": "string", "minLength": 1, "maxLength": 80}, "urgente": {"type": "boolean"}}
+     },
+     "origem": {"enum": ["regra", "regra+cerebro"]}
+    }
+   }
+  },
+  {
+   "if": {"properties": {"tipo": {"const": "recriar_tabela"}}, "required": ["tipo"]},
+   "then": {
+    "properties": {
+     "alvo": {"type": "object", "additionalProperties": false, "required": [], "properties": {}},
+     "parametros": {"type": "object", "additionalProperties": false, "required": [], "properties": {}},
+     "origem": {"enum": ["regra", "dono"]}
+    }
+   }
+  },
+  {
+   "if": {"properties": {"tipo": {"const": "isolar_servidor"}}, "required": ["tipo"]},
+   "then": {
+    "properties": {
+     "alvo": {"type": "object", "additionalProperties": false, "required": [], "properties": {}},
+     "parametros": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["minutos"],
+      "properties": {"minutos": {"type": "integer", "minimum": 1, "maximum": 60}}
+     },
+     "origem": {"enum": ["dono"]}
+    }
+   }
+  },
+  {
+   "if": {"properties": {"tipo": {"const": "soltar_tudo"}}, "required": ["tipo"]},
+   "then": {
+    "properties": {
+     "alvo": {"type": "object", "additionalProperties": false, "required": [], "properties": {}},
+     "parametros": {"type": "object", "additionalProperties": false, "required": [], "properties": {}},
+     "origem": {"enum": ["dono"]}
+    }
+   }
+  },
+  {
+   "if": {"properties": {"origem": {"enum": ["regra", "regra+cerebro"]}}, "required": ["origem"]},
+   "then": {"properties": {"evento": {"minLength": 1}}}
+  }
+ ]
+}

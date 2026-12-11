@@ -1,0 +1,1 @@
+Unable to negotiate with 127.0.0.1 port 40202: no matching key exchange method found. Their offer: diffie-hellman-group1-sha1,ext-info-c,kex-strict-c-v00@openssh.com [preauth]

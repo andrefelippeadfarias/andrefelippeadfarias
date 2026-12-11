@@ -91,10 +91,10 @@ Moinhos com as ações leves: chance de **93%**, mediana de R$ 70 mil.
 
 | Origem | Moinhos | Mansão |
 |---|---|---|
-| Carnaval | ~R$ 24 mil (80% a R$ 1.000) | ~R$ 25 mil (90% a R$ 1.244) |
-| Fins de semana | ~R$ 18 mil (85% a R$ 600) | ~R$ 13 mil (85% a R$ 550) |
+| Carnaval | ~R$ 24 mil (80% a R$ 1.000) | ~R$ 24 mil (90% a R$ 1.244) |
+| Fins de semana | ~R$ 18 mil (85% a R$ 600) | ~R$ 12 mil (85% a R$ 550) |
 | Dias de semana | ~R$ 12 mil (30% a R$ 400) | ~R$ 13 mil (estadias longas) + R$ 2-3 mil avulsas |
-| **Total** | **R$ 54 mil** | **R$ 51-53 mil** |
+| **Total** | **R$ 54 mil** | **R$ 51-52 mil** |
 
 ## 5. Riscos
 - **Canibalização no Recanto:** com a Moinhos a R$ 400-600, parte de quem compraria as Panorâmicas desce para ela. A estimativa líquida ainda é positiva (+R$ 1,6 mil a 4,4 mil no mês), e a escada fecha a diferença conforme a Moinhos vende.

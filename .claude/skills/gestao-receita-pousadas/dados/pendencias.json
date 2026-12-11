@@ -2027,6 +2027,14 @@
       "urgencia": 3,
       "texto": "Ordem dono-2026-12-11-fevereiro-dias-semana: em toda rotina, venda nova ou cancelamento da Moinhos ou da Mansão numa das 17 noites (01-04, 10-11, 14-18, 21-25, 28/02) -> contar as vendidas no Beds24 e gravar o degrau (0-2 entrada; 3-4 +8%; 5+ +15%; última = R$ 1.202 / R$ 786), piso = teto, excecao 'dono' com o ordem_id; atualizar degrau_atual na ordem. Medir semanalmente as vendas dessas noites contra a simulação (Moinhos ~81%, Mansão ~71% de ocupação nos dias de semana).",
       "atualizado_em": "2026-12-11"
+    },
+    {
+      "id": "parcerias-comissionadas-decisoes",
+      "responsavel": "dono",
+      "desde": "2026-12-11",
+      "urgencia": 3,
+      "texto": "Plano de parcerias comissionadas (pricelabs/plano-parcerias-comissionadas.md): agências, cerimoniais, venues e profissionais de casamento. Decisões D1 a D6 antes de começar: (D1) tabela de comissões (10%, 12% em noite verde, 8% ou 12% em crédito para profissional, NET 85% em pacote, teto 15%); (D2) preço do parceiro = balcão do dia, sem desconto, com benefício; (D3) bloqueio de casamento sexta→domingo caso a caso, liberação D-30; (D4) sinal 30% e cancelamento; (D5) contador e advogado; (D6) relatório no dia 1º e pagamento até o dia 10. Depois da aprovação, a skill faz: tabela do parceiro semanal, ajuste do alerta de reservas abaixo para os códigos PARC-, relatório mensal de comissões, lista de alvos e kit. Abordagem só a partir de 04/01 (21/12 a 03/01 sem abordagem).",
+      "atualizado_em": "2026-12-11"
     }
   ],
   "versao": "2026-11-12T13"

@@ -30074,6 +30074,32 @@
    "total": 6,
    "gravado_em": "2026-12-10T11:17:28+00:00",
    "chegou_ao_canal": false
+  },
+  {
+   "quarto": "VK7",
+   "noite": "2026-12-18",
+   "de": 1379.7,
+   "para": 1474.2,
+   "direcao": "sobe",
+   "status": "ritmo",
+   "vendidas": 4,
+   "base": "quarto",
+   "total": 7,
+   "gravado_em": "2026-12-11T01:06:51+00:00",
+   "chegou_ao_canal": false
+  },
+  {
+   "quarto": "VK7",
+   "noite": "2026-12-19",
+   "de": 1379.7,
+   "para": 1474.2,
+   "direcao": "sobe",
+   "status": "ritmo",
+   "vendidas": 5,
+   "base": "quarto",
+   "total": 7,
+   "gravado_em": "2026-12-11T01:06:51+00:00",
+   "chegou_ao_canal": false
   }
  ]
 }

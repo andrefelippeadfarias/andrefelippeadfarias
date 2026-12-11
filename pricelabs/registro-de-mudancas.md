@@ -8218,6 +8218,17 @@ Ordem `dono-2026-12-10-plano-janeiro`, decisão 11. Conversor corrigido pela con
 
 Beds24 desde 16:53: só 2 alterações de reservas da King Spa 7 com entrada hoje (status). Inventário igual ao das 16:53: o overbooking da King Spa 7 em 12/12 (8 para 7) e a King Spa 2 de 11/12 com estadia 2 e sábado fechado para saída seguem. Vigia: só "reserva sem valor". Nenhuma abaixo do planejado. Sem chamadas ao PriceLabs (plano de redução de chamadas).
 
+## 10/12/2026 22:06 BRT — Pedido do dono: "Liberar degrau" na King Spa 7 de 18-19/12
+
+Ordem `dono-2026-12-10-degrau-vk7-1819`. Antes de gravar: Beds24 sem venda nova nessas noites desde 16:53 (King Spa 7 4/7 em 18/12 e 5/7 em 19/12; Balcony 1/6; King Spa 2 0/2); logs do PriceLabs sem mudança manual. Validador: 4 itens, 0 erro. Gravado às 01:06 UTC e conferido na resposta da API.
+
+| Mudança | Onde | Antes | Depois | Como desfazer |
+|---|---|---|---|---|
+| Um degrau de escada (+7%) | King Spa 7 18 e 19/12 | R$ 1.380 (46%) | R$ 1.474 (56%), estadia 2 | voltar a 46% |
+| Regra G com trava (+10% por rodada; a regra pede R$ 1.321) | Balcony 18 e 19/12 | R$ 1.065 (83%) | R$ 1.170 (101%) | voltar a 83% |
+
+Público aproximado (×0,59): King Spa 7 ~R$ 870, Balcony ~R$ 690. Chega aos canais no próximo envio do PriceLabs (D8-D9: sem Sync Now). A volta ao plano de 09/11 (R$ 2.299-2.460) segue segurada.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

@@ -16138,6 +16138,30 @@
    "degrau_atual": {},
    "como_aplicar": "Só a partir do gatilho (7 dias antes da sexta) e só se o Recanto tiver menos de 8 de 16 vendidas na noite nesse dia: grava o degrau da tabela pela lotação (piso = teto, excecao 'dono', este ordem_id). Depois, em cada rotina (leve e completa) até a noite: se a lotação mudou de faixa, um degrau por noite por rotina (venda sobe, cancelamento desce). Com 8 ou mais vendidas no gatilho, a ordem não entra e a noite segue o motor. Nunca abaixo de R$ 1.000 enviados (padrão de qualidade), nunca fora da ordem do Recanto (Moinhos ≤ Panorâmica II ≤ Panorâmica I; Afrodite 15% acima da Panorâmica I e no mínimo R$ 1.500).",
    "historico_degraus": []
+  },
+  {
+   "id": "dono-2026-12-10-degrau-vk7-1819",
+   "data": "2026-12-10",
+   "criada_em": "2026-12-11T01:05:00Z",
+   "texto": "Liberar degrau",
+   "contexto": "Resposta do dono (10/12 ~22:00 BRT) à pergunta da rotina das 13:53 sobre a King Spa 7 de 18-19/12, que vendeu 4 diárias em 10/12 a R$ 1.380 (4/7 e 5/7): opções 'libera um degrau' (~+7%), 'libera o motor' (plano de 09/11, R$ 2.299-2.460) ou 'mantém'. Escolheu um degrau de escada a partir do preço vigente; a volta ao plano de 09/11 segue segurada (pendência subidas-seguradas-0912).",
+   "quartos": [
+    "VK7",
+    "Balcony"
+   ],
+   "de": "2026-12-18",
+   "ate": "2026-12-19",
+   "tipo": "regra",
+   "libera": [],
+   "degrau": {
+    "VK7": {
+     "de_pct": 46,
+     "para_pct": 56,
+     "de_reais": 1379.7,
+     "para_reais": 1474.2
+    }
+   },
+   "nota": "Balcony acompanha pela Regra G com a trava (King Spa 7 livre mais barata a R$ 1.474)."
   }
  ]
 }

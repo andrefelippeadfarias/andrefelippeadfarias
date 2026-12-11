@@ -344,7 +344,7 @@ Toda resposta é um objeto JSON. Erro: o código HTTP e `{"erro": "codigo", "men
 
 `GET /api/sessao`
 ```json
-{"autenticado": true, "csrf": "…64 hex…", "versao": "1.1.0", "demonstracao": false, "senha_definida": true, "sessao_s": 1740}
+{"autenticado": true, "csrf": "…64 hex…", "versao": "1.2.0", "demonstracao": false, "senha_definida": true, "sessao_s": 1740}
 ```
 Sem sessão: `autenticado` falso, `csrf` nulo, `versao` nula (a versão só aparece para quem entrou) e `sessao_s` zero.
 
@@ -365,7 +365,7 @@ Sem sessão: `autenticado` falso, `csrf` nulo, `versao` nula (a versão só apar
 
 `GET /api/catalogo`
 ```json
-{"versao": "1.1.0",
+{"versao": "1.2.0",
  "detectores": {"DAC-01": {"titulo": "…", "grupo": "DAC", "gravidade": "media", "resposta": "…"}},
  "grupos_de_detectores": {"DAC": "…"},
  "verificacoes": {"SSH-01": {"titulo": "…", "categoria": "SSH", "gravidade": "alta", "motivo": "…", "passos": ["…"], "aviso": "…"}},

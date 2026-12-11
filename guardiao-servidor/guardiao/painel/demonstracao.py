@@ -762,7 +762,7 @@ class FonteDemonstracao:
             "gerado_em": _iso(gerado),
             "sequencia": SEQUENCIA_INICIAL + passos,
             "guardiao": {
-                "versao": "1.1.0", "modo": "observar", "modo_guardado": "observar", "parado": False,
+                "versao": "1.2.0", "modo": "observar", "modo_guardado": "observar", "parado": False,
                 "falta_para_proteger": ["ensaio feito"],
                 "disjuntor": {"aberto": False, "desde": None, "motivo": ""},
                 "linha_de_base": {"aprovada_em": _iso(self.inicio - 30 * 3600), "ha_proposta": False},

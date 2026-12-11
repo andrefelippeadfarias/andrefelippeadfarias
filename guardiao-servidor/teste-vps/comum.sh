@@ -206,3 +206,66 @@ for c in dados:
 print("fim da lista de contêineres")
 PY
 }
+
+# porta_do_ollama ARQUIVO: a porta de ollama.url no config do Guardião (11434 se não der para ler).
+porta_do_ollama() {
+    local p
+    p="$(/usr/bin/python3 -I -c '
+import json, sys, urllib.parse
+try:
+    url = json.load(open(sys.argv[1], encoding="utf-8")).get("ollama", {}).get("url", "")
+    p = urllib.parse.urlsplit(url).port or 11434
+except Exception:
+    p = 11434
+print(p)
+' "$1" 2>/dev/null)"
+    echo "${p:-11434}"
+}
+
+# escuta_ollama PORTA: imprime "CLASSIFICAÇÃO|LISTA" de quem escuta em TCP na PORTA, pelo ss.
+# CLASSIFICAÇÃO: "só local" (só 127.0.0.0/8 ou ::1), "rede interna" (algum endereço privado,
+# nenhum público), "aberto" (0.0.0.0, ::, * ou endereço público) ou "nenhuma" (ninguém escuta).
+escuta_ollama() {
+    if ! tem ss; then
+        echo "nenhuma|"
+        return 0
+    fi
+    ss -H -tln 2>/dev/null | /usr/bin/python3 -I -c '
+import ipaddress, sys
+porta = sys.argv[1]
+enderecos = []
+for linha in sys.stdin:
+    colunas = linha.split()
+    if len(colunas) < 4:
+        continue
+    endereco, _, p = colunas[3].rpartition(":")
+    if p == porta and endereco not in enderecos:
+        enderecos.append(endereco)
+classes = set()
+for e in enderecos:
+    h = e.strip("[]").split("%")[0]
+    if h in ("*", "0.0.0.0", "::", ""):
+        classes.add("aberto")
+        continue
+    try:
+        ip = ipaddress.ip_address(h)
+    except ValueError:
+        classes.add("aberto")
+        continue
+    if ip.is_loopback:
+        classes.add("local")
+    elif ip.is_private or ip.is_link_local:
+        classes.add("interna")
+    else:
+        classes.add("aberto")
+if not enderecos:
+    classe = "nenhuma"
+elif "aberto" in classes:
+    classe = "aberto"
+elif "interna" in classes:
+    classe = "rede interna"
+else:
+    classe = "só local"
+print(classe + "|" + ", ".join(e + ":" + porta for e in enderecos))
+' "$1"
+}

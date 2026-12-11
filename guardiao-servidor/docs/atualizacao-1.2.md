@@ -7,24 +7,42 @@ O resultado é **um arquivo** (`resultado-guardiao-....tar.gz`) e **um relatóri
 ## Para o dono do servidor (leia só esta parte)
 
 1. **O que vai acontecer.** A IA executora vai trocar o programa do Guardião pela versão nova. A versão nova traz duas coisas: um **painel no navegador**, para você ver o Guardião numa tela, e **defesas contra ataques feitos com IA** (programas de IA usados por invasores).
-2. **O que NÃO muda.** O Guardião continua no modo **observar**: só avisa, não bloqueia nada, não mata programa, não mexe em arquivo. O firewall não é tocado. O ajuste do Ollama não é aplicado (os seus programas que usam o Ollama continuam funcionando). Os sites e os contêineres não são mexidos.
-3. **O que é pedido a você.**
-   - Responder cinco perguntas (seção 3).
-   - **Estar disponível logo depois da atualização**, para aprovar a nova linha de base em minutos (item 5 abaixo). Combine a hora com a IA executora.
-   - Se quiser usar o painel: **definir a senha do painel, digitando você mesmo**, num terminal seu. A IA não escolhe, não vê e não guarda essa senha.
+2. **Sua decisão nova: o Ollama só local.** Você decidiu usar o Ollama só dentro do servidor. Depois do ajuste, ninguém de fora do servidor alcança o Ollama. **Programa dentro de contêiner também não alcança**: se alguma automação sua em contêiner usa o Ollama, ela para de conseguir.
+   - **Antes de mudar**, a IA lhe mostra onde o Ollama atende hoje e quem o usou nos últimos 7 dias, com nomes. Você decide diante dessa lista (pergunta U6). Sem o seu sim, nada muda.
+   - Se aparecer alguém **de fora do servidor** usando o seu Ollama, a IA lhe avisa com destaque. Isso é grave por si só.
+   - Depois do ajuste, a IA confere os sites, e você testa as automações que usam IA.
+   - **Para desfazer**, há um comando só. A IA roda se você pedir.
+3. **O que NÃO muda.** O Guardião continua no modo **observar**: só avisa, não bloqueia nada, não mata programa, não mexe em arquivo. O firewall não é tocado. Os sites e os contêineres não são mexidos.
+4. **O que é pedido a você.**
+   - Responder seis perguntas (seção 3).
+   - **Estar disponível no fim da atualização**, para aprovar a nova linha de base em minutos (item 6 abaixo). Combine a hora com a IA executora.
    - Decidir se quer as **iscas de chave de IA** (arquivos falsos que avisam quando alguém os abre).
-   - Avisar a IA executora se **algum site, sistema ou automação** mudar de comportamento depois da atualização.
-4. **Alertas novos no Telegram.** Nos primeiros minutos depois da atualização podem chegar alertas novos, do grupo **"Ataques com IA"** (códigos DIA). **Isso é esperado.** São retratos do que já existe no servidor hoje (por exemplo, um serviço aberto para a internet ou um programa que usa o Ollama), não um ataque acontecendo agora. Leia com calma e mostre a quem desenvolveu o Guardião.
-   - O alerta **"Serviço de IA ou de automação escutando fora do próprio servidor"** pode chegar para o Ollama, que você decidiu não mexer. É um achado real, não defeito. Em endereço público ele é crítico para o Ollama; só em rede interna (por exemplo a dos contêineres) é médio. Ele volta no máximo a cada 6 horas. Você escolhe: deixar como está e receber o lembrete, ou aceitar de propósito (seção 4, Fase 2b). A IA não muda o Ollama nem o firewall.
-5. **Alertas causados pela própria atualização (o ponto mais importante).** A linha de base aprovada na 1.0 guarda o resumo do próprio programa do Guardião. Depois da troca, o Guardião vê o programa trocado e manda o alerta CRÍTICO **"Código, config ou unidade do guardião alterados"**. Ele se **repete a cada 15 minutos** até uma linha de base nova ser aprovada. Com o painel chegam também **"Arquivo crítico alterado"** (`/etc/passwd` e `/etc/group`, por causa da conta nova `guardiao-painel`), **"Conta de usuário nova"** (`guardiao-painel`) e **"Unidade do systemd nova ou alterada"** (os serviços do painel). Tudo isso é **esperado**. Pode chegar ainda **"Muitos alertas graves de tipos diferentes em pouco tempo"**, com a sugestão de isolar o servidor: durante a atualização **NÃO isole**. Para os alertas pararem, a IA lhe mostra as diferenças e você aprova a linha de base nova (pergunta U5). Se você não estiver disponível, os alertas continuam chegando a cada 15 minutos até você aprovar.
-6. No fim, a IA lhe devolve um arquivo de resultado e um relatório. Envie os dois a quem desenvolveu o Guardião.
-7. Nunca cole senha, token nem chave em conversa nenhuma, nem com a IA executora.
+   - Se quiser usar o painel: **definir a senha do painel, digitando você mesmo**, num terminal seu. A IA não escolhe, não vê e não guarda essa senha. Isso pode ficar para outro dia.
+   - Avisar a IA executora se **algum site, sistema ou automação** mudar de comportamento.
+5. **Alertas novos no Telegram.** Depois da atualização podem chegar alertas do grupo **"Ataques com IA"** (códigos DIA). São retratos do que já existe no servidor hoje (por exemplo, um serviço aberto para a internet), não um ataque acontecendo agora. Leia com calma e mostre a quem desenvolveu o Guardião. Com o Ollama só local, o alerta **"Serviço de IA ou de automação escutando fora do próprio servidor"** deixa de sair para o Ollama.
+6. **Alertas causados pela própria atualização (o ponto mais importante).** Toda mudança no servidor faz o Guardião avisar que algo aprovado mudou. Durante a atualização, estes alertas são **esperados**:
+   - **"Código, config ou unidade do guardião alterados"** (crítico; o programa trocado);
+   - **"Conta de usuário nova"** (a conta `guardiao-painel`);
+   - **"Arquivo crítico alterado"** (`/etc/passwd`, `/etc/shadow`, `/etc/group` e `/etc/gshadow`, por causa da conta nova);
+   - **"Unidade do systemd nova ou alterada"** (os serviços do painel);
+   - **"O Ollama ou o modelo aprovado foi trocado"** (o ajuste do Ollama só local);
+   - se você aceitar as iscas: **"Um arquivo-isca foi lido"** (crítico). A IA lê uma isca uma vez, de propósito, para testar. É o teste.
+
+   O alerta crítico do programa se **repete a cada 15 minutos**. Por isso a IA faz **todas** as mudanças primeiro e, **no fim**, lhe mostra as diferenças para você aprovar a linha de base nova (pergunta U5). Depois da aprovação, esses alertas param. Qualquer mudança feita depois da aprovação faz o alerta voltar e pede nova aprovação. Se você só puder aprovar mais tarde, os alertas continuam a cada 15 minutos até lá.
+
+   Pode chegar ainda **"Muitos alertas graves de tipos diferentes em pouco tempo"**, com a sugestão de isolar o servidor. Durante a atualização **NÃO isole**, mesmo que um alerta sugira.
+7. No fim, a IA lhe devolve um arquivo de resultado e um relatório. Envie os dois a quem desenvolveu o Guardião.
+8. Nunca cole senha, token nem chave em conversa nenhuma, nem com a IA executora.
 
 ## 1. Contexto para quem executa
 
 **De qual versão para qual.** Hoje o servidor tem o Guardião **1.0.0** em modo observar, instalado por você com `bash instalacao/instalar.sh --sem-kit < /dev/null` (todas as perguntas respondidas "não"). Este roteiro leva o servidor para a **1.2.0**, ainda em modo observar.
 
-**Decisões do dono que continuam valendo:** modo observar; **sem** o ajuste do Ollama (há programas e contêineres que usam o Ollama, e o dono não conhece todos); **sem** o ensaio do firewall; **nada** no firewall.
+**Decisões do dono que continuam valendo:** modo observar o tempo todo; **sem** o ensaio do firewall; **nada** no firewall.
+
+**Decisão nova do dono: o Ollama só local.** O Ollama passa a atender só em `127.0.0.1`. Programa dentro de contêiner não alcança o `127.0.0.1` do servidor: automação em contêiner que usa o Ollama hoje deixa de alcançá-lo. O dono já sabe disso. Combinado com ele: (1) antes de mudar, você mostra a ele onde o Ollama escuta e quem o usa, com nomes; (2) a mudança só acontece com o sim dele diante dessa lista (U6); (3) confere-se depois; (4) há um comando único para desfazer. Tudo isso é a Fase 3, com o `teste-vps/8c-ollama-local.sh`. O instalador **nunca** aplica o ajuste do Ollama.
+
+**A ordem das fases importa.** Toda mudança no servidor (programa novo, ajuste do Ollama, config com iscas ou exceções) faz o Guardião alertar que algo aprovado mudou. O alerta crítico do próprio programa se repete a cada 15 minutos até a linha de base nova ser aprovada. Por isso: primeiro **todas** as mudanças (Fases 1 a 4), depois **uma** aprovação da linha de base (Fase 5), no fim.
 
 **O que mudou da 1.0 para a 1.2:**
 
@@ -47,11 +65,11 @@ O resultado é **um arquivo** (`resultado-guardiao-....tar.gz`) e **um relatóri
 - regrava o atalho `/usr/local/sbin/guardiao`;
 - reinicia `guardiao.service` e liga `guardiao-noturno.timer`.
 
-**O que ele nunca toca:** firewall (ufw, nftables, iptables); o Ollama (a pergunta do ajuste recebe "não"); a conta de túnel `painel-tunel` e o SSH (a pergunta do túnel recebe "não"); pacotes do sistema (`--sem-kit`); os segredos em `/etc/guardiao/segredos/`; os dados em `/var/lib/guardiao` (o instalador não apaga nem troca os dados; só confirma as permissões das pastas); o resto do config; o modo (ele **se recusa** a rodar se o modo não for observar); sites, contêineres, nginx, banco de dados.
+**O que ele nunca toca:** firewall (ufw, nftables, iptables); o Ollama (a pergunta do ajuste recebe "não"; o ajuste é feito só pelo `8c-ollama-local.sh`, na Fase 3, com o sim do dono); a conta de túnel `painel-tunel` e o SSH (a pergunta do túnel recebe "não"); pacotes do sistema (`--sem-kit`); os segredos em `/etc/guardiao/segredos/`; os dados em `/var/lib/guardiao` (o instalador não apaga nem troca os dados; só confirma as permissões das pastas); o resto do config; o modo (ele **se recusa** a rodar se o modo não for observar); sites, contêineres, nginx, banco de dados.
 
 Ele compara antes e depois: firewall, config (só os nomes das chaves que mudaram, nunca os valores), portas que escutam, contêineres, unidades, versão, modo e as diferenças da linha de base.
 
-**A linha de base depois da atualização.** A linha de base aprovada na 1.0 guarda o resumo do próprio programa (`/opt/guardiao`), do config e das unidades. Depois da troca, o Guardião manda o alerta crítico "Código, config ou unidade do guardião alterados", que se repete a cada 15 minutos até uma linha de base nova ser aprovada. Com o painel vêm também "Arquivo crítico alterado", "Conta de usuário nova" e "Unidade do systemd nova ou alterada". Pode vir "Muitos alertas graves de tipos diferentes em pouco tempo", com a sugestão de isolar: **não isole**. Tudo isso é causado pela própria atualização. A Fase 2b mostra como conferir e aprovar a linha de base nova, com o sim do dono.
+**A linha de base depois da atualização.** A linha de base aprovada na 1.0 guarda o resumo do próprio programa (`/opt/guardiao`), do config e das unidades. Depois da troca, o Guardião manda o alerta crítico "Código, config ou unidade do guardião alterados", que se repete a cada 15 minutos até uma linha de base nova ser aprovada. Com o painel vêm também "Arquivo crítico alterado", "Conta de usuário nova" e "Unidade do systemd nova ou alterada". Pode vir "Muitos alertas graves de tipos diferentes em pouco tempo", com a sugestão de isolar: **não isole**. Depois da Fase 3 vem também "O Ollama ou o modelo aprovado foi trocado". Tudo isso é causado pela própria atualização. A Fase 5 mostra como conferir e aprovar a linha de base nova, uma vez, no fim, com o sim do dono.
 
 O seu papel é o mesmo da 1.0: **executar exatamente o que está aqui, guardar as saídas e relatar**. Escreva o relatório em português do Brasil.
 
@@ -59,7 +77,7 @@ O seu papel é o mesmo da 1.0: **executar exatamente o que está aqui, guardar a
 
 1. **Modo observar do começo ao fim.** Nunca rode `guardiao modo proteger`, `guardiao isolar` nem `guardiao parar`.
 2. **Nunca rode o instalador com `--sim`.** Só pelo `teste-vps/8-atualizar.sh`, que já passa as opções certas.
-3. **Nunca responda "sim" ao ajuste do Ollama.** Nem em nenhuma outra pergunta do instalador.
+3. **Nunca responda "sim" ao ajuste do Ollama no instalador.** Nem em nenhuma outra pergunta do instalador. O Ollama só muda pelo `teste-vps/8c-ollama-local.sh --confirmar`, na Fase 3, e só com o sim do dono em U6. Não edite outro arquivo de ajuste do Ollama.
 4. **Nunca faça o ensaio do firewall** (`teste-vps/6-ensaio.sh` ou `guardiao ensaio`). **Nunca mexa no firewall** (ufw, nftables, iptables, firewall do provedor).
 5. **Não instale pacote** do sistema sem a resposta "sim" do dono (U3).
 6. **Senha do painel: só o dono digita.** Você não escolhe, não vê, não registra. Ela não vai em argumento de comando, arquivo, conversa nem relatório.
@@ -68,26 +86,40 @@ O seu papel é o mesmo da 1.0: **executar exatamente o que está aqui, guardar a
 9. **Os achados do Guardião são informação para o dono.** Porta exposta, chave em arquivo, programa usando o Ollama, agente de IA sem confirmação: você **não conserta nada disso** por conta própria. Só copia para o relatório.
 10. **Duas sessões SSH**, como na 1.0: mantenha uma segunda sessão aberta e parada.
 11. **Terminal de root.** Entre com `sudo -i` e rode tudo a partir da pasta do pacote novo, salvo indicação.
-12. **Linha de base: só com o sim do dono.** Aprove só na Fase 2b, e só se U5 = sim e as diferenças forem as esperadas. Qualquer diferença fora da lista vai para o dono antes.
+12. **Linha de base: só com o sim do dono, uma vez, no fim.** Aprove só na Fase 5, depois de todas as mudanças, e só se U5 = sim e as diferenças forem as esperadas. Qualquer diferença fora da lista vai para o dono antes.
 13. **Não isole o servidor** por causa dos alertas da atualização, nem se aparecer a sugestão de isolar.
 
 ## 3. Perguntas ao dono (anote as respostas no relatório)
 
+Na ordem em que são usadas. U1 a U5 são confirmadas na Fase 0. U6 só é feita na Fase 3, diante da lista de quem usa o Ollama.
+
 | # | Pergunta | Por que importa |
 |---|---|---|
-| U1 | Instalo o painel no navegador agora? (O dono pediu o painel: o padrão é **sim**.) | Se não, a Fase 1 usa `--sem-painel` e a Fase 3 é pulada |
-| U2 | Você quer abrir o painel do seu computador agora? (Precisa definir a senha e abrir o túnel SSH, com você presente, uns 15 minutos.) | Sem isso a Fase 3 fica para depois |
+| U1 | Instalo o painel no navegador agora? (O dono pediu o painel: o padrão é **sim**.) | Se não, a Fase 1 usa `--sem-painel` e a Fase 6 é pulada |
+| U6 | (Na Fase 3, com a lista na mão.) "Estes programas vão deixar de alcançar o Ollama: LISTA. Confirma deixar o Ollama só local agora?" | Sem o sim, o Ollama não muda e a Fase 3 termina sem aplicar |
 | U3 | Crio as iscas de chave de IA? Elas precisam do auditd. Se ele não estiver instalado, é preciso instalar um pacote do sistema (`auditd`). Posso? | Sem "sim", a Fase 4 é pulada e a verificação IA-06 continua falhando |
 | U4 | Existe programa de backup ou de varredura (antivírus, cópia de segurança) que lê `/root` ou `/var/backups`? Qual? | Esse programa abriria as iscas e daria alarme falso. Ele entra nas exceções antes |
-| U5 | Autoriza aprovar a nova linha de base logo depois da atualização, se as diferenças forem só as esperadas? | Sem a aprovação, o alerta crítico "Código, config ou unidade do guardião alterados" chega a cada 15 minutos. Por isso a atualização deve ser feita com o dono disponível: combine a hora antes |
+| U5 | Autoriza aprovar a nova linha de base no fim, depois de todas as mudanças, se as diferenças forem só as esperadas? | Sem a aprovação, o alerta crítico "Código, config ou unidade do guardião alterados" chega a cada 15 minutos. Por isso a atualização deve ser feita com o dono disponível: combine a hora antes |
+| U2 | Você quer abrir o painel do seu computador agora? (Precisa definir a senha e abrir o túnel SSH, com você presente, uns 15 minutos.) | Sem isso a Fase 6 fica para outro dia |
 
 ## 4. As fases
 
-Tempo total de trabalho: cerca de 2 horas, mais 24 horas de espera na Fase 5. Ordem obrigatória.
+Tempo total de trabalho: cerca de 2 horas e meia, mais 24 horas de espera na Fase 7. **Ordem obrigatória:** primeiro todas as mudanças (Fases 1 a 4), depois uma aprovação da linha de base (Fase 5).
+
+| Fase | O que é |
+|---|---|
+| 0 | Preparar (não muda o servidor) |
+| 1 | Atualizar com o `8-atualizar.sh` |
+| 2 | Conferir com o `3-conferir.sh` e o `8b-conferir-atualizacao.sh` |
+| 3 | Ollama só local, com o `8c-ollama-local.sh` e o sim do dono (U6) |
+| 4 | Iscas de chave de IA (opcional, U3) |
+| 5 | Nova linha de base, uma vez, depois de tudo (U5) |
+| 6 | Painel com o dono: senha e túnel (U2; pode ficar para outro dia) |
+| 7 | Um dia observando e pacote |
 
 ### Fase 0: fechar o teste da 1.0 e preparar (15 min; não muda o servidor)
 
-1. Confirme U1 a U5 com o dono. Combine a hora da Fase 1 com ele disponível (para a Fase 2b). Avise-o **antes** de atualizar que, sem a aprovação da linha de base nova, o alerta crítico do programa alterado chega a cada 15 minutos.
+1. Confirme U1 a U5 com o dono (U6 vem na Fase 3, com a lista na mão). Combine a hora da Fase 1 com ele disponível do começo ao fim (a Fase 3 e a Fase 5 precisam do sim dele). Avise-o **antes** de atualizar que, sem a aprovação da linha de base nova, o alerta crítico do programa alterado chega a cada 15 minutos.
 
    Anote também a escuta do Ollama, para saber o que esperar do alerta "Serviço de IA ou de automação escutando fora do próprio servidor":
 
@@ -95,7 +127,7 @@ Tempo total de trabalho: cerca de 2 horas, mais 24 horas de espera na Fase 5. Or
 ss -ltn | grep ':11434' | sudo tee /root/guardiao-teste/saidas/U0-ollama-escuta.txt
 ```
 
-   Se a linha mostra `127.0.0.1:11434`, o Ollama só escuta dentro do servidor e o alerta não deve vir. Se mostra `0.0.0.0:11434`, `*:11434`, `[::]:11434` ou outro endereço, o alerta deve vir (Fase 2b). Linha vazia: nada escuta nessa porta.
+   Se a linha mostra `127.0.0.1:11434`, o Ollama só escuta dentro do servidor e o alerta não deve vir. Se mostra `0.0.0.0:11434`, `*:11434`, `[::]:11434` ou outro endereço, o alerta deve vir (até a Fase 3). Linha vazia: nada escuta nessa porta.
 2. **Feche o teste da 1.0.** Se o pacote final do teste de 24 horas da 1.0 (`resultado-guardiao-....tar.gz`) **ainda não foi gerado e entregue**, gere agora, com o script do pacote **antigo**:
 
 ```
@@ -164,7 +196,15 @@ ls /root/guardiao-teste/saidas/atualizacao/EM-ANDAMENTO
 cat /root/guardiao-teste/saidas/atualizacao/RESULTADO.txt
 ```
 
-Quando o primeiro comando disser que o arquivo não existe, leia o `RESULTADO.txt` e siga como se tivesse visto o bloco Resultado na tela. Se o marcador não sumir em 5 minutos, rode `sudo bash teste-vps/8-atualizar.sh` de novo (ele continua de onde parou e mostra `A rodada anterior não terminou. Rodando o instalador de novo.`) e relate a queda.
+Quando o primeiro comando disser que o arquivo não existe, leia o `RESULTADO.txt` e siga como se tivesse visto o bloco Resultado na tela.
+
+Se o marcador não sumir em 5 minutos, **antes de rodar de novo** confira que a primeira rodada acabou mesmo:
+
+```
+pgrep -af 8-atualizar.sh
+```
+
+Se vier alguma linha, a primeira rodada ainda está rodando: **espere** e confira de novo a cada 5 minutos. Nunca rode duas ao mesmo tempo. O script também se recusa: se outra rodada estiver viva, ele mostra `ERRO: outra rodada do 8-atualizar.sh ainda está rodando. Espere ela terminar.` e não muda nada. Só com o `pgrep` vazio e o marcador ainda lá, rode `sudo bash teste-vps/8-atualizar.sh` de novo (ele continua de onde parou e mostra `A rodada anterior não terminou. Rodando o instalador de novo.`) e relate a queda.
 
 O que ele mostra, na ordem: `== Conferências ==`, a linha `Versão instalada: 1.0.0. Versão do pacote: 1.2.0. Modo: observar.`, `== Cópia de segurança ==` com `evidencias/ e quarentena/ ficam fora da cópia: o instalador não toca nelas.` e `Cópia gravada em /root/guardiao-teste/copia-antes-da-atualizacao`, `== Retrato antes ==`, `== Rodando o instalador: --sem-kit --com-painel (todas as outras respostas: não) ==`, a linha `A saída do instalador vai para /root/guardiao-teste/saidas/atualizacao/instalador.txt e aparece aqui quando ele terminar.` (a saída inteira do instalador vem depois dela), `Esperando o serviço subir e o painel escutar em 127.0.0.1:8787 (até 120 segundos)...` (sem painel: `Esperando o serviço subir (até 120 segundos)...`), `== Retrato depois ==` e, por último, `== Resultado ==`.
 
@@ -188,17 +228,18 @@ Cópia de antes em: /root/guardiao-teste/copia-antes-da-atualizacao
 Saídas em: /root/guardiao-teste/saidas/atualizacao
 ```
 
-Com `--sem-painel`: `Painel: não instalado (--sem-painel)`, `Config: igual` e `Escutas: iguais`. O número de contêineres é o do servidor (o que importa é antes igual a depois e `mesmos nomes`). Na linha `Linha de base`, N é um número qualquer: as diferenças são conferidas na Fase 2b. O script termina com código 0 quando tudo saiu certo e 1 quando algo não saiu.
+Com `--sem-painel`: `Painel: não instalado (--sem-painel)`, `Config: igual` e `Escutas: iguais`. O número de contêineres é o do servidor (o que importa é antes igual a depois e `mesmos nomes`). Na linha `Linha de base`, N é um número qualquer: as diferenças são conferidas na Fase 5. O script termina com código 0 quando tudo saiu certo e 1 quando algo não saiu.
 
 **Se aparecer diferente:**
 
 | Se aparecer | Faça |
 |---|---|
+| `ERRO: outra rodada do 8-atualizar.sh ainda está rodando. Espere ela terminar.` | Nada foi mudado por esta rodada. Não rode de novo. Espere até `pgrep -af 8-atualizar.sh` vir vazio e leia o `RESULTADO.txt` (veja "Se a conexão cair no meio") |
 | `ERRO: o Guardião não está instalado: use o 2-instalar-observar.sh` | PARE. Nada foi mudado. Não instale do zero: relate |
 | `ERRO: não consegui ler o modo do Guardião (o comando 'guardiao status' não respondeu). Nada foi mudado.` | PARE. O Guardião pode estar parado. Rode `sudo systemctl status guardiao --no-pager` e `sudo guardiao status`, anote as duas saídas e relate. Não religue nada |
 | `ERRO: este roteiro só atualiza em modo observar; o modo agora é ...` | PARE. Nada foi mudado. Relate: alguém mudou o modo |
 | `ERRO: o config atual não passa na conferência da versão nova (...). Nada foi mudado.` | PARE. Copie a linha inteira (ela traz só nomes de chave). Não mexa no config. Relate |
-| `ERRO: a porta 8787 já está em uso por outro programa (...). O painel não cabe nela. Rode de novo com --sem-painel e relate.` | Nada foi mudado. Mostre ao dono e, com o sim dele, rode `sudo bash teste-vps/8-atualizar.sh --sem-painel`. Pule a Fase 3. Relate o nome do programa |
+| `ERRO: a porta 8787 já está em uso por outro programa (...). O painel não cabe nela. Rode de novo com --sem-painel e relate.` | Nada foi mudado. Mostre ao dono e, com o sim dele, rode `sudo bash teste-vps/8-atualizar.sh --sem-painel`. Pule a Fase 6. Relate o nome do programa |
 | `ERRO: pouco espaço livre em /opt: há ... MB, precisa de 300 MB. Nada foi mudado.` ou `ERRO: pouco espaço livre para a cópia em /root/guardiao-teste: há ... MB, precisa de mais de ... MB. Nada foi mudado.` | PARE. Relate a linha. Não apague nada para abrir espaço |
 | `ERRO: não consegui copiar ... Apaguei o arquivo pela metade. Nada foi mudado no Guardião.` | PARE. Relate a linha. Não apague nada |
 | Qualquer outra linha `ERRO:` | PARE. Até o bloco Resultado, uma linha `ERRO:` quer dizer que o instalador não rodou. Relate a linha |
@@ -208,13 +249,13 @@ Com `--sem-painel`: `Painel: não instalado (--sem-painel)`, `Config: igual` e `
 | `Firewall: DIFERENTE antes e depois (veja .../firewall.diff)` | Abra o arquivo. Se a diferença é só em tabelas de outro programa que bane IP sozinho (fail2ban, CrowdSec) ou só em cadeias do Docker (veja "Perguntas comuns"), anote e siga. Qualquer outra: **pare o Guardião e o painel (seção 5)**, não desfaça nada, relate |
 | `Modo: MUDOU de observar para ...` | **Seção 5** já. Relate |
 | `Serviço guardiao:` diferente de `active` | Não conserte. Rode a Fase 2 (ela guarda o motivo) e relate |
-| `Painel: ATENÇÃO, o serviço está ...` | Não conserte. Guarde `sudo journalctl -u guardiao-painel -n 50 --no-pager`, desligue só o painel (seção 5) e relate. Pule a Fase 3 |
-| `Painel: ATENÇÃO, não achei escuta na porta 8787` ou `Painel: ATENÇÃO, respondeu ... em vez de 200` | Anote, pule a Fase 3, siga a Fase 2 e relate |
+| `Painel: ATENÇÃO, o serviço está ...` | Não conserte. Guarde `sudo journalctl -u guardiao-painel -n 50 --no-pager`, desligue só o painel (seção 5) e relate. Pule a Fase 6 |
+| `Painel: ATENÇÃO, não achei escuta na porta 8787` ou `Painel: ATENÇÃO, respondeu ... em vez de 200` | Anote, pule a Fase 6, siga a Fase 2 e relate |
 | `Painel: ATENÇÃO, escuta fora de 127.0.0.1 (...)` | **Desligue o painel já** (seção 5): ele não pode escutar fora do servidor. Relate |
 | `Config: MUDOU fora do painel (veja .../config-mudancas.txt)` | O arquivo traz só os nomes das chaves. Anote e relate. Não mexa no config |
-| `Config: ATENÇÃO, o painel não foi ligado no config (veja instalador.txt)` | O painel não vai mostrar nada. Leia as linhas `AVISO:` de `instalador.txt`. Não mexa no config. Pule a Fase 3, siga a Fase 2 e relate |
-| `Linha de base: não consegui comparar (veja .../depois-base.txt)` | Anote. Siga a Fase 2 e a Fase 2b (ela usa o U-11 do conferidor). Relate |
-| `Linha de base: N diferenças novas depois da atualização (...)` | Esperado. As diferenças são conferidas na Fase 2b |
+| `Config: ATENÇÃO, o painel não foi ligado no config (veja instalador.txt)` | O painel não vai mostrar nada. Leia as linhas `AVISO:` de `instalador.txt`. Não mexa no config. Pule a Fase 6, siga a Fase 2 e relate |
+| `Linha de base: não consegui comparar (veja .../depois-base.txt)` | Anote. Siga as fases; na Fase 5 use o U-11 do conferidor. Relate |
+| `Linha de base: N diferenças novas depois da atualização (...)` | Esperado. As diferenças são conferidas na Fase 5 |
 | `Avisos do instalador: ATENÇÃO, N (veja .../instalador.txt)` | Leia as linhas `AVISO:` de `instalador.txt` e copie cada uma no relatório. Não conserte. Siga a Fase 2 e relate |
 | `Escutas: ATENÇÃO, mudaram (...)` | Veja `escutas-novas.txt` e `escutas-sumiram.txt`. Se sumiu a escuta de um site ou contêiner, confira os sites agora. Anote e relate |
 | `Contêineres: ATENÇÃO, ...` | Confira os sites e `sudo docker ps` agora. Anote e relate. Não reinicie contêiner |
@@ -230,7 +271,7 @@ sudo bash teste-vps/3-conferir.sh
 sudo bash teste-vps/8b-conferir-atualizacao.sh
 ```
 
-O `3-conferir.sh` é o mesmo da 1.0 e grava numa pasta nova `saidas/conferir-AAAAMMDD-HHMMSS/`. O `8b-conferir-atualizacao.sh` grava em `saidas/atualizacao-conferir-AAAAMMDD-HHMMSS/` um arquivo por item (`U-01.txt` a `U-12.txt`) e imprime `RESUMO DA CONFERÊNCIA DA ATUALIZAÇÃO`. Os dois podem rodar quantas vezes quiser.
+O `3-conferir.sh` é o mesmo da 1.0 e grava numa pasta nova `saidas/conferir-AAAAMMDD-HHMMSS/`. O `8b-conferir-atualizacao.sh` grava em `saidas/atualizacao-conferir-AAAAMMDD-HHMMSS/` um arquivo por item (`U-01.txt` a `U-14.txt`) e imprime `RESUMO DA CONFERÊNCIA DA ATUALIZAÇÃO`. Os dois podem rodar quantas vezes quiser.
 
 **Esperado no `3-conferir.sh`:** no `guardiao status` (`C-04.txt`) a primeira linha `Modo: observar`; no diagnóstico (`C-05.txt`) `Config: válido` e `Laço do vigia: rodando`; no checklist em texto (`C-12a.txt`) a primeira linha começa com `Checklist: 106 itens.` (na 1.0 eram 100). Código de saída 1 no checklist é normal.
 
@@ -239,17 +280,19 @@ O `3-conferir.sh` é o mesmo da 1.0 e grava numa pasta nova `saidas/conferir-AAA
 | Item | Esperado |
 |---|---|
 | U-01 | `versão: 1.2.0` |
-| U-02 | `guardiao.service: active, enabled`, `guardiao-painel.service: active, enabled` (sem painel: `inactive`), `guardiao-noturno.timer: active, enabled` |
-| U-03 | `porta 8787: 127.0.0.1:8787` (sem painel: vazio) |
-| U-04 | algumas linhas (a pasta de troca do painel) |
+| U-02 | `guardiao.service: active, enabled`, `guardiao-painel.service: active, enabled` (sem painel: `guardiao-painel.service: não instalado`), `guardiao-noturno.timer: active, enabled` |
+| U-03 | `porta 8787: 127.0.0.1:8787` (sem painel: `painel não instalado`) |
+| U-04 | `N linha(s)`: a pasta de troca do painel (sem painel: `painel não instalado`) |
 | U-05 | `simulação gravada`: é o `guardiao iscas-ia` sem `--confirmar`, que não muda nada |
 | U-06 | as seis verificações IA (veja abaixo) |
 | U-07 | quantas linhas de eventos DIA |
 | U-08 | `nenhum erro nos tipos novos` |
 | U-09 | `registro gravado` |
 | U-10 | `existe` |
-| U-11 | `N linha(s) de diferença`: as diferenças da linha de base (veja a Fase 2b). Depois da aprovação, o esperado em `U-11.txt` é `Nada mudou desde a linha de base aprovada.` |
+| U-11 | `N linha(s) de diferença`: as diferenças da linha de base (veja a Fase 5). Depois da aprovação, o esperado é `nada mudou` (e em `U-11.txt`, `Nada mudou desde a linha de base aprovada.`) |
 | U-12 | antes da aprovação: `N linha(s) com alertas esperados (veja U-12.txt)`, com DIN-05, DAR-01, DCO-01 e DPE-02 (os alertas causados pela própria atualização). Pode vir `nenhum` se o primeiro ciclo ainda não rodou |
+| U-13 | onde o Ollama escuta, por exemplo `0.0.0.0:11434 (aberto)`, `... (rede interna)` ou `127.0.0.1:11434 (só local)`. Pode vir `não achei escuta na porta 11434`. Depois da Fase 3 aplicada: `(só local)` |
+| U-14 | antes da Fase 3: `sem ajuste do Guardião`. Depois da Fase 3 aplicada: `ajuste do Guardião gravado` |
 
 Se U-08 mostrar `VEJA U-08.txt`: uma coleta nova deu erro neste servidor. É resultado importante, não motivo para parar: anote o arquivo.
 
@@ -270,62 +313,112 @@ Se U-02 mostrar `não instalado` para `guardiao.service` ou `guardiao-noturno.ti
 
 **Eventos DIA prováveis nos primeiros ciclos** (U-07, e `sudo guardiao eventos -n 50`):
 
-- **DIA-01** ("Serviço de IA ou de automação escutando fora do próprio servidor"; veja a Fase 2b), **DIA-02** (programa fora da lista usando o Ollama), **DIA-05** (arquivo de agente suspeito), **DIA-06** (chave de API exposta): retratos do que já existe;
+- **DIA-01** ("Serviço de IA ou de automação escutando fora do próprio servidor"; veja a Fase 3), **DIA-02** (programa fora da lista usando o Ollama), **DIA-05** (arquivo de agente suspeito), **DIA-06** (chave de API exposta): retratos do que já existe;
 - **DIA-07** (IP sondando serviços de IA ou `.env`), **DIA-08** (robôs de IA pesando nos sites), **DIA-09** (tentativas de senha espalhadas): vêm do tráfego normal da internet contra os sites;
 - **DIA-03** (modelo novo no Ollama) **não** deve sair: ele compara com a linha de base, e o modelo do Ollama não muda com a atualização.
 
 Em modo observar **nenhum deles age**: no máximo aparece `faria` no diário (`sudo guardiao acoes -n 20`). Anote cada evento com data e gravidade.
 
-Os alertas DIN-05, DAR-01, DCO-01 e DPE-02 (U-12) são causados pela própria atualização. A Fase 2b trata deles.
+Os alertas DIN-05, DAR-01, DCO-01 e DPE-02 (U-12) são causados pela própria atualização. A Fase 5 trata deles, no fim. **Não aprove a linha de base agora.**
 
-**Limitação conhecida, para anotar no relatório:** programa **dentro de contêiner** que usa o Ollama não aparece em "quem usa a IA local" (nem no DIA-02, nem na IA-02, nem no painel). O Guardião só vê as conexões do próprio sistema.
+**Limitação conhecida, para anotar no relatório:** programa **dentro de contêiner** que usa o Ollama não aparece em "quem usa a IA local" (nem no DIA-02, nem na IA-02, nem no painel). O Guardião só vê as conexões do próprio sistema. Por isso a Fase 3 usa o `8c-ollama-local.sh`, que lista os contêineres que citam o Ollama e o registro do próprio Ollama.
 
-### Fase 2b: nova linha de base (15 min, mais 20 de espera; com o dono; muda só a linha de base)
+### Fase 3: Ollama só local (20 min; com o dono presente; MUDA o servidor só com o sim dele em U6)
 
-Logo depois da Fase 2. Sem a linha de base nova, o alerta crítico "Código, config ou unidade do guardião alterados" volta a cada 15 minutos.
+O dono decidiu deixar o Ollama atendendo só dentro do servidor (`127.0.0.1`). O `teste-vps/8c-ollama-local.sh` grava o ajuste do Guardião em `/etc/systemd/system/ollama.service.d/guardiao.conf` e reinicia o Ollama (alguns segundos fora do ar). Ele não toca no firewall nem em contêiner. O ajuste também faz o Ollama responder uma pergunta por vez, manter um modelo só na memória, desligar os recursos de nuvem e usar no máximo 2 núcleos.
 
-1. **Leia as diferenças.**
+O `8-atualizar.sh` **nunca** aplica esse ajuste (a pergunta do instalador recebe "não"). Ele só é feito aqui, com o sim do dono.
 
-```
-cat /root/guardiao-teste/saidas/atualizacao/base-novidades.txt
-```
-
-   E o `U-11.txt` da pasta `saidas/atualizacao-conferir-...` da Fase 2. O primeiro traz as diferenças que surgiram com a atualização; o segundo, todas as diferenças desde a linha de base da 1.0. As linhas vêm assim: `novo: TIPO NOME`, `sumiu: TIPO NOME` ou `mudou: TIPO NOME (campos)`.
-
-2. **Compare com a lista do que é ESPERADO** (tudo vem da própria atualização; os nomes estão no instalador):
-   - o programa em `/opt/guardiao`;
-   - `/etc/guardiao/config.json` (se o painel foi instalado);
-   - `/etc/passwd` e `/etc/group` (a conta nova);
-   - a conta `guardiao-painel`;
-   - as unidades `guardiao-painel.service` e `guardiao-painel-pastas.service`, a montagem de `/run/guardiao-painel` (`run-guardiao\x2dpainel.mount`), o ajuste `guardiao.service.d/painel.conf` e a própria `guardiao.service`;
-   - a escuta `127.0.0.1:8787` do painel.
-
-   **Qualquer diferença FORA dessa lista** (outra conta, outra porta, outro arquivo, outra unidade, contêiner) é mostrada ao dono antes de aprovar. Copie a linha no relatório. Diferenças que já existiam antes da atualização aparecem só no U-11, não no `base-novidades.txt`: mostre-as ao dono também.
-
-3. **Pergunte ao dono** (U5): "Estas são as diferenças. As esperadas vêm da atualização. Estas outras (se houver) não. Posso aprovar a linha de base nova?" **Sem o sim dele, não aprove.**
-
-4. **Crie, mostre e aprove** (os mesmos comandos da Fase 4 do `docs/teste-vps.md`):
+1. **Veja a situação** (sem `--confirmar`: não muda nada):
 
 ```
-sudo guardiao linha-de-base criar   | sudo tee /root/guardiao-teste/saidas/U5-base-criar.txt
-sudo guardiao linha-de-base mostrar | sudo tee /root/guardiao-teste/saidas/U5-base-mostrar.txt
+cd /root/guardiao-pacote-1.2/guardiao-servidor
+sudo bash teste-vps/8c-ollama-local.sh
 ```
 
-   O `criar` imprime `Proposta de linha de base gravada. Fatos por tipo:`, uma linha por tipo e `Revise com 'guardiao linha-de-base mostrar' e aprove com 'guardiao linha-de-base aprovar'.` O `mostrar` começa com `Linha de base proposta (ainda não aprovada), criada em ...` e lista portas, contas, quem tem poder de root, chaves SSH, agendamentos e contêineres. Mostre ao dono. Com o sim dele:
+   Ele grava tudo em `/root/guardiao-teste/saidas/ollama-local-AAAAMMDD-HHMMSS/`. **Esperado:** o bloco `== Situação ==`, assim:
 
 ```
-sudo guardiao linha-de-base aprovar | sudo tee /root/guardiao-teste/saidas/U5-base-aprovar.txt
+Serviço ollama.service: existe
+Ollama escuta em: 0.0.0.0:11434 (aberto)
+Ajustes já existentes: nenhum
+Contêineres que citam o Ollama: N (veja .../conteineres.txt)
+Quem usou nos últimos 7 dias: o próprio servidor: sim; contêineres: N; rede interna: N; DE FORA DO SERVIDOR: N (veja .../quem-usou.txt)
 ```
 
-   **Esperado:** `pedido registrado; o guardião atende em até 10 segundos. ...`. Anote a hora.
+   Na segunda linha o endereço e a classificação são os do servidor: `(aberto)`, `(rede interna)` ou `(só local)`. Pode vir `Ollama: não achei escuta na porta 11434`. Depois vem o bloco `== O que mudaria ==`, que termina com `- Programas dentro de contêiner deixam de alcançar o Ollama.` e `Nada foi mudado. Para aplicar: sudo bash teste-vps/8c-ollama-local.sh --confirmar`.
 
-5. **Confira.** Espere 20 segundos e rode `sudo guardiao status`. **Esperado:** a linha `Linha de base: aprovada em <data>`, com a data de agora. Depois rode de novo `sudo bash teste-vps/8b-conferir-atualizacao.sh`: em `U-11.txt` o esperado é `Nada mudou desde a linha de base aprovada.`
+   Leia também as duas listas (só nomes e contagens; nunca valores de variável nem o conteúdo dos pedidos):
 
-6. **Espere 20 minutos** e rode `sudo guardiao eventos -n 50`. O alerta `[critica] DIN-05 Código, config ou unidade do guardião alterados` **não pode voltar** depois da hora da aprovação. Pergunte ao dono se ele parou de chegar no Telegram. Se voltou: anote a hora e relate. Não aprove de novo sem orientação.
+```
+cat /root/guardiao-teste/saidas/ollama-local-*/conteineres.txt
+cat /root/guardiao-teste/saidas/ollama-local-*/quem-usou.txt
+```
 
-**Se U5 = não, ou o dono não está:** pule os passos 3 a 6. Os alertas continuam chegando a cada 15 minutos. O dono precisa saber disso **antes** de atualizar (Fase 0, passo 1). Combine com ele uma hora para fazer esta fase.
+   Se houver mais de uma pasta `ollama-local-*`, use a mais nova. Em `conteineres.txt`, as linhas `CITA:` são contêineres que citam o Ollama (variável, comando, imagem ou porta 11434). As linhas `PODE:` são contêineres que podem alcançar o servidor (`host-gateway` ou `rede do servidor`). Em `quem-usou.txt`, cada linha é uma origem, com o número de pedidos, a data do último e o caminho mais pedido.
 
-**O alerta do Ollama.** O alerta "Serviço de IA ou de automação escutando fora do próprio servidor" (DIA-01) pode chegar para o Ollama. Compare com o `U0-ollama-escuta.txt` da Fase 0. É um achado **real**, não defeito: em endereço público a gravidade é crítica para o Ollama; só em rede interna (por exemplo a dos contêineres) é média. Ele volta no máximo a cada 6 horas. Ele não depende da linha de base: aprovar não o faz parar. **Você NÃO muda o Ollama nem o firewall.** Ofereça ao dono:
+2. **Mostre ao dono**, em palavras simples:
+   - onde o Ollama atende hoje (a linha `Ollama escuta em:`);
+   - a lista de quem usa: os contêineres das linhas `CITA:`, pelo nome, e a tabela de `quem-usou.txt` (o próprio servidor, cada contêiner pelo nome, rede interna);
+   - se `Ajustes já existentes:` não for `nenhum`, diga que já há outro ajuste no Ollama (os nomes estão na linha; o `OLLAMA_HOST` de cada um está em `ajustes.txt`). Um ajuste desses pode mandar mais que o do Guardião.
+
+   **Se `DE FORA DO SERVIDOR:` vier com número maior que zero: diga isso ao dono com destaque.** Alguém de fora do servidor usou o Ollama dele. Isso é um achado grave por si só, com ou sem a mudança. Mostre as linhas `DE FORA DO SERVIDOR (...)` de `quem-usou.txt` e copie-as no relatório.
+
+3. **Pergunte ao dono (U6):** "Estes programas vão deixar de alcançar o Ollama: LISTA. Confirma deixar o Ollama só local agora?" Troque LISTA pelos nomes dos contêineres das linhas `CITA:` e das origens `contêiner ...` e `rede interna (...)` de `quem-usou.txt`. Se não houver nenhum, diga "nenhum programa de fora do servidor ou de contêiner apareceu". **Sem o sim dele, NÃO aplique:** anote a resposta e siga para a Fase 4 (veja "Se U6 = não" no fim desta fase).
+
+4. **Com o sim do dono, aplique:**
+
+```
+sudo bash teste-vps/8c-ollama-local.sh --confirmar
+```
+
+   Ele mostra de novo a `== Situação ==`, depois `== Aplicando ==` e `== Resultado ==` (gravado também em `RESULTADO.txt` na pasta `ollama-local-...`). **Esperado no bloco Resultado:**
+
+```
+Ollama antes: aberto (0.0.0.0:11434)
+Ollama depois: só local (127.0.0.1:11434)
+Ollama responde em 127.0.0.1: sim
+Ajuste gravado em: /etc/systemd/system/ollama.service.d/guardiao.conf
+Para desfazer: sudo bash teste-vps/8c-ollama-local.sh --desfazer --confirmar
+Saídas em: /root/guardiao-teste/saidas/ollama-local-AAAAMMDD-HHMMSS
+```
+
+   Na primeira linha vêm a classificação e o endereço de antes, os do servidor. O script termina com código 0 quando o Ollama ficou só local e responde, e 1 quando não. Se aparecer `O ajuste já estava gravado.`, o ajuste já existia: siga e relate.
+
+5. **Se aparecer diferente:**
+
+| Se aparecer | Faça |
+|---|---|
+| `Serviço ollama.service: NÃO existe` e `O Ollama não roda como serviço do sistema neste servidor (pode estar em contêiner ou instalado de outro jeito). Este script não muda isso. Nada foi mudado: relate.` (código 3) | Nada foi mudado. **Não mexa em contêiner** nem tente outro jeito. Mostre ao dono e relate. Siga para a Fase 4 |
+| `ERRO: não consegui gravar /etc/systemd/system/ollama.service.d/guardiao.conf. Nada foi mudado.` | PARE esta fase. Relate a linha. Siga para a Fase 4 |
+| `AVISO: systemctl daemon-reload falhou (código ...).` | Anote. Veja as linhas do bloco Resultado e siga a linha que couber nesta tabela |
+| `AVISO: o Ollama não reiniciou (código ...). Veja: sudo systemctl status ollama` | Rode `sudo systemctl status ollama --no-pager`, anote e mostre ao dono. Se ele pedir, desfaça (passo 6). Relate |
+| `Ollama depois: ATENÇÃO, não achei escuta na porta 11434 (veja: journalctl -u ollama -n 50)` | O Ollama não voltou a escutar. Rode `sudo journalctl -u ollama -n 50 --no-pager`, anote e mostre ao dono. Com o sim dele, desfaça (passo 6). Relate |
+| `Ollama depois: ATENÇÃO, continua escutando em ... Outro ajuste manda mais que o do Guardião (veja .../ajustes.txt)` | Outro ajuste do Ollama vence o do Guardião. **Não edite** esse outro arquivo. Mostre ao dono o `ajustes.txt` e relate. O ajuste do Guardião fica gravado: desfaça só se o dono pedir |
+| `Ollama responde em 127.0.0.1: NÃO (código ...)` | O Ollama não respondeu dentro do servidor. Anote e mostre ao dono. Com o sim dele, desfaça (passo 6). Relate |
+
+6. **Confira depois.**
+   - Confira os sites do dono com o mesmo `curl` da Fase 1, um por um, e compare.
+   - Rode `sudo bash teste-vps/8b-conferir-atualizacao.sh`. **Esperado:** `U-13: 127.0.0.1:11434 (só local) (código 0)` e `U-14: ajuste do Guardião gravado (código 0)`.
+   - Peça ao dono que teste agora as automações que usam IA. Anote o que parou (ou "nada").
+
+   **Se algo importante parar e o dono pedir para voltar:**
+
+```
+sudo bash teste-vps/8c-ollama-local.sh --desfazer --confirmar
+```
+
+   **Esperado:** `== Desfazer ==`, `Ollama agora escuta em: ...` com o endereço de antes, e `Ajuste do Guardião removido.`. Se aparecer `Não há ajuste do Guardião para desfazer.`, não havia o que desfazer. Relate que desfez, quando e por quê. Se a Fase 5 já tiver sido feita, desfazer pede nova aprovação (veja a "Atenção" da Fase 5).
+
+7. **O que NÃO fazer nesta fase:**
+   - não edite outro arquivo de ajuste do Ollama (nem `override.conf`, nem a unidade);
+   - não mexa em contêiner (não reinicie, não recrie, não mude a rede);
+   - não abra nem feche porta no firewall;
+   - não "conserte" o contêiner que perdeu o acesso ao Ollama. Isso é decisão do dono, depois. Só anote o nome.
+
+**O que muda nos alertas depois da Fase 3 aplicada.** O Guardião compara o Ollama com a linha de base. Como o endereço e as variáveis do Ollama mudaram, chega o alerta **"O Ollama ou o modelo aprovado foi trocado"** (DIN-04). **É esperado**: avise o dono. Ele some com a aprovação da linha de base na Fase 5. E o alerta "Serviço de IA ou de automação escutando fora do próprio servidor" (DIA-01) **deixa de sair para o Ollama**, porque o Ollama passa a escutar só dentro do servidor.
+
+**Se U6 = não (o Ollama fica como está).** O alerta "Serviço de IA ou de automação escutando fora do próprio servidor" (DIA-01) pode continuar chegando para o Ollama. Compare com o `U0-ollama-escuta.txt` da Fase 0. É um achado **real**, não defeito: em endereço público a gravidade é crítica para o Ollama; só em rede interna (por exemplo a dos contêineres) é média. Ele volta no máximo a cada 6 horas. Ele não depende da linha de base: aprovar não o faz parar. **Você NÃO muda o Ollama nem o firewall.** Ofereça ao dono:
 
 - **(a)** deixar como está e receber o lembrete;
 - **(b)** aceitar de propósito, pondo `"ollama"` (ou o nome do serviço do alerta) em `ia.servicos_publicos_aceitos`. Só com o sim do dono:
@@ -344,38 +437,11 @@ PY
 sudo guardiao diagnostico
 ```
 
-   **Esperado:** `Config: válido`. Então o config novo passa a valer com `sudo systemctl restart guardiao` (como em "Mudei o config, e agora?" do `docs/operacao.md`). Se não for válido: devolva a cópia com `sudo cp -a /etc/guardiao/config.json.antes-do-ollama /etc/guardiao/config.json`, anote e relate. Mudar o config muda o resumo de `/etc/guardiao/config.json`: faça isto **antes** do passo 4 desta fase, ou o alerta crítico do config alterado volta até uma nova aprovação.
-
-### Fase 3: painel (20 min; com o dono presente; só se U1 = sim e U2 = sim)
-
-1. **Senha.** O **dono** abre um terminal dele (sessão SSH dele ou o terminal do navegador do provedor) e roda:
-
-```
-sudo guardiao painel-senha
-```
-
-Aparece `Nova senha do painel:` e depois `Repita a senha:`. Ele digita a senha (de 12 caracteres para cima; nada aparece na tela). **Esperado:** `Senha do painel gravada.` Se aparecer `As duas senhas são diferentes. Nada foi gravado.` ou `Senha fraca: ...`, ele roda de novo. Você não vê nem registra a senha. Não rode esse comando por canal sem terminal de verdade.
-
-2. **Túnel SSH.** A conta de túnel `painel-tunel` **não** foi criada (a pergunta recebeu "não"). Use o acesso SSH que o dono já tem, encaminhando a porta 8787 do computador dele para `127.0.0.1:8787` do servidor. No computador do dono (Prompt de Comando no Windows, terminal no Mac ou Linux):
-
-```
-ssh -N -L 8787:127.0.0.1:8787 USUARIO-DO-DONO@IP-DO-SERVIDOR
-```
-
-Troque `USUARIO-DO-DONO` e `IP-DO-SERVIDOR` pelo que ele já usa para entrar (se ele entra com chave, acrescente `-i` com o caminho da chave dele, como já faz). Deixe a janela aberta. No navegador: `http://localhost:8787`. Se a porta 8787 do computador estiver ocupada, use outra só do lado dele (`-L 8790:127.0.0.1:8787` e `http://localhost:8790`), como no `docs/painel-acesso.md`. Se o Windows não achar o `ssh`: Configurações, Aplicativos, Recursos opcionais, "Cliente OpenSSH".
-
-3. **O que conferir na tela**, com o dono:
-   - o modo **observar** no topo;
-   - na tela **Ao vivo**, o quadro **"IA no servidor"**;
-   - os números batendo com `sudo guardiao status` rodado no servidor na mesma hora (modo, ações valendo).
-
-Anote o que o dono viu. Ele **não** muda configuração pelo painel nesta fase.
-
-4. **O painel só existe em `127.0.0.1`.** **Nunca** abra a porta 8787 no firewall, **nunca** publique o painel por proxy (nginx) nesta fase, e não crie a conta de túnel.
+   **Esperado:** `Config: válido`. Então o config novo passa a valer com `sudo systemctl restart guardiao` (como em "Mudei o config, e agora?" do `docs/operacao.md`). Se não for válido: devolva a cópia com `sudo cp -a /etc/guardiao/config.json.antes-do-ollama /etc/guardiao/config.json`, anote e relate. Mudar o config muda o resumo de `/etc/guardiao/config.json`: faça isto **antes** da Fase 5, ou o alerta crítico do config alterado volta até uma nova aprovação.
 
 ### Fase 4: iscas de chave de IA (20 min; opcional; MUDA o servidor; só se U3 = sim)
 
-Só depois da linha de base nova aprovada (Fase 2b). Esta fase reinicia o Guardião.
+Depois da Fase 3 e **antes** da linha de base nova (Fase 5). Esta fase grava o config e reinicia o Guardião. O config mudado entra na aprovação da Fase 5. Se o dono decidir criar as iscas só depois da Fase 5, refaça a Fase 5 em seguida.
 
 1. **O auditd está instalado?**
 
@@ -448,7 +514,90 @@ Em até um minuto rode `sudo guardiao eventos -n 20`. **Esperado:** uma linha `.
 
 7. `sudo guardiao checklist`: a verificação **IA-06** deve passar.
 
-### Fase 5: um dia observando e pacote (24 h de espera, 15 min de trabalho)
+### Fase 5: nova linha de base (15 min, mais 20 de espera; com o dono; muda só a linha de base)
+
+**Uma vez, depois de todas as mudanças** (Fases 1 a 4, as que foram feitas). Sem a linha de base nova, o alerta crítico "Código, config ou unidade do guardião alterados" volta a cada 15 minutos.
+
+**Atenção:** qualquer mudança no config ou no servidor **depois** desta aprovação faz o alerta voltar e pede nova aprovação, por este mesmo caminho (passos 1 a 6). Exemplos: criar as iscas mais tarde, aceitar um serviço no config, desfazer o ajuste do Ollama. Por isso a ordem das fases. Se o dono só puder aprovar mais tarde, os alertas críticos seguem a cada 15 minutos até lá: combine a hora antes.
+
+0. **Conferência nova**, para o U-11 trazer também o que mudou nas Fases 3 e 4:
+
+```
+sudo bash teste-vps/8b-conferir-atualizacao.sh
+```
+
+1. **Leia as diferenças.**
+
+```
+cat /root/guardiao-teste/saidas/atualizacao/base-novidades.txt
+```
+
+   E o `U-11.txt` da pasta `saidas/atualizacao-conferir-...` que você acabou de gerar no passo 0. O primeiro traz só as diferenças que surgiram com o `8-atualizar.sh`; o segundo, todas as diferenças desde a linha de base da 1.0, inclusive as das Fases 3 e 4. As linhas vêm assim: `novo: TIPO NOME`, `sumiu: TIPO NOME` ou `mudou: TIPO NOME (campos)`.
+
+2. **Compare com a lista do que é ESPERADO** (tudo vem das Fases 1 a 4; os nomes estão no instalador e no `8c-ollama-local.sh`):
+   - o programa em `/opt/guardiao`;
+   - `/etc/guardiao/config.json` (painel ligado; e as iscas e as exceções, se a Fase 4 foi feita);
+   - `/etc/passwd`, `/etc/shadow`, `/etc/group` e `/etc/gshadow` (a conta nova `guardiao-painel`);
+   - a conta `guardiao-painel`;
+   - as unidades `guardiao-painel.service` e `guardiao-painel-pastas.service`, a montagem de `/run/guardiao-painel` (`run-guardiao\x2dpainel.mount`), o ajuste `guardiao.service.d/painel.conf` e a própria `guardiao.service`;
+   - a escuta `127.0.0.1:8787` do painel;
+   - **se a Fase 3 foi aplicada:** a linha `mudou: ollama ollama (...)`, com campos como `alcance`, `enderecos` e `variaveis` (onde o Ollama escuta e as variáveis `OLLAMA_*` do ajuste); a escuta antiga do Ollama some (`sumiu: escuta tcp/ENDERECO-ANTIGO/11434`, por exemplo `tcp/0.0.0.0/11434`) e aparece a nova (`novo: escuta tcp/127.0.0.1/11434`). O arquivo do ajuste (`ollama.service.d/guardiao.conf`) não é vigiado como arquivo: ele aparece só por esses campos.
+
+   **Qualquer diferença FORA dessa lista** (outra conta, outra porta, outro arquivo, outra unidade, contêiner) é mostrada ao dono antes de aprovar. Copie a linha no relatório. Diferenças que já existiam antes da atualização aparecem só no U-11, não no `base-novidades.txt`: mostre-as ao dono também.
+
+3. **Pergunte ao dono** (U5): "Estas são as diferenças. As esperadas vêm da atualização. Estas outras (se houver) não. Posso aprovar a linha de base nova?" **Sem o sim dele, não aprove.**
+
+4. **Crie, mostre e aprove** (os mesmos comandos da Fase 4 do `docs/teste-vps.md`):
+
+```
+sudo guardiao linha-de-base criar   | sudo tee /root/guardiao-teste/saidas/U5-base-criar.txt
+sudo guardiao linha-de-base mostrar | sudo tee /root/guardiao-teste/saidas/U5-base-mostrar.txt
+```
+
+   O `criar` imprime `Proposta de linha de base gravada. Fatos por tipo:`, uma linha por tipo e `Revise com 'guardiao linha-de-base mostrar' e aprove com 'guardiao linha-de-base aprovar'.` O `mostrar` começa com `Linha de base proposta (ainda não aprovada), criada em ...` e lista portas, contas, quem tem poder de root, chaves SSH, agendamentos e contêineres. Mostre ao dono. Com o sim dele:
+
+```
+sudo guardiao linha-de-base aprovar | sudo tee /root/guardiao-teste/saidas/U5-base-aprovar.txt
+```
+
+   **Esperado:** `pedido registrado; o guardião atende em até 10 segundos. ...`. Anote a hora.
+
+5. **Confira.** Espere 20 segundos e rode `sudo guardiao status`. **Esperado:** a linha `Linha de base: aprovada em <data>`, com a data de agora. Depois rode de novo `sudo bash teste-vps/8b-conferir-atualizacao.sh`: no resumo, `U-11: nada mudou`, e em `U-11.txt`, `Nada mudou desde a linha de base aprovada.`
+
+6. **Espere 20 minutos** e rode `sudo guardiao eventos -n 50`. O alerta `[critica] DIN-05 Código, config ou unidade do guardião alterados` **não pode voltar** depois da hora da aprovação. O mesmo vale para "O Ollama ou o modelo aprovado foi trocado" (DIN-04). Pergunte ao dono se eles pararam de chegar no Telegram. Se voltou sem nenhuma mudança depois da aprovação: anote a hora e relate. Não aprove de novo sem orientação. (Se houve mudança depois, siga a "Atenção" do começo desta fase.)
+
+**Se U5 = não, ou o dono não está:** pule os passos 3 a 6. Os alertas continuam chegando a cada 15 minutos. O dono precisa saber disso **antes** de atualizar (Fase 0, passo 1). Combine com ele uma hora para fazer esta fase.
+
+### Fase 6: painel com o dono (20 min; com o dono presente; só se U1 = sim e U2 = sim)
+
+Pode ficar para outro dia. Definir a senha não muda arquivo vigiado: a senha fica em `/var/lib/guardiao-painel/senha.json`, fora da lista de arquivos críticos do Guardião. Então esta fase não pede nova linha de base.
+
+1. **Senha.** O **dono** abre um terminal dele (sessão SSH dele ou o terminal do navegador do provedor) e roda:
+
+```
+sudo guardiao painel-senha
+```
+
+Aparece `Nova senha do painel:` e depois `Repita a senha:`. Ele digita a senha (de 12 caracteres para cima; nada aparece na tela). **Esperado:** `Senha do painel gravada.` Se aparecer `As duas senhas são diferentes. Nada foi gravado.` ou `Senha fraca: ...`, ele roda de novo. Você não vê nem registra a senha. Não rode esse comando por canal sem terminal de verdade.
+
+2. **Túnel SSH.** A conta de túnel `painel-tunel` **não** foi criada (a pergunta recebeu "não"). Use o acesso SSH que o dono já tem, encaminhando a porta 8787 do computador dele para `127.0.0.1:8787` do servidor. No computador do dono (Prompt de Comando no Windows, terminal no Mac ou Linux):
+
+```
+ssh -N -L 8787:127.0.0.1:8787 USUARIO-DO-DONO@IP-DO-SERVIDOR
+```
+
+Troque `USUARIO-DO-DONO` e `IP-DO-SERVIDOR` pelo que ele já usa para entrar (se ele entra com chave, acrescente `-i` com o caminho da chave dele, como já faz). Deixe a janela aberta. No navegador: `http://localhost:8787`. Se a porta 8787 do computador estiver ocupada, use outra só do lado dele (`-L 8790:127.0.0.1:8787` e `http://localhost:8790`), como no `docs/painel-acesso.md`. Se o Windows não achar o `ssh`: Configurações, Aplicativos, Recursos opcionais, "Cliente OpenSSH".
+
+3. **O que conferir na tela**, com o dono:
+   - o modo **observar** no topo;
+   - na tela **Ao vivo**, o quadro **"IA no servidor"**;
+   - os números batendo com `sudo guardiao status` rodado no servidor na mesma hora (modo, ações valendo).
+
+Anote o que o dono viu. Ele **não** muda configuração pelo painel nesta fase.
+
+4. **O painel só existe em `127.0.0.1`.** **Nunca** abra a porta 8787 no firewall, **nunca** publique o painel por proxy (nginx) nesta fase, e não crie a conta de túnel.
+
+### Fase 7: um dia observando e pacote (24 h de espera, 15 min de trabalho)
 
 Deixe o Guardião rodando por pelo menos 24 horas, passando uma madrugada. Não mexa em nada. Depois:
 
@@ -459,9 +608,9 @@ sudo bash teste-vps/8b-conferir-atualizacao.sh
 sudo bash teste-vps/9-empacotar.sh
 ```
 
-**Esperado:** serviço `active`, memória bem abaixo de 400 MB, `Rotina noturna: última em <data>` no diagnóstico (`C-05`), U-02 igual ao da Fase 2. O `9-empacotar.sh` mostra no fim `Resultado: ...`, `Tamanho: ...` e `SHA-256: ...`. Se ele avisar `POSSÍVEL SEGREDO`, siga a regra da Fase 9 do `docs/teste-vps.md`.
+**Esperado:** serviço `active`, memória bem abaixo de 400 MB, `Rotina noturna: última em <data>` no diagnóstico (`C-05`), U-02 igual ao da Fase 2, `U-11: nada mudou` e U-13 e U-14 iguais aos do fim da Fase 5. O `9-empacotar.sh` mostra no fim `Resultado: ...`, `Tamanho: ...` e `SHA-256: ...`. Se ele avisar `POSSÍVEL SEGREDO`, siga a regra da Fase 9 do `docs/teste-vps.md`.
 
-Pergunte ao dono: "Os sites, sistemas e automações funcionaram normalmente nestas 24 horas? Quantos alertas chegaram no Telegram?".
+Pergunte ao dono: "Os sites, sistemas e automações funcionaram normalmente nestas 24 horas? Alguma automação que usa IA parou? Quantos alertas chegaram no Telegram?".
 
 Copie o `.tar.gz` para fora do servidor e entregue ao dono, com a soma SHA-256 e o relatório.
 
@@ -490,10 +639,11 @@ Com isso o servidor fica como estava antes de ter Guardião: nada fica bloqueado
 | Situação | O que fazer |
 |---|---|
 | Site ou automação mudou depois da atualização | Os dois comandos acima; relate |
+| Automação importante parou depois do Ollama só local (Fase 3) | Mostre ao dono. Se ele pedir: `sudo bash teste-vps/8c-ollama-local.sh --desfazer --confirmar`; relate. Não mexa no contêiner |
 | O painel escuta fora de `127.0.0.1` | `sudo systemctl disable --now guardiao-painel.service`; relate |
 | O Guardião pesa no servidor | Os dois comandos acima; relate |
 | Perdi o SSH | O dono abre o terminal do navegador do provedor e roda os dois comandos acima |
-| Alerta "Muitos alertas graves de tipos diferentes em pouco tempo" com a sugestão de isolar, logo depois da atualização | **Não isole.** São os alertas da própria atualização. Siga a Fase 2b e anote |
+| Alerta "Muitos alertas graves de tipos diferentes em pouco tempo" com a sugestão de isolar, logo depois da atualização | **Não isole.** São os alertas da própria atualização. Siga as fases até a Fase 5 e anote |
 | Nada resolve | O dono decide; quem desenvolveu o Guardião orienta |
 
 ## 6. O relatório que eu preciso receber
@@ -510,7 +660,8 @@ U1 instalar o painel:
 U2 abrir o painel agora:
 U3 iscas de IA (e auditd: já estava / instalado com autorização / não):
 U4 programa de backup ou varredura (qual e caminho):
-U5 aprovar a nova linha de base logo depois:
+U6 Ollama só local (sim / não; a pergunta com a lista que foi mostrada):
+U5 aprovar a nova linha de base no fim:
 
 FASE 0
 Pacote final da 1.0 (já entregue / gerado agora: nome e SHA-256):
@@ -534,21 +685,33 @@ Checklist: total de itens (esperado 106):
 | IA-06 | | | |
 Motivo de cada "erro" numa IA:
 Eventos DIA (um por linha: data e hora, código, gravidade, resumo):
-Resumo do 8b (U-01 a U-12):
+Resumo do 8b (U-01 a U-14):
 
-FASE 2b linha de base
+FASE 3 Ollama só local (aplicada / não aplicada e por quê)
+Bloco Situação do 8c-ollama-local.sh (copie inteiro):
+Contêineres das linhas CITA: e PODE: (só os nomes):
+quem-usou.txt resumido (quantas origens de cada tipo: o próprio servidor, contêineres, rede interna, de fora):
+Houve "DE FORA DO SERVIDOR"? (não / sim: copie as linhas e diga como o dono reagiu):
+Bloco Resultado do 8c-ollama-local.sh --confirmar (copie inteiro) e código de saída:
+U-13 e U-14 do 8b depois:
+O que parou de funcionar depois do Ollama local (ou "nada"):
+Foi preciso desfazer? (não / sim: quando, por quê, e a saída do --desfazer --confirmar):
+Se U6 = não: alerta do Ollama (DIA-01) veio? gravidade? escolha do dono (a: deixar / b: aceitar em ia.servicos_publicos_aceitos):
+
+FASE 4 iscas (feita / pulada e por quê; quantas criadas; exceções postas; prova: DAU-01 apareceu? em quanto tempo? ação "faria"? alerta chegou no Telegram?):
+
+FASE 5 linha de base (uma vez, no fim)
 Diferenças esperadas que apareceram (uma por linha):
 Diferenças FORA da lista (uma por linha, e o que o dono disse de cada uma):
 Aprovada? (sim / não e por quê) Hora da aprovação (com fuso):
 Linha "Linha de base:" do status depois da aprovação:
 O alerta crítico DIN-05 parou? (sem DIN-05 nos 20 minutos depois da aprovação: sim/não; hora do último):
-Alerta do Ollama (DIA-01): veio? gravidade? escolha do dono (a: deixar / b: aceitar em ia.servicos_publicos_aceitos):
+O alerta DIN-04 do Ollama parou? (se a Fase 3 foi aplicada):
+Houve mudança depois da aprovação? (qual; refez a Fase 5?):
 
-FASE 3 painel (feita / pulada e por quê; o que o dono viu; modo no topo; quadro "IA no servidor"; números batem com o status?):
+FASE 6 painel (feita / pulada e por quê; o que o dono viu; modo no topo; quadro "IA no servidor"; números batem com o status?):
 
-FASE 4 iscas (feita / pulada e por quê; quantas criadas; exceções postas; prova: DAU-01 apareceu? em quanto tempo? ação "faria"? alerta chegou no Telegram?):
-
-FASE 5 24 horas (serviço active? memória? rotina noturna? quantos alertas? sites e automações ok?) e pacote (nome, tamanho, SHA-256; houve aviso de segredo?):
+FASE 7 24 horas (serviço active? memória? rotina noturna? quantos alertas? sites e automações ok? alguma automação que usa IA parou?) e pacote (nome, tamanho, SHA-256; houve aviso de segredo?):
 
 TUDO O QUE SAIU DIFERENTE DO ESPERADO
 (uma linha por item: fase, passo, o que era esperado, o que aconteceu, nome do arquivo de saída)
@@ -570,6 +733,7 @@ DÚVIDAS que o roteiro não respondeu
 | `saidas/U0-testes.txt` | O fim da bateria de testes do pacote novo |
 | `saidas/U0-ollama-escuta.txt` | A escuta da porta 11434 antes de atualizar |
 | `saidas/atualizacao/base-novidades.txt`, `antes-base.txt`, `depois-base.txt` | As diferenças da linha de base antes e depois da atualização, e as que surgiram com ela |
+| `saidas/ollama-local-*/` | As rodadas do `8c-ollama-local.sh`: `RESULTADO.txt`, `escuta-antes.txt`, `escuta-depois.txt`, `ajustes.txt`, `conteineres.txt`, `quem-usou.txt`, `mudanca.txt`, `resposta.txt` (a da situação e a da aplicação; a do desfazer, se houve) |
 | `saidas/U5-base-*.txt` | Criação, revisão e aprovação da linha de base nova (se U5 = sim), com a hora da aprovação |
 | `saidas/atualizacao-anterior-*/` | As saídas de uma rodada anterior do `8-atualizar.sh`, se houve |
 | `saidas/atualizacao/RESULTADO.txt` | O bloco Resultado do `8-atualizar.sh` |
@@ -583,7 +747,7 @@ DÚVIDAS que o roteiro não respondeu
 | `saidas/F4-iscas-*.txt` | Simulação, criação e regras das iscas (se a Fase 4 foi feita) |
 | `LEIA-ME.txt` | Data, nome do servidor, versão do pacote e a listagem de `saidas/` |
 
-No relatório espero também: a resposta U5, as diferenças da linha de base (as esperadas e as fora da lista), a hora da aprovação e a confirmação de que o alerta crítico do programa alterado parou.
+No relatório espero também: a resposta U6 e a lista que o dono viu; o bloco Situação e o bloco Resultado do `8c-ollama-local.sh`, copiados inteiros; a tabela `quem-usou.txt` resumida (quantos de cada tipo, e se houve "de fora"); o que parou de funcionar depois do Ollama local (ou "nada"); se foi preciso desfazer; a resposta U5, as diferenças da linha de base (as esperadas e as fora da lista), a hora da aprovação e a confirmação de que o alerta crítico do programa alterado parou.
 
 A cópia de antes (`/root/guardiao-teste/copia-antes-da-atualizacao`) **não** vai no pacote: ela tem o config inteiro e fica no servidor.
 
@@ -597,13 +761,15 @@ O que **não** pode estar no arquivo: nada de `/etc/guardiao/segredos/`, nenhum 
 
 **Quais scripts uso depois de atualizar?** Sempre os do pacote NOVO (`/root/guardiao-pacote-1.2/guardiao-servidor/teste-vps/`). O do pacote antigo só serve no passo 2 da Fase 0.
 
-**O dono não está para a Fase 3. E agora?** A Fase 3 pode ficar para depois. Anote no relatório e siga.
+**O dono não está para a Fase 6. E agora?** A Fase 6 pode ficar para outro dia. Definir a senha do painel não muda arquivo vigiado (a senha fica em `/var/lib/guardiao-painel/senha.json`), então não pede nova linha de base. Anote no relatório e siga.
 
-**Quando faço a Fase 4?** Só depois da linha de base nova aprovada (Fase 2b). Ela reinicia o Guardião.
+**Quando faço a Fase 4?** Depois da Fase 3 e **antes** da linha de base nova (Fase 5). Ela grava o config, e config mudado depois da aprovação faz o alerta crítico voltar.
+
+**O dono quer criar as iscas, aceitar um serviço ou desfazer o Ollama depois da Fase 5. E agora?** Pode, com o sim dele. Mas toda mudança no config ou no servidor depois da aprovação faz o alerta voltar. Refaça a Fase 5 inteira, com o sim do dono, logo depois da mudança.
 
 **O firewall saiu diferente porque um contêiner foi recriado no meio.** Abra o `firewall.diff`. Se as linhas diferentes são só de cadeias do Docker (nomes como `DOCKER`, `DOCKER-USER`, `DOCKER-ISOLATION`), anote e siga. Qualquer outra linha: PARE e relate.
 
-**Quando a tarefa acaba?** Acabou quando o pacote da Fase 5 e o relatório forem entregues ao dono.
+**Quando a tarefa acaba?** Acabou quando o pacote da Fase 7 e o relatório forem entregues ao dono.
 
 ## 8. Pacote, soma SHA-256 e total de testes
 

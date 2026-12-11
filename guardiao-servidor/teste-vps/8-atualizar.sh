@@ -31,6 +31,18 @@ done
 
 exigir_root
 
+# Trava contra duas rodadas ao mesmo tempo: a trava é o próprio arquivo deste script
+# (não cria nada; some sozinha quando a rodada termina ou morre).
+if ! tem flock; then
+    echo "ERRO: o comando flock não existe neste servidor. Nada foi mudado." >&2
+    exit 2
+fi
+exec 9< "${BASH_SOURCE[0]}"
+if ! flock -n 9; then
+    echo "ERRO: outra rodada do 8-atualizar.sh ainda está rodando. Espere ela terminar." >&2
+    exit 2
+fi
+
 # GT_INSTALADOR, GT_ESPERA, GT_RAIZ, GT_LIVRE_MB e GT_TAR só existem para testar este script
 # fora de um servidor. GT_RAIZ é o prefixo de /opt, /etc, /var/lib e /root (vazio no servidor).
 # GT_LIVRE_MB troca a medida do espaço livre; GT_TAR troca o comando tar.
@@ -189,6 +201,12 @@ fi
 # Saídas de uma rodada anterior nunca são sobrescritas.
 if [ -d "$ATUAL" ] && [ -n "$(ls -A "$ATUAL" 2>/dev/null)" ]; then
     antiga="$SAIDAS/atualizacao-anterior-$(date +%Y%m%d-%H%M%S)"
+    sufixo=2
+    base_antiga="$antiga"
+    while [ -e "$antiga" ]; do
+        antiga="$base_antiga-$sufixo"
+        sufixo=$((sufixo + 1))
+    done
     mv -- "$ATUAL" "$antiga" || falhar "não consegui mover as saídas anteriores para $antiga"
     echo "Saídas da rodada anterior movidas para $antiga"
 fi

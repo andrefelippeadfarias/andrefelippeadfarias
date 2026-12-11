@@ -228,8 +228,17 @@ class TestEmpacotar(unittest.TestCase):
 FRASES_ATUALIZAR = ("Versão: 1.0.0 -> ", "Modo: observar (igual)", "Firewall: igual antes e depois da atualização",
                     "Serviço guardiao: ", "Código do instalador: 0", "Avisos do instalador: nenhum",
                     "Cópia de antes em: ", "Saídas em: ")
-CONFIG_VALIDO = '{"modo_inicial": "observar", "ssh": {"limiar_falhas": 5}}\n'
-CONFIG_COM_PAINEL = '{"modo_inicial": "observar", "ssh": {"limiar_falhas": 5}, "painel": {"ligado": true}}'
+# A porta do painel no config falso é sorteada na hora (F3): os testes não dependem da 8787 livre.
+CONFIG_VALIDO = '{{"modo_inicial": "observar", "ssh": {{"limiar_falhas": 5}}, "painel": {{"porta": {porta}}}}}\n'
+CONFIG_COM_PAINEL = ('{{"modo_inicial": "observar", "ssh": {{"limiar_falhas": 5}}, '
+                     '"painel": {{"porta": {porta}, "ligado": true}}}}')
+
+
+def porta_livre() -> int:
+    import socket
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
 
 
 
@@ -246,6 +255,7 @@ class TestAtualizar(unittest.TestCase):
         self.gt = os.path.join(self.base, "gt")
         self.versao = Path(PASTA.parent, "guardiao", "__init__.py").read_text(encoding="utf-8")
         self.versao = re.search(r'^__version__ = "([^"]+)"', self.versao, re.M).group(1)
+        self.porta = porta_livre()
 
     def instalar_falso(self, versao="1.0.0", modo="observar"):
         r = self.raiz
@@ -253,7 +263,7 @@ class TestAtualizar(unittest.TestCase):
                       "etc/systemd/system", "root"):
             os.makedirs(os.path.join(r, pasta), exist_ok=True)
         Path(r, "opt/guardiao/guardiao/__init__.py").write_text(f'__version__ = "{versao}"\n', encoding="utf-8")
-        Path(r, "etc/guardiao/config.json").write_text(CONFIG_VALIDO, encoding="utf-8")
+        Path(r, "etc/guardiao/config.json").write_text(CONFIG_VALIDO.format(porta=self.porta), encoding="utf-8")
         Path(r, "etc/guardiao/segredos/telegram").write_text("segredo\n", encoding="utf-8")
         Path(r, "var/lib/guardiao/estado.json").write_text("{}\n", encoding="utf-8")
         Path(r, "var/lib/guardiao/evidencias/grande.bin").write_text("evidencia\n", encoding="utf-8")
@@ -270,7 +280,7 @@ class TestAtualizar(unittest.TestCase):
             "exit 0\n", encoding="utf-8")
         os.chmod(guardiao, 0o755)
         instalador = os.path.join(self.base, "instalar-falso.sh")
-        painel = (f'case "$*" in *--com-painel*) echo \'{CONFIG_COM_PAINEL}\' '
+        painel = (f'case "$*" in *--com-painel*) echo \'{CONFIG_COM_PAINEL.format(porta=self.porta)}\' '
                   f'> "{self.raiz}/etc/guardiao/config.json" ;; esac\n') if liga_painel else ""
         Path(instalador).write_text(
             f'printf "%s\\n" "$*" > "{self.base}/argumentos"\n'
@@ -335,7 +345,7 @@ class TestAtualizar(unittest.TestCase):
                           "Contêineres", "Linha de base", "Código do instalador", "Avisos do instalador",
                           "Cópia de antes em", "Saídas em"])
         self.assertEqual(Path(self.gt, "saidas", "atualizacao", "config-mudancas.txt").read_text(encoding="utf-8"),
-                         "painel\n")
+                         "painel.ligado\n")
         self.assertFalse(list(Path(self.gt, "saidas").rglob("*config.json")))
         # Segunda rodada: a cópia da primeira vale e não é trocada.
         antes = (copia / "versao.txt").read_text(encoding="utf-8")
@@ -453,6 +463,37 @@ class TestAtualizar(unittest.TestCase):
         self.assertIn("Painel: não instalado (--sem-painel)", r.stdout)
         self.assertIn("Config: igual", r.stdout)
 
+    def test_duas_rodadas_ao_mesmo_tempo(self):
+        import fcntl
+        self.instalar_falso()
+        with open(PASTA / "8-atualizar.sh", encoding="utf-8") as trava:
+            fcntl.flock(trava, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            r = self.rodar()
+        self.nada_mudou(r, "ERRO: outra rodada do 8-atualizar.sh ainda está rodando. Espere ela terminar.")
+        # Solta a trava: a rodada seguinte anda.
+        self.assertIn("Código do instalador: 0", self.rodar().stdout)
+
+    def test_pasta_anterior_nao_colide(self):
+        self.instalar_falso()
+        self.rodar("--sem-painel")
+        saidas = Path(self.gt, "saidas")
+        carimbo = subprocess.run(["date", "+%Y%m%d-%H%M%S"], capture_output=True, text=True).stdout.strip()
+        # Ocupa os nomes dos próximos 30 segundos: a cópia tem de ganhar um sufixo.
+        for segundos in range(31):
+            nome = subprocess.run(["date", "-d", f"+{segundos} seconds", "+%Y%m%d-%H%M%S"],
+                                  capture_output=True, text=True).stdout.strip()
+            (saidas / f"atualizacao-anterior-{nome}").mkdir(exist_ok=True)
+            (saidas / f"atualizacao-anterior-{nome}" / "de-antes").write_text("x", encoding="utf-8")
+        self.assertTrue(carimbo)
+        r = self.rodar("--sem-painel", "--de-novo")
+        self.assertIn("Código do instalador: 0", r.stdout)
+        movida = re.search(r"Saídas da rodada anterior movidas para (\S+)", r.stdout).group(1)
+        self.assertRegex(movida, r"atualizacao-anterior-\d{8}-\d{6}-\d+$")
+        self.assertTrue(Path(movida, "RESULTADO.txt").is_file())
+        for pasta in saidas.glob("atualizacao-anterior-*"):
+            if pasta != Path(movida):
+                self.assertEqual([p.name for p in pasta.iterdir()], ["de-antes"])
+
     def test_instalador_que_falha(self):
         self.instalar_falso()
         r = self.rodar(codigo_instalador=1)
@@ -470,16 +511,18 @@ class TestConferirAtualizacao(unittest.TestCase):
         self.base = tempfile.mkdtemp(prefix="guardiao-tvps-")
         self.addCleanup(shutil.rmtree, self.base, True)
 
-    def rodar(self, eventos: str) -> str:
+    def rodar(self, eventos: str, base: str = "um\ndois\n", raiz: str = "") -> str:
         Path(self.base, "eventos").write_text(eventos, encoding="utf-8")
+        Path(self.base, "base").write_text(base, encoding="utf-8")
         guardiao = os.path.join(self.base, "guardiao-falso")
         Path(guardiao).write_text(
             "#!/usr/bin/env bash\n"
-            f'case "$1" in eventos) cat "{self.base}/eventos" ;; linha-de-base) echo "um"; echo "dois" ;; '
+            f'case "$1" in eventos) cat "{self.base}/eventos" ;; linha-de-base) cat "{self.base}/base" ;; '
             "checklist) exit 1 ;; esac\nexit 0\n", encoding="utf-8")
         os.chmod(guardiao, 0o755)
         amb = ambiente(os.path.join(self.base, "gt"))
-        amb.update(GT_GUARDIAO=guardiao, GT_CONFIG=os.path.join(self.base, "nao-existe.json"))
+        amb.update(GT_GUARDIAO=guardiao, GT_CONFIG=os.path.join(self.base, "nao-existe.json"),
+                   GT_RAIZ=raiz or os.path.join(self.base, "raiz"))
         r = subprocess.run(["bash", str(PASTA / "8b-conferir-atualizacao.sh")], capture_output=True, text=True,
                            timeout=300, env=amb, stdin=subprocess.DEVNULL)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
@@ -493,6 +536,224 @@ class TestConferirAtualizacao(unittest.TestCase):
         self.assertRegex(saida, r"U-02: guardiao\.service: [^;]+; guardiao-painel\.service: [^;]+; guardiao-noturno")
         self.assertNotIn(": , ", saida)
         self.assertIn("U-12: nenhum (código 0)", self.rodar("x DIA-01 b\n"))
+        self.assertRegex(saida, r"U-13: (não achei escuta na porta 11434|.+:11434 \((só local|rede interna|aberto)\))")
+        self.assertIn("U-14: sem ajuste do Guardião (código 0)", saida)
+
+    def test_nada_mudou_e_ajuste_do_ollama(self):
+        raiz = os.path.join(self.base, "raiz")
+        pasta = Path(raiz, "etc/systemd/system/ollama.service.d")
+        pasta.mkdir(parents=True)
+        (pasta / "guardiao.conf").write_text("[Service]\n", encoding="utf-8")
+        saida = self.rodar("", base="Nada mudou desde a linha de base aprovada.\n", raiz=raiz)
+        self.assertIn("U-11: nada mudou (código 0)", saida)
+        self.assertIn("U-14: ajuste do Guardião gravado (código 0)", saida)
+
+    def test_painel_nao_instalado_e_erro_do_cano(self):
+        saida = self.rodar("")
+        u02 = re.search(r"^U-02: (.*)$", saida, re.M).group(1)
+        if "guardiao-painel.service: não instalado" in u02:
+            self.assertIn("U-03: painel não instalado (código ", saida)
+            self.assertIn("U-04: painel não instalado (código ", saida)
+        # find de uma pasta que não existe: o código do find aparece, não o do sort.
+        if not Path("/run/guardiao-painel/saida").exists():
+            self.assertNotRegex(saida, r"U-04: .*\(código 0\)")
+
+
+class TestOllamaLocal(unittest.TestCase):
+    """8c-ollama-local.sh com GT_RAIZ e GT_BIN (systemctl, ss, journalctl e docker falsos)."""
+    REAL = True
+
+    def setUp(self):
+        if os.geteuid() != 0:
+            self.skipTest("o 8c exige root")
+        import http.server
+        import threading
+        self.base = tempfile.mkdtemp(prefix="guardiao-tvps-")
+        self.addCleanup(shutil.rmtree, self.base, True)
+        self.raiz = os.path.join(self.base, "raiz")
+        self.gt = os.path.join(self.base, "gt")
+        self.bin = os.path.join(self.base, "bin")
+        os.makedirs(self.bin)
+        os.makedirs(os.path.join(self.raiz, "etc/guardiao"))
+
+        class Versao(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.send_response(200 if self.path == "/api/version" else 404)
+                self.end_headers()
+                self.wfile.write(b'{"version": "0.0.0"}')
+
+            def log_message(self, *args):
+                pass
+
+        self.http = http.server.HTTPServer(("127.0.0.1", 0), Versao)
+        self.porta = self.http.server_address[1]
+        threading.Thread(target=self.http.serve_forever, daemon=True).start()
+        self.addCleanup(self.http.server_close)
+        self.addCleanup(self.http.shutdown)
+        Path(self.raiz, "etc/guardiao/config.json").write_text(
+            f'{{"ollama": {{"url": "http://127.0.0.1:{self.porta}"}}}}\n', encoding="utf-8")
+        b = self.base
+        falsos = {
+            "systemctl": f'echo "$*" >> "{b}/chamadas"\n'
+                         f'case "$1" in\n'
+                         f'  list-unit-files) [ -e "{b}/servico" ] && echo "ollama.service enabled enabled" ;;\n'
+                         f'  cat) cat "{b}/unidade" ;;\n'
+                         f'  restart) touch "{b}/reiniciado" ;;\n'
+                         f'esac\nexit 0\n',
+            "ss": f'if [ -e "{b}/reiniciado" ]; then cat "{b}/ss-depois"; else cat "{b}/ss-antes"; fi\n',
+            "journalctl": f'echo "$*" > "{b}/journalctl-argumentos"\ncat "{b}/registro"\n',
+            "docker": 'case "$1" in\n  ps) echo abc ;;\n'
+                      '  inspect) echo \'[{"Name": "/n8n", "Config": {"Env": ["OLLAMA_URL=http://x:11434"]}, '
+                      '"NetworkSettings": {"Networks": {"rede": {"IPAddress": "172.18.0.5"}}}}]\' ;;\nesac\n',
+        }
+        for nome, corpo in falsos.items():
+            caminho = os.path.join(self.bin, nome)
+            Path(caminho).write_text("#!/usr/bin/env bash\n" + corpo, encoding="utf-8")
+            os.chmod(caminho, 0o755)
+        Path(b, "servico").write_text("", encoding="utf-8")
+        Path(b, "ss-antes").write_text(f"LISTEN 0 4096 0.0.0.0:{self.porta} 0.0.0.0:*\n", encoding="utf-8")
+        Path(b, "ss-depois").write_text(f"LISTEN 0 4096 127.0.0.1:{self.porta} 0.0.0.0:*\n", encoding="utf-8")
+        Path(b, "unidade").write_text(
+            "# /etc/systemd/system/ollama.service\n[Service]\nEnvironment=\"PATH=/usr/bin\"\n"
+            "# /etc/systemd/system/ollama.service.d/override.conf\n[Service]\n"
+            f'Environment="OLLAMA_HOST=0.0.0.0:{self.porta}" "SEGREDO=abc"\nEnvironment="SEGREDO=abc"\n',
+            encoding="utf-8")
+        Path(b, "registro").write_text(
+            "[GIN] 2026/12/01 - 10:00:00 | 200 |  1.2s |       127.0.0.1 | POST     \"/api/generate\"\n"
+            "[GIN] 2026/12/02 - 11:00:00 | 200 |  1.2s |       127.0.0.1 | POST     \"/api/generate\"\n"
+            "[GIN] 2026/12/03 - 12:00:00 | 200 |  0.1s |      172.18.0.5 | POST     \"/api/chat\"\n"
+            "[GIN] 2026/12/04 - 13:00:00 | 404 |  0.1s |         8.8.8.8 | GET      \"/api/tags?chave=abc\"\n"
+            "time=2026-12-04 level=INFO msg=\"prompt SEGREDO=abc\"\n", encoding="utf-8")
+
+    def rodar(self, *opcoes) -> subprocess.CompletedProcess:
+        amb = ambiente(self.gt)
+        amb.update(GT_BIN=self.bin, GT_RAIZ=self.raiz, GT_ESPERA="0")
+        return subprocess.run(["bash", str(PASTA / "8c-ollama-local.sh"), *opcoes], capture_output=True,
+                              text=True, timeout=180, env=amb, stdin=subprocess.DEVNULL)
+
+    @property
+    def ajuste(self) -> Path:
+        return Path(self.raiz, "etc/systemd/system/ollama.service.d/guardiao.conf")
+
+    def saidas(self) -> Path:
+        pastas = sorted(Path(self.gt, "saidas").glob("ollama-local-*"))
+        self.assertTrue(pastas)
+        return pastas[-1]
+
+    def chamadas(self) -> list:
+        caminho = Path(self.base, "chamadas")
+        return caminho.read_text(encoding="utf-8").splitlines() if caminho.exists() else []
+
+    def test_sem_servico(self):
+        os.remove(os.path.join(self.base, "servico"))
+        for opcoes in ((), ("--confirmar",)):
+            r = self.rodar(*opcoes)
+            self.assertEqual(r.returncode, 3, r.stdout + r.stderr)
+            self.assertIn("Serviço ollama.service: NÃO existe", r.stdout)
+            self.assertIn("O Ollama não roda como serviço do sistema neste servidor (pode estar em contêiner ou "
+                          "instalado de outro jeito). Este script não muda isso. Nada foi mudado: relate.", r.stdout)
+            self.assertFalse(Path(self.raiz, "etc/systemd").exists())
+            self.assertNotIn("restart ollama.service", self.chamadas())
+
+    def test_sem_confirmar(self):
+        r = self.rodar()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertFalse(self.ajuste.exists())
+        self.assertNotIn("restart ollama.service", self.chamadas())
+        for frase in ("Serviço ollama.service: existe", f"Ollama escuta em: 0.0.0.0:{self.porta} (aberto)",
+                      "Ajustes já existentes: nenhum", "Contêineres que citam o Ollama: 1 (veja ",
+                      "Quem usou nos últimos 7 dias: o próprio servidor: sim; contêineres: 1; rede interna: 0; "
+                      "DE FORA DO SERVIDOR: 1 (veja ",
+                      "- Programas dentro de contêiner deixam de alcançar o Ollama.",
+                      "Nada foi mudado. Para aplicar: sudo bash teste-vps/8c-ollama-local.sh --confirmar"):
+            self.assertIn(frase, r.stdout)
+        self.assertEqual(Path(self.base, "journalctl-argumentos").read_text(encoding="utf-8"),
+                         "-u ollama.service --since -7d --no-pager -o cat\n")
+
+    def test_aplicar(self):
+        r = self.rodar("--confirmar")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(self.ajuste.read_bytes(), Path(RAIZ, "instalacao/ollama-guardiao.conf").read_bytes())
+        self.assertEqual(stat.S_IMODE(self.ajuste.stat().st_mode), 0o644)
+        self.assertEqual(stat.S_IMODE(self.ajuste.parent.stat().st_mode), 0o755)
+        chamadas = self.chamadas()
+        self.assertLess(chamadas.index("daemon-reload"), chamadas.index("restart ollama.service"))
+        pasta = self.saidas()
+        linhas = (pasta / "RESULTADO.txt").read_text(encoding="utf-8").splitlines()
+        self.assertEqual(linhas, [
+            f"Ollama antes: aberto (0.0.0.0:{self.porta})",
+            f"Ollama depois: só local (127.0.0.1:{self.porta})",
+            "Ollama responde em 127.0.0.1: sim",
+            f"Ajuste gravado em: {self.ajuste}",
+            "Para desfazer: sudo bash teste-vps/8c-ollama-local.sh --desfazer --confirmar",
+            f"Saídas em: {pasta}"])
+        # De novo: já gravado e já só local, sem reiniciar.
+        os.remove(os.path.join(self.base, "chamadas"))
+        r2 = self.rodar("--confirmar")
+        self.assertIn("O ajuste já estava gravado.", r2.stdout)
+        self.assertNotIn("restart ollama.service", self.chamadas())
+        self.assertEqual(r2.returncode, 0, r2.stdout + r2.stderr)
+
+    def test_outro_ajuste_manda_mais(self):
+        Path(self.base, "ss-depois").write_text(f"LISTEN 0 4096 0.0.0.0:{self.porta} 0.0.0.0:*\n", encoding="utf-8")
+        r = self.rodar("--confirmar")
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn(f"Ollama depois: ATENÇÃO, continua escutando em 0.0.0.0:{self.porta}. Outro ajuste manda "
+                      f"mais que o do Guardião (veja {self.saidas()}/ajustes.txt)", r.stdout)
+        self.assertTrue(self.ajuste.exists())
+
+    def test_desfazer_apaga_so_o_do_guardiao(self):
+        self.ajuste.parent.mkdir(parents=True)
+        vizinho = self.ajuste.parent / "override.conf"
+        vizinho.write_text("[Service]\n", encoding="utf-8")
+        self.ajuste.write_text("x\n", encoding="utf-8")
+        r = self.rodar("--desfazer")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertTrue(self.ajuste.exists())
+        self.assertIn("Nada foi mudado. Para desfazer: sudo bash teste-vps/8c-ollama-local.sh --desfazer --confirmar",
+                      r.stdout)
+        r = self.rodar("--desfazer", "--confirmar")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertFalse(self.ajuste.exists())
+        self.assertEqual(vizinho.read_text(encoding="utf-8"), "[Service]\n")
+        self.assertIn(f"Ollama agora escuta em: 127.0.0.1:{self.porta} (só local)", r.stdout)
+        self.assertIn("Ajuste do Guardião removido.", r.stdout)
+        chamadas = self.chamadas()
+        self.assertLess(chamadas.index("daemon-reload"), chamadas.index("restart ollama.service"))
+        r = self.rodar("--desfazer", "--confirmar")
+        self.assertIn("Não há ajuste do Guardião para desfazer.", r.stdout)
+        self.assertEqual(r.returncode, 0)
+
+    def test_quem_usou_e_nada_de_segredo(self):
+        self.rodar("--confirmar")
+        pasta = self.saidas()
+        tabela = (pasta / "quem-usou.txt").read_text(encoding="utf-8").splitlines()
+        self.assertEqual(tabela, [
+            "origem | pedidos | último pedido | caminho mais pedido",
+            "o próprio servidor | 2 pedido(s) | último em 2026/12/02 11:00:00 | mais pedido: /api/generate",
+            "contêiner n8n | 1 pedido(s) | último em 2026/12/03 12:00:00 | mais pedido: /api/chat",
+            "DE FORA DO SERVIDOR (8.8.8.8) | 1 pedido(s) | último em 2026/12/04 13:00:00 | mais pedido: /api/tags"])
+        ajustes = (pasta / "ajustes.txt").read_text(encoding="utf-8")
+        self.assertIn(f"OLLAMA_HOST=0.0.0.0:{self.porta}", ajustes)
+        for arquivo in Path(self.gt).rglob("*"):
+            if arquivo.is_file():
+                texto = arquivo.read_text(encoding="utf-8", errors="replace")
+                self.assertNotIn("SEGREDO", texto, arquivo)
+                self.assertNotIn("abc", texto, arquivo)
+                self.assertNotIn("PATH=/usr/bin", texto, arquivo)
+        # O 9-empacotar.sh leva as saídas do 8c e não acusa segredo nelas.
+        os.makedirs(os.path.join(self.gt, "saidas", "conferir-20260101-000000"))
+        r = subprocess.run(["bash", str(PASTA / "9-empacotar.sh")], capture_output=True, text=True,
+                           timeout=120, env=ambiente(self.gt), stdin=subprocess.DEVNULL)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("Nenhum possível segredo encontrado.", r.stdout)
+        pacote = re.search(r"^Resultado: (\S+)$", r.stdout, re.M).group(1)
+        nomes = subprocess.run(["tar", "-tzf", pacote], capture_output=True, text=True).stdout
+        self.assertIn(f"saidas/{pasta.name}/quem-usou.txt", nomes)
+        Path(self.base, "registro").write_text("nada aqui\n", encoding="utf-8")
+        self.rodar()
+        self.assertEqual((self.saidas() / "quem-usou.txt").read_text(encoding="utf-8"),
+                         "o registro do Ollama não tem pedidos nos últimos 7 dias (ou não guarda esse tipo de linha)\n")
 
 
 class TestRegrasDosScripts(unittest.TestCase):

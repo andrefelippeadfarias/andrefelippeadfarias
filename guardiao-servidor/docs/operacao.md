@@ -401,6 +401,10 @@ Os alertas do grupo DIA ("Ataques com IA") existem desde a versão 1.2. O motivo
 
 Enquanto a situação durar, o mesmo alerta volta de tempos em tempos para você não esquecer: o DIA-01 a cada 6 horas; o DIA-03, o DIA-05, o DIA-06, o DIA-08 e o DIA-09 uma vez por dia (a cada 24 horas); os outros a cada hora, ou a cada 15 minutos quando a gravidade é crítica.
 
+### Ollama só local
+
+O ajuste do Guardião para o Ollama (`/etc/systemd/system/ollama.service.d/guardiao.conf`) faz o Ollama atender só dentro do servidor (`127.0.0.1:11434`). Ele também responde uma pergunta por vez, mantém um modelo só na memória, desliga os recursos de nuvem e usa no máximo 2 núcleos. Para ver antes quem usa o Ollama, sem mudar nada, rode da pasta do pacote `sudo bash teste-vps/8c-ollama-local.sh`. Para aplicar: `sudo bash teste-vps/8c-ollama-local.sh --confirmar`. Para desfazer: `sudo bash teste-vps/8c-ollama-local.sh --desfazer --confirmar`. Cuidado: programa dentro de contêiner não alcança o `127.0.0.1` do servidor. Automação em contêiner que usa o Ollama deixa de funcionar. Depois de aplicar, aprove a nova linha de base (seção 3).
+
 ### Aceitar o que é de propósito
 
 Cinco listas da seção `ia` do config dizem ao Guardião o que é seu:

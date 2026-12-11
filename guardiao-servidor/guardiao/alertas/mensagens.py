@@ -69,8 +69,10 @@ DETECTORES_WORDPRESS = ("DWE-01", "DFE-04", "DFE-05")
 
 # O que fazer, por detector (uma ou duas frases), no fim do alerta.
 NOTAS = {
-    "DIA-01": ("Feche a porta no firewall ou ponha o serviço atrás de senha. Se for exposto de propósito, "
-               "ponha o nome dele em ia.servicos_publicos_aceitos."),
+    "DIA-01": ("O serviço atende em endereço que não é só o do próprio servidor. Se um firewall (o do servidor ou "
+               "o do provedor) barra essa porta para fora, o risco é menor: confira. Feche a porta no firewall ou "
+               "ponha o serviço atrás de senha. Se for assim de propósito, ponha o nome dele em "
+               "ia.servicos_publicos_aceitos."),
     "DIA-02": ("Confira que programa é esse. Se for seu e puder usar a IA local, ponha o programa ou o serviço "
                "em ia.clientes_aceitos."),
     "DIA-03": "Se não foi você que instalou ou atualizou o modelo, apague-o do Ollama e confira o servidor.",

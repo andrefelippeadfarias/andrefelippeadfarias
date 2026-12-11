@@ -70,6 +70,12 @@ def _texto_seguro(valor, limite=255):
 
 # ---------------------------------------------------------------- DIA-01 a DIA-06
 
+def _mais_aberto(achado: dict, endereco, alcance) -> None:
+    """A mesma porta em mais de um endereço: vale o mais aberto (o público ganha do de rede interna)."""
+    if alcance in higiene.ALCANCES_PUBLICOS and achado["alcance"] not in higiene.ALCANCES_PUBLICOS:
+        achado["endereco"], achado["alcance"] = endereco, alcance
+
+
 def detectar_dia_01(foto, cfg, agora, ctx) -> list:
     """Serviço de IA ou de automação escutando fora do loopback (processo ou porta publicada de contêiner)."""
     if not foto.coletado("escuta") and not foto.coletado("conteiner"):
@@ -89,6 +95,7 @@ def detectar_dia_01(foto, cfg, agora, ctx) -> list:
             achado = grupos.setdefault((d["proto"], d["porta"]), {
                 "servico": servico, "endereco": d["endereco"], "alcance": d["alcance"], "origem": "processo",
                 "unidade": d.get("unidade"), "fatos": []})
+            _mais_aberto(achado, d["endereco"], d["alcance"])
             achado["fatos"].append(f)
             if p is not None and p not in achado["fatos"]:
                 achado["fatos"].append(p)
@@ -109,6 +116,7 @@ def detectar_dia_01(foto, cfg, agora, ctx) -> list:
                 achado = grupos.setdefault((proto, porta), {
                     "servico": servico, "endereco": endereco or "0.0.0.0", "alcance": alcance,
                     "origem": "conteiner", "unidade": None, "fatos": []})
+                _mais_aberto(achado, endereco or "0.0.0.0", alcance)
                 if c not in achado["fatos"]:
                     achado["fatos"].append(c)
     eventos = []
@@ -118,7 +126,12 @@ def detectar_dia_01(foto, cfg, agora, ctx) -> list:
                   "endereco": a["endereco"], "alcance": a["alcance"], "origem": a["origem"]}
         if _texto_seguro(a["unidade"]):
             resumo["unidade"] = _texto_seguro(a["unidade"])
-        gravidade = "critica" if a["servico"] == "ollama" else None
+        # Só em rede interna (por exemplo a dos contêineres): média. Em endereço público: a do catálogo
+        # (alta), e crítica para o Ollama, que não tem senha.
+        if a["alcance"] not in higiene.ALCANCES_PUBLICOS:
+            gravidade = "media"
+        else:
+            gravidade = "critica" if a["servico"] == "ollama" else None
         eventos.append(_evento("DIA-01", agora, {"tipo": "porta", "proto": proto, "porta": porta}, resumo, {},
                                a["fatos"], gravidade))
     return _ordenar(eventos)

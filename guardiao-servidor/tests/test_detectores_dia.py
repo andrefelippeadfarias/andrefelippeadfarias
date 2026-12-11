@@ -93,6 +93,22 @@ class TestDIA01(_Comum):
         self.assertEqual(eventos[0].resumo["origem"], "conteiner")
         self.assertEqual(eventos[0].entidade["porta"], 7860)
 
+    def test_so_em_rede_interna_e_media(self):
+        # Ollama preso ao endereço da rede dos contêineres: alcançável só de dentro, não da internet.
+        eventos = self.rodar("DIA-01", self.escuta(11434, "172.17.0.1", "privada", exe="/usr/local/bin/ollama",
+                                                   unidade="ollama.service"))
+        self.assertEqual([e.gravidade for e in eventos], ["media"])
+        self.assertEqual(eventos[0].resumo["alcance"], "privada")
+
+    def test_mesma_porta_em_rede_interna_e_publica_vale_a_publica(self):
+        eventos = self.rodar("DIA-01",
+                             self.escuta(11434, "172.17.0.1", "privada", exe="/usr/local/bin/ollama",
+                                         unidade="ollama.service"),
+                             self.escuta(11434, "203.0.113.5", "publica", exe="/usr/local/bin/ollama",
+                                         unidade="ollama.service"))
+        self.assertEqual([e.gravidade for e in eventos], ["critica"])
+        self.assertEqual(eventos[0].resumo["alcance"], "publica")
+
     def test_conteiner_em_loopback_nao_dispara(self):
         self.assertEqual(self.rodar("DIA-01", self.conteiner("langflowai/langflow", ["tcp/127.0.0.1/7860"])), [])
 

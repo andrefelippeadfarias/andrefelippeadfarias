@@ -11,6 +11,7 @@ from __future__ import annotations
 import os
 import re
 import shutil
+import stat
 import subprocess
 import tempfile
 import unittest
@@ -222,6 +223,110 @@ class TestEmpacotar(unittest.TestCase):
         self.assertIn("linha de comando do auditd", Path(self.base, "possiveis-segredos.txt").read_text(encoding="utf-8"))
         self.assertIn("--mesmo-assim e diga no relatório quais linhas eram", r.stdout)
         self.assertIn("Pasta vazia quer dizer", Path(self.base, "LEIA-ME.txt").read_text(encoding="utf-8"))
+
+
+FRASES_ATUALIZAR = ("Versão: 1.0.0 -> ", "Modo: observar (igual)", "Firewall: igual antes e depois da atualização",
+                    "Serviço guardiao: ", "Código do instalador: 0", "Cópia de antes em: ", "Saídas em: ")
+
+
+class TestAtualizar(unittest.TestCase):
+    """8-atualizar.sh com GT_RAIZ numa pasta temporária, Guardião e instalador substitutos."""
+    REAL = True
+
+    def setUp(self):
+        if os.geteuid() != 0:
+            self.skipTest("o 8-atualizar.sh exige root")
+        self.base = tempfile.mkdtemp(prefix="guardiao-tvps-")
+        self.addCleanup(shutil.rmtree, self.base, True)
+        self.raiz = os.path.join(self.base, "raiz")
+        self.gt = os.path.join(self.base, "gt")
+        self.versao = Path(PASTA.parent, "guardiao", "__init__.py").read_text(encoding="utf-8")
+        self.versao = re.search(r'^__version__ = "([^"]+)"', self.versao, re.M).group(1)
+
+    def instalar_falso(self, versao="1.0.0", modo="observar"):
+        r = self.raiz
+        for pasta in ("opt/guardiao/guardiao", "etc/guardiao/segredos", "var/lib/guardiao/evidencias",
+                      "etc/systemd/system", "root"):
+            os.makedirs(os.path.join(r, pasta), exist_ok=True)
+        Path(r, "opt/guardiao/guardiao/__init__.py").write_text(f'__version__ = "{versao}"\n', encoding="utf-8")
+        Path(r, "etc/guardiao/config.json").write_text('{"modo": "observar", "web": {"x": 1}}\n', encoding="utf-8")
+        Path(r, "etc/guardiao/segredos/telegram").write_text("segredo\n", encoding="utf-8")
+        Path(r, "var/lib/guardiao/estado.json").write_text("{}\n", encoding="utf-8")
+        Path(r, "etc/systemd/system/guardiao.service").write_text("[Service]\n", encoding="utf-8")
+        Path(self.base, "modo").write_text(modo + "\n", encoding="utf-8")
+
+    def rodar(self, *opcoes, codigo_instalador=0):
+        guardiao = os.path.join(self.base, "guardiao-falso")
+        Path(guardiao).write_text(f'#!/usr/bin/env bash\n[ "$1" = status ] && echo "Modo: $(cat "{self.base}/modo")"\n'
+                                  "exit 0\n", encoding="utf-8")
+        os.chmod(guardiao, 0o755)
+        instalador = os.path.join(self.base, "instalar-falso.sh")
+        Path(instalador).write_text(
+            f'printf "%s\\n" "$*" > "{self.base}/argumentos"\n'
+            f'cat > "{self.base}/entrada"\n'
+            f'echo \'__version__ = "{self.versao}"\' > "{self.raiz}/opt/guardiao/guardiao/__init__.py"\n'
+            f'case "$*" in *--com-painel*) echo \'{{"modo": "observar", "web": {{"x": 1}}, "painel": {{"ligado": true}}}}\' '
+            f'> "{self.raiz}/etc/guardiao/config.json" ;; esac\n'
+            f"exit {codigo_instalador}\n", encoding="utf-8")
+        amb = ambiente(self.gt)
+        amb.update(GT_GUARDIAO=guardiao, GT_INSTALADOR=instalador, GT_ESPERA="0", GT_RAIZ=self.raiz)
+        return subprocess.run(["bash", str(PASTA / "8-atualizar.sh"), *opcoes], capture_output=True, text=True,
+                              timeout=180, env=amb, stdin=subprocess.DEVNULL)
+
+    def test_aborta_sem_instalacao(self):
+        r = self.rodar()
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+        self.assertIn("o Guardião não está instalado: use o 2-instalar-observar.sh", r.stderr)
+        self.assertFalse(os.path.exists(self.gt))
+
+    def test_aborta_em_modo_proteger(self):
+        self.instalar_falso(modo="proteger")
+        r = self.rodar()
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+        self.assertIn("este roteiro só atualiza em modo observar; o modo agora é proteger", r.stderr)
+        self.assertFalse(os.path.exists(self.gt))
+        self.assertFalse(os.path.exists(os.path.join(self.base, "argumentos")))
+
+    def test_mesma_versao_nada_a_fazer(self):
+        self.instalar_falso(versao=self.versao)
+        r = self.rodar()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn(f"Já está na versão {self.versao}. Nada a fazer.", r.stdout)
+        self.assertFalse(os.path.exists(os.path.join(self.base, "argumentos")))
+
+    def test_caminho_feliz(self):
+        self.instalar_falso()
+        r = self.rodar()
+        self.assertEqual(Path(self.base, "argumentos").read_text(encoding="utf-8"), "--sem-kit --com-painel\n")
+        self.assertEqual(Path(self.base, "entrada").read_text(encoding="utf-8"), "")
+        for frase in FRASES_ATUALIZAR + ("Config: só o painel mudou", f"Versão: 1.0.0 -> {self.versao}"):
+            self.assertIn(frase, r.stdout)
+        copia = Path(self.gt, "copia-antes-da-atualizacao")
+        self.assertEqual(stat.S_IMODE(copia.stat().st_mode), 0o700)
+        for nome in ("config.json", "dados.tar.gz", "programa.tar.gz", "unidades.tar.gz", "versao.txt"):
+            self.assertTrue((copia / nome).is_file(), nome)
+        self.assertNotIn("segredo", "".join(str(p) for p in copia.rglob("*")))
+        self.assertEqual(Path(self.gt, "saidas", "atualizacao", "config-mudancas.txt").read_text(encoding="utf-8"),
+                         "painel\n")
+        self.assertFalse(list(Path(self.gt, "saidas").rglob("*config.json")))
+        # Segunda rodada: a cópia da primeira vale e não é trocada.
+        antes = (copia / "versao.txt").read_text(encoding="utf-8")
+        r2 = self.rodar("--de-novo")
+        self.assertIn("já existe uma cópia", r2.stdout)
+        self.assertEqual((copia / "versao.txt").read_text(encoding="utf-8"), antes)
+
+    def test_sem_painel(self):
+        self.instalar_falso()
+        r = self.rodar("--sem-painel")
+        self.assertEqual(Path(self.base, "argumentos").read_text(encoding="utf-8"), "--sem-kit\n")
+        self.assertIn("Painel: não instalado (--sem-painel)", r.stdout)
+        self.assertIn("Config: igual", r.stdout)
+
+    def test_instalador_que_falha(self):
+        self.instalar_falso()
+        r = self.rodar(codigo_instalador=1)
+        self.assertIn("Código do instalador: 1", r.stdout)
+        self.assertEqual(r.returncode, 1)
 
 
 class TestRegrasDosScripts(unittest.TestCase):

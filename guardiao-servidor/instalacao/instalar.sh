@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Instalador do Guardião do Servidor (Ubuntu/Debian).
-# Uso: sudo ./instalacao/instalar.sh [--sim] [--kit | --sem-kit] [--forcar] [--regras] [--ajuda]
+# Uso: sudo ./instalacao/instalar.sh [--sim] [--kit | --sem-kit] [--com-painel] [--forcar] [--regras] [--ajuda]
 # Rodar de novo atualiza o código e as unidades e reinicia o serviço,
 # sem tocar no config, nos segredos nem nos dados.
 set -euo pipefail
@@ -13,6 +13,7 @@ SIM=0
 KIT="perguntar"
 FORCAR=0
 REGRAS=0
+COM_PAINEL=0
 
 ajuda() {
     cat <<'TEXTO'
@@ -23,6 +24,7 @@ Uso: sudo ./instalacao/instalar.sh [opções]
   --sim      não pergunta nada; responde "sim" a tudo (menos à conta de túnel do SSH)
   --kit      instala todas as ferramentas do kit (auditd, lynis, ssh-audit, needrestart)
   --sem-kit  não instala nenhuma ferramenta do kit
+  --com-painel  instala o painel no navegador sem perguntar (as outras perguntas continuam)
   --forcar   instala mesmo se o sistema não for Ubuntu nem Debian
   --regras   só carrega as regras do auditd (iscas novas) e reinicia o guardião
   --ajuda    mostra este texto
@@ -58,6 +60,7 @@ ler_opcoes() {
             --sem-kit) KIT="nenhum" ;;
             --forcar) FORCAR=1 ;;
             --regras) REGRAS=1 ;;
+            --com-painel) COM_PAINEL=1 ;;
             --ajuda|-h|--help) ajuda; exit 0 ;;
             *) ajuda; erro "opção desconhecida: $1" ;;
         esac
@@ -97,6 +100,12 @@ conferir_sistema() {
 # 2) Código ------------------------------------------------------------------
 copiar_codigo() {
     titulo "Copiando o programa para /opt/guardiao"
+    # Conferência antes de qualquer rm: rodando de dentro de /opt/guardiao, apagar a cópia
+    # apagaria a própria origem.
+    if [ "$ORIGEM" = "/opt/guardiao" ]; then
+        echo "Rodando a partir de /opt/guardiao: o programa já está no lugar. Para atualizar, rode o instalador do pacote novo."
+        return 0
+    fi
     install -d -m 0755 -o root -g root "/opt/guardiao"
     rm -rf -- "/opt/guardiao/guardiao"
     tar -C "$ORIGEM" --exclude='__pycache__' --exclude='*.pyc' -cf - guardiao \
@@ -107,6 +116,14 @@ copiar_codigo() {
     find "/opt/guardiao/guardiao" -type f -exec chmod 0644 {} +
     chmod 0644 "/opt/guardiao/config.exemplo.json"
     install -d -m 0755 -o root -g root "/opt/guardiao/regras-yara"
+    # A pasta instalacao/ vai junto: "sudo /opt/guardiao/instalacao/instalar.sh --regras" precisa dela.
+    rm -rf -- "/opt/guardiao/instalacao"
+    tar -C "$ORIGEM" --exclude='__pycache__' --exclude='*.pyc' -cf - instalacao \
+        | tar -C "/opt/guardiao" --no-same-owner -xf -
+    chown -R root:root "/opt/guardiao/instalacao"
+    find "/opt/guardiao/instalacao" -type d -exec chmod 0755 {} +
+    find "/opt/guardiao/instalacao" -type f -exec chmod 0644 {} +
+    find "/opt/guardiao/instalacao" -type f -name '*.sh' -exec chmod 0755 {} +
     echo "Programa copiado."
 }
 
@@ -274,7 +291,9 @@ instalar_painel() {
     echo "O painel mostra no navegador tudo o que o guardião vigia, com dados ao vivo."
     echo "Ele roda com uma conta própria, sem poderes, e só escuta dentro do servidor (127.0.0.1)."
     echo "O que afrouxa a proteção só vale depois da sua confirmação pelo Telegram ou pelo terminal."
-    if ! perguntar "Instalar o painel no navegador?"; then
+    if [ "$COM_PAINEL" -eq 1 ]; then
+        echo "Instalar o painel no navegador? [s/N] s (--com-painel)"
+    elif ! perguntar "Instalar o painel no navegador?"; then
         echo "Painel não instalado. Dá para instalar depois rodando este instalador de novo."
         return 0
     fi

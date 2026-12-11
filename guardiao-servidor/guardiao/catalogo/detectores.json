@@ -1061,7 +1061,7 @@
    "id": "DIA-01",
    "grupo": "DIA",
    "nome_curto": "servico_de_ia_exposto",
-   "titulo": "Serviço de IA ou de automação aberto para a internet",
+   "titulo": "Serviço de IA ou de automação escutando fora do próprio servidor",
    "gravidade": "alta",
    "entidade": "porta",
    "outras_entidades": [],
@@ -1076,7 +1076,7 @@
    "config": ["ia.servicos_publicos_aceitos"],
    "acoes": ["alertar"],
    "alvos": {},
-   "resposta": "Alerta. Ollama aberto para a internet é crítico. Aceite de propósito em ia.servicos_publicos_aceitos."
+   "resposta": "Alerta. Em endereço público, é grave (Ollama: crítico); só em rede interna (por exemplo a dos contêineres), média. Aceite de propósito em ia.servicos_publicos_aceitos."
   },
   {
    "id": "DIA-02",

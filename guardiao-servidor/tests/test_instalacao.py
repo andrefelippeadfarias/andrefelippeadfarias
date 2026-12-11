@@ -165,6 +165,52 @@ class TestScriptsTexto(unittest.TestCase):
         self.assertIn("https://ollama.com/download/linux", t)
         self.assertNotIn("crowdsec", re.sub(r"#.*", "", t).lower().replace("crowdsec, wp-cli", ""))
 
+    def corpo(self, funcao: str) -> str:
+        return re.search(funcao + r"\(\) \{\n(.*?)\n\}", self.texto("instalar.sh"), re.S).group(1)
+
+    def test_copiar_codigo_leva_a_pasta_instalacao(self):
+        corpo = self.corpo("copiar_codigo")
+        self.assertIn('rm -rf -- "/opt/guardiao/instalacao"', corpo)
+        self.assertIn("-cf - instalacao", corpo)
+        self.assertIn('chown -R root:root "/opt/guardiao/instalacao"', corpo)
+        self.assertIn('find "/opt/guardiao/instalacao" -type d -exec chmod 0755 {} +', corpo)
+        self.assertIn('find "/opt/guardiao/instalacao" -type f -exec chmod 0644 {} +', corpo)
+        self.assertIn("find \"/opt/guardiao/instalacao\" -type f -name '*.sh' -exec chmod 0755 {} +", corpo)
+
+    def test_copiar_codigo_protege_a_propria_origem(self):
+        corpo = self.corpo("copiar_codigo")
+        checa = 'if [ "$ORIGEM" = "/opt/guardiao" ]; then'
+        self.assertIn(checa, corpo)
+        self.assertIn("Rodando a partir de /opt/guardiao: o programa já está no lugar. "
+                      "Para atualizar, rode o instalador do pacote novo.", corpo)
+        bloco = corpo[corpo.index(checa):corpo.index("\n    fi", corpo.index(checa))]
+        self.assertIn("return 0", bloco)
+        self.assertLess(corpo.index(checa), corpo.index("rm -rf"))
+        self.assertLess(corpo.index(checa), corpo.index("install -d"))
+
+    def test_regras_acha_o_arquivo_pela_pasta_do_script(self):
+        t = self.texto("instalar.sh")
+        self.assertIn('ORIGEM="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"', t)
+        self.assertIn('INSTALACAO="$ORIGEM/instalacao"', t)
+        self.assertIn('"$INSTALACAO/guardiao.rules"', self.corpo("instalar_regras_auditd"))
+
+    def test_desinstalar_apaga_opt_inteiro(self):
+        self.assertIn('rm -rf -- "/opt/guardiao"', self.texto("desinstalar.sh"))
+
+    def test_opcao_com_painel(self):
+        t = self.texto("instalar.sh")
+        self.assertIn("--com-painel) COM_PAINEL=1 ;;", t)
+        self.assertIn("  --com-painel  instala o painel no navegador sem perguntar", t)
+        self.assertIn("[--com-painel]", t.splitlines()[2])
+        self.assertIn("--sim) SIM=1 ;;", t)
+        corpo = self.corpo("instalar_painel")
+        self.assertIn('if [ "$COM_PAINEL" -eq 1 ]; then', corpo)
+        self.assertIn('elif ! perguntar "Instalar o painel no navegador?"; then', corpo)
+        # Só a pergunta do painel usa COM_PAINEL; o túnel continua perguntando sem atalho.
+        self.assertEqual(t.count('"$COM_PAINEL"'), 1)
+        self.assertNotIn("COM_PAINEL", self.corpo("perguntar"))
+        self.assertIn('perguntar_sem_atalho "Criar a conta de túnel', self.corpo("criar_tunel_do_painel"))
+
 
 class TestUnidades(unittest.TestCase):
     def test_servico_tem_cada_linha_do_anexo_b(self):

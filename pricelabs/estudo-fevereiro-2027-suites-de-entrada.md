@@ -144,3 +144,67 @@ O primeiro valor de cada faixa é sem a escada; o segundo, com ela.
    - trocar a Regra G da Mansão pela regra dos 80% da King Spa 2 em fevereiro.
 4. **Estadia de 1 noite** na segunda e na quarta para as duas suítes (opcional).
 5. **Ações na extranet:** hidromassagem nas comodidades da Villa e conferência da estadia mínima.
+
+## 9. Adendo (11/12, pedido do dono): Moinhos alinhada ao mercado, com probabilidade de sucesso
+
+**Proposta do dono para a Moinhos:**
+- Dia de semana no valor do mercado.
+- Sexta e sábado começando em R$ 600 a diária.
+- Carnaval com mínimo de R$ 1.000 a diária.
+
+Valores lidos como preço na vitrine da Booking. Em enviado, com o fator 0,575 medido em fevereiro, ficam R$ 1.087, R$ 1.043 e R$ 1.739.
+
+**Mercado de fevereiro (PriceLabs, lido pelo Haiku em 11/12), preço por noite na vitrine:**
+
+| Noite | p25 | Mediana | p75 | Ocupação final de fev/2026 | Vendido hoje para fev/2027 |
+|---|---|---|---|---|---|
+| Semana | R$ 458 | R$ 625 | R$ 844 | ~18% | 6% |
+| Sex e sáb | R$ 519 | R$ 713 | R$ 965 | ~33% | 4% |
+| Carnaval | R$ 555 | R$ 853 | R$ 1.042 | ~81% | 10% |
+
+- A mediana da semana (R$ 625) é praticamente o piso atual da Moinhos (R$ 1.085 enviados ≈ R$ 624 na vitrine).
+- O mercado vende fevereiro em cima da hora.
+
+**Modelo de probabilidade** (Monte Carlo, 20 mil sorteios; script em `pricelabs/simulacao-fev-2027.py`):
+- A ocupação final de cada tipo de noite no preço de hoje é sorteada de uma Beta. Médias para a Moinhos: semana 17%, sex-sáb 42%, Carnaval 65%. A calibração veio do mercado de fevereiro de 2026, do Recanto em fevereiro de 2026 (43%) e do ritmo atual da Moinhos.
+- A elasticidade ao preço é sorteada entre −0,8 e −2,5 (Carnaval: −0,5 a −1,5).
+- Cada noite vende por sorteio binomial nas unidades livres.
+- O faturamento é o enviado × 0,47 a 0,55, com a escada (+8% a partir da 3ª venda e +15% a partir da 5ª).
+
+**Moinhos, ponto de partida central:**
+
+| Cenário | Chance de chegar a R$ 50 mil | Mediana (p10 a p90) |
+|---|---|---|
+| Hoje, sem mudança | 44% | R$ 48 mil (35 a 64 mil) |
+| Proposta anterior (1.085 / 1.250 / 1.918) | 63% | R$ 54 mil (39 a 72 mil) |
+| **Proposta do dono (625 / 600 / 1.000 na vitrine)** | **68%** | **R$ 56 mil (41 a 73 mil)** |
+| Proposta do dono, com Carnaval mantido em R$ 1.103 | 67% | R$ 55 mil (40 a 72 mil) |
+
+**Sensibilidade ao ponto de partida (chance de R$ 50 mil):**
+
+| Ponto de partida (semana / sex-sáb / Carnaval) | Hoje | Proposta do dono |
+|---|---|---|
+| Pessimista (10% / 30% / 50%) | 8% | 20% |
+| Central | 44% | 69% |
+| Otimista (25% / 55% / 80%) | 88% | 97% |
+
+Ponderando 25%, 50% e 25%, a chance fica em cerca de 64% com a proposta do dono, contra cerca de 46% sem mudança.
+
+**Efeito no hotel:**
+- A proposta traz cerca de 20 diárias a mais na Moinhos.
+- Se 20% a 40% delas viessem das Panorâmicas, o ganho líquido do Recanto ficaria entre R$ 1,6 mil e R$ 4,4 mil (o ganho na Moinhos é de cerca de R$ 7,3 mil).
+
+**Mansão:** R$ 50 mil tem chance perto de 0% em qualquer cenário de preço (mediana de R$ 23 a 26 mil). Chance de chegar a R$ 30 mil:
+
+| Cenário | Chance de R$ 30 mil |
+|---|---|
+| Hoje | 16% |
+| 80% da King Spa 2 | 20% |
+| Mesmos valores da Moinhos (quebra a regra dos 80%) | 27% |
+
+Para R$ 50 mil a Mansão precisa de cerca do dobro da demanda, o que exige venda direta e campanha, não só preço.
+
+**Pendências para implementar a proposta do dono:**
+- **Sex e sáb a R$ 600 na vitrine (R$ 1.043 enviados):** fica abaixo do mínimo do anúncio da Moinhos (R$ 1.085). O dono precisa liberar esse valor para fevereiro; o padrão de qualidade de R$ 1.000 do plano de 09/11 é respeitado.
+- **Dia de semana:** o valor do mercado coincide com o piso atual; não precisa liberar nada.
+- **Carnaval a R$ 1.000 na vitrine:** quase não muda a chance (68% contra 67%) e reduz a margem. Pode começar em R$ 1.000 e deixar a escada subir.

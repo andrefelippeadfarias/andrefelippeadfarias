@@ -89,7 +89,7 @@ SOMENTE_CLI = ("dados.pasta", "telegram.id_dono", "telegram.arquivo_token", "bac
 MAX_PENDENCIAS_HORA = 6          # pendências criadas por hora (cada uma manda um código ao Telegram)
 INTERVALO_TESTE_ALERTA_S = 600   # testar_alerta vindo do painel: no máximo um a cada tanto
 PRAZO_CABECALHOS_S = 10          # tempo total para receber a linha do pedido e os cabeçalhos
-PRAZO_CORPO_S = 30               # tempo total para receber o corpo de um POST
+PRAZO_CORPO_S = 10               # tempo total para receber o corpo de um POST (os corpos são pequenos)
 
 # -- séries por minuto ---------------------------------------------------------------------
 SERIES = ("ssh_falhas", "ssh_entradas", "eventos", "eventos_graves", "acoes", "bloqueios", "web_erros",

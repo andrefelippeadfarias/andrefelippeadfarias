@@ -42,14 +42,14 @@ O Guardião é um programa de segurança que roda como root. Um painel web malfe
 
 | Pasta ou arquivo | Dono e modo | Quem grava | Quem lê |
 |---|---|---|---|
-| `/run/guardiao-painel/` | `root:guardiao-painel` 0750 | `tmpfiles.d` | os dois |
+| `/run/guardiao-painel/` | `root:guardiao-painel` 0750 | a montagem própria | os dois |
 | `…/saida/` e `…/saida/respostas/` | `root:guardiao-painel` 0750, arquivos 0640 | vigia | painel |
 | `…/pedidos/` | `guardiao-painel:guardiao-painel` 0700 | painel | vigia (root) |
 | `/var/lib/guardiao-painel/senha.json` | `root:guardiao-painel` 0640 | `guardiao painel-senha` | painel |
 
-`/run` é memória (tmpfs): publicar o instantâneo a cada 10 segundos não gasta o disco.
+`/run` é memória (tmpfs): publicar o instantâneo a cada 10 segundos não gasta o disco. A pasta de troca é uma **montagem própria** de 24 MB (`run-guardiao\x2dpainel.mount`: tmpfs com `size=24m,nr_inodes=4096,nosuid,nodev,noexec`), para uma conta do painel invadida não conseguir encher o `/run` do sistema inteiro. O serviço `guardiao-painel-pastas.service` cria as quatro pastas logo depois da montagem, e os dois serviços só sobem depois dele.
 
-**O vigia nunca cria pasta nenhuma aqui.** As quatro pastas nascem pelo `tmpfiles.d` (e pelo instalador). Na partida e a cada ciclo o vigia confere, com `lstat`, que a raiz, `saida/` e `saida/respostas/` são pastas de verdade (não links), do root, com o grupo da conta do painel e sem escrita para o grupo e para os outros; e que `pedidos/` é pasta de verdade cujo dono é a conta do painel. O número da conta vem de `pwd.getpwnam(painel.conta)`, nunca do dono da pasta. Se algo não confere, ele não publica, não lê a fila e diz o motivo em `guardiao status` e `guardiao diagnostico` (linha `Painel: …`). Falha ao publicar nunca derruba o ciclo.
+**O vigia nunca cria pasta nenhuma aqui.** As quatro pastas nascem pelo `guardiao-painel-pastas.service`. Na partida e a cada ciclo o vigia confere, com `lstat`, que a raiz, `saida/` e `saida/respostas/` são pastas de verdade (não links), do root, com o grupo da conta do painel e sem escrita para o grupo e para os outros; e que `pedidos/` é pasta de verdade cujo dono é a conta do painel. O número da conta vem de `pwd.getpwnam(painel.conta)`, nunca do dono da pasta. Se algo não confere, ele não publica, não lê a fila e diz o motivo em `guardiao status` e `guardiao diagnostico` (linha `Painel: …`). Falha ao publicar nunca derruba o ciclo.
 
 Arquivos gravados pelo vigia em `saida/`: arquivo temporário na mesma pasta, `fchmod` 0640, `fchown` para o grupo da pasta, `os.replace`. Tudo por descritor da pasta (`dir_fd`).
 
@@ -218,7 +218,7 @@ Todas respondem JSON, com `Cache-Control: no-store`. `GET` exige sessão. `POST`
 - No máximo 20 pedidos por segundo por sessão (429).
 - Erros nunca mostram traceback nem caminho. O registro do servidor traz só método, rota e código.
 
-Unidade `guardiao-painel.service`: `User=guardiao-painel`, sem capacidades (`CapabilityBoundingSet=` vazio), `NoNewPrivileges`, `ProtectSystem=strict`, `ProtectHome`, `PrivateTmp`, `PrivateDevices`, `ReadWritePaths=/run/guardiao-painel/pedidos`, `RestrictAddressFamilies=AF_INET AF_UNIX`, `IPAddressDeny=any`, `IPAddressAllow=localhost`, `SystemCallFilter=@system-service`, `MemoryMax=150M`, `CPUQuota=20%`, `TasksMax=64`, `After=guardiao.service systemd-tmpfiles-setup.service`. **Sem** `ProcSubset=pid`, **sem** `ProtectProc=invisible` e **sem** `PrivateNetwork`: os sinais vitais precisam de `/proc/stat`, `/proc/meminfo`, `/proc/net/dev` e companhia.
+Unidade `guardiao-painel.service`: `User=guardiao-painel`, sem capacidades (`CapabilityBoundingSet=` vazio), `NoNewPrivileges`, `ProtectSystem=strict`, `ProtectHome`, `PrivateTmp`, `PrivateDevices`, `ReadWritePaths=/run/guardiao-painel/pedidos`, `RestrictAddressFamilies=AF_INET AF_UNIX`, `IPAddressDeny=any`, `IPAddressAllow=localhost`, `SystemCallFilter=@system-service`, `MemoryMax=150M`, `CPUQuota=20%`, `TasksMax=64`, `Requires=guardiao-painel-pastas.service`, `After=guardiao-painel-pastas.service guardiao.service`. **Sem** `ProcSubset=pid`, **sem** `ProtectProc=invisible` e **sem** `PrivateNetwork`: os sinais vitais precisam de `/proc/stat`, `/proc/meminfo`, `/proc/net/dev` e companhia.
 
 ## 7. A conversa
 
@@ -273,7 +273,7 @@ Todo pedido com confirmação mostra, na hora, o aviso: "Pedido guardado. Para a
 
 ## 9. Instalação e acesso
 
-- O instalador pergunta "Instalar o painel no navegador?". Se sim: cria a conta `guardiao-painel` (sem login, sem home), a regra de `tmpfiles.d` para `/run/guardiao-painel`, a pasta `/var/lib/guardiao-painel`, a unidade `guardiao-painel.service`, acrescenta `/run/guardiao-painel` ao `ReadWritePaths` do vigia e liga `painel.ligado`.
+- O instalador pergunta "Instalar o painel no navegador?". Se sim: cria a conta `guardiao-painel` (sem login, sem home), a montagem `/run/guardiao-painel` e o serviço que cria as pastas dela, a pasta `/var/lib/guardiao-painel`, a unidade `guardiao-painel.service`, acrescenta `/run/guardiao-painel` ao `ReadWritePaths` do vigia (e a ordem de partida, por um drop-in) e liga `painel.ligado`.
 - O dono define a senha: `sudo guardiao painel-senha`.
 - **Acesso por túnel SSH, sem abrir porta nenhuma** (recomendado). O instalador oferece, em pergunta à parte e com "não" de fábrica, criar uma conta só para o túnel (`painel-tunel`): sem senha, sem terminal, com chave própria, e com uma regra do SSH que só deixa essa conta encaminhar para `127.0.0.1:8787` (arquivo `/etc/ssh/sshd_config.d/60-guardiao-painel.conf` com `Match User painel-tunel`, conferido com `sshd -t` antes de recarregar). Quem roubar essa chave chega só à tela de senha do painel. O guia `docs/painel-acesso.md` traz o passo a passo para Windows: copiar a chave, o arquivo `abrir-painel.bat` (faz o túnel e abre `http://localhost:8787`), deixar a janela aberta, e o que fazer se a porta 8787 do computador estiver ocupada.
 - Quem preferir endereço próprio com HTTPS usa o proxy que já tem; o guia traz o trecho de nginx e o aviso de pôr `painel.https` e `painel.nomes`.

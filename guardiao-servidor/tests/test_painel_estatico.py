@@ -6,7 +6,10 @@ vindo de dado, nada embutido no index.html, nada buscado fora, e os módulos lig
 
 from __future__ import annotations
 
+import json
 import re
+import shutil
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -134,6 +137,78 @@ class TestPainelEstatico(unittest.TestCase):
                     self.assertRegex(linha, r"localStorage\.(?:get|set)Item\(CHAVE_TEMA[,)]", f"{_rel(arq)}: {linha.strip()}")
             if "localStorage" in texto:
                 self.assertIn("const CHAVE_TEMA = 'guardiao-tema';", texto)
+
+
+    # -- consertos da versão 1.1 (verificadores) -------------------------------------------------
+
+    def test_9_css_quebra_texto_de_fora(self):
+        """W-04: texto sem espaço vindo do servidor quebra linha em vez de esticar a página."""
+        css = (PASTA / "painel.css").read_text(encoding="utf-8")
+        bloco = re.search(r"\n([^{}]*\.item-tempo[^{}]*)\{([^}]*)\}", css.split("W-04", 1)[-1])
+        self.assertIsNotNone(bloco, "falta o bloco W-04 no CSS")
+        seletores, corpo = bloco.group(1), bloco.group(2)
+        for classe in (".pendencia-texto", ".item-tempo", ".pastilha", ".verificacao", ".aviso-texto", ".msg",
+                       ".caixa-invasor", ".mensagem"):
+            self.assertIn(classe, seletores)
+        for regra in ("overflow-wrap: anywhere", "word-break: break-word", "min-width: 0"):
+            self.assertIn(regra, corpo)
+
+    def test_10_conversa_confirma_comando_com_confirmacao(self):
+        texto = (PASTA / "js" / "conversa.js").read_text(encoding="utf-8")
+        self.assertIn("pedirComConfirmacao", texto)
+        self.assertRegex(texto, r"c\.confirmacao === true")
+        principal = (PASTA / "js" / "principal.js").read_text(encoding="utf-8")
+        self.assertRegex(principal, r"criarConversa\(document\.body, \{[^}]*\bconfirmar\b")
+
+    def test_11_versao_so_quando_houver(self):
+        for nome in ("casca.js", "entrada.js", "telas/sistema.js"):
+            linhas = (PASTA / "js" / nome).read_text(encoding="utf-8").splitlines()
+            for n, linha in enumerate(linhas):
+                if "versão ${" in linha and "sessao.versao" in linha:
+                    trecho = (linhas[n - 1] if n else "") + linha
+                    self.assertRegex(trecho, r"sessao\.versao\s*\?", f"{nome}: {linha.strip()}")
+
+    def test_12_pendencia_mostra_duas_e_ver_tudo(self):
+        texto = (PASTA / "js" / "casca.js").read_text(encoding="utf-8")
+        self.assertIn("const MUDANCAS_VISIVEIS = 2;", texto)
+        self.assertIn("ver tudo (${mudancas.length})", texto)
+        self.assertNotIn(".slice(0, 6)", texto)
+        config = (PASTA / "js" / "telas" / "config.js").read_text(encoding="utf-8")
+        self.assertIn("O Guardião mandou no Telegram a lista do que muda. Confira item por item antes de '\n"
+                      "  + 'responder com o código.'", config)
+
+    def test_13_avisos_abaixo_da_barra_superior(self):
+        css = (PASTA / "painel.css").read_text(encoding="utf-8")
+        bloco = re.search(r"\n\.avisos \{([^}]*)\}", css).group(1)
+        self.assertIn("top: var(--avisos-topo", bloco)
+        self.assertIn("overflow-y: auto", bloco)
+        self.assertIn("--avisos-topo", (PASTA / "js" / "casca.js").read_text(encoding="utf-8"))
+
+
+@unittest.skipIf(shutil.which("node") is None, "sem node")
+class TestRotulosDosGraficos(unittest.TestCase):
+    """Rótulos de valor de duas séries não se sobrepõem (roda graficos.js no node)."""
+
+    REAL = True
+
+    def _espalhar(self, desejados, minimo, maximo):
+        url = (PASTA / "js" / "graficos.js").as_uri()
+        codigo = (f"import {{ espalharRotulos, DISTANCIA_ROTULOS }} from '{url}';"
+                  f"console.log(JSON.stringify([DISTANCIA_ROTULOS, espalharRotulos({json.dumps(desejados)}, "
+                  f"{minimo}, {maximo}, DISTANCIA_ROTULOS)]));")
+        saida = subprocess.run(["node", "--input-type=module", "-e", codigo], capture_output=True, text=True,
+                               timeout=30, check=True)
+        return json.loads(saida.stdout)
+
+    def test_distancia_minima_e_dentro_do_quadro(self):
+        for desejados in ([50, 50], [10, 10], [100, 99], [40, 45], [20, 80]):
+            distancia, ys = self._espalhar(desejados, 14, 100)
+            self.assertEqual(distancia, 14)
+            self.assertGreaterEqual(abs(ys[0] - ys[1]), 14, desejados)
+            for y in ys:
+                self.assertTrue(14 <= y <= 100, (desejados, ys))
+        _, ys = self._espalhar([20, 80], 14, 100)
+        self.assertEqual(ys, [20, 80])
 
 
 if __name__ == "__main__":

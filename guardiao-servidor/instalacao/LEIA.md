@@ -9,8 +9,8 @@ nunca são apagados nem trocados.
 
 | Arquivo | O que faz |
 |---|---|
-| `instalar.sh` | Instala tudo: confere o sistema, copia o programa para `/opt/guardiao`, cria as pastas, gera o config, instala os serviços, ajusta o Ollama (se você deixar), oferece o kit de ferramentas, carrega as regras do auditd, oferece o painel no navegador e a conta de túnel (as duas perguntas com "não" de fábrica), liga o guardião e mostra os próximos passos. Opções: `--sim`, `--kit`, `--sem-kit`, `--forcar`, `--ajuda`. |
-| `desinstalar.sh` | Tira o guardião: para os serviços, remove os bloqueios dele, os serviços, os ajustes do Ollama e do auditd, os serviços do painel e a regra do túnel no SSH, o atalho e o programa. Guarda o config e os dados, a não ser com `--apagar-dados` (pede que você digite APAGAR). |
+| `instalar.sh` | Instala tudo: confere o sistema, copia o programa para `/opt/guardiao`, cria as pastas, gera o config, instala os serviços, ajusta o Ollama (se você deixar), oferece o kit de ferramentas, carrega as regras do auditd, oferece o painel no navegador e a conta de túnel (o túnel só se o SSH lê `/etc/ssh/sshd_config.d/*.conf`; as duas perguntas com "não" de fábrica), liga o guardião e mostra os próximos passos. Opções: `--sim`, `--kit`, `--sem-kit`, `--forcar`, `--ajuda`. |
+| `desinstalar.sh` | Tira o guardião: para os serviços, remove os bloqueios dele, os serviços, os ajustes do Ollama e do auditd, os serviços do painel e a regra do túnel no SSH (e volta `painel.ligado` para `false` no config), o atalho e o programa. Guarda o config e os dados, a não ser com `--apagar-dados` (pede que você digite APAGAR). |
 | `gerar_config.py` | Cria `/etc/guardiao/config.json` olhando o servidor: portas do SSH, seu IP, sites WordPress, pastas de upload, logs, Ollama, certificados e ferramentas instaladas. Nunca sobrescreve um config que já existe. |
 | `guardiao.service` | O serviço principal (vigia o tempo todo). Reinicia sozinho se cair. Roda endurecido: só escreve em `/var/lib/guardiao`, `/etc/guardiao` e nas pastas de upload. |
 | `guardiao-falha.service` | Se o serviço principal cair de vez, manda um aviso para você pelo Telegram. |
@@ -20,7 +20,7 @@ nunca são apagados nem trocados.
 | `guardiao-painel.service` | O painel no navegador (opcional). Roda com a conta `guardiao-painel`, sem poderes, só em `127.0.0.1`. Só grava na fila de pedidos. |
 | `guardiao-painel-pastas.service` | Cria as pastas da troca entre o guardião e o painel (`saida`, `saida/respostas`, `pedidos`) logo depois da montagem. |
 | `run-guardiao-painel.mount.modelo` | Modelo da montagem de `/run/guardiao-painel`: memória com teto de 24 MB. O instalador troca `@GID@` pelo número do grupo e grava como `run-guardiao\x2dpainel.mount`. |
-| `guardiao-painel-vigia.conf` | Ajuste do serviço principal para o painel (vai para `guardiao.service.d/painel.conf`): sobe depois das pastas e pode gravar em `/run/guardiao-painel`. |
+| `guardiao-painel-vigia.conf` | Ajuste do serviço principal para o painel (vai para `guardiao.service.d/painel.conf`): sobe depois das pastas e pode gravar em `/run/guardiao-painel`. O `-` em `ReadWritePaths=-/run/guardiao-painel` faz o guardião subir mesmo se a pasta do painel falhar. |
 | `abrir-painel.bat` | Para o seu computador Windows: abre o túnel SSH e o painel no navegador. Troque o IP dentro dele. Guia: `docs/painel-acesso.md`. |
 | `guardiao.rules` | Regras do auditd: iscas, arquivos sensíveis e programas rodados pelas contas do site. O instalador preenche as iscas e as contas a partir do config. |
 

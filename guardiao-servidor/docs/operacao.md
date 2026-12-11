@@ -367,6 +367,9 @@ Só chegam se o painel está instalado (`docs/painel-acesso.md`).
 | "Pedido do painel aplicado: ..." | O pedido foi confirmado e aplicado. | Confira no painel ou com `sudo guardiao status`. |
 | "Pedido do painel não aplicado: ..." ou "Pedido do painel cancelado" | O pedido foi cancelado, venceu ou não passou na conferência. Nada mudou. | Leia o motivo na mensagem. Se quiser, peça de novo pelo painel. |
 | "Código errado. ..." | O código enviado não confere. Três erros cancelam o pedido. | Copie o código exatamente da mensagem de confirmação. |
+| "O painel pediu confirmações demais nesta hora" | Passou de 6 pedidos de confirmação na mesma hora. Os seguintes são recusados até a hora virar. | Se não foi você, alguém está usando o painel: troque a senha já com `sudo guardiao painel-senha` (todas as sessões caem). |
+
+Como ler a mensagem de confirmação: ela mostra cada item que entra e cada item que sai das listas, um por linha (nunca "12 itens"), e o tamanho de cada rede (por exemplo, "/8: 16 milhões de endereços"). Se aparecer uma rede grande que você não pediu, não confirme. Limites do painel: no máximo 6 pedidos de confirmação por hora e um alerta de teste a cada 10 minutos. O número do dono no Telegram (`telegram.id_dono`) e os ajustes do Ollama (`ollama.url`, `ollama.uid`, `ollama.uids_extras`) só mudam pela linha de comando, editando o config; o painel não mexe neles.
 
 Sem Telegram, confirme pelo terminal do servidor: `sudo guardiao painel-confirmar` (ou `sudo guardiao painel-confirmar --cancelar`).
 

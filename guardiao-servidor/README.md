@@ -142,6 +142,7 @@ O painel é opcional (versão 1.1). É uma tela no navegador que mostra, ao vivo
 - **Como ligar:** rode o instalador e responda `s` em "Instalar o painel no navegador?". Depois defina a senha com `sudo guardiao painel-senha`.
 - **Como abrir:** o painel só escuta dentro do servidor. Você entra por um túnel SSH (no Windows, com o arquivo `instalacao/abrir-painel.bat`) ou por um endereço próprio com HTTPS.
 - **A regra da confirmação:** tudo o que afrouxa a proteção (mudar configuração, aprovar a linha de base, parar, mudar o modo, soltar, isolar, desbloquear, desfazer) só vale depois de você responder `/confirmar CÓDIGO` no Telegram, ou rodar `sudo guardiao painel-confirmar` no servidor. Quem roubar a senha do painel não desliga o guardião.
+- **Limites:** no máximo 6 pedidos de confirmação por hora e um alerta de teste a cada 10 minutos. O número do dono no Telegram e os ajustes do Ollama só mudam pela linha de comando.
 
 Passo a passo, riscos e o que o painel não faz: `docs/painel-acesso.md`.
 

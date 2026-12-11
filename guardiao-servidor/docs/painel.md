@@ -330,6 +330,7 @@ Toda resposta é um objeto JSON. Erro: o código HTTP e `{"erro": "codigo", "men
 | 413 | `grande_demais` | corpo acima de 300 KiB |
 | 421 | `host` | cabeçalho `Host` fora da lista |
 | 423 | `entrada_travada` | tentativa antes da hora; traz `espere_s` |
+| 408 | `devagar` | o pedido passou do prazo total (cabeçalhos ou corpo chegando devagar demais) |
 | 429 | `devagar` | pedidos demais |
 | 431 | `cabecalho_grande` | cabeçalhos acima de 16 KiB |
 | 503 | `sem_instantaneo` | o vigia ainda não publicou nada |
@@ -341,7 +342,7 @@ Toda resposta é um objeto JSON. Erro: o código HTTP e `{"erro": "codigo", "men
 ```json
 {"autenticado": true, "csrf": "…64 hex…", "versao": "1.1.0", "demonstracao": false, "senha_definida": true, "sessao_s": 1740}
 ```
-Sem sessão: `autenticado` falso, `csrf` nulo e `sessao_s` zero.
+Sem sessão: `autenticado` falso, `csrf` nulo, `versao` nula (a versão só aparece para quem entrou) e `sessao_s` zero.
 
 `POST /api/entrar` `{"senha": "…"}` → `{"autenticado": true, "csrf": "…"}` e o cookie. `POST /api/sair` → `{"autenticado": false}`. `POST /api/presente` → `{"sessao_s": 1800}`.
 

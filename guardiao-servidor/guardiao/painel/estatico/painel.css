@@ -290,6 +290,16 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .pendencia-texto { flex: 1 1 260px; min-width: 0; }
 .pendencia-texto strong { color: var(--aviso-texto); }
 .pendencia-texto ul { margin: 4px 0 0; padding-left: 18px; font-size: var(--t13); }
+.pendencia-texto ul.pendencia-tudo {
+  max-height: 40vh;
+  overflow-y: auto;
+  padding: 6px 8px 6px 26px;
+  border: 1px solid var(--linha);
+  border-radius: 6px;
+  background: var(--quadro);
+}
+.pendencia-mudancas li, .pendencia-tudo li { font-family: var(--mono); }
+.pendencia-ver { margin-top: 4px; }
 .pendencia-prazo { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--aviso-texto); font-weight: 700; }
 
 .faixa {
@@ -532,7 +542,10 @@ dl { margin: 0; }
 /* ---- notificações e diálogo ------------------------------------------------------------ */
 .avisos {
   position: fixed;
-  top: 12px;
+  /* abaixo da barra superior: nunca por cima do Sair nem do Soltar tudo */
+  top: var(--avisos-topo, 76px);
+  max-height: calc(100vh - var(--avisos-topo, 76px) - 12px);
+  overflow-y: auto;
   right: 12px;
   z-index: 60;
   display: flex;
@@ -1051,7 +1064,7 @@ summary:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; b
     border-radius: 0;
     border: 0;
   }
-  .avisos { top: auto; bottom: 146px; }
+  .avisos { top: auto; bottom: 146px; max-height: calc(100vh - 146px - var(--avisos-topo, 76px)); }
   .conteudo { padding-bottom: 150px; }
 }
 
@@ -1078,3 +1091,20 @@ summary:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; b
     scroll-behavior: auto !important;
   }
 }
+
+/* -- texto de fora sem espaço (W-04): quebra em qualquer ponto, nunca estica a página ----------------
+   Tudo o que recebe texto vindo do servidor quebra linha; os itens flex e grid que o contêm podem encolher. */
+.principal, .conteudo, .topo, .topo-linha, .pendencia, .pendencia-texto, .pendencia-texto li,
+.item-tempo, .item-evento, .item-vigor, .item-corpo, .item-titulo, .item-detalhe,
+.pastilha, .selo, .verificacao, .verificacao *, .cartao, .cartao *, .par, .par dt, .par dd,
+.aviso, .aviso-titulo, .aviso-texto, .mensagem, .msg, .msg *, .acao-proposta, .faixa, .faixa span,
+.caixa-invasor, .de-fora, .resumo-linha, .detalhe-secao, .dialogo-corpo, .dialogo-corpo p, code.comando {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.conteudo { max-width: 100%; }
+.conteudo > *, .grade > *, .cartao-corpo > * { min-width: 0; max-width: 100%; }
+.tabela td, .tabela th { overflow-wrap: anywhere; }
+.tabela-caixa, .tabela-rolagem { max-width: 100%; }
+.topo-acoes { flex: none; }

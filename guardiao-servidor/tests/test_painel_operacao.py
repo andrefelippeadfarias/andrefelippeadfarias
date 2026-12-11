@@ -123,7 +123,7 @@ class TestMontagemPastasDropin(unittest.TestCase):
     def test_dropin_do_vigia(self):
         presentes = linhas("guardiao-painel-vigia.conf")
         for l in ("[Unit]", "Wants=guardiao-painel-pastas.service", "After=guardiao-painel-pastas.service",
-                  "[Service]", "ReadWritePaths=/run/guardiao-painel"):
+                  "[Service]", "ReadWritePaths=-/run/guardiao-painel"):
             self.assertIn(l, presentes)
 
 
@@ -186,13 +186,35 @@ class TestInstalador(unittest.TestCase):
     def test_arquivo_do_sshd(self):
         regra = heredoc("instalar.sh", "SSHD")
         uteis = [l.strip() for l in regra.splitlines() if l.strip() and not l.strip().startswith("#")]
-        self.assertEqual(sum(1 for l in uteis if l.startswith("Match ")), 1)
         self.assertEqual(uteis[0], "Match User painel-tunel")
         for l in ("AllowTcpForwarding local", "PermitOpen 127.0.0.1:@PORTA@", "PermitTTY no", "X11Forwarding no",
                   "AllowAgentForwarding no", "ForceCommand /bin/false", "AuthenticationMethods publickey",
                   "PasswordAuthentication no"):
             self.assertIn(l, uteis)
         self.assertIn('TUNEL_SSHD="/etc/ssh/sshd_config.d/60-guardiao-painel.conf"', texto("instalar.sh"))
+        # O-07: fecha o bloco no fim
+        self.assertEqual(uteis[-1], "Match all")
+        self.assertEqual(sum(1 for l in uteis if l.startswith("Match User")), 1)
+        self.assertEqual(sum(1 for l in uteis if l.startswith("Match ")), 2)
+
+    def test_include_conferido_antes_de_tudo(self):
+        # O-06: sem Include da pasta sshd_config.d, pula o túnel antes de criar conta, chave ou arquivo.
+        corpo = funcao("instalar.sh", "criar_tunel_do_painel")
+        i = corpo.index("grep -Eiqs")
+        self.assertIn("/etc/ssh/sshd_config", corpo[i:corpo.index("\n", i)])
+        for depois in ("useradd", "ssh-keygen", '> "$TUNEL_SSHD"', "authorized_keys"):
+            self.assertLess(i, corpo.index(depois), depois)
+        bloco = corpo[i:corpo.index("useradd")]
+        self.assertIn("return 0", bloco)
+        self.assertEqual(corpo.count("grep -Eiqs"), 1)
+        padrao = re.search(r"local inclui='([^']+)'", corpo).group(1)
+        r = re.compile(padrao.replace("[[:space:]]", r"\s"), re.I)
+        for boa in ("Include /etc/ssh/sshd_config.d/*.conf", "  include   /etc/ssh/sshd_config.d/*.conf",
+                    "INCLUDE sshd_config.d/*.conf", "Include /etc/ssh/sshd_config.d/*"):
+            self.assertTrue(r.search(boa), boa)
+        for ruim in ("#Include /etc/ssh/sshd_config.d/*.conf", "Include /etc/ssh/outra/*.conf",
+                     "Include /etc/ssh/sshd_config.d/50-cloud.conf"):
+            self.assertFalse(r.search(ruim), ruim)
 
     def test_desinstalar(self):
         corpo = funcao("desinstalar.sh", "remover_painel")
@@ -210,6 +232,16 @@ class TestInstalador(unittest.TestCase):
             self.assertIn(coisa, dados)
             self.assertNotIn(coisa, fora)
         self.assertLess(dados.index('"APAGAR"'), dados.index("userdel"))
+
+    def test_desinstalar_desliga_o_painel_no_config(self):
+        # O-05
+        self.assertIn("desligar_painel_no_config", funcao("desinstalar.sh", "remover_painel"))
+        corpo = funcao("desinstalar.sh", "desligar_painel_no_config")
+        self.assertIn("then\n        aviso", corpo)
+        trecho = heredoc("desinstalar.sh", "DESLIGAR_PAINEL")
+        for parte in ('dados["painel"]["ligado"] = False', "modulo.validar(dados)", "0o600", "os.replace(",
+                      "os.path.isdir"):
+            self.assertIn(parte, trecho)
 
 
 class TestTrechosDoInstalador(unittest.TestCase):
@@ -254,6 +286,19 @@ class TestTrechosDoInstalador(unittest.TestCase):
         self.assertIn("Nada foi gravado", r.stderr)
         self.assertEqual(self.config.read_text(encoding="utf-8"), bruto)
 
+    def test_desinstalar_desliga_e_grava_0600(self):
+        base = {"ssh": {"portas": [22]}, "painel": {"ligado": True, "porta": 8787}}
+        self.config.write_text(json.dumps(base), encoding="utf-8")
+        r = subprocess.run([sys.executable, "-E", "-s", "-B", "-", str(self.config), str(self.pasta / "nao-existe")],
+                           input=heredoc("desinstalar.sh", "DESLIGAR_PAINEL"), capture_output=True, text=True,
+                           timeout=60, check=False, env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        dados = json.loads(self.config.read_text(encoding="utf-8"))
+        self.assertIs(dados["painel"]["ligado"], False)
+        self.assertEqual(dados["painel"]["porta"], 8787)
+        self.assertEqual(dados["ssh"], {"portas": [22]})
+        self.assertEqual(stat.S_IMODE(self.config.stat().st_mode), 0o600)
+
     def test_porta(self):
         self.config.write_text(json.dumps({"painel": {"porta": 9000}}), encoding="utf-8")
         self.assertEqual(self.rodar("PORTA").stdout, "9000")
@@ -289,6 +334,16 @@ class TestAbrirPainelBat(unittest.TestCase):
         self.assertIn("Deixe esta janela aberta enquanto usa o painel. Para sair, feche a janela.", t)
         self.assertIn("pause", t)
 
+    def test_permissao_da_chave_e_f5(self):
+        # O-03 e O-04
+        t = self.bruto.decode("ascii")
+        self.assertIn("UNPROTECTED PRIVATE KEY FILE", t)
+        self.assertIn("bad permissions", t)
+        icacls = 'icacls "%%USERPROFILE%%\\.ssh\\guardiao-painel-chave" /inheritance:r /grant:r "%%USERNAME%%":R'
+        self.assertIn(icacls, t)
+        self.assertIn("F5", t)
+        self.assertIn("digite yes", t)
+
 
 class TestGuia(unittest.TestCase):
     def test_guia_de_acesso(self):
@@ -298,6 +353,36 @@ class TestGuia(unittest.TestCase):
                        "proxy_pass http://127.0.0.1:8787", "proxy_set_header Host", '"nomes"', '"https": true', "abrir-painel.bat",
                        "O que o painel NÃO faz", "8790"):
             self.assertIn(trecho, t)
+
+    def test_guia_novas_regras(self):
+        t = (PROJETO / "docs" / "painel-acesso.md").read_text(encoding="utf-8")
+        for trecho in ("sudo cat /root/guardiao-painel-chave", "-----BEGIN", "-----END", "Todos os arquivos",
+                       "C:\\Users\\SEU_USUARIO\\.ssh\\", "linha em branco", "sudo shred -u /root/guardiao-painel-chave",
+                       "só abre a tela de senha do painel e nada mais", "UNPROTECTED PRIVATE KEY FILE",
+                       "bad permissions",
+                       'icacls "%USERPROFILE%\\.ssh\\guardiao-painel-chave" /inheritance:r /grant:r "%USERNAME%":R',
+                       "F5", "digite `yes`", "cada item que entra e cada item que sai", "16 milhões de endereços",
+                       "6 pedidos de confirmação por hora", "um alerta de teste a cada 10 minutos",
+                       "telegram.id_dono", "ollama.url", "ollama.uid", "ollama.uids_extras",
+                       "O painel pediu confirmações demais nesta hora"):
+            self.assertIn(trecho, t)
+        self.assertNotIn("sudo rm /root/guardiao-painel-chave", t)
+        self.assertEqual(contrato.MAX_PENDENCIAS_HORA, 6)
+        self.assertEqual(contrato.INTERVALO_TESTE_ALERTA_S, 600)
+        for chave in ("telegram.id_dono", "ollama.url", "ollama.uid", "ollama.uids_extras"):
+            self.assertIn(chave, contrato.SOMENTE_CLI)
+
+    def test_operacao_e_ameacas(self):
+        op = (PROJETO / "docs" / "operacao.md").read_text(encoding="utf-8")
+        for trecho in ("cada item que entra e cada item que sai", "tamanho de cada rede",
+                       "6 pedidos de confirmação por hora", "um alerta de teste a cada 10 minutos",
+                       "telegram.id_dono", "ollama.uids_extras", "O painel pediu confirmações demais nesta hora",
+                       "sudo guardiao painel-senha"):
+            self.assertIn(trecho, op)
+        am = (PROJETO / "docs" / "ameacas.md").read_text(encoding="utf-8")
+        for risco in ("Confirmação enganosa por lista resumida", "Troca do destino dos códigos", "Chuva de mensagens",
+                      "Senhas em paralelo", "Conexões lentas que seguram as vagas"):
+            self.assertTrue(any(l.startswith(f"| {risco}") for l in am.splitlines()), risco)
 
     def test_readme_e_leia(self):
         readme = (PROJETO / "README.md").read_text(encoding="utf-8")

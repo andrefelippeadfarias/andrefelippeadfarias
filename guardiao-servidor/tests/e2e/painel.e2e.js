@@ -69,6 +69,66 @@ async function entrar(page) {
   await page.waitForSelector('.item-tempo', { timeout: 15000 });
 }
 
+// -- texto de invasor sem espaço: nada pode esticar a página para o lado (W-04) ------------------
+const LONGO = 'W'.repeat(200);
+
+/** Troca, no JSON de /api/instantaneo, vários textos vindos de fora por 200 letras "W" sem espaço. */
+function esticar(d) {
+  for (const ev of (d.eventos || []).slice(0, 4)) {
+    ev.titulo = LONGO;
+    if (ev.entidade && typeof ev.entidade === 'object') {
+      for (const k of Object.keys(ev.entidade)) if (k !== 'tipo') ev.entidade[k] = LONGO;
+    }
+  }
+  for (const a of (d.acoes || []).slice(0, 4)) a.motivo = LONGO;
+  const fatos = d.fatos || {};
+  for (const item of ((fatos.processo && fatos.processo.itens) || []).slice(0, 6)) {
+    item.dados.comm = LONGO;
+    item.dados.cmdline = LONGO;
+  }
+  for (const item of ((fatos.agendamento && fatos.agendamento.itens) || []).slice(0, 4)) item.dados.comando = LONGO;
+  for (const r of ((d.checklist && d.checklist.resultados) || [])) r.encontrado = LONGO;
+  const mudancas = [LONGO];
+  for (let i = 1; i < 30; i += 1) mudancas.push(`firewall.portas_permitidas: entra ${8000 + i}`);
+  d.pendencias = [{ id_pedido: 'pd-e2e-largura', tipo: 'config_aplicar', mudancas,
+    expira_em: new Date(Date.now() + 10 * 60000).toISOString().replace(/\.\d+Z$/, 'Z'), criado_em: d.gerado_em }];
+  return d;
+}
+
+async function instalarTextoLongo(page) {
+  await page.route('**/api/instantaneo', async (rota) => {
+    const resposta = await rota.fetch();
+    let corpo = await resposta.text();
+    try {
+      corpo = JSON.stringify(esticar(JSON.parse(corpo)));
+    } catch (e) { /* sem instantâneo: passa como veio */ }
+    await rota.fulfill({ response: resposta, body: corpo });
+  });
+}
+
+/** Largura do documento contra a janela; com sobra, diz quais elementos passam da borda. */
+async function sobraLateral(page) {
+  return page.evaluate(() => {
+    const janela = window.innerWidth;
+    const largura = document.documentElement.scrollWidth;
+    if (largura <= janela + 1) return null;
+    const rola = (no) => {
+      for (let a = no.parentElement; a && a !== document.body; a = a.parentElement) {
+        if (/auto|scroll|hidden|clip/.test(getComputedStyle(a).overflowX)) return true;
+      }
+      return false;
+    };
+    const culpados = [];
+    for (const no of document.querySelectorAll('body *')) {
+      const r = no.getBoundingClientRect();
+      if (r.right > janela + 1 && r.width > 0 && !rola(no)) {
+        culpados.push(`${no.tagName.toLowerCase()}.${String(no.className).trim().replace(/\s+/g, '.')}`.slice(0, 50));
+      }
+    }
+    return `scrollWidth ${largura} > ${janela}: ${culpados.slice(0, 5).join(' | ')}`;
+  });
+}
+
 async function principal() {
   fs.mkdirSync(FOTOS, { recursive: true });
   const navegador = await chromium.launch();
@@ -212,6 +272,144 @@ async function principal() {
       await p.click('.lateral .menu-item:has-text("Mais")');
       await p.click('.menu-mais-painel .menu-item:has-text("Sistema")');
       await p.waitForSelector('.cabecalho-tela h1:text-is("Sistema")', { timeout: 5000 });
+      await c.close();
+    });
+
+    for (const [tam, viewport] of [['computador', { width: 1440, height: 900 }], ['celular', { width: 390, height: 844 }]]) {
+      await passo(`texto longo de fora não estica a página (${tam})`, async () => {
+        const c = await navegador.newContext({ viewport, colorScheme: 'dark' });
+        const p = await c.newPage();
+        vigiar(p, `texto longo ${tam}`);
+        await instalarTextoLongo(p);
+        await entrar(p);
+        await p.waitForSelector('.pendencia:not([hidden])', { timeout: 10000 });
+        const erros = [];
+        for (const t of TELAS) {
+          await ir(p, t.id);
+          await p.waitForSelector(t.dado, { timeout: 8000 });
+          await p.waitForTimeout(300);
+          const sobra = await sobraLateral(p);
+          if (sobra) erros.push(`${t.id}: ${sobra}`);
+        }
+        await p.click('.pendencia-ver');
+        const nLinhas = await p.locator('.pendencia-tudo li:visible').count();
+        if (nLinhas !== 30) erros.push(`ver tudo mostrou ${nLinhas} linhas`);
+        const sobra = await sobraLateral(p);
+        if (sobra) erros.push(`ver tudo: ${sobra}`);
+        for (const alvo of ['.pendencia-prazo', '.pendencia button:has-text("Cancelar pedido")',
+          '.topo-acoes button:has-text("Sair")', '.topo-acoes button:has-text("Soltar tudo")']) {
+          if (!(await p.locator(alvo).isVisible())) erros.push(`${alvo} sumiu com o painel aberto`);
+        }
+        await foto(p, `texto-longo-${tam}`);
+        await c.close();
+        if (erros.length) throw new Error(erros.join(' ; '));
+      });
+    }
+
+    const RECUSAS = [
+      'pedidos demais nesta hora; tente mais tarde',
+      'o alerta de teste já foi mandado há pouco; espere alguns minutos',
+      'mudança grande demais para confirmar pelo painel: mude em partes ou pela linha de comando',
+    ];
+    for (const [tam, viewport] of [['computador', { width: 1440, height: 900 }], ['celular', { width: 390, height: 844 }]]) {
+      await passo(`recusas longas não cobrem Sair nem Soltar tudo (${tam})`, async () => {
+        const c = await navegador.newContext({ viewport, colorScheme: 'dark' });
+        const p = await c.newPage();
+        vigiar(p, `recusas ${tam}`);
+        let mandou = false;
+        await p.route('**/api/pulso*', async (rota) => {
+          const resposta = await rota.fetch();
+          let corpo = await resposta.text();
+          if (!mandou) {
+            try {
+              const d = JSON.parse(corpo);
+              d.respostas = RECUSAS.map((texto, i) => ({ id: `pd-e2e-recusa-${i}`, comando: 'testar_alerta',
+                estado: 'recusado', texto: `${texto} ${'W'.repeat(120)}` }));
+              corpo = JSON.stringify(d);
+              mandou = true;
+            } catch (e) { /* passa como veio */ }
+          }
+          await rota.fulfill({ response: resposta, body: corpo });
+        });
+        await entrar(p);
+        await p.waitForSelector('.aviso-texto', { timeout: 10000 });
+        await p.waitForTimeout(400);
+        const problema = await p.evaluate((frases) => {
+          const caixas = [...document.querySelectorAll('.aviso')].map((a) => a.getBoundingClientRect());
+          const textos = [...document.querySelectorAll('.aviso-texto')].map((a) => a.textContent);
+          for (const f of frases) if (!textos.some((t) => t.startsWith(f))) return `faltou o aviso "${f}"`;
+          const botoes = [...document.querySelectorAll('.topo-acoes button')]
+            .filter((b) => /Sair|Soltar tudo/.test(b.textContent)).map((b) => b.getBoundingClientRect());
+          if (botoes.length !== 2) return `${botoes.length} botões Sair/Soltar`;
+          for (const a of caixas) {
+            if (a.right > window.innerWidth + 1 || a.left < -1) return 'aviso passa da janela';
+            for (const b of botoes) {
+              if (a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom) return 'aviso cobre um botão';
+            }
+          }
+          return document.documentElement.scrollWidth > window.innerWidth + 1 ? 'a página rola de lado' : null;
+        }, RECUSAS);
+        await foto(p, `recusas-${tam}`);
+        await c.close();
+        if (problema) throw new Error(problema);
+      });
+    }
+
+    await passo('conversa: ação com confirmação abre o diálogo; sem confirmação vai direto', async () => {
+      const c = await navegador.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: 'dark' });
+      const p = await c.newPage();
+      vigiar(p, 'conversa ação');
+      let proposta = null;
+      await p.route('**/api/conversa', async (rota) => {
+        if (rota.request().method() !== 'POST') return rota.continue();
+        await rota.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({
+          id: 'cv-e2e', resposta: { titulo: 'Posso pedir isso.', linhas: [], acao_proposta: proposta }, explicacao: null }) });
+      });
+      let comandos = [];
+      await p.route('**/api/comando', async (rota) => {
+        try { comandos.push(JSON.parse(rota.request().postData() || '{}').comando); } catch (e) { comandos.push('?'); }
+        await rota.continue();
+      });
+      await entrar(p);
+      await p.click('.conversa-botao');
+      proposta = { comando: 'desbloquear', argumentos: { ip: '203.0.113.9' }, texto: 'Desbloquear o IP 203.0.113.9' };
+      await p.fill('.conversa textarea', 'desbloqueie 203.0.113.9');
+      await p.keyboard.press('Enter');
+      await p.locator('.acao-proposta button:has-text("Pedir")').last().click();
+      await p.waitForSelector('dialog.dialogo[open]:has-text("Desbloquear o IP 203.0.113.9")', { timeout: 3000 });
+      await p.click('dialog.dialogo button:has-text("Cancelar")');
+      await p.waitForSelector('dialog.dialogo', { state: 'detached', timeout: 3000 });
+      if (comandos.length) throw new Error(`cancelado, mas pediu ${comandos.join(',')}`);
+      proposta = { comando: 'testar_alerta', argumentos: {}, texto: 'Mandar um alerta de teste' };
+      await p.fill('.conversa textarea', 'teste o alerta');
+      await p.keyboard.press('Enter');
+      await p.waitForFunction(() => document.querySelectorAll('.acao-proposta').length === 2, null, { timeout: 5000 });
+      await p.locator('.acao-proposta button:has-text("Pedir")').last().click();
+      await p.waitForFunction(() => document.querySelectorAll('.acao-proposta button').length === 1, null, { timeout: 5000 });
+      if (await p.locator('dialog.dialogo[open]').count()) throw new Error('abriu diálogo para comando sem confirmação');
+      if (comandos.join(',') !== 'testar_alerta') throw new Error(`pedidos: ${comandos.join(',')}`);
+      await c.close();
+    });
+
+    await passo('entrada sem versão não mostra "null"', async () => {
+      const c = await navegador.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: 'dark' });
+      const p = await c.newPage();
+      vigiar(p, 'versão nula');
+      await p.route('**/api/sessao', async (rota) => {
+        const resposta = await rota.fetch();
+        const d = await resposta.json();
+        d.versao = null;
+        await rota.fulfill({ response: resposta, body: JSON.stringify(d) });
+      });
+      await p.goto(`${BASE}/`);
+      await p.waitForSelector('#senha');
+      if (/null|undefined/.test(await p.evaluate(() => document.body.innerText))) throw new Error('entrada mostra null');
+      await p.fill('#senha', SENHA);
+      await p.click('button[type=submit]');
+      await p.waitForSelector('.item-tempo', { timeout: 15000 });
+      if (/versão null|versão undefined/.test(await p.evaluate(() => document.body.innerText))) {
+        throw new Error('barra lateral mostra versão null');
+      }
       await c.close();
     });
 

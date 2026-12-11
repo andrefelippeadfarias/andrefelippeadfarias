@@ -169,7 +169,16 @@ export function criarCasca(raiz, opcoes) {
   raiz.append(el('div', { classe: 'casca' }, [lateral, principal, avisos]));
 
   // -- avisos no canto ------------------------------------------------------------------
+  /** Os avisos começam logo abaixo da barra superior (e da pendência), nunca por cima dos botões dela. */
+  function posicionarAvisos() {
+    const fim = Math.max(12, Math.round(topo.getBoundingClientRect().bottom) + 8);
+    avisos.style.setProperty('--avisos-topo', `${fim}px`);
+  }
+  window.addEventListener('resize', posicionarAvisos);
+  window.addEventListener('scroll', posicionarAvisos, { passive: true });
+
   function avisar(tipo, titulo, corpo, ms = 8000) {
+    posicionarAvisos();
     const fechar = botao({ texto: 'Fechar aviso', tipo: 'fantasma', icone: 'fechar', soIcone: true });
     const caixa = el('div', { classe: `aviso aviso-${['ok', 'aviso', 'critico'].includes(tipo) ? tipo : 'acento'}` }, [
       el('div', { classe: 'aviso-corpo' }, [
@@ -187,6 +196,26 @@ export function criarCasca(raiz, opcoes) {
 
   // -- atualização ----------------------------------------------------------------------
   let modoAtual = null;
+  const MUDANCAS_VISIVEIS = 2;
+  /** As 2 primeiras linhas e, se houver mais, o botão "ver tudo (N)" que abre o painel com todas. */
+  function listaMudancas(mudancas) {
+    const curta = el('ul', { classe: 'pendencia-mudancas' },
+      mudancas.slice(0, MUDANCAS_VISIVEIS).map((m) => el('li', { classe: 'mono', texto: m })));
+    if (mudancas.length <= MUDANCAS_VISIVEIS) return curta;
+    const painel = el('ul', { classe: 'pendencia-tudo', atributos: { id: 'pendencia-tudo', hidden: true,
+      'aria-label': 'Tudo o que muda' } }, mudancas.map((m) => el('li', { classe: 'mono', texto: m })));
+    const ver = el('button', { classe: 'botao botao-fantasma botao-pequeno pendencia-ver', texto: `ver tudo (${mudancas.length})`,
+      atributos: { type: 'button', 'aria-expanded': 'false', 'aria-controls': 'pendencia-tudo' } });
+    ver.addEventListener('click', () => {
+      const abrir = painel.hidden;
+      painel.hidden = !abrir;
+      curta.hidden = abrir;
+      ver.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+      texto(ver, abrir ? 'ver menos' : `ver tudo (${mudancas.length})`);
+    });
+    return el('div', {}, [curta, painel, ver]);
+  }
+
   function desenharPendencia(d) {
     const p = d && Array.isArray(d.pendencias) && d.pendencias.length ? d.pendencias[0] : null;
     if (!p) {
@@ -203,7 +232,7 @@ export function criarCasca(raiz, opcoes) {
       icone('cadeado'),
       el('div', { classe: 'pendencia-texto' }, [
         el('strong', { texto: `Aguardando confirmação: ${titulo}` }),
-        el('ul', {}, (p.mudancas || []).slice(0, 6).map((m) => el('li', { texto: m }))),
+        listaMudancas(Array.isArray(p.mudancas) ? p.mudancas.map(String) : []),
         el('span', { classe: 'pequeno texto-2', texto: 'Confirme pelo Telegram ou rode no servidor: sudo guardiao painel-confirmar' }),
       ]),
       el('span', { classe: 'pequeno texto-2' }, ['vence ', pendenciaPrazo]),
@@ -244,6 +273,7 @@ export function criarCasca(raiz, opcoes) {
       }
     }
     if (!pendencia.hidden) texto(pendenciaPrazo, formato.regressiva(pendenciaExpira));
+    posicionarAvisos();
   }
 
   function marcar(id) {

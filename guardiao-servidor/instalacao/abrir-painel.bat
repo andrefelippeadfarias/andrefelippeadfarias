@@ -38,6 +38,8 @@ if not exist "%CHAVE%" (
 
 echo Abrindo o tunel para o painel em %SERVIDOR%...
 echo Deixe esta janela aberta enquanto usa o painel. Para sair, feche a janela.
+echo Se o navegador abrir com erro, volte a janela preta, digite yes se ela perguntar,
+echo e recarregue a pagina com F5.
 start "" /b cmd /c "timeout /t 3 /nobreak >nul & start "" http://localhost:%PORTA%/"
 ssh -N -L %PORTA%:127.0.0.1:%PORTA_SERVIDOR% -i "%CHAVE%" -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 painel-tunel@%SERVIDOR%
 if errorlevel 1 (
@@ -46,7 +48,10 @@ if errorlevel 1 (
     echo  - a porta %PORTA% deste computador pode estar ocupada: troque PORTA=8787 por PORTA=8790;
     echo  - a chave esta em %CHAVE% e e a mesma criada pelo instalador;
     echo  - o IP do servidor esta certo: %SERVIDOR%;
-    echo  - o servidor esta ligado e o SSH responde.
+    echo  - o servidor esta ligado e o SSH responde;
+    echo  - se aparecer UNPROTECTED PRIVATE KEY FILE ou bad permissions, a chave esta aberta demais.
+    echo    Rode no Prompt de Comando e tente de novo:
+    echo    icacls "%%USERPROFILE%%\.ssh\guardiao-painel-chave" /inheritance:r /grant:r "%%USERNAME%%":R
     pause
     exit /b 1
 )

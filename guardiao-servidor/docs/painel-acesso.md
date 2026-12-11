@@ -58,10 +58,31 @@ C:\Users\SEU_USUARIO\.ssh\guardiao-painel-chave
 
 O arquivo não tem extensão. Não abra nem edite.
 
-**2. Apague a chave do servidor.** Depois de conferir que o arquivo está no seu computador:
+Esses dois jeitos falham com frequência: muitos gerenciadores de arquivos não mostram a pasta `/root`, e muitos provedores não deixam entrar como root no WinSCP. **O caminho que sempre funciona** é copiar o texto da chave pelo terminal:
+
+1. No terminal do servidor, mostre a chave:
+
+   ```
+   sudo cat /root/guardiao-painel-chave
+   ```
+
+2. Selecione o texto inteiro, da linha `-----BEGIN OPENSSH PRIVATE KEY-----` até a linha `-----END OPENSSH PRIVATE KEY-----`, **inclusive essas duas linhas**, e copie.
+3. No Windows, abra o Bloco de Notas (arquivo novo) e cole.
+4. Confira que, depois da linha `-----END ...-----`, há uma linha em branco (aperte Enter no fim, se não houver). Sem ela o SSH pode recusar a chave.
+5. Menu Arquivo, "Salvar como". Em "Tipo", escolha **"Todos os arquivos (\*.\*)"** (senão o Bloco de Notas acrescenta `.txt`). Nome: `guardiao-painel-chave`. Pasta: `C:\Users\SEU_USUARIO\.ssh\`. Salve.
+
+Essa chave só abre a tela de senha do painel e nada mais: não dá terminal, não dá arquivos, não entra no servidor.
+
+**Se o SSH reclamar da permissão da chave** (a janela mostra `UNPROTECTED PRIVATE KEY FILE` ou `bad permissions`): o OpenSSH do Windows recusa chave que outros usuários do computador podem ler. Rode uma vez no Prompt de Comando (não no PowerShell) e tente de novo:
 
 ```
-sudo rm /root/guardiao-painel-chave
+icacls "%USERPROFILE%\.ssh\guardiao-painel-chave" /inheritance:r /grant:r "%USERNAME%":R
+```
+
+**2. Apague a chave do servidor.** Depois de conferir que o arquivo está no seu computador (e que o túnel abre):
+
+```
+sudo shred -u /root/guardiao-painel-chave
 ```
 
 Quem achar essa chave chega só à tela de senha do painel. Mesmo assim, ela não deve ficar no servidor.
@@ -77,6 +98,8 @@ Salve.
 **4. Dê dois cliques no `abrir-painel.bat`.** Ele confere o programa `ssh` e a chave, abre o túnel e, depois de 3 segundos, abre o navegador em `http://localhost:8787`. Na primeira vez o SSH pergunta se confia no servidor: digite `yes`.
 
 **5. Deixe a janela preta aberta** enquanto usa o painel. Para sair, feche a janela.
+
+**Se o navegador abrir com erro** ("não é possível acessar esse site"): o túnel ainda não estava pronto. Volte à janela preta, digite `yes` se ela perguntar, e recarregue a página com F5.
 
 **Se a porta 8787 do seu computador estiver ocupada** (a janela mostra um erro de "port forwarding failed" ou "Address already in use"), use outra porta só do lado do seu computador. No `abrir-painel.bat`, troque:
 
@@ -142,6 +165,13 @@ Quando você pede no painel algo que afrouxa a proteção, o painel mostra "agua
 
 Se chegar um pedido de confirmação que você não fez, não confirme e troque a senha do painel.
 
+O que a mensagem de confirmação mostra e os limites:
+
+- A mensagem mostra **cada item que entra e cada item que sai** de uma lista (por exemplo, a lista de IPs de administrador), um por linha, nunca um resumo como "12 itens". Em rede, mostra o tamanho dela, como "/8: 16 milhões de endereços". Leia tudo antes de confirmar: uma rede enorme na lista de confiança é sinal de golpe. Se a mudança não cabe inteira na mensagem, o painel recusa e pede que você mude pela linha de comando.
+- No máximo **6 pedidos de confirmação por hora** e **um alerta de teste a cada 10 minutos** pelo painel. Passou disso, o painel recusa.
+- Algumas coisas **só mudam pela linha de comando**, nunca pelo painel: o seu número de dono no Telegram (`telegram.id_dono`, para onde vão os códigos) e os ajustes do Ollama (`ollama.url`, `ollama.uid`, `ollama.uids_extras`).
+- Se chegar no Telegram **"O painel pediu confirmações demais nesta hora"**, alguém (talvez com a sua senha) está pedindo mudanças sem parar. Se não foi você, troque a senha do painel já: `sudo guardiao painel-senha` (todas as sessões caem).
+
 ## Esqueci a senha
 
 Defina outra:
@@ -156,7 +186,7 @@ As sessões abertas caem e todo mundo tem de entrar de novo com a senha nova.
 
 - **Por um tempo:** `sudo systemctl stop guardiao-painel`. Para voltar: `sudo systemctl start guardiao-painel`.
 - **De vez:** no `/etc/guardiao/config.json` ponha `"ligado": false` na seção `painel`, rode `sudo systemctl disable --now guardiao-painel` e `sudo systemctl restart guardiao`. Para tirar também a regra do túnel do SSH: `sudo rm /etc/ssh/sshd_config.d/60-guardiao-painel.conf`, `sudo sshd -t` e, se não houver erro, `sudo systemctl reload ssh`.
-- **Desinstalar o Guardião** (`sudo ./instalacao/desinstalar.sh`) remove os serviços do painel e a regra do SSH. As contas `guardiao-painel` e `painel-tunel` e a pasta `/var/lib/guardiao-painel` só são apagadas com `--apagar-dados`.
+- **Desinstalar o Guardião** (`sudo ./instalacao/desinstalar.sh`) remove os serviços do painel e a regra do SSH, e volta `"ligado": false` no config. As contas `guardiao-painel` e `painel-tunel` e a pasta `/var/lib/guardiao-painel` só são apagadas com `--apagar-dados`.
 
 ## O que o painel NÃO faz
 

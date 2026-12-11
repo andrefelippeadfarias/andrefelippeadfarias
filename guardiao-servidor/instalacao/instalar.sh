@@ -350,6 +350,14 @@ criar_tunel_do_painel() {
         return 0
     fi
 
+    # Antes de criar conta, chave ou arquivo: o SSH precisa ler a pasta sshd_config.d.
+    local inclui='^[[:space:]]*include[[:space:]]+(/etc/ssh/)?sshd_config\.d/\*(\.conf)?([[:space:]]|$)'
+    if ! grep -Eiqs "$inclui" /etc/ssh/sshd_config; then
+        echo "O seu /etc/ssh/sshd_config não tem a linha 'Include /etc/ssh/sshd_config.d/*.conf',"
+        echo "então a regra do túnel não valeria. Pulei o túnel: nenhuma conta nem chave foi criada."
+        return 0
+    fi
+
     echo "Criando a conta '$TUNEL_CONTA' (sem senha, sem terminal)."
     if ! id -u "$TUNEL_CONTA" >/dev/null 2>&1; then
         useradd --create-home --shell /usr/sbin/nologin "$TUNEL_CONTA" \
@@ -390,6 +398,8 @@ Match User painel-tunel
     ForceCommand /bin/false
     AuthenticationMethods publickey
     PasswordAuthentication no
+# Fecha o bloco: nenhuma regra de outro arquivo cai dentro dele.
+Match all
 SSHD
     chmod 0644 "$TUNEL_SSHD"
     if sshd -t; then
@@ -401,15 +411,11 @@ SSHD
         aviso "o SSH recusou a regra (sshd -t). Apaguei o arquivo e o SSH segue como estava. Seguindo sem túnel."
         return 0
     fi
-    local inclui='^[[:space:]]*Include[[:space:]]+/etc/ssh/sshd_config\.d'
-    if ! grep -Eqs "$inclui" /etc/ssh/sshd_config; then
-        aviso "o seu /etc/ssh/sshd_config não lê a pasta sshd_config.d. A regra do túnel pode não valer."
-    fi
 
     echo
     echo "Chave particular do túnel: $TUNEL_CHAVE"
     echo "Copie esse arquivo para o seu computador e depois APAGUE do servidor:"
-    echo "  sudo rm $TUNEL_CHAVE"
+    echo "  sudo shred -u $TUNEL_CHAVE"
     echo "Passo a passo (Windows, Mac e Linux): docs/painel-acesso.md"
 }
 

@@ -352,6 +352,7 @@ function desenharResultado() {
   } else if (r.tipo === 'pedido') {
     alvo.append(el('div', { classe: 'mensagem', atributos: { role: 'status' } }, [
       el('strong', { texto: 'Pedido guardado.' }), el('p', { texto: TEXTO_AGUARDANDO }),
+      el('p', { classe: 'aviso-conferir', texto: AVISO_CONFERIR }),
     ]));
   } else if (r.tipo === 'erro') {
     alvo.append(el('div', { classe: 'mensagem mensagem-erro', atributos: { role: 'alert' }, texto: r.mensagem }));
@@ -397,6 +398,9 @@ async function conferir() {
     }
   }
 }
+
+export const AVISO_CONFERIR = 'O Guardião mandou no Telegram a lista do que muda. Confira item por item antes de '
+  + 'responder com o código.';
 
 async function aplicar() {
   const r = partes.resultado;

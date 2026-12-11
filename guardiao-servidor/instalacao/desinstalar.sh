@@ -43,6 +43,7 @@ parar_unidades() {
 
 PAINEL_MONTAGEM_RESERVA='run-guardiao\x2dpainel.mount'
 TUNEL_SSHD="/etc/ssh/sshd_config.d/60-guardiao-painel.conf"
+CONFIG="/etc/guardiao/config.json"
 
 nome_da_montagem() {
     local nome=""
@@ -51,6 +52,42 @@ nome_da_montagem() {
     fi
     [ -n "$nome" ] || nome="$PAINEL_MONTAGEM_RESERVA"
     printf '%s' "$nome"
+}
+
+desligar_painel_no_config() {
+    # Volta só painel.ligado para false. Se algo falhar, avisa e segue a desinstalação.
+    [ -f "$CONFIG" ] || return 0
+    if ! /usr/bin/python3 -E -s -B - "$CONFIG" "/opt/guardiao" <<'DESLIGAR_PAINEL'
+import json, os, sys
+
+caminho, codigo = sys.argv[1], sys.argv[2]
+with open(caminho, encoding="utf-8") as f:
+    dados = json.load(f)
+if not isinstance(dados, dict) or not isinstance(dados.get("painel"), dict):
+    sys.exit(0)
+dados["painel"]["ligado"] = False
+if os.path.isdir(os.path.join(codigo, "guardiao")):
+    sys.path.insert(0, codigo)
+    from guardiao import config as modulo
+    modulo.validar(dados)
+temporario = os.path.join(os.path.dirname(caminho) or ".", ".config.json.painel")
+try:
+    os.unlink(temporario)
+except FileNotFoundError:
+    pass
+fd = os.open(temporario, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+with os.fdopen(fd, "w", encoding="utf-8") as f:
+    json.dump(dados, f, ensure_ascii=False, indent=2)
+    f.write("\n")
+    f.flush()
+    os.fsync(f.fileno())
+os.chmod(temporario, 0o600)
+os.replace(temporario, caminho)
+print("Painel desligado no config (painel.ligado = false).")
+DESLIGAR_PAINEL
+    then
+        aviso "não consegui desligar o painel no config. Mude painel.ligado para false à mão em $CONFIG."
+    fi
 }
 
 remover_painel() {
@@ -74,6 +111,7 @@ remover_painel() {
             aviso "o SSH acusou um problema que não é do guardião (sshd -t). Não recarreguei o SSH."
         fi
     fi
+    desligar_painel_no_config
     echo "Serviços do painel removidos."
 }
 

@@ -1,8 +1,9 @@
 // Ao vivo: um quadro por ponto de monitoramento, com "atualizado há N s", contagem e tabela compacta.
 // Os dados vêm de instantaneo.fatos.<tipo> = {quando, total, itens: [{chave, dados, hostis}]}.
-// Campo listado em `hostis` é texto do invasor: só aparece na caixaDoInvasor.
+// Campo listado em `hostis` é texto de fora: nas tabelas aparece em linha, tracejado (deFora, com a legenda
+// abaixo da tabela); na linha de comando do processo e nos uploads suspeitos, na caixa grande com rótulo.
 
-import { el, limpar, texto, pastilha, cartao, tabela, caixaDoInvasor, par, esqueleto } from '../dom.js';
+import { el, limpar, texto, pastilha, cartao, tabela, caixaDoInvasor, deFora, par, esqueleto } from '../dom.js';
 import * as formato from '../formato.js';
 
 // -- ajudantes ----------------------------------------------------------------------------
@@ -16,12 +17,14 @@ function itens(fatos, tipo) {
   return b ? b.itens.filter((i) => i && i.dados && typeof i.dados === 'object') : [];
 }
 
-/** Valor de um campo, já na caixa do invasor se o campo for hostil. */
+function hostil(item, campo) {
+  return Array.isArray(item.hostis) && item.hostis.includes(campo);
+}
+
+/** Valor de um campo; se o campo for hostil, em linha e tracejado (deFora), nunca formatado. */
 function cel(item, campo, formatar) {
   const v = item.dados[campo];
-  if (Array.isArray(item.hostis) && item.hostis.includes(campo)) {
-    return caixaDoInvasor(Array.isArray(v) ? v.join(' ') : v, { compacta: true });
-  }
+  if (hostil(item, campo)) return deFora(v);
   if (v === null || v === undefined || v === '') return '—';
   return formatar ? formatar(v, item.dados) : String(v);
 }
@@ -45,6 +48,25 @@ const ALCANCE = {
 function alcance(valor) {
   const [tipo, rotulo] = ALCANCE[valor] || ['neutro', valor || '—'];
   return pastilha(tipo, rotulo);
+}
+
+// Origem de um agendamento (coletores/agendamentos.py), dita ao dono.
+const ORIGEM_AGENDAMENTO = {
+  crontab_sistema: 'cron', cron_d: 'cron.d', cron_periodico: 'cron periódico', crontab_usuario: 'cron da conta',
+  anacron: 'anacron', at: 'at',
+};
+function tipoDeAgendamento(d) {
+  return Object.hasOwn(ORIGEM_AGENDAMENTO, d.origem) ? ORIGEM_AGENDAMENTO[d.origem] : 'agendamento';
+}
+const PERIODO = { 'cron.hourly': 'de hora em hora', 'cron.daily': 'todo dia', 'cron.weekly': 'toda semana', 'cron.monthly': 'todo mês' };
+function quandoPeloArquivo(arquivo) {
+  const pasta = typeof arquivo === 'string' ? arquivo.split('/').slice(-2)[0] : '';
+  return Object.hasOwn(PERIODO, pasta) ? PERIODO[pasta] : '—';
+}
+/** Sem comando (script de cron.daily e parentes): o nome do arquivo, em texto normal. */
+function semComando(arquivo) {
+  const nome = typeof arquivo === 'string' ? arquivo.split('/').pop() : '';
+  return el('span', { classe: 'texto-2', texto: nome ? `sem comando (script ${nome})` : 'sem comando' });
 }
 
 function linhaResumo(filhos) {
@@ -119,7 +141,7 @@ const QUADROS = [
                 d.unidade ? par('Serviço', String(d.unidade)) : null,
               ]),
               el('div', { classe: 'subtitulo', texto: 'Linha de comando' }),
-              comando ? caixaDoInvasor(comando) : el('p', { classe: 'vazio', texto: 'Sem linha de comando (tarefa do kernel).' }),
+              comando ? caixaDoInvasor(comando, { rotulo: 'texto de fora (não confiável)' }) : el('p', { classe: 'vazio', texto: 'Sem linha de comando (tarefa do kernel).' }),
             ]);
           },
         }),
@@ -162,12 +184,25 @@ const QUADROS = [
     rotuloContagem: 'chaves',
   },
   {
-    id: 'agendamentos', titulo: 'Agendamentos', icone: 'relogio', tipos: ['agendamento'],
+    id: 'agendamentos', titulo: 'Agendamentos', icone: 'relogio', tipos: ['agendamento', 'unidade_systemd'],
     corpo(fatos, mem) {
       const lista = itens(fatos, 'agendamento');
-      return tabela(['Quando', 'Conta', 'Comando'], lista.map((i) => [
-        cel(i, 'horario'), cel(i, 'usuario'), cel(i, 'comando'),
-      ]), { max: 8, memoria: mem, rotulo: 'Agendamentos', chave: (n) => lista[n].chave, vazio: 'Nenhum agendamento.' });
+      const timers = itens(fatos, 'unidade_systemd').filter((i) => i.dados.tipo === 'timer');
+      const todos = lista.concat(timers);
+      const linhas = lista.map((i) => [
+        tipoDeAgendamento(i.dados),
+        i.dados.horario ? cel(i, 'horario') : quandoPeloArquivo(hostil(i, 'arquivo') ? null : i.dados.arquivo),
+        i.dados.usuario ? cel(i, 'usuario') : 'root',
+        i.dados.comando ? cel(i, 'comando') : semComando(hostil(i, 'arquivo') ? null : i.dados.arquivo),
+      ]).concat(timers.map((i) => [
+        'timer do systemd',
+        i.dados.dispara ? cel(i, 'dispara') : 'pelo systemd',
+        i.dados.usuario ? cel(i, 'usuario') : 'root',
+        cel(i, 'nome'),
+      ]));
+      return tabela(['Tipo', 'Quando', 'Conta', 'Comando'], linhas, {
+        max: 8, memoria: mem, rotulo: 'Agendamentos', chave: (n) => todos[n].chave, vazio: 'Nenhum agendamento.',
+        classe: 'tabela-agenda' });
     },
   },
   {
@@ -179,7 +214,8 @@ const QUADROS = [
         criticos ? linhaResumo([pastilha('acento', `${criticos.total} arquivos críticos vigiados`)]) : null,
         subtitulo('Uploads suspeitos'),
         tabela(['Arquivo', 'Tipo', 'Tamanho', 'Mudou'], lista.map((i) => [
-          cel(i, 'nome'), cel(i, 'classe'), cel(i, 'tamanho', (v) => formato.bytes(v)), cel(i, 'modificado_em', (v) => formato.idade(v)),
+          hostil(i, 'nome') ? caixaDoInvasor(i.dados.nome, { compacta: true }) : cel(i, 'nome'),
+          cel(i, 'classe'), cel(i, 'tamanho', (v) => formato.bytes(v)), cel(i, 'modificado_em', (v) => formato.idade(v)),
         ]), { max: 8, numericas: [2], memoria: mem, rotulo: 'Uploads suspeitos', chave: (n) => lista[n].chave,
           vazio: 'Nenhum upload suspeito.' }),
       ];

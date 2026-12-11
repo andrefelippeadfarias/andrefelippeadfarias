@@ -4,7 +4,8 @@
 // Cada tela recebe um `ctx` com:
 //   ctx.estado               o estado único (js/estado.js); leia, não mude
 //   ctx.mudou                lista das chaves do estado que mudaram nesta chamada de atualizar()
-//   ctx.pedir(cmd, args)     POST /api/comando; mostra "Pedido enviado"; a resposta chega como aviso
+//   ctx.pedir(cmd, args, {lancar})  a função única de pedir (também config_aplicar); avisa "Pedido enviado"
+//                            ou "Pedido guardado" (comando com confirmação); a resposta chega como aviso
 //   ctx.avisar(tipo, titulo, texto)   aviso no canto (some em 8 s); tipo: ok, aviso, critico, acento
 //   ctx.confirmar({...})     diálogo próprio de confirmação; devolve promessa com true/false
 //   ctx.aCadaSegundo(fn)     fn() roda a cada segundo enquanto a tela estiver montada (contagens, "há N s")
@@ -19,6 +20,7 @@ import { mostrarEntrada } from './entrada.js';
 import { criarCasca, confirmar, TEXTO_AGUARDANDO } from './casca.js';
 import { criarConversa } from './conversa.js';
 import { TELAS } from './telas/indice.js';
+import { precisaConfirmacao, tituloDoComando, pedirComConfirmacao } from './pedidos.js';
 
 const raiz = document.getElementById('app');
 const CHAVE_TEMA = 'guardiao-tema'; // só a escolha do tema vai para o localStorage
@@ -91,22 +93,33 @@ function esperarVisivel() {
 }
 
 function tituloComando(comando) {
-  const c = estado.catalogo && estado.catalogo.comandos && estado.catalogo.comandos[comando];
-  return (c && c.titulo) || comando;
+  return tituloDoComando(estado, comando);
 }
 
 function avisar(tipo, titulo, texto) {
   if (casca) casca.avisar(tipo, titulo, texto);
 }
 
-/** Deixa um pedido ao vigia. Devolve o id, ou null se o servidor recusou (o aviso já foi mostrado). */
-async function pedir(comando, argumentos = {}) {
+/**
+ * A função única de pedir ao vigia (a conversa, a barra superior e as telas usam só esta).
+ * - comando 'config_aplicar' vai por POST /api/config/aplicar com {mudancas, base_sha}; o resto por /api/comando.
+ * - registra o pedido em estado.pedidos, para a resposta do vigia aparecer como aviso.
+ * - comando com confirmação por outro canal (catálogo): mostra na hora o aviso "Pedido guardado".
+ * opcoes.lancar: em vez de avisar o erro e devolver null, repassa o erro a quem chamou.
+ * Devolve o id, ou null se o servidor recusou (o aviso já foi mostrado).
+ */
+async function pedir(comando, argumentos = {}, opcoes = {}) {
   try {
-    const r = await post('/api/comando', { comando, argumentos });
+    const r = comando === 'config_aplicar'
+      ? await post('/api/config/aplicar', { mudancas: argumentos.mudancas, base_sha: argumentos.base_sha })
+      : await post('/api/comando', { comando, argumentos });
+    if (!r || typeof r.id !== 'string') throw new Error('resposta sem id');
     estado.pedidos[r.id] = { comando, quando_ms: Date.now() };
-    avisar('acento', 'Pedido enviado', `${tituloComando(comando)}. A resposta do Guardião aparece aqui.`);
+    if (precisaConfirmacao(estado, comando)) avisar('aviso', 'Pedido guardado', TEXTO_AGUARDANDO);
+    else avisar('acento', 'Pedido enviado', `${tituloComando(comando)}. A resposta do Guardião aparece aqui.`);
     return r.id;
   } catch (erro) {
+    if (opcoes.lancar) throw erro;
     avisar('critico', 'O pedido não foi enviado', erro.mensagem || 'Tente de novo.');
     return null;
   }
@@ -306,19 +319,13 @@ async function entrou() {
 }
 
 async function soltarTudo() {
-  const ok = await confirmar({
+  await pedirComConfirmacao(contexto(), 'soltar_tudo', {}, {
     titulo: 'Soltar tudo?',
     icone: 'raio',
-    paragrafos: [
-      'Isto desfaz todos os bloqueios de IP, congelamentos e isolamentos que o Guardião pôs em vigor.',
-      'Por segurança, nada muda na hora: o Guardião vai pedir a confirmação pelo Telegram, com um código. '
-      + 'Sem Telegram, confirme no terminal do servidor com:',
-    ],
-    comando: 'sudo guardiao painel-confirmar',
+    frase: 'Isto desfaz todos os bloqueios de IP, congelamentos e isolamentos que o Guardião pôs em vigor.',
     confirmar: 'Pedir para soltar tudo',
     tipo: 'perigo',
   });
-  if (ok) pedir('soltar_tudo', {});
 }
 
 async function cancelarPendencia() {

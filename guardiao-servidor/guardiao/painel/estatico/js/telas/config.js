@@ -392,11 +392,9 @@ async function aplicar() {
   desenharBarra();
   const meu = partes;
   try {
-    const resp = await post('/api/config/aplicar', { mudancas: r.mudancas, base_sha: r.base_sha });
+    await partes.ctx.pedir('config_aplicar', { mudancas: r.mudancas, base_sha: r.base_sha }, { lancar: true });
     if (partes !== meu) return;
-    if (resp && typeof resp.id === 'string') partes.ctx.estado.pedidos[resp.id] = { comando: 'config_aplicar', quando_ms: Date.now() };
     partes.resultado = { tipo: 'pedido' };
-    partes.ctx.avisar('aviso', 'Pedido guardado', TEXTO_AGUARDANDO);
   } catch (erro) {
     if (partes !== meu) return;
     partes.resultado = erro.status === 409 ? { tipo: 'mudou' }

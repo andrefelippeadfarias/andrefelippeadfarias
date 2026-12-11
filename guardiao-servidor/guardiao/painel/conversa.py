@@ -189,6 +189,16 @@ def _limpo(valor, limite: int = MAX_LINHA) -> str:
     return higiene.limpar("" if valor is None else valor, limite)
 
 
+_ALCANCE_DONO = {"loopback": "só no servidor", "privada": "rede interna", "publica": "de fora", "todas": "de fora"}
+
+
+def _alcance(valor) -> str:
+    """Alcance de uma escuta em português simples, para o dono."""
+    if isinstance(valor, str) and valor in _ALCANCE_DONO:
+        return _ALCANCE_DONO[valor]
+    return _limpo(valor, 20) or "?"
+
+
 def _plural(n: int, singular: str, plural: str) -> str:
     return f"{n} {singular if n == 1 else plural}"
 
@@ -680,7 +690,7 @@ def _r_em_vigor(inst, vitais, ctx) -> dict:
 # -- respostas: Rede -----------------------------------------------------------------------
 def _linhas_escuta(itens) -> list:
     return [[str(_int(e.get("porta"))), _limpo(e.get("proto"), 10), _base(e.get("exe")) or "?",
-             _limpo(e.get("alcance"), 20)] for e in itens]
+             _alcance(e.get("alcance"))] for e in itens]
 
 
 def _r_portas_abertas(inst, vitais, ctx) -> dict:
@@ -892,7 +902,7 @@ def _r_site_no_ar(inst, vitais, ctx) -> dict:
     for c in _itens(inst, "conteiner"):
         registros.append(["contêiner", c.get("nome"), "rodando" if c.get("rodando") is True else "parado"])
     for e in web:
-        registros.append(["porta", f"{_int(e.get('porta'))} ({_base(e.get('exe'))})", _limpo(e.get("alcance"), 20)])
+        registros.append(["porta", f"{_int(e.get('porta'))} ({_base(e.get('exe'))})", _alcance(e.get("alcance"))])
     if any(r[0] == "serviço" and "falhou" in r[2] for r in registros) or not portas:
         linhas.append("Atenção: confira o site de fora, por um navegador.")
     return _com_tabela("site_no_ar", "O site está no ar?", linhas, ["Tipo", "Nome", "Estado"], registros)
@@ -918,7 +928,7 @@ def _r_bancos(inst, vitais, ctx) -> dict:
         porta = _int(e.get("porta"))
         if porta in _PORTAS_BANCO:
             fora = e.get("alcance") in higiene.ALCANCES_PUBLICOS
-            registros.append([_PORTAS_BANCO[porta], str(porta), _limpo(e.get("alcance"), 20),
+            registros.append([_PORTAS_BANCO[porta], str(porta), _alcance(e.get("alcance")),
                               "exposto" if fora else "só local"])
     linhas = [f"{_plural(len(registros), 'banco de dados escutando', 'bancos de dados escutando')}."]
     if any(r[3] == "exposto" for r in registros):

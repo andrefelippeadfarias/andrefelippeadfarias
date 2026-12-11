@@ -100,13 +100,13 @@ export function pastilha(tipo, valor, opcoes = {}) {
 /**
  * Caixa do invasor: texto que veio de fora (linha de comando, usuário tentado, nome de arquivo).
  * Monoespaçado, borda tracejada, rótulo "texto do invasor", cortado em 3 linhas com "ver tudo".
- * Nunca vira link nem código. opcoes.compacta: versão menor para tabelas.
+ * Nunca vira link nem código. opcoes.compacta: versão menor para tabelas; opcoes.rotulo: outro rótulo.
  */
 export function caixaDoInvasor(valor, opcoes = {}) {
   const t = valor === null || valor === undefined ? '' : String(valor);
   const caixa = el('div', { classe: opcoes.compacta ? 'caixa-invasor compacta' : 'caixa-invasor' });
-  caixa.append(el('span', { classe: 'caixa-invasor-rotulo', texto: 'texto do invasor' }));
-  const corpo = el('div', { classe: 'caixa-invasor-texto cortado', texto: t || '(vazio)' });
+  caixa.append(el('span', { classe: 'caixa-invasor-rotulo', texto: opcoes.rotulo || 'texto do invasor' }));
+  const corpo = el('div', { classe: 'caixa-invasor-texto cortado', texto: t || 'sem texto' });
   caixa.append(corpo);
   const longo = t.length > (opcoes.compacta ? 40 : 120) || t.includes('\n');
   if (longo) {
@@ -122,6 +122,23 @@ export function caixaDoInvasor(valor, opcoes = {}) {
     caixa.append(botao);
   }
   return caixa;
+}
+
+export const LEGENDA_DE_FORA = 'Texto tracejado vem do próprio programa e pode ter sido escolhido por um invasor.';
+
+/**
+ * Texto de fora em linha, para tabelas de fatos: monoespaçado com sublinhado tracejado discreto, sem rótulo.
+ * Continua sendo só texto (textContent). Quem usa põe a legenda LEGENDA_DE_FORA abaixo da tabela.
+ */
+export function deFora(valor) {
+  const t = valor === null || valor === undefined ? '' : (Array.isArray(valor) ? valor.join(' ') : String(valor));
+  if (!t) return el('span', { classe: 'texto-2', texto: '—' });
+  return el('span', { classe: 'de-fora', texto: t, atributos: { title: t } });
+}
+
+/** Legenda pequena para tabelas com texto de fora em linha. */
+export function legendaDeFora() {
+  return el('p', { classe: 'legenda-de-fora', texto: LEGENDA_DE_FORA });
 }
 
 /** Texto escondido da vista, lido por leitor de tela. */
@@ -155,7 +172,8 @@ export function cartao({ titulo, icone: nomeIcone, classe = '', extra = null }) 
 /**
  * Tabela compacta.
  * colunas: lista de títulos. linhas: lista de listas de células (texto ou nó).
- * opcoes: {hostis: [índices de colunas com texto do invasor], max: 8, vazio: 'texto',
+ * opcoes: {hostis: [índices de colunas com texto do invasor], hostisEmCaixa: true (caixa grande com rótulo; o
+ *          padrão é o texto em linha tracejado, com legenda abaixo), max: 8, vazio: 'texto',
  *          detalhe: (i) => nó ou null (linha que expande), numericas: [índices], rotulo: 'legenda'}
  * Para a tabela redesenhada não perder o que o dono abriu: opcoes.memoria = {} guardado por quem chama,
  * e opcoes.chave(i) = identificador estável da linha i.
@@ -171,7 +189,8 @@ export function tabela(colunas, linhas, opcoes = {}) {
   }
   const rolagem = el('div', { classe: 'tabela-rolagem', atributos: { tabindex: '0', role: 'region',
     'aria-label': opcoes.rotulo || 'Tabela' } });
-  const tab = el('table', { classe: 'tabela' });
+  const tab = el('table', { classe: opcoes.classe ? `tabela ${opcoes.classe}` : 'tabela' });
+  let temDeFora = false;
   const temDetalhe = typeof opcoes.detalhe === 'function';
   const cab = el('tr', {}, [temDetalhe ? el('th', {}, soParaLeitor('Detalhes')) : null,
     colunas.map((c, i) => el('th', { classe: numericas.has(i) ? 'num' : '', texto: c, atributos: { scope: 'col' } }))]);
@@ -194,8 +213,16 @@ export function tabela(colunas, linhas, opcoes = {}) {
       }
       linha.forEach((celula, j) => {
         const td = el('td', { classe: numericas.has(j) ? 'num' : '' });
-        if (celula instanceof Node) td.append(celula);
-        else if (hostis.has(j)) td.append(caixaDoInvasor(celula, { compacta: true }));
+        if (celula instanceof Node) {
+          td.append(celula);
+          if (celula.classList && celula.classList.contains('de-fora')) temDeFora = true;
+        } else if (hostis.has(j) && opcoes.hostisEmCaixa) {
+          td.append(caixaDoInvasor(celula, { compacta: true }));
+        } else if (hostis.has(j)) {
+          td.append(deFora(celula));
+          td.classList.add('td-de-fora');
+          temDeFora = true;
+        }
         else td.textContent = celula === null || celula === undefined ? '—' : String(celula);
         tr.append(td);
       });
@@ -230,6 +257,9 @@ export function tabela(colunas, linhas, opcoes = {}) {
   tab.append(corpo);
   rolagem.append(tab);
   caixa.append(rolagem);
+  const legenda = legendaDeFora();
+  legenda.hidden = !temDeFora;
+  caixa.append(legenda);
   if (linhas.length > max) {
     const mais = el('button', { classe: 'botao-link ver-todos', atributos: { type: 'button' } });
     const rotular = () => {
@@ -241,8 +271,9 @@ export function tabela(colunas, linhas, opcoes = {}) {
       memoria.todos = mostrando > max;
       desenhar();
       rotular();
+      legenda.hidden = !temDeFora;
     });
-    caixa.append(mais);
+    caixa.insertBefore(mais, legenda);
   }
   return caixa;
 }

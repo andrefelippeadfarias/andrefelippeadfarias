@@ -145,7 +145,7 @@ export function criarConversa(raiz, opcoes) {
       const hostis = new Set((t.colunas_hostis || []).filter((n) => Number.isInteger(n)));
       const linhas = t.linhas.map((linha) => (Array.isArray(linha) ? linha : []).map((c, i) => (
         hostis.has(i) ? caixaDoInvasor(c, { compacta: true }) : (c === null || c === undefined ? '—' : String(c)))));
-      msg.append(tabela(t.colunas.map(String), linhas, { max: 8, rotulo: r.titulo || 'Tabela da resposta' }));
+      msg.append(tabela(t.colunas.map(String), linhas, { max: 8, rotulo: r.titulo || 'Tabela da resposta', classe: 'tabela-conversa' }));
     }
     if (r.acao_proposta && typeof r.acao_proposta.comando === 'string') msg.append(blocoAcao(r.acao_proposta));
     if (Array.isArray(r.opcoes) && r.opcoes.length) {

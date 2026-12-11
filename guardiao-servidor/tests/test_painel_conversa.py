@@ -329,6 +329,15 @@ class TestRespostas(unittest.TestCase):
             with self.subTest(id_):
                 self.conferir(conversa._por_intencao(id_, "x 1.2.3.4 SSH-01", estranho, None, "ruim"))
 
+    def test_alcance_em_portugues_simples(self):
+        for bruto, simples in (("loopback", "só no servidor"), ("privada", "rede interna"), ("publica", "de fora"),
+                               ("todas", "de fora")):
+            self.assertEqual(conversa._alcance(bruto), simples)
+        r = conversa.responder("quais portas estão abertas?", exemplo(), None, AGORA)
+        valores = {linha[3] for linha in r["tabela"]["linhas"]}
+        self.assertTrue(valores)
+        self.assertTrue(valores <= {"só no servidor", "rede interna", "de fora"}, valores)
+
     def test_sem_dados(self):
         r = conversa.responder("está tudo bem?", None, None, AGORA)
         self.assertEqual(r["titulo"], "Sem dados do Guardião")

@@ -2,8 +2,6 @@
 // Para os comandos que o vigia só aplica depois de confirmados por outro canal (Telegram ou
 // terminal), o diálogo avisa isso antes, e a tela mostra na hora o aviso de "Pedido guardado".
 
-import { TEXTO_AGUARDANDO } from './casca.js';
-
 export const COMANDO_CONFIRMAR = 'sudo guardiao painel-confirmar';
 
 /** O comando precisa de confirmação por outro canal? Sem catálogo, na dúvida, sim. */
@@ -39,7 +37,5 @@ export async function pedirComConfirmacao(ctx, comando, argumentos, opcoes) {
     tipo: opcoes.tipo || 'primario',
   });
   if (!ok) return null;
-  const id = await ctx.pedir(comando, argumentos);
-  if (id && comConfirmacao) ctx.avisar('aviso', 'Pedido guardado', TEXTO_AGUARDANDO);
-  return id;
+  return ctx.pedir(comando, argumentos); // o aviso de "Pedido guardado" sai da função única (principal.js)
 }

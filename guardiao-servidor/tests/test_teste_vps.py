@@ -226,7 +226,11 @@ class TestEmpacotar(unittest.TestCase):
 
 
 FRASES_ATUALIZAR = ("Versão: 1.0.0 -> ", "Modo: observar (igual)", "Firewall: igual antes e depois da atualização",
-                    "Serviço guardiao: ", "Código do instalador: 0", "Cópia de antes em: ", "Saídas em: ")
+                    "Serviço guardiao: ", "Código do instalador: 0", "Avisos do instalador: nenhum",
+                    "Cópia de antes em: ", "Saídas em: ")
+CONFIG_VALIDO = '{"modo_inicial": "observar", "ssh": {"limiar_falhas": 5}}\n'
+CONFIG_COM_PAINEL = '{"modo_inicial": "observar", "ssh": {"limiar_falhas": 5}, "painel": {"ligado": true}}'
+
 
 
 class TestAtualizar(unittest.TestCase):
@@ -249,27 +253,36 @@ class TestAtualizar(unittest.TestCase):
                       "etc/systemd/system", "root"):
             os.makedirs(os.path.join(r, pasta), exist_ok=True)
         Path(r, "opt/guardiao/guardiao/__init__.py").write_text(f'__version__ = "{versao}"\n', encoding="utf-8")
-        Path(r, "etc/guardiao/config.json").write_text('{"modo": "observar", "web": {"x": 1}}\n', encoding="utf-8")
+        Path(r, "etc/guardiao/config.json").write_text(CONFIG_VALIDO, encoding="utf-8")
         Path(r, "etc/guardiao/segredos/telegram").write_text("segredo\n", encoding="utf-8")
         Path(r, "var/lib/guardiao/estado.json").write_text("{}\n", encoding="utf-8")
+        Path(r, "var/lib/guardiao/evidencias/grande.bin").write_text("evidencia\n", encoding="utf-8")
+        Path(self.base, "base").write_text("diferenca velha\n", encoding="utf-8")
         Path(r, "etc/systemd/system/guardiao.service").write_text("[Service]\n", encoding="utf-8")
         Path(self.base, "modo").write_text(modo + "\n", encoding="utf-8")
 
-    def rodar(self, *opcoes, codigo_instalador=0):
+    def rodar(self, *opcoes, codigo_instalador=0, liga_painel=True, extra_instalador="", **mais):
         guardiao = os.path.join(self.base, "guardiao-falso")
-        Path(guardiao).write_text(f'#!/usr/bin/env bash\n[ "$1" = status ] && echo "Modo: $(cat "{self.base}/modo")"\n'
-                                  "exit 0\n", encoding="utf-8")
+        Path(guardiao).write_text(
+            "#!/usr/bin/env bash\n"
+            f'[ "$1" = status ] && [ -s "{self.base}/modo" ] && echo "Modo: $(cat "{self.base}/modo")"\n'
+            f'[ "$1" = linha-de-base ] && {{ cat "{self.base}/base" 2>/dev/null || exit 3; }}\n'
+            "exit 0\n", encoding="utf-8")
         os.chmod(guardiao, 0o755)
         instalador = os.path.join(self.base, "instalar-falso.sh")
+        painel = (f'case "$*" in *--com-painel*) echo \'{CONFIG_COM_PAINEL}\' '
+                  f'> "{self.raiz}/etc/guardiao/config.json" ;; esac\n') if liga_painel else ""
         Path(instalador).write_text(
             f'printf "%s\\n" "$*" > "{self.base}/argumentos"\n'
             f'cat > "{self.base}/entrada"\n'
+            f'[ -e "{self.gt}/saidas/atualizacao/EM-ANDAMENTO" ] && echo sim > "{self.base}/marcador-durante"\n'
             f'echo \'__version__ = "{self.versao}"\' > "{self.raiz}/opt/guardiao/guardiao/__init__.py"\n'
-            f'case "$*" in *--com-painel*) echo \'{{"modo": "observar", "web": {{"x": 1}}, "painel": {{"ligado": true}}}}\' '
-            f'> "{self.raiz}/etc/guardiao/config.json" ;; esac\n'
+            f'echo "diferenca nova" >> "{self.base}/base"\n'
+            + painel + extra_instalador +
             f"exit {codigo_instalador}\n", encoding="utf-8")
         amb = ambiente(self.gt)
         amb.update(GT_GUARDIAO=guardiao, GT_INSTALADOR=instalador, GT_ESPERA="0", GT_RAIZ=self.raiz)
+        amb.update(mais)
         return subprocess.run(["bash", str(PASTA / "8-atualizar.sh"), *opcoes], capture_output=True, text=True,
                               timeout=180, env=amb, stdin=subprocess.DEVNULL)
 
@@ -306,6 +319,21 @@ class TestAtualizar(unittest.TestCase):
         for nome in ("config.json", "dados.tar.gz", "programa.tar.gz", "unidades.tar.gz", "versao.txt"):
             self.assertTrue((copia / nome).is_file(), nome)
         self.assertNotIn("segredo", "".join(str(p) for p in copia.rglob("*")))
+        nomes = subprocess.run(["tar", "-tzf", str(copia / "dados.tar.gz")], capture_output=True, text=True).stdout
+        self.assertIn("guardiao/estado.json", nomes)
+        self.assertNotIn("evidencias", nomes)
+        self.assertIn("evidencias/ e quarentena/ ficam fora da cópia: o instalador não toca nelas.", r.stdout)
+        saidas = Path(self.gt, "saidas", "atualizacao")
+        self.assertTrue(Path(self.base, "marcador-durante").exists())
+        self.assertFalse((saidas / "EM-ANDAMENTO").exists())
+        self.assertEqual((saidas / "base-novidades.txt").read_text(encoding="utf-8"), "diferenca nova\n")
+        self.assertIn(f"Linha de base: 1 diferenças novas depois da atualização (veja {saidas}/base-novidades.txt)",
+                      r.stdout)
+        linhas = (saidas / "RESULTADO.txt").read_text(encoding="utf-8").splitlines()
+        self.assertEqual([l.split(":")[0] for l in linhas],
+                         ["Versão", "Modo", "Firewall", "Serviço guardiao", "Painel", "Config", "Escutas",
+                          "Contêineres", "Linha de base", "Código do instalador", "Avisos do instalador",
+                          "Cópia de antes em", "Saídas em"])
         self.assertEqual(Path(self.gt, "saidas", "atualizacao", "config-mudancas.txt").read_text(encoding="utf-8"),
                          "painel\n")
         self.assertFalse(list(Path(self.gt, "saidas").rglob("*config.json")))
@@ -314,6 +342,109 @@ class TestAtualizar(unittest.TestCase):
         r2 = self.rodar("--de-novo")
         self.assertIn("já existe uma cópia", r2.stdout)
         self.assertEqual((copia / "versao.txt").read_text(encoding="utf-8"), antes)
+        # As saídas da primeira rodada foram guardadas, não sobrescritas.
+        anteriores = list(Path(self.gt, "saidas").glob("atualizacao-anterior-*"))
+        self.assertEqual(len(anteriores), 1)
+        self.assertTrue((anteriores[0] / "RESULTADO.txt").is_file())
+
+    def nada_mudou(self, r, frase):
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+        self.assertIn(frase, r.stderr)
+        self.assertFalse(os.path.exists(self.gt))
+        self.assertFalse(os.path.exists(os.path.join(self.base, "argumentos")))
+
+    def test_modo_desconhecido(self):
+        self.instalar_falso(modo="")
+        self.nada_mudou(self.rodar(), "ERRO: não consegui ler o modo do Guardião (o comando 'guardiao status' "
+                                      "não respondeu). Nada foi mudado.")
+
+    def test_config_recusado_pela_versao_nova(self):
+        self.instalar_falso()
+        Path(self.raiz, "etc/guardiao/config.json").write_text('{"modo": "x", "web": {"y": 1}}\n', encoding="utf-8")
+        r = self.rodar()
+        self.nada_mudou(r, "ERRO: o config atual não passa na conferência da versão nova (modo: chave desconhecida; "
+                           "web.y: chave desconhecida). Nada foi mudado.")
+        self.assertNotIn('"x"', r.stderr)
+
+    def test_porta_do_painel_ocupada(self):
+        import socket
+        if not shutil.which("ss"):
+            self.skipTest("sem ss")
+        s = socket.socket()
+        self.addCleanup(s.close)
+        s.bind(("127.0.0.1", 0))
+        s.listen(1)
+        porta = s.getsockname()[1]
+        self.instalar_falso()
+        Path(self.raiz, "etc/guardiao/config.json").write_text(f'{{"painel": {{"porta": {porta}}}}}\n', encoding="utf-8")
+        r = self.rodar()
+        self.nada_mudou(r, f"ERRO: a porta {porta} já está em uso por outro programa (")
+        self.assertIn("O painel não cabe nela. Rode de novo com --sem-painel e relate.", r.stderr)
+        r2 = self.rodar("--sem-painel")
+        self.assertIn("Código do instalador: 0", r2.stdout)
+
+    def test_pouco_espaco(self):
+        self.instalar_falso()
+        r = self.rodar(GT_LIVRE_MB="400")
+        self.nada_mudou(r, "pouco espaço livre para a cópia em ")
+        self.assertRegex(r.stderr, r"há 400 MB, precisa de mais de 50[0-9] MB\. Nada foi mudado\.")
+        self.nada_mudou(self.rodar(GT_LIVRE_MB="200"), "pouco espaço livre em ")
+
+    def test_tar_que_falha_apaga_o_parcial(self):
+        self.instalar_falso()
+        tar = os.path.join(self.base, "tar-falso")
+        Path(tar).write_text('#!/usr/bin/env bash\n[ "$1" = -czf ] && echo metade > "$2"\nexit 1\n', encoding="utf-8")
+        os.chmod(tar, 0o755)
+        r = self.rodar(GT_TAR=tar)
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+        self.assertIn("Apaguei o arquivo pela metade", r.stderr)
+        copia = Path(self.gt, "copia-antes-da-atualizacao")
+        self.assertFalse((copia / "dados.tar.gz").exists())
+        self.assertFalse((copia / "versao.txt").exists())
+        self.assertFalse(os.path.exists(os.path.join(self.base, "argumentos")))
+        # A próxima rodada refaz a cópia.
+        self.rodar()
+        self.assertTrue((copia / "versao.txt").is_file())
+
+    def test_rodada_interrompida_roda_de_novo(self):
+        self.instalar_falso()
+        self.rodar()
+        os.remove(os.path.join(self.base, "argumentos"))
+        Path(self.gt, "saidas", "atualizacao", "EM-ANDAMENTO").write_text("", encoding="utf-8")
+        r = self.rodar()
+        self.assertIn("A rodada anterior não terminou. Rodando o instalador de novo.", r.stdout)
+        self.assertNotIn("Nada a fazer", r.stdout)
+        self.assertTrue(os.path.exists(os.path.join(self.base, "argumentos")))
+        self.assertFalse(Path(self.gt, "saidas", "atualizacao", "EM-ANDAMENTO").exists())
+        # Sem instalador-codigo.txt igual a 0 também conta como interrompida.
+        os.remove(os.path.join(self.base, "argumentos"))
+        Path(self.gt, "saidas", "atualizacao", "instalador-codigo.txt").write_text("1\n", encoding="utf-8")
+        self.assertIn("A rodada anterior não terminou.", self.rodar().stdout)
+        # Rodada completa: nada a fazer.
+        os.remove(os.path.join(self.base, "argumentos"))
+        self.assertIn("Nada a fazer.", self.rodar().stdout)
+        self.assertFalse(os.path.exists(os.path.join(self.base, "argumentos")))
+
+    def test_painel_nao_ligado_no_config(self):
+        self.instalar_falso()
+        r = self.rodar(liga_painel=False)
+        self.assertIn("Config: ATENÇÃO, o painel não foi ligado no config (veja instalador.txt)", r.stdout)
+        self.assertEqual(r.returncode, 1)
+
+    def test_avisos_do_instalador(self):
+        self.instalar_falso()
+        r = self.rodar("--sem-painel", extra_instalador='echo "AVISO: um"\necho "AVISO: dois"\n')
+        destino = Path(self.gt, "saidas", "atualizacao")
+        self.assertIn(f"Avisos do instalador: ATENÇÃO, 2 (veja {destino}/instalador.txt)", r.stdout)
+        self.assertIn("AVISO: dois", r.stdout)
+        self.assertEqual(r.returncode, 1)
+
+    def test_linha_de_base_que_falha(self):
+        self.instalar_falso()
+        os.remove(os.path.join(self.base, "base"))
+        r = self.rodar("--sem-painel")
+        destino = Path(self.gt, "saidas", "atualizacao")
+        self.assertIn(f"Linha de base: não consegui comparar (veja {destino}/depois-base.txt)", r.stdout)
 
     def test_sem_painel(self):
         self.instalar_falso()
@@ -327,6 +458,41 @@ class TestAtualizar(unittest.TestCase):
         r = self.rodar(codigo_instalador=1)
         self.assertIn("Código do instalador: 1", r.stdout)
         self.assertEqual(r.returncode, 1)
+
+
+class TestConferirAtualizacao(unittest.TestCase):
+    """8b-conferir-atualizacao.sh com um Guardião substituto."""
+    REAL = True
+
+    def setUp(self):
+        if os.geteuid() != 0:
+            self.skipTest("o 8b exige root")
+        self.base = tempfile.mkdtemp(prefix="guardiao-tvps-")
+        self.addCleanup(shutil.rmtree, self.base, True)
+
+    def rodar(self, eventos: str) -> str:
+        Path(self.base, "eventos").write_text(eventos, encoding="utf-8")
+        guardiao = os.path.join(self.base, "guardiao-falso")
+        Path(guardiao).write_text(
+            "#!/usr/bin/env bash\n"
+            f'case "$1" in eventos) cat "{self.base}/eventos" ;; linha-de-base) echo "um"; echo "dois" ;; '
+            "checklist) exit 1 ;; esac\nexit 0\n", encoding="utf-8")
+        os.chmod(guardiao, 0o755)
+        amb = ambiente(os.path.join(self.base, "gt"))
+        amb.update(GT_GUARDIAO=guardiao, GT_CONFIG=os.path.join(self.base, "nao-existe.json"))
+        r = subprocess.run(["bash", str(PASTA / "8b-conferir-atualizacao.sh")], capture_output=True, text=True,
+                           timeout=300, env=amb, stdin=subprocess.DEVNULL)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        return r.stdout
+
+    def test_resumo(self):
+        saida = self.rodar("x DIN-05 a\ny DIA-01 b\nz DPE-02 c\n")
+        self.assertIn("U-06: não consegui ler as verificações IA (veja U-06.txt)", saida)
+        self.assertIn("U-11: 2 linha(s) de diferença", saida)
+        self.assertIn("U-12: 2 linha(s) com alertas esperados (veja U-12.txt)", saida)
+        self.assertRegex(saida, r"U-02: guardiao\.service: [^;]+; guardiao-painel\.service: [^;]+; guardiao-noturno")
+        self.assertNotIn(": , ", saida)
+        self.assertIn("U-12: nenhum (código 0)", self.rodar("x DIA-01 b\n"))
 
 
 class TestRegrasDosScripts(unittest.TestCase):

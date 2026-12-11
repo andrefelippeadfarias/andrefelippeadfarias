@@ -19,7 +19,7 @@ Este é o "modelo de ameaças": a lista honesta do que o guardião protege, de c
 | Ataque de enxurrada de tráfego (DDoS) | Não | — | Use a proteção do provedor ou uma CDN |
 | Falta de backup | Só alerta | Lê a idade do último backup (restic ou borg) | Não faz backup |
 | Servidor desligado | Só com aviso de queda ligado | Sinal para o healthchecks.io | Sem ele, só a falta do resumo diário denuncia |
-| Serviço de IA ou de automação aberto para a internet (Ollama, n8n, Open WebUI) | Sim, só alerta | DIA-01 e checklist IA-01. A porta do Ollama já fica fechada pela tabela do guardião | Não fecha os outros serviços sozinho |
+| Serviço de IA ou de automação aberto para a internet (Ollama, n8n, Open WebUI) | Sim, só alerta | DIA-01 ("Serviço de IA ou de automação escutando fora do próprio servidor": alta em endereço público, crítica para o Ollama, média só em rede interna) e checklist IA-01. A tabela do guardião fecha a porta do Ollama só em modo proteger (em observar ela não é carregada) | Não fecha os outros serviços sozinho |
 | Malware usando a IA local (Ollama) para pensar | Sim | DIA-02: avisa, guarda evidências e congela se for conta de site ou pasta temporária | Programa aceito em `ia.clientes_aceitos` não é visto |
 | Modelo do Ollama trocado | Sim, só alerta | DIA-03 compara com a linha de base | Não sabe se o modelo novo é bom |
 | Agente de IA sequestrado ou rodando sem confirmação | Em parte | DIA-04 (agente sem confirmações) e DIA-05 (arquivo de regras com texto invisível, comando de rede ou endereço trocado) | Reconhece pelo nome do programa e por padrões fixos. Agente renomeado ou instrução escrita de outro jeito passa |

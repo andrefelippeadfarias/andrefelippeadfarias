@@ -8229,6 +8229,40 @@ Ordem `dono-2026-12-10-degrau-vk7-1819`. Antes de gravar: Beds24 sem venda nova 
 
 Público aproximado (×0,59): King Spa 7 ~R$ 870, Balcony ~R$ 690. Chega aos canais no próximo envio do PriceLabs (D8-D9: sem Sync Now). A volta ao plano de 09/11 (R$ 2.299-2.460) segue segurada.
 
+## 11/12/2026 07:53 BRT — rotina completa: estadia recomendada do PriceLabs subiu sozinha (278 noites acertadas), escada da King Spa 7 em 21-22/12 e 27/12, proteção de 12/12
+
+**Leitura:** Beds24 desde 10/12 19:53 BRT: 3 reservas novas da Booking: King Spa 7 21→23/12 e 27→28/12, e Moinhos 11→14/12, que substituiu uma reserva da Moinhos de 11→13/12 cancelada 9 min depois (troca de datas: +1 noite em 13/12). Nenhuma abaixo do planejado. Vigia: só "reserva sem valor" (limite conhecido da leitura do Beds24). **Overbooking segue: King Spa 7 em 12/12 com 8 reservas para 7 unidades (numAvail −1).** A Balcony de 12/12 tem 1 unidade fechada sem reserva (PriceLabs vê 3 ocupadas, o Beds24 tem 2 reservas): pode ser a solução da recepção para o overbooking. King Spa 2 11/12 (órfã): no Beds24 agora com estadia 1 e o sábado 12/12 aberto para saída, então já é vendável. Logs do PriceLabs: só gravações da skill (conta e grupo sem mudança). Ocupação real (Beds24): Recanto 37% / 33% / 25% / 20% / 16% em 7 / 15 / 30 / 45 / 60 dias; Villa 57% / 43% / 36% / 27% / 22%. Recanto 11-12/12 com 13 de 16 vendidas: degrau 3 (topo) mantido.
+
+**Recálculo:** as 7 chamadas voltaram "success false" sem erro, mas o PriceLabs recalculou (last_refreshed_at de 10:56 a 10:59 UTC). Calendários montados do `get_listing_prices` (13 meses) com a estadia efetiva dele; nas noites sem regra por data, piso, teto e máscara do recálculo real de 09/12.
+
+**Estadia mínima recomendada do PriceLabs mudou sozinha.** A conta usa a estadia "PriceLabs Recommended (Short-Term Rentals)", que segue o mercado. Desde ontem ela subiu nas noites distantes sem estadia na regra por data: domingo, terça e quinta passaram de 1 para 2 noites (algumas para 3 em dezembro de 2027), sábados de 1 para 2, e sextas e sábados de feriado da Afrodite e da Balcony de 2 para 3. Não houve mudança manual. Pela regra do dono (estadia pelo dia de chegada, 04/11), o plano de 12 meses gravou a estadia explícita de 1 noite nessas noites. Os sábados que subiram para 2 já estão na regra e não precisaram de item; só a Moinhos e a Panorâmica II de 09/01 ainda estavam em 1 e receberam 2.
+
+**Gravado e conferido na resposta da API (295 datas em 9 chamadas, 0 diferença, máscaras da Afrodite intactas), de 11:09 a 11:22 UTC; vai no próximo envio:**
+
+| Mudança | Onde | Antes | Depois | Como desfazer |
+|---|---|---|---|---|
+| Proteção da noite esgotada | King Spa 7 12/12 (8/7) e King Spa 2 12/12 (2/2) | R$ 1.635; R$ 1.811 | R$ 2.551 (170%); R$ 2.550 (183%) | voltar o % anterior |
+| Escada (venda nova) | King Spa 7 21 e 22/12 | R$ 1.342 | R$ 1.484 (57%) | voltar a 42% |
+| Escada (venda nova), um degrau só | King Spa 7 27/12 | R$ 1.332 | R$ 1.474 (56%); o motor pedia R$ 2.077 (piso da ordem de 01/11), segurado | voltar a 41% |
+| Pace (atrás, 2/7) | King Spa 7 24/12 | R$ 3.071 | R$ 2.939 (211%) | voltar o % anterior |
+| Regra G (King Spa vigente) | Balcony 17/12; 21/12; 22/12 | R$ 1.018; R$ 1.205; R$ 1.205 | R$ 1.170; R$ 1.286; R$ 1.274 | voltar o % anterior |
+| Regra G com trava | Balcony 27/12; 08-09/01; 15-16/01 e 29-30/01; 17/01 | R$ 826; R$ 1.245; R$ 1.135; R$ 949 | R$ 908; R$ 1.368; R$ 1.187; R$ 995 | voltar o % anterior |
+| Estadia pelo dia de chegada (12 meses) | 278 noites de domingo, terça e quinta nos 7 quartos (jan, mar-abr, jun, set, nov e 12/12/2027) | 2 (recomendada do PriceLabs) | 1, explícita na regra por data | apagar o min_stay da data |
+| Estadia de sábado | Moinhos e Panorâmica II 09/01 | 1 | 2 | apagar o min_stay da data |
+
+**Seguradas, sem gravar (135 noites):** subidas do motor de volta aos pisos de antes da base nova (decisão de 08/12; em janeiro, plano aprovado P3). Também ficaram de fora:
+- Balcony 18-19/12: o degrau de ontem à noite ainda não chegou ao canal.
+- Balcony 20/12: passaria de 90% da King Spa.
+- Descidas da Balcony em 29/12 e 24/01: ficariam abaixo da faixa da Regra G (85,5% da King Spa livre mais barata).
+- Estadia 2 da King Spa 7 na sexta de hoje (esgotada; 1 ajuda a revender se houver cancelamento).
+- Piso de Carnaval da Balcony: a estadia de 3 noites já estava gravada.
+
+**Réveillon:** 0 itens (tudo já vigente). Linha de alarme: 49 quarto-noites contra 51, escada parada. Exceção 1 da King Spa 7 e da Balcony (saída em 31/12) só em simulação: sem credencial de escrita do Beds24.
+
+**Booking (coleta, 5 datas):** razões entre 0,47 e 0,71 (Recanto 0,55 a 0,58; Villa 0,47 a 0,71); ids e nomes conferem. O Recanto não aparece em 14→15/12 porque segunda tem estadia 2. **A Villa aparece em 14→15/12 por R$ 540 para 1 noite, mas a única suíte livre (Balcony, R$ 687) tem estadia 2 nessa segunda no Beds24 (razão 0,79, fora da faixa):** vai ao dono conferir na extranet se a restrição chegou à Booking. Medianas dos concorrentes (hidro): 14/12 R$ 405; 15/12 R$ 540; 11→13/12 R$ 1.813; 18→20/12 R$ 2.124; Natal 23→25/12 R$ 2.030 (Recanto em 1º ou 2º no filtro hidro).
+
+**12 meses / Beds24:** auditoria com 49 itens no lote (sábados, estadia pelo dia de chegada e estadia máxima dos pacotes de Natal), não aplicados: sem credencial de escrita. Revisão de 12 meses em dia (01/12).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

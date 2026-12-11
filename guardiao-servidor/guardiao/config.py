@@ -47,6 +47,9 @@ PADROES = {
     "ip": r"^[0-9A-Fa-f:.]{2,45}$",
     "rede": r"^([0-9.]{7,15}(/([89]|[12][0-9]|3[0-2]))?|[0-9A-Fa-f.]*:[0-9A-Fa-f:.]*(/(3[2-9]|[4-9][0-9]|1[01][0-9]|12[0-8]))?)$",
     "rede_cdn": r"^([0-9.]{7,15}(/([89]|[12][0-9]|3[0-2]))?|[0-9A-Fa-f.]*:[0-9A-Fa-f:.]*(/(1[6-9]|[2-9][0-9]|1[01][0-9]|12[0-8]))?)$",
+    # Nome de DNS sem porta: rótulos de 1 a 63 caracteres, sem hífen na ponta, até 253 no total.
+    "host": (r"^(?=.{1,253}$)[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?"
+             r"(\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*$"),
 }
 _SUBIDA = re.compile(r"(^|/)\.\.(/|$)")  # segmento `..` em caminho; o schema recusa com a mesma expressão
 PADRAO_SUBIDA = _SUBIDA.pattern
@@ -64,6 +67,7 @@ _FORMATO = {
     "ip": "não é um endereço IP válido",
     "rede": f"esperado IP ou prefixo de /{PREFIXO_MIN_V4} a /32 (IPv4) ou de /{PREFIXO_MIN_V6} a /128 (IPv6)",
     "rede_cdn": f"esperado IP ou prefixo de /{CDN_MIN_V4} a /32 (IPv4) ou de /{CDN_MIN_V6} a /128 (IPv6)",
+    "host": "esperado nome de endereço, como painel.exemplo.com.br (sem porta, sem barra e sem espaço)",
 }
 
 
@@ -243,6 +247,24 @@ ESPEC = {
         "criticos_extras": _lista(_texto("caminho", None, "caminho"), 64, "Arquivos e pastas críticos além da lista fixa."),
         "certificados": _lista(_texto("caminho", None, "caminho"), 32, "Certificados TLS a conferir."),
         "aviso_certificado_dias": _int(14, 1, 60, "Dias antes do vencimento para avisar."),
+    },
+    "painel": {
+        "ligado": _bool(False, "Ligar o painel no navegador. Desligado, o guardião não publica nada para ele."),
+        "porta": _int(8787, 1024, 65535, "Porta do painel em 127.0.0.1. Só muda pela linha de comando."),
+        "conta": _texto("nome", "guardiao-painel", "Conta do sistema com que o painel roda, sem poderes."),
+        "pasta_troca": _texto("caminho", "/run/guardiao-painel",
+                              "Pasta onde o guardião publica os dados e o painel deixa os pedidos."),
+        "arquivo_senha": _texto("caminho", "/var/lib/guardiao-painel/senha.json",
+                                "Arquivo com o resumo da senha do painel; grave com guardiao painel-senha."),
+        "sessao_min": _int(30, 5, 240, "Minutos sem mexer na tela até a sessão do painel cair."),
+        "https": _bool(False, "Ligue quando o painel fica atrás de um proxy com HTTPS: o cookie passa a ser Secure."),
+        "nomes": _lista(_texto("host", None, "nome"), 8,
+                        "Nomes de endereço aceitos além de 127.0.0.1 e localhost (para quem usa proxy), sem porta."),
+        "conversa": {
+            "ligada": _bool(True, "Mostrar a conversa com o guardião no painel."),
+            "explicar": _bool(True, "Pedir à IA local uma explicação curta abaixo de cada resposta da conversa."),
+            "orcamento_hora": _int(30, 0, 120, "Explicações da IA por hora pedidas pela conversa."),
+        },
     },
 }
 

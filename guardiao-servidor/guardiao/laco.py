@@ -7,19 +7,27 @@ Cada passo roda dentro de um `try` próprio: um defeito num passo vira só o nom
 
 from __future__ import annotations
 
+import collections
 import json
 import os
 import threading
 from datetime import timedelta
 
 import guardiao
-from guardiao import fotografia, modelos, politica, principal, roteiros, sistema, tempo
+from guardiao import fotografia, higiene, modelos, politica, principal, roteiros, sistema, tempo
 from guardiao import vigia as vigia_pkg
 from guardiao.acoes import vigentes as vig
 from guardiao.acoes.executor import Executor
 from guardiao.alertas import mensagens, relatorio, telegram
 from guardiao.cerebro import fila as fila_mod
 from guardiao.estado import Armazem, Diario, ErroDiario, OutraExecucao, Trava
+from guardiao.painel import contrato
+from guardiao.painel import explicacao
+from guardiao.painel import instantaneo as instantaneo_mod
+from guardiao.painel import troca as troca_mod
+from guardiao.painel.instantaneo import AnelDeEventos
+from guardiao.painel.pendencias import CODIGO_ERRADO, ESTADO_CANCELADA_POR_ERROS, Pendencias
+from guardiao.painel.series import Series
 from guardiao.vigia import correlacao, linha_de_base
 
 ESPERA_CEREBRO_S = 900
@@ -30,12 +38,32 @@ ESPERA_TRAVA_S = 60
 PAUSA_TRAVA_S = 0.5
 FOLGA_CADENCIA_S = 0.5
 CADENCIAS = (("rapida", "rapida_s"), ("media", "media_s"), ("lenta", "lenta_s"))
-PASSOS = ("comandos", "modo", "coleta", "vigia", "decisao", "cerebro", "manutencao", "memoria")
+PASSOS = ("comandos", "modo", "coleta", "vigia", "decisao", "cerebro", "manutencao", "memoria", "painel")
 VERSAO_ARQUIVOS = 1
 LIDOS_RESUMO = 2000
 BOOT_DESCONHECIDO = "desconhecido"
 JANELA_RESUMO_S = 86400
 TETO_AVISO_S = 3600
+LIDOS_ANEL = 1000
+LIMPAR_RESPOSTAS_CICLOS = 30
+EXCESSO_S = 3600
+AVISO_S = 60
+MAX_LINHAS_BASE = 12
+MAX_LINHA_RESPOSTA = 500
+TEXTO_AGUARDANDO = ("Pedido guardado. Para aplicar, responda ao Guardião no Telegram com o código que ele acabou de "
+                    "mandar. Sem Telegram: rode sudo guardiao painel-confirmar no servidor.")
+TEXTO_JA_HA = "já há um pedido aguardando confirmação"
+TEXTO_EXPLICAR = "explicação indisponível"
+MAX_ESPERA_EXPLICAR = 3
+IDADE_MAX_EXPLICAR_S = 90
+DESCRICOES = {"parar": "parar o guardião: nada mais é feito até retomar",
+              "soltar_tudo": "soltar todos os bloqueios do guardião"}
+
+
+def _texto_resposta(texto) -> str:
+    """Texto de resposta ao painel: cada linha limpa, sem controles, de tamanho limitado."""
+    linhas = [higiene.limpar(linha, MAX_LINHA_RESPOSTA) for linha in str(texto).split("\n")[:20]]
+    return "\n".join(linhas)[:contrato.MAX_TEXTO]
 
 
 def _canonico(valor) -> str:
@@ -59,7 +87,7 @@ class Guardiao:
     """O vigia em execução. Atributos públicos: amb, executor, fila, cerebro, memoria, retrato,
     carteiro, eventos, aguardando, falhas."""
 
-    def __init__(self, amb, cerebro=None, atender=None):
+    def __init__(self, amb, cerebro=None, atender=None, troca=None):
         self.amb = amb
         self.cfg = amb.cfg
         self.executor = Executor(amb)
@@ -91,6 +119,37 @@ class Guardiao:
         self._foto = None
         self._est: dict = {}
         self._ciclo: dict = {}
+        self._iniciar_painel(troca)
+
+    def _iniciar_painel(self, troca) -> None:
+        """Peças do painel (docs/painel.md). Com `painel.ligado` falso nada aqui é usado."""
+        painel = self.cfg["painel"]
+        self._painel_ligado = bool(painel["ligado"])
+        self._troca = None
+        if self._painel_ligado:
+            if troca is not None:
+                self._troca = troca
+            else:
+                uid = troca_mod.uid_da_conta(painel["conta"])
+                if uid is not None:
+                    self._troca = troca_mod.Troca(painel["pasta_troca"], uid, self.amb.relogio)
+        agora = self.amb.relogio()
+        self._pendencias = Pendencias()
+        self._anel = AnelDeEventos()
+        guardado = self.memoria.get("painel") if isinstance(self.memoria.get("painel"), dict) else {}
+        self._series = Series.de_dict(guardado.get("series"), agora) if self._painel_ligado else Series()
+        self._config_em = tempo.ler(guardado.get("config_em")) if isinstance(guardado.get("config_em"), str) else None
+        self._sequencia = 0
+        self._partida_em = tempo.iso(agora)
+        self._painel_motivo = None
+        # Explicações da IA: fila própria, atendida pela thread do cérebro só quando não há pergunta
+        # de segurança. As duas threads gravam respostas na troca; a trava as põe em fila.
+        self._explicar: collections.deque = collections.deque()
+        self._orcamento_explicar = explicacao.Orcamento(painel["conversa"]["orcamento_hora"])
+        self._trava_respostas = threading.Lock()
+        self._recarregar = False
+        self._avisos_painel: dict = {}
+        self._excesso_em = None
 
     # -- memória --------------------------------------------------------------------
     def _memoria_inicial(self) -> dict:
@@ -163,6 +222,8 @@ class Guardiao:
             self._passo("cerebro", self._passo_cerebro)
             self._passo("manutencao", self._passo_manutencao)
         self._passo("memoria", self._passo_memoria)
+        if self._painel_ligado:
+            self._passo("painel", self._passo_painel)
         resumo = {k: v for k, v in self._ciclo.items() if not k.startswith("_")}
         self.falhas = dict(resumo["falhas"])
         return resumo
@@ -177,7 +238,11 @@ class Guardiao:
             if self.memoria["telegram"].get("ultimo_id") != antes:
                 self._gravar = True
         for pedido in self.amb.pedidos.consumir():
-            itens.append((pedido.get("origem") or "cli", pedido))
+            origem = pedido.get("origem") or "cli"
+            # A fila da linha de comando nunca fala pelo painel: só a pasta de troca tem essa origem.
+            itens.append(("cli" if origem == contrato.ORIGEM else origem, pedido))
+        if self._painel_ligado:
+            itens.extend((contrato.ORIGEM, pedido) for pedido in self._pedidos_do_painel())
         atendeu = False
         for origem, pedido in itens:
             try:
@@ -205,10 +270,14 @@ class Guardiao:
             else:
                 self._avisar(mensagens.ajuda())
             return False
-        atender = self._atender
-        if atender is None:
-            from guardiao import comandos
-            atender = comandos.atender
+        if origem == contrato.ORIGEM:
+            self._pedido_do_painel(pedido)
+            return True
+        if self._painel_ligado and pedido.get("comando") in contrato.COMANDOS_DE_CONFIRMACAO \
+                and origem in ("telegram", "cli"):
+            self._confirmacao(origem, pedido)
+            return True
+        atender = self._funcao_atender()
         texto = atender(self.amb, self.executor, pedido.get("comando"), dict(pedido.get("argumentos") or {}),
                         origem, self._foto_atual(), self.memoria)
         if pedido.get("comando") == "registrar_avaliacao":
@@ -218,6 +287,270 @@ class Guardiao:
         if isinstance(texto, str) and texto:
             self._avisar(texto)
         return True
+
+    def _funcao_atender(self):
+        if self._atender is not None:
+            return self._atender
+        from guardiao import comandos
+        return comandos.atender
+
+    # 1b. pedidos do painel (docs/painel.md, seção 5)
+    def _pedidos_do_painel(self) -> list:
+        if self._troca is None:
+            return []
+        try:
+            if self._troca.conferir() is not None:
+                return []
+            pedidos, _descartados = self._troca.consumir()
+            if self._troca.excedeu:
+                agora = self._ciclo["_agora"]
+                if self._excesso_em is None or not 0 <= tempo.idade(self._excesso_em, agora) < EXCESSO_S:
+                    self._excesso_em = agora
+                    self.amb.diario.registrar("painel", motivo="pedidos descartados por excesso")
+            return list(pedidos)
+        except ErroDiario:
+            raise
+        except Exception as e:  # noqa: BLE001 - a fila do painel nunca impede os outros comandos
+            self._ciclo["falhas"]["painel"] = type(e).__name__
+            return []
+
+    def _responder(self, pedido, estado: str, texto) -> None:
+        """Grava a resposta do pedido do painel (regravar o mesmo id substitui)."""
+        if self._troca is None or not isinstance(pedido, dict) or not isinstance(pedido.get("id"), str) \
+                or pedido.get("comando") not in contrato.COMANDOS_DO_PAINEL:
+            return
+        resposta = {"id": pedido["id"], "comando": pedido["comando"], "quando": tempo.iso(self.amb.relogio()),
+                    "estado": estado, "texto": _texto_resposta(texto)}
+        try:
+            with self._trava_respostas:
+                self._troca.responder(resposta)
+        except Exception as e:  # noqa: BLE001 - resposta que não grava não derruba o ciclo
+            self._ciclo.setdefault("falhas", {})["painel"] = type(e).__name__
+
+    @staticmethod
+    def _recusou(comando, texto) -> bool:
+        """Como `comandos.atender` devolve as recusas: o nome do comando seguido de ':'."""
+        from guardiao import comandos
+        return not isinstance(texto, str) or texto in (comandos.TEXTO_DESCONHECIDO, comandos.TEXTO_DIARIO) \
+            or texto.startswith(f"{comando}:")
+
+    def _pedido_do_painel(self, pedido) -> None:
+        comando = pedido.get("comando")
+        argumentos = pedido.get("argumentos") if isinstance(pedido.get("argumentos"), dict) else {}
+        if comando not in contrato.COMANDOS_DO_PAINEL:
+            return  # a troca já filtra; defesa: comando fora da lista não tem resposta possível
+        if comando in contrato.COMANDOS_COM_CONFIRMACAO:
+            self._pedir_confirmacao(pedido, comando, argumentos)
+        elif comando == "cancelar_pendencia":
+            cancelado = self._pendencias.cancelar(self.amb.relogio())
+            if cancelado is None:
+                self._responder(pedido, "atendido", "não havia pedido aguardando confirmação")
+                return
+            self.amb.diario.registrar("painel", depois={"comando": cancelado["comando"]},
+                                      motivo=f"pendência cancelada: {cancelado['comando']}")
+            self._responder(cancelado, "recusado", "pedido cancelado")
+            self._responder(pedido, "atendido", "pedido cancelado")
+        elif comando == "aviso_painel":
+            self._aviso_do_painel(pedido, argumentos)
+        elif comando == "explicar":
+            self._pedido_de_explicacao(pedido)
+        else:
+            texto = self._funcao_atender()(self.amb, self.executor, comando, dict(argumentos), contrato.ORIGEM,
+                                           self._foto_atual(), self.memoria)
+            self._responder(pedido, "recusado" if self._recusou(comando, texto) else "atendido", texto)
+
+    def _pedido_de_explicacao(self, pedido) -> None:
+        """Guarda o pedido para a thread do cérebro; sem resposta, o painel vê "pendente"."""
+        agora = self.amb.relogio()
+        if not self.cfg["painel"]["conversa"]["explicar"]:
+            texto = "explicação desligada"
+        elif not explicacao.argumentos_validos(pedido.get("argumentos")):
+            texto = "pedido inválido"
+        elif not self._orcamento_explicar.pode(agora):
+            texto = "orçamento da hora gasto"
+        elif len(self._explicar) >= MAX_ESPERA_EXPLICAR:
+            texto = "fila cheia"
+        else:
+            self._explicar.append((pedido, agora))
+            return
+        self._responder(pedido, "recusado", texto)
+
+    def atender_explicacao(self) -> bool:
+        """Responde os pedidos velhos e explica UM, só com a fila de perguntas vazia. False se nada fez."""
+        agora = self.amb.relogio()
+        fez = False
+        while self._explicar and tempo.idade(self._explicar[0][1], agora) > IDADE_MAX_EXPLICAR_S:
+            self._responder(self._explicar.popleft()[0], "expirado", "a explicação demorou demais")
+            fez = True
+        if not self._explicar or self.fila.tamanho() != 0:
+            return fez
+        pedido, _quando = self._explicar.popleft()
+        try:
+            self._explicar_um(pedido)
+        except Exception:  # noqa: BLE001 - uma explicação nunca mata a thread do cérebro
+            self._responder(pedido, "recusado", "a IA não respondeu")
+        return True
+
+    def _explicar_um(self, pedido) -> None:
+        argumentos = pedido["argumentos"]
+        dado = explicacao.montar_dado(argumentos["pergunta"], argumentos["linhas"], self.amb.aleatorio.randrange)
+        if dado is None:
+            self._responder(pedido, "recusado", "não dá para explicar este texto")
+            return
+        if not self.cerebro.disponivel()[0]:
+            self._responder(pedido, "recusado", "a IA local não está disponível")
+            return
+        self._orcamento_explicar.gastar(self.amb.relogio())
+        texto = self.cerebro.escrever(explicacao.INSTRUCAO, dado, contrato.MAX_EXPLICACAO, contrato.PRAZO_EXPLICAR_S)
+        if not isinstance(texto, str) or not texto:
+            self._responder(pedido, "recusado", "a IA não respondeu")
+            return
+        self._responder(pedido, "atendido", explicacao.em_linhas(texto, MAX_LINHA_RESPOSTA))
+
+    def _aviso_do_painel(self, pedido, argumentos) -> None:
+        tipo = argumentos.get("tipo")
+        if tipo not in contrato.TIPOS_DE_AVISO:
+            self._responder(pedido, "recusado", "tipo de aviso desconhecido")
+            return
+        agora = self.amb.relogio()
+        anterior = self._avisos_painel.get(tipo)
+        if anterior is not None and 0 <= tempo.idade(anterior, agora) < AVISO_S:
+            self._responder(pedido, "atendido", "aviso já mandado há menos de um minuto")
+            return
+        self._avisos_painel[tipo] = agora
+        self.amb.diario.registrar("painel", depois={"aviso": tipo}, motivo=f"aviso do painel: {tipo}")
+        texto = mensagens.entrada_no_painel() if tipo == "entrada" else mensagens.trava_no_painel()
+        self._avisar(texto, urgente=tipo == "trava")
+        self._responder(pedido, "atendido", "aviso registrado")
+
+    def _validar_pendencia(self, comando, argumentos) -> tuple:
+        """(ok, texto, linhas que descrevem o pedido). Valida sem aplicar nada."""
+        from guardiao import comandos
+        try:
+            if comando == "config_aplicar":
+                return comandos.conferir_config(self.amb, argumentos.get("config"), argumentos.get("base_sha"))
+            if comando == "modo":
+                novo = comandos._modo(argumentos)
+                return True, "", [f"modo: {principal.modo_efetivo(self.amb)} -> {novo}"]
+            if comando == "desbloquear":
+                return True, "", [f"desbloquear o IP {comandos._ip(argumentos)}"]
+            if comando == "isolar":
+                minutos = comandos._minutos(argumentos)
+                maximo = self.cfg["isolamento"]["max_min"]
+                if minutos > maximo:
+                    raise comandos.Recusa(f"minutos inválidos: use um número inteiro de 1 a {maximo}")
+                return True, "", [f"isolar o servidor por {minutos} min (o SSH continua)"]
+            if comando == "desfazer":
+                return True, "", [f"desfazer a ação {comandos._id(argumentos)}"]
+            if comando == "aprovar_base":
+                return self._linhas_da_proposta()
+            return True, "", [DESCRICOES.get(comando, comando)]
+        except comandos.Recusa as e:
+            return False, f"{comando}: {e}", []
+
+    def _linhas_da_proposta(self) -> tuple:
+        from guardiao import comandos
+        propostas = Armazem(self.amb.pasta_dados, lambda: {"versao": linha_de_base.VERSAO},
+                            nome=comandos.ARQUIVO_PROPOSTA)
+        if not propostas.arquivo.exists():
+            return False, "não há proposta de linha de base: peça uma proposta antes", []
+        proposta, origem = propostas.carregar()
+        if origem != "ok" or not linha_de_base.integra(proposta):
+            return False, "a proposta de linha de base está adulterada ou malformada; peça outra", []
+        aprovada = linha_de_base.fatos_aprovados(self._bases.carregar()[0]) or {}
+        linhas = []
+        for tipo in sorted(proposta["fatos"]):
+            itens = proposta["fatos"][tipo]
+            antes = aprovada.get(tipo) if isinstance(aprovada.get(tipo), dict) else {}
+            novos = sum(1 for chave in itens if chave not in antes)
+            sumidos = sum(1 for chave in antes if chave not in itens)
+            linha = f"{tipo}: {len(itens)} itens"
+            if aprovada:
+                linha += f" ({novos} novos e {sumidos} sumidos em relação à base aprovada)"
+            linhas.append(linha)
+        return True, "", linhas[:MAX_LINHAS_BASE]
+
+    def _pedir_confirmacao(self, pedido, comando, argumentos) -> None:
+        ok, texto, linhas = self._validar_pendencia(comando, argumentos)
+        if not ok:
+            self._responder(pedido, "recusado", texto)
+            return
+        agora = self.amb.relogio()
+        if self._pendencias.aberta(agora) is not None:
+            self._responder(pedido, "recusado", TEXTO_JA_HA)
+            return
+        self.amb.diario.registrar("painel", depois={"comando": comando}, motivo=f"pendência criada: {comando}")
+        pendencia = self._pendencias.criar(pedido, linhas, agora, self.amb.aleatorio)
+        self._responder(pedido, "aguardando_confirmacao", TEXTO_AGUARDANDO)
+        if pendencia is not None and self._telegram_ligado:
+            self._avisar(mensagens.pendencia_do_painel(comando, linhas, pendencia["codigo"]), urgente=True)
+
+    def _confirmacao(self, origem, pedido) -> None:
+        """`confirmar` e `cancelar` vindos do Telegram do dono ou da linha de comando do root."""
+        agora = self.amb.relogio()
+        if pedido.get("comando") == "cancelar":
+            cancelado = self._pendencias.cancelar(agora)
+            if cancelado is None:
+                self._avisar(mensagens.sem_pendencia())
+                return
+            self.amb.diario.registrar("painel", depois={"comando": cancelado["comando"]},
+                                      motivo=f"pendência cancelada: {cancelado['comando']}")
+            self._responder(cancelado, "recusado", "pedido cancelado")
+            self._avisar(mensagens.pendencia_cancelada(cancelado["comando"]))
+            return
+        if origem == "cli":
+            confirmado, motivo = self._pendencias.confirmar_sem_codigo(agora)
+        else:
+            argumentos = pedido.get("argumentos") if isinstance(pedido.get("argumentos"), dict) else {}
+            confirmado, motivo = self._pendencias.confirmar(argumentos.get("codigo"), agora)
+        if confirmado is None:
+            if motivo == CODIGO_ERRADO:
+                self._avisar(mensagens.codigo_errado())
+            elif motivo == ESTADO_CANCELADA_POR_ERROS:
+                self._avisar(mensagens.codigo_errado(cancelado=True), urgente=True)
+                self._encerrar_pendencias()
+            else:
+                self._avisar(mensagens.sem_pendencia())
+            return
+        comando = confirmado["comando"]
+        self.amb.diario.registrar("painel", depois={"comando": comando, "origem": origem},
+                                  motivo=f"pendência confirmada: {comando}")
+        aplicado, texto = self._aplicar_confirmado(confirmado)
+        self._responder(confirmado, "atendido" if aplicado else "recusado", texto)
+        self._avisar(mensagens.resultado_do_painel(comando, aplicado, texto))
+
+    def _aplicar_confirmado(self, pedido) -> tuple:
+        from guardiao import comandos
+        comando = pedido["comando"]
+        argumentos = dict(pedido.get("argumentos") or {})
+        if comando == "config_aplicar":
+            agora = self.amb.relogio()
+            if self._config_em is not None and 0 <= tempo.idade(self._config_em, agora) < contrato.INTERVALO_CONFIG_S:
+                return False, "o config mudou há menos de 2 minutos; peça de novo daqui a pouco"
+            ok, texto, _caminhos = comandos.aplicar_config(self.amb, argumentos.get("config"),
+                                                           argumentos.get("base_sha"))
+            if ok:
+                self._config_em = agora
+                self._recarregar = True
+                self.memoria.setdefault("painel", {})["config_em"] = tempo.iso(agora)
+                self._gravar = True
+            return ok, texto
+        texto = self._funcao_atender()(self.amb, self.executor, comando, argumentos, contrato.ORIGEM,
+                                       self._foto_atual(), self.memoria)
+        recusado = not isinstance(texto, str) or texto in (comandos.TEXTO_DESCONHECIDO, comandos.TEXTO_DIARIO) \
+            or "erro interno (" in texto or "recusado" in texto
+        return not recusado, texto if isinstance(texto, str) else ""
+
+    def _encerrar_pendencias(self) -> None:
+        """As pendências que venceram ou erraram o código: regrava a resposta e registra no diário."""
+        for pedido, estado in self._pendencias.encerradas():
+            cancelada = estado == ESTADO_CANCELADA_POR_ERROS
+            motivo = "cancelada depois de três códigos errados" if cancelada else "vencida"
+            self.amb.diario.registrar("painel", depois={"comando": pedido.get("comando")},
+                                      motivo=f"pendência {motivo}: {pedido.get('comando')}")
+            self._responder(pedido, "recusado" if cancelada else "expirado",
+                            "pedido cancelado depois de três códigos errados" if cancelada
+                            else "o prazo de confirmação venceu; nada foi aplicado")
 
     # 2. modo
     def _passo_modo(self) -> None:
@@ -403,6 +736,8 @@ class Guardiao:
             self.eventos.registrar("evento", depois=modelos.para_diario(evento))
         decisao = roteiros.decidir(evento, self.cfg, agora, respostas, self._anteriores(evento))
         self.eventos.registrar("decisao", depois=modelos.para_diario(decisao))
+        if self._painel_ligado:
+            self._anel.registrar(evento, decisao)
         tratadas = item["tratadas"] if item is not None else set()
         ativas = {(i["acao"].get("tipo"), _canonico(i["acao"].get("alvo"))) for i in self.executor.ativas()}
         resultados = []
@@ -576,6 +911,68 @@ class Guardiao:
         if self._gravar or tempo.idade(self._gravada_em, self._ciclo["_agora"]) >= GRAVAR_MEMORIA_S:
             self._salvar_memoria()
 
+    # 9. painel
+    def _medidas(self) -> dict:
+        inicio = self._ciclo["_agora"]
+        duracao = (self.amb.relogio() - inicio).total_seconds() * 1000
+        rss = None
+        try:
+            for linha in self.amb.leitor.ler("/proc/self/status", 16384, seguir_link=True).decode(
+                    "ascii", "replace").splitlines():
+                if linha.startswith("VmRSS:"):
+                    rss = int(linha.split()[1])
+                    break
+        except Exception:  # noqa: BLE001 - sem /proc: fica nulo
+            rss = None
+        tempos = os.times()
+        return {"ciclo": {"numero": self._n, "inicio": tempo.iso(inicio), "duracao_ms": max(0, int(duracao)),
+                          "cadencias": list(self._ciclo["cadencias"]), "falhas": dict(self._ciclo["falhas"])},
+                "proprio": {"pid": os.getpid(), "rss_kb": rss, "cpu_s": round(tempos.user + tempos.system, 2)}}
+
+    def _somar_series(self, agora) -> None:
+        if self._ciclo["modo"] == "parado":
+            return  # sem coleta neste ciclo: os eventos do retrato são os de antes
+        novos = list(self._ciclo["_novos"])
+        acoes = [a for a in self._ciclo["acoes"] if len(a) == 3]
+        web = 0
+        for fato in self.retrato.de("web_ip"):
+            for campo in ("s4xx", "s5xx"):
+                valor = fato.dados.get(campo)
+                if isinstance(valor, int) and not isinstance(valor, bool) and valor > 0:
+                    web += valor
+        contas = {"ssh_falhas": len(self.retrato.de("ssh_falha")), "ssh_entradas": len(self.retrato.de("ssh_entrada")),
+                  "web_erros": web, "eventos": len(novos),
+                  "eventos_graves": sum(1 for e in novos if e.gravidade in ("alta", "critica")),
+                  "acoes": sum(1 for a in acoes if a[2] in ("feito", "faria")),
+                  "bloqueios": sum(1 for a in acoes if a[1] == "bloquear_ip" and a[2] == "feito"),
+                  "perguntas_cerebro": int(self._ciclo.get("perguntas") or 0)}
+        for nome, quantidade in contas.items():
+            self._series.somar(nome, quantidade, agora)
+
+    def _passo_painel(self) -> None:
+        agora = self._ciclo["_agora"]
+        self._somar_series(agora)
+        if self._troca is None:
+            self._painel_motivo = "a conta não existe"
+            return
+        self._painel_motivo = self._troca.conferir()
+        if self._painel_motivo is not None:
+            return
+        self._pendencias.aberta(self.amb.relogio())  # a que venceu passa a encerrada
+        self._encerrar_pendencias()
+        medidas = self._medidas()
+        agora = self.amb.relogio()
+        self._sequencia += 1
+        inst = instantaneo_mod.montar(self, sequencia=self._sequencia, partida_em=self._partida_em, anel=self._anel,
+                                      series=self._series, pendencias=self._pendencias.para_instantaneo(agora),
+                                      medidas=medidas, agora=agora)
+        self._troca.publicar(contrato.ARQUIVO_INSTANTANEO, inst)
+        if self._sequencia % LIMPAR_RESPOSTAS_CICLOS == 0:
+            self._troca.limpar_respostas()
+
+    def _guardar_series(self) -> None:
+        self.memoria.setdefault("painel", {})["series"] = self._series.para_dict()
+
     # -- status, partida e produção -------------------------------------------------
     def status(self) -> dict:
         ativas = self.executor.ativas()
@@ -609,6 +1006,21 @@ class Guardiao:
         self.executor.conciliar()
         self._avisar_soltos()
         self._avisar(mensagens.inicio(guardiao.__version__, principal.modo_efetivo(self.amb)))
+        if self._painel_ligado:
+            self._partida_do_painel()
+
+    def _partida_do_painel(self) -> None:
+        """Esvazia a fila, carrega o anel com o diário e publica o config (docs/painel.md, seção 5)."""
+        try:
+            if self._troca is None or self._troca.conferir() is not None:
+                return
+            self._troca.esvaziar_fila()
+            self._anel.carregar_do_diario(self.eventos.ultimos(LIDOS_ANEL))
+            cfg = modelos.descongelar(self.cfg)
+            from guardiao import comandos
+            self._troca.publicar(contrato.ARQUIVO_CONFIG, {"config": cfg, "config_sha": comandos.sha_do_config(cfg)})
+        except Exception:  # noqa: BLE001 - o painel nunca impede o vigia de partir
+            pass
 
     def _laco_cerebro(self, parar) -> None:
         while not parar.is_set():
@@ -616,6 +1028,11 @@ class Guardiao:
                 atendeu = self.atender_cerebro()
             except Exception:  # noqa: BLE001 - a thread do cérebro nunca morre por um pedido
                 atendeu = False
+            if not atendeu and self.fila.tamanho() == 0:
+                try:
+                    atendeu = self.atender_explicacao()
+                except Exception:  # noqa: BLE001 - idem para as explicações
+                    atendeu = False
             if not atendeu:
                 parar.wait(1)
 
@@ -655,6 +1072,10 @@ class Guardiao:
                     falhou = True
                 seguidas = seguidas + 1 if falhou else 0
                 sistema.notificar_systemd("WATCHDOG=1")
+                if self._recarregar:
+                    codigo = contrato.RECARREGAR
+                    self._guardar_series()
+                    break
                 if seguidas >= FALHAS_PARA_SAIR:
                     codigo = 1
                     break

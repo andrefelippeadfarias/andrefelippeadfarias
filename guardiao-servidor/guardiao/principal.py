@@ -14,6 +14,7 @@ O laço do vigia e a linha de comando ficam em outros módulos.
 
 from __future__ import annotations
 
+import os
 import random
 import time
 from pathlib import Path
@@ -29,7 +30,11 @@ VERSAO_ESTADO = 1
 MODOS_DO_DONO = ("observar", "proteger")  # os únicos que o dono escolhe; os outros são consequência
 # Pedidos que a linha de comando e o Telegram podem deixar na fila (estado.Pedidos).
 COMANDOS = ("parar", "retomar", "modo", "desfazer", "desbloquear", "soltar_tudo", "isolar", "encerrar",
-            "aprovar_base", "testar_alerta", "ensaio", "registrar_avaliacao")
+            "aprovar_base", "testar_alerta", "ensaio",
+            # Confirmação e cancelamento dos pedidos do painel: só do Telegram e da linha de comando
+            # (a regra fica em comandos.atender e no laço). Os comandos só do painel não entram aqui.
+            "confirmar", "cancelar",
+            "registrar_avaliacao")
 VERSAO_MEMORIA = 1
 EFEITOS_DO_ENSAIO = frozenset({"nft_aplicar", "nft_desfazer"})
 EFEITOS_DE_DESFAZER = frozenset(nome for nome, efeito in EFEITOS.items() if efeito.classe == "desfazer")
@@ -63,12 +68,15 @@ class Ambiente:
     `raiz` é a raiz do sistema de arquivos vista pelo `Leitor`; `pasta_dados` é onde
     ficam estado, diário, pedidos e o arquivo PARAR. `memorias` é o `Armazem` de
     `memoria.json` (a memória dos produtores, do vigia e do laço; não mora em `estado.json`)
-    e `memoria()` devolve o que está nele agora.
+    e `memoria()` devolve o que está nele agora. `arquivo_config` é o arquivo de onde o
+    config veio (o comando `vigiar` o relê quando o laço pede para recarregar); None se não há.
     """
 
     def __init__(self, cfg, *, relogio: Callable, dormir: Callable, aleatorio: random.Random, sistema,
-                 transporte: Callable, raiz: str = "/", pasta_dados: Optional[str] = None):
+                 transporte: Callable, raiz: str = "/", pasta_dados: Optional[str] = None,
+                 arquivo_config=None):
         self.cfg = cfg
+        self.arquivo_config = Path(arquivo_config) if arquivo_config is not None else None
         self.relogio = relogio
         self.dormir = dormir
         self.aleatorio = aleatorio
@@ -104,18 +112,23 @@ class Ambiente:
         return self.pasta_dados / ARQUIVO_PARAR
 
 
-def ambiente_real(cfg) -> Ambiente:
+def ambiente_real(cfg, arquivo_config=None) -> Ambiente:
     """O ambiente de produção: relógio, sono, aleatório, sistema e rede de verdade."""
     return Ambiente(cfg, relogio=tempo.agora, dormir=time.sleep, aleatorio=random.Random(),
-                    sistema=Sistema(), transporte=transporte_urllib, raiz="/")
+                    sistema=Sistema(), transporte=transporte_urllib, raiz="/", arquivo_config=arquivo_config)
 
 
 def ambiente_de_teste(cfg, sistema, transporte, relogio: Callable, pasta_dados, dormir: Optional[Callable] = None,
-                      aleatorio: Optional[random.Random] = None) -> Ambiente:
+                      aleatorio: Optional[random.Random] = None, arquivo_config=None) -> Ambiente:
     """O ambiente dos testes: recebe os simuladores; a raiz é a do `SistemaSimulado`."""
     return Ambiente(cfg, relogio=relogio, dormir=dormir or (lambda _s: None),
                     aleatorio=aleatorio or random.Random(0), sistema=sistema, transporte=transporte,
-                    raiz=getattr(sistema, "raiz", "/"), pasta_dados=str(pasta_dados))
+                    raiz=getattr(sistema, "raiz", "/"), pasta_dados=str(pasta_dados), arquivo_config=arquivo_config)
+
+
+def bytes_aleatorios(n: int) -> bytes:
+    """`n` bytes do sorteio do sistema operacional (sal de senha, códigos)."""
+    return os.urandom(n)
 
 
 # -- modos ---------------------------------------------------------------------------
@@ -218,6 +231,7 @@ def retomar(amb: Ambiente, motivo: str = "comando do dono") -> dict:
     return est
 
 
-__all__ = ["Ambiente", "ambiente_real", "ambiente_de_teste", "estado_inicial", "falta_para_proteger",
+__all__ = ["Ambiente", "ambiente_real", "ambiente_de_teste", "bytes_aleatorios", "estado_inicial",
+           "falta_para_proteger",
            "modo_efetivo", "efeitos_do_modo", "efeitos_de_ensaio", "mudar_modo", "acionar_disjuntor", "retomar", "ModoRecusado",
            "ErroDiario", "COMANDOS", "ARQUIVO_PARAR"]

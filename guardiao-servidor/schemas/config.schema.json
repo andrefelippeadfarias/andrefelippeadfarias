@@ -504,6 +504,49 @@
     },
     "aviso_certificado_dias": {"type": "integer", "minimum": 1, "maximum": 60, "default": 14, "description": "Dias antes do vencimento para avisar."}
    }
+  },
+  "painel": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "ligado": {"type": "boolean", "default": false, "description": "Ligar o painel no navegador. Desligado, o guardião não publica nada para ele."},
+    "porta": {"type": "integer", "minimum": 1024, "maximum": 65535, "default": 8787, "description": "Porta do painel em 127.0.0.1. Só muda pela linha de comando."},
+    "conta": {"type": "string", "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]{0,63}$", "default": "guardiao-painel", "description": "Conta do sistema com que o painel roda, sem poderes."},
+    "pasta_troca": {
+     "type": "string",
+     "pattern": "^/[A-Za-z0-9._@%+=:,~/ -]{0,1023}$",
+     "not": {"pattern": "(^|/)\\.\\.(/|$)"},
+     "default": "/run/guardiao-painel",
+     "description": "Pasta onde o guardião publica os dados e o painel deixa os pedidos."
+    },
+    "arquivo_senha": {
+     "type": "string",
+     "pattern": "^/[A-Za-z0-9._@%+=:,~/ -]{0,1023}$",
+     "not": {"pattern": "(^|/)\\.\\.(/|$)"},
+     "default": "/var/lib/guardiao-painel/senha.json",
+     "description": "Arquivo com o resumo da senha do painel; grave com guardiao painel-senha."
+    },
+    "sessao_min": {"type": "integer", "minimum": 5, "maximum": 240, "default": 30, "description": "Minutos sem mexer na tela até a sessão do painel cair."},
+    "https": {"type": "boolean", "default": false, "description": "Ligue quando o painel fica atrás de um proxy com HTTPS: o cookie passa a ser Secure."},
+    "nomes": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 8,
+     "uniqueItems": true,
+     "items": {"type": "string", "pattern": "^(?=.{1,253}$)[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?(\\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*$"},
+     "default": [],
+     "description": "Nomes de endereço aceitos além de 127.0.0.1 e localhost (para quem usa proxy), sem porta."
+    },
+    "conversa": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "ligada": {"type": "boolean", "default": true, "description": "Mostrar a conversa com o guardião no painel."},
+      "explicar": {"type": "boolean", "default": true, "description": "Pedir à IA local uma explicação curta abaixo de cada resposta da conversa."},
+      "orcamento_hora": {"type": "integer", "minimum": 0, "maximum": 120, "default": 30, "description": "Explicações da IA por hora pedidas pela conversa."}
+     }
+    }
+   }
   }
  },
  "allOf": [

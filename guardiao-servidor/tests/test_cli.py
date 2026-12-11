@@ -1022,3 +1022,70 @@ class TestAcoesMotivoLimpo(BaseCli):
         self.assertNotIn("\u202e", texto)
         self.assertIn("x", texto)
         self.assertIn("z", texto)
+
+
+class TestPainelConfirmar(BaseCli):
+    """`guardiao painel-confirmar`: mostra a pendência publicada e deixa `confirmar` (ou `cancelar`) na fila."""
+
+    CONFIG = {"painel": {"ligado": True}}
+
+    def setUp(self):
+        super().setUp()
+        import shutil
+        import tempfile
+        self.troca = Path(tempfile.mkdtemp(prefix="guardiao-troca-"))
+        self.addCleanup(shutil.rmtree, self.troca, True)
+        self.cfg = self.montar_config({"painel": {"ligado": True, "pasta_troca": str(self.troca)}})
+        self.amb.cfg = self.cfg
+        (self.troca / "saida").mkdir()
+
+    def publicar(self, pendencias):
+        (self.troca / "saida" / "instantaneo.json").write_text(json.dumps({"pendencias": pendencias}))
+
+    def pendentes(self):
+        return [(p["comando"], p["origem"]) for p in self.amb.pedidos.consumir()]
+
+    def test_sem_pendencia(self):
+        self.laco_vivo()
+        codigo, texto = self.rodar("painel-confirmar")
+        self.assertEqual((codigo, texto.strip()), (0, "Não há pedido aguardando confirmação."))
+        self.publicar([])
+        self.assertEqual(self.rodar("painel-confirmar")[0], 0)
+        self.assertEqual(self.pendentes(), [])
+
+    def test_confirmar_e_cancelar(self):
+        self.laco_vivo()
+        self.publicar([{"tipo": "parar", "id_pedido": "a" * 32, "criada_em": "2026-12-09T12:00:00Z",
+                        "expira_em": "2026-12-09T12:10:00Z", "mudancas": ["parar o guardião\x1b[31m"]}])
+        perguntas = []
+        codigo, texto = self.rodar("painel-confirmar", perguntar=lambda p: perguntas.append(p) or "s")
+        self.assertEqual(codigo, 0)
+        self.assertIn("Pedido do painel: parar", texto)
+        self.assertIn("parar o guardião", texto)
+        self.assertNotIn("\x1b", texto)
+        self.assertEqual(perguntas, ["Aplicar? [s/N] "])
+        self.assertEqual(self.pendentes(), [("confirmar", "cli")])
+        codigo, texto = self.rodar("painel-confirmar", "--cancelar", perguntar=lambda p: "s")
+        self.assertEqual(self.pendentes(), [("cancelar", "cli")])
+        codigo, texto = self.rodar("painel-confirmar", perguntar=lambda p: "n")
+        self.assertIn("Nada foi feito.", texto)
+        self.assertEqual(self.pendentes(), [])
+
+    def test_sem_laco_ou_painel_desligado(self):
+        codigo, texto = self.rodar("painel-confirmar")
+        self.assertEqual(codigo, 1)
+        self.assertIn("não está rodando", texto)
+        self.amb.cfg = self.montar_config({})
+        codigo, texto = self.rodar("painel-confirmar")
+        self.assertEqual(codigo, 1)
+        self.assertIn("desligado", texto)
+
+    def test_instantaneo_estragado_ou_link(self):
+        self.laco_vivo()
+        (self.troca / "saida" / "instantaneo.json").write_text("{nao é json")
+        self.assertIn("Não há pedido", self.rodar("painel-confirmar")[1])
+        (self.troca / "saida" / "instantaneo.json").unlink()
+        alvo = self.troca / "outro.json"
+        alvo.write_text(json.dumps({"pendencias": [{"tipo": "parar", "mudancas": []}]}))
+        os.symlink(alvo, self.troca / "saida" / "instantaneo.json")
+        self.assertIn("Não há pedido", self.rodar("painel-confirmar")[1])

@@ -30,7 +30,7 @@ ORIGENS_DE_DECISAO = ("regra", "regra+cerebro")
 ORIGENS_DE_RESPOSTA = ("modelo", "cache")
 # Valores do campo `registro` de uma linha do diário.
 REGISTROS = ("intencao", "feito", "falhou", "incerto", "divergente", "desfeito", "expirado", "reaplicado",
-             "negado", "faria", "disjuntor", "retomada", "modo", "base_aprovada")
+             "negado", "faria", "disjuntor", "retomada", "modo", "base_aprovada", "config", "painel")
 TIPOS_DE_PASSO = ("regra", "pergunta")
 # Ação que não se desfaz só é aceita quando a regra, sozinha, já deu esta gravidade.
 GRAVIDADE_IRREVERSIVEL = "alta"

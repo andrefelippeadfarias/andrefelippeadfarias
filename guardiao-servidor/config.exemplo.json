@@ -176,5 +176,20 @@
       "/etc/letsencrypt/live/exemplo.com.br/fullchain.pem"
     ],
     "aviso_certificado_dias": 14
+  },
+  "painel": {
+    "ligado": false,
+    "porta": 8787,
+    "conta": "guardiao-painel",
+    "pasta_troca": "/run/guardiao-painel",
+    "arquivo_senha": "/var/lib/guardiao-painel/senha.json",
+    "sessao_min": 30,
+    "https": false,
+    "nomes": [],
+    "conversa": {
+      "ligada": true,
+      "explicar": true,
+      "orcamento_hora": 30
+    }
   }
 }

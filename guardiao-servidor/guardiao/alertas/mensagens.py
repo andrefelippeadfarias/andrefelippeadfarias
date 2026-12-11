@@ -62,6 +62,8 @@ COMANDOS_AJUDA = (
     ("/encerrar ID", "encerra um processo que foi congelado"),
     ("/isolar MIN", "isola o servidor por MIN minutos (o SSH continua)"),
     ("/soltar_tudo", "remove todos os bloqueios do guardião"),
+    ("/confirmar CÓDIGO", "aplica o pedido do painel que está esperando (o código vem na mensagem)"),
+    ("/cancelar", "cancela o pedido do painel que está esperando"),
     ("/ajuda", "esta lista"),
 )
 
@@ -281,3 +283,55 @@ def status(dados) -> str:
               f"Cérebro (segunda opinião): {'ligado' if dados.get('cerebro') else 'desligado'}",
               f"Idade do último backup: {_idade(dados.get('backup_idade_s'))}"]
     return cortar("\n".join(linhas))
+
+
+# -- painel no navegador -----------------------------------------------------------
+TITULOS_PAINEL = {
+    "config_aplicar": "mudar a configuração", "aprovar_base": "aprovar a linha de base",
+    "parar": "parar o guardião", "modo": "mudar o modo", "soltar_tudo": "soltar todos os bloqueios",
+    "isolar": "isolar o servidor", "desbloquear": "desbloquear um IP", "desfazer": "desfazer uma ação",
+}
+
+
+def _titulo_pedido(comando) -> str:
+    return TITULOS_PAINEL.get(comando, _fora(comando))
+
+
+def pendencia_do_painel(comando, linhas, codigo) -> str:
+    """Pedido do painel que espera confirmação: o que foi pedido e o código (só aqui ele viaja)."""
+    partes = [f"[Confirmação] O painel pediu: {_titulo_pedido(comando)}."]
+    partes += [f"- {_fora(linha)}" for linha in list(linhas or ())[:20]]
+    partes += ["", f"Para aplicar responda: /confirmar {higiene.limpar(codigo, 6)}", "Vale 10 minutos.",
+               "Se não foi você, ignore esta mensagem e troque a senha do painel."]
+    return cortar("\n".join(partes))
+
+
+def resultado_do_painel(comando, aplicado: bool, texto_) -> str:
+    """Resultado de um pedido do painel depois da confirmação ou do cancelamento."""
+    inicio_ = "Pedido do painel aplicado" if aplicado else "Pedido do painel não aplicado"
+    return cortar(f"{inicio_}: {_titulo_pedido(comando)}.\n{_fora(texto_)}")
+
+
+def codigo_errado(cancelado: bool = False) -> str:
+    if cancelado:
+        return cortar("Código errado. O pedido do painel foi cancelado depois de três códigos errados.")
+    return cortar("Código errado. Nada foi aplicado. Confira o código da mensagem e tente de novo.")
+
+
+def sem_pendencia() -> str:
+    return cortar("Não há pedido do painel esperando confirmação.")
+
+
+def pendencia_cancelada(comando) -> str:
+    return cortar(f"Pedido do painel cancelado: {_titulo_pedido(comando)}. Nada foi aplicado.")
+
+
+def entrada_no_painel() -> str:
+    return cortar("Alguém entrou no painel do guardião com a senha certa.\n"
+                  "Se não foi você, troque a senha: sudo guardiao painel-senha")
+
+
+def trava_no_painel() -> str:
+    return cortar("[Gravidade ALTA] Várias senhas erradas seguidas no painel do guardião.\n"
+                  "A entrada ficou mais lenta. Se não foi você, alguém está tentando adivinhar a senha. "
+                  "O guardião segue protegendo.")

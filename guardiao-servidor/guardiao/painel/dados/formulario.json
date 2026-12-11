@@ -1,0 +1,234 @@
+{
+  "versao": 1,
+  "secoes": [
+    {
+      "id": "servidor",
+      "titulo": "O servidor e o modo",
+      "descricao": "Como o Guardião começa e em que horário fala com você.",
+      "chaves": {
+        "versao": {"rotulo": "Versão do formato do config", "ajuda": "Número da versão deste arquivo de configuração. Hoje só existe a versão 1; não precisa mexer."},
+        "modo_inicial": {"rotulo": "Modo ao ligar", "ajuda": "Em \"observar\" o Guardião só olha e avisa. Em \"proteger\" ele também bloqueia sozinho. Para proteger, cadastre antes os IPs de administrador e o Telegram, senão ele pode trancar você do lado de fora."},
+        "fuso_utc": {"rotulo": "Fuso horário (horas em relação ao UTC)", "ajuda": "Diferença do seu relógio para o horário mundial (UTC), para as mensagens mostrarem a sua hora. Brasília é -3."}
+      }
+    },
+    {
+      "id": "administradores",
+      "titulo": "Administradores",
+      "descricao": "Quem nunca é bloqueado.",
+      "chaves": {
+        "administradores.ips": {"rotulo": "IPs de administrador", "ajuda": "Endereços de internet (IPs) de onde você acessa o servidor. Eles nunca são bloqueados. Se faltar o seu, você pode ser trancado do lado de fora. Exemplo: 203.0.113.10 ou uma faixa como 203.0.113.0/24."},
+        "administradores.usuarios": {"rotulo": "Contas de administrador", "ajuda": "Nomes das contas do servidor usadas por quem administra (por exemplo, ubuntu). O Guardião trata o acesso delas como de confiança."},
+        "administradores.aprender_por_chave": {"rotulo": "Aprender IP de quem entra com chave", "ajuda": "Quando um administrador entra pelo SSH usando a chave dele, o IP de onde veio passa a ser de confiança por um tempo. Útil se o seu IP muda."},
+        "administradores.validade_aprendido_dias": {"rotulo": "Dias que vale um IP aprendido", "ajuda": "Por quantos dias um IP aprendido pela chave continua sendo de confiança. Depois disso, ele volta a ser tratado como qualquer outro."}
+      }
+    },
+    {
+      "id": "ssh",
+      "titulo": "SSH",
+      "descricao": "O acesso remoto ao terminal do servidor.",
+      "chaves": {
+        "ssh.portas": {"rotulo": "Portas do SSH", "ajuda": "Portas por onde você entra no terminal do servidor (SSH). O Guardião nunca fecha essas portas. Se você mudou a porta do SSH, ponha a nova aqui. O comum é 22."},
+        "ssh.limiar_falhas": {"rotulo": "Falhas que contam como força bruta", "ajuda": "Quantas senhas erradas um mesmo IP pode tentar, dentro da janela, antes de ser tratado como ataque de adivinhação (força bruta). Número baixo demais pode bloquear quem só errou a senha."},
+        "ssh.janela_s": {"rotulo": "Janela das falhas (segundos)", "ajuda": "Período em que as falhas são somadas. Exemplo: 600 segundos são 10 minutos."},
+        "ssh.limiar_distribuida": {"rotulo": "IPs diferentes que contam como ataque em grupo", "ajuda": "Quantos IPs diferentes errando a senha na mesma janela indicam um ataque espalhado por muitas máquinas."}
+      }
+    },
+    {
+      "id": "bloqueios",
+      "titulo": "Bloqueios e tetos",
+      "descricao": "Por quanto tempo um IP fica bloqueado e o limite de ações por hora.",
+      "chaves": {
+        "bloqueio.primeiro": {"rotulo": "Duração do primeiro bloqueio", "ajuda": "Por quanto tempo um IP fica bloqueado na primeira vez (no máximo 24 horas)."},
+        "bloqueio.segundo": {"rotulo": "Duração do segundo bloqueio", "ajuda": "Por quanto tempo o mesmo IP fica bloqueado se voltar a atacar. Tem de ser igual ou maior que o primeiro."},
+        "bloqueio.teto": {"rotulo": "Duração do terceiro bloqueio em diante", "ajuda": "Prazo de bloqueio para quem insiste. Tem de ser igual ou maior que o segundo."},
+        "tetos.bloqueios_hora": {"rotulo": "Bloqueios de IP por hora (no máximo)", "ajuda": "Freio de segurança: ao chegar neste número, o Guardião para de bloquear sozinho e avisa você. Evita que um erro bloqueie meio mundo."},
+        "tetos.desbloqueios_hora": {"rotulo": "Desbloqueios de IP por hora (no máximo)", "ajuda": "Limite de IPs soltos por hora, para nada sair do controle."},
+        "tetos.fechamentos_hora": {"rotulo": "Portas fechadas por hora (no máximo)", "ajuda": "Quantas portas de rede o Guardião pode fechar sozinho em uma hora."},
+        "tetos.saidas_hora": {"rotulo": "Bloqueios de saída por hora (no máximo)", "ajuda": "Quantas vezes por hora o Guardião pode impedir o servidor de falar com um endereço suspeito lá fora."},
+        "tetos.congelamentos_hora": {"rotulo": "Programas congelados por hora (no máximo)", "ajuda": "Quantos programas suspeitos o Guardião pode pausar (congelar) por hora."},
+        "tetos.encerramentos_hora": {"rotulo": "Programas encerrados por hora (no máximo)", "ajuda": "Quantos programas suspeitos o Guardião pode fechar à força por hora."},
+        "tetos.sessoes_hora": {"rotulo": "Sessões derrubadas por hora (no máximo)", "ajuda": "Quantas pessoas conectadas ao terminal o Guardião pode desconectar por hora."},
+        "tetos.evidencias_hora": {"rotulo": "Coletas de evidência por hora (no máximo)", "ajuda": "Quantas vezes por hora o Guardião guarda cópias e registros de algo suspeito, para análise depois."},
+        "tetos.alertas_hora": {"rotulo": "Alertas imediatos por hora (no máximo)", "ajuda": "Quantos avisos chegam na hora. Passando disso, o resto vai para o resumo, para não lotar o seu celular."},
+        "tetos.recriacoes_hora": {"rotulo": "Recriações do firewall por hora (no máximo)", "ajuda": "Quantas vezes por hora o Guardião pode refazer a sua tabela de bloqueios no firewall (o porteiro da rede)."}
+      }
+    },
+    {
+      "id": "sites",
+      "titulo": "Sites",
+      "descricao": "Os sites hospedados e o servidor web.",
+      "chaves": {
+        "web.pastas_upload": {"rotulo": "Pastas de upload vigiadas", "ajuda": "Pastas onde os sites recebem arquivos enviados por visitantes. Arquivo perigoso que aparecer nelas vai para a quarentena. Exemplo: /var/www/site/wp-content/uploads."},
+        "web.sites_wordpress": {"rotulo": "Sites WordPress", "ajuda": "Cada site WordPress do servidor: a pasta onde ele fica e a conta do sistema dona dele. O Guardião usa isso para conferir plugins e arquivos do site."},
+        "web.logs": {"rotulo": "Registros de acesso do servidor web", "ajuda": "Arquivos onde o servidor web anota cada visita. Exemplo: /var/log/nginx/access.log."},
+        "web.usuarios_web": {"rotulo": "Contas do servidor web", "ajuda": "Contas do sistema com que o servidor web e o PHP rodam. O comum é www-data. Se uma delas abrir um terminal, é sinal de invasão."},
+        "web.comandos_aceitos": {"rotulo": "Programas que o site pode chamar", "ajuda": "Programas que o servidor web pode chamar sem disparar alarme, como o envio de e-mail do PHP. Exemplo: /usr/sbin/sendmail."},
+        "web.cdn_redes": {"rotulo": "Faixas de IP da CDN ou proxy", "ajuda": "Se o site fica atrás de um serviço como a Cloudflare, ponha aqui as faixas de IP dele. O Guardião nunca as bloqueia, senão o site sai do ar para todos."},
+        "web.bloqueio_automatico": {"rotulo": "Bloquear IP pelo registro do site", "ajuda": "Bloqueia sozinho quem faz muitos erros no site. Deixe desligado se usa CDN: lá o IP visto é o da CDN, e bloquear derruba o site."},
+        "web.limiar_erros": {"rotulo": "Erros de um IP que contam como rajada", "ajuda": "Quantos erros de página um mesmo IP pode causar, dentro da janela, antes de ser tratado como ataque."},
+        "web.janela_s": {"rotulo": "Janela dos erros do site (segundos)", "ajuda": "Período em que os erros do site são somados. Exemplo: 300 segundos são 5 minutos."}
+      }
+    },
+    {
+      "id": "docker",
+      "titulo": "Docker",
+      "descricao": "Contêineres que podem ter poderes extras.",
+      "chaves": {
+        "docker.privilegiados_permitidos": {"rotulo": "Contêineres que podem ser privilegiados", "ajuda": "Contêiner \"privilegiado\" tem quase o poder do dono do servidor. Liste aqui só os que precisam disso de verdade; os outros geram alerta."},
+        "docker.sock_permitido": {"rotulo": "Contêineres que podem usar o docker.sock", "ajuda": "O docker.sock dá controle total do Docker a quem o usa. Liste os contêineres que precisam dele (como um painel de Docker); os outros geram alerta."}
+      }
+    },
+    {
+      "id": "bancos",
+      "titulo": "Bancos de dados",
+      "descricao": "Conferências nos bancos de dados do servidor.",
+      "chaves": {
+        "bancos.redis_portas": {"rotulo": "Portas do Redis", "ajuda": "Portas em que o Redis (um banco de dados rápido) atende neste servidor. O Guardião confere se ele está protegido. O comum é 6379."},
+        "bancos.postgres": {"rotulo": "Conferir o PostgreSQL", "ajuda": "Confere se as regras de acesso do banco PostgreSQL deixam alguém entrar sem senha."},
+        "bancos.mysql": {"rotulo": "Conferir o MySQL ou MariaDB", "ajuda": "Confere se há contas do MySQL ou MariaDB sem senha ou abertas para qualquer lugar."}
+      }
+    },
+    {
+      "id": "ferramentas",
+      "titulo": "Ferramentas",
+      "descricao": "Outros programas de segurança que o Guardião pode usar.",
+      "chaves": {
+        "adaptadores.auditd": {"rotulo": "Usar o auditd", "ajuda": "O auditd é o registro detalhado do sistema: anota quem abriu ou mudou arquivos importantes. Desligar deixa o Guardião menos atento."},
+        "adaptadores.lynis": {"rotulo": "Usar o Lynis", "ajuda": "O Lynis faz uma revisão geral de segurança do servidor e sugere melhorias."},
+        "adaptadores.crowdsec": {"rotulo": "Usar o CrowdSec", "ajuda": "O CrowdSec compartilha listas de atacantes conhecidos entre milhares de servidores. O Guardião lê o que ele sabe."},
+        "adaptadores.fail2ban": {"rotulo": "Usar o Fail2ban", "ajuda": "O Fail2ban bloqueia quem erra muitas senhas. O Guardião lê o que ele bloqueou, para não fazer trabalho dobrado."},
+        "adaptadores.wpcli": {"rotulo": "Usar o wp-cli", "ajuda": "O wp-cli é a ferramenta de linha de comando do WordPress. Com ela o Guardião confere versões e arquivos dos sites."},
+        "adaptadores.yarax": {"rotulo": "Usar o YARA-X", "ajuda": "O YARA-X procura assinaturas de programas maliciosos conhecidos dentro dos arquivos enviados aos sites."},
+        "adaptadores.ssh_audit": {"rotulo": "Usar o ssh-audit", "ajuda": "O ssh-audit confere se o SSH está usando formas de criptografia fortes."},
+        "adaptadores.docker": {"rotulo": "Vigiar o Docker", "ajuda": "Confere os contêineres do Docker em busca de configurações perigosas."},
+        "adaptadores.bancos": {"rotulo": "Vigiar os bancos de dados", "ajuda": "Liga as conferências do Redis, PostgreSQL e MySQL descritas na seção Bancos de dados."},
+        "adaptadores.backup": {"rotulo": "Vigiar o backup", "ajuda": "Confere se o backup está rodando e se a última cópia é recente. Ligue só depois de preencher a seção Backup."},
+        "adaptadores.reputacao": {"rotulo": "Usar a lista de reputação", "ajuda": "Bloqueia de saída redes conhecidas por crime na internet (a lista Spamhaus DROP). Precisa baixar a lista de tempos em tempos."},
+        "adaptadores.batimento": {"rotulo": "Mandar sinal de vida", "ajuda": "Manda um sinal de tempos em tempos para um serviço externo; se o sinal parar, esse serviço avisa você que o servidor caiu."}
+      }
+    },
+    {
+      "id": "iscas",
+      "titulo": "Iscas",
+      "descricao": "Arquivos falsos que denunciam um invasor.",
+      "chaves": {
+        "iscas.arquivos": {"rotulo": "Arquivos-isca", "ajuda": "Arquivos que ninguém deveria abrir, com nomes atraentes como senhas.txt. Se alguém os ler, é quase certo que é um invasor. Exemplo: /root/senhas-antigas.txt."},
+        "iscas.excecoes": {"rotulo": "Programas que podem ler as iscas", "ajuda": "Programas de confiança que leem tudo, como o backup, e por isso podem tocar nas iscas sem alarme. Exemplo: /usr/bin/restic."}
+      }
+    },
+    {
+      "id": "backup",
+      "titulo": "Backup",
+      "descricao": "As cópias de segurança do servidor.",
+      "chaves": {
+        "backup.ferramenta": {"rotulo": "Ferramenta de backup", "ajuda": "Qual programa faz as suas cópias de segurança: restic, borg ou nenhuma."},
+        "backup.repositorio": {"rotulo": "Onde ficam as cópias", "ajuda": "Endereço do repositório de backup (onde as cópias são guardadas). Nunca ponha a senha aqui dentro. Exemplo: /mnt/backup/restic."},
+        "backup.arquivo_senha": {"rotulo": "Arquivo com a senha do backup", "ajuda": "Arquivo protegido onde fica a senha do repositório. Só muda pela linha de comando, por segurança."},
+        "backup.idade_max_h": {"rotulo": "Idade máxima do último backup (horas)", "ajuda": "Se a cópia mais nova ficar mais velha que isto, o Guardião avisa. Para backup diário, 26 horas dá uma folga."}
+      }
+    },
+    {
+      "id": "ia_local",
+      "titulo": "IA local (Ollama)",
+      "descricao": "O cérebro: um modelo de inteligência artificial que roda no próprio servidor.",
+      "chaves": {
+        "ollama.ligado": {"rotulo": "Usar a IA local", "ajuda": "Com a IA ligada, o Guardião pede uma segunda opinião em casos duvidosos. Desligada, valem só as regras fixas, que continuam protegendo."},
+        "ollama.url": {"rotulo": "Endereço do Ollama", "ajuda": "Onde o Ollama (o programa que roda a IA) atende. Só aceita endereço do próprio servidor. Exemplo: http://127.0.0.1:11434."},
+        "ollama.modelo": {"rotulo": "Modelo de IA", "ajuda": "Nome do modelo aprovado. Trocar o modelo exige aprovar de novo a impressão digital abaixo. Exemplo: qwen3:4b."},
+        "ollama.digest": {"rotulo": "Impressão digital do modelo", "ajuda": "Código de 64 letras e números que identifica o modelo aprovado, para ninguém trocá-lo às escondidas. Fica vazio até rodar a avaliação do modelo."},
+        "ollama.uid": {"rotulo": "Número da conta do Ollama", "ajuda": "Número (UID) da conta do sistema que roda o Ollama, para o firewall deixar só ela usar a IA. Vazio se não se sabe."},
+        "ollama.uids_extras": {"rotulo": "Outras contas que podem usar a IA", "ajuda": "Números (UID) de contas de programas seus que também consultam a IA local. O root e a conta do Ollama já podem."},
+        "ollama.orcamento_hora": {"rotulo": "Perguntas à IA por hora", "ajuda": "Limite de consultas à IA por hora, para ela não pesar no servidor."},
+        "ollama.fila": {"rotulo": "Perguntas esperando na fila", "ajuda": "Quantas perguntas podem esperar a vez. Passando disso, as mais novas ficam só com a regra fixa."},
+        "ollama.tempo_limite_s": {"rotulo": "Tempo máximo de uma resposta (segundos)", "ajuda": "Se a IA demorar mais que isto, o Guardião desiste e segue só com as regras fixas."},
+        "ollama.tempo_conexao_s": {"rotulo": "Tempo máximo para conectar (segundos)", "ajuda": "Quanto esperar para conseguir falar com o Ollama antes de considerar que ele está fora do ar."}
+      }
+    },
+    {
+      "id": "telegram",
+      "titulo": "Telegram",
+      "descricao": "Por onde o Guardião avisa você e recebe confirmações.",
+      "chaves": {
+        "telegram.id_dono": {"rotulo": "Seu número no Telegram", "ajuda": "O número de identificação (id) da sua conta no Telegram. Só esse número recebe avisos e pode dar ordens. Errar aqui manda os avisos para ninguém."},
+        "telegram.arquivo_token": {"rotulo": "Arquivo com a chave do robô", "ajuda": "Arquivo protegido com a chave (token) do robô do Telegram. Só muda pela linha de comando, por segurança."},
+        "telegram.tempo_limite_s": {"rotulo": "Tempo máximo de uma chamada (segundos)", "ajuda": "Quanto esperar pelo Telegram antes de tentar de novo mais tarde."}
+      }
+    },
+    {
+      "id": "vigia",
+      "titulo": "Vigia e registros",
+      "descricao": "De quanto em quanto tempo o Guardião olha cada coisa.",
+      "chaves": {
+        "vigia.rapida_s": {"rotulo": "Olhada rápida (segundos)", "ajuda": "Intervalo das conferências mais urgentes: registros, portas abertas e programas rodando. Menor que a olhada média."},
+        "vigia.media_s": {"rotulo": "Olhada média (segundos)", "ajuda": "Intervalo de conferências como sessões abertas, contas, chaves e tarefas agendadas. Fica entre a rápida e a lenta."},
+        "vigia.lenta_s": {"rotulo": "Olhada lenta (segundos)", "ajuda": "Intervalo das conferências mais pesadas: uploads, firewall e a IA. Maior que a olhada média."},
+        "vigia.hora_diaria": {"rotulo": "Hora da rotina diária", "ajuda": "Hora do dia (de 0 a 23, no seu fuso) em que o Guardião faz a revisão diária e manda o resumo."},
+        "registros.max_linhas_ciclo": {"rotulo": "Linhas de registro lidas por vez", "ajuda": "Limite de linhas de registro lidas em cada olhada, para o Guardião não travar quando o servidor escreve demais."},
+        "registros.enxurrada_por_min": {"rotulo": "Linhas por minuto que contam como enxurrada", "ajuda": "Se os registros crescerem mais rápido que isto, o Guardião avisa: pode ser um ataque tentando esconder rastros no meio do barulho."}
+      }
+    },
+    {
+      "id": "arquivos",
+      "titulo": "Arquivos e disco",
+      "descricao": "Arquivos importantes, certificados e espaço em disco.",
+      "chaves": {
+        "arquivos.criticos_extras": {"rotulo": "Outros arquivos importantes", "ajuda": "Arquivos e pastas que o Guardião vigia contra mudanças, além da lista que ele já tem. Exemplo: /etc/nginx/nginx.conf."},
+        "arquivos.certificados": {"rotulo": "Certificados de site a conferir", "ajuda": "Arquivos dos certificados (o cadeado do https) cuja data de validade o Guardião acompanha. Exemplo: /etc/letsencrypt/live/site/fullchain.pem."},
+        "arquivos.aviso_certificado_dias": {"rotulo": "Avisar quantos dias antes de vencer", "ajuda": "Com quantos dias de antecedência avisar que um certificado vai vencer, para dar tempo de renovar."},
+        "disco.uso_max_pct": {"rotulo": "Uso de disco que gera alerta (%)", "ajuda": "Quando o disco passar desta porcentagem de uso, o Guardião avisa. Disco cheio derruba sites e bancos."},
+        "dados.pasta": {"rotulo": "Pasta de dados do Guardião", "ajuda": "Onde o Guardião guarda quarentena, evidências e relatórios. Só muda pela linha de comando, por segurança."}
+      }
+    },
+    {
+      "id": "contencao",
+      "titulo": "Quarentena, isolamento e congelamento",
+      "descricao": "Como o Guardião segura uma ameaça sem apagar nada.",
+      "chaves": {
+        "quarentena.tamanho_max_mb": {"rotulo": "Maior arquivo para a quarentena (MB)", "ajuda": "Arquivos suspeitos até este tamanho são tirados do lugar e guardados à parte (quarentena), sem apagar. Os maiores só geram alerta."},
+        "quarentena.teto_hora": {"rotulo": "Arquivos para a quarentena por hora (no máximo)", "ajuda": "Freio de segurança: quantos arquivos o Guardião pode mover para a quarentena em uma hora."},
+        "isolamento.max_min": {"rotulo": "Duração máxima do isolamento (minutos)", "ajuda": "Isolar corta o servidor da internet, menos você e o essencial. Este é o tempo máximo; depois ele se solta sozinho, para você não ficar trancado."},
+        "congelamento.prazo": {"rotulo": "Por quanto tempo um programa fica congelado", "ajuda": "Programa suspeito congelado fica pausado, sem ser apagado. Passado este prazo, volta a rodar sozinho se você não decidir antes."}
+      }
+    },
+    {
+      "id": "protegidos",
+      "titulo": "Essenciais e protegidos",
+      "descricao": "O que o Guardião nunca bloqueia, congela nem encerra.",
+      "chaves": {
+        "essenciais.dns": {"rotulo": "Servidores de DNS essenciais", "ajuda": "Servidores que traduzem nomes de sites em IPs (DNS). Nunca são bloqueados, além dos que o Guardião já detecta. Exemplo: 1.1.1.1."},
+        "essenciais.gateway": {"rotulo": "Saídas de rede essenciais (gateway)", "ajuda": "O roteador por onde o servidor sai para a internet. Nunca é bloqueado, além do que o Guardião já detecta."},
+        "essenciais.extras": {"rotulo": "Outros destinos sempre alcançáveis", "ajuda": "Endereços que continuam funcionando mesmo com o servidor isolado, como o seu serviço de monitoramento. Exemplo: 198.51.100.7."},
+        "protegidos.unidades": {"rotulo": "Serviços que nunca são parados", "ajuda": "Serviços do sistema cujos programas nunca são congelados nem encerrados, nem o que eles abrirem. Exemplo: nginx.service."},
+        "protegidos.executaveis": {"rotulo": "Programas que nunca são parados", "ajuda": "Programas que nunca são congelados nem encerrados. Só vale se o arquivo rodando for exatamente esse. Exemplo: /usr/sbin/nginx."}
+      }
+    },
+    {
+      "id": "reputacao",
+      "titulo": "Reputação e sinal de vida",
+      "descricao": "Listas de redes perigosas e o aviso de servidor fora do ar.",
+      "chaves": {
+        "reputacao.idade_max_h": {"rotulo": "Idade máxima da lista de reputação (horas)", "ajuda": "Se a lista de redes perigosas não for atualizada neste prazo, o Guardião avisa que ela ficou velha."},
+        "batimento.arquivo_url": {"rotulo": "Arquivo com o endereço do sinal de vida", "ajuda": "Arquivo protegido com o endereço que recebe o sinal de vida. Só muda pela linha de comando, por segurança."},
+        "batimento.intervalo_s": {"rotulo": "Intervalo do sinal de vida (segundos)", "ajuda": "De quanto em quanto tempo o sinal de vida é mandado. O serviço externo deve esperar um pouco mais que isto antes de avisar."}
+      }
+    },
+    {
+      "id": "painel",
+      "titulo": "Painel",
+      "descricao": "Esta tela no navegador.",
+      "chaves": {
+        "painel.ligado": {"rotulo": "Painel ligado", "ajuda": "Liga ou desliga esta tela. Só muda pela linha de comando, por segurança."},
+        "painel.porta": {"rotulo": "Porta do painel", "ajuda": "Porta em que o painel atende, só dentro do próprio servidor. Só muda pela linha de comando."},
+        "painel.conta": {"rotulo": "Conta do sistema do painel", "ajuda": "Conta sem poderes com que o painel roda. Só muda pela linha de comando."},
+        "painel.pasta_troca": {"rotulo": "Pasta de troca do painel", "ajuda": "Pasta onde o Guardião publica os dados e o painel deixa os pedidos. Só muda pela linha de comando."},
+        "painel.arquivo_senha": {"rotulo": "Arquivo da senha do painel", "ajuda": "Arquivo com o resumo protegido da senha. A senha se troca com o comando guardiao painel-senha."},
+        "painel.sessao_min": {"rotulo": "Minutos parado até sair sozinho", "ajuda": "Se ninguém mexer na tela por este tempo, a sessão cai e é preciso entrar de novo. Proteção para computador esquecido aberto."},
+        "painel.https": {"rotulo": "Painel atrás de HTTPS", "ajuda": "Ligue só se você acessa o painel por um proxy com cadeado (https). Ligado sem https, você não consegue entrar."},
+        "painel.nomes": {"rotulo": "Nomes de endereço aceitos", "ajuda": "Nomes pelos quais o painel pode ser aberto, além de 127.0.0.1 e localhost, para quem usa proxy. Sem porta. Exemplo: painel.exemplo.com.br."},
+        "painel.conversa.ligada": {"rotulo": "Mostrar a conversa", "ajuda": "Mostra a caixa de conversa, onde você pergunta ao Guardião o que está acontecendo."},
+        "painel.conversa.explicar": {"rotulo": "Explicação da IA na conversa", "ajuda": "Pede à IA local uma explicação curta abaixo de cada resposta. Usa o orçamento da IA."},
+        "painel.conversa.orcamento_hora": {"rotulo": "Explicações da IA por hora", "ajuda": "Quantas explicações a conversa pode pedir à IA por hora. Zero desliga as explicações sem desligar a conversa."}
+      }
+    }
+  ]
+}

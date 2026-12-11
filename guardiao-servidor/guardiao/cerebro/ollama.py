@@ -10,6 +10,8 @@ from guardiao.cerebro import perguntas
 from guardiao.rede import RedeErro
 
 VALIDADE_DISPONIVEL_S = 300
+TEXTO_NUM_PREDICT = 220
+TEXTO_NUM_CTX = 2048
 
 
 def _versao(texto) -> tuple:
@@ -28,7 +30,8 @@ class Cerebro:
     def __init__(self, amb):
         self.amb = amb
         self._disponivel: dict = {}  # {avaliando: (instante, resultado)}
-        self._contas = {"pedidos": 0, "invalidas": 0, "canceladas_por_injecao": 0, "sem_resposta": 0}
+        self._contas = {"pedidos": 0, "invalidas": 0, "canceladas_por_injecao": 0, "sem_resposta": 0,
+                       "textos": 0, "textos_falhos": 0}
 
     # -- disponibilidade ------------------------------------------------------------
     def disponivel(self, avaliando: bool = False) -> tuple:
@@ -133,6 +136,36 @@ class Cerebro:
                 return letra
             self._contas["invalidas"] += 1
         return None
+
+    # -- texto livre (explicação do painel) ----------------------------------------------
+    def escrever(self, instrucao: str, dado: str, max_caracteres: int, tempo_s: float) -> str | None:
+        """Texto curto do modelo para o dono ler, já limpo e cortado; None em qualquer falha.
+
+        Nunca decide nada: quem chama só mostra o texto. `dado` já vem marcado (higiene.marcar_dado).
+        """
+        try:
+            if not self.disponivel()[0]:
+                return None
+            self._contas["textos"] += 1
+            texto = self._escrever(instrucao, dado, max_caracteres, tempo_s)
+        except Exception:  # noqa: BLE001 - o cérebro nunca derruba o laço
+            texto = None
+        if texto is None:
+            self._contas["textos_falhos"] += 1
+        return texto
+
+    def _escrever(self, instrucao, dado, max_caracteres, tempo_s):
+        modelo = self.amb.cfg["ollama"]["modelo"]
+        corpo = {"model": modelo, "prompt": f"{instrucao}\n\n{dado}", "stream": False, "think": False,
+                 "options": {"temperature": 0, "num_predict": TEXTO_NUM_PREDICT, "num_ctx": TEXTO_NUM_CTX}}
+        try:
+            r = self.amb.rede.pedir("ollama_gerar", corpo, tempo_s=tempo_s).dados
+        except RedeErro:
+            return None
+        if not isinstance(r, dict) or r.get("done") is not True or r.get("model") != modelo \
+                or not isinstance(r.get("response"), str):
+            return None
+        return higiene.limpar(r["response"], int(max_caracteres)) or None
 
     def estatisticas(self) -> dict:
         return dict(self._contas)

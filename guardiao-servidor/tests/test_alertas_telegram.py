@@ -254,3 +254,38 @@ class TestTestar(BaseTelegram):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestConfirmacaoDoPainel(unittest.TestCase):
+    """/confirmar NNNNNN e /cancelar: a confirmação dos pedidos do painel pelo outro canal."""
+
+    def test_interpretar(self):
+        from guardiao import config
+        cfg = config.padrao()
+        self.assertEqual(telegram.interpretar("/confirmar 012345", cfg),
+                         {"comando": "confirmar", "argumentos": {"codigo": "012345"}})
+        self.assertEqual(telegram.interpretar("/cancelar", cfg), {"comando": "cancelar", "argumentos": {}})
+        for texto in ("/confirmar 12345", "/confirmar 1234567", "/confirmar abcdef", "/confirmar  123456",
+                      "/confirmar 123456 ", "/confirmar ١٢٣٤٥٦", "/cancelar agora"):
+            with self.subTest(texto):
+                self.assertEqual(telegram.interpretar(texto, cfg), {"resposta": "desconhecido"})
+        self.assertIn("confirmar", principal.COMANDOS)
+        self.assertIn("cancelar", principal.COMANDOS)
+
+    def test_mensagens(self):
+        from guardiao.alertas import mensagens
+        texto = mensagens.pendencia_do_painel("config_aplicar", ["ssh.limiar_falhas: 8 -> 10"], "012345")
+        self.assertIn("Para aplicar responda: /confirmar 012345", texto)
+        self.assertIn("Vale 10 minutos.", texto)
+        self.assertIn("Se não foi você, ignore esta mensagem e troque a senha do painel.", texto)
+        self.assertIn("mudar a configuração", texto)
+        self.assertIn("/confirmar", mensagens.ajuda())
+        self.assertIn("/cancelar", mensagens.ajuda())
+        self.assertIn("painel-senha", mensagens.entrada_no_painel())
+        self.assertIn("senhas erradas", mensagens.trava_no_painel())
+        self.assertIn("aplicado", mensagens.resultado_do_painel("parar", True, "parado"))
+        self.assertIn("não aplicado", mensagens.resultado_do_painel("outro", False, "x"))
+        self.assertIn("três", mensagens.codigo_errado(True))
+        self.assertIn("Nada foi aplicado", mensagens.codigo_errado())
+        self.assertIn("cancelado", mensagens.pendencia_cancelada("modo"))
+        self.assertIn("Não há", mensagens.sem_pendencia())

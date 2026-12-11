@@ -7,14 +7,20 @@ erro vira texto curto com o nome do comando e a classe do erro, nunca a mensagem
 """
 from __future__ import annotations
 
+import hashlib
+import hmac
+import json
 import os
 import re
+from pathlib import Path
 
+from guardiao import config as config_mod
 from guardiao import higiene, modelos, politica, principal, tempo
 from guardiao.acoes import firewall
 from guardiao.alertas import telegram
 from guardiao.cerebro import avaliacao
 from guardiao.estado import Armazem, ErroDiario
+from guardiao.painel import contrato
 from guardiao.sistema import EfeitoNegado
 from guardiao.vigia import linha_de_base
 
@@ -26,6 +32,12 @@ ARQUIVO_AVALIACAO = "avaliacao.json"
 VERSAO_ARQUIVO = 1
 MAX_MINUTOS = 60
 _ID = re.compile(r"[a-z0-9-]{1,64}")
+
+ARQUIVO_CHECKLIST = "checklist.json"
+MAX_COPIAS_CONFIG = 10
+MAX_RESUMO = 60
+MAX_ITENS_RESUMO = 5
+ORIGENS_DE_CONFIRMACAO = ("telegram", "cli")
 
 TEXTO_DIARIO = "o diário não grava: nada foi feito"
 TEXTO_DESCONHECIDO = "comando desconhecido"
@@ -256,6 +268,148 @@ def _registrar_avaliacao(amb, executor, argumentos, origem, foto, memoria) -> st
     return "avaliação registrada: perguntas liberadas " + ", ".join(cerebro["liberadas"])
 
 
+def _propor_base(amb, executor, argumentos, origem, foto, memoria) -> str:
+    if foto is None:
+        raise Recusa("ainda não há fotografia do servidor; tente de novo em alguns minutos")
+    faltam = [t for t in linha_de_base._tipos_da_base() if t not in foto.fatos and t not in foto.erros]
+    if faltam:
+        raise Recusa(f"ainda não coletei tudo (faltam: {', '.join(faltam)}); tente de novo em alguns minutos")
+    base = linha_de_base.criar(foto, amb.relogio())
+    Armazem(amb.pasta_dados, lambda: {"versao": linha_de_base.VERSAO}, nome=ARQUIVO_PROPOSTA).salvar(base)
+    total = sum(len(itens) for itens in base["fatos"].values())
+    return (f"proposta de linha de base gravada: {total} fatos de {len(base['fatos'])} tipos; "
+            "revise e peça a aprovação")
+
+
+def _rodar_checklist(amb, executor, argumentos, origem, foto, memoria) -> str:
+    if foto is None:
+        raise Recusa("ainda não há fotografia do servidor; tente de novo em alguns minutos")
+    from guardiao import checklist
+    resultados = checklist.verificar(foto, _base_aprovada(amb), amb.cfg)
+    Armazem(amb.pasta_dados, lambda: {"versao": VERSAO_ARQUIVO}, nome=ARQUIVO_CHECKLIST).salvar(
+        {"versao": VERSAO_ARQUIVO, "quando": _agora_iso(amb), "resultados": [r.para_dict() for r in resultados]})
+    falharam = sum(1 for r in resultados if r.veredito == "falhou")
+    return f"checklist: {falharam} falharam de {len(resultados)}"
+
+
+# -- config pelo painel -------------------------------------------------------------------
+def sha_do_config(cfg) -> str:
+    """SHA-256 da forma canônica do config (o mesmo cálculo do instantâneo)."""
+    return hashlib.sha256(modelos.canonico(modelos.descongelar(cfg)).encode("utf-8")).hexdigest()
+
+
+def _folha(dados, caminho: str):
+    for parte in caminho.split("."):
+        if not isinstance(dados, dict) or parte not in dados:
+            return None
+        dados = dados[parte]
+    return dados
+
+
+def _resumir(valor) -> str:
+    if isinstance(valor, (list, tuple)) and len(valor) > MAX_ITENS_RESUMO:
+        return f"{len(valor)} itens"
+    try:
+        texto = json.dumps(valor, ensure_ascii=False, sort_keys=True, default=str)
+    except (TypeError, ValueError):
+        texto = "?"
+    return higiene.limpar(texto, MAX_RESUMO)
+
+
+def conferir_config(amb, config_novo, base_sha) -> tuple:
+    """Confere o config pedido pelo painel sem gravar nada. (ok, texto, linhas de antes e depois)."""
+    ok, texto, _novo, linhas = _conferir(amb, config_novo, base_sha)
+    return ok, texto, linhas
+
+
+def _conferir(amb, config_novo, base_sha) -> tuple:
+    arquivo = amb.arquivo_config
+    if arquivo is None or not Path(arquivo).is_file():
+        return False, "não sei de onde veio o config em vigor; mude pela linha de comando", None, []
+    if not isinstance(base_sha, str) or not hmac_igual(base_sha, sha_do_config(amb.cfg)):
+        return False, "o config mudou depois que você abriu o formulário; confira de novo", None, []
+    if not isinstance(config_novo, dict):
+        return False, "config inválido: esperado um objeto", None, []
+    try:
+        novo = config_mod.validar(config_novo)
+    except config_mod.ConfigInvalida as e:
+        problemas = "; ".join(higiene.limpar(str(p), 200) for p in list(e.problemas)[:3])
+        return False, "config inválido: " + problemas, None, []
+    antes, depois = modelos.descongelar(amb.cfg), modelos.descongelar(novo)
+    mudaram = [c for c in sorted(config_mod.chaves()) if _folha(antes, c) != _folha(depois, c)]
+    proibidas = [c for c in mudaram if c in contrato.SOMENTE_CLI]
+    if proibidas:
+        return False, "estas chaves só mudam pela linha de comando: " + ", ".join(proibidas), None, []
+    if not mudaram:
+        return False, "nada mudou no config", None, []
+    linhas = [f"{c}: {_resumir(_folha(antes, c))} -> {_resumir(_folha(depois, c))}" for c in mudaram]
+    return True, f"{len(mudaram)} mudanças conferidas", depois, linhas
+
+
+def hmac_igual(a: str, b: str) -> bool:
+    """Comparação de textos em tempo constante (texto fora do ASCII nunca confere)."""
+    try:
+        return hmac.compare_digest(a.encode("ascii"), b.encode("ascii"))
+    except UnicodeEncodeError:
+        return False
+
+
+def _gravar_atomico(caminho: Path, bruto: bytes) -> None:
+    temporario = caminho.with_name(f".{caminho.name}.{os.getpid()}.novo")
+    try:
+        os.unlink(temporario)
+    except FileNotFoundError:
+        pass
+    fd = os.open(temporario, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC, 0o600)
+    try:
+        try:
+            os.fchmod(fd, 0o600)
+            dados = bruto
+            while dados:
+                dados = dados[os.write(fd, dados):]
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+        os.replace(temporario, caminho)
+    except BaseException:
+        try:
+            os.unlink(temporario)
+        except OSError:
+            pass
+        raise
+
+
+def _guardar_copia(arquivo: Path, agora) -> None:
+    """config.json.antes-<instante>, 0600; ficam só as MAX_COPIAS_CONFIG mais novas."""
+    marca = tempo.iso(agora).replace("-", "").replace(":", "")
+    _gravar_atomico(arquivo.with_name(f"{arquivo.name}.antes-{marca}"), arquivo.read_bytes())
+    copias = sorted(c for c in arquivo.parent.glob(arquivo.name + ".antes-*") if c.is_file() and not c.is_symlink())
+    for velha in copias[:-MAX_COPIAS_CONFIG]:
+        try:
+            velha.unlink()
+        except OSError:
+            pass
+
+
+def aplicar_config(amb, config_novo, base_sha) -> tuple:
+    """Grava o config pedido pelo painel (já confirmado). (ok, texto, caminhos que mudaram)."""
+    ok, texto, depois, linhas = _conferir(amb, config_novo, base_sha)
+    if not ok:
+        return False, texto, []
+    caminhos = [linha.split(": ", 1)[0] for linha in linhas]
+    arquivo = Path(amb.arquivo_config)
+    bruto = (json.dumps(depois, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    try:
+        _guardar_copia(arquivo, amb.relogio())
+        amb.diario.registrar("config", depois={"caminhos": caminhos}, motivo="painel")
+        _gravar_atomico(arquivo, bruto)
+    except ErroDiario:
+        return False, TEXTO_DIARIO, []
+    except OSError as e:
+        return False, f"não consegui gravar o config ({type(e).__name__})", []
+    return True, f"config gravado: {len(caminhos)} mudanças; o guardião recarrega agora", caminhos
+
+
 # -- ensaio -----------------------------------------------------------------------------
 def _presente(amb, conjunto: str, elemento: str):
     s = amb.leitor.rodar("nft_elemento_ip", conjunto=conjunto, ip=elemento)
@@ -341,12 +495,21 @@ COMANDOS = {
     "testar_alerta": _testar_alerta,
     "ensaio": _ensaio,
     "registrar_avaliacao": _registrar_avaliacao,
+    "propor_base": _propor_base,
+    "rodar_checklist": _rodar_checklist,
 }
 
 
 def atender(amb, executor, comando, argumentos, origem, foto=None, memoria=None) -> str:
     """Atende um comando do dono e devolve o texto da resposta. Nunca levanta."""
-    if not isinstance(comando, str) or comando not in principal.COMANDOS or comando not in COMANDOS:
+    if not isinstance(comando, str) or comando not in COMANDOS:
+        return TEXTO_DESCONHECIDO
+    if comando in contrato.COMANDOS_SO_DO_PAINEL:
+        if origem != contrato.ORIGEM:
+            return TEXTO_DESCONHECIDO
+    elif comando not in principal.COMANDOS:
+        return TEXTO_DESCONHECIDO
+    if comando in contrato.COMANDOS_DE_CONFIRMACAO and origem not in ORIGENS_DE_CONFIRMACAO:
         return TEXTO_DESCONHECIDO
     origem = origem if isinstance(origem, str) and re.fullmatch(r"[a-z_]{1,20}", origem) else "desconhecida"
     try:
@@ -359,4 +522,5 @@ def atender(amb, executor, comando, argumentos, origem, foto=None, memoria=None)
         return f"{comando}: erro interno ({type(e).__name__})"
 
 
-__all__ = ["atender", "COMANDOS", "ENSAIO_IP", "ENSAIO_DURACAO", "TEXTO_DIARIO", "TEXTO_DESCONHECIDO"]
+__all__ = ["atender", "aplicar_config", "conferir_config", "sha_do_config", "hmac_igual", "COMANDOS", "ENSAIO_IP",
+           "ENSAIO_DURACAO", "TEXTO_DIARIO", "TEXTO_DESCONHECIDO"]

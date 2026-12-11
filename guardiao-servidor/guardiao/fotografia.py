@@ -126,6 +126,14 @@ class Retrato:
         """Fatos do tipo no retrato (estado ou eventos da última juntada)."""
         return tuple(self._estado.get(tipo) or self._eventos.get(tipo) or ())
 
+    def tipos_de_estado(self) -> dict:
+        """{tipo: tupla de fatos} dos tipos de natureza `estado` no retrato (cópia para leitura)."""
+        return {tipo: tuple(lista) for tipo, lista in self._estado.items()}
+
+    def erros(self) -> dict:
+        """Cópia de {tipo: motivo} dos tipos que falharam na última coleta."""
+        return dict(self._erros)
+
 
 def fato_do_guardiao(amb, retrato, agora) -> modelos.Fato:
     """O fato `guardiao` (estado do próprio guardião), válido pelo catálogo."""

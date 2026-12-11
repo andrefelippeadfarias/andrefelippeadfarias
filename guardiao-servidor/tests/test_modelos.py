@@ -47,9 +47,9 @@ class TestConstantes(unittest.TestCase):
         self.assertEqual(m.VEREDITOS, ("passou", "falhou", "nao_se_aplica", "erro"))
         self.assertEqual(m.MODOS, ("parado", "observar", "contencao", "proteger"))
         self.assertEqual(m.ORIGENS, ("regra", "regra+cerebro", "dono"))
-        self.assertEqual(len(m.REGISTROS), 14)
+        self.assertEqual(len(m.REGISTROS), 16)
         for registro in ("intencao", "feito", "falhou", "incerto", "divergente", "desfeito", "expirado", "reaplicado",
-                         "negado", "faria", "disjuntor", "retomada", "modo", "base_aprovada"):
+                         "negado", "faria", "disjuntor", "retomada", "modo", "base_aprovada", "config", "painel"):
             self.assertIn(registro, m.REGISTROS)
 
 

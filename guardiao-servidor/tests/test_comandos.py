@@ -66,7 +66,9 @@ class TestDespacho(Comum):
             self.assertEqual(self.atender(c), "comando desconhecido")
 
     def test_tabela_fechada(self):
-        self.assertEqual(set(comandos.COMANDOS), set(principal.COMANDOS))
+        # confirmar e cancelar são do laço (a pendência mora nele); propor_base e rodar_checklist, só do painel.
+        self.assertEqual(set(comandos.COMANDOS),
+                         (set(principal.COMANDOS) - {"confirmar", "cancelar"}) | {"propor_base", "rodar_checklist"})
 
     def test_excecao_interna_sem_mensagem(self):
         with mock.patch.object(principal, "retomar", side_effect=RuntimeError("segredo 1.2.3.4; rm -rf /")):

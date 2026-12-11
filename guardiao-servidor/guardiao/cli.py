@@ -32,6 +32,7 @@ from guardiao.checklist import CORRECOES
 from guardiao.checklist import verificar as verificar_checklist
 from guardiao.checklist.registro import correcao, resumo
 from guardiao.estado import Armazem, Diario, OutraExecucao, Trava
+from guardiao.painel import autenticacao, contrato, troca
 from guardiao.rede import RedeErro
 from guardiao.vigia import linha_de_base
 
@@ -447,7 +448,26 @@ def _cmd_status(amb, args, saida, entrada) -> int:
                          f"perguntas liberadas: {', '.join(cerebro.get('liberadas') or [])}")
     else:
         _escrever(saida, "Cérebro: modelo não avaliado")
+    _escrever(saida, _linha_painel(amb))
     return 0
+
+
+def _linha_painel(amb) -> str:
+    """A linha `Painel: …` de status e diagnostico: desligado, certo ou o motivo de não publicar."""
+    painel = amb.cfg["painel"]
+    if not painel["ligado"]:
+        return "Painel: desligado"
+    uid = troca.uid_da_conta(painel["conta"])
+    if uid is None:
+        motivo = f"a conta {painel['conta']} não existe"
+    else:
+        try:
+            motivo = troca.Troca(painel["pasta_troca"], uid, amb.relogio).conferir()
+        except Exception as e:  # noqa: BLE001 - conferir nunca derruba o comando
+            motivo = f"não consegui conferir a pasta de troca ({type(e).__name__})"
+    if motivo is None:
+        return "Painel: ligado (pasta de troca certa)"
+    return f"Painel: ligado, mas {higiene.limpar(str(motivo), 200)}"
 
 
 def _diario_eventos(amb) -> Diario:
@@ -657,6 +677,7 @@ def _cmd_diagnostico(amb, args, saida, entrada) -> int:
     else:
         testado = (amb.estado()[0].get("telegram") or {}).get("testado_em")
         _escrever(saida, "Telegram: configurado; " + (f"testado em {testado}" if testado else "não testado"))
+    _escrever(saida, _linha_painel(amb))
     if args.amostras:
         _gravar_amostras(amb, Path(args.amostras), saida)
     return 0 if gravavel else 1
@@ -775,6 +796,69 @@ def _gravar_id_dono(caminho_config, uid: int) -> None:
         raise
 
 
+# -- painel-senha ------------------------------------------------------------------------
+def _cmd_painel_senha(amb, args, saida, entrada) -> int:
+    """Grava direto o resumo da senha do painel (o arquivo é do root; o painel só lê). Não vira pedido."""
+    caminho = amb.cfg["painel"]["arquivo_senha"]
+    try:
+        return autenticacao.definir_senha_interativo(caminho, entrada, lambda texto: _escrever(saida, texto),
+                                                     princ.bytes_aleatorios)
+    except OSError as e:
+        raise _Falha(f"não consegui gravar a senha em {caminho} ({type(e).__name__}); "
+                     "confira se a pasta existe (o instalador a cria)") from None
+
+
+# -- painel-confirmar --------------------------------------------------------------------
+def _pendencias_publicadas(amb) -> list:
+    """As pendências do último instantâneo publicado pelo vigia (lido como root, sem seguir link)."""
+    caminho = Path(amb.cfg["painel"]["pasta_troca"]) / contrato.PASTA_SAIDA / contrato.ARQUIVO_INSTANTANEO
+    try:
+        fd = os.open(caminho, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC | os.O_NONBLOCK)
+    except OSError:
+        return []
+    try:
+        with os.fdopen(fd, "rb") as arquivo:
+            bruto = arquivo.read(contrato.MAX_INSTANTANEO + 1)
+    except OSError:
+        return []
+    if len(bruto) > contrato.MAX_INSTANTANEO:
+        return []
+    try:
+        dados = json.loads(bruto.decode("utf-8"))
+    except ValueError:
+        return []
+    lista = dados.get("pendencias") if isinstance(dados, dict) else None
+    return [p for p in lista if isinstance(p, dict)] if isinstance(lista, list) else []
+
+
+def _cmd_painel_confirmar(amb, args, saida, entrada) -> int:
+    """Confirma (ou cancela) o pedido do painel que espera confirmação, pelo terminal do root."""
+    if not amb.cfg["painel"]["ligado"]:
+        raise _Falha("o painel está desligado (painel.ligado no config)")
+    if not _laco_vivo(amb):
+        raise _Falha("o guardião não está rodando; a confirmação só vale com ele vivo "
+                     "(sudo systemctl start guardiao)")
+    pendencias = _pendencias_publicadas(amb)
+    if not pendencias:
+        _escrever(saida, "Não há pedido aguardando confirmação.")
+        return 0
+    comando = "cancelar" if args.cancelar else "confirmar"
+    for p in pendencias:
+        _escrever(saida, f"Pedido do painel: {higiene.limpar(p.get('tipo'), 40)} "
+                         f"(vale até {higiene.limpar(p.get('expira_em'), 20)})")
+        mudancas = p.get("mudancas") if isinstance(p.get("mudancas"), list) else []
+        for linha in mudancas[:40]:
+            _escrever(saida, f"  {higiene.limpar(linha, 300)}")
+    pergunta = "Cancelar? [s/N] " if args.cancelar else "Aplicar? [s/N] "
+    resposta = str(args.perguntar(pergunta) or "").strip().lower()
+    if resposta not in ("s", "sim"):
+        _escrever(saida, "Nada foi feito.")
+        return 0
+    amb.pedidos.deixar(comando, {}, origem="cli")
+    _escrever(saida, PEDIDO_REGISTRADO)
+    return 0
+
+
 # -- avisar-falha (uso do systemd) -------------------------------------------------------
 def _cmd_avisar_falha(amb, args, saida, entrada) -> int:
     """Chamado pelo guardiao-falha.service: sem trava, sem estado, sem diário."""
@@ -798,7 +882,84 @@ def _cmd_vigiar(amb, args, saida, entrada, injetado: bool = True) -> int:
         import signal
         for sinal in (signal.SIGTERM, signal.SIGINT):
             signal.signal(sinal, lambda *_a: parar.set())
-    return Guardiao(amb).rodar(parar)
+    while True:
+        codigo = Guardiao(amb).rodar(parar)
+        if codigo != contrato.RECARREGAR:
+            return codigo
+        if parar.is_set() or amb.arquivo_config is None:
+            return 0
+        cfg = _recarregar_config(amb)
+        if cfg is amb.cfg:
+            continue
+        try:
+            amb = _ambiente_recarregado(amb, cfg) if injetado else princ.ambiente_real(
+                cfg, arquivo_config=amb.arquivo_config)
+        except Exception as e:  # noqa: BLE001 - segue com o ambiente que já funcionava
+            _aviso(f"guardião: não consegui montar o ambiente com o config novo ({type(e).__name__}); "
+                   "sigo com o anterior")
+
+
+def _aviso(texto: str) -> None:
+    sys.stderr.write(texto + "\n")
+    sys.stderr.flush()
+
+
+def _ambiente_recarregado(amb, cfg):
+    """Ambiente igual ao `amb`, com o config novo (relógio, sistema, rede e pastas reaproveitados)."""
+    return princ.Ambiente(cfg, relogio=amb.relogio, dormir=amb.dormir, aleatorio=amb.aleatorio, sistema=amb.sistema,
+                          transporte=amb.transporte, raiz=amb.raiz, pasta_dados=str(amb.pasta_dados),
+                          arquivo_config=amb.arquivo_config)
+
+
+def _copias_anteriores(arquivo: Path) -> list:
+    """As cópias `<nome>.antes-*` da mesma pasta que são arquivos de verdade, da mais nova à mais velha."""
+    copias = []
+    try:
+        candidatos = list(arquivo.parent.glob(arquivo.name + ".antes-*"))
+    except OSError:
+        return []
+    for copia in candidatos:
+        try:
+            info = copia.lstat()
+        except OSError:
+            continue
+        if os.path.isfile(copia) and not copia.is_symlink():
+            copias.append((info.st_mtime, copia.name, copia))
+    return [c for _m, _n, c in sorted(copias, reverse=True)]
+
+
+def _restaurar(copia: Path, arquivo: Path) -> None:
+    """Põe a cópia por cima do config: temporário na mesma pasta (0600), fsync e troca atômica."""
+    bruto = copia.read_bytes()
+    temporario = arquivo.with_name(f".{arquivo.name}.{os.getpid()}.restaurado")
+    with contextlib.suppress(FileNotFoundError):
+        temporario.unlink()
+    _gravar_arquivo(temporario, bruto, exclusivo=True)
+    try:
+        os.replace(temporario, arquivo)
+    except BaseException:
+        with contextlib.suppress(OSError):
+            temporario.unlink()
+        raise
+
+
+def _recarregar_config(amb):
+    """O config relido de `amb.arquivo_config`; se não carregar, a cópia anterior; senão, o de memória."""
+    arquivo = amb.arquivo_config
+    try:
+        return config.carregar(arquivo)
+    except (config.ConfigInvalida, OSError):
+        pass
+    for copia in _copias_anteriores(arquivo)[:1]:
+        try:
+            cfg = config.carregar(copia)
+            _restaurar(copia, arquivo)
+        except (config.ConfigInvalida, OSError):
+            break
+        _aviso(f"guardião: o config novo não carregou; voltei para a cópia {higiene.limpar(copia.name, 120)}")
+        return cfg
+    _aviso("guardião: o config novo não carregou e não há cópia que sirva; sigo com o config anterior")
+    return amb.cfg
 
 
 # -- argumentos ----------------------------------------------------------------------------
@@ -822,6 +983,9 @@ def _parser() -> argparse.ArgumentParser:
     novo("noturno", help="coleta pesada (diária e noturna)")
     novo("avaliar-modelo", help="avalia o modelo do Ollama")
     novo("configurar-telegram", help="grava o token do robô")
+    novo("painel-senha", help="define a senha do painel no navegador")
+    s = novo("painel-confirmar", help="confirma o pedido do painel que espera confirmação")
+    s.add_argument("--cancelar", action="store_true", help="cancela o pedido em vez de aplicar")
     novo("vigiar", help="roda o laço do vigia")
     novo("parar", help="para tudo")
     novo("retomar", help="retoma depois de parar ou do disjuntor")
@@ -854,6 +1018,8 @@ COMANDOS = {
     "noturno": _cmd_noturno,
     "avaliar-modelo": _cmd_avaliar,
     "configurar-telegram": _cmd_telegram,
+    "painel-senha": _cmd_painel_senha,
+    "painel-confirmar": _cmd_painel_confirmar,
     "parar": _cmd_parar,
     "retomar": _simples("retomar"),
     "modo": _simples("modo", "modo", "modo"),
@@ -955,7 +1121,7 @@ def principal(argv, amb=None, saida=None, entrada=None, perguntar=None) -> int:
             _escrever(saida, AVISO_EMERGENCIA)
             return 1
         try:
-            amb = princ.ambiente_real(cfg)
+            amb = princ.ambiente_real(cfg, arquivo_config=args.config)
         except Exception as e:  # noqa: BLE001 - pasta de dados inacessível, por exemplo
             _escrever(saida, f"não consegui preparar o guardião ({type(e).__name__}); confira dados.pasta no config")
             return 1

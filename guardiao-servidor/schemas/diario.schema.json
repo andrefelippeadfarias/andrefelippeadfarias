@@ -26,7 +26,9 @@
     "disjuntor",
     "retomada",
     "modo",
-    "base_aprovada"
+    "base_aprovada",
+    "config",
+    "painel"
    ]
   },
   "acao": {"type": ["object", "null"], "description": "a Acao (para_dict) a que o registro se refere, ou nulo"},

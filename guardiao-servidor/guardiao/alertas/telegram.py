@@ -22,7 +22,8 @@ IDADE_MAX_S = 120
 UID_DONO = 0  # dono esperado do arquivo do token (root); o teste troca se não roda como root
 
 LEITURA = {"/status": "status", "/ajuda": "ajuda", "/relatorio": "relatorio"}
-SIMPLES = {"/pausar": "parar", "/retomar": "retomar", "/soltar_tudo": "soltar_tudo"}
+SIMPLES = {"/pausar": "parar", "/retomar": "retomar", "/soltar_tudo": "soltar_tudo", "/cancelar": "cancelar"}
+_CONFIRMAR = re.compile(r"/confirmar ([0-9]{6})")
 _DESBLOQUEAR = re.compile(r"/desbloquear ([0-9A-Fa-f.:]{2,45})")
 _ISOLAR = re.compile(r"/isolar ([0-9]{1,4})")
 _COM_ID = re.compile(r"/(liberar|encerrar) (ac-[0-9a-f]{12})")
@@ -104,6 +105,9 @@ def interpretar(texto, cfg) -> dict:
         return {"resposta": LEITURA[texto]}
     if texto in SIMPLES:
         return {"comando": SIMPLES[texto], "argumentos": {}}
+    casou = _CONFIRMAR.fullmatch(texto)
+    if casou:
+        return {"comando": "confirmar", "argumentos": {"codigo": casou.group(1)}}
     casou = _DESBLOQUEAR.fullmatch(texto)
     if casou and higiene.ip_canonico(casou.group(1)):
         return {"comando": "desbloquear", "argumentos": {"ip": higiene.ip_canonico(casou.group(1))}}

@@ -195,3 +195,93 @@ class TestMemoriaIA(Base):
                          ({"detector": "DAC-01", "quando": e.quando, "gravidade": "alta"},))
         self.avancar(co.RECENTES_S)
         self.assertEqual(co.montar_contexto(None, mem, self.cfg, self.agora).memoria["recentes"], ())
+
+
+class TestRegressaoSilencioPorDetector(Base):
+    """Situações que duram dias: o mesmo evento não volta a cada hora."""
+
+    def dia06(self, gravidade="media"):
+        return modelos.novo_evento("DIA-06", tempo.iso(self.agora), gravidade,
+                                   {"tipo": "arquivo", "caminho": "/home/ana/.env.old", "detalhe": "leitura"})
+
+    def dpr01(self):
+        return modelos.novo_evento("DPR-01", tempo.iso(self.agora), "alta",
+                                   {"tipo": "processo", "pid": 4242, "inicio": 99, "boot_id": "b00t"})
+
+    def test_tabela(self):
+        self.assertEqual(co.SILENCIO_POR_DETECTOR, {"DIA-01": 6 * 3600, "DIA-03": 24 * 3600, "DIA-05": 24 * 3600,
+                                                    "DIA-06": 24 * 3600, "DIA-08": 24 * 3600, "DIA-09": 24 * 3600})
+
+    def test_dia06_silencia_um_dia(self):
+        mem = {}
+        self.assertEqual(len(co.filtrar([self.dia06()], mem, self.cfg, self.agora)), 1)
+        self.avancar(2 * 3600)
+        self.assertEqual(co.filtrar([self.dia06()], ida_e_volta(mem), self.cfg, self.agora), [])
+        mem = ida_e_volta(mem)
+        self.assertEqual(co.filtrar([self.dia06()], mem, self.cfg, self.agora), [])
+        self.assertEqual(len(mem["emitidos"]), 1)  # a limpeza não apaga antes do silêncio do detector
+        self.avancar(23 * 3600)
+        self.assertEqual(len(co.filtrar([self.dia06()], mem, self.cfg, self.agora)), 1)
+
+    def test_dia06_que_sobe_passa_na_hora(self):
+        mem = {}
+        co.filtrar([self.dia06("media")], mem, self.cfg, self.agora)
+        self.avancar(60)
+        self.assertEqual(len(co.filtrar([self.dia06("alta")], mem, self.cfg, self.agora)), 1)
+
+    def test_dpr01_continua_uma_hora(self):
+        mem = {}
+        co.filtrar([self.dpr01()], mem, self.cfg, self.agora)
+        self.avancar(co.SILENCIO_S - 1)
+        self.assertEqual(co.filtrar([self.dpr01()], mem, self.cfg, self.agora), [])
+        self.avancar(1)
+        self.assertEqual(len(co.filtrar([self.dpr01()], mem, self.cfg, self.agora)), 1)
+
+    def test_registro_sem_detector_segue_a_regra_antiga(self):
+        e = self.dia06()
+        mem = {"emitidos": {e.impressao: {"quando": tempo.iso(self.agora), "gravidade": "media"}}}
+        self.avancar(co.SILENCIO_S - 1)
+        self.assertEqual(co.filtrar([self.dia06()], mem, self.cfg, self.agora), [])
+        self.avancar(1)
+        self.assertEqual(len(co.filtrar([self.dia06()], mem, self.cfg, self.agora)), 1)
+
+    def test_recentes_so_ate_uma_hora(self):
+        mem = {}
+        co.filtrar([self.dia06("alta")], mem, self.cfg, self.agora)
+        self.avancar(co.RECENTES_S + 1)
+        self.assertEqual(co.montar_contexto(None, mem, self.cfg, self.agora).memoria["recentes"], ())
+
+
+class TestRegressaoLentaSoContaSenhaErrada(Base):
+    """V1-03: a memória só soma senha errada em conta que existe e não é root, e não guarda o usuário."""
+
+    def falha(self, n, ip, usuario, existe, classe="senha_errada"):
+        return self.fato("ssh_falha", chave_=f"{n:016x}", ip=ip, classe=classe, usuario=usuario,
+                         usuario_existe=existe)
+
+    def test_regra(self):
+        self.assertTrue(co.conta_na_lenta(self.falha(1, "203.0.113.1", "deploy", True)))
+        for args in (("root", True), ("oracle", False), ("deploy", None)):
+            self.assertFalse(co.conta_na_lenta(self.falha(1, "203.0.113.1", *args)))
+        self.assertFalse(co.conta_na_lenta(self.falha(1, "203.0.113.1", "deploy", True, "usuario_invalido")))
+        self.assertFalse(co.conta_na_lenta(self.falha(1, "203.0.113.1", "deploy", True, "chave_recusada")))
+
+    def test_memoria_so_soma_o_que_conta_e_nao_guarda_usuario(self):
+        mem = {}
+        fatos = [self.falha(1, "203.0.113.1", "root", True), self.falha(2, "203.0.113.2", "oracle", False,
+                                                                        "usuario_invalido"),
+                 self.falha(3, "203.0.113.3", "deploy-x9", True)]
+        co.avancar(mem, self.fotografia(*fatos), self.cfg, self.agora)
+        hora = tempo.iso(self.agora)[:13]
+        self.assertEqual(mem["lenta"][hora]["ssh"], {"203.0.113.3": 1})
+        self.assertNotIn("deploy-x9", json.dumps(ida_e_volta(mem)))
+
+    def test_senha_desligada_nao_soma(self):
+        mem = {}
+        opcao = self.fato("sshd_opcao", chave_="passwordauthentication", nome="passwordauthentication",
+                          valor="no", valores=["no"])
+        co.avancar(mem, self.fotografia(opcao, self.falha(1, "203.0.113.3", "deploy", True)), self.cfg, self.agora)
+        self.assertEqual(mem["lenta"].get(tempo.iso(self.agora)[:13], {"ssh": {}})["ssh"], {})
+        # ciclo seguinte sem sshd_opcao: vale o que ficou do anterior
+        co.avancar(mem, self.fotografia(self.falha(2, "203.0.113.4", "deploy", True)), self.cfg, self.agora)
+        self.assertEqual(mem["lenta"].get(tempo.iso(self.agora)[:13], {"ssh": {}})["ssh"], {})

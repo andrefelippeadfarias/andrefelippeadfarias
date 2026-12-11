@@ -97,7 +97,7 @@ class TestTexto(Base):
                                  ev.id, "regra", q)
         t = mensagens.texto("dpr", ev, None, [(cong, "feito")], self.cfg)
         self.assertIn(f"/liberar {cong.id}", t)
-        self.assertIn("sinais: pasta_temporaria", t)
+        self.assertIn("sinais: programa em pasta temporária", t)
         iso = modelos.nova_acao("isolar_servidor", {}, {"minutos": 5}, "", "dono", q)
         self.assertIn("/soltar_tudo", mensagens._desfazer(iso, None))
 
@@ -238,3 +238,65 @@ class TestMensagensDIA(Base):
         t = mensagens.pendencia_do_painel("parar", [], "012345")
         self.assertTrue(t.endswith("O Guardião nunca pede este código por ligação, WhatsApp ou e-mail. "
                                    "Só responda aqui, nesta conversa."))
+
+
+class TestRegressaoMensagensDIA(Base):
+    # V3-02 e V3-04: resumo de cada detector DIA com números conhecidos
+    RESUMOS = {
+        "DIA-01": {"servico": "ollama", "titulo": "Ollama", "endereco": "0.0.0.0", "alcance": "publica",
+                   "conexoes": 101},
+        "DIA-02": {"conexoes": 102, "sinais": ["conta_de_site", "pasta_temporaria", "binario_apagado"],
+                   "exe": "/tmp/x", "usuario": "www-data"},
+        "DIA-03": {"modelo": "llama3", "mudanca": "trocado"},
+        "DIA-04": {"agente": "claude", "opcoes": ["--dangerously-skip-permissions"], "interativo": False},
+        "DIA-05": {"classe": "regras", "motivos": ["texto_invisivel", "endereco_de_api_trocado",
+                                                   "comando_de_rede", "pula_confirmacoes", "novo"],
+                   "invisiveis": 105, "em_site": True},
+        "DIA-06": {"familias": ["openai"], "quantas": 106, "exposta_na_web": True, "legivel_por_outros": False,
+                   "modo": "644"},
+        "DIA-07": {"ip": "203.0.113.9", "sondas_ia": 107, "sondas_segredo": 117, "plugins_sondados": 127,
+                   "enumeracao_wp": 137, "total": 147, "janela_s": 157, "bloqueio_automatico": True},
+        "DIA-08": {"rastreador": "GPTBot", "pedidos": 108, "total": 118, "fatia_pct": 48, "janela_s": 128},
+        "DIA-09": {"alvo": "ssh", "ips": 109, "tentativas": 119, "janela_h": 6, "max_por_ip": 3},
+        "DIA-10": {"grupos": ["DAU", "DIA", "DPR"], "eventos": 110, "janela_s": 600},
+        "DIA-11": {"ferramenta": "sqlmap", "classe": "segredos", "sinais": ["conta_de_site"]},
+        "DIA-12": {"padrao": "curl | bash"},
+    }
+
+    def _texto(self, det):
+        return mensagens.texto(det, evento(det, resumo=self.RESUMOS[det]), None, [], self.cfg)
+
+    def test_nenhum_numero_mascarado(self):
+        for det, resumo in self.RESUMOS.items():
+            t = self._texto(det)
+            self.assertNotIn(higiene.MASCARA, t, det)
+            for campo, valor in resumo.items():
+                if isinstance(valor, int) and not isinstance(valor, bool):
+                    self.assertIn(f"- {mensagens.NOMES_RESUMO[campo]}: {valor}", t, (det, campo))
+
+    def test_dia07_texto(self):
+        t = self._texto("DIA-07")
+        self.assertIn("- pedidos a arquivos sigilosos: 117", t)
+        self.assertIn("- bloqueio automático: sim", t)
+
+    def test_dia02_sinais_em_palavras(self):
+        t = self._texto("DIA-02")
+        self.assertIn("- sinais: conta do site, programa em pasta temporária, programa apagado do disco", t)
+
+    def test_dia04_booleano(self):
+        self.assertIn("- iniciado por uma pessoa: não", self._texto("DIA-04"))
+
+    def test_dia05_motivos(self):
+        t = self._texto("DIA-05")
+        self.assertIn("- motivos: texto invisível, endereço de API trocado, comando de rede, pula as confirmações,"
+                      " novo", t)
+        self.assertIn("- dentro da pasta do site: sim", t)
+
+    def test_dia11_classe(self):
+        t = self._texto("DIA-11")
+        self.assertIn("- tipo de arquivo: caça a segredos", t)
+        self.assertIn("- sinais: conta do site", t)
+
+    def test_valor_desconhecido_fica_como_esta(self):
+        self.assertEqual(mensagens._valor("qualquer_coisa"), "qualquer_coisa")
+        self.assertEqual(mensagens._valor(["tunel", "acesso_remoto"]), "túnel, acesso remoto")

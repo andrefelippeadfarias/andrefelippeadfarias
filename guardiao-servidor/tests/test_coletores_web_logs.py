@@ -289,6 +289,20 @@ class TestSondasDeIA(BaseWeb):
                           t.dados["rastreador"], t.dados["wp_login_ips"]), (15, 4, 1, 3, "gptbot", []))
         self.assertFalse(t.hostil)
 
+    def test_regressao_sonda_ia_so_conta_com_recusa(self):
+        self.iniciar()
+        self.anexar(LOG, "".join([
+            linha(ip="198.51.100.81", alvo="/api/tags", status=200),
+            linha(ip="198.51.100.82", alvo="/api/tags", status=404),
+            linha(ip="198.51.100.83", alvo="/.env", status=200),
+            *(linha(ip="198.51.100.84", alvo="/collections", status=200) for _ in range(5)),
+        ]))
+        d = {ip: (f.dados["sondas_ia"], f.dados["sondas_segredo"]) for ip, f in self.ips(self.coletar()).items()}
+        self.assertEqual(d["198.51.100.81"], (0, 0))
+        self.assertEqual(d["198.51.100.82"], (1, 0))
+        self.assertEqual(d["198.51.100.83"], (0, 1))
+        self.assertEqual(d["198.51.100.84"], (0, 0))
+
     def test_wp_login_ips_so_post_com_200(self):
         self.iniciar()
         self.anexar(LOG, "".join([

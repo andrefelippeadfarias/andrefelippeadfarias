@@ -18,6 +18,36 @@ LENTA_MAX_IPS = 2048       # por alvo e por hora; os seguintes são ignorados
 LENTA_MAX_HORAS = 24       # horas guardadas da pulverização lenta (DIA-09)
 LENTA_ALVOS = ("ssh", "wp")
 _MAX_TENTATIVAS = 10 ** 6
+# situações que duram dias: o mesmo evento só volta depois deste silêncio (segundos)
+SILENCIO_POR_DETECTOR = {"DIA-01": 6 * 3600, "DIA-03": 24 * 3600, "DIA-05": 24 * 3600, "DIA-06": 24 * 3600,
+                         "DIA-08": 24 * 3600, "DIA-09": 24 * 3600}
+
+
+def conta_na_lenta(fato) -> bool:
+    """Falha de SSH que entra na conta da pulverização lenta (DIA-09): senha errada em conta que existe e não é root.
+
+    O campo `usuario` é hostil: só é lido para comparar, nunca guardado.
+    """
+    dados = fato.dados
+    return (dados.get("classe") == "senha_errada" and dados.get("usuario_existe") is True
+            and dados.get("usuario") != "root")
+
+
+def senha_desligada(foto, ctx=None) -> bool:
+    """True só quando se sabe que o sshd recusa entrada por senha (passwordauthentication no)."""
+    if foto.coletado("sshd_opcao"):
+        for f in foto.de("sshd_opcao"):
+            if f.chave == "passwordauthentication":
+                return f.dados.get("valor") == "no"
+        return False
+    antes = ctx.antes("sshd_opcao", "passwordauthentication") if ctx is not None else None
+    return isinstance(antes, dict) and antes.get("valor") == "no"
+
+
+def _silencio(detector, gravidade) -> int:
+    if isinstance(detector, str) and detector in SILENCIO_POR_DETECTOR:
+        return SILENCIO_POR_DETECTOR[detector]
+    return SILENCIO_CRITICO_S if gravidade == "critica" else SILENCIO_S
 
 
 def _preparar(memoria_vigia: dict) -> dict:
@@ -145,6 +175,7 @@ def avancar(memoria_vigia: dict, foto, cfg, agora) -> None:
         if natureza == "estado":
             mem["anterior"][tipo] = {f.chave: modelos.descongelar(f.sem_hostis().dados) for f in fatos}
     vistos = {(h.get("tipo"), h.get("chave")) for h in mem["historico"] if isinstance(h, dict)}
+    pula_ssh = senha_desligada(foto, Contexto(base={}, anterior=mem["anterior"], historico=(), memoria={}))
     for tipo in sorted(foto.fatos):
         if modelos.tipo_de_fato(tipo)["natureza"] != "evento":
             continue
@@ -152,7 +183,7 @@ def avancar(memoria_vigia: dict, foto, cfg, agora) -> None:
             if (tipo, f.chave) in vistos:
                 continue
             vistos.add((tipo, f.chave))
-            if tipo == "ssh_falha":
+            if tipo == "ssh_falha" and not pula_ssh and conta_na_lenta(f):
                 _somar_lenta(mem["lenta"], "ssh", f.quando, f.dados.get("ip"))
             elif tipo == "web_total":
                 for ip in f.dados.get("wp_login_ips") or ():
@@ -191,7 +222,8 @@ def filtrar(eventos, memoria_vigia: dict, cfg, agora) -> list:
     for marca in list(emitidos):
         reg = emitidos[marca]
         idade = _idade(reg.get("quando"), agora) if isinstance(reg, dict) else None
-        if idade is None or idade >= SILENCIO_S:
+        limite = _silencio(reg.get("detector"), None) if isinstance(reg, dict) else SILENCIO_S
+        if idade is None or idade >= limite:
             del emitidos[marca]
     saida = []
     agora_iso = tempo.iso(agora)
@@ -199,7 +231,7 @@ def filtrar(eventos, memoria_vigia: dict, cfg, agora) -> list:
         ordem = modelos.GRAVIDADES.index(e.gravidade)
         reg = emitidos.get(e.impressao)
         if reg is not None:
-            silencio = SILENCIO_CRITICO_S if e.gravidade == "critica" else SILENCIO_S
+            silencio = _silencio(reg.get("detector"), e.gravidade)
             anterior = reg.get("gravidade")
             subiu = anterior not in modelos.GRAVIDADES or ordem > modelos.GRAVIDADES.index(anterior)
             if not subiu and _idade(reg["quando"], agora) < silencio:

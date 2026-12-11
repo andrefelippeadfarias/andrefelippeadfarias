@@ -171,6 +171,20 @@ class TestConferidor(unittest.TestCase):
                    "ia.modelos: mais de 50")
         self.acusa(lambda d: d["ia"]["agentes"][0].update(caminho="a\x00b"), "caractere de controle")
 
+    def test_regressao_v3_06_valores_fora_do_dominio(self):
+        self.acusa(lambda d: d["ia"]["servicos"][0].update(servico="<b>x</b>"), "ia.servicos[0].servico")
+        self.acusa(lambda d: d["ia"]["servicos"][0].update(porta=-5), "ia.servicos[0].porta")
+        self.acusa(lambda d: d["ia"]["servicos"][0].update(porta=0), "ia.servicos[0].porta")
+        self.acusa(lambda d: d["ia"]["servicos"][0].update(porta=65536), "ia.servicos[0].porta")
+        self.acusa(lambda d: d["ia"]["servicos"][0].update(alcance="<x>"), "ia.servicos[0].alcance")
+        self.acusa(lambda d: d["ia"]["servicos"][0].update(proto="icmp"), "ia.servicos[0].proto")
+        self.acusa(lambda d: d["ia"]["chaves"][0].update(familias=["<script>"]), "ia.chaves[0].familias")
+        self.acusa(lambda d: d["ia"]["clientes"][0].update(conexoes=0), "ia.clientes[0].conexoes")
+        for alcance in contrato.ALCANCES_IA:
+            d = exemplo()
+            d["ia"]["servicos"][0].update(alcance=alcance, porta=65535, proto="udp")
+            self.assertEqual(contrato.conferir_instantaneo(d), [], alcance)
+
     def test_o_exemplo_traz_o_quadro_de_ia_completo(self):
         ia = exemplo()["ia"]
         self.assertTrue(any(s["publico"] and not s["aceito"] for s in ia["servicos"]))

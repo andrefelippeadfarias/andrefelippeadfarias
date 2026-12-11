@@ -93,6 +93,20 @@ const MOTIVOS_IA = {
   pula_confirmacoes: 'pula confirmações',
 };
 
+// Fornecedor de uma chave de IA, com o nome escrito como a empresa escreve. Os demais: primeira letra maiúscula.
+const FORNECEDORES_IA = {
+  openai: 'OpenAI',
+  anthropic: 'Anthropic',
+  google: 'Google',
+  huggingface: 'Hugging Face',
+};
+
+function fornecedor(nome) {
+  const texto = String(nome);
+  if (Object.hasOwn(FORNECEDORES_IA, texto)) return FORNECEDORES_IA[texto];
+  return texto.charAt(0).toUpperCase() + texto.slice(1);
+}
+
 function lista(valor) {
   return Array.isArray(valor) ? valor.filter((i) => i && typeof i === 'object') : [];
 }
@@ -449,7 +463,7 @@ const QUADROS = [
       const alertas = [];
       for (const c of lista(ia.chaves)) {
         if (!c.exposta_na_web && !c.legivel_por_outros) continue;
-        const familias = Array.isArray(c.familias) && c.familias.length ? c.familias.join(', ') : 'IA';
+        const familias = Array.isArray(c.familias) && c.familias.length ? c.familias.map(fornecedor).join(', ') : 'IA';
         alertas.push({ chave: `c:${c.caminho}`, caminho: c.caminho, oque: `chave de ${familias}`,
           sinais: [c.exposta_na_web ? pastilha('critico', 'exposta na web') : null,
             c.legivel_por_outros ? pastilha('aviso', 'legível por outros') : null] });

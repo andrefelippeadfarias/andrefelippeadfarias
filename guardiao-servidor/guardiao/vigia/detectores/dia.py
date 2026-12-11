@@ -10,6 +10,7 @@ import ipaddress
 import json
 
 from guardiao import higiene, ia, modelos, tempo
+from guardiao.vigia import correlacao
 from guardiao.vigia.detectores import dpr
 
 _MAX_REFS = 20
@@ -365,7 +366,7 @@ def detectar_dia_09(foto, cfg, agora, ctx) -> list:
     if not foto.coletado("ssh_falha") and not foto.coletado("web_total"):
         return []
     janela_h = _cfg_ia(cfg, "lenta_janela_h", 6)
-    minimo_ips = _cfg_ia(cfg, "lenta_ips", 25)
+    minimo_ips = _cfg_ia(cfg, "lenta_ips", 50)
     max_por_ip = _cfg_ia(cfg, "lenta_max_por_ip", 4)
     contagem = {"ssh": {}, "wp": {}}
     lenta = ctx.memoria.get("lenta")
@@ -379,10 +380,13 @@ def detectar_dia_09(foto, cfg, agora, ctx) -> list:
                     ips[ip] = ips.get(ip, 0) + n
     # a memória só recebe a fotografia depois da detecção: o que já está no histórico já foi somado nela
     ja_somados = {(h.tipo, h.chave) for h in ctx.historico}
-    if foto.coletado("ssh_falha"):
+    pula_ssh = correlacao.senha_desligada(foto, ctx)
+    if pula_ssh:
+        contagem["ssh"] = {}
+    elif foto.coletado("ssh_falha"):
         for f in foto.de("ssh_falha"):
             ip = higiene.ip_canonico(f.dados.get("ip"))
-            if ip and ("ssh_falha", f.chave) not in ja_somados:
+            if ip and ("ssh_falha", f.chave) not in ja_somados and correlacao.conta_na_lenta(f):
                 contagem["ssh"][ip] = contagem["ssh"].get(ip, 0) + 1
     if foto.coletado("web_total"):
         for f in foto.de("web_total"):

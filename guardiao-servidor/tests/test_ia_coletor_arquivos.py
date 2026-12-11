@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import posixpath
 
 from guardiao import modelos
 from guardiao.coletores import arquivos
@@ -48,7 +49,7 @@ class TestArquivoAgente(_Base):
         self.sim.arquivo("/home/ana/AGENTS.md", "Nada de estranho aqui.\n")
         a = self.por(self.coletar(), "arquivo_agente")
         self.assertEqual(a["/home/ana/CLAUDE.md"]["classe"], "regras")
-        self.assertEqual(a["/home/ana/CLAUDE.md"]["invisiveis"], 3)
+        self.assertEqual(a["/home/ana/CLAUDE.md"]["invisiveis"], 2)  # A2: o U+200B solto não conta
         self.assertEqual(a["/home/ana/AGENTS.md"]["invisiveis"], 0)
         self.assertFalse(a["/home/ana/CLAUDE.md"]["em_site"])
         conteudo = self.sim.conteudo("/home/ana/AGENTS.md")
@@ -117,7 +118,7 @@ class TestArquivoAgente(_Base):
     def test_pastas_de_projeto_do_config(self):
         self.sim.arquivo("/srv/outro/GEMINI.md", "x")
         self.assertEqual(self.por(self.coletar(), "arquivo_agente"), {})
-        self.cfg = self.montar_config({"ia": {"pastas_de_projeto": ["/srv/outro/"]}})
+        self.cfg = self.montar_config({"ia": {"pastas_de_projeto": ["/srv/outro"]}})
         self.assertEqual(list(self.por(self.coletar(), "arquivo_agente")), ["/srv/outro/GEMINI.md"])
 
     def test_teto_de_arquivos(self):
@@ -208,6 +209,62 @@ class TestIscas(_Base):
         c = self.coletar()
         self.assertEqual(tocadas, [])
         self.assertEqual(set(self.por(c, "chave_ia")), {"/home/ana/.env.local"})
+
+
+class TestRegressaoIscaComCaminhoTorto(_Base):
+    """A1: a isca nunca é lida, mesmo com o caminho escrito de outra forma no config ou no passwd."""
+
+    def vigiar_isca(self, isca="/home/ana/.env"):
+        leitor = self.amb.leitor
+        tocadas = []
+
+        def vigiar(nome):
+            original = getattr(leitor, nome)
+
+            def envolta(caminho, *a, **kw):
+                if isinstance(caminho, str) and posixpath.normpath(caminho).lstrip("/") == isca.lstrip("/"):
+                    tocadas.append((nome, caminho))
+                    raise AssertionError(f"isca tocada por {nome}")
+                return original(caminho, *a, **kw)
+            setattr(leitor, nome, envolta)
+
+        for nome in ("estado", "ler", "ler_texto", "resumo", "listar", "existe", "link"):
+            vigiar(nome)
+        return tocadas
+
+    def rodar(self, cfg, passwd=PASSWD):
+        self.sim.arquivo("/etc/passwd", passwd)
+        self.sim.arquivo("/home/ana/.env", f"K={CHAVE}\n")
+        tocadas = self.vigiar_isca()
+        c = arquivos.coletar(self.amb.leitor, cfg, self.agora, tipos=("arquivo_agente", "chave_ia"))
+        self.assertEqual(tocadas, [])
+        self.assertEqual(self.por(c, "chave_ia"), {})
+
+    def test_a_config_antigo_com_barra_dupla(self):
+        # config antigo (de antes da validação nova): chega aqui sem passar por config.validar
+        self.rodar({"iscas": {"arquivos": ["/home//ana/.env"]}})
+
+    def test_b_config_antigo_com_ponto(self):
+        self.rodar({"iscas": {"arquivos": ["/home/ana/./.env"]}})
+
+    def test_c_passwd_com_pasta_pessoal_torta(self):
+        for home in ("/home//ana", "/home/./ana", "/home/ana/", "//home/ana"):
+            with self.subTest(home=home):
+                self.rodar({"iscas": {"arquivos": ["/home/ana/.env"]}},
+                           PASSWD.replace(":/home/ana:", f":{home}:"))
+
+    def test_pasta_de_projeto_torta(self):
+        self.rodar({"iscas": {"arquivos": ["/home/ana/.env"]}, "ia": {"pastas_de_projeto": ["/home//ana/"]}})
+
+    def test_config_recusa_caminho_fora_da_forma_normal(self):
+        from guardiao import config
+        for chave in (("iscas", "arquivos"), ("iscas", "excecoes"), ("ia", "pastas_de_projeto")):
+            for ruim in ("/home//ana/.env", "/home/ana/./.env", "/home/ana/.env/", "//home/ana", "/home/ana/."):
+                with self.subTest(chave=chave, valor=ruim):
+                    with self.assertRaises(config.ConfigInvalida) as erro:
+                        config.validar({chave[0]: {chave[1]: [ruim]}})
+                    self.assertIn("sem barras repetidas", str(erro.exception))
+            config.validar({chave[0]: {chave[1]: ["/home/ana/.env"]}})
 
 
 if __name__ == "__main__":

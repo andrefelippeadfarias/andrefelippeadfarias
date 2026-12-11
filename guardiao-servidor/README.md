@@ -133,6 +133,7 @@ Faça na ordem. Não pule para o modo proteger antes do passo 8.
 | `ensaio --confirmar` | Testa o firewall com um IP de mentira |
 | `configurar-telegram` | Guarda o token do robô e o seu número de dono |
 | `painel-senha` | Define a senha do painel no navegador |
+| `iscas-ia [--confirmar]` | Mostra ou cria as iscas de chave de IA |
 | `painel-confirmar [--cancelar]` | Confirma (ou cancela) o pedido do painel que espera confirmação |
 | `vigiar` | O laço do vigia. Quem roda é o serviço; você não precisa |
 | `noturno` | A rotina pesada da madrugada. Quem roda é a agenda noturna |

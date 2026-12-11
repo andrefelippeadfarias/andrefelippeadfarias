@@ -202,7 +202,7 @@
     "limiar_plugins": 15,
     "rastreadores_limiar": 600,
     "lenta_janela_h": 6,
-    "lenta_ips": 25,
+    "lenta_ips": 50,
     "lenta_max_por_ip": 4,
     "rajada_janela_s": 600,
     "rajada_grupos": 3

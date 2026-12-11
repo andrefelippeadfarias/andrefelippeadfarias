@@ -307,7 +307,7 @@
      "minItems": 0,
      "maxItems": 32,
      "uniqueItems": true,
-     "items": {"type": "string", "pattern": "^/[A-Za-z0-9._@%+=:,~/ -]{0,1023}$", "not": {"pattern": "(^|/)\\.\\.(/|$)"}},
+     "items": {"type": "string", "pattern": "^/[A-Za-z0-9._@%+=:,~/ -]{0,1023}$", "not": {"pattern": "(^|/)\\.\\.(/|$)|//|/\\.(/|$)|./$"}},
      "default": [],
      "description": "Arquivos-isca vigiados pelo auditd."
     },
@@ -316,7 +316,7 @@
      "minItems": 0,
      "maxItems": 16,
      "uniqueItems": true,
-     "items": {"type": "string", "pattern": "^/[A-Za-z0-9._@%+=:,~/ -]{0,1023}$", "not": {"pattern": "(^|/)\\.\\.(/|$)"}},
+     "items": {"type": "string", "pattern": "^/[A-Za-z0-9._@%+=:,~/ -]{0,1023}$", "not": {"pattern": "(^|/)\\.\\.(/|$)|//|/\\.(/|$)|./$"}},
      "default": [],
      "description": "Executáveis que podem ler as iscas (o backup)."
     }
@@ -594,7 +594,7 @@
      "minItems": 0,
      "maxItems": 20,
      "uniqueItems": true,
-     "items": {"type": "string", "pattern": "^/[A-Za-z0-9._@%+=:,~/ -]{0,1023}$", "not": {"pattern": "(^|/)\\.\\.(/|$)"}},
+     "items": {"type": "string", "pattern": "^/[A-Za-z0-9._@%+=:,~/ -]{0,1023}$", "not": {"pattern": "(^|/)\\.\\.(/|$)|//|/\\.(/|$)|./$"}},
      "default": [],
      "description": "Pastas onde mais procurar arquivos de agente de IA e chaves de API."
     },
@@ -602,7 +602,7 @@
     "limiar_plugins": {"type": "integer", "minimum": 5, "maximum": 200, "default": 15, "description": "Plugins distintos do WordPress sondados por um IP na janela web."},
     "rastreadores_limiar": {"type": "integer", "minimum": 50, "maximum": 100000, "default": 600, "description": "Pedidos de rastreadores de IA na janela web que pesam no site."},
     "lenta_janela_h": {"type": "integer", "minimum": 1, "maximum": 24, "default": 6, "description": "Janela da pulverização lenta de senhas, em horas."},
-    "lenta_ips": {"type": "integer", "minimum": 5, "maximum": 1000, "default": 25, "description": "IPs distintos, cada um com poucas tentativas, que contam como pulverização."},
+    "lenta_ips": {"type": "integer", "minimum": 5, "maximum": 1000, "default": 50, "description": "IPs distintos, cada um com poucas tentativas, que contam como pulverização."},
     "lenta_max_por_ip": {"type": "integer", "minimum": 1, "maximum": 20, "default": 4, "description": "Tentativas por IP que ainda contam como poucas."},
     "rajada_janela_s": {"type": "integer", "minimum": 60, "maximum": 3600, "default": 600, "description": "Janela da invasão em velocidade de máquina, em segundos."},
     "rajada_grupos": {"type": "integer", "minimum": 2, "maximum": 6, "default": 3, "description": "Grupos distintos de detector com alerta grave na janela da rajada."}

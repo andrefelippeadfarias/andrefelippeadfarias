@@ -9,6 +9,7 @@ import base64
 import binascii
 import hashlib
 import ipaddress
+import posixpath
 import re
 from datetime import datetime
 
@@ -527,6 +528,16 @@ def _coletar_certificados(c: Coleta, leitor, cfg, agora) -> None:
 
 
 # -- arquivos de agente de IA e chaves de API ---------------------------------------
+def _normal(caminho):
+    """Caminho absoluto na forma normal (sem "//", "/./", ".." nem barra no fim), ou None se não é absoluto."""
+    if not isinstance(caminho, str) or not caminho.startswith("/"):
+        return None
+    normal = posixpath.normpath(caminho)
+    if normal.startswith("//"):  # normpath guarda as duas barras do começo
+        normal = "/" + normal.lstrip("/")
+    return normal
+
+
 def _lugares_ia(leitor, cfg) -> list:
     """Pastas onde procurar: pessoais (contas com shell de login e root), sites e pasta-mãe, pastas de projeto."""
     lugares = ["/root"]
@@ -535,15 +546,15 @@ def _lugares_ia(leitor, cfg) -> list:
     except FileNotFoundError:
         contas = []
     pessoais = [conta["home"] for conta in contas
-                if (conta["uid"] == 0 or _shell_de_login(conta["shell"])) and conta["home"].startswith("/")]
+                if (conta["uid"] == 0 or _shell_de_login(conta["shell"])) and _normal(conta["home"]) is not None]
     lugares += pessoais[:MAX_CONTAS_IA]
     for site in _sites(cfg):
         lugares += [site, site.rstrip("/").rsplit("/", 1)[0] or "/"]
     lugares += list(cfg.get("ia", {}).get("pastas_de_projeto", []))
     vistos, saida = set(), []
     for lugar in lugares:
-        lugar = lugar.rstrip("/") or "/"
-        if lugar not in vistos and lugar != "/":
+        lugar = _normal(lugar)
+        if lugar is not None and lugar not in vistos and lugar != "/":
             vistos.add(lugar)
             saida.append(lugar)
     return saida
@@ -576,10 +587,12 @@ def _dentro(caminho: str, pastas) -> bool:
 
 
 def _coletar_ia(c: Coleta, leitor, cfg) -> None:
-    iscas = set(cfg.get("iscas", {}).get("arquivos", []))
+    # normalizado também aqui: um config antigo pode ter isca escrita com "//" ou "/./"
+    iscas = {_normal(i) for i in cfg.get("iscas", {}).get("arquivos", [])} - {None}
 
     def e_isca(caminho: str) -> bool:
-        return caminho in iscas or ia.e_isca_de_ia(caminho)
+        normal = _normal(caminho)
+        return normal is None or normal in iscas or ia.e_isca_de_ia(normal)
 
     sites = _sites(cfg)
     vistos, examinados = set(), 0

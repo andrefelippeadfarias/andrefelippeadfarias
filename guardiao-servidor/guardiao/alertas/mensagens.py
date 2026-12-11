@@ -55,7 +55,7 @@ NOMES_RESUMO = {
     "em_site": "dentro da pasta do site", "familias": "fornecedores", "quantas": "quantas chaves",
     "exposta_na_web": "o site entrega o arquivo", "legivel_por_outros": "outras contas podem ler",
     "modo": "permissões", "ip": "IP", "sondas_ia": "sondagens de serviços de IA",
-    "sondas_segredo": "sondagens de segredos", "plugins_sondados": "plugins sondados",
+    "sondas_segredo": "pedidos a arquivos sigilosos", "plugins_sondados": "plugins sondados",
     "enumeracao_wp": "listagens de usuários do WordPress", "total": "pedidos no total",
     "bloqueio_automatico": "bloqueio automático", "rastreador": "rastreador", "pedidos": "pedidos",
     "fatia_pct": "fatia do tráfego (%)", "alvo": "alvo", "ips": "IPs", "tentativas": "tentativas",
@@ -122,10 +122,35 @@ def _fora(valor) -> str:
     return higiene.desarmar(higiene.mascarar_segredos(higiene.limpar(valor, 200)))
 
 
+# Valores fixos que os detectores põem no resumo, em palavras para o dono (V3-04).
+# Só troca o valor que está aqui; o resto sai como veio.
+VALORES_EM_PALAVRAS = {
+    # agravantes (DIA-02, DIA-11)
+    "conta_de_site": "conta do site", "pasta_temporaria": "programa em pasta temporária",
+    "binario_apagado": "programa apagado do disco",
+    # motivos do DIA-05
+    "texto_invisivel": "texto invisível", "endereco_de_api_trocado": "endereço de API trocado",
+    "comando_de_rede": "comando de rede", "pula_confirmacoes": "pula as confirmações",
+    "novo": "novo", "alterado": "alterado",
+    # classes de ferramenta (DIA-11)
+    "ataque": "ataque", "segredos": "caça a segredos", "tunel": "túnel", "acesso_remoto": "acesso remoto",
+    # mudanças do DIA-03
+    "trocado": "trocado por outro", "sumiu": "sumiu do Ollama",
+}
+
+
+def _um_valor(valor) -> str:
+    if isinstance(valor, bool):
+        return "sim" if valor else "não"
+    if isinstance(valor, str) and valor in VALORES_EM_PALAVRAS:
+        return VALORES_EM_PALAVRAS[valor]
+    return _fora(valor)
+
+
 def _valor(valor) -> str:
     if isinstance(valor, (list, tuple)):
-        return ", ".join(_fora(v) for v in valor)
-    return _fora(valor)
+        return ", ".join(_um_valor(v) for v in valor)
+    return _um_valor(valor)
 
 
 def descrever_entidade(entidade) -> str:

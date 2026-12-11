@@ -392,12 +392,14 @@ Os alertas do grupo DIA ("Ataques com IA") existem desde a versão 1.2. O motivo
 | DIA-04 | Um agente de IA está rodando sem pedir confirmação antes de agir. Se ninguém o iniciou num terminal (outro programa o chamou), o Guardião também o congelou por um prazo. | Se é seu e de propósito, ponha o serviço ou a conta em `ia.agentes_aceitos`. Num servidor de produção, prefira não usar esse modo. Se não foi você, trate como invasão. |
 | DIA-05 | Um arquivo de regras ou de configuração de agente de IA (como `CLAUDE.md`, `AGENTS.md`, `.mcp.json`) tem texto invisível, comando de rede, ordem para pular confirmações ou endereço de API trocado. | Abra o arquivo com um editor e leia. Se você não escreveu aquilo, apague o trecho e descubra quem mexeu. Não rode o agente nessa pasta antes disso. |
 | DIA-06 | Uma chave de API de IA está num arquivo dentro de um site ou que outras contas conseguem ler. O Guardião nunca guarda a chave. É mais grave se o site entrega o arquivo para qualquer um. | Troque a chave no site do fornecedor (a antiga deve ser considerada roubada). Tire o arquivo da pasta do site e deixe-o legível só pelo dono. |
-| DIA-07 | Um IP está procurando serviços de IA, arquivos de segredo (como `.env`) ou muitos plugins do WordPress. É a varredura antes de um ataque. | Nada, em geral. Com `web.bloqueio_automatico` ligado, o IP já foi bloqueado. Confira que os arquivos procurados não existem nos sites. |
+| DIA-07 | Um IP está procurando serviços de IA, arquivos sigilosos (como `.env`) ou muitos plugins do WordPress. É a varredura antes de um ataque. O pedido de serviço de IA só conta quando o site respondeu que não tem aquilo (resposta 400, 401, 403, 404 ou 405); o pedido de arquivo sigiloso conta sempre. | Nada, em geral. Com `web.bloqueio_automatico` ligado, o IP já foi bloqueado. Confira que os arquivos procurados não existem nos sites. |
 | DIA-08 | Robôs de IA estão fazendo pedidos demais aos sites. | Ponha um limite de pedidos por minuto no servidor web ou na CDN, e cache de página. |
-| DIA-09 | Tentativas de senha espalhadas por muitos IPs, poucas por IP, ao longo de horas (SSH e WordPress). Cada IP sozinho não chega a ser bloqueado. | Confira que as senhas são fortes, que o SSH só aceita chave e que o WordPress tem segundo fator e limite de tentativas no `wp-login`. |
-| DIA-10 | Vários alertas graves de tipos diferentes em poucos minutos. É o jeito de uma invasão conduzida por IA. | Se não é manutenção sua, isole o servidor com `/isolar` no Telegram e siga a seção 7. |
+| DIA-09 | Tentativas de senha espalhadas por muitos IPs (50, de fábrica), poucas por IP, ao longo de horas (SSH e WordPress). Cada IP sozinho não chega a ser bloqueado. No SSH só conta senha errada em conta que existe, fora root. Se o SSH não aceita entrada por senha, a parte do SSH é pulada. | Confira que as senhas são fortes, que o SSH só aceita chave e que o WordPress tem segundo fator e limite de tentativas no `wp-login`. |
+| DIA-10 | Alertas graves (gravidade alta ou crítica) de pelo menos três grupos diferentes em dez minutos. É o jeito de uma invasão conduzida por IA. Varredura e tentativa de senha vindas de fora não contam, para ninguém conseguir forçar este alerta de fora. O número de grupos é ajustável em `ia.rajada_grupos` (de 2 a 6). | Se não é manutenção sua, isole o servidor com `/isolar` no Telegram e siga a seção 7. |
 | DIA-11 | Está rodando uma ferramenta de ataque, de caça a senhas, de túnel ou de acesso remoto (como sqlmap, ngrok, anydesk). Evidências guardadas; congelado por um prazo se for conta de site, pasta temporária ou programa apagado. | Se é sua, ponha o nome em `ia.ferramentas_aceitas`. Se não é, trate como invasão. |
 | DIA-12 | Um comando baixou algo da internet e rodou na hora (por exemplo, `curl` ligado direto ao `bash`). Evidências guardadas; congelado por um prazo se for conta de site ou filho do servidor web. | Se foi você instalando algo, nada. Se não foi, ou se veio de um site, trate como invasão. Nunca cole no terminal um comando que veio de página ou de mensagem. |
+
+Enquanto a situação durar, o mesmo alerta volta de tempos em tempos para você não esquecer: o DIA-01 a cada 6 horas; o DIA-03, o DIA-05, o DIA-06, o DIA-08 e o DIA-09 uma vez por dia (a cada 24 horas); os outros a cada hora, ou a cada 15 minutos quando a gravidade é crítica.
 
 ### Aceitar o que é de propósito
 
@@ -449,11 +451,11 @@ Arquivo que já existia e não é do Guardião nunca é mexido. Não abra as isc
 | `agentes_aceitos` | vazia | até 20 | Onde um agente pode rodar sem confirmações |
 | `ferramentas_aceitas` | vazia | até 20 | Ferramentas da lista que você usa |
 | `pastas_de_projeto` | vazia | até 20 pastas | Onde mais procurar arquivos de agente e chaves |
-| `limiar_sondas` | 5 | 2 a 100 | Sondagens de IA ou de segredos de um IP, na janela web, que viram alerta (DIA-07) |
+| `limiar_sondas` | 5 | 2 a 100 | Sondagens de IA ou pedidos a arquivos sigilosos de um IP, na janela web, que viram alerta (DIA-07) |
 | `limiar_plugins` | 15 | 5 a 200 | Plugins diferentes do WordPress sondados por um IP na janela web (DIA-07) |
 | `rastreadores_limiar` | 600 | 50 a 100000 | Pedidos de robôs de IA na janela web que pesam no site (DIA-08) |
 | `lenta_janela_h` | 6 | 1 a 24 | Janela da tentativa lenta de senhas, em horas (DIA-09) |
-| `lenta_ips` | 25 | 5 a 1000 | IPs diferentes, cada um com poucas tentativas, que contam como ataque (DIA-09) |
+| `lenta_ips` | 50 | 5 a 1000 | IPs diferentes, cada um com poucas tentativas, que contam como ataque (DIA-09). No SSH só conta senha errada em conta que existe, fora root |
 | `lenta_max_por_ip` | 4 | 1 a 20 | Tentativas por IP que ainda contam como poucas (DIA-09) |
 | `rajada_janela_s` | 600 | 60 a 3600 | Janela da invasão em velocidade de máquina, em segundos (DIA-10) |
 | `rajada_grupos` | 3 | 2 a 6 | Tipos diferentes de alerta grave na janela que disparam o DIA-10 |

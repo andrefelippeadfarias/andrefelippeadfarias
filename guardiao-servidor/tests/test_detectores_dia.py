@@ -378,7 +378,9 @@ class TestDIA08(_Comum):
 
 
 class TestDIA09(_Comum):
-    CONFIG = {"web": {"usuarios_web": ["www-data"]}, "administradores": {"ips": ["198.51.100.0/24"]}}
+    # limiar antigo (25) fixado aqui: estes casos conferem a conta, não o padrão (que agora é 50)
+    CONFIG = {"web": {"usuarios_web": ["www-data"]}, "administradores": {"ips": ["198.51.100.0/24"]},
+              "ia": {"lenta_ips": 25}}
 
     def lenta(self, ips, por_ip, horas=5, alvo="ssh"):
         saida = {}
@@ -408,7 +410,8 @@ class TestDIA09(_Comum):
 
     def test_soma_a_fotografia_sem_contar_duas_vezes(self):
         ctx = _ctx_mem(lenta=self.lenta(24, 2))
-        nova = self.fato("ssh_falha", chave_="f" * 16, ip="203.0.113.200")
+        nova = self.fato("ssh_falha", chave_="f" * 16, ip="203.0.113.200", classe="senha_errada",
+                         usuario="deploy", usuario_existe=True)
         self.assertEqual(len(self.rodar("DIA-09", nova, ctx=ctx)), 1)
         # a mesma falha já no histórico já foi somada na memória: não conta de novo
         ctx2 = Contexto(historico=(nova,), memoria={"lenta": self.lenta(24, 2)})
@@ -431,6 +434,58 @@ class TestDIA09(_Comum):
 
     def test_tipo_nao_coletado(self):
         self.assertEqual(self.rodar("DIA-09", ctx=_ctx_mem(lenta=self.lenta(30, 2))), [])
+
+
+class TestRegressaoDIA09Ruido(_Comum):
+    """V1-03: o ruído de todo dia de um SSH público não dispara o DIA-09 (padrão lenta_ips=50)."""
+    CONFIG = {"web": {"usuarios_web": ["www-data"]}}
+
+    def falha(self, n, ip, usuario, existe, classe="senha_errada"):
+        return self.fato("ssh_falha", chave_=f"{n:016x}", ip=ip, classe=classe, usuario=usuario,
+                         usuario_existe=existe)
+
+    def ruido(self):
+        fatos, n = [], 0
+        for i in range(200):  # força bruta clássica contra root e contas que não existem
+            ip = f"203.0.{i // 250}.{i % 250 + 1}"
+            for t in range(5):
+                n += 1
+                fatos.append(self.falha(n, ip, "root" if t % 2 else "admin", t % 2 == 1,
+                                        "senha_errada" if t % 2 else "usuario_invalido"))
+        for i in range(30):  # varredores com 1 a 3 tentativas contra contas que não existem
+            for t in range(1 + i % 3):
+                n += 1
+                fatos.append(self.falha(n, f"198.18.0.{i + 1}", "oracle", False, "usuario_invalido"))
+        return fatos
+
+    def deploy(self, ips=60):
+        return [self.falha(10 ** 6 + i * 2 + t, f"192.0.2.{i + 1}", "deploy", True)
+                for i in range(ips) for t in range(2)]
+
+    def test_padrao_e_50(self):
+        self.assertEqual(self.cfg["ia"]["lenta_ips"], 50)
+
+    def test_ruido_de_todo_dia_nao_dispara(self):
+        self.assertEqual(self.rodar("DIA-09", *self.ruido()), [])
+
+    def test_sessenta_ips_contra_conta_que_existe_dispara(self):
+        eventos = self.rodar("DIA-09", *self.ruido(), *self.deploy())
+        self.assertEqual(len(eventos), 1)
+        self.assertEqual((eventos[0].resumo["ips"], eventos[0].resumo["tentativas"]), (60, 120))
+        self.assertNotIn("deploy", json.dumps(modelos.descongelar(eventos[0].resumo)))
+
+    def test_entrada_por_senha_desligada_nao_dispara(self):
+        opcao = self.fato("sshd_opcao", chave_="passwordauthentication", nome="passwordauthentication",
+                          valor="no", valores=["no"])
+        self.assertEqual(self.rodar("DIA-09", *self.deploy(), opcao), [])
+        # o tipo não veio neste ciclo: vale o ciclo anterior
+        antes = Contexto(anterior={"sshd_opcao": {"passwordauthentication": {"nome": "passwordauthentication",
+                                                                           "valor": "no", "valores": ["no"]}}})
+        self.assertEqual(self.rodar("DIA-09", *self.deploy(), ctx=antes), [])
+        # ligada (ou sem saber): conta normalmente
+        sim = self.fato("sshd_opcao", chave_="passwordauthentication", nome="passwordauthentication",
+                        valor="yes", valores=["yes"])
+        self.assertEqual(len(self.rodar("DIA-09", *self.deploy(), sim)), 1)
 
 
 class TestDIA10(_Comum):

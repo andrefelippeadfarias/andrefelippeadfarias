@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import re
 
-from guardiao import modelos
+from guardiao import ia, modelos
 
 VERSAO_INSTANTANEO = 1
 
@@ -41,6 +41,8 @@ MAX_ACOES = 300
 MAX_ITENS_PADRAO = 200
 MAX_ITENS = {"processo": 400, "escuta": 300, "conexao_saida": 300}
 MAX_ITENS_IA = 50                # cada lista do bloco "ia"
+ALCANCES_IA = ("loopback", "privada", "publica", "todas")  # os valores de higiene.alcance
+_FAMILIAS_IA = frozenset(familia for familia, _ in ia.FAMILIAS_DE_CHAVE)
 MOTIVOS_DE_AGENTE = ("texto_invisivel", "endereco_de_api_trocado", "comando_de_rede", "pula_confirmacoes")
 MAX_PONTOS_SERIE = 1440          # 24 h de minutos
 PASSO_SERIE_S = 60
@@ -353,10 +355,26 @@ def _conferir_ia(bloco, problemas: list) -> None:
         motivos = item.get("motivos") if isinstance(item, dict) else None
         if isinstance(motivos, list) and not all(m in MOTIVOS_DE_AGENTE for m in motivos):
             problemas.append(f"ia.agentes[{n}].motivos: fora da lista")
+    for n, item in enumerate(bloco["servicos"] if isinstance(bloco.get("servicos"), list) else []):
+        if not isinstance(item, dict):
+            continue
+        if isinstance(item.get("servico"), str) and item["servico"] not in ia.NOMES_DE_SERVICOS:
+            problemas.append(f"ia.servicos[{n}].servico: fora da lista")
+        if isinstance(item.get("alcance"), str) and item["alcance"] not in ALCANCES_IA:
+            problemas.append(f"ia.servicos[{n}].alcance: fora da lista")
+        if isinstance(item.get("proto"), str) and item["proto"] not in ("tcp", "udp"):
+            problemas.append(f"ia.servicos[{n}].proto: fora da lista")
+        if _e_int(item.get("porta")) and not 1 <= item["porta"] <= 65535:
+            problemas.append(f"ia.servicos[{n}].porta: esperado de 1 a 65535")
+    for n, item in enumerate(bloco["clientes"] if isinstance(bloco.get("clientes"), list) else []):
+        if isinstance(item, dict) and _e_int(item.get("conexoes")) and item["conexoes"] < 1:
+            problemas.append(f"ia.clientes[{n}].conexoes: esperado 1 ou mais")
     for n, item in enumerate(bloco["chaves"] if isinstance(bloco.get("chaves"), list) else []):
         familias = item.get("familias") if isinstance(item, dict) else None
         if isinstance(familias, list) and not all(isinstance(f, str) for f in familias):
             problemas.append(f"ia.chaves[{n}].familias: esperada lista de textos")
+        elif isinstance(familias, list) and not all(f in _FAMILIAS_IA for f in familias):
+            problemas.append(f"ia.chaves[{n}].familias: fora da lista")
     for nome in ("agentes_total", "iscas"):
         if _e_int(bloco.get(nome)) and bloco[nome] < 0:
             problemas.append(f"ia.{nome}: esperado zero ou mais")

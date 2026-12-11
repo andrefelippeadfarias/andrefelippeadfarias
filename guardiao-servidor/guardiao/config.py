@@ -13,6 +13,7 @@ documentação. O teste de contratos confere que ela e o schema dizem o mesmo.
 from __future__ import annotations
 
 import ipaddress
+import posixpath
 import re
 from pathlib import Path
 
@@ -43,6 +44,8 @@ PADROES = {
     "repositorio": r"^[A-Za-z0-9._@%+=:,~/-]{0,500}$",
     "programa": r"^/[A-Za-z0-9._/+-]{1,254}$",
     "caminho_ou_vazio": r"^(/[A-Za-z0-9._@%+=:,~/ -]{0,1023})?$",
+    # Caminho na forma normal (iscas e pastas de projeto): comparado por igualdade de texto com o que se lê.
+    "caminho_normal": r"^/[A-Za-z0-9._@%+=:,~/ -]{0,1023}$",
     "url_loopback": r"^http://(127\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}|\[::1\])(:[0-9]{1,5})?/?$",
     "ip": r"^[0-9A-Fa-f:.]{2,45}$",
     "rede": r"^([0-9.]{7,15}(/([89]|[12][0-9]|3[0-2]))?|[0-9A-Fa-f.]*:[0-9A-Fa-f:.]*(/(3[2-9]|[4-9][0-9]|1[01][0-9]|12[0-8]))?)$",
@@ -58,10 +61,12 @@ PADROES = {
 }
 _SUBIDA = re.compile(r"(^|/)\.\.(/|$)")  # segmento `..` em caminho; o schema recusa com a mesma expressão
 PADRAO_SUBIDA = _SUBIDA.pattern
+PADRAO_NAO_NORMAL = r"(^|/)\.\.(/|$)|//|/\.(/|$)|./$"  # o schema recusa caminho_normal com esta expressão
 _URL = re.compile(r"http://(?:\[([0-9A-Fa-f:.]+)\]|([0-9.]+))(?::([0-9]+))?/?")
 _FORMATO = {
     "caminho": "esperado caminho absoluto, só com letras, números, espaço e . _ @ % + = : , ~ -",
     "caminho_ou_vazio": "esperado caminho absoluto ou vazio",
+    "caminho_normal": "escreva o caminho sem barras repetidas, sem /./ e sem barra no fim",
     "programa": "esperado caminho absoluto de programa, só com letras, números e . _ / + -",
     "nome": "esperado nome de conta ou de contêiner (letras, números e . _ @ -)",
     "unidade": "esperado nome de serviço do systemd terminado em .service",
@@ -197,8 +202,8 @@ ESPEC = {
     },
     "adaptadores": {nome: _bool(ligado, f"Usar o adaptador {nome}.") for nome, ligado in ADAPTADORES.items()},
     "iscas": {
-        "arquivos": _lista(_texto("caminho", None, "arquivo"), 32, "Arquivos-isca vigiados pelo auditd."),
-        "excecoes": _lista(_texto("caminho", None, "executável"), 16, "Executáveis que podem ler as iscas (o backup)."),
+        "arquivos": _lista(_texto("caminho_normal", None, "arquivo"), 32, "Arquivos-isca vigiados pelo auditd."),
+        "excecoes": _lista(_texto("caminho_normal", None, "executável"), 16, "Executáveis que podem ler as iscas (o backup)."),
     },
     "backup": {
         "ferramenta": _enum("nenhuma", ("nenhuma", "restic", "borg"), "Ferramenta de backup em uso."),
@@ -283,13 +288,13 @@ ESPEC = {
                                   "Serviços ou contas onde um agente de IA pode rodar sem confirmações."),
         "ferramentas_aceitas": _lista(_texto("ferramenta_ia", None, "ferramenta"), 20,
                                       "Ferramentas da lista (ia.FERRAMENTAS) que o dono usa de verdade."),
-        "pastas_de_projeto": _lista(_texto("caminho", None, "pasta"), 20,
+        "pastas_de_projeto": _lista(_texto("caminho_normal", None, "pasta"), 20,
                                     "Pastas onde mais procurar arquivos de agente de IA e chaves de API."),
         "limiar_sondas": _int(5, 2, 100, "Sondagens de IA ou de segredos de um IP, na janela web, que viram evento."),
         "limiar_plugins": _int(15, 5, 200, "Plugins distintos do WordPress sondados por um IP na janela web."),
         "rastreadores_limiar": _int(600, 50, 100000, "Pedidos de rastreadores de IA na janela web que pesam no site."),
         "lenta_janela_h": _int(6, 1, 24, "Janela da pulverização lenta de senhas, em horas."),
-        "lenta_ips": _int(25, 5, 1000, "IPs distintos, cada um com poucas tentativas, que contam como pulverização."),
+        "lenta_ips": _int(50, 5, 1000, "IPs distintos, cada um com poucas tentativas, que contam como pulverização."),
         "lenta_max_por_ip": _int(4, 1, 20, "Tentativas por IP que ainda contam como poucas."),
         "rajada_janela_s": _int(600, 60, 3600, "Janela da invasão em velocidade de máquina, em segundos."),
         "rajada_grupos": _int(3, 2, 6, "Grupos distintos de detector com alerta grave na janela da rajada."),
@@ -337,8 +342,11 @@ def _texto_ok(forma: str, valor, onde: str, problemas: list):
     if not re.fullmatch(PADROES[forma], valor):
         problemas.append(f"{onde}: {_FORMATO[forma]}")
         return None
-    if forma in ("caminho", "caminho_ou_vazio") and _SUBIDA.search(valor):
+    if forma in ("caminho", "caminho_ou_vazio", "caminho_normal") and _SUBIDA.search(valor):
         problemas.append(f"{onde}: caminho não pode ter `..`")
+        return None
+    if forma == "caminho_normal" and (posixpath.normpath(valor) != valor or "//" in valor):
+        problemas.append(f"{onde}: {_FORMATO[forma]}")
         return None
     if forma in ("programa", "programa_ou_unidade") and ".." in valor:
         problemas.append(f"{onde}: caminho não pode ter `..`")

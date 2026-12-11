@@ -20,6 +20,7 @@ MAX_CAMINHOS = 4096           # caminhos distintos contados por IP
 MAX_HOSTIL = 400
 MAX_WP_LOGIN_IPS = 256      # IPs em web_total.wp_login_ips
 MAX_PLUGINS = 1024          # plugins distintos contados por IP
+_RECUSAS_DE_SONDA_IA = frozenset({400, 401, 403, 404, 405})  # respostas em que a sonda de IA conta
 
 _MESES = {m: i for i, m in enumerate(("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov",
                                       "Dec"), start=1)}
@@ -105,7 +106,9 @@ class _PorIp:
             if st >= 400 and (caminho in self.erros or len(self.erros) < MAX_CAMINHOS):
                 self.erros[caminho] = self.erros.get(caminho, 0) + 1
             classe_sonda = ia.classe_de_sonda(caminho)
-            self.sondas_ia += classe_sonda == "ia"
+            # sonda de IA só conta se o site não serve aquilo (o dono pode ter um serviço de IA de verdade);
+            # sonda de segredo conta com qualquer resposta
+            self.sondas_ia += classe_sonda == "ia" and st in _RECUSAS_DE_SONDA_IA
             self.sondas_segredo += classe_sonda == "segredo"
             plugin = ia.plugin_de(caminho) if st == 404 else None
             if plugin is not None and len(self.plugins) < MAX_PLUGINS:

@@ -152,7 +152,7 @@ Entrada: `python3 -E -s -B -m guardiao.painel --troca /run/guardiao-painel --sen
 | `api.py` | as rotas, como funções puras: recebem o pedido já interpretado e devolvem a resposta |
 | `servidor.py` | o servidor HTTP, as threads e o relógio. É o único módulo do painel que importa `http`, `socket`, `time` e `secrets` |
 | `conversa.py` | a conversa: entender a pergunta e responder com os dados |
-| `formulario.py` | a descrição dos formulários de configuração e a conferência das mudanças |
+| `formulario.py` | a descrição dos formulários de configuração (rótulos e ajuda em `dados/formulario.json`) e a conferência das mudanças |
 | `demonstracao.py` | `FonteDemonstracao`: dados de mentira que mudam com o tempo |
 | `estatico/` | a tela: `index.html`, `painel.css`, `js/*.js` |
 
@@ -225,7 +225,7 @@ Unidade `guardiao-painel.service`: `User=guardiao-painel`, sem capacidades (`Cap
 A conversa responde com os dados do instantâneo e dos sinais vitais. O caminho de uma mensagem (até 500 caracteres):
 
 1. **Comandos exatos**, com a mesma gramática do Telegram (`/status`, `/desbloquear IP`, `/isolar MIN`, `/liberar ID`…).
-2. **Catálogo de intenções** (`guardiao/catalogo/conversa.json`): cada intenção tem exemplos de frases e palavras-chave. A escolha é por pontuação de palavras em comum, sem acento e sem maiúsculas. É código, não IA.
+2. **Catálogo de intenções** (`guardiao/painel/dados/conversa.json`): cada intenção tem exemplos de frases e palavras-chave. A escolha é por pontuação de palavras em comum, sem acento e sem maiúsculas. É código, não IA.
 3. **Dúvida**: quando duas ou três intenções empatam, a resposta é "Você quis dizer:" com as opções clicáveis. Quando nada casa, "Não entendi" com sugestões. A conversa não inventa resposta fora do catálogo.
 4. **A resposta** é montada por código: `{intencao, titulo, linhas, tabela, acao_proposta, sugestoes}`. Chega na hora.
 5. **Explicação da IA** (opcional, `painel.conversa.explicar`): o painel deixa o pedido `explicar` com a pergunta do dono e as linhas da resposta, **sem os campos hostis**. O vigia confere o tamanho (até 4 KiB), procura sinais de injeção (`higiene.parece_injecao`; se achar, não explica), põe o texto entre marcadores e pede ao Ollama um texto de até 600 caracteres. Isso só roda quando a fila de perguntas de segurança está vazia, com prazo de 45 segundos e orçamento próprio (`painel.conversa.orcamento_hora`, 30). A explicação chega depois (de 5 a 60 segundos em servidor sem placa de vídeo) e aparece **abaixo** das linhas da resposta, com o rótulo "Explicação da IA local (pode conter erro)".

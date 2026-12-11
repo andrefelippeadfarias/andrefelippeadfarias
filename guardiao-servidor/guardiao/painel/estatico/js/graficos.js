@@ -77,6 +77,47 @@ function grade(ctx, x0, y0, largura, altura, linhas) {
   ctx.globalAlpha = 1;
 }
 
+export const DISTANCIA_ROTULOS = 14;
+
+/**
+ * Posições verticais dos rótulos de valor: cada um o mais perto possível do desejado, todos dentro de
+ * [minimo, maximo] e com pelo menos `distancia` px entre dois quaisquer. Quando valores iguais ou
+ * próximos querem o mesmo lugar, um sobe e o outro desce. Devolve as posições na ordem da entrada.
+ */
+export function espalharRotulos(desejados, minimo, maximo, distancia) {
+  const ordem = desejados.map((y, i) => ({ y: Math.min(maximo, Math.max(minimo, y)), i }))
+    .sort((a, b) => a.y - b.y || a.i - b.i);
+  const n = ordem.length;
+  if (!n) return [];
+  // grupos que se encostam são espalhados em volta do centro deles (um sobe, outro desce)
+  const grupos = [];
+  for (const item of ordem) {
+    grupos.push({ itens: [item], soma: item.y });
+    while (grupos.length > 1) {
+      const b = grupos[grupos.length - 1];
+      const a = grupos[grupos.length - 2];
+      const inicioA = a.soma / a.itens.length - ((a.itens.length - 1) * distancia) / 2;
+      const inicioB = b.soma / b.itens.length - ((b.itens.length - 1) * distancia) / 2;
+      if (inicioB >= inicioA + a.itens.length * distancia) break;
+      grupos.pop();
+      grupos.pop();
+      grupos.push({ itens: a.itens.concat(b.itens), soma: a.soma + b.soma });
+    }
+  }
+  const saida = new Array(desejados.length);
+  const ys = [];
+  for (const g of grupos) {
+    const inicio = g.soma / g.itens.length - ((g.itens.length - 1) * distancia) / 2;
+    g.itens.forEach((item, j) => ys.push(inicio + j * distancia));
+  }
+  // dentro do quadro: empurra para baixo a partir do topo, depois para cima a partir da base
+  for (let j = 0; j < n; j += 1) ys[j] = Math.max(ys[j], j ? ys[j - 1] + distancia : minimo);
+  for (let j = n - 1; j >= 0; j -= 1) ys[j] = Math.min(ys[j], j < n - 1 ? ys[j + 1] - distancia : maximo);
+  for (let j = 0; j < n; j += 1) ys[j] = Math.max(ys[j], minimo);
+  ordem.forEach((item, j) => { saida[item.i] = ys[j]; });
+  return saida;
+}
+
 /**
  * Linha com área preenchida.
  * series: [{valores: [número ou null], cor: 'acento', rotulo: 'entrada'}]
@@ -148,13 +189,10 @@ export function linha(canvas, series, opcoes = {}) {
     // valor do último ponto, escrito perto dele sem sair do quadro nem cobrir o outro
     ctx.font = FONTE;
     ctx.textBaseline = 'middle';
-    let ocupado = null;
-    for (const r of rotulos) {
+    const posicoes = espalharRotulos(rotulos.map((r) => r.py - 12), topo + 8, base - 8, DISTANCIA_ROTULOS);
+    rotulos.forEach((r, i) => {
       const w = ctx.measureText(r.texto).width;
-      let ty = Math.min(base - 8, Math.max(topo + 8, r.py - 12));
-      if (ocupado !== null && Math.abs(ty - ocupado) < 14) ty = ty > ocupado ? ocupado + 14 : ocupado - 14;
-      ty = Math.min(base - 8, Math.max(topo + 8, ty));
-      ocupado = ty;
+      const ty = posicoes[i];
       const tx = Math.max(2, r.px - w - 8);
       ctx.fillStyle = cor('quadro');
       ctx.globalAlpha = 0.85;
@@ -162,7 +200,7 @@ export function linha(canvas, series, opcoes = {}) {
       ctx.globalAlpha = 1;
       ctx.fillStyle = r.c;
       ctx.fillText(r.texto, tx, ty);
-    }
+    });
     return { largura, altura };
   });
 }

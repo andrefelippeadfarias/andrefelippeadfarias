@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Deixa o Ollama atendendo só dentro do servidor (127.0.0.1), com o ajuste do Guardião.
+# Deixa o Ollama atendendo só dentro do servidor (127.0.0.1), na porta de hoje. Só isso.
 # Sem --confirmar só mostra a situação e o que mudaria: não muda nada.
-# Com --confirmar MUDA O SERVIDOR: grava /etc/systemd/system/ollama.service.d/guardiao.conf,
-# recarrega o systemd e REINICIA o Ollama (alguns segundos fora do ar).
-# Não toca no firewall nem em contêiner.
-# Com --desfazer --confirmar apaga esse arquivo e reinicia o Ollama (volta como era).
+# Com --confirmar MUDA O SERVIDOR: grava /etc/systemd/system/ollama.service.d/zz-guardiao-local.conf
+# (só OLLAMA_HOST), recarrega o systemd e REINICIA o Ollama (alguns segundos fora do ar).
+# Não toca no firewall nem em contêiner. Não grava o ajuste completo do instalador.
+# Com --desfazer --confirmar apaga só esse arquivo e reinicia o Ollama (volta como era).
 # Grava em /root/guardiao-teste/saidas/ollama-local-AAAAMMDD-HHMMSS.
 # Uso: sudo bash teste-vps/8c-ollama-local.sh [--confirmar] [--desfazer]
 source "$(dirname "${BASH_SOURCE[0]}")/comum.sh"
@@ -40,8 +40,8 @@ R="${GT_RAIZ:-}"
 ESPERA="${GT_ESPERA:-60}"
 CONFIG="$R/etc/guardiao/config.json"
 PASTA_AJUSTE="$R/etc/systemd/system/ollama.service.d"
-AJUSTE="$PASTA_AJUSTE/guardiao.conf"
-MODELO="$PACOTE/instalacao/ollama-guardiao.conf"
+AJUSTE="$PASTA_AJUSTE/zz-guardiao-local.conf"
+COMPLETO="$PASTA_AJUSTE/guardiao.conf"
 ESTE="teste-vps/8c-ollama-local.sh"
 
 preparar "ollama-local-$(date +%Y%m%d-%H%M%S)"
@@ -49,6 +49,15 @@ preparar "ollama-local-$(date +%Y%m%d-%H%M%S)"
 # ---------------------------------------------------------------- a) situação (só leitura)
 porta="$(porta_do_ollama "$CONFIG")"
 echo "$porta" > "$DESTINO/porta.txt"
+
+# conteudo_ajuste: o texto exato do ajuste só local (só o endereço, na porta de hoje).
+conteudo_ajuste() {
+    echo "# Guardião: o Ollama só atende dentro do próprio servidor (ninguém de fora alcança)."
+    echo "# Gravado por teste-vps/8c-ollama-local.sh, com a confirmação do dono."
+    echo "# Para desfazer: sudo bash teste-vps/8c-ollama-local.sh --desfazer --confirmar"
+    echo "[Service]"
+    echo "Environment=\"OLLAMA_HOST=127.0.0.1:$porta\""
+}
 
 if tem systemctl && systemctl list-unit-files --no-legend ollama.service 2>/dev/null | grep -q '^ollama\.service'; then
     servico=1
@@ -153,7 +162,8 @@ with open(sys.argv[1], "w", encoding="utf-8") as arquivo:
         arquivo.write("origem | pedidos | último pedido | caminho mais pedido\n")
         arquivo.write("\n".join(linhas[:50]) + "\n")
     else:
-        arquivo.write("o registro do Ollama não tem pedidos nos últimos 7 dias (ou não guarda esse tipo de linha)\n")
+        arquivo.write("o registro do Ollama não tem pedidos nos últimos 7 dias (ou não guarda esse tipo de linha). "
+                      "Isso não prova que ninguém usa o Ollama: confira com o dono.\n")
 print("sim" if contagem["servidor"] else "não", contagem["conteiner"], contagem["interna"], contagem["fora"])
 ' "$DESTINO/quem-usou.txt" 2>/dev/null)"
 read -r usou_servidor usou_conteineres usou_interna usou_fora <<< "${resumo_uso:-? ? ? ?}"
@@ -170,8 +180,14 @@ else
     echo "Ollama escuta em: $lista_antes ($classe_antes)"
 fi
 echo "Ajustes já existentes: ${ajustes:-nenhum}"
+if [ -e "$COMPLETO" ]; then
+    echo "Ajuste completo do instalador: já gravado"
+fi
 echo "Contêineres que citam o Ollama: $n_conteineres (veja $DESTINO/conteineres.txt)"
 echo "Quem usou nos últimos 7 dias: o próprio servidor: $usou_servidor; contêineres: $usou_conteineres; rede interna: $usou_interna; DE FORA DO SERVIDOR: $usou_fora (veja $DESTINO/quem-usou.txt)"
+if [ "$usou_servidor" = "não" ] && [ "$usou_conteineres$usou_interna$usou_fora" = "000" ]; then
+    cat "$DESTINO/quem-usou.txt"
+fi
 
 # ---------------------------------------------------------------- b) sem serviço
 if [ "$servico" -eq 0 ]; then
@@ -228,12 +244,9 @@ fi
 # ---------------------------------------------------------------- c) sem --confirmar
 if [ "$confirmar" -eq 0 ]; then
     titulo "O que mudaria"
-    echo "- O Ollama só atende dentro do próprio servidor (127.0.0.1:11434). Ninguém de fora alcança."
-    echo "- Responde uma pergunta por vez (economiza memória)."
-    echo "- Só um modelo carregado na memória por vez."
-    echo "- Desliga os recursos de nuvem: nada sai do servidor."
-    echo "- Usa no máximo 2 núcleos do processador."
-    echo "- Programas dentro de contêiner deixam de alcançar o Ollama."
+    echo "- O Ollama só atende dentro do próprio servidor (127.0.0.1:$porta). Ninguém de fora alcança."
+    echo "- Programas dentro de contêiner deixam de alcançar o Ollama (a não ser contêiner que usa a rede do próprio servidor)."
+    echo "- O Ollama reinicia: fica alguns segundos fora do ar."
     echo
     echo "Nada foi mudado. Para aplicar: sudo bash $ESTE --confirmar"
     exit 0
@@ -244,13 +257,29 @@ titulo "Aplicando"
 classe="$classe_antes"
 lista="$lista_antes"
 cp -p "$DESTINO/escuta-antes.txt" "$DESTINO/escuta-depois.txt"
-if [ -f "$AJUSTE" ] && cmp -s "$MODELO" "$AJUSTE"; then
+# Um ajuste que vem depois do nosso na ordem alfabética e define OLLAMA_HOST venceria o nosso.
+vencedor=""
+for outro in "$PASTA_AJUSTE"/*.conf; do
+    [ -f "$outro" ] || continue
+    nome="${outro##*/}"
+    [ "$nome" != "zz-guardiao-local.conf" ] || continue
+    if [ "$(printf '%s\n%s\n' "zz-guardiao-local.conf" "$nome" | LC_ALL=C sort | tail -n 1)" = "$nome" ] \
+        && grep -Eq '^[[:space:]]*Environment.*OLLAMA_HOST=' "$outro"; then
+        vencedor="$nome"
+    fi
+done
+if [ -n "$vencedor" ]; then
+    echo "ATENÇÃO: o ajuste $vencedor manda mais que o do Guardião e deixaria o Ollama como está. Nada foi mudado: relate."
+    echo "não gravado: $vencedor vem depois e define OLLAMA_HOST" > "$DESTINO/mudanca.txt"
+    exit 1
+fi
+if [ -f "$AJUSTE" ] && cmp -s <(conteudo_ajuste) "$AJUSTE"; then
     echo "O ajuste já estava gravado."
     echo "já gravado: $AJUSTE" > "$DESTINO/mudanca.txt"
     [ "$classe_antes" = "só local" ] || reiniciar
 else
     if ! install -d -m 0755 -o root -g root "$PASTA_AJUSTE" \
-        || ! install -m 0644 -o root -g root "$MODELO" "$AJUSTE"; then
+        || ! install -m 0644 -o root -g root <(conteudo_ajuste) "$AJUSTE"; then
         echo "ERRO: não consegui gravar $AJUSTE. Nada foi mudado." >&2
         exit 2
     fi
@@ -281,7 +310,7 @@ titulo "Resultado"
     case "$classe" in
         "só local") echo "Ollama depois: só local ($lista)" ;;
         nenhuma) echo "Ollama depois: ATENÇÃO, não achei escuta na porta $porta (veja: journalctl -u ollama -n 50)" ;;
-        *) echo "Ollama depois: ATENÇÃO, continua escutando em $lista. Outro ajuste manda mais que o do Guardião (veja $DESTINO/ajustes.txt)" ;;
+        *) echo "Ollama depois: ATENÇÃO, continua escutando em $lista. Outro ajuste manda mais que o do Guardião (veja $DESTINO/ajustes.txt). Para voltar ao que era: sudo bash $ESTE --desfazer --confirmar" ;;
     esac
     if [ "$resposta" = "200" ]; then
         echo "Ollama responde em 127.0.0.1: sim"

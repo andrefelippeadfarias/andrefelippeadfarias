@@ -7,11 +7,13 @@ O resultado é **um arquivo** (`resultado-guardiao-....tar.gz`) e **um relatóri
 ## Para o dono do servidor (leia só esta parte)
 
 1. **O que vai acontecer.** A IA executora vai trocar o programa do Guardião pela versão nova. A versão nova traz duas coisas: um **painel no navegador**, para você ver o Guardião numa tela, e **defesas contra ataques feitos com IA** (programas de IA usados por invasores).
-2. **Sua decisão nova: o Ollama só local.** Você decidiu usar o Ollama só dentro do servidor. Depois do ajuste, ninguém de fora do servidor alcança o Ollama. **Programa dentro de contêiner também não alcança**: se alguma automação sua em contêiner usa o Ollama, ela para de conseguir.
-   - **Antes de mudar**, a IA lhe mostra onde o Ollama atende hoje e quem o usou nos últimos 7 dias, com nomes. Você decide diante dessa lista (pergunta U6). Sem o seu sim, nada muda.
+2. **Sua decisão nova: o Ollama só local.** Você decidiu usar o Ollama só dentro do servidor. O ajuste faz **uma coisa só**: o Ollama passa a atender só dentro do servidor, na mesma porta de hoje. Ninguém de fora do servidor alcança o Ollama. O ajuste não limita a velocidade e não muda o modelo.
+   - **O que pode parar:** programa dentro de contêiner que usa o Ollama deixa de alcançá-lo. A exceção é contêiner que usa a rede do próprio servidor. Se alguma automação sua em contêiner usa o Ollama, ela para de conseguir.
+   - O Ollama reinicia uma vez: fica alguns segundos fora do ar.
+   - **Antes de mudar**, a IA lhe mostra o que mudaria, onde o Ollama atende hoje, os contêineres que citam o Ollama e quem o usou nos últimos 7 dias, com nomes. O registro do Ollama nem sempre mostra quem usa: só você sabe quais automações dependem dele. Você decide diante dessa lista (pergunta U6). Sem o seu sim, nada muda.
    - Se aparecer alguém **de fora do servidor** usando o seu Ollama, a IA lhe avisa com destaque. Isso é grave por si só.
    - Depois do ajuste, a IA confere os sites, e você testa as automações que usam IA.
-   - **Para desfazer**, há um comando só. A IA roda se você pedir.
+   - **Para voltar atrás**, há um comando só. A IA roda se você pedir, e o Ollama volta a atender como antes.
 3. **O que NÃO muda.** O Guardião continua no modo **observar**: só avisa, não bloqueia nada, não mata programa, não mexe em arquivo. O firewall não é tocado. Os sites e os contêineres não são mexidos.
 4. **O que é pedido a você.**
    - Responder seis perguntas (seção 3).
@@ -40,7 +42,7 @@ O resultado é **um arquivo** (`resultado-guardiao-....tar.gz`) e **um relatóri
 
 **Decisões do dono que continuam valendo:** modo observar o tempo todo; **sem** o ensaio do firewall; **nada** no firewall.
 
-**Decisão nova do dono: o Ollama só local.** O Ollama passa a atender só em `127.0.0.1`. Programa dentro de contêiner não alcança o `127.0.0.1` do servidor: automação em contêiner que usa o Ollama hoje deixa de alcançá-lo. O dono já sabe disso. Combinado com ele: (1) antes de mudar, você mostra a ele onde o Ollama escuta e quem o usa, com nomes; (2) a mudança só acontece com o sim dele diante dessa lista (U6); (3) confere-se depois; (4) há um comando único para desfazer. Tudo isso é a Fase 3, com o `teste-vps/8c-ollama-local.sh`. O instalador **nunca** aplica o ajuste do Ollama.
+**Decisão nova do dono: o Ollama só local.** O Ollama passa a atender só em `127.0.0.1`. Programa dentro de contêiner não alcança o `127.0.0.1` do servidor: automação em contêiner que usa o Ollama hoje deixa de alcançá-lo. O dono já sabe disso. O ajuste só muda o endereço (`OLLAMA_HOST`), na mesma porta de hoje: não limita velocidade nem muda modelo. Combinado com ele: (1) antes de mudar, você mostra a ele o que mudaria, onde o Ollama escuta e quem o usa, com nomes; (2) a mudança só acontece com o sim dele diante dessa lista (U6); (3) confere-se depois; (4) há um comando único para desfazer. Tudo isso é a Fase 3, com o `teste-vps/8c-ollama-local.sh`. O instalador **nunca** aplica o ajuste do Ollama.
 
 **A ordem das fases importa.** Toda mudança no servidor (programa novo, ajuste do Ollama, config com iscas ou exceções) faz o Guardião alertar que algo aprovado mudou. O alerta crítico do próprio programa se repete a cada 15 minutos até a linha de base nova ser aprovada. Por isso: primeiro **todas** as mudanças (Fases 1 a 4), depois **uma** aprovação da linha de base (Fase 5), no fim.
 
@@ -96,7 +98,7 @@ Na ordem em que são usadas. U1 a U5 são confirmadas na Fase 0. U6 só é feita
 | # | Pergunta | Por que importa |
 |---|---|---|
 | U1 | Instalo o painel no navegador agora? (O dono pediu o painel: o padrão é **sim**.) | Se não, a Fase 1 usa `--sem-painel` e a Fase 6 é pulada |
-| U6 | (Na Fase 3, com a lista na mão.) "Estes programas vão deixar de alcançar o Ollama: LISTA. Confirma deixar o Ollama só local agora?" | Sem o sim, o Ollama não muda e a Fase 3 termina sem aplicar |
+| U6 | (Na Fase 3, depois de mostrar o bloco "O que mudaria", a lista de contêineres e a tabela dos últimos 7 dias.) "Estes programas vão deixar de alcançar o Ollama: LISTA. O Ollama reinicia e fica alguns segundos fora do ar. Confirma deixar o Ollama só local agora?" | Sem o sim, o Ollama não muda e a Fase 3 termina sem aplicar |
 | U3 | Crio as iscas de chave de IA? Elas precisam do auditd. Se ele não estiver instalado, é preciso instalar um pacote do sistema (`auditd`). Posso? | Sem "sim", a Fase 4 é pulada e a verificação IA-06 continua falhando |
 | U4 | Existe programa de backup ou de varredura (antivírus, cópia de segurança) que lê `/root` ou `/var/backups`? Qual? | Esse programa abriria as iscas e daria alarme falso. Ele entra nas exceções antes |
 | U5 | Autoriza aprovar a nova linha de base no fim, depois de todas as mudanças, se as diferenças forem só as esperadas? | Sem a aprovação, o alerta crítico "Código, config ou unidade do guardião alterados" chega a cada 15 minutos. Por isso a atualização deve ser feita com o dono disponível: combine a hora antes |
@@ -292,7 +294,7 @@ O `3-conferir.sh` é o mesmo da 1.0 e grava numa pasta nova `saidas/conferir-AAA
 | U-11 | `N linha(s) de diferença`: as diferenças da linha de base (veja a Fase 5). Depois da aprovação, o esperado é `nada mudou` (e em `U-11.txt`, `Nada mudou desde a linha de base aprovada.`) |
 | U-12 | antes da aprovação: `N linha(s) com alertas esperados (veja U-12.txt)`, com DIN-05, DAR-01, DCO-01 e DPE-02 (os alertas causados pela própria atualização). Pode vir `nenhum` se o primeiro ciclo ainda não rodou |
 | U-13 | onde o Ollama escuta, por exemplo `0.0.0.0:11434 (aberto)`, `... (rede interna)` ou `127.0.0.1:11434 (só local)`. Pode vir `não achei escuta na porta 11434`. Depois da Fase 3 aplicada: `(só local)` |
-| U-14 | antes da Fase 3: `sem ajuste do Guardião`. Depois da Fase 3 aplicada: `ajuste do Guardião gravado` |
+| U-14 | antes da Fase 3: `sem ajuste só local`. Depois da Fase 3 aplicada: `ajuste só local gravado` (o arquivo `zz-guardiao-local.conf`) |
 
 Se U-08 mostrar `VEJA U-08.txt`: uma coleta nova deu erro neste servidor. É resultado importante, não motivo para parar: anote o arquivo.
 
@@ -325,9 +327,9 @@ Os alertas DIN-05, DAR-01, DCO-01 e DPE-02 (U-12) são causados pela própria at
 
 ### Fase 3: Ollama só local (20 min; com o dono presente; MUDA o servidor só com o sim dele em U6)
 
-O dono decidiu deixar o Ollama atendendo só dentro do servidor (`127.0.0.1`). O `teste-vps/8c-ollama-local.sh` grava o ajuste do Guardião em `/etc/systemd/system/ollama.service.d/guardiao.conf` e reinicia o Ollama (alguns segundos fora do ar). Ele não toca no firewall nem em contêiner. O ajuste também faz o Ollama responder uma pergunta por vez, manter um modelo só na memória, desligar os recursos de nuvem e usar no máximo 2 núcleos.
+O dono decidiu deixar o Ollama atendendo só dentro do servidor (`127.0.0.1`). O `teste-vps/8c-ollama-local.sh` grava `/etc/systemd/system/ollama.service.d/zz-guardiao-local.conf` e reinicia o Ollama (alguns segundos fora do ar). Esse arquivo só tem `OLLAMA_HOST=127.0.0.1:PORTA`, com a porta em que o Ollama atende hoje (a do config do Guardião; 11434 se não der para ler). Não limita velocidade nem muda modelo. O nome começa com `zz-` para vir por último na pasta: no systemd, para a mesma variável, vale o último arquivo. Ele não toca no firewall nem em contêiner, e não grava o ajuste completo do instalador (`guardiao.conf`).
 
-O `8-atualizar.sh` **nunca** aplica esse ajuste (a pergunta do instalador recebe "não"). Ele só é feito aqui, com o sim do dono.
+O `8-atualizar.sh` **nunca** aplica o ajuste do Ollama (a pergunta do instalador recebe "não"). O ajuste só local só é feito aqui, com o sim do dono.
 
 1. **Veja a situação** (sem `--confirmar`: não muda nada):
 
@@ -346,7 +348,15 @@ Contêineres que citam o Ollama: N (veja .../conteineres.txt)
 Quem usou nos últimos 7 dias: o próprio servidor: sim; contêineres: N; rede interna: N; DE FORA DO SERVIDOR: N (veja .../quem-usou.txt)
 ```
 
-   Na segunda linha o endereço e a classificação são os do servidor: `(aberto)`, `(rede interna)` ou `(só local)`. Pode vir `Ollama: não achei escuta na porta 11434`. Depois vem o bloco `== O que mudaria ==`, que termina com `- Programas dentro de contêiner deixam de alcançar o Ollama.` e `Nada foi mudado. Para aplicar: sudo bash teste-vps/8c-ollama-local.sh --confirmar`.
+   Na segunda linha o endereço e a classificação são os do servidor: `(aberto)`, `(rede interna)` ou `(só local)`. Pode vir `Ollama: não achei escuta na porta 11434`. A porta é a do servidor (11434 é a comum). Se já existir o ajuste completo do instalador, vem também a linha `Ajuste completo do instalador: já gravado`: siga normalmente e relate. Se o registro do Ollama não tiver pedidos, vem ainda a linha `o registro do Ollama não tem pedidos nos últimos 7 dias (ou não guarda esse tipo de linha). Isso não prova que ninguém usa o Ollama: confira com o dono.` Depois vem o bloco `== O que mudaria ==`, inteiro assim:
+
+```
+- O Ollama só atende dentro do próprio servidor (127.0.0.1:11434). Ninguém de fora alcança.
+- Programas dentro de contêiner deixam de alcançar o Ollama (a não ser contêiner que usa a rede do próprio servidor).
+- O Ollama reinicia: fica alguns segundos fora do ar.
+
+Nada foi mudado. Para aplicar: sudo bash teste-vps/8c-ollama-local.sh --confirmar
+```
 
    Leia também as duas listas (só nomes e contagens; nunca valores de variável nem o conteúdo dos pedidos):
 
@@ -358,13 +368,15 @@ cat /root/guardiao-teste/saidas/ollama-local-*/quem-usou.txt
    Se houver mais de uma pasta `ollama-local-*`, use a mais nova. Em `conteineres.txt`, as linhas `CITA:` são contêineres que citam o Ollama (variável, comando, imagem ou porta 11434). As linhas `PODE:` são contêineres que podem alcançar o servidor (`host-gateway` ou `rede do servidor`). Em `quem-usou.txt`, cada linha é uma origem, com o número de pedidos, a data do último e o caminho mais pedido.
 
 2. **Mostre ao dono**, em palavras simples:
+   - o bloco `== O que mudaria ==` inteiro (as três linhas);
    - onde o Ollama atende hoje (a linha `Ollama escuta em:`);
-   - a lista de quem usa: os contêineres das linhas `CITA:`, pelo nome, e a tabela de `quem-usou.txt` (o próprio servidor, cada contêiner pelo nome, rede interna);
-   - se `Ajustes já existentes:` não for `nenhum`, diga que já há outro ajuste no Ollama (os nomes estão na linha; o `OLLAMA_HOST` de cada um está em `ajustes.txt`). Um ajuste desses pode mandar mais que o do Guardião.
+   - a lista de contêineres que citam o Ollama: as linhas `CITA:` de `conteineres.txt`, pelo nome;
+   - a tabela dos últimos 7 dias, `quem-usou.txt` (o próprio servidor, cada contêiner pelo nome, rede interna). Se ela vier com a frase `o registro do Ollama não tem pedidos nos últimos 7 dias (ou não guarda esse tipo de linha). Isso não prova que ninguém usa o Ollama: confira com o dono.`, diga ao dono que o registro não mostra quem usa o Ollama e que só ele pode dizer quais automações dependem do Ollama;
+   - se `Ajustes já existentes:` não for `nenhum`, diga que já há outro ajuste no Ollama (os nomes estão na linha; o `OLLAMA_HOST` de cada um está em `ajustes.txt`). Se um deles vier depois de `zz-guardiao-local.conf` na ordem alfabética e definir `OLLAMA_HOST`, o script não aplica (veja a tabela do passo 5).
 
    **Se `DE FORA DO SERVIDOR:` vier com número maior que zero: diga isso ao dono com destaque.** Alguém de fora do servidor usou o Ollama dele. Isso é um achado grave por si só, com ou sem a mudança. Mostre as linhas `DE FORA DO SERVIDOR (...)` de `quem-usou.txt` e copie-as no relatório.
 
-3. **Pergunte ao dono (U6):** "Estes programas vão deixar de alcançar o Ollama: LISTA. Confirma deixar o Ollama só local agora?" Troque LISTA pelos nomes dos contêineres das linhas `CITA:` e das origens `contêiner ...` e `rede interna (...)` de `quem-usou.txt`. Se não houver nenhum, diga "nenhum programa de fora do servidor ou de contêiner apareceu". **Sem o sim dele, NÃO aplique:** anote a resposta e siga para a Fase 4 (veja "Se U6 = não" no fim desta fase).
+3. **Pergunte ao dono (U6):** "Estes programas vão deixar de alcançar o Ollama: LISTA. Confirma deixar o Ollama só local agora?" Troque LISTA pelos nomes dos contêineres das linhas `CITA:` e das origens `contêiner ...` e `rede interna (...)` de `quem-usou.txt`, mais as automações que o dono disser. Se não houver nenhum, diga "nenhum programa de fora do servidor ou de contêiner apareceu". **Sem o sim dele, NÃO aplique:** anote a resposta e siga para a Fase 4 (veja "Se U6 = não" no fim desta fase).
 
 4. **Com o sim do dono, aplique:**
 
@@ -378,28 +390,29 @@ sudo bash teste-vps/8c-ollama-local.sh --confirmar
 Ollama antes: aberto (0.0.0.0:11434)
 Ollama depois: só local (127.0.0.1:11434)
 Ollama responde em 127.0.0.1: sim
-Ajuste gravado em: /etc/systemd/system/ollama.service.d/guardiao.conf
+Ajuste gravado em: /etc/systemd/system/ollama.service.d/zz-guardiao-local.conf
 Para desfazer: sudo bash teste-vps/8c-ollama-local.sh --desfazer --confirmar
 Saídas em: /root/guardiao-teste/saidas/ollama-local-AAAAMMDD-HHMMSS
 ```
 
-   Na primeira linha vêm a classificação e o endereço de antes, os do servidor. O script termina com código 0 quando o Ollama ficou só local e responde, e 1 quando não. Se aparecer `O ajuste já estava gravado.`, o ajuste já existia: siga e relate.
+   Na primeira linha vêm a classificação e o endereço de antes, os do servidor. A porta é a de antes: o ajuste não muda a porta. O script termina com código 0 quando o Ollama ficou só local e responde, e 1 quando não. Se aparecer `O ajuste já estava gravado.`, o arquivo já existia com o mesmo conteúdo: siga e relate.
 
 5. **Se aparecer diferente:**
 
 | Se aparecer | Faça |
 |---|---|
 | `Serviço ollama.service: NÃO existe` e `O Ollama não roda como serviço do sistema neste servidor (pode estar em contêiner ou instalado de outro jeito). Este script não muda isso. Nada foi mudado: relate.` (código 3) | Nada foi mudado. **Não mexa em contêiner** nem tente outro jeito. Mostre ao dono e relate. Siga para a Fase 4 |
-| `ERRO: não consegui gravar /etc/systemd/system/ollama.service.d/guardiao.conf. Nada foi mudado.` | PARE esta fase. Relate a linha. Siga para a Fase 4 |
+| `ATENÇÃO: o ajuste NOME manda mais que o do Guardião e deixaria o Ollama como está. Nada foi mudado: relate.` (código 1) | Nada foi mudado: o Ollama não reiniciou. **Não edite nem apague** esse outro arquivo. Mostre ao dono o `ajustes.txt` e relate. Siga para a Fase 4 |
+| `ERRO: não consegui gravar /etc/systemd/system/ollama.service.d/zz-guardiao-local.conf. Nada foi mudado.` | PARE esta fase. Relate a linha. Siga para a Fase 4 |
 | `AVISO: systemctl daemon-reload falhou (código ...).` | Anote. Veja as linhas do bloco Resultado e siga a linha que couber nesta tabela |
 | `AVISO: o Ollama não reiniciou (código ...). Veja: sudo systemctl status ollama` | Rode `sudo systemctl status ollama --no-pager`, anote e mostre ao dono. Se ele pedir, desfaça (passo 6). Relate |
 | `Ollama depois: ATENÇÃO, não achei escuta na porta 11434 (veja: journalctl -u ollama -n 50)` | O Ollama não voltou a escutar. Rode `sudo journalctl -u ollama -n 50 --no-pager`, anote e mostre ao dono. Com o sim dele, desfaça (passo 6). Relate |
-| `Ollama depois: ATENÇÃO, continua escutando em ... Outro ajuste manda mais que o do Guardião (veja .../ajustes.txt)` | Outro ajuste do Ollama vence o do Guardião. **Não edite** esse outro arquivo. Mostre ao dono o `ajustes.txt` e relate. O ajuste do Guardião fica gravado: desfaça só se o dono pedir |
+| `Ollama depois: ATENÇÃO, continua escutando em ... Outro ajuste manda mais que o do Guardião (veja .../ajustes.txt). Para voltar ao que era: sudo bash teste-vps/8c-ollama-local.sh --desfazer --confirmar` | Outra configuração do Ollama (por exemplo um `EnvironmentFile`) vence o ajuste do Guardião. **Não edite** esse outro arquivo. Mostre ao dono o `ajustes.txt` e relate. O ajuste do Guardião fica gravado: desfaça só se o dono pedir |
 | `Ollama responde em 127.0.0.1: NÃO (código ...)` | O Ollama não respondeu dentro do servidor. Anote e mostre ao dono. Com o sim dele, desfaça (passo 6). Relate |
 
 6. **Confira depois.**
    - Confira os sites do dono com o mesmo `curl` da Fase 1, um por um, e compare.
-   - Rode `sudo bash teste-vps/8b-conferir-atualizacao.sh`. **Esperado:** `U-13: 127.0.0.1:11434 (só local) (código 0)` e `U-14: ajuste do Guardião gravado (código 0)`.
+   - Rode `sudo bash teste-vps/8b-conferir-atualizacao.sh`. **Esperado:** `U-13: 127.0.0.1:11434 (só local) (código 0)` e `U-14: ajuste só local gravado (código 0)`.
    - Peça ao dono que teste agora as automações que usam IA. Anote o que parou (ou "nada").
 
    **Se algo importante parar e o dono pedir para voltar:**
@@ -408,7 +421,7 @@ Saídas em: /root/guardiao-teste/saidas/ollama-local-AAAAMMDD-HHMMSS
 sudo bash teste-vps/8c-ollama-local.sh --desfazer --confirmar
 ```
 
-   **Esperado:** `== Desfazer ==`, `Ollama agora escuta em: ...` com o endereço de antes, e `Ajuste do Guardião removido.`. Se aparecer `Não há ajuste do Guardião para desfazer.`, não havia o que desfazer. Relate que desfez, quando e por quê. Se a Fase 5 já tiver sido feita, desfazer pede nova aprovação (veja a "Atenção" da Fase 5).
+   **Esperado:** `== Desfazer ==`, `Ollama agora escuta em: ...` com o endereço de antes, e `Ajuste do Guardião removido.`. Se aparecer `Não há ajuste do Guardião para desfazer.`, não havia o que desfazer. O desfazer apaga só o `zz-guardiao-local.conf`: nunca o `guardiao.conf` nem outro ajuste. Relate que desfez, quando e por quê. Se a Fase 5 já tiver sido feita, desfazer pede nova aprovação (veja a "Atenção" da Fase 5).
 
 7. **O que NÃO fazer nesta fase:**
    - não edite outro arquivo de ajuste do Ollama (nem `override.conf`, nem a unidade);
@@ -416,7 +429,7 @@ sudo bash teste-vps/8c-ollama-local.sh --desfazer --confirmar
    - não abra nem feche porta no firewall;
    - não "conserte" o contêiner que perdeu o acesso ao Ollama. Isso é decisão do dono, depois. Só anote o nome.
 
-**O que muda nos alertas depois da Fase 3 aplicada.** O Guardião compara o Ollama com a linha de base. Como o endereço e as variáveis do Ollama mudaram, chega o alerta **"O Ollama ou o modelo aprovado foi trocado"** (DIN-04). **É esperado**: avise o dono. Ele some com a aprovação da linha de base na Fase 5. E o alerta "Serviço de IA ou de automação escutando fora do próprio servidor" (DIA-01) **deixa de sair para o Ollama**, porque o Ollama passa a escutar só dentro do servidor.
+**O que muda nos alertas depois da Fase 3 aplicada.** O Guardião compara o Ollama com a linha de base. Como o endereço do Ollama (`enderecos`) e a variável `OLLAMA_HOST` dos ajustes (`variaveis`) mudaram, chega o alerta **"O Ollama ou o modelo aprovado foi trocado"** (DIN-04). **É esperado**: avise o dono. Ele some com a aprovação da linha de base na Fase 5. E o alerta "Serviço de IA ou de automação escutando fora do próprio servidor" (DIA-01) **deixa de sair para o Ollama**, porque o Ollama passa a escutar só dentro do servidor.
 
 **Se U6 = não (o Ollama fica como está).** O alerta "Serviço de IA ou de automação escutando fora do próprio servidor" (DIA-01) pode continuar chegando para o Ollama. Compare com o `U0-ollama-escuta.txt` da Fase 0. É um achado **real**, não defeito: em endereço público a gravidade é crítica para o Ollama; só em rede interna (por exemplo a dos contêineres) é média. Ele volta no máximo a cada 6 horas. Ele não depende da linha de base: aprovar não o faz parar. **Você NÃO muda o Ollama nem o firewall.** Ofereça ao dono:
 
@@ -541,7 +554,7 @@ cat /root/guardiao-teste/saidas/atualizacao/base-novidades.txt
    - a conta `guardiao-painel`;
    - as unidades `guardiao-painel.service` e `guardiao-painel-pastas.service`, a montagem de `/run/guardiao-painel` (`run-guardiao\x2dpainel.mount`), o ajuste `guardiao.service.d/painel.conf` e a própria `guardiao.service`;
    - a escuta `127.0.0.1:8787` do painel;
-   - **se a Fase 3 foi aplicada:** a linha `mudou: ollama ollama (...)`, com campos como `alcance`, `enderecos` e `variaveis` (onde o Ollama escuta e as variáveis `OLLAMA_*` do ajuste); a escuta antiga do Ollama some (`sumiu: escuta tcp/ENDERECO-ANTIGO/11434`, por exemplo `tcp/0.0.0.0/11434`) e aparece a nova (`novo: escuta tcp/127.0.0.1/11434`). O arquivo do ajuste (`ollama.service.d/guardiao.conf`) não é vigiado como arquivo: ele aparece só por esses campos.
+   - **se a Fase 3 foi aplicada:** a linha `mudou: ollama ollama (...)`. Os campos são só estes: `enderecos` (onde o Ollama escuta); `alcance` (só se antes o Ollama não era só local); e `variaveis`, porque o Guardião lê as variáveis `OLLAMA_*` dos ajustes e a `OLLAMA_HOST` passa a ser `127.0.0.1:PORTA` (ou aparece, se antes não existia). A `porta` **não** muda, nem as outras variáveis. A escuta antiga do Ollama some (`sumiu: escuta tcp/ENDERECO-ANTIGO/PORTA`, por exemplo `tcp/0.0.0.0/11434`) e aparece a nova (`novo: escuta tcp/127.0.0.1/PORTA`), com a mesma porta. O arquivo do ajuste (`ollama.service.d/zz-guardiao-local.conf`) não é vigiado como arquivo: ele aparece só por esses campos. Outro campo do Ollama mudado (por exemplo `porta`, `exe_sha256` ou outra variável) está FORA da lista.
 
    **Qualquer diferença FORA dessa lista** (outra conta, outra porta, outro arquivo, outra unidade, contêiner) é mostrada ao dono antes de aprovar. Copie a linha no relatório. Diferenças que já existiam antes da atualização aparecem só no U-11, não no `base-novidades.txt`: mostre-as ao dono também.
 

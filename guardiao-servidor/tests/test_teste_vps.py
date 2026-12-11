@@ -537,7 +537,7 @@ class TestConferirAtualizacao(unittest.TestCase):
         self.assertNotIn(": , ", saida)
         self.assertIn("U-12: nenhum (código 0)", self.rodar("x DIA-01 b\n"))
         self.assertRegex(saida, r"U-13: (não achei escuta na porta 11434|.+:11434 \((só local|rede interna|aberto)\))")
-        self.assertIn("U-14: sem ajuste do Guardião (código 0)", saida)
+        self.assertIn("U-14: sem ajuste só local (código 0)", saida)
 
     def test_nada_mudou_e_ajuste_do_ollama(self):
         raiz = os.path.join(self.base, "raiz")
@@ -546,7 +546,10 @@ class TestConferirAtualizacao(unittest.TestCase):
         (pasta / "guardiao.conf").write_text("[Service]\n", encoding="utf-8")
         saida = self.rodar("", base="Nada mudou desde a linha de base aprovada.\n", raiz=raiz)
         self.assertIn("U-11: nada mudou (código 0)", saida)
-        self.assertIn("U-14: ajuste do Guardião gravado (código 0)", saida)
+        self.assertIn("U-14: sem ajuste só local (código 0)", saida)
+        (pasta / "zz-guardiao-local.conf").write_text("[Service]\n", encoding="utf-8")
+        saida = self.rodar("", base="Nada mudou desde a linha de base aprovada.\n", raiz=raiz)
+        self.assertIn("U-14: ajuste só local gravado (código 0)", saida)
 
     def test_painel_nao_instalado_e_erro_do_cano(self):
         saida = self.rodar("")
@@ -633,7 +636,14 @@ class TestOllamaLocal(unittest.TestCase):
 
     @property
     def ajuste(self) -> Path:
-        return Path(self.raiz, "etc/systemd/system/ollama.service.d/guardiao.conf")
+        return Path(self.raiz, "etc/systemd/system/ollama.service.d/zz-guardiao-local.conf")
+
+    def esperado(self, porta) -> str:
+        return ("# Guardião: o Ollama só atende dentro do próprio servidor (ninguém de fora alcança).\n"
+                "# Gravado por teste-vps/8c-ollama-local.sh, com a confirmação do dono.\n"
+                "# Para desfazer: sudo bash teste-vps/8c-ollama-local.sh --desfazer --confirmar\n"
+                "[Service]\n"
+                f'Environment="OLLAMA_HOST=127.0.0.1:{porta}"\n')
 
     def saidas(self) -> Path:
         pastas = sorted(Path(self.gt, "saidas").glob("ollama-local-*"))
@@ -664,7 +674,10 @@ class TestOllamaLocal(unittest.TestCase):
                       "Ajustes já existentes: nenhum", "Contêineres que citam o Ollama: 1 (veja ",
                       "Quem usou nos últimos 7 dias: o próprio servidor: sim; contêineres: 1; rede interna: 0; "
                       "DE FORA DO SERVIDOR: 1 (veja ",
-                      "- Programas dentro de contêiner deixam de alcançar o Ollama.",
+                      f"- O Ollama só atende dentro do próprio servidor (127.0.0.1:{self.porta}). Ninguém de fora alcança.",
+                      "- Programas dentro de contêiner deixam de alcançar o Ollama (a não ser contêiner que usa a rede "
+                      "do próprio servidor).",
+                      "- O Ollama reinicia: fica alguns segundos fora do ar.",
                       "Nada foi mudado. Para aplicar: sudo bash teste-vps/8c-ollama-local.sh --confirmar"):
             self.assertIn(frase, r.stdout)
         self.assertEqual(Path(self.base, "journalctl-argumentos").read_text(encoding="utf-8"),
@@ -673,7 +686,10 @@ class TestOllamaLocal(unittest.TestCase):
     def test_aplicar(self):
         r = self.rodar("--confirmar")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        self.assertEqual(self.ajuste.read_bytes(), Path(RAIZ, "instalacao/ollama-guardiao.conf").read_bytes())
+        self.assertEqual(self.ajuste.read_text(encoding="utf-8"), self.esperado(self.porta))
+        self.assertNotEqual(self.porta, 11434)
+        for proibido in ("CPUQuota", "NUM_PARALLEL", "MAX_LOADED", "NO_CLOUD"):
+            self.assertNotIn(proibido, self.ajuste.read_text(encoding="utf-8"))
         self.assertEqual(stat.S_IMODE(self.ajuste.stat().st_mode), 0o644)
         self.assertEqual(stat.S_IMODE(self.ajuste.parent.stat().st_mode), 0o755)
         chamadas = self.chamadas()
@@ -700,12 +716,56 @@ class TestOllamaLocal(unittest.TestCase):
         self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
         self.assertIn(f"Ollama depois: ATENÇÃO, continua escutando em 0.0.0.0:{self.porta}. Outro ajuste manda "
                       f"mais que o do Guardião (veja {self.saidas()}/ajustes.txt)", r.stdout)
+        self.assertIn("Para voltar ao que era: sudo bash teste-vps/8c-ollama-local.sh --desfazer --confirmar", r.stdout)
         self.assertTrue(self.ajuste.exists())
+
+    def test_override_antes_nao_impede(self):
+        pasta = self.ajuste.parent
+        pasta.mkdir(parents=True)
+        (pasta / "override.conf").write_text('[Service]\nEnvironment="OLLAMA_HOST=0.0.0.0:11434"\n', encoding="utf-8")
+        r = self.rodar("--confirmar")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("Ajustes já existentes: override.conf", r.stdout)
+        self.assertIn(f"Ollama depois: só local (127.0.0.1:{self.porta})", r.stdout)
+        self.assertEqual(self.ajuste.read_text(encoding="utf-8"), self.esperado(self.porta))
+
+    def test_ajuste_depois_do_nosso_impede(self):
+        pasta = self.ajuste.parent
+        pasta.mkdir(parents=True)
+        (pasta / "zzz-outro.conf").write_text('[Service]\nEnvironment="OLLAMA_HOST=0.0.0.0:11434"\n', encoding="utf-8")
+        r = self.rodar("--confirmar")
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("ATENÇÃO: o ajuste zzz-outro.conf manda mais que o do Guardião e deixaria o Ollama como está. "
+                      "Nada foi mudado: relate.", r.stdout)
+        self.assertFalse(self.ajuste.exists())
+        self.assertNotIn("daemon-reload", self.chamadas())
+        self.assertNotIn("restart ollama.service", self.chamadas())
+
+    def test_ajuste_completo_ja_gravado(self):
+        pasta = self.ajuste.parent
+        pasta.mkdir(parents=True)
+        completo = pasta / "guardiao.conf"
+        completo.write_bytes(Path(RAIZ, "instalacao/ollama-guardiao.conf").read_bytes())
+        r = self.rodar("--confirmar")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("Ajuste completo do instalador: já gravado", r.stdout)
+        r = self.rodar("--desfazer", "--confirmar")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertFalse(self.ajuste.exists())
+        self.assertTrue(completo.exists())
+
+    def test_porta_do_config(self):
+        Path(self.raiz, "etc/guardiao/config.json").write_text('{"ollama": {"url": "http://127.0.0.1:12345"}}\n',
+                                                               encoding="utf-8")
+        self.rodar("--confirmar")
+        self.assertEqual(self.ajuste.read_text(encoding="utf-8"), self.esperado(12345))
 
     def test_desfazer_apaga_so_o_do_guardiao(self):
         self.ajuste.parent.mkdir(parents=True)
         vizinho = self.ajuste.parent / "override.conf"
         vizinho.write_text("[Service]\n", encoding="utf-8")
+        completo = self.ajuste.parent / "guardiao.conf"
+        completo.write_text("[Service]\n", encoding="utf-8")
         self.ajuste.write_text("x\n", encoding="utf-8")
         r = self.rodar("--desfazer")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
@@ -716,6 +776,7 @@ class TestOllamaLocal(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertFalse(self.ajuste.exists())
         self.assertEqual(vizinho.read_text(encoding="utf-8"), "[Service]\n")
+        self.assertEqual(completo.read_text(encoding="utf-8"), "[Service]\n")
         self.assertIn(f"Ollama agora escuta em: 127.0.0.1:{self.porta} (só local)", r.stdout)
         self.assertIn("Ajuste do Guardião removido.", r.stdout)
         chamadas = self.chamadas()
@@ -751,9 +812,11 @@ class TestOllamaLocal(unittest.TestCase):
         nomes = subprocess.run(["tar", "-tzf", pacote], capture_output=True, text=True).stdout
         self.assertIn(f"saidas/{pasta.name}/quem-usou.txt", nomes)
         Path(self.base, "registro").write_text("nada aqui\n", encoding="utf-8")
-        self.rodar()
+        r = self.rodar()
+        self.assertIn("Isso não prova que ninguém usa o Ollama: confira com o dono.", r.stdout)
         self.assertEqual((self.saidas() / "quem-usou.txt").read_text(encoding="utf-8"),
-                         "o registro do Ollama não tem pedidos nos últimos 7 dias (ou não guarda esse tipo de linha)\n")
+                         "o registro do Ollama não tem pedidos nos últimos 7 dias (ou não guarda esse tipo de linha). "
+                         "Isso não prova que ninguém usa o Ollama: confira com o dono.\n")
 
 
 class TestRegrasDosScripts(unittest.TestCase):

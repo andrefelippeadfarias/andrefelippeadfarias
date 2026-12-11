@@ -9,13 +9,14 @@
 # Uso: sudo bash teste-vps/8-atualizar.sh [--sem-painel] [--de-novo]
 #   --sem-painel  não instala o painel no navegador
 #   --de-novo     roda mesmo se a versão instalada já é a do pacote
+# Duas rodadas ao mesmo tempo são recusadas.
 source "$(dirname "${BASH_SOURCE[0]}")/comum.sh"
 
 # Se a conexão SSH cair, o script segue até o fim (a saída fica nos arquivos de saidas/).
 trap '' HUP
 
 ajuda() {
-    sed -n '2,11p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+    sed -n '2,12p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
 }
 
 com_painel=1

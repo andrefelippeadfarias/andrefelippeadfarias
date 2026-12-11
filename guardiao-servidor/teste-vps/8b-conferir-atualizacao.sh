@@ -22,7 +22,7 @@ preparar "atualizacao-conferir-$(date +%Y%m%d-%H%M%S)"
 
 # GT_CONFIG e GT_RAIZ (prefixo do ajuste do Ollama) só existem para testar este script fora de um servidor.
 CONFIG="${GT_CONFIG:-/etc/guardiao/config.json}"
-AJUSTE_OLLAMA="${GT_RAIZ:-}/etc/systemd/system/ollama.service.d/guardiao.conf"
+AJUSTE_OLLAMA="${GT_RAIZ:-}/etc/systemd/system/ollama.service.d/zz-guardiao-local.conf"
 porta="$(/usr/bin/python3 -I -c '
 import json, sys
 try:
@@ -124,15 +124,15 @@ else
 fi
 
 {
-    printf '# [U-14] Ajuste do Guardião no Ollama\n'
+    printf '# [U-14] Ajuste só local do Ollama\n'
     ls -l "$AJUSTE_OLLAMA" 2>&1
 } > "$DESTINO/U-14.txt"
 if [ -f "$AJUSTE_OLLAMA" ]; then
-    anotar U-14 0 "ajuste do Guardião gravado"
+    anotar U-14 0 "ajuste só local gravado"
 else
-    anotar U-14 0 "sem ajuste do Guardião"
+    anotar U-14 0 "sem ajuste só local"
 fi
-echo "[U-14] Ajuste do Guardião no Ollama -> código 0"
+echo "[U-14] Ajuste só local do Ollama -> código 0"
 
 {
     echo

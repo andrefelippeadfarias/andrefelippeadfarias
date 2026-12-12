@@ -16582,6 +16582,91 @@
    "libera": [],
    "nota": "Só tira a véspera do Réveillon (29/12, também vendida no pacote 29→01) das descidas diárias do motor de pace; o preço de 12/12 fica. A subida com o mercado de 21 a 29/12 segue a ordem dono-2026-12-12-reveillon-ultimos-10-dias.",
    "como_desfazer": "Apagar esta ordem (o motor volta a mexer em 29/12)."
+  },
+  {
+   "id": "dono-2026-12-12-lotar",
+   "data": "2026-12-12",
+   "criada_em": "2026-12-12T18:30:00Z",
+   "texto": "Vamos lá, vamos lotar então nosso hotel então. Preciso que essas pousadas, a Recanto principalmente, aumente o índice de lotação dela para a gente fazer um faturamento razoável.",
+   "contexto": "Resposta do dono à análise do Recanto de 12/12 (pricelabs/analise-recanto-2026-12-12.md). Plano feito por workflow (3 desenhos, juiz, 2 verificadores adversariais) em pricelabs/plano-lotar-2026-12-12.md. Esta ordem cobre só o que cabe nos limites atuais (pisos do dono de R$ 500/850 no Genius 1, limites de segurança, ordens por data vigentes): Recanto 16-17/12 ao piso de dia de semana, 27-28/12 um degrau de -10% (noites entre festas, Recanto 1-2/16 contra 25-28% do mercado em 2 rotinas completas seguidas), Villa 20/12 King Spa 7 a R$ 1.087 (Balcony pela Regra G em faixa) e coerência Panorâmica I >= Panorâmica II em 13-15/12. Abaixo do piso, nada sem um sim do dono com números (decisões B1-B9 do plano).",
+   "quartos": [
+    "Q7",
+    "Double",
+    "Afrodite",
+    "Q2",
+    "VK7"
+   ],
+   "de": "2026-12-13",
+   "ate": "2026-12-28",
+   "tipo": "preco_por_data",
+   "libera": [
+    "data",
+    "fixo"
+   ],
+   "noites": [
+    "2026-12-13",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-20",
+    "2026-12-27",
+    "2026-12-28"
+   ],
+   "precos_enviados": {
+    "2026-12-13": {
+     "Double": 1096.04
+    },
+    "2026-12-14": {
+     "Double": 1096.04
+    },
+    "2026-12-15": {
+     "Double": 1096.04
+    },
+    "2026-12-16": {
+     "Q7": 1087.56,
+     "Q2": 1094.5,
+     "Double": 1096.04,
+     "Afrodite": 1512.0
+    },
+    "2026-12-17": {
+     "Q7": 1087.56,
+     "Q2": 1094.5,
+     "Double": 1096.04,
+     "Afrodite": 1512.0
+    },
+    "2026-12-20": {
+     "VK7": 1086.75
+    },
+    "2026-12-27": {
+     "Q7": 1259.28,
+     "Q2": 1263.65,
+     "Double": 1271.82
+    },
+    "2026-12-28": {
+     "Q7": 1259.28,
+     "Q2": 1263.65,
+     "Double": 1271.82
+    }
+   },
+   "degraus": "Sobe com venda nova, um degrau por rotina: Recanto 16-17/12 e 27-28/12 pela lotação do Recanto na noite (8-9 vendidas +8%, 10-11 +16%, 12+ preço de antes da ordem); Villa 20/12 +8% por venda até o preço de antes (R$ 1.342) com 8+ de 15. Cancelamento desce pela mesma escada, nunca abaixo do piso do dono.",
+   "gatilhos_skill": {
+    "27-28/12": "No D7 (20/12 para 27/12, 21/12 para 28/12), com 3 ou menos de 16 vendidas no Recanto: mais um degrau de no máximo -10% por rotina até o piso (Q7 1.088, Q2 1.094, Double 1.096).",
+    "moinhos-20-22/12": "No D-6 (14, 15 e 16/12), se a Moinhos ainda tiver 5 ou mais de 7 livres: só a Moinhos ao piso de R$ 1.088 (as Panorâmicas vendem e ficam).",
+    "recanto-semana-jan-fev": "Dias de semana de janeiro e fevereiro do Recanto, fora de feriado e de ordens por data, a 14 dias da noite, com 3 ou menos de 16 vendidas: Moinhos, Panorâmica II e Panorâmica I ao piso (1.088 / 1.094 / 1.096), Afrodite a 20% acima da mais cara (mínimo R$ 1.512) se tiver unidade livre a D5. Fevereiro: Moinhos segue a ordem de 11/12. ATENÇÃO: em 11/12 o dono disse 'Janeiro não muda (alta temporada)'; o pedido de lotar de 12/12 é mais novo e fica dentro dos pisos; avisado no relatório.",
+    "villa-semana-jan-fev": "Dias de semana de janeiro e fevereiro da Villa, a 21 dias, com 2 ou menos de 15 vendidas: King Spa 7 a min(preço atual, R$ 964) e nunca com card abaixo do da Moinhos na mesma noite; Balcony pela Regra G em faixa. Fora: P3 de 10/12 (VK7 07-11/01 incl. fds 08-09/01; VK2 09, 10, 13, 15 e 16/01) e a ordem de fevereiro da Mansão (R$ 524)."
+   },
+   "decisoes_pendentes_dono": [
+    "B1 Moinhos semana dez R$ 763",
+    "B2 escada fds fevereiro",
+    "B3 gatilho fds janeiro 14 dias",
+    "B4 estadia 1 seg/qua Recanto",
+    "B5 Moinhos semana jan R$ 763 a D-7",
+    "B6 Moinhos 18-19/12 R$ 1.355",
+    "B8 Villa fds jan/fev abaixo do piso",
+    "B9 teste de sábado"
+   ],
+   "como_desfazer": "Regravar o % de antes de cada item (no motivo, 'antes R$ ...'): Q7 16/12 +38%, 17/12 +36%, 27-28/12 +46%; Q2 16/12 +33%, 17/12 +31%, 27-28/12 +41%; Double 13-15/12 +5%, 16/12 +28%, 17/12 +26%, 27-28/12 +35%; Afrodite 16/12 -2%, 17/12 -3%; VK7 20/12 +42%; Balcony 20/12 faixa +98% a +107%."
   }
  ]
 }

@@ -8534,6 +8534,41 @@ Pedido do dono: "Vamos ficar com um enforque na recanto verifique quais as estra
 - `booking-listagem-duplicada-recanto`: atualizada, urgência 10.
 - `recanto-performance-decisoes-1212`: nova, com as decisões do dono.
 
+## 12/12/2026 ~15:30 BRT — pedido do dono: "vamos lotar" (Recanto principalmente)
+
+Pedido do dono: "Vamos lá, vamos lotar então nosso hotel então. Preciso que essas pousadas, a Recanto principalmente, aumente o índice de lotação dela para a gente fazer um faturamento razoável."
+
+**Plano:** `pricelabs/plano-lotar-2026-12-12.md`. Workflow com 7 agentes (leitor, 3 desenhos, juiz e 2 verificadores). Ordem `dono-2026-12-12-lotar`, só dentro dos pisos; abaixo do piso, decisões B1-B9 ao dono.
+
+**Antes de gravar:**
+- Logs desde 16:40 UTC: só gravações da skill.
+- Beds24 desde 16:40 UTC: 1 reserva direta nova (Afrodite 20→23/12) e 1 alteração. Nenhuma nas noites mexidas.
+- Validador: 19 itens, 0 erro e 1 aviso (calendário da Balcony com 7 h, aceito sem recálculo).
+- Nenhum recálculo gasto.
+
+**Gravado e conferido (15:30 BRT, 7 chamadas, 19 datas):**
+- A reinicialização do worker interrompeu 6 das 7 chamadas. Elas foram reenviadas com os mesmos valores e a resposta do PriceLabs confere todas.
+- As estadias mínimas ficaram intactas.
+
+| Mudança | Onde | Antes | Depois | Como desfazer |
+|---|---|---|---|---|
+| Ao piso do dono de dia de semana (Recanto 2/16, mercado 18%) | Moinhos 16-17/12 | R$ 1.317 / 1.297 | R$ 1.088 (14%) | +38% / +36% |
+| Ao piso | Panorâmica II 16-17/12 | R$ 1.323 / 1.303 | R$ 1.094 (10%) | +33% / +31% |
+| Ao piso | Panorâmica I 16-17/12 | R$ 1.324 / 1.303 | R$ 1.096 (6%) | +28% / +26% |
+| A mais cara, no mínimo do anúncio | Afrodite 16-17/12 | R$ 1.646 / 1.630 | R$ 1.512 (−10%) | −2% / −3% |
+| Um degrau de −10% entre festas (Recanto 1-2/16, mercado 25-28%) | Moinhos, Panorâmica II e Panorâmica I 27-28/12 | R$ 1.393 / 1.403 / 1.396 | R$ 1.259 / 1.264 / 1.272 (32% / 27% / 23%) | +46% / +41% / +35% |
+| Coerência (Panorâmica I ≥ Panorâmica II) | Panorâmica I 13-15/12 | R$ 1.086 | R$ 1.096 (6%) | +5% |
+| King Spa 7 (Villa 3/15, mercado 28%) | King Spa 7 20/12 | R$ 1.342 | R$ 1.087 (15%) | +42% |
+| Regra G em faixa | Balcony 20/12 | R$ 1.152-1.205 | R$ 931-978 (60-68%) | +98% a +107% |
+
+**Gatilhos (pendência `lotar-gatilhos-1212`):**
+- 27-28/12 no D7.
+- Moinhos de 20-22/12 no D-6.
+- Dias de semana de janeiro e fevereiro do Recanto a D-14, com 3 ou menos de 16 vendidas.
+- Villa a D-21.
+
+**Decisões do dono:** pendência `lotar-decisoes-dono-1212`.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

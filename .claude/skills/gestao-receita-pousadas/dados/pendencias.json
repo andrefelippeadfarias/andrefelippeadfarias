@@ -2051,6 +2051,22 @@
       "urgencia": 8,
       "texto": "Análise do Recanto de 12/12 (pricelabs/analise-recanto-2026-12-12.md), decisões do dono: (1) anúncio sem nota: ver booking-listagem-duplicada-recanto; (2) desconto extra no Recanto: pelos fatores, o Genius 1 paga ~0,80 do público (~11% além dos 10% do Genius; Villa ~0,92); conferir em Promoções/Genius e retirar o extra (a skill recalibra o fator e o piso enviado desce; fds público ~R$ 1.067 → ~R$ 950) ou decidir se o piso de R$ 850 vale sobre o público no Recanto até a nota voltar; Moinhos, Panorâmica I e II estão no piso em 9 de 13 noites de fds dos próximos 60 dias; (3) taxa de 13,3% à parte (P7 de janeiro): embutir no preço, a skill sobe o enviado 13,3% no mesmo dia; (4) Natal: abrir a entrada em 24/12 (24→26) e aceitar 23→26 (máx. 3); Recanto 12% do Natal vendido contra 36% do mercado; (5) teste de 4 semanas: saída de sábado aberta a partir de D3 com 3+ unidades livres no sábado; (6) Airbnb: tirar o +R$ 120 por noite da Moinhos.",
       "atualizado_em": "2026-12-12"
+    },
+    {
+      "id": "lotar-gatilhos-1212",
+      "responsavel": "skill",
+      "desde": "2026-12-12",
+      "urgencia": 7,
+      "texto": "Ordem dono-2026-12-12-lotar (pricelabs/plano-lotar-2026-12-12.md): aplicar nas rotinas, dentro dos pisos. (1) 27-28/12 no D7 (20 e 21/12) com <=3/16 no Recanto: mais um degrau de até -10% por rotina até o piso (Q7 1.088, Q2 1.094, Double 1.096). (2) Moinhos 20, 21 e 22/12: no D-6 (14, 15 e 16/12) com >=5/7 livres, só a Moinhos ao piso R$ 1.088. (3) Dias de semana de jan e fev do Recanto, fora de feriado e ordens por data, a D-14 com <=3/16: Q7/Q2/Double ao piso, Afrodite 20% acima (mín. 1.512); fev: Moinhos pela ordem de 11/12. (4) Villa dias de semana jan/fev a D-21 com <=2/15: VK7 a min(atual, 964), card nunca abaixo do da Moinhos; Balcony Regra G; fora P3 (VK7 07-11/01, VK2 09, 10, 13, 15, 16/01) e Mansão de fev. Escada: venda nova sobe um degrau por rotina (8-9 vendidas +8%, 10-11 +16%, 12+ preço de antes); cancelamento desce. Coerências antigas a corrigir quando mexer: Q7>Q2 em 05-07/01 e 10/02; Q2 1.781 > Double 1.778 nos fds de jan/fev.",
+      "atualizado_em": "2026-12-12"
+    },
+    {
+      "id": "lotar-decisoes-dono-1212",
+      "responsavel": "dono",
+      "desde": "2026-12-12",
+      "urgencia": 9,
+      "texto": "Plano para lotar (pricelabs/plano-lotar-2026-12-12.md), decisões abaixo do piso: B1 Moinhos semana dez R$ 763 (escada 763/830/887, 14-17/12 já, 20-22 e 27-28/12 no D-3 com 4+ livres); B2 escada fds fevereiro (1.250/1.403/1.500/1.725); B3 gatilho fds janeiro D14; B4 estadia 1 seg/qua Recanto; B5 Moinhos semana jan R$ 763 a D-7 (decidir até 26/12); B6 Moinhos 18-19/12 R$ 1.355 se em 16/12 tiver 4+ livres; B8 Villa fds jan/fev VK7 1.181 / VK2 1.252 no D7 (fora VK2 15-16/01); B9 teste de sábado. Tela: Natal flexível no Beds24 (28 itens de 30/11), anúncio sem nota, taxa 13,3%, desconto extra, código de escrita do Beds24, lista fechada, Airbnb.",
+      "atualizado_em": "2026-12-12"
     }
   ],
   "versao": "2026-11-12T13"

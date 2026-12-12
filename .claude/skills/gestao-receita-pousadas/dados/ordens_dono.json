@@ -15591,7 +15591,11 @@
       "Double": 2000,
       "Afrodite": 2300
      },
-     "nota": "piso de feriado (R$ 800 líquidos)"
+     "nota": "piso de feriado (R$ 800 líquidos)",
+     "antecipado": {
+      "em": "2026-12-12",
+      "ordem_id": "dono-2026-12-12-natal-recanto-2o-passo"
+     }
     }
    ],
    "nota": "Interpretação da skill: é descida; nenhum passo sobe a noite (novo = menor entre o preço vigente e o do passo; em 25-26/12 a Moinhos já está a R$ 2.264, abaixo de 2.450). Antecipa a regra 'sem desconto antes de D10' do plano de 12 meses e muda, só nestas noites, a posição da régua das ordens dono-2026-11-09-plano-nov-fev e dono-2026-11-19-precificacao-dez-fev. A escada de vendas continua subindo com reservas novas até o p75 comparável. Panorâmica II fica igual ou abaixo da Panorâmica I (ordem do Recanto).",
@@ -16450,6 +16454,59 @@
    },
    "como_aplicar": "Rotina leve e completa: noite desta lista com venda nova ou cancelamento na Moinhos ou na Mansão -> conte as vendidas no Beds24, escolha o degrau da tabela e grave piso = teto em percent_base com excecao 'dono' e este ordem_id; atualize degrau_atual. O motor de pace não mexe nestas noites (preco_por_data). Coerência do Recanto: as Panorâmicas e a Afrodite não descem por causa da Moinhos. Regra G da Mansão suspensa nestas noites.",
    "nota": "Entrada: Moinhos -27% da base 954 = R$ 696 enviados (vitrine ~R$ 400; Genius 1 ~R$ 333); Mansão -10% da base 582 = R$ 524 enviados (vitrine ~R$ 351). Tarifas fora do PriceLabs (dono e recepção, materiais em pricelabs/materiais-fevereiro-2027.md): grupo Moinhos R$ 320 / Mansão R$ 280 por suíte e noite; 'Semana na serra' dom->sex R$ 1.750 / R$ 1.500; 'Estique o Carnaval' (10-11/02) e 'Domingo estendido' (14, 21, 28/02) R$ 250 / R$ 220 por noite."
+  },
+  {
+   "id": "dono-2026-12-12-natal-recanto-2o-passo",
+   "data": "2026-12-12",
+   "criada_em": "2026-12-12T14:30:00Z",
+   "texto": "Vamos ajustar até o natal . Pois revellion quero fazer as reservas nos ultimos 10 dias apenas ... Pois os valores ficam mais altos",
+   "contexto": "Resposta do dono no chat (12/12 ~11:25 BRT) à pergunta 'Quer que eu antecipe o 2º passo do Natal do Recanto (Moinhos, Panorâmicas e Afrodite ao piso nas noites de Natal) para hoje?', depois da análise de lotação (Recanto 2/16 nas noites de Natal contra 48-50% do mercado). Esta ordem cobre só o Natal; a parte do Réveillon fica para a confirmação do dono.",
+   "tipo": "preco_por_data",
+   "quartos": [
+    "Q7",
+    "Double",
+    "Q2",
+    "Afrodite"
+   ],
+   "de": "2026-12-12",
+   "ate": "2026-12-26",
+   "noites": [
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-26"
+   ],
+   "libera": [
+    "fixo"
+   ],
+   "precos_enviados": {
+    "2026-12-23": {
+     "Q7": 1908.0,
+     "Double": 2005.96,
+     "Q2": 1910.4,
+     "Afrodite": 2301.6
+    },
+    "2026-12-24": {
+     "Q7": 1908.0,
+     "Double": 2005.96,
+     "Q2": 1910.4,
+     "Afrodite": 2301.6
+    },
+    "2026-12-25": {
+     "Q7": 1908.0,
+     "Double": 2005.96,
+     "Q2": 1910.4,
+     "Afrodite": 2301.6
+    },
+    "2026-12-26": {
+     "Q7": 1908.0,
+     "Double": 2005.96,
+     "Q2": 1910.4,
+     "Afrodite": 2301.6
+    }
+   },
+   "nota": "Antecipa o 2º passo da ordem dono-2026-11-30-natal-recanto-dois-passos (16/12, 'ao piso': piso de feriado de R$ 800 líquidos): Moinhos e Panorâmica II R$ 1.905, Panorâmica I R$ 2.000, Afrodite R$ 2.300 enviados (arredondados ao % inteiro da base, para cima). Ordem do Recanto mantida (Moinhos <= Panorâmica II <= Panorâmica I < Afrodite). Estadia e restrições do pacote de Natal sem mudança.",
+   "como_desfazer": "Regravar o preço anterior de cada noite (no motivo do item: 'antes R$ ...')."
   }
  ]
 }

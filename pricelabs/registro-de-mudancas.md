@@ -8471,6 +8471,25 @@ Mansão de hoje (6 livres, R$ 693): sem mudança; em D0 a Mansão não sobe pela
 
 **Booking:** 12→13/12 sem resultado (Recanto lotado hoje; Villa sem vaga de 1 noite no sábado). Refeita para 13→14/12: Recanto 7562933 R$ 389,36 (razão 0,51 contra a Moinhos a R$ 763) e Villa 14824789 R$ 588,65 (0,52 contra a Mansão a R$ 1.141, último preço enviado). Ids e endereços conferem.
 
+## 12/12/2026 12:30 BRT — pedido do dono: Natal do Recanto ao piso (2º passo antecipado de 16/12 para hoje)
+
+**Ordem:** "Vamos ajustar até o natal" (`dono-2026-12-12-natal-recanto-2o-passo`), depois da análise de lotação: Recanto com 2 de 16 vendidas nas noites de Natal, contra 48% a 50% do mercado. Antecipa o 2º passo da ordem de 30/11 (16/12, "ao piso").
+
+**Gravado e conferido na resposta da API (16 suíte-noites, 12:07 a 12:32 BRT):**
+- A gravação da Panorâmica II e da Afrodite caiu num reinício da sessão e foi refeita às 12:32 (entre 12:28 e 12:32 a Panorâmica II ficou acima da Panorâmica I).
+- Estadia 2 e máscaras da Afrodite intactas.
+
+| Mudança | Onde | Antes | Depois | Como desfazer |
+|---|---|---|---|---|
+| Natal ao piso de feriado (R$ 800 líquidos) | Moinhos 23-26/12 | R$ 2.452 (23-24); R$ 2.271 (25-26) | R$ 1.908 (100%) | voltar a 157% e 138% |
+| idem | Panorâmica I 23-26/12 | R$ 2.906; R$ 2.626 | R$ 2.006 (94%) | voltar a 181% e 154% |
+| idem | Panorâmica II 23-26/12 | R$ 2.905; R$ 2.547 | R$ 1.910 (92%) | voltar a 192% e 156% |
+| idem | Afrodite 23-26/12 | R$ 3.343; R$ 3.024 | R$ 2.302 (37%) | voltar a 99% e 80% |
+
+Público aproximado (×0,63): Moinhos ~R$ 1.200, Panorâmica II ~R$ 1.203, Panorâmica I ~R$ 1.264, Afrodite ~R$ 1.450. Chega aos canais no próximo envio (o de hoje ainda não saiu) ou com o Sync Now. A Villa do Natal segue com o motor (desceu hoje às 07:53).
+
+**Réveillon:** aguarda a confirmação do dono sobre a forma de vender só nos últimos 10 dias.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

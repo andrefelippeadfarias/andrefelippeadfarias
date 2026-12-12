@@ -15632,7 +15632,19 @@
     "do_dono_ou_recepcao": "Desconto de última hora do Recanto (limitar para Genius 3 >= R$ 500; se não foi o dono, segurança da conta), plano 447656299 da Villa, decisão 10 (segurança da Villa), 11 (lotes: cancelar os confirmados falsos), 12 (permissões mínimas de gravação), 33 e 34 (anúncios), overbooking da King Spa 7 em 12/12.",
     "nao_aplicar": "Nada abaixo de R$ 500 no Genius 3 (item 12 da seção 9: não); Balcony abaixo da Regra G; Visibility Booster."
    },
-   "como_desfazer": "Regravar o preço e a estadia anteriores de cada item (motivo: 'antes R$ ...'; estadia 2 na chegada de segunda e quarta)."
+   "como_desfazer": "Regravar o preço e a estadia anteriores de cada item (motivo: 'antes R$ ...'; estadia 2 na chegada de segunda e quarta).",
+   "estadia": {
+    "2026-12-14": {
+     "Q7": 1,
+     "Double": 1,
+     "Afrodite": 1,
+     "Q2": 1,
+     "VK7": 1,
+     "Balcony": 1,
+     "VK2": 1
+    }
+   },
+   "estadia_nota": "12/12 (skill): mapa da estadia 1 na chegada de segunda e quarta até 15/12 desta ordem, para o calendario_12m cumprir (estadia_da_ordem; mesmo caminho da ordem de janeiro em 10/12). Só falta 14/12 (as outras segundas e quartas até 15/12 já passaram). A noite tinha voltado a 2 na reescrita da base de 08/12."
   },
   {
    "id": "dono-2026-12-03-genius-1",

@@ -8400,6 +8400,53 @@ Mansão de 15/12 (R$ 931, preço da ordem do dono) e de 17/12 (R$ 1.170) ficam c
 - Villa 14824789 a R$ 524,54 (0,56 contra a Mansão a R$ 931).
 - Ids e endereços conferem. Leitura feita pelo leitor barato; as respostas não foram gravadas em arquivo (vieram na tela).
 
+## 12/12/2026 07:53 BRT — rotina completa: degrau da King Spa 7 nas vendas novas (13/12 e 12-14/01), Regra G da Mansão, descidas do Natal na Villa e estadia 1 de segunda em 14/12
+
+**Leitura:**
+- **Beds24 desde 11/12 19:53:** 1 reserva nova da Booking, Moinhos hoje (sábado, 1 noite), e 2 alterações de status na Mansão.
+- **Moinhos de hoje no Beds24:** passou de entrada e saída fechadas para abertas, com estadia 1 (mudança manual de madrugada; a skill não tem escrita no Beds24) e vendeu 1. Respeitado.
+- Vigia: só "reserva sem valor". Nenhuma reserva abaixo do planejado. Sem overbooking nem bloqueio sem reserva.
+- **Logs do PriceLabs:** só gravações da skill. Último envio 11/12 13:43 BRT.
+- **Recálculo:** os 7 quartos recalculados (voltaram completos); leituras de 12 meses pelo leitor barato, com o id e os preços conferidos contra o recálculo (385/385).
+- **Ocupação (calendário):** Recanto 35% / 30% / 22% / 18% / 15% e Villa 40% / 32% / 30% / 23% / 19% em 7 / 15 / 30 / 45 / 60 dias.
+
+**Estadia 1 de segunda em 14/12 (ordem "Aplique tudo", 30/11):**
+- A ordem manda estadia 1 na chegada de segunda e quarta até 15/12, mas 14/12 tinha voltado a 2 na reescrita da base de 08/12 (só a King Spa 7 estava com 1).
+- A ordem ganhou o mapa da estadia dessa noite (`estadia`), para o calendário de 12 meses cumprir.
+
+**Gravado e conferido na resposta da API (50 datas em 13 chamadas, 0 diferença, máscaras da Afrodite intactas), de 11:12 a 11:20 UTC:**
+
+| Mudança | Onde | Antes | Depois | Como desfazer |
+|---|---|---|---|---|
+| Escada (venda nova), um degrau | King Spa 7 13/12 (4/7) | R$ 1.332 | R$ 1.607 (70%) | voltar a 41% |
+| Escada (venda nova), um degrau | King Spa 7 12/01; 13-14/01 (2/7) | R$ 1.134; R$ 1.077 | R$ 1.200 (27%); R$ 1.134 (20%) | voltar a 20% e 14% |
+| Regra G com trava (King Spa 7 subiu) | Mansão 13/12 | R$ 1.141 | R$ 1.310 (125%) | voltar a 96-105% |
+| Regra G, limitada a 90% da King Spa livre pelo preço atual | Mansão 16/12; 19/12; 27/12; 28/12; 08-09/01 | R$ 1.018; R$ 1.286; R$ 908; R$ 1.141; R$ 1.368 | R$ 1.164; R$ 1.374; R$ 995; R$ 1.245; R$ 1.502 | voltar o % anterior |
+| Regra G (Mansão abaixo de 85,5% da King Spa livre) | Mansão 03-04, 06-07, 10-14 e 17-19/01 (13 noites) | R$ 902 a R$ 995 | +5% a +10% | voltar o % anterior |
+| Pace: descida (muito atrás) | Mansão 23/12; 24/12; 25-26/12; 29/12; 24/01 | R$ 2.642; R$ 2.543; R$ 2.188; R$ 2.084; R$ 1.804 | R$ 2.380; R$ 2.334; R$ 1.973; R$ 1.892; R$ 1.746 | voltar o % anterior |
+| Pace: descida (muito atrás) | King Spa 2 24/12; 25-26/12 | R$ 2.829; R$ 2.703 | R$ 2.595; R$ 2.568 | voltar o % anterior |
+| Plano do dono (Carnaval, ordem do Recanto) | Panorâmica II 09/02 | R$ 2.030 | R$ 2.020 | voltar a 104% |
+| Réveillon: Regra G (90% da King Spa livre, R$ 4.990) | Mansão 31/12 (esgotada) | R$ 3.655 | R$ 4.487 (671%) | voltar o % anterior |
+| Estadia 1 de segunda (ordem "Aplique tudo") | 14/12 nos 6 quartos (King Spa 7 já estava em 1) | 2 | 1 | voltar a 2 |
+| Estadia 1 no sábado de hoje (sexta já passou) | Moinhos, King Spa 7 e Mansão 12/12 | 2 | 1 | voltar a 2 |
+| Estadia de segunda, explícita | 13/12/2027 nos 7 quartos | recomendada do PriceLabs | 2 | apagar o min_stay da data |
+
+**Segurado, sem gravar (120 itens):**
+- Subidas do motor sem venda nova (ordem de 08/12, "cair, mas proteger picos").
+- King Spa 2 de 15/12: a pousada caiu de 7 para 6 vendidas, sem venda nova.
+- 15 noites da Mansão que já estavam entre 85,5% e 90% da King Spa livre pelo preço atual.
+- Afrodite 15% acima da Panorâmica I nos fins de semana de fevereiro (17 noites).
+- 108 noites distantes da Panorâmica II, por diferenças de poucos reais.
+
+**King Spa 7 reaberta (15/12 e 31/12):** 15/12 segue no preço de proteção (R$ 2.967, 1 livre); o motor não deu item (a King Spa 2 está livre a R$ 1.216). 31/12 fica com o plano do Réveillon (47 quarto-noites vendidas nas 4 noites contra 51 da linha: escada parada).
+
+**Booking (coleta, 5 datas):**
+- Razões de 0,47 a 0,71; ids conferem.
+- Villa 14→15/12 por R$ 540 contra R$ 687 enviados da Mansão (razão 0,79, fora da faixa, como ontem): segue a pendência do dono na extranet. A Mansão de 14/12 passa a estadia 1 no envio de hoje.
+- O Recanto não aparece em 14→15/12 (segunda ainda com estadia 2 até o envio).
+
+**Beds24:** auditoria com 68 itens no lote (sábados, estadia pelo dia de chegada, máxima dos pacotes do Natal), não aplicados: sem credencial de escrita. As 7 estadias de fevereiro da Moinhos e da Mansão chegam ao Beds24 pelo envio do PriceLabs. Revisão de 12 meses em dia (01/12).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

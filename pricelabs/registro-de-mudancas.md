@@ -8569,6 +8569,24 @@ Pedido do dono: "Vamos lá, vamos lotar então nosso hotel então. Preciso que e
 
 **Decisões do dono:** pendência `lotar-decisoes-dono-1212`.
 
+## 12/12/2026 16:53 BRT — rotina leve: Afrodite vendida de 20 a 22/12 (direta); troca de quarto hoje (King Spa 2 → King Spa 7); nada gravado
+
+**Beds24 desde 13:48 BRT (rodada):**
+- 1 reserva nova: Afrodite 20→23/12, direta, lançada às 14:09 BRT. A Afrodite fica esgotada de 18 a 22/12.
+- 2 alteradas:
+  - King Spa 7 de 10/12, passada e cancelada.
+  - A reserva da Booking de hoje (12/12) passou da King Spa 2 para a King Spa 7: a King Spa 7 fica 7/7 e a King Spa 2 com 2 livres hoje.
+- Vigia: só "reserva sem valor" (limite conhecido da leitura do Beds24).
+- Nenhuma reserva abaixo do planejado.
+- Inventário: só as 5 mudanças explicadas pelas reservas.
+
+**Decisões:**
+- **Nada gravado. Afrodite de 20 a 22/12:** esgotada com 8 a 10 dias de antecedência, então a proteção fica para o plano de amanhã. Nenhuma órfã nova: 23/12 é pacote e 17/12 já era livre.
+- **King Spa 2 hoje:** segue no plano de fim de semana do dono de 09/11, que já desceu −10% no D0 (R$ 2.291, público ~R$ 1.375). Descer mais num fim de semana é decisão do dono, como a B6.
+- **Sem chamadas ao PriceLabs.**
+
+**Envio:** o price1 do Beds24 às 16:53 BRT ainda mostra os preços de antes da gravação das 15:30 (Moinhos 16/12 R$ 1.317). Falta o Sync Now; sem ele, o envio diário de amanhã (~08:31 BRT) leva as mudanças.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

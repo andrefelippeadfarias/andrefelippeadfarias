@@ -687,9 +687,9 @@
       "id": "booking-listagem-duplicada-recanto",
       "responsavel": "dono",
       "desde": "2026-10-25",
-      "urgencia": 1,
-      "texto": "Booking: anúncio duplicado do Recanto e lotes de reservas no mesmo segundo. Dono: (1) decidir qual anúncio do Recanto fica (7562933, ligado ao Beds24 e o que aparece na busca desde 29/10, ou 15459723, que tem as 226 avaliações) e fechar o outro na extranet; (2) conferir na extranet se as reservas dos lotes existem e, se alguma não existir, avisar para desfazer. A skill não altera reservas. Histórico: 25/10 duas propriedades do Recanto ativas (7562933 e 15459723, este com preços antigos de R$ 560 a 607); 27-28/10 as duas se alternaram na busca, ora seguindo o Beds24, ora com preço antigo; 29/10 só a 7562933 aparece, seguindo os preços enviados (09/11 confirmado). 26-28/10 lotes no mesmo segundo no Beds24 (12 na Panorâmica I, 9 na Villa, 7 da Booking abaixo da escada), provável anúncio antigo; duplicata provável na Balcony 30-31/10 (95226861 e 95314101) (era overbooking-importacao-2710; a Panorâmica I 20-21/11 com 7 para 6 segue em afrodite-reserva-r0-1922). 10/11 lote de 23 reservas que o dono confirmou como verdadeiras; 11/11 08:47 BRT outro de 10 (96020747 a 96020756: 9 King Spa 7 de 11/11 a 06/12 e 1 King Spa 2 21-24/02), R$ 333-603 por noite, tratado como venda (era booking-lote-20261111).",
-      "atualizado_em": "2026-11-12"
+      "urgencia": 10,
+      "texto": "PRIORIDADE 1 DO RECANTO (análise de 12/12, pricelabs/analise-recanto-2026-12-12.md): o anúncio ativo 7562933 aparece na Booking SEM NOTA, sem número de avaliações e sem estrelas (busca de 12/12 por coordenadas e por nome); o 15459723 (226 avaliações, nota 8,4, 5 estrelas) saiu da busca e 'Pousada Recanto dos Moinhos' não resolve pelo nome. Diárias da Booking por semana: Recanto 54 (out) → 28 (02/11 a 13/12, −49%); Villa 38 → 49 (+27%). Dono: pedir ao suporte da Booking a transferência das avaliações do 15459723 para o 7562933 (ou religar o Beds24 no 15459723 e fechar o 7562933), conferir a classificação de estrelas e pedir avaliação a todo hóspede que sair. | Booking: anúncio duplicado do Recanto e lotes de reservas no mesmo segundo. Dono: (1) decidir qual anúncio do Recanto fica (7562933, ligado ao Beds24 e o que aparece na busca desde 29/10, ou 15459723, que tem as 226 avaliações) e fechar o outro na extranet; (2) conferir na extranet se as reservas dos lotes existem e, se alguma não existir, avisar para desfazer. A skill não altera reservas. Histórico: 25/10 duas propriedades do Recanto ativas (7562933 e 15459723, este com preços antigos de R$ 560 a 607); 27-28/10 as duas se alternaram na busca, ora seguindo o Beds24, ora com preço antigo; 29/10 só a 7562933 aparece, seguindo os preços enviados (09/11 confirmado). 26-28/10 lotes no mesmo segundo no Beds24 (12 na Panorâmica I, 9 na Villa, 7 da Booking abaixo da escada), provável anúncio antigo; duplicata provável na Balcony 30-31/10 (95226861 e 95314101) (era overbooking-importacao-2710; a Panorâmica I 20-21/11 com 7 para 6 segue em afrodite-reserva-r0-1922). 10/11 lote de 23 reservas que o dono confirmou como verdadeiras; 11/11 08:47 BRT outro de 10 (96020747 a 96020756: 9 King Spa 7 de 11/11 a 06/12 e 1 King Spa 2 21-24/02), R$ 333-603 por noite, tratado como venda (era booking-lote-20261111).",
+      "atualizado_em": "2026-12-12"
     },
     {
       "id": "villa-oferta-ultima-hora",
@@ -2042,6 +2042,14 @@
       "desde": "2026-12-12",
       "urgencia": 4,
       "texto": "Réveillon (ordem dono-2026-12-12-reveillon-ultimos-10-dias): de 21 a 29/12, em toda rotina completa, medir o mercado com hidro na Booking (30→01 e 30→03; 29→01 para a véspera), atualizar a âncora e subir o enviado das suítes livres de 29/12 a 02/01 na proporção da alta do p50 contra a âncora de 04/12 (p50 R$ 2.541 público), no máximo 15% por dia, nunca descer, até o máximo do anúncio; validar antes de gravar. Até 20/12: só segurar (nenhuma descida).",
+      "atualizado_em": "2026-12-12"
+    },
+    {
+      "id": "recanto-performance-decisoes-1212",
+      "responsavel": "dono",
+      "desde": "2026-12-12",
+      "urgencia": 8,
+      "texto": "Análise do Recanto de 12/12 (pricelabs/analise-recanto-2026-12-12.md), decisões do dono: (1) anúncio sem nota: ver booking-listagem-duplicada-recanto; (2) desconto extra no Recanto: pelos fatores, o Genius 1 paga ~0,80 do público (~11% além dos 10% do Genius; Villa ~0,92); conferir em Promoções/Genius e retirar o extra (a skill recalibra o fator e o piso enviado desce; fds público ~R$ 1.067 → ~R$ 950) ou decidir se o piso de R$ 850 vale sobre o público no Recanto até a nota voltar; Moinhos, Panorâmica I e II estão no piso em 9 de 13 noites de fds dos próximos 60 dias; (3) taxa de 13,3% à parte (P7 de janeiro): embutir no preço, a skill sobe o enviado 13,3% no mesmo dia; (4) Natal: abrir a entrada em 24/12 (24→26) e aceitar 23→26 (máx. 3); Recanto 12% do Natal vendido contra 36% do mercado; (5) teste de 4 semanas: saída de sábado aberta a partir de D3 com 3+ unidades livres no sábado; (6) Airbnb: tirar o +R$ 120 por noite da Moinhos.",
       "atualizado_em": "2026-12-12"
     }
   ],

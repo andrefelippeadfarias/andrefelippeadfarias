@@ -8506,6 +8506,34 @@ Público aproximado (×0,63): Moinhos ~R$ 1.200, Panorâmica II ~R$ 1.203, Panor
 | Escada (venda nova), um degrau | King Spa 7 28/01 (1/7) | R$ 1.021 | R$ 1.077 (14%) | voltar a 8% |
 | Regra G com trava (a King Spa 7 subiu) | Mansão 28/01 | R$ 873 | R$ 914 (57%) | voltar a 50% |
 
+## 12/12/2026 ~14:20 BRT — pedido do dono: o que está atrapalhando a performance do Recanto (só leitura)
+
+Pedido do dono: "Vamos ficar com um enforque na recanto verifique quais as estratégias que estão atrapalhando em nossa performance".
+
+**Relatório:** `pricelabs/analise-recanto-2026-12-12.md`. Nada foi gravado no PriceLabs, no Beds24 nem na Booking.
+
+**Leituras:**
+- Beds24: reservas desde 28/09 e inventário de 13/12 a 07/02.
+- PriceLabs: recálculo das 11:00 UTC.
+- Âncora com hidro.
+- Booking: 2 buscas de 15→16/12, por coordenadas e por nome.
+
+**Achados, da maior para a menor causa:**
+1. **Anúncio sem nota.** O anúncio ativo do Recanto na Booking (7562933) aparece sem nota, sem avaliações e sem estrelas. O 15459723 (226 avaliações, nota 8,4) saiu da busca. Diárias da Booking por semana: Recanto 54 → 28 (−49%) desde 02/11; Villa 38 → 49 (+27%).
+2. **Piso de fim de semana.** Convertido pelos fatores do Recanto (0,478 contra 0,647 na Villa), dá R$ 1.778 enviados, contra R$ 1.314 na Villa. Moinhos, Panorâmica I e II estão no piso em 9 de 13 noites de fds. Pelos fatores, o Genius 1 paga ~0,80 do público, o que indica um desconto extra de ~11% a conferir na extranet.
+3. **Taxa de 13,3% à parte.** Só no Recanto: R$ 625 no card, ~R$ 708 na página.
+4. **Natal em pacote fechado.** Só 23→25, com 24/12 fechado. Recanto com 12% vendido, mercado com 36%.
+5. **Regras de sábado e estadia 2.** Valem nas duas pousadas. 1 noite é 36% das estadias do Recanto, contra 50% na Villa.
+6. **Airbnb.** A Moinhos segue com +R$ 120 por noite.
+
+**O que não atrapalha:**
+- O preço contra o mercado com hidro: semana a ~0,78 do p50, fds de 0,83 a 0,88.
+- O Genius 1 de 03/12: sem queda depois da troca.
+
+**Pendências:**
+- `booking-listagem-duplicada-recanto`: atualizada, urgência 10.
+- `recanto-performance-decisoes-1212`: nova, com as decisões do dono.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

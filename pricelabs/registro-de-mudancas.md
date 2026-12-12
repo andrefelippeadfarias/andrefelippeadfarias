@@ -8490,6 +8490,22 @@ Público aproximado (×0,63): Moinhos ~R$ 1.200, Panorâmica II ~R$ 1.203, Panor
 
 **Réveillon (escolha do dono às 12:55: "Segurar e subir"):** nenhuma descida até o fim nas noites de 29/12 a 02/01 (ordem do Réveillon com `descida.max_degraus` 4 → 0; véspera 29/12 fora do motor de pace pela ordem `dono-2026-12-12-reveillon-29-12-sem-descida`). Preço de hoje mantido até 20/12; de 21 a 29/12 o preço sobe com o mercado (ordem `dono-2026-12-12-reveillon-ultimos-10-dias`). Nada gravado no PriceLabs nesta parte. Testes: `config_de_teste.py` desfaz a alteração de 12/12 na ordem do Réveillon (os testes da descida medem o mecanismo); 613 testes OK.
 
+## 12/12/2026 13:53 BRT — rotina leve: venda direta da King Spa 7 em 28/01 (um degrau); Panorâmica I de amanhã e Afrodite de 20/12 reabertas
+
+**Beds24 desde 10:53:**
+- 2 reservas diretas novas na King Spa 7: 28/01 (1/7) e 16/03 (fora dos 60 dias).
+- 2 cancelamentos: Panorâmica I 13/12 (Booking; agora 4 livres) e Afrodite 20/12 (Airbnb; estava esgotada e reabriu, D8: proteção no plano de amanhã).
+- Vigia: só "reserva sem valor". Nenhuma reserva abaixo do planejado.
+
+**King Spa 7 recalculada** (cota: a próxima vaga abre às 13:55).
+
+**Gravado e conferido (2 datas, 13:58 BRT):**
+
+| Mudança | Onde | Antes | Depois | Como desfazer |
+|---|---|---|---|---|
+| Escada (venda nova), um degrau | King Spa 7 28/01 (1/7) | R$ 1.021 | R$ 1.077 (14%) | voltar a 8% |
+| Regra G com trava (a King Spa 7 subiu) | Mansão 28/01 | R$ 873 | R$ 914 (57%) | voltar a 50% |
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

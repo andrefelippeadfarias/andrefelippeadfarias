@@ -8587,6 +8587,25 @@ Pedido do dono: "Vamos lá, vamos lotar então nosso hotel então. Preciso que e
 
 **Envio:** o price1 do Beds24 às 16:53 BRT ainda mostra os preços de antes da gravação das 15:30 (Moinhos 16/12 R$ 1.317). Falta o Sync Now; sem ele, o envio diário de amanhã (~08:31 BRT) leva as mudanças.
 
+## 12/12/2026 19:53 BRT — rotina leve: King Spa 2 de hoje esgotou (2 vendas); estadia da Panorâmica I prorrogada para 13/12; nada gravado
+
+**Beds24 desde 16:48 BRT (rodada):**
+- 2 reservas novas para hoje (12/12) na King Spa 2: uma direta e uma da Booking. A King Spa 2 fecha 2/2, ao preço do plano de fim de semana do dono (R$ 2.291, já com −10% no D0). A Villa fica com King Spa 7 7/7, King Spa 2 2/2 e Mansão com 6 livres.
+- 2 alteradas:
+  - Moinhos de hoje, Booking, status "new".
+  - Panorâmica I 11→14/12, direta, prorrogada até 14/12: a Panorâmica I de 13/12 passa de 4 para 3 livres. O Recanto fica com 6/16 em 13/12, abaixo do degrau da ordem de lotar (8+), então o preço não muda.
+- Vigia: só "reserva sem valor" (limite conhecido).
+- Nenhuma reserva abaixo do planejado.
+
+**Inventário:** a Mansão de hoje teve entrada e saída abertas no Beds24 (de "sem entrada e sem saída" para livre). É mudança manual na tela, respeitada, como a da Moinhos de hoje cedo.
+
+**Decisões:**
+- Nada gravado: noites esgotadas no D0, nenhuma órfã nova e nenhuma noite de D1 a D7 que esgotou ou reabriu.
+- Sem chamadas ao PriceLabs.
+- O envio ainda não levou a gravação das 15:30 (price1 da Moinhos 16/12 = R$ 1.317). Sem o Sync Now, vai no envio de amanhã (~08:31 BRT).
+
+**Aprendizado:** a King Spa 2 de hoje vendeu as 2 unidades a R$ 2.291 depois das 17h de sábado. Não cortar no D0 de sábado (decisão das 16:53) estava certo.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

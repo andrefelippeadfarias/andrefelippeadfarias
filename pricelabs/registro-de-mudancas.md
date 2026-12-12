@@ -8469,7 +8469,7 @@ Mansão de 15/12 (R$ 931, preço da ordem do dono) e de 17/12 (R$ 1.170) ficam c
 
 Mansão de hoje (6 livres, R$ 693): sem mudança; em D0 a Mansão não sobe pela Regra G, e o sábado dela segue fechado para entrada no Beds24.
 
-**Booking (12→13/12):** sem resultado nas duas buscas (Recanto lotado hoje; Villa sem vaga de 1 noite no sábado). Checagem refeita para 13→14/12 (abaixo, quando chegar).
+**Booking:** 12→13/12 sem resultado (Recanto lotado hoje; Villa sem vaga de 1 noite no sábado). Refeita para 13→14/12: Recanto 7562933 R$ 389,36 (razão 0,51 contra a Moinhos a R$ 763) e Villa 14824789 R$ 588,65 (0,52 contra a Mansão a R$ 1.141, último preço enviado). Ids e endereços conferem.
 
 ## O que só pode ser feito na tela (passo a passo para você)
 

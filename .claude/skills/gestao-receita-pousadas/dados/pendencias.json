@@ -2035,6 +2035,14 @@
       "urgencia": 3,
       "texto": "Plano de parcerias comissionadas (pricelabs/plano-parcerias-comissionadas.md): agências, cerimoniais, venues e profissionais de casamento. Decisões D1 a D6 antes de começar: (D1) tabela de comissões (10%, 12% em noite verde, 8% ou 12% em crédito para profissional, NET 85% em pacote, teto 15%); (D2) preço do parceiro = balcão do dia, sem desconto, com benefício; (D3) bloqueio de casamento sexta→domingo caso a caso, liberação D-30; (D4) sinal 30% e cancelamento; (D5) contador e advogado; (D6) relatório no dia 1º e pagamento até o dia 10. Depois da aprovação, a skill faz: tabela do parceiro semanal, ajuste do alerta de reservas abaixo para os códigos PARC-, relatório mensal de comissões, lista de alvos e kit. Abordagem só a partir de 04/01 (21/12 a 03/01 sem abordagem).",
       "atualizado_em": "2026-12-11"
+    },
+    {
+      "id": "reveillon-sobe-com-mercado-2112",
+      "responsavel": "skill",
+      "desde": "2026-12-12",
+      "urgencia": 4,
+      "texto": "Réveillon (ordem dono-2026-12-12-reveillon-ultimos-10-dias): de 21 a 29/12, em toda rotina completa, medir o mercado com hidro na Booking (30→01 e 30→03; 29→01 para a véspera), atualizar a âncora e subir o enviado das suítes livres de 29/12 a 02/01 na proporção da alta do p50 contra a âncora de 04/12 (p50 R$ 2.541 público), no máximo 15% por dia, nunca descer, até o máximo do anúncio; validar antes de gravar. Até 20/12: só segurar (nenhuma descida).",
+      "atualizado_em": "2026-12-12"
     }
   ],
   "versao": "2026-11-12T13"

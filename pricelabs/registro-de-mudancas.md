@@ -8488,7 +8488,7 @@ Mansão de hoje (6 livres, R$ 693): sem mudança; em D0 a Mansão não sobe pela
 
 Público aproximado (×0,63): Moinhos ~R$ 1.200, Panorâmica II ~R$ 1.203, Panorâmica I ~R$ 1.264, Afrodite ~R$ 1.450. Chega aos canais no próximo envio (o de hoje ainda não saiu) ou com o Sync Now. A Villa do Natal segue com o motor (desceu hoje às 07:53).
 
-**Réveillon:** aguarda a confirmação do dono sobre a forma de vender só nos últimos 10 dias.
+**Réveillon (escolha do dono às 12:55: "Segurar e subir"):** nenhuma descida até o fim nas noites de 29/12 a 02/01 (ordem do Réveillon com `descida.max_degraus` 4 → 0; véspera 29/12 fora do motor de pace pela ordem `dono-2026-12-12-reveillon-29-12-sem-descida`). Preço de hoje mantido até 20/12; de 21 a 29/12 o preço sobe com o mercado (ordem `dono-2026-12-12-reveillon-ultimos-10-dias`). Nada gravado no PriceLabs nesta parte. Testes: `config_de_teste.py` desfaz a alteração de 12/12 na ordem do Réveillon (os testes da descida medem o mecanismo); 613 testes OK.
 
 ## O que só pode ser feito na tela (passo a passo para você)
 

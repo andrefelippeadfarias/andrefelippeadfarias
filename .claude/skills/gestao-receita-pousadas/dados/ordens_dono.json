@@ -10544,7 +10544,7 @@
    },
    "descida": {
     "degrau": 0.05,
-    "max_degraus": 4,
+    "max_degraus": 0,
     "cumulativa": true,
     "linhas": {
      "reveillon": [
@@ -10944,6 +10944,14 @@
        "Double": 2158.44,
        "Afrodite": 2769.32
       }
+     }
+    },
+    {
+     "em": "2026-12-12T15:55:00Z",
+     "ordem": "dono-2026-12-12-reveillon-ultimos-10-dias",
+     "o_que": "Descida do Réveillon e do fim de semana 01-02/01 desligada (max_degraus 0): nenhum marco (23, 25, 27, 29 e 31/12) dá degrau de 5%. A escada, o marco de 21/12 e os pisos do período seguem.",
+     "antes": {
+      "max_degraus": 4
      }
     }
    ]
@@ -16507,6 +16515,73 @@
    },
    "nota": "Antecipa o 2º passo da ordem dono-2026-11-30-natal-recanto-dois-passos (16/12, 'ao piso': piso de feriado de R$ 800 líquidos): Moinhos e Panorâmica II R$ 1.905, Panorâmica I R$ 2.000, Afrodite R$ 2.300 enviados (arredondados ao % inteiro da base, para cima). Ordem do Recanto mantida (Moinhos <= Panorâmica II <= Panorâmica I < Afrodite). Estadia e restrições do pacote de Natal sem mudança.",
    "como_desfazer": "Regravar o preço anterior de cada noite (no motivo do item: 'antes R$ ...')."
+  },
+  {
+   "id": "dono-2026-12-12-reveillon-ultimos-10-dias",
+   "data": "2026-12-12",
+   "criada_em": "2026-12-12T15:55:00Z",
+   "texto": "Vamos ajustar até o natal . Pois revellion quero fazer as reservas nos ultimos 10 dias apenas ... Pois os valores ficam mais altos",
+   "escolha": "Segurar e subir (Recomendado): mantenho o preço alto de hoje até 20/12, sem nenhuma descida. De 21/12 em diante, o preço sobe com o mercado, e as descidas de 29 e 31/12 saem. Quem reservar antes paga o preço cheio; nada fica fechado.",
+   "contexto": "Mensagem do dono no chat (12/12 ~11:25 BRT) e resposta à pergunta da skill (12/12 ~12:55 BRT) sobre como vender o Réveillon só nos últimos 10 dias. Lotação nesse dia: Recanto 33% e Villa 43% nas 4 noites, contra 49% a 59% do mercado.",
+   "tipo": "regra",
+   "quartos": [
+    "Q7",
+    "Double",
+    "Afrodite",
+    "Q2",
+    "VK7",
+    "Balcony",
+    "VK2"
+   ],
+   "de": "2026-12-12",
+   "ate": "2027-01-02",
+   "noites": [
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31",
+    "2027-01-01",
+    "2027-01-02"
+   ],
+   "regra": {
+    "sem_descida": "Nenhuma descida nas noites de 29/12 a 02/01 até o fim: descida da ordem do Réveillon desligada (max_degraus 0) e 29/12 fora do motor de pace (ordem dono-2026-12-12-reveillon-29-12-sem-descida).",
+    "sobe_com_o_mercado": {
+     "de": "2026-12-21",
+     "ate": "2026-12-29",
+     "referencia": {
+      "fonte": "dados/ancora_mercado.json, busca de 04/12 (comparáveis com hidro, 30/12→03/01)",
+      "p50_publico": 2541,
+      "p75_publico": 3410
+     },
+     "como": "Em toda rotina completa de 21 a 29/12: medir o mercado com hidro do Réveillon na Booking (30→01 e 30→03; 29→01 para a véspera) e atualizar a âncora. Se o p50 do mercado subiu contra a referência, subir o enviado de cada suíte com unidade livre na mesma proporção (no máximo um passo de 15% por dia), nunca descer, até o máximo do anúncio; validar antes de gravar."
+    },
+    "venda": "Nada fica fechado: quem reservar antes de 21/12 paga o preço cheio de hoje."
+   },
+   "como_desfazer": "Voltar descida.max_degraus da ordem dono-2026-11-16-reveillon-250k a 4 e apagar a ordem dono-2026-12-12-reveillon-29-12-sem-descida."
+  },
+  {
+   "id": "dono-2026-12-12-reveillon-29-12-sem-descida",
+   "data": "2026-12-12",
+   "criada_em": "2026-12-12T15:55:00Z",
+   "texto": "Vamos ajustar até o natal . Pois revellion quero fazer as reservas nos ultimos 10 dias apenas ... Pois os valores ficam mais altos",
+   "escolha": "Segurar e subir (Recomendado): mantenho o preço alto de hoje até 20/12, sem nenhuma descida. De 21/12 em diante, o preço sobe com o mercado, e as descidas de 29 e 31/12 saem. Quem reservar antes paga o preço cheio; nada fica fechado.",
+   "tipo": "preco_por_data",
+   "quartos": [
+    "Q7",
+    "Double",
+    "Afrodite",
+    "Q2",
+    "VK7",
+    "Balcony",
+    "VK2"
+   ],
+   "de": "2026-12-29",
+   "ate": "2026-12-29",
+   "noites": [
+    "2026-12-29"
+   ],
+   "libera": [],
+   "nota": "Só tira a véspera do Réveillon (29/12, também vendida no pacote 29→01) das descidas diárias do motor de pace; o preço de 12/12 fica. A subida com o mercado de 21 a 29/12 segue a ordem dono-2026-12-12-reveillon-ultimos-10-dias.",
+   "como_desfazer": "Apagar esta ordem (o motor volta a mexer em 29/12)."
   }
  ]
 }

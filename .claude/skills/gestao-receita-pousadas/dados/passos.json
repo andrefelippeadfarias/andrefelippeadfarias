@@ -30594,6 +30594,19 @@
    "total": 6,
    "gravado_em": "2026-12-12T11:20:30+00:00",
    "chegou_ao_canal": false
+  },
+  {
+   "quarto": "VK2",
+   "noite": "2026-12-12",
+   "de": 2550.0,
+   "para": 2291,
+   "direcao": "desce",
+   "status": "plano",
+   "vendidas": 1,
+   "base": "quarto",
+   "total": 2,
+   "gravado_em": "2026-12-12T13:58:57+00:00",
+   "chegou_ao_canal": false
   }
  ]
 }

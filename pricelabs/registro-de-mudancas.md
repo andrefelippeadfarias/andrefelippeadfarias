@@ -8447,6 +8447,30 @@ Mansão de 15/12 (R$ 931, preço da ordem do dono) e de 17/12 (R$ 1.170) ficam c
 
 **Beds24:** auditoria com 68 itens no lote (sábados, estadia pelo dia de chegada, máxima dos pacotes do Natal), não aplicados: sem credencial de escrita. As 7 estadias de fevereiro da Moinhos e da Mansão chegam ao Beds24 pelo envio do PriceLabs. Revisão de 12 meses em dia (01/12).
 
+## 12/12/2026 10:53 BRT — rotina leve: King Spa 2 de hoje reaberta sai da proteção (R$ 2.550 → R$ 2.298, estadia 1); Moinhos de hoje esgotou; baixa de não comparecimentos
+
+**Beds24 desde 07:53:**
+- 1 reserva nova: Moinhos hoje, pela Booking (a Moinhos de hoje esgotou).
+- 4 cancelamentos: King Spa 2 de hoje (Booking, às 08:30) e, às 10:37, em 16 segundos, duas da Mansão (Booking) e uma da King Spa 7 (direta). Essas três são de estadias que já tinham começado ou acabavam hoje: parece baixa de não comparecimento pela recepção.
+- **Vigia: "rajada de cancelamentos"** (3 da Booking em 2 h).
+- Nenhuma reserva abaixo do planejado.
+- **Inventário de hoje:** Moinhos 0 livre; Mansão 6 livres (eram 4); King Spa 2 1 livre (estava esgotada).
+
+**PriceLabs:**
+- Logs: só gravações da skill (as da rotina das 07:53).
+- **Envio do dia ainda não saiu** (último 11/12 13:43 BRT, os 7 quartos com envio ligado): as gravações de 11/12 à tarde e das 07:53 de hoje ainda não chegaram aos canais.
+- King Spa 2 recalculada (último recálculo das 24 h; volta às 16:58).
+
+**Gravado e conferido (1 data, 10:58 BRT):**
+
+| Mudança | Onde | Antes | Depois | Como desfazer |
+|---|---|---|---|---|
+| Noite reaberta sai da proteção de esgotada: plano do dono de 09/11 (fds, 1/2 vendidas, −10% em D0 com menos de 60% vendido) e estadia 1 no sábado de hoje (sexta já passou) | King Spa 2 12/12 | R$ 2.550 (183%), estadia 2 | R$ 2.298 (155%), estadia 1 | voltar a 183% e estadia 2 |
+
+Mansão de hoje (6 livres, R$ 693): sem mudança; em D0 a Mansão não sobe pela Regra G, e o sábado dela segue fechado para entrada no Beds24.
+
+**Booking (12→13/12):** sem resultado nas duas buscas (Recanto lotado hoje; Villa sem vaga de 1 noite no sábado). Checagem refeita para 13→14/12 (abaixo, quando chegar).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

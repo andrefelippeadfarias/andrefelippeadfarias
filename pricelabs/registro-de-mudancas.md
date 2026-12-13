@@ -8659,6 +8659,17 @@ Pedido do dono: "Vamos lá, vamos lotar então nosso hotel então. Preciso que e
 
 Nada gravado.
 
+## 13/12/2026 13:53 BRT — rotina leve: Moinhos de hoje vendeu mais 1; envio do dia chegou; nada gravado
+
+**Beds24 desde 10:48 BRT:**
+- 1 reserva nova: Moinhos hoje (13/12), pela Booking. A Moinhos de hoje fica com 3 livres.
+- 10 alteradas: estadias de 10 a 12/12 já encerradas (confirmação de status pela recepção, sem efeito no futuro).
+- Vigia: só "reserva sem valor". Nenhuma reserva abaixo do planejado.
+
+**Envio:** chegou ao Beds24 entre 10:53 e 13:53. O price1 já mostra o plano de lotar e a Regra G de hoje: Moinhos 16/12 R$ 1.088 e 27/12 R$ 1.259, King Spa 7 20/12 R$ 1.087, Mansão 16/12 R$ 1.327 e 20/12 R$ 978.
+
+**Decisão:** nada gravado. Venda no D0 não sobe preço; sem chamadas ao PriceLabs.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

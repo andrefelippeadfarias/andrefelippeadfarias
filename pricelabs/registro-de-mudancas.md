@@ -8670,6 +8670,15 @@ Nada gravado.
 
 **Decisão:** nada gravado. Venda no D0 não sobe preço; sem chamadas ao PriceLabs.
 
+## 13/12/2026 16:53 BRT — rotina leve: troca de quarto hoje (Moinhos → Panorâmica I); nada gravado
+
+**Beds24 desde 13:48 BRT:** nenhuma reserva nova nem cancelamento.
+- 3 alteradas: duas estadias de 10 a 13/12 já encerradas e uma reserva da Booking de hoje (13/12) que passou da Moinhos para a Panorâmica I.
+- Hoje a Moinhos fica com 4 livres e a Panorâmica I com 2.
+- Vigia: só "reserva sem valor". Nenhuma reserva abaixo do planejado.
+
+**Decisão:** nada gravado. É uma troca no D0, sem venda nova; sem chamadas ao PriceLabs.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

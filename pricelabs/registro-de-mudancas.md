@@ -8679,6 +8679,19 @@ Nada gravado.
 
 **Decisão:** nada gravado. É uma troca no D0, sem venda nova; sem chamadas ao PriceLabs.
 
+## 13/12/2026 19:53 BRT — rotina leve: sem venda nova; nada gravado
+
+**Beds24 desde 16:48 BRT:**
+- Nenhuma reserva nova nem cancelamento.
+- 3 alteradas: chegadas de hoje (check-in, mudança de status), sem efeito no inventário.
+- Inventário igual ao das 16:53. Vigia: só "reserva sem valor". Nenhuma reserva abaixo do planejado.
+
+**Decisão:** nada gravado. Sem chamadas ao PriceLabs.
+
+**Amanhã:**
+- 07:53: rotina completa.
+- Gatilho do plano de lotar: Moinhos de 20/12 ao piso, se tiver 5 ou mais livres no D-6.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

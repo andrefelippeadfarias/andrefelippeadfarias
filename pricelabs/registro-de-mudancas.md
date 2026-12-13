@@ -8643,6 +8643,22 @@ Pedido do dono: "Vamos lá, vamos lotar então nosso hotel então. Preciso que e
 
 **Beds24:** 45 itens no lote único (20 urgentes até 27/12, entre eles o Natal flexível, estadia máxima 3 em 23, 24 e 29/12). Não aplicados: sem credencial de escrita.
 
+## 13/12/2026 10:53 BRT — rotina leve: sem movimento; envio do dia ainda não saiu
+
+**Beds24 desde 07:45 BRT:** nenhuma reserva nova, cancelamento ou alteração. Inventário igual ao das 07:53. Vigia sem alerta; nenhuma reserva abaixo do planejado.
+
+**PriceLabs (leitor barato):**
+- Logs: só gravações da skill (as das 08:04-08:06).
+- Envio: o último foi 12/12 13:58 BRT, nos 7 quartos (envio ligado). O envio do dia ainda não saiu, e o price1 do Beds24 segue com os preços antigos (Moinhos 16/12 R$ 1.317; King Spa 7 20/12 R$ 1.342).
+- Ficam esperando o envio: o plano de lotar de 12/12 (Recanto 16-17/12 e 27-28/12, Villa 20/12) e a Regra G da Mansão de hoje.
+
+**Booking (15→16/12):**
+- Recanto 7562933, R$ 624,56 (razão 0,574 sobre a Moinhos a R$ 1.088).
+- Villa 14824789, R$ 461,81 (0,496 sobre a Mansão a R$ 931).
+- Ids e endereços conferem; razões dentro da faixa.
+
+Nada gravado.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

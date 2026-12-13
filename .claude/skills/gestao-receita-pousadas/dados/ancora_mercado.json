@@ -1,8 +1,8 @@
 {
  "_doc": "Âncora de mercado do motor de pace: percentis do preço público por noite dos hotéis com hidro na Booking (2 adultos). p50 e max medidos; p75/p90/p25 aproximados (ver ancora_mercado.py). Noite sem busca própria usa `por_tipo` do mesmo tipo e mês.",
- "atualizado_em": "2026-12-12",
+ "atualizado_em": "2026-12-13",
  "fontes": [
-  "/tmp/claude-0/-home-user-andrefelippeadfarias/02bd5933-6de8-57dc-9e2b-aeb0b12a4913/scratchpad/r1212/coleta.json"
+  "/tmp/claude-0/-home-user-andrefelippeadfarias/02bd5933-6de8-57dc-9e2b-aeb0b12a4913/scratchpad/r1312/coleta.json"
  ],
  "noites": {
   "2026-10-31": {
@@ -480,6 +480,19 @@
    "fonte": "comparáveis 2026-12-11→2026-12-13",
    "busca_em": "2026-12-04"
   },
+  "2026-12-13": {
+   "p25": 441,
+   "p50": 652,
+   "p75": 679,
+   "p90": 735,
+   "max": 1017,
+   "n": 9,
+   "n_comparaveis": 7,
+   "p50_medido": false,
+   "tipo": "semana",
+   "fonte": "dom 13-14/12 - hot tub",
+   "busca_em": "2026-12-13"
+  },
   "2026-12-14": {
    "p25": 416,
    "p50": 596,
@@ -508,17 +521,17 @@
    "busca_em": "2026-12-04"
   },
   "2026-12-16": {
-   "p25": 309,
-   "p50": 367,
-   "p75": 470,
-   "p90": 720,
-   "max": 750,
-   "n": 19,
-   "n_comparaveis": 6,
-   "p50_medido": true,
+   "p25": 484,
+   "p50": 755,
+   "p75": 814,
+   "p90": 1030,
+   "max": 1092,
+   "n": 10,
+   "n_comparaveis": 7,
+   "p50_medido": false,
    "tipo": "semana",
-   "fonte": "semana 15-17/12",
-   "busca_em": "2026-10-30"
+   "fonte": "qua 16-17/12 - hot tub",
+   "busca_em": "2026-12-13"
   },
   "2026-12-18": {
    "p25": 847,
@@ -619,18 +632,17 @@
    "busca_em": "2026-12-04"
   },
   "2026-12-27": {
-   "p25": 869,
-   "p50": 1115,
-   "p75": 1663,
-   "p90": 2632,
-   "max": 5158,
-   "n": 23,
-   "n_comparaveis": 23,
-   "p50_medido": true,
-   "comparaveis": true,
+   "p25": 503,
+   "p50": 789,
+   "p75": 1154,
+   "p90": 1770,
+   "max": 1770,
+   "n": 9,
+   "n_comparaveis": 6,
+   "p50_medido": false,
    "tipo": "semana",
-   "fonte": "comparáveis 2026-12-27→2026-12-29",
-   "busca_em": "2026-11-19"
+   "fonte": "dom 27-28/12 - hot tub",
+   "busca_em": "2026-12-13"
   },
   "2026-12-28": {
    "p25": 869,
@@ -1173,12 +1185,12 @@
     "comparaveis": true
    },
    "2026-12": {
-    "p25": 601,
-    "p50": 998,
+    "p25": 570,
+    "p50": 959,
     "p75": 1249,
     "p90": 1974,
     "max": 2990,
-    "n_noites": 8,
+    "n_noites": 7,
     "busca_em": "2026-12-04",
     "comparaveis": true
    },

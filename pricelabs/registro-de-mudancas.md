@@ -8606,6 +8606,43 @@ Pedido do dono: "Vamos lá, vamos lotar então nosso hotel então. Preciso que e
 
 **Aprendizado:** a King Spa 2 de hoje vendeu as 2 unidades a R$ 2.291 depois das 17h de sábado. Não cortar no D0 de sábado (decisão das 16:53) estava certo.
 
+## 13/12/2026 07:53 BRT — rotina completa: Regra G da Mansão em 9 noites, estadia de 14/12/2027; 120 subidas seguradas; Réveillon sem item
+
+**Leitura:**
+- **Beds24 desde 12/12 19:48 BRT:** 4 reservas novas: Moinhos e King Spa 7 de hoje (13/12), Mansão de ontem (direta, depois da abertura manual do sábado) e King Spa 7 de 07/05/2027.
+- Vigia: só "reserva sem valor". Nenhuma reserva abaixo do planejado.
+- Sem overbooking nem bloqueio sem reserva. A comparação só mostra a Afrodite de 20 a 22/12, vendida no Beds24 e ainda não vista no PriceLabs.
+- **Logs do PriceLabs:** só gravações da skill.
+- **Último envio:** 12/12 13:58 BRT. A gravação de 12/12 15:30 (plano de lotar) ainda não tinha ido aos canais; vai no envio de hoje (~08:31).
+- **Recálculo:** os 7 quartos (10:54-10:56 UTC). Leituras de 12 meses pelo leitor barato, com os ids conferidos.
+- **Ocupação real (Beds24):** Recanto 30% / 25% / 20% / 16% / 14% e Villa 37% / 29% / 28% / 22% / 18% em 7 / 15 / 30 / 45 / 60 dias.
+- **Âncora de mercado:** atualizada com as 5 buscas da coleta (13-14, 15-16, 16-17, 18-20 e 27-28/12).
+
+**Booking (coleta, conector oficial):**
+- Recanto 7562933 e Villa 14824789 conferem.
+- Razões: Recanto 0,51-0,575; Villa 0,45-0,71. Todas dentro da faixa de alerta.
+- O Recanto não aparece em 16→17/12 (quarta com estadia 2); a Villa não aparece nas buscas com hidro.
+- Posições na busca geral: Recanto 5º de 9 em 13-14/12, 6º de 9 em 15-16/12, 6º de 10 em 18-20/12 e 9º de 10 em 27-28/12 (com o preço antigo; a descida de ontem chega no envio de hoje).
+
+**Motor de pace:**
+- 129 itens, todos de subida. Ficaram 9 (Regra G da Mansão dentro da faixa pela King Spa livre de agora); 120 subidas seguradas (ordem de 08/12, "cair, mas proteger picos").
+- Nenhuma venda nova de D1 a D60 fora das já tratadas: as de hoje são D0, e a Afrodite de 20 a 22/12 esgotou (1 unidade).
+
+**Réveillon:** plano com 0 itens (sem pacote novo; descida desligada pela ordem de 12/12).
+
+**Gatilhos do plano de lotar:** Villa 03/01 (D-21) com 3 de 15 vendidas, então não dispara. Amanhã (14/12): Moinhos de 20/12 no D-6, se ainda tiver 5 ou mais livres.
+
+**Gravado e conferido (7 chamadas, 16 datas, 0 diferença), 11:04-11:06 UTC:**
+
+| Mudança | Onde | Antes | Depois | Como desfazer |
+|---|---|---|---|---|
+| Regra G (até 90% da King Spa livre pelo preço atual) | Mansão 16/12; 17/01 | R$ 1.164; R$ 1.042 | R$ 1.327 (128%); R$ 1.083 (86%) | voltar o % anterior |
+| Regra G com trava | Mansão 28/12; 07/01 | R$ 1.245; R$ 1.083 | R$ 1.368 (135%); R$ 1.187 (104%) | voltar o % anterior |
+| Regra G | Mansão 12/01; 13-14/01; 18-19/01 | R$ 995; R$ 954; R$ 943 | R$ 1.042 (79%); R$ 989 (70%); R$ 989 (70%) | voltar o % anterior |
+| Estadia por dia de chegada (nova noite no horizonte) | 14/12/2027 nos 7 quartos | recomendada | 1 | apagar o min_stay da data |
+
+**Beds24:** 45 itens no lote único (20 urgentes até 27/12, entre eles o Natal flexível, estadia máxima 3 em 23, 24 e 29/12). Não aplicados: sem credencial de escrita.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

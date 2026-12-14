@@ -8790,6 +8790,18 @@ Nada gravado.
 | Cancelamento desce um degrau | King Spa 7 18-19/12 | R$ 1.616 | R$ 1.474 (56%) | voltar a 71% |
 | Regra G em faixa | Mansão 18/12; 19/12 | R$ 1.344; R$ 1.374 | R$ 1.263-1.321 (117-127%) | voltar o % anterior |
 
+## 14/12/2026 16:53 BRT — rotina leve: Panorâmica I vende hoje e amanhã; nada gravado
+
+**Beds24 desde 13:48 BRT:**
+- 2 reservas novas da Booking: Panorâmica I hoje (14/12) e amanhã (15/12). A Panorâmica I fica com 4 livres em cada noite.
+- 1 reserva da Panorâmica I de 22/12 entrou e foi cancelada na mesma janela (inventário sem mudança).
+- Vigia: só "reserva sem valor". Nenhuma reserva abaixo do planejado.
+
+**Decisão:** nada gravado.
+- Hoje é D0, que não sobe.
+- Em 15/12 o Recanto fica com cerca de 3/16, abaixo do degrau da ordem de lotar (8+); a Panorâmica I segue a R$ 1.096 pela coerência.
+- Sem chamadas ao PriceLabs.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

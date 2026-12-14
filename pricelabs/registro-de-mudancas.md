@@ -8692,6 +8692,49 @@ Nada gravado.
 - 07:53: rotina completa.
 - Gatilho do plano de lotar: Moinhos de 20/12 ao piso, se tiver 5 ou mais livres no D-6.
 
+## 14/12/2026 07:53 BRT — rotina completa e revisão de segunda (enxuta): 4 cancelamentos no Recanto; Moinhos de 20/12 ao piso (gatilho do plano de lotar)
+
+**Leitura:**
+- **Beds24 desde 13/12 19:48 BRT:** 4 cancelamentos no Recanto:
+  - Panorâmica I 20/12 (2, Booking);
+  - Moinhos 20→23/12 (Booking);
+  - Panorâmica I 23→25/12 (Natal, Airbnb).
+  Mais 1 reserva nova: King Spa 2 em 22/11/2027.
+- Vigia: só "reserva sem valor" (os 3 cancelamentos da Booking vieram espaçados; sem rajada). Nenhuma reserva abaixo do planejado.
+- **Logs:** só gravações da skill.
+- **Último envio:** 13/12 14:15 BRT. Levou o plano de lotar e a Regra G de ontem.
+- **Recálculo:** os 7 quartos às 07:54-07:55. Leituras de 12 meses pelo leitor barato; o mapeamento das regras foi conferido por valores conhecidos.
+- **Ocupação real (Beds24):** Recanto 29% / 21% / 18% / 15% / 12% e Villa 33% / 27% / 28% / 21% / 18% em 7 / 15 / 30 / 45 / 60 dias.
+- **Âncora:** atualizada com as 5 buscas da coleta.
+
+**Booking:**
+- Ids conferem.
+- Razões: Recanto 0,551-0,575; Villa 0,496-0,71.
+- O Recanto aparece com Jacuzzi nas buscas com hidro e fica acima da mediana da busca geral. Em 17→18/12 não volta na busca geral (só por coordenadas).
+
+**Motor de pace:** 130 itens, todos de subida. Ficou 1 (Mansão 28/12, Regra G com trava); 129 segurados (ordem de 08/12). Os cancelamentos não geraram descida: os preços já estão abaixo da reta da escada.
+
+**Gatilho do plano de lotar (ordem `dono-2026-12-12-lotar`):** Moinhos de 20/12 no D-6, com 7 de 7 livres depois do cancelamento: ao piso de dia de semana.
+
+**Gravado e conferido (7 chamadas, 9 datas, 0 diferença; uma reinicialização do worker interrompeu 4 chamadas de estadia, reenviadas e conferidas):**
+
+| Mudança | Onde | Antes | Depois | Como desfazer |
+|---|---|---|---|---|
+| Gatilho D-6 do plano de lotar (7/7 livres) | Moinhos 20/12 | R$ 1.212 | R$ 1.088 (14%) | voltar a 27% |
+| Regra G com trava (+10%) | Mansão 28/12 | R$ 1.368 | R$ 1.502 (158%) | voltar a 135% |
+| Estadia por dia de chegada (nova noite no horizonte) | 15/12/2027 nos 7 quartos | recomendada | 2 | apagar o min_stay da data |
+
+**Revisão de segunda (enxuta, economia de tokens):**
+- Mínimos dos anúncios sem mudança (`referencia_semanal` de 07/12 vale).
+- Efeito das mudanças da semana: ainda sem venda nova nas noites cortadas (Recanto 16-17/12 e 27-28/12, King Spa 7 20/12, Natal do Recanto). Os preços chegaram aos canais só em 13/12 às 14:15. Medir de novo na revisão de 21/12.
+- Faturamento e fatores de valor real: não refeitos (leitura do Beds24 sem valores).
+- Faixas de mercado: não refeitas (fora do método de economia de tokens).
+
+**Próximos gatilhos:**
+- 15/12: Moinhos 21/12 (D-6).
+- 16/12: Moinhos 22/12 (D-6).
+- 20 e 21/12: 27 e 28/12 (D7), e o Recanto a D-14 em 03-04/01.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

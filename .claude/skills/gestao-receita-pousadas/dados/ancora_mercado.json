@@ -1,8 +1,8 @@
 {
  "_doc": "Âncora de mercado do motor de pace: percentis do preço público por noite dos hotéis com hidro na Booking (2 adultos). p50 e max medidos; p75/p90/p25 aproximados (ver ancora_mercado.py). Noite sem busca própria usa `por_tipo` do mesmo tipo e mês.",
- "atualizado_em": "2026-12-13",
+ "atualizado_em": "2026-12-14",
  "fontes": [
-  "/tmp/claude-0/-home-user-andrefelippeadfarias/02bd5933-6de8-57dc-9e2b-aeb0b12a4913/scratchpad/r1312/coleta.json"
+  "/tmp/claude-0/-home-user-andrefelippeadfarias/02bd5933-6de8-57dc-9e2b-aeb0b12a4913/scratchpad/r1412/coleta.json"
  ],
  "noites": {
   "2026-10-31": {
@@ -494,17 +494,17 @@
    "busca_em": "2026-12-13"
   },
   "2026-12-14": {
-   "p25": 416,
-   "p50": 596,
-   "p75": 857,
-   "p90": 1050,
-   "max": 1054,
-   "n": 10,
-   "n_comparaveis": 6,
+   "p25": 368,
+   "p50": 500,
+   "p75": 540,
+   "p90": 687,
+   "max": 1050,
+   "n": 9,
+   "n_comparaveis": 7,
    "p50_medido": false,
    "tipo": "semana",
-   "fonte": "seg 14-15/12 (hidro, HOT_TUB_JACUZZI)",
-   "busca_em": "2026-12-12"
+   "fonte": "seg 14-15/12 - HOT_TUB_JACUZZI",
+   "busca_em": "2026-12-14"
   },
   "2026-12-15": {
    "p25": 532,
@@ -533,6 +533,19 @@
    "fonte": "qua 16-17/12 - hot tub",
    "busca_em": "2026-12-13"
   },
+  "2026-12-17": {
+   "p25": 279,
+   "p50": 321,
+   "p75": 500,
+   "p90": 675,
+   "max": 767,
+   "n": 9,
+   "n_comparaveis": 5,
+   "p50_medido": false,
+   "tipo": "semana",
+   "fonte": "qui 17-18/12 - HOT_TUB_JACUZZI",
+   "busca_em": "2026-12-14"
+  },
   "2026-12-18": {
    "p25": 847,
    "p50": 1416,
@@ -560,6 +573,19 @@
    "tipo": "fds",
    "fonte": "comparáveis 2026-12-18→2026-12-20",
    "busca_em": "2026-12-04"
+  },
+  "2026-12-20": {
+   "p25": 412,
+   "p50": 587,
+   "p75": 707,
+   "p90": 779,
+   "max": 914,
+   "n": 9,
+   "n_comparaveis": 6,
+   "p50_medido": false,
+   "tipo": "semana",
+   "fonte": "dom 20-21/12 - HOT_TUB_JACUZZI",
+   "busca_em": "2026-12-14"
   },
   "2026-12-21": {
    "p25": 761,

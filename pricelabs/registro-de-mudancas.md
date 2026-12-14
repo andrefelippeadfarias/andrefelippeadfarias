@@ -8825,6 +8825,18 @@ Nada gravado.
 
 **Pedido seguinte do dono:** "Faça o mesmo com a panorâmica". Fica aguardando a confirmação do dono sobre o novo patamar de preço da Booking antes de gravar (R$ ~770 enviados dariam ~R$ 343 na Booking). Os fatores de vitrine e o piso convertido precisam ser medidos de novo.
 
+## 14/12/2026 19:53 BRT — rotina leve: venda direta da King Spa 7 em 22/12; nada gravado
+
+**Beds24 desde 16:48 BRT:**
+- 1 reserva nova: King Spa 7 22/12, direta (3 de 7 → 2 livres).
+- 3 alteradas: estadias de 13/12, de status.
+- Vigia: só "reserva sem valor". Nenhuma reserva abaixo do planejado.
+
+**Decisão:** nada gravado.
+- A King Spa 7 de 22/12 segue a ordem do pré-Natal da Villa (fora do motor).
+- A Moinhos a R$ 763 (B1) segue gravada e ainda não enviada (price1 R$ 1.088). Aguarda a resposta do dono sobre o novo patamar da Booking (com o fator de hoje, ~R$ 278 na Booking).
+- O envio diário de amanhã leva a Moinhos a R$ 763 se o dono não pedir para voltar ao piso.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

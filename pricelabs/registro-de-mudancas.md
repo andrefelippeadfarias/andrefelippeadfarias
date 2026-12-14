@@ -8802,6 +8802,29 @@ Nada gravado.
 - Em 15/12 o Recanto fica com cerca de 3/16, abaixo do degrau da ordem de lotar (8+); a Panorâmica I segue a R$ 1.096 pela coerência.
 - Sem chamadas ao PriceLabs.
 
+## 14/12/2026 ~17:15 BRT — pedido do dono: Moinhos a R$ 763 (B1); Booking mudou ("liberamos as taxas"); Panorâmica aguardando confirmação
+
+**Ordem:** "Sim, libera a Moinhos a R$ 763" (B1 do plano de lotar). Ordem `dono-2026-12-14-moinhos-763`, libera `abaixo_piso`; linha nova em `regras.md`.
+
+**Gravado e conferido (3 chamadas, uma por vez):** Moinhos 14, 15, 16 e 17/12, de R$ 1.088 para R$ 763 (−20% da base). Estadias intactas. **Ainda não foi aos canais:** o price1 do Beds24 às 17:15 segue com R$ 1.088.
+
+**Booking depois do aviso do dono ("Liberamos as taxas da booking"):** conector oficial, 15→16/12, 2 adultos.
+- O Recanto não mostra mais taxa à parte: o ISS de 5% vem incluído no preço e o imposto municipal está zerado.
+- **Os preços públicos caíram muito com o mesmo enviado:**
+
+| Quarto (Booking) | Hoje | Enviado (price1) | Razão hoje | Razão até 13/12 |
+|---|---|---|---|---|
+| Suíte Vista para a Montanha (Moinhos) | R$ 396,58 | R$ 1.088 | 0,365 | 0,574 |
+| Quarto/Suíte King com Banheira 22-25 m² (Panorâmicas) | R$ 487,38 / R$ 488,27 | R$ 1.096 / R$ 1.094 | 0,445 | ~0,574 |
+| Suíte King com Banheira 35 m² (Afrodite) | R$ 845,06 | R$ 1.512 | 0,559 | — |
+| Villa (card) | R$ 461,81 | — | — | igual a ontem |
+
+- A razão da Moinhos (0,365) ficou abaixo da faixa de alerta (0,42-0,72).
+- **Com R$ 763 enviados, a Moinhos sairia a ~R$ 278 na Booking** (Genius ~R$ 250), e não os ~R$ 438 do pedido B1.
+- No piso (R$ 1.088), a Moinhos já sai a R$ 397, abaixo do alvo da B1.
+
+**Pedido seguinte do dono:** "Faça o mesmo com a panorâmica". Fica aguardando a confirmação do dono sobre o novo patamar de preço da Booking antes de gravar (R$ ~770 enviados dariam ~R$ 343 na Booking). Os fatores de vitrine e o piso convertido precisam ser medidos de novo.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

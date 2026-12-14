@@ -16688,6 +16688,81 @@
      "para": 1181.25
     }
    ]
+  },
+  {
+   "id": "dono-2026-12-14-moinhos-763",
+   "data": "2026-12-14",
+   "criada_em": "2026-12-14T20:05:00Z",
+   "texto": "Sim, libera a Moinhos a R$ 763",
+   "contexto": "Resposta à decisão B1 do plano para lotar (pricelabs/plano-lotar-2026-12-12.md; ordem dono-2026-12-12-lotar): Moinhos nos dias de semana de dezembro a R$ 763 enviados (card ~R$ 438, Genius 1 ~R$ 352), abaixo do piso de R$ 500 no Genius 1, como a ordem de 07/12 (dono-2026-12-07-moinhos-semana). Acima do limite de segurança (70% do mínimo de referência R$ 800 = R$ 560).",
+   "quartos": [
+    "Q7"
+   ],
+   "de": "2026-12-14",
+   "ate": "2026-12-28",
+   "tipo": "preco_por_data",
+   "libera": [
+    "data",
+    "fixo",
+    "abaixo_piso"
+   ],
+   "noites": [
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-27",
+    "2026-12-28"
+   ],
+   "precos_enviados": {
+    "2026-12-14": {
+     "Q7": 763.2
+    },
+    "2026-12-15": {
+     "Q7": 763.2
+    },
+    "2026-12-16": {
+     "Q7": 763.2
+    },
+    "2026-12-17": {
+     "Q7": 763.2
+    }
+   },
+   "condicionais": {
+    "noites": [
+     "2026-12-20",
+     "2026-12-21",
+     "2026-12-22",
+     "2026-12-27",
+     "2026-12-28"
+    ],
+    "gatilho": "D-3 (17, 18, 19, 24 e 25/12), só se a Moinhos tiver 4 ou mais de 7 livres na noite",
+    "preco": 763.2
+   },
+   "degraus": [
+    {
+     "moinhos_vendidas": "0-2",
+     "Q7": 763.2
+    },
+    {
+     "moinhos_vendidas": "3-4",
+     "Q7": 830.0
+    },
+    {
+     "moinhos_vendidas": "5-6",
+     "Q7": 887.0
+    },
+    {
+     "moinhos_vendidas": "ultima unidade",
+     "Q7": 1087.56
+    }
+   ],
+   "regra_de_parada": "7 dias sem venda nova da Moinhos nessas noites: volta ao piso (R$ 1.088) e avisa o dono.",
+   "fora": "Panorâmicas e Afrodite ficam no piso do dono; Natal (23-26/12) e Réveillon (29/12-02/01) fora.",
+   "como_desfazer": "Regravar a Moinhos a +14% (R$ 1.088) nas noites gravadas."
   }
  ]
 }

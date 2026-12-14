@@ -8770,6 +8770,26 @@ Nada gravado.
 
 **Aprendizado:** chamadas de gravação em paralelo caíram duas vezes com a reinicialização do worker. Em série, uma por vez, todas entraram.
 
+## 14/12/2026 13:53 BRT — rotina leve: 2 cancelamentos (Moinhos 14-17/12, King Spa 7 18-20/12); King Spa 7 do fim de semana volta um degrau
+
+**Beds24 desde 10:48 BRT:**
+- 2 cancelamentos da Booking: Moinhos 14→17/12 (a Moinhos fica com 7/7 livres hoje e amanhã e 6/7 em 16/12) e King Spa 7 18→20/12 (4/7 no fim de semana).
+- Vigia sem alerta. Nenhuma reserva abaixo do planejado.
+
+**Envio:** o envio de hoje saiu. O price1 já mostra Moinhos 20/12 R$ 1.088, King Spa 2 hoje R$ 1.919 e King Spa 7 20/12 R$ 1.181.
+
+**Decisões:**
+- **Moinhos 14-16/12:** já está no piso de dia de semana (R$ 1.088). Descer mais só com o sim do dono (B1).
+- **King Spa 7 18-19/12:** o cancelamento desce pela mesma escada. Volta ao degrau de 4/7 (R$ 1.474), desfazendo o degrau da venda direta de 11/12. A Mansão acompanha pela Regra G.
+- **King Spa 7:** recalculada às 13:54 (a cota do dia acabou; volta amanhã 07:55).
+
+**Gravado e conferido (2 chamadas, uma por vez, 4 datas; estadia 2 mantida):**
+
+| Mudança | Onde | Antes | Depois | Como desfazer |
+|---|---|---|---|---|
+| Cancelamento desce um degrau | King Spa 7 18-19/12 | R$ 1.616 | R$ 1.474 (56%) | voltar a 71% |
+| Regra G em faixa | Mansão 18/12; 19/12 | R$ 1.344; R$ 1.374 | R$ 1.263-1.321 (117-127%) | voltar o % anterior |
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

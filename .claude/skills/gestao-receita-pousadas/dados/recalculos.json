@@ -2761,6 +2761,27 @@
    "resultado": "ok",
    "id_ms": 1797245735790,
    "registrado_em": "2026-12-14T10:55:39Z"
+  },
+  {
+   "quarto": "VK7",
+   "em": "2026-12-14T13:54:19Z",
+   "resultado": "ok",
+   "id_ms": 1797256459809,
+   "registrado_em": "2026-12-14T13:54:23Z"
+  },
+  {
+   "quarto": "Double",
+   "em": "2026-12-14T13:54:31Z",
+   "resultado": "ok",
+   "id_ms": 1797256471295,
+   "registrado_em": "2026-12-14T13:54:35Z"
+  },
+  {
+   "quarto": "VK2",
+   "em": "2026-12-14T13:54:42Z",
+   "resultado": "ok",
+   "id_ms": 1797256482350,
+   "registrado_em": "2026-12-14T13:54:49Z"
   }
  ]
 }

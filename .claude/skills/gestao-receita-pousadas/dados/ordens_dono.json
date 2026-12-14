@@ -16636,7 +16636,7 @@
      "Afrodite": 1512.0
     },
     "2026-12-20": {
-     "VK7": 1086.75,
+     "VK7": 1181.25,
      "Q7": 1087.56
     },
     "2026-12-27": {
@@ -16677,6 +16677,15 @@
      "prova": "D-6, Moinhos 7/7 livres no Beds24 (lido 14/12 10:53 UTC), depois do cancelamento da Booking de 20-23/12",
      "de": 1212.48,
      "para": 1087.56
+    },
+    {
+     "em": "2026-12-14",
+     "gatilho": "degrau por venda nova (Villa 20/12)",
+     "noite": "2026-12-20",
+     "quarto": "VK7",
+     "prova": "King Spa 7 20-22/12 Booking, lida no Beds24 14/12 13:53 UTC; Villa 4/15",
+     "de": 1086.75,
+     "para": 1181.25
     }
    ]
   }

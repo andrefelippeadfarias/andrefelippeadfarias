@@ -8735,6 +8735,41 @@ Nada gravado.
 - 16/12: Moinhos 22/12 (D-6).
 - 20 e 21/12: 27 e 28/12 (D7), e o Recanto a D-14 em 03-04/01.
 
+## 14/12/2026 10:53 BRT — rotina leve: King Spa 7 vende 20-22/12 (um degrau); Panorâmica I vende o Carnaval; King Spa 2 de hoje reaberta sai da proteção
+
+**Beds24 desde 07:45 BRT:**
+- 4 reservas novas:
+  - King Spa 7 20→22/12 (Booking), logo depois da descida do plano de lotar;
+  - Panorâmica I 08→12/02 (Booking, Carnaval + 10-11/02);
+  - Mansão 23/04 e 21/05/2027.
+- 2 cancelamentos:
+  - Panorâmica I 15→19/02 (o mesmo hóspede parece ter trocado de datas para 08→12/02);
+  - King Spa 2 13→15/12 (estadia em curso: reabre 1 unidade hoje).
+- 2 alteradas: King Spa 7 de 12 e 14/12, de status.
+- Vigia: só "reserva sem valor". Nenhuma reserva abaixo do planejado.
+
+**PriceLabs:**
+- Logs: só gravações da skill.
+- Envio: o último foi 13/12 14:15 BRT. O de hoje ainda não saiu (Moinhos 20/12 segue a R$ 1.212 no Beds24).
+- King Spa 7, Panorâmica I e King Spa 2 recalculadas às 10:54. Sobra 1 recálculo para cada uma em 24 h.
+
+**Gravado e conferido (8 datas, uma chamada por vez depois de 2 reinicializações do worker que interromperam chamadas em paralelo; todas reenviadas e conferidas):**
+
+| Mudança | Onde | Antes | Depois | Como desfazer |
+|---|---|---|---|---|
+| Noite reaberta no D0 sai da proteção para a reta da escada (decisão 17) | King Spa 2 hoje 14/12 | R$ 3.045 | R$ 1.916 (113%) | voltar a 238% |
+| Degrau do plano de lotar (venda nova na Villa, 4/15) | King Spa 7 20/12 | R$ 1.087 | R$ 1.181 (25%) | voltar a 15% |
+| Regra G em faixa | Mansão 20/12 | R$ 931-978 | R$ 1.013-1.059 (74-82%) | voltar a 60-68% |
+| Escada (venda nova) | Panorâmica I 10/02; 11/02 | R$ 1.282; R$ 1.210 | R$ 1.347 (31%); R$ 1.271 (23%) | voltar a 24% e 17% |
+| Ordem do Recanto | Panorâmica II 10/02 | R$ 1.274 | R$ 1.220 (23%) | voltar a 28% |
+| Afrodite 20% acima | Afrodite 10/02; 11/02 | R$ 1.613; R$ 1.512 | R$ 1.630 (−3%); R$ 1.529 (−9%) | voltar o % anterior |
+
+**Fora do motor:** King Spa 7 21/12 segue a ordem do pré-Natal da Villa (01/11); Panorâmica I 08-09/02 segue o plano do Carnaval.
+
+**Booking:** as duas buscas de segurança (20→21/12) falharam no conector (erro de formato da resposta: "price must NOT have additional properties"). Refazer na próxima rotina.
+
+**Aprendizado:** chamadas de gravação em paralelo caíram duas vezes com a reinicialização do worker. Em série, uma por vez, todas entraram.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

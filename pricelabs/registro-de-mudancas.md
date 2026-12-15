@@ -9003,7 +9003,7 @@ Nada gravado.
 | Regra G (90% da King Spa livre) | Mansão 16 e 17/12 | R$ 1.327 / 1.170 | R$ 1.536 / 1.187 ✅ | voltar a +128 / +101% |
 
 - Estadias mantidas.
-- Recálculo dos 4 quartos e `sync_now`. Sem vaga de recálculo até as 21:58 (Moinhos) e as 07:58 de amanhã (King Spa 7 e King Spa 2).
+- Recálculo dos 4 quartos e `sync_now`; às 14:01 o price1 do Beds24 já mostrava os 10 preços novos. Sem vaga de recálculo até as 21:58 (Moinhos) e as 07:58 de amanhã (King Spa 7 e King Spa 2).
 
 ## O que só pode ser feito na tela (passo a passo para você)
 

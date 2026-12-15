@@ -16114,12 +16114,12 @@
     "abaixo_piso"
    ],
    "gatilhos": {
-    "2027-01-08": "2027-01-01",
-    "2027-01-09": "2027-01-01",
-    "2027-01-15": "2027-01-08",
-    "2027-01-16": "2027-01-08",
-    "2027-01-29": "2027-01-22",
-    "2027-01-30": "2027-01-22"
+    "2027-01-08": "2026-12-25",
+    "2027-01-09": "2026-12-25",
+    "2027-01-15": "2027-01-01",
+    "2027-01-16": "2027-01-01",
+    "2027-01-29": "2027-01-15",
+    "2027-01-30": "2027-01-15"
    },
    "degraus": [
     {
@@ -16161,7 +16161,24 @@
    ],
    "degrau_atual": {},
    "como_aplicar": "Só a partir do gatilho (7 dias antes da sexta) e só se o Recanto tiver menos de 8 de 16 vendidas na noite nesse dia: grava o degrau da tabela pela lotação (piso = teto, excecao 'dono', este ordem_id). Depois, em cada rotina (leve e completa) até a noite: se a lotação mudou de faixa, um degrau por noite por rotina (venda sobe, cancelamento desce). Com 8 ou mais vendidas no gatilho, a ordem não entra e a noite segue o motor. Nunca abaixo de R$ 1.000 enviados (padrão de qualidade), nunca fora da ordem do Recanto (Moinhos ≤ Panorâmica II ≤ Panorâmica I; Afrodite 15% acima da Panorâmica I e no mínimo R$ 1.500).",
-   "historico_degraus": []
+   "historico_degraus": [],
+   "alteracoes": [
+    {
+     "em": "2026-12-15",
+     "ordem": "dono-2026-12-14-faca-tudo",
+     "antes": {
+      "gatilhos": {
+       "2027-01-08": "2027-01-01",
+       "2027-01-09": "2027-01-01",
+       "2027-01-15": "2027-01-08",
+       "2027-01-16": "2027-01-08",
+       "2027-01-29": "2027-01-22",
+       "2027-01-30": "2027-01-22"
+      }
+     },
+     "nota": "B3: gatilho de 7 para 14 dias antes da sexta"
+    }
+   ]
   },
   {
    "id": "dono-2026-12-10-degrau-vk7-1819",
@@ -16763,6 +16780,242 @@
    "regra_de_parada": "7 dias sem venda nova da Moinhos nessas noites: volta ao piso (R$ 1.088) e avisa o dono.",
    "fora": "Panorâmicas e Afrodite ficam no piso do dono; Natal (23-26/12) e Réveillon (29/12-02/01) fora.",
    "como_desfazer": "Regravar a Moinhos a +14% (R$ 1.088) nas noites gravadas."
+  },
+  {
+   "id": "dono-2026-12-14-faca-tudo",
+   "data": "2026-12-14",
+   "criada_em": "2026-12-15T00:40:00Z",
+   "texto": "Faça tudo agora",
+   "contexto": "Resposta do dono (14/12 ~21:30 BRT) à pergunta 'A Moinhos volta ao piso (Booking ~R$ 397) ou fica em R$ 763 (~R$ 278) e a Panorâmica desce também?', depois de 'Faça o mesmo com a panorâmica' e 'Liberamos as taxas da booking'. Leitura: manter a Moinhos a R$ 763 (ordem dono-2026-12-14-moinhos-763), aplicar o mesmo às Panorâmicas em 14-17/12 (com a ordem do Recanto: Moinhos <= Panorâmica II <= Panorâmica I) e aplicar as decisões B2, B3, B4, B5, B6, B8 e B9 do plano para lotar (pricelabs/plano-lotar-2026-12-12.md), com as correções dos verificadores. Os preços de gatilho são enviados; a vitrine da Booking mudou em 14/12 (Moinhos 0,365 do enviado), remedir o fator antes de cada gatilho.",
+   "quartos": [
+    "Q7",
+    "Double",
+    "Q2",
+    "Afrodite",
+    "VK7",
+    "VK2",
+    "Balcony"
+   ],
+   "de": "2026-12-14",
+   "ate": "2027-02-28",
+   "tipo": "preco_por_data",
+   "libera": [
+    "data",
+    "fixo",
+    "abaixo_piso",
+    "estadia"
+   ],
+   "noites": [
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-21",
+    "2026-12-28",
+    "2027-01-04",
+    "2027-01-06",
+    "2027-02-01",
+    "2027-02-03",
+    "2027-02-10",
+    "2027-02-15",
+    "2027-02-17",
+    "2027-02-22",
+    "2027-02-24"
+   ],
+   "precos_enviados": {
+    "2026-12-14": {
+     "Q2": 766.15,
+     "Double": 775.5
+    },
+    "2026-12-15": {
+     "Q2": 766.15,
+     "Double": 775.5
+    },
+    "2026-12-16": {
+     "Q2": 766.15,
+     "Double": 775.5
+    },
+    "2026-12-17": {
+     "Q2": 766.15,
+     "Double": 775.5
+    }
+   },
+   "estadia": {
+    "2026-12-16": {
+     "Q7": 1,
+     "Double": 1,
+     "Q2": 1,
+     "Afrodite": 1
+    },
+    "2026-12-21": {
+     "Q7": 1,
+     "Double": 1,
+     "Q2": 1,
+     "Afrodite": 1
+    },
+    "2026-12-28": {
+     "Q7": 1,
+     "Double": 1,
+     "Q2": 1,
+     "Afrodite": 1
+    },
+    "2027-01-04": {
+     "Q7": 1,
+     "Double": 1,
+     "Q2": 1,
+     "Afrodite": 1
+    },
+    "2027-01-06": {
+     "Q7": 1,
+     "Double": 1,
+     "Q2": 1,
+     "Afrodite": 1
+    },
+    "2027-02-01": {
+     "Double": 1,
+     "Q2": 1,
+     "Afrodite": 1
+    },
+    "2027-02-03": {
+     "Double": 1,
+     "Q2": 1,
+     "Afrodite": 1
+    },
+    "2027-02-10": {
+     "Double": 1,
+     "Q2": 1,
+     "Afrodite": 1
+    },
+    "2027-02-15": {
+     "Double": 1,
+     "Q2": 1,
+     "Afrodite": 1
+    },
+    "2027-02-17": {
+     "Double": 1,
+     "Q2": 1,
+     "Afrodite": 1
+    },
+    "2027-02-22": {
+     "Double": 1,
+     "Q2": 1,
+     "Afrodite": 1
+    },
+    "2027-02-24": {
+     "Double": 1,
+     "Q2": 1,
+     "Afrodite": 1
+    }
+   },
+   "estadia_nota": "B4: estadia 1 nas chegadas de segunda e quarta do Recanto nessas noites (em fevereiro só Panorâmicas e Afrodite; a Moinhos já tem 1 pela ordem de 11/12). Sábado, feriado, Carnaval (08/02) e pacotes fora.",
+   "panoramicas_escada": "Panorâmicas 14-17/12 pelas vendidas da Panorâmica I na noite: 0-2 R$ 775,50; 3-4 +8,7%; 5 +16%; última unidade volta ao piso (R$ 1.096); Panorâmica II sempre entre a Moinhos e a Panorâmica I.",
+   "B2_fds_fevereiro": {
+    "noites": [
+     "2027-02-12",
+     "2027-02-13",
+     "2027-02-19",
+     "2027-02-20",
+     "2027-02-26",
+     "2027-02-27"
+    ],
+    "gatilhos": {
+     "2027-02-12": "2027-02-05",
+     "2027-02-13": "2027-02-05",
+     "2027-02-19": "2027-02-12",
+     "2027-02-20": "2027-02-12",
+     "2027-02-26": "2027-02-19",
+     "2027-02-27": "2027-02-19"
+    },
+    "condicao": "Recanto com menos de 8 de 16 vendidas na noite no dia do gatilho",
+    "degraus": [
+     {
+      "vendidas": "0-7",
+      "Q7": 1250,
+      "Q2": 1403,
+      "Double": 1500,
+      "Afrodite": 1725
+     },
+     {
+      "vendidas": "8-9",
+      "pct": 8
+     },
+     {
+      "vendidas": "10-11",
+      "pct": 16
+     },
+     {
+      "vendidas": "12+",
+      "preco": "preco_antes"
+     }
+    ]
+   },
+   "B3_fds_janeiro": "Gatilho da ordem dono-2026-12-10-recanto-fds-janeiro passa de 7 para 14 dias antes da sexta: 08-09/01 em 25/12, 15-16/01 em 01/01, 29-30/01 em 15/01 (valores da ordem sem mudança).",
+   "B5_moinhos_janeiro": {
+    "noites": [
+     "2027-01-03",
+     "2027-01-04",
+     "2027-01-05",
+     "2027-01-06",
+     "2027-01-07",
+     "2027-01-10",
+     "2027-01-11",
+     "2027-01-12",
+     "2027-01-13",
+     "2027-01-14",
+     "2027-01-17",
+     "2027-01-18",
+     "2027-01-19",
+     "2027-01-20",
+     "2027-01-21",
+     "2027-01-25",
+     "2027-01-26",
+     "2027-01-27",
+     "2027-01-28",
+     "2027-01-31"
+    ],
+    "gatilho": "D-7, só com 5 ou mais Moinhos livres",
+    "escada": {
+     "0-2": 763.2,
+     "3-4": 830.0,
+     "5-6": 887.0,
+     "ultima": "piso"
+    }
+   },
+   "B6_moinhos_18_19_12": {
+    "noites": [
+     "2026-12-18",
+     "2026-12-19"
+    ],
+    "gatilho": "2026-12-16 (D2), se a Moinhos tiver 4 ou mais livres",
+    "Q7": 1354.68
+   },
+   "B8_villa_fds": {
+    "noites": [
+     "2027-01-15",
+     "2027-01-16",
+     "2027-01-29",
+     "2027-01-30",
+     "2027-02-12",
+     "2027-02-13",
+     "2027-02-19",
+     "2027-02-20",
+     "2027-02-26",
+     "2027-02-27"
+    ],
+    "gatilho": "D7, Villa com 0 a 2 de 15 vendidas e a escada do Recanto ativa na noite",
+    "VK7": 1181.25,
+    "VK2": 1252.39,
+    "fora": "King Spa 2 em 15-16/01 (P3 de 10/12, R$ 1.720)",
+    "Balcony": "Regra G"
+   },
+   "B9_teste_sabado": {
+    "sextas": [
+     "2027-01-08",
+     "2027-01-15"
+    ],
+    "regra": "no D3, sexta com estadia 1 no Recanto se o sábado tiver 3 ou mais livres no quarto; saída de sábado aberta no Beds24 pelo dono (sem credencial de escrita)"
+   },
+   "como_desfazer": "Panorâmicas 14-17/12: Panorâmica II +10%, Panorâmica I +6%. Estadias B4: voltar a 2. Gatilhos: retirar desta ordem."
   }
  ]
 }

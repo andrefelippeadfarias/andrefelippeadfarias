@@ -8837,6 +8837,48 @@ Nada gravado.
 - A Moinhos a R$ 763 (B1) segue gravada e ainda não enviada (price1 R$ 1.088). Aguarda a resposta do dono sobre o novo patamar da Booking (com o fator de hoje, ~R$ 278 na Booking).
 - O envio diário de amanhã leva a Moinhos a R$ 763 se o dono não pedir para voltar ao piso.
 
+## 14/12/2026 ~22:00 BRT — pedido do dono: "Faça tudo agora" (Panorâmicas no patamar da Moinhos, estadia 1, gatilhos B2-B9) e envio aos canais
+
+**Ordem:** "Faça tudo agora", depois de "Faça o mesmo com a panorâmica".
+- Ordem `dono-2026-12-14-faca-tudo`, libera `abaixo_piso` e `estadia`; linha nova em `regras.md`.
+- A Moinhos fica em R$ 763 (B1).
+- A ordem `dono-2026-12-10-recanto-fds-janeiro` passou o gatilho para D14 (B3), com a mudança anotada em `alteracoes`.
+
+**Plano:** `validar_plano.py` sem erro (47 datas). Gravado em 8 chamadas, uma por vez, cada uma conferida na resposta. Duas lições:
+- O trabalhador reiniciou depois da 1ª chamada.
+- Os itens de preço e de estadia da mesma noite foram juntados, porque o validador barra item duplicado.
+
+| Quarto | Noites | Antes | Agora |
+|---|---|---|---|
+| Panorâmica II | 14, 15, 16, 17/12 | R$ 1.094 | R$ 766 (−23% da base) |
+| Panorâmica I | 14, 15, 16, 17/12 | R$ 1.096 | R$ 776 (−25% da base) |
+| Moinhos, Panorâmicas e Afrodite | 16, 21, 28/12, 04 e 06/01 | estadia 2 | estadia 1 (B4) |
+| Panorâmicas e Afrodite | 01, 03, 10, 15, 17, 22, 24/02 | estadia 2 | estadia 1 (B4) |
+
+- Os preços dessas noites ficaram intactos nas gravações só de estadia, e as máscaras de entrada e saída da Afrodite também.
+- A ordem do Recanto foi mantida: Moinhos R$ 763 ≤ Panorâmica II R$ 766 ≤ Panorâmica I R$ 776.
+
+**Recálculo e envio:**
+- Os 4 quartos do Recanto foram recalculados às 21:58-21:59. Saldo de recálculo depois disso:
+  - Moinhos, Panorâmica II e Afrodite: 1 vaga;
+  - Panorâmica I: 0, com a próxima vaga às 07:54 de 15/12.
+- `sync_now` nos 4 quartos (primeira vez pela API).
+- Às 22:00 o Beds24 já mostrava o price1 novo: Moinhos 763, Panorâmica II 766, Panorâmica I 776, Afrodite 1.512, todos com estadia mínima 1 em 15-17/12.
+
+**Gatilhos registrados para as rotinas** (pendência `faca-tudo-gatilhos-1412`):
+- B6: Moinhos 18-19/12 a R$ 1.355 em 16/12, se tiver 4 ou mais livres.
+- B3: fins de semana de janeiro no D14 (primeiro gatilho em 25/12).
+- B5: Moinhos nos dias de semana de janeiro a R$ 763 no D-7, com 5 ou mais livres (primeiro em 27/12).
+- B2: fins de semana de fevereiro no D7 (primeiro em 05/02).
+- B8: fins de semana da Villa no D7.
+- B9: teste de sábado nas sextas 08 e 15/01.
+- Antes de cada gatilho, remedir o fator da vitrine da Booking.
+
+**Reservas desde 21:25 (Beds24), para a rotina das 07:53:**
+- Booking, Moinhos 15-16/12, 2 noites: feita às 21:39, antes do envio, ao preço antigo. Moinhos fica com 2 de 7 vendidas; a escada B1 continua no degrau R$ 763.
+- Direta, King Spa 7 07-10/01, 4 noites: noites da ordem P3, que o motor não mexe.
+- Booking, King Spa 2 14/02, 1 noite: escada de vendas na rotina das 07:53.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

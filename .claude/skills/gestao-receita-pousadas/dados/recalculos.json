@@ -2789,6 +2789,34 @@
    "resultado": "ok",
    "id_ms": 1797267249838,
    "registrado_em": "2026-12-14T16:54:18Z"
+  },
+  {
+   "quarto": "Q7",
+   "em": "2026-12-15T00:58:46Z",
+   "resultado": "ok",
+   "id_ms": 1797296326066,
+   "registrado_em": "2026-12-15T00:58:53Z"
+  },
+  {
+   "quarto": "Q2",
+   "em": "2026-12-15T00:59:02Z",
+   "resultado": "ok",
+   "id_ms": 1797296342486,
+   "registrado_em": "2026-12-15T00:59:06Z"
+  },
+  {
+   "quarto": "Double",
+   "em": "2026-12-15T00:59:14Z",
+   "resultado": "ok",
+   "id_ms": 1797296354073,
+   "registrado_em": "2026-12-15T00:59:18Z"
+  },
+  {
+   "quarto": "Afrodite",
+   "em": "2026-12-15T00:59:34Z",
+   "resultado": "ok",
+   "id_ms": 1797296374214,
+   "registrado_em": "2026-12-15T00:59:38Z"
   }
  ]
 }

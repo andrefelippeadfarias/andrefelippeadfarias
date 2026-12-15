@@ -1,0 +1,3 @@
+??5??????   /usr/bin/hello
+missing     /usr/share/doc/hello/NEWS.gz
+missing     /usr/share/man/man1/hello.1.gz

@@ -1,0 +1,7 @@
+error: unexpected argument '--cpu-limit' found
+
+  tip: a similar argument exists: '--scan-list'
+
+Usage: yr scan --output-format <FORMAT> --threads <NUM_THREADS> --scan-list <[NAMESPACE:]RULES_PATH>... <TARGET_PATH>
+
+For more information, try '--help'.

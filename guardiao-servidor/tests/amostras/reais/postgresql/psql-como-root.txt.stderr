@@ -1,0 +1,1 @@
+psql: error: connection to server on socket "/var/tmp/pg-guardiao-teste/.s.PGSQL.15432" failed: FATAL:  role "root" does not exist

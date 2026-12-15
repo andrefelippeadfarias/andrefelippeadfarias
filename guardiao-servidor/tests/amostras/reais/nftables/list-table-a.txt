@@ -1,0 +1,109 @@
+table inet guardiao { # handle 1
+	set admins4 { # handle 3
+		type ipv4_addr
+		flags interval
+		elements = { 192.0.2.0/24, 198.51.100.5,
+			     203.0.113.128/25 }
+	}
+
+	set admins6 { # handle 4
+		type ipv6_addr
+		flags interval
+		elements = { 2001:db8:a::/48 }
+	}
+
+	set essenciais4 { # handle 5
+		type ipv4_addr
+		flags interval
+		elements = { 192.0.2.53 }
+	}
+
+	set essenciais6 { # handle 6
+		type ipv6_addr
+		flags interval
+	}
+
+	set portas_ssh { # handle 7
+		type inet_service
+		elements = { 22, 2222 }
+	}
+
+	set banidos4 { # handle 8
+		type ipv4_addr
+		size 65536
+		flags timeout
+		elements = { 192.0.2.99 timeout 1m expires 57s964ms, 198.51.100.23 timeout 1d expires 23h59m57s964ms,
+			     203.0.113.7 timeout 1h expires 59m57s964ms }
+	}
+
+	set banidos6 { # handle 9
+		type ipv6_addr
+		size 65536
+		flags timeout
+		elements = { 2001:db8:1:2:: timeout 1h expires 59m57s964ms,
+			     2001:db8:ffff:1:: timeout 7d expires 6d23h59m57s964ms }
+	}
+
+	set saida4 { # handle 10
+		type ipv4_addr
+		size 4096
+		flags timeout
+		elements = { 198.51.100.200 timeout 1h expires 59m57s964ms }
+	}
+
+	set saida6 { # handle 11
+		type ipv6_addr
+		size 4096
+		flags timeout
+		elements = { 2001:db8:bad::1 timeout 1h expires 59m57s964ms }
+	}
+
+	set portas_tcp { # handle 12
+		type inet_service
+		size 256
+		flags timeout
+		elements = { 6379 timeout 1d expires 23h59m57s964ms, 8080 timeout 1d expires 23h59m57s964ms }
+	}
+
+	set portas_udp { # handle 13
+		type inet_service
+		size 256
+		flags timeout
+		elements = { 5353 timeout 1d expires 23h59m57s964ms }
+	}
+
+	set isolamento { # handle 14
+		type nf_proto
+		flags timeout
+	}
+
+	chain entrada { # handle 1
+		type filter hook prerouting priority mangle; policy accept;
+		iif "lo" accept # handle 15
+		fib daddr type local tcp dport 11434 counter packets 0 bytes 0 drop # handle 16
+		ip saddr @admins4 accept # handle 17
+		ip6 saddr @admins6 accept # handle 18
+		ip daddr @saida4 counter packets 0 bytes 0 drop # handle 19
+		ip6 daddr @saida6 counter packets 0 bytes 0 drop # handle 20
+		ct direction reply accept # handle 21
+		ip saddr @banidos4 counter packets 0 bytes 0 drop # handle 22
+		ip6 saddr & ffff:ffff:ffff:ffff:: == @banidos6 counter packets 0 bytes 0 drop # handle 23
+		fib daddr type local tcp dport @portas_ssh accept # handle 24
+		fib daddr type local tcp dport @portas_tcp counter packets 0 bytes 0 drop # handle 25
+		fib daddr type local udp dport @portas_udp counter packets 0 bytes 0 drop # handle 26
+		meta nfproto @isolamento meta l4proto != ipv6-icmp counter packets 0 bytes 0 drop # handle 27
+	}
+
+	chain saida { # handle 2
+		type filter hook output priority filter; policy accept;
+		oif "lo" tcp dport 11434 meta skuid != { 0, 998 } counter packets 0 bytes 0 reject with tcp reset # handle 29
+		oif "lo" accept # handle 30
+		ip daddr @admins4 accept # handle 31
+		ip6 daddr @admins6 accept # handle 32
+		ip daddr @saida4 counter packets 0 bytes 0 drop # handle 33
+		ip6 daddr @saida6 counter packets 0 bytes 0 drop # handle 34
+		meta nfproto @isolamento ct direction original ip daddr @essenciais4 accept # handle 35
+		meta nfproto @isolamento ct direction original ip6 daddr @essenciais6 accept # handle 36
+		meta nfproto @isolamento ct direction original meta l4proto != ipv6-icmp counter packets 0 bytes 0 drop # handle 37
+	}
+}

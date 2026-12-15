@@ -1,0 +1,2 @@
+Protocol major versions differ: 2 vs. 1
+banner exchange: Connection from 127.0.0.1 port 40190: could not read protocol version

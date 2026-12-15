@@ -1,0 +1,14 @@
+# relatorio feito a mao: casos de borda
+lynis_version=3.0.9
+report_datetime_end=2026-13-40 99:99:99
+hardening_index=abc
+lynis_tests_done=-5
+warning[]=SSH-7408|Texto [31mcolorido[0m|detalhe longo|-|
+warning[]=SSH-7408|Texto [31mcolorido[0m|detalhe longo|-|
+warning[]=|sem id|-|-|
+warning[]=ID COM ESPACO|x|-|-|
+suggestion[]=AUTH-9286|
+suggestion[]=AUTH-9286|Configure minimum password age|-|-|
+suggestion[]=AUTH-9286|Configure maximum password age|-|-|
+linha sem igual
+

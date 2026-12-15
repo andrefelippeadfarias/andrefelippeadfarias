@@ -1,0 +1,1 @@
+Error: RuntimeException: Failed to get url 'https://api.wordpress.org/core/checksums/1.0/?version=6.4.3&locale=en_US': cURL error 56: CONNECT tunnel failed, response 403.

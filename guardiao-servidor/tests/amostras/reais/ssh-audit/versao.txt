@@ -1,0 +1,3 @@
+[0;36m# ssh-audit v3.1.0, https://github.com/jtesta/ssh-audit
+[0m
+usage: ssh-audit [options] <host>

@@ -1,0 +1,17 @@
+{"cidr": "2a00:a00::/32", "sblid": "SBL10", "rir": "ripencc"}
+{"cidr": "2a01:b00::/32", "sblid": "SBL11", "rir": "ripencc"}
+{"cidr": "2a02:c00::/32", "sblid": "SBL12", "rir": "ripencc"}
+{"cidr": "2a03:d00::/32", "sblid": "SBL13", "rir": "ripencc"}
+{"cidr": "2a04:e00::/32", "sblid": "SBL14", "rir": "ripencc"}
+{"cidr": "2a05:f00::/32", "sblid": "SBL15", "rir": "ripencc"}
+{"cidr": "2a06:1000::/32", "sblid": "SBL16", "rir": "ripencc"}
+{"cidr": "2a07:1100::/32", "sblid": "SBL17", "rir": "ripencc"}
+{"cidr": "2a08:1200::/32", "sblid": "SBL18", "rir": "ripencc"}
+{"cidr": "2a09:1300::/32", "sblid": "SBL19", "rir": "ripencc"}
+{"cidr": "2a00:1400::/32", "sblid": "SBL20", "rir": "ripencc"}
+{"cidr": "2a01:1500::/32", "sblid": "SBL21", "rir": "ripencc"}
+{"cidr":"::/0"}
+{"cidr":"2a00::/12"}
+{"cidr":"fc00::/8"}
+{"cidr":"2001:db8:1234:5::/64"}
+{"cidr":"31.0.0.0/16"}

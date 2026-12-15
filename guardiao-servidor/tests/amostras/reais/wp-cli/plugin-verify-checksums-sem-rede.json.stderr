@@ -1,0 +1,4 @@
+Warning: Failed to get url 'https://downloads.wordpress.org/plugin-checksums/akismet/5.3.1.json': cURL error 56: CONNECT tunnel failed, response 403.
+Warning: Could not retrieve the checksums for version 5.3.1 of plugin akismet, skipping.
+Warning: Failed to get url 'https://downloads.wordpress.org/plugin-checksums/plugin-pago-teste/1.2.3.json': cURL error 56: CONNECT tunnel failed, response 403.
+Warning: Could not retrieve the checksums for version 1.2.3 of plugin plugin-pago-teste, skipping.

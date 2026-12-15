@@ -1,0 +1,5 @@
+lrwxrwxrwx 1 root root  0 Dec  9 01:04 /proc/4565/cwd -> /tmp/claude-0/s/134226392302/scratchpad/amostras-trabalho/proc
+lrwxrwxrwx 1 root root  0 Dec  9 01:04 /proc/4565/exe -> /memfd:guardiao_teste (deleted)
+lrwx------ 1 root root 64 Dec  9 01:04 /proc/4565/fd/0 -> socket:[10997]
+l-wx------ 1 root root 64 Dec  9 01:04 /proc/4565/fd/1 -> /tmp/claude-0/s/134226392302/scratchpad/amostras-trabalho/proc/memfd.log
+l-wx------ 1 root root 64 Dec  9 01:04 /proc/4565/fd/2 -> /tmp/claude-0/s/134226392302/scratchpad/amostras-trabalho/proc/memfd.log

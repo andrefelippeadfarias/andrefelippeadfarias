@@ -1,0 +1,23 @@
+{"cidr": "31.0.0.0/16", "sblid": "SBL31", "rir": "arin"}
+{"cidr": "32.0.0.0/16", "sblid": "SBL32", "rir": "arin"}
+{"cidr": "33.0.0.0/16", "sblid": "SBL33", "rir": "arin"}
+{"cidr": "34.0.0.0/16", "sblid": "SBL34", "rir": "arin"}
+{"cidr": "35.0.0.0/16", "sblid": "SBL35", "rir": "arin"}
+{"cidr": "36.0.0.0/16", "sblid": "SBL36", "rir": "arin"}
+{"cidr": "37.0.0.0/16", "sblid": "SBL37", "rir": "arin"}
+{"cidr": "38.0.0.0/16", "sblid": "SBL38", "rir": "arin"}
+{"cidr": "39.0.0.0/16", "sblid": "SBL39", "rir": "arin"}
+{"cidr": "40.0.0.0/16", "sblid": "SBL40", "rir": "arin"}
+{"cidr": "41.0.0.0/16", "sblid": "SBL41", "rir": "arin"}
+{"cidr": "42.0.0.0/16", "sblid": "SBL42", "rir": "arin"}
+{"cidr":"0.0.0.0/0"}
+{"cidr":"10.0.0.0/16"}
+{"cidr":"5.0.0.0/7"}
+{"cidr":"198.51.100.0/24"}
+{"cidr":"203.0.113.0/24"}
+{"cidr":"44.1.2.3/24"}
+{"sblid":"SBL1"}
+nao json
+["lista"]
+{"cidr":"2001:db8:5::/48"}
+{"type":"metadata","timestamp":1765238400,"size":12,"records":12}

@@ -1,0 +1,4 @@
+Could not open file or uri for loading certificate from /tmp/claude-0/s/134226392302/scratchpad/amostras-trabalho/cert/nao-existe.crt
+4097E759197F0000:error:16000069:STORE routines:ossl_store_get0_loader_int:unregistered scheme:../crypto/store/store_register.c:237:scheme=file
+4097E759197F0000:error:80000002:system library:file_open:No such file or directory:../providers/implementations/storemgmt/file_store.c:267:calling stat(/tmp/claude-0/s/134226392302/scratchpad/amostras-trabalho/cert/nao-existe.crt)
+Unable to load certificate

@@ -1,0 +1,1 @@
+2026-12-09 01:17:18,131 fail2ban                [22338]: ERROR   Failed to access socket path: /var/run/fail2ban/fail2ban.sock. Is fail2ban running?

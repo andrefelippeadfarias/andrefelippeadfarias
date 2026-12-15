@@ -1,0 +1,7 @@
+tcp LISTEN 0 4096 127.0.0.53%lo:53 0.0.0.0:* users:(("systemd-resolve",pid=600,fd=14)) uid:991 ino:100 sk:1 cgroup:/system.slice/systemd-resolved.service <->
+tcp LISTEN 0 128 [::]:22 [::]:* users:(("sshd",pid=700,fd=4),("sshd",pid=701,fd=4)) ino:101 sk:2 cgroup:/system.slice/ssh.service <->
+tcp LISTEN 0 128 *:80 *:* users:(("nginx",pid=800,fd=6)) ino:102 sk:3 cgroup:/system.slice/nginx.service <->
+tcp LISTEN 0 128 [::]:22 [::]:* users:(("sshd",pid=700,fd=5)) ino:103 sk:4 cgroup:/ <->
+udp UNCONN 0 0 203.0.113.5:99999 0.0.0.0:*
+tcp LISTEN 0 128
+lixo

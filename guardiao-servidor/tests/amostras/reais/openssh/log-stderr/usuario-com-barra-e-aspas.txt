@@ -1,0 +1,3 @@
+Invalid user a\\b"c'd%s%n from 127.0.0.1 port 55580
+Failed password for invalid user a\\b"c'd%s%n from 127.0.0.1 port 55580 ssh2
+Connection closed by invalid user a\\\\b"c'd%s%n 127.0.0.1 port 55580 [preauth]

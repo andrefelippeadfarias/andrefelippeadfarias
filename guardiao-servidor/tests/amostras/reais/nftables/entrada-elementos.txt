@@ -1,0 +1,10 @@
+add element inet guardiao banidos4 { 203.0.113.7 timeout 1h, 198.51.100.23 timeout 1d, 192.0.2.99 timeout 60s }
+add element inet guardiao banidos6 { 2001:db8:1:2:: timeout 1h, 2001:db8:ffff:1:: timeout 7d }
+add element inet guardiao portas_tcp { 8080 timeout 1d, 6379 timeout 1d }
+add element inet guardiao portas_udp { 5353 timeout 1d }
+add element inet guardiao saida4 { 198.51.100.200 timeout 1h }
+add element inet guardiao saida6 { 2001:db8:bad::1 timeout 1h }
+add element inet guardiao admins4 { 192.0.2.0/24, 203.0.113.128/25, 198.51.100.5 }
+add element inet guardiao admins6 { 2001:db8:a::/48 }
+add element inet guardiao essenciais4 { 192.0.2.53 }
+add element inet guardiao portas_ssh { 22, 2222 }

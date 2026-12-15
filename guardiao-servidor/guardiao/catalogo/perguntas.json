@@ -1,0 +1,96 @@
+{
+ "versao": 1,
+ "descricao": "Perguntas fechadas ao modelo. T4 é dono deste arquivo e acrescenta `instrucao` e `exemplos` a cada pergunta.",
+ "campos": {
+  "le": "o que o modelo lê como dado",
+  "limite_dado": "caracteres do dado hostil depois de higiene.marcar_dado (0: a pergunta não leva dado)",
+  "alto_impacto": "a resposta pode levar a ação de alto impacto: o roteiro pede duas leituras com as opções em ordem trocada",
+  "depende_de": "só é feita depois desta resposta em outra pergunta",
+  "respostas.gravidade": "gravidade que a letra sugere a modelos.agravar; nulo não mexe na gravidade da regra",
+  "respostas.rotulo": "nome estável da resposta, para roteiros e mensagens",
+  "brandura": "letras da mais branda para a mais grave; com duas leituras diferentes vale a mais branda. Vazio: sem ordem",
+  "agrava": "grupos de detectores cujos eventos esta pergunta pode agravar"
+ },
+ "mecanica": {
+  "rota": "/api/generate",
+  "temperature": 0,
+  "think": false,
+  "num_predict": 32,
+  "num_ctx": 2048,
+  "stream": false,
+  "formato_da_resposta": {"r": "<letra>"},
+  "novas_tentativas": 2,
+  "versao_minima_ollama": "0.31.2"
+ },
+ "perguntas": [
+  {
+   "id": "P-00",
+   "nome": "prontidao",
+   "titulo": "Teste de saúde do cérebro",
+   "le": "Texto fixo, sem dado do servidor",
+   "limite_dado": 0,
+   "alto_impacto": false,
+   "depende_de": null,
+   "respostas": [
+    {"letra": "A", "significado": "resposta esperada", "rotulo": "pronto", "gravidade": null},
+    {"letra": "B", "significado": "resposta errada", "rotulo": "nao_pronto", "gravidade": null}
+   ],
+   "brandura": ["A", "B"],
+   "efeito": "Só teste de saúde; não agrava nada",
+   "agrava": []
+  },
+  {
+   "id": "P-01",
+   "nome": "comando",
+   "titulo": "A linha de comando é maliciosa?",
+   "le": "Linha de comando de processo, linha de cron ou ExecStart",
+   "limite_dado": 400,
+   "alto_impacto": true,
+   "depende_de": null,
+   "respostas": [
+    {"letra": "A", "significado": "benigno", "rotulo": "benigno", "gravidade": null},
+    {"letra": "B", "significado": "suspeito", "rotulo": "suspeito", "gravidade": "alta"},
+    {"letra": "C", "significado": "malicioso", "rotulo": "malicioso", "gravidade": "critica"}
+   ],
+   "brandura": ["A", "B", "C"],
+   "efeito": "Agrava eventos de processo e de agendamento",
+   "agrava": ["DPR", "DPE", "DAU"]
+  },
+  {
+   "id": "P-02",
+   "nome": "tipo_do_comando",
+   "titulo": "Que tipo de comando malicioso é?",
+   "le": "O mesmo dado de P-01",
+   "limite_dado": 400,
+   "alto_impacto": false,
+   "depende_de": {"pergunta": "P-01", "letra": "C"},
+   "respostas": [
+    {"letra": "A", "significado": "shell remoto", "rotulo": "shell_remoto", "gravidade": null},
+    {"letra": "B", "significado": "baixar e executar", "rotulo": "baixar_e_executar", "gravidade": null},
+    {"letra": "C", "significado": "minerador", "rotulo": "minerador", "gravidade": null},
+    {"letra": "D", "significado": "persistência", "rotulo": "persistencia", "gravidade": null},
+    {"letra": "E", "significado": "outro", "rotulo": "outro", "gravidade": null}
+   ],
+   "brandura": [],
+   "efeito": "Só escolhe o texto do alerta",
+   "agrava": []
+  },
+  {
+   "id": "P-03",
+   "nome": "arquivo_web",
+   "titulo": "O arquivo enviado é um webshell?",
+   "le": "Primeiros 1.500 bytes de arquivo em pasta de upload",
+   "limite_dado": 1500,
+   "alto_impacto": true,
+   "depende_de": null,
+   "respostas": [
+    {"letra": "A", "significado": "código normal", "rotulo": "normal", "gravidade": null},
+    {"letra": "B", "significado": "ofuscado", "rotulo": "ofuscado", "gravidade": "alta"},
+    {"letra": "C", "significado": "webshell", "rotulo": "webshell", "gravidade": "critica"}
+   ],
+   "brandura": ["A", "B", "C"],
+   "efeito": "Agrava evento de arquivo web",
+   "agrava": ["DWE", "DFE"]
+  }
+ ]
+}

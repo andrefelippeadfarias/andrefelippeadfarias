@@ -1,0 +1,16 @@
+1|/var/tmp/pg-guardiao-teste/dados/pg_hba.conf|113|local|{all}|{all}|||peer||
+2|/var/tmp/pg-guardiao-teste/dados/pg_hba.conf|115|host|{all}|{all}|127.0.0.1|255.255.255.255|scram-sha-256||
+3|/var/tmp/pg-guardiao-teste/dados/pg_hba.conf|117|host|{all}|{all}|::1|ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff|scram-sha-256||
+4|/var/tmp/pg-guardiao-teste/dados/pg_hba.conf|120|local|{replication}|{all}|||peer||
+5|/var/tmp/pg-guardiao-teste/dados/pg_hba.conf|121|host|{replication}|{all}|127.0.0.1|255.255.255.255|scram-sha-256||
+6|/var/tmp/pg-guardiao-teste/dados/pg_hba.conf|122|host|{replication}|{all}|::1|ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff|scram-sha-256||
+7|/var/tmp/pg-guardiao-teste/dados/pg_hba.conf|124|host|{all}|{all}|0.0.0.0|0.0.0.0|trust||
+8|/var/tmp/pg-guardiao-teste/dados/pg_hba.conf|125|host|{loja}|{app_loja}|192.0.2.0|255.255.255.0|scram-sha-256||
+9|/var/tmp/pg-guardiao-teste/dados/pg_hba.conf|126|host|{all}|{all}|198.51.100.7|255.255.255.255|md5||
+|/var/tmp/pg-guardiao-teste/dados/pg_hba.conf|127|hostssl|{all}|{all}|203.0.113.0|255.255.255.0|scram-sha-256||hostssl record cannot match because SSL is disabled
+10|/var/tmp/pg-guardiao-teste/dados/pg_hba.conf|128|host|{all}|{all}|2001:db8::|ffff:ffff::|trust||
+11|/var/tmp/pg-guardiao-teste/dados/pg_hba.conf|129|host|{"banco com espaco"}|{"usuario, com virgula"}|192.0.2.99|255.255.255.255|reject||
+12|/var/tmp/pg-guardiao-teste/dados/pg_hba.conf|130|local|{replication}|{all}|||trust||
+13|/var/tmp/pg-guardiao-teste/dados/pg_hba.conf|131|host|{all}|{+grupo_teste}|samenet||password||
+|/var/tmp/pg-guardiao-teste/dados/pg_hba.conf|132||||||||invalid authentication method "metodo_que_nao_existe"
+|/var/tmp/pg-guardiao-teste/dados/pg_hba.conf|133||||||||invalid connection type "linha"

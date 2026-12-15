@@ -1,0 +1,10 @@
+# comentario
+Defaults	env_reset
+Defaults:andre !requiretty
+Cmnd_Alias REINICIAR = /usr/bin/systemctl restart nginx
+@includedir /etc/sudoers.d
+root	ALL=(ALL:ALL) ALL
+%sudo	ALL=(ALL:ALL) ALL
+deploy ALL=(root) NOPASSWD: SETENV: /usr/bin/systemctl restart nginx, \
+    /usr/bin/systemctl reload nginx
+linha sem igual

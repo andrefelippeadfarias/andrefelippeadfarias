@@ -9005,6 +9005,49 @@ Nada gravado.
 - Estadias mantidas.
 - Recálculo dos 4 quartos e `sync_now`; às 14:01 o price1 do Beds24 já mostrava os 10 preços novos. Sem vaga de recálculo até as 21:58 (Moinhos) e as 07:58 de amanhã (King Spa 7 e King Spa 2).
 
+## 15/12/2026, 18:06 — Rotina das 16:53: PriceLabs recusa recálculo por pagamento pendente; Recanto ajustado pela escada (vale quando a conta for liberada)
+
+**🔴 PriceLabs:** às 17:58 o recálculo da Panorâmica I voltou com 400 "Please clear your dues before reviewing prices" (pagamento pendente da conta).
+- O último envio dos 7 quartos foi às 14:08 BRT, com recálculo, e funcionou.
+- Enquanto a conta não for regularizada, as regras gravadas não viram preço nos canais. O envio diário de amanhã pode não sair.
+- Pendência `pricelabs-pagamento-pendente-1512` para o dono.
+
+**Beds24 desde 13:48 BRT** (a rodada parou cerca de 50 min por duas reinicializações do worker; o movimento foi relido às 17:59):
+- Moinhos:
+  - 15/12: 2 vendas (4/7);
+  - 16-18/12: 1 venda e depois o cancelamento dela (fica 2/7 em 16-17/12);
+  - 1 reserva de 15/12 e 1 de 17/12 criadas e canceladas.
+- Panorâmica I:
+  - cancelada a de 15-16/12 da madrugada;
+  - entrou uma direta de 15-16/12;
+  - hoje esgotou (6/6) e 16/12 fica com 3/6.
+- Panorâmica II: venda em 16/12 (1/2).
+- King Spa 7 18-19/12 e Mansão 18-19/12: vendas na Booking.
+- Afrodite 26/12: o Beds24 passou de "sem entrada nem saída" para livre. Bate com a exceção do sábado de festa (dono 02/11).
+- Vigia: só "reserva sem valor". Nenhuma reserva abaixo do planejado.
+
+**Correção de coerência e volta (Recanto, 16-17/12):**
+- Às 13:53 a Moinhos subiu a R$ 830 em 16-17/12 e ficou acima das Panorâmicas (R$ 766/776). O validador não confere a ordem do Recanto em noite de ordem do dono.
+- Primeiro a coerência foi corrigida, subindo as Panorâmicas.
+- Logo depois o cancelamento devolveu a Moinhos a R$ 763 e tudo voltou ao degrau de cada quarto.
+
+**Estado final gravado e conferido na resposta (11 chamadas):**
+
+| Quarto | Noite | No canal (envio das 14:08) | Regra gravada agora | Por quê |
+|---|---|---|---|---|
+| Moinhos | 16 e 17/12 | R$ 830 | R$ 763 (−20%) | cancelamento: 2/7 |
+| Panorâmica I | 15/12 | R$ 848 | R$ 900 (−13%) | 5/6 (depois esgotou) |
+| Panorâmica I | 16/12 | R$ 848 | R$ 848 (−18%) | 3/6 |
+| Panorâmica I | 17/12 | R$ 776 | R$ 776 (−25%) | 0/6 |
+| Panorâmica II | 16/12 | R$ 766 | R$ 846 (−15%) | venda nova, 1/2 |
+| Panorâmica II | 17/12 | R$ 766 | R$ 766 (−23%) | sem mudança no fim |
+
+- **Não conferido no recálculo:** a Moinhos e a Panorâmica II estão sem vaga (até 21:58/21:59), e a Panorâmica I recebeu a recusa por pagamento.
+- **Ficam para a rotina das 07:53:**
+  - King Spa 7 e Mansão 18-19/12 (vendas novas);
+  - Moinhos de 15/12 (4/7 → R$ 830), que passa hoje;
+  - B6 (Moinhos 18-19/12, hoje com 5 livres) e o D-6 da Moinhos de 22/12.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

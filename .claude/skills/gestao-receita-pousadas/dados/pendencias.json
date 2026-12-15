@@ -2,6 +2,14 @@
   "nota": "Lista única de pendências. responsavel: dono | tela | skill. Fechar com resolvido_em e commit. O relatório traz os 3 itens mais urgentes do dono.",
   "itens": [
     {
+      "id": "pricelabs-pagamento-pendente-1512",
+      "responsavel": "dono",
+      "desde": "2026-12-15",
+      "urgencia": 0,
+      "texto": "URGENTE: o PriceLabs recusou o recálculo às 17:58 BRT de 15/12 com 'Please clear your dues before reviewing prices' (pagamento pendente da conta). Último envio aos canais: 14:08 BRT de 15/12. Sem regularizar, as regras gravadas não viram preço nos canais e o envio diário pode parar. Caminho: PriceLabs → Account Settings (ícone do perfil) → Billing / Subscription → pagar a fatura em aberto ou atualizar o cartão. Depois, a skill recalcula e envia (sync_now) os 4 quartos do Recanto e os da Villa com mudança pendente.",
+      "atualizado_em": "2026-12-15"
+    },
+    {
       "id": "booking-invadida-2026-11-03",
       "responsavel": "dono",
       "desde": "2026-11-03",

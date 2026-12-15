@@ -2908,6 +2908,13 @@
    "resultado": "ok",
    "id_ms": 1797354023954,
    "registrado_em": "2026-12-15T17:00:28Z"
+  },
+  {
+   "quarto": "Double",
+   "em": "2026-12-15T20:58:10Z",
+   "resultado": "falha",
+   "erro": "400 Please clear your dues before reviewing prices",
+   "registrado_em": "2026-12-15T20:58:10Z"
   }
  ]
 }

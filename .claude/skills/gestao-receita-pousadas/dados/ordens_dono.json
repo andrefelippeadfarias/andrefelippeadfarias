@@ -16755,10 +16755,10 @@
      "Q7": 763.2
     },
     "2026-12-16": {
-     "Q7": 829.98
+     "Q7": 763.2
     },
     "2026-12-17": {
-     "Q7": 829.98
+     "Q7": 763.2
     }
    },
    "condicionais": {
@@ -16804,6 +16804,17 @@
      "para": 829.98,
      "prova": "Beds24 lido 15/12 16:53 UTC: Moinhos 3/7 vendidas em 16 e 17/12 (2 reservas da Booking de 16-18/12, 11:38 e 12:16 BRT)",
      "nota": "degrau 3-4 vendidas (R$ 830; ao % inteiro da base: −13%)"
+    },
+    {
+     "em": "2026-12-15T21:00Z",
+     "noites": [
+      "2026-12-16",
+      "2026-12-17"
+     ],
+     "de": 829.98,
+     "para": 763.2,
+     "prova": "Beds24 lido 15/12 20:59 UTC: cancelada a reserva da Booking de 16-18/12 (Moinhos volta a 2/7 vendidas)",
+     "nota": "cancelamento desce a escada (0-2 vendidas: R$ 763)"
     }
    ]
   },
@@ -16838,10 +16849,10 @@
     },
     "2026-12-15": {
      "Q2": 845.75,
-     "Double": 847.88
+     "Double": 899.58
     },
     "2026-12-16": {
-     "Q2": 766.15,
+     "Q2": 845.75,
      "Double": 847.88
     },
     "2026-12-17": {
@@ -16882,6 +16893,38 @@
      "para": 845.75,
      "prova": "Beds24 lido 15/12 13:54 UTC: Panorâmica II 1/2 vendida em 15/12 (Booking, 10:24 BRT)",
      "nota": "um degrau da escada (+10%, ao % inteiro da base: −15%), abaixo da Panorâmica I (R$ 847,88) e acima da Moinhos (R$ 763,20)"
+    },
+    {
+     "em": "2026-12-15T19:55Z",
+     "noites": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17"
+     ],
+     "prova": "Beds24 lido 15/12 19:54 UTC: Panorâmica I 5/6 vendidas em 15/12 e 2/6 em 16/12 (cancelamento de 15-16/12); Moinhos 3/7 em 16 e 17/12 a R$ 830 desde 13:59",
+     "mudancas": {
+      "Double 15/12": "847.88 -> 899.58 (degrau de 5 vendidas, +16%)",
+      "Double 16/12": "847.88 -> 837.54 (cancelamento desce, sem ficar abaixo da Moinhos)",
+      "Double 17/12": "775.5 -> 837.54 (ordem do Recanto: não abaixo da Moinhos)",
+      "Q2 16/12": "766.15 -> 835.8 (ordem do Recanto: entre Moinhos e Panorâmica I)",
+      "Q2 17/12": "766.15 -> 835.8 (idem)"
+     },
+     "nota": "Correção: às 13:53 a Moinhos subiu a R$ 830 em 16-17/12 e ficou acima das Panorâmicas; o validador não confere a ordem do Recanto em noite de ordem do dono."
+    },
+    {
+     "em": "2026-12-15T21:00Z",
+     "noites": [
+      "2026-12-16",
+      "2026-12-17"
+     ],
+     "prova": "Beds24 lido 15/12 20:59 UTC: Moinhos de volta a 2/7 em 16-17/12 (cancelamento); Panorâmica I 3/6 em 16/12 (direta de 15-16/12) e 0/6 em 17/12; Panorâmica II 1/2 em 16/12 (Booking 17:55 BRT) e 1/2 em 17/12",
+     "mudancas": {
+      "Double 16/12": "837.54 -> 847.88 (degrau 3-4)",
+      "Double 17/12": "837.54 -> 775.5 (0-2; a coerência com a Moinhos a R$ 830 não vale mais)",
+      "Q2 16/12": "835.8 -> 845.75 (venda nova: um degrau, abaixo da Panorâmica I)",
+      "Q2 17/12": "835.8 -> 766.15 (volta ao patamar da ordem)"
+     },
+     "nota": "Panorâmica I 15/12 esgotou (6/6): sem mudança."
     }
    ],
    "como_desfazer": "Panorâmicas 14-17/12: Panorâmica II +10%, Panorâmica I +6% (preço do piso).",

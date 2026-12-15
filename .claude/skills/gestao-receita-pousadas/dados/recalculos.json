@@ -2915,6 +2915,13 @@
    "resultado": "falha",
    "erro": "400 Please clear your dues before reviewing prices",
    "registrado_em": "2026-12-15T20:58:10Z"
+  },
+  {
+   "quarto": "Double",
+   "em": "2026-12-15T23:00:32Z",
+   "resultado": "falha",
+   "erro": "400 Please clear your dues before reviewing prices",
+   "registrado_em": "2026-12-15T23:00:32Z"
   }
  ]
 }

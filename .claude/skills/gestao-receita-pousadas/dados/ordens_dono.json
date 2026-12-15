@@ -16852,8 +16852,8 @@
      "Double": 899.58
     },
     "2026-12-16": {
-     "Q2": 845.75,
-     "Double": 847.88
+     "Q2": 766.15,
+     "Double": 775.5
     },
     "2026-12-17": {
      "Q2": 766.15,
@@ -16925,6 +16925,17 @@
       "Q2 17/12": "835.8 -> 766.15 (volta ao patamar da ordem)"
      },
      "nota": "Panorâmica I 15/12 esgotou (6/6): sem mudança."
+    },
+    {
+     "em": "2026-12-15T22:56Z",
+     "noites": [
+      "2026-12-16"
+     ],
+     "prova": "Beds24 lido 15/12 22:55 UTC: canceladas a direta de 15-16/12 (21:01 UTC) e uma da Booking de 15/12; Panorâmica I 2/6 em 16/12; Panorâmica II 1/2 em 16/12",
+     "mudancas": {
+      "Double 16/12": "847.88 -> 775.5 (cancelamento: 0-2 vendidas)",
+      "Q2 16/12": "845.75 -> 766.15 (não passa da Panorâmica I, ordem do Recanto)"
+     }
     }
    ],
    "como_desfazer": "Panorâmicas 14-17/12: Panorâmica II +10%, Panorâmica I +6% (preço do piso).",

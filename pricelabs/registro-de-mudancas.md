@@ -9048,6 +9048,28 @@ Nada gravado.
   - Moinhos de 15/12 (4/7 → R$ 830), que passa hoje;
   - B6 (Moinhos 18-19/12, hoje com 5 livres) e o D-6 da Moinhos de 22/12.
 
+## 15/12/2026, 20:02 — Rotina das 19:53: PriceLabs segue bloqueado por pagamento; Panorâmica I de 16/12 volta ao degrau de R$ 776
+
+**🔴 PriceLabs:** às 20:01 o recálculo da Panorâmica I ainda voltou com 400 "Please clear your dues before reviewing prices". Nada novo chega aos canais desde o envio das 14:08.
+
+**Beds24 desde 17:55 BRT:**
+- Panorâmica I: canceladas a direta de 15-16/12 e 1 da Booking de 15/12. Hoje 5/6; 16/12 2/6.
+- Panorâmica II: venda em 16/12 (1/2), já vista na rodada anterior.
+- Moinhos: venda de 18-19/12 (Booking). Fica com 4 livres, então o B6 de amanhã segue valendo.
+- King Spa 7: venda de 10-11/01 (Booking), noites da ordem P3.
+- Vigia: só "reserva sem valor" e reservas de hoje marcadas como alteradas. Nenhuma reserva abaixo do planejado.
+
+**Gravado e conferido na resposta (2 chamadas, uma por vez; sem recálculo):**
+
+| Mudança | Onde | Regra antes | Regra agora | No canal (envio das 14:08) |
+|---|---|---|---|---|
+| Cancelamento desce a escada (2/6) | Panorâmica I 16/12 | R$ 848 (−18%) | R$ 776 (−25%) | R$ 848 |
+| Ordem do Recanto: não passa da Panorâmica I | Panorâmica II 16/12 | R$ 846 (−15%) | R$ 766 (−23%) | R$ 766 |
+
+**Diferenças entre o que está gravado e o que está no canal** (até a conta ser liberada e o recálculo voltar):
+- Moinhos 16-17/12: R$ 830 no canal, R$ 763 gravado.
+- Panorâmica I: 15/12 R$ 848 no canal e R$ 900 gravado; 16/12 R$ 848 no canal e R$ 776 gravado.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

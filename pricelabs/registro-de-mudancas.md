@@ -8974,6 +8974,37 @@ Nada gravado.
 - Mansão 29-30/01: já a 89,7% da King Spa livre mais barata; a Regra G não deixa subir.
 - King Spa 7 14/02: fora da janela de 60 dias do motor; entra na rotina de segunda (`--dias 110`).
 
+## 15/12/2026, 14:02 — Rotina das 13:53: Moinhos vende 2 em 16-17/12 (sobe a R$ 830); lote da Booking na Villa (7 reservas) sobe a escada
+
+**Beds24 desde 10:48 BRT:**
+- Moinhos: 16-18/12 (2 reservas, Booking) e 21/12 (Booking).
+- Lote da Booking na Villa: 7 reservas no mesmo segundo (10:58:38-39), confirmadas, nas noites:
+  - King Spa 7: 15-17/12, 17/12 e 07-09/02;
+  - King Spa 2: 15/12, 16/12, 25-27/01 e 12-13/06/2027.
+- Pela ordem `dono-2026-12-04-reservas-validas`, o lote conta como venda real e não é alerta.
+- 1 cancelamento: King Spa 7 18-19/12, direta.
+- **King Spa 7 de hoje esgotou (7/7).**
+- Vigia: só "reserva sem valor". Nenhuma reserva abaixo do planejado.
+
+**Motor:** `pace.py plano` com `--noites` nas noites vendidas e canceladas. A King Spa 7 de 16-19/12 entrou na simulação sem a cobertura larga da ordem de lotar (pendência `skill-ordens-por-data-noites-1512`).
+- Ficaram as subidas de um degrau nas noites com venda nova e a Regra G da Mansão até 90% da King Spa.
+- King Spa 7 18-19/12: o plano de fim de semana pedia subida sem venda nova, e houve cancelamento. Segurado.
+- Mansão 18-19/12: já na faixa (85,7%). Sem mudança.
+
+**Gravado e conferido no recálculo das 13:59-14:00 (8 chamadas, 10 datas):**
+
+| Mudança | Onde | Antes | Depois | Como desfazer |
+|---|---|---|---|---|
+| Escada da ordem B1: 3/7 vendidas | Moinhos 16 e 17/12 | R$ 763 (−20%) | R$ 830 (−13%) ✅ | voltar a −20% |
+| Escada de vendas: 6/7 vendidas | King Spa 7 16/12 | R$ 1.710 (+81%) | R$ 2.060 (+118%) ✅ | voltar a +81% |
+| Escada de vendas: 5/7 vendidas | King Spa 7 17/12 | R$ 1.314 (+39%) | R$ 1.578 (+67%) ✅ | voltar a +39% |
+| Escada de vendas: 7/9 vendidas | King Spa 2 16/12 | R$ 1.478 (+64%) | R$ 1.775 (+97%) ✅ | voltar a +64% |
+| Escada de vendas: 1/9 vendidas | King Spa 2 25, 26, 27/01 | R$ 1.135 / 1.099 / 1.135 | R$ 1.198 / 1.162 / 1.198 ✅ | voltar a +20 / +16 / +20% |
+| Regra G (90% da King Spa livre) | Mansão 16 e 17/12 | R$ 1.327 / 1.170 | R$ 1.536 / 1.187 ✅ | voltar a +128 / +101% |
+
+- Estadias mantidas.
+- Recálculo dos 4 quartos e `sync_now`. Sem vaga de recálculo até as 21:58 (Moinhos) e as 07:58 de amanhã (King Spa 7 e King Spa 2).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

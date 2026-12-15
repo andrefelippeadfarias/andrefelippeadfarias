@@ -16755,10 +16755,10 @@
      "Q7": 763.2
     },
     "2026-12-16": {
-     "Q7": 763.2
+     "Q7": 829.98
     },
     "2026-12-17": {
-     "Q7": 763.2
+     "Q7": 829.98
     }
    },
    "condicionais": {
@@ -16792,7 +16792,20 @@
    ],
    "regra_de_parada": "7 dias sem venda nova da Moinhos nessas noites: volta ao piso (R$ 1.088) e avisa o dono.",
    "fora": "Panorâmicas e Afrodite ficam no piso do dono; Natal (23-26/12) e Réveillon (29/12-02/01) fora.",
-   "como_desfazer": "Regravar a Moinhos a +14% (R$ 1.088) nas noites gravadas."
+   "como_desfazer": "Regravar a Moinhos a +14% (R$ 1.088) nas noites gravadas.",
+   "historico_degraus": [
+    {
+     "em": "2026-12-15T16:55Z",
+     "noites": [
+      "2026-12-16",
+      "2026-12-17"
+     ],
+     "de": 763.2,
+     "para": 829.98,
+     "prova": "Beds24 lido 15/12 16:53 UTC: Moinhos 3/7 vendidas em 16 e 17/12 (2 reservas da Booking de 16-18/12, 11:38 e 12:16 BRT)",
+     "nota": "degrau 3-4 vendidas (R$ 830; ao % inteiro da base: −13%)"
+    }
+   ]
   },
   {
    "id": "dono-2026-12-14-faca-tudo",

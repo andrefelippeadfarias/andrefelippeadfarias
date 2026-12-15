@@ -30763,6 +30763,84 @@
    "total": 7,
    "gravado_em": "2026-12-15T11:19:10+00:00",
    "chegou_ao_canal": false
+  },
+  {
+   "quarto": "VK7",
+   "noite": "2026-12-16",
+   "de": 1710.0,
+   "para": 2052,
+   "direcao": "sobe",
+   "status": "frente",
+   "vendidas": 6,
+   "base": "quarto",
+   "total": 7,
+   "gravado_em": "2026-12-15T17:00:38+00:00",
+   "chegou_ao_canal": false
+  },
+  {
+   "quarto": "VK2",
+   "noite": "2026-12-16",
+   "de": 1478.0,
+   "para": 1774,
+   "direcao": "sobe",
+   "status": "frente",
+   "vendidas": 7,
+   "base": "pousada",
+   "total": 9,
+   "gravado_em": "2026-12-15T17:00:38+00:00",
+   "chegou_ao_canal": false
+  },
+  {
+   "quarto": "VK7",
+   "noite": "2026-12-17",
+   "de": 1314.0,
+   "para": 1577,
+   "direcao": "sobe",
+   "status": "frente",
+   "vendidas": 5,
+   "base": "quarto",
+   "total": 7,
+   "gravado_em": "2026-12-15T17:00:38+00:00",
+   "chegou_ao_canal": false
+  },
+  {
+   "quarto": "VK2",
+   "noite": "2027-01-25",
+   "de": 1135.0,
+   "para": 1192,
+   "direcao": "sobe",
+   "status": "ritmo",
+   "vendidas": 1,
+   "base": "pousada",
+   "total": 9,
+   "gravado_em": "2026-12-15T17:00:38+00:00",
+   "chegou_ao_canal": false
+  },
+  {
+   "quarto": "VK2",
+   "noite": "2027-01-26",
+   "de": 1099.0,
+   "para": 1154,
+   "direcao": "sobe",
+   "status": "ritmo",
+   "vendidas": 1,
+   "base": "pousada",
+   "total": 9,
+   "gravado_em": "2026-12-15T17:00:38+00:00",
+   "chegou_ao_canal": false
+  },
+  {
+   "quarto": "VK2",
+   "noite": "2027-01-27",
+   "de": 1135.0,
+   "para": 1192,
+   "direcao": "sobe",
+   "status": "ritmo",
+   "vendidas": 1,
+   "base": "pousada",
+   "total": 9,
+   "gravado_em": "2026-12-15T17:00:38+00:00",
+   "chegou_ao_canal": false
   }
  ]
 }

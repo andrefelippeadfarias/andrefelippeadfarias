@@ -16824,7 +16824,7 @@
      "Double": 775.5
     },
     "2026-12-15": {
-     "Q2": 766.15,
+     "Q2": 845.75,
      "Double": 847.88
     },
     "2026-12-16": {
@@ -16839,7 +16839,8 @@
    "panoramicas_escada": "Panorâmicas 14-17/12 pelas vendidas da Panorâmica I na noite: 0-2 R$ 775,50; 3-4 +8,7%; 5 +16%; última unidade volta ao piso (R$ 1.096); Panorâmica II sempre entre a Moinhos e a Panorâmica I.",
    "degrau_atual": {
     "2026-12-15": {
-     "Double": "3-4 vendidas (4/6)"
+     "Double": "3-4 vendidas (4/6)",
+     "Q2": "1/2 vendida (venda nova às 10:24): um degrau"
     },
     "2026-12-16": {
      "Double": "3-4 vendidas (3/6)"
@@ -16857,6 +16858,17 @@
      "para": 847.88,
      "prova": "Beds24 lido 15/12 10:55 UTC: Panorâmica I 4/6 vendidas em 15/12 e 3/6 em 16/12 (3 reservas da Booking entre 22:36 e 03:17 BRT, depois do envio de R$ 776)",
      "nota": "+8,7% da escada arredondado ao % inteiro da base (−18%: R$ 847,88). Panorâmica II segue R$ 766, entre a Moinhos (R$ 763) e a Panorâmica I."
+    },
+    {
+     "em": "2026-12-15T13:55Z",
+     "noites": [
+      "2026-12-15"
+     ],
+     "quarto": "Q2",
+     "de": 766.15,
+     "para": 845.75,
+     "prova": "Beds24 lido 15/12 13:54 UTC: Panorâmica II 1/2 vendida em 15/12 (Booking, 10:24 BRT)",
+     "nota": "um degrau da escada (+10%, ao % inteiro da base: −15%), abaixo da Panorâmica I (R$ 847,88) e acima da Moinhos (R$ 763,20)"
     }
    ],
    "como_desfazer": "Panorâmicas 14-17/12: Panorâmica II +10%, Panorâmica I +6% (preço do piso).",

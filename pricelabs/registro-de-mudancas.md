@@ -8879,6 +8879,68 @@ Nada gravado.
 - Direta, King Spa 7 07-10/01, 4 noites: noites da ordem P3, que o motor não mexe.
 - Booking, King Spa 2 14/02, 1 noite: escada de vendas na rotina das 07:53.
 
+## 15/12/2026, 08:20 — Rotina das 07:53: Panorâmica I vende 3 na madrugada (sobe um degrau); Moinhos de 21/12 ao piso; King Spa 7 de hoje sai da proteção
+
+**Leitura:**
+- **Beds24 desde 14/12 19:48 BRT:** 7 reservas novas e 1 cancelamento.
+  - Panorâmica I, 3 na Booking depois do envio de R$ 776: 15-16/12 (2) e 16/12.
+  - Moinhos: 15/12 (Booking, antes do envio) e Natal 25-26/12 (Booking).
+  - King Spa 7 07-10/01 (direta) e King Spa 2 14/02 (Booking).
+  - 1 cancelamento: Moinhos 15-16/12, Booking.
+  - 30 reservas antigas da Villa marcadas como "alteradas", sem mudança de data nem cancelamento.
+- **Vigia:** só "reserva sem valor". Nenhuma reserva abaixo do planejado. Sem overbooking.
+- **Logs:** só gravações da skill.
+- **Envio:** Recanto em 15/12 às 22:00 (sync_now de ontem); Villa em 14/12 às 13:27.
+- **Recálculo:** 6 quartos às 07:57-07:58. A Panorâmica I usa o das 21:59 de ontem (1 vaga só).
+- **Ocupação real (Beds24):**
+
+| Pousada | 7 dias | 15 dias | 30 dias | 45 dias | 60 dias |
+|---|---|---|---|---|---|
+| Recanto | 35% (ontem 29%) | 23% | 19% | 15% | 13% |
+| Villa | 33% | 25% | 28% | 21% | 18% |
+
+**Booking (busca da coleta), público ÷ enviado no Recanto:**
+
+| Noite | Antecedência | Moinhos enviado | Público | Razão |
+|---|---|---|---|---|
+| 15→16/12 e 16→17/12 | D0-D1 | R$ 763 | R$ 278,11 | 0,365 |
+| 18→20/12 | — | R$ 1.622 | R$ 932,81 por noite | 0,575 |
+| 21→22/12 | — | R$ 1.345 | R$ 773,51 | 0,575 |
+| 27→28/12 | — | R$ 1.259 | R$ 724,05 | 0,575 |
+
+- A queda para 0,365 acontece só nas noites próximas. A partir de D3 a razão é a mesma de antes de 14/12 (0,574): o desconto extra é de última hora.
+- O fator geral não muda. O `fator_publico` de 0,63 (out.) fica acima do medido (0,575): recalibrar na revisão de 21/12.
+
+**Correção da ordem "Faça tudo agora" (`dono-2026-12-14-faca-tudo`):**
+- Como `preco_por_data`, com os 7 quartos de 14/12 a 28/02, ela tirava do motor de pace as 427 noites. A causa: `ordens.ordens_por_data` usa `de`/`ate` e ignora `noites`.
+- Foi dividida sem mudar o texto nem as decisões do dono:
+  - a ordem de preço fica só com as Panorâmicas em 14-17/12;
+  - `dono-2026-12-14-faca-tudo-estadia` (tipo regra, mapa `estadia`) guarda a estadia do B4;
+  - `dono-2026-12-14-faca-tudo-gatilhos` (acompanhamento) guarda B2, B3, B5, B6, B8 e B9.
+- A auditoria segue reconhecendo a estadia 1 do B4.
+
+**Motor de pace:** 138 itens; ficaram 7, os outros 131 foram segurados (ordem de 08/12). Ficaram:
+- 4 descidas no Natal da Villa;
+- 3 passos da Regra G da Mansão dentro do teto de 90% da King Spa.
+
+**Gravado e conferido na resposta (10 chamadas, 18 datas, uma por vez):**
+
+| Mudança | Onde | Antes | Depois | Como desfazer (pedir ao Claude) |
+|---|---|---|---|---|
+| Escada das Panorâmicas (ordem "faça tudo"): 4/6 e 3/6 vendidas | Panorâmica I 15 e 16/12 | R$ 776 (−25%) | R$ 848 (−18%) | voltar a −25% |
+| Gatilho D-6 do plano de lotar (7/7 livres) | Moinhos 21/12 | R$ 1.345 (+41%) | R$ 1.088 (+14%) | voltar a +41% |
+| Noite reaberta em D0 sai da proteção (decisão 17) | King Spa 7 15/12 (1 livre) | R$ 2.967 | R$ 2.541 (+169%) | voltar a +214% |
+| Pace (atrás, Natal) | King Spa 2 23/12 | R$ 3.514 | R$ 3.343 (+272%) | voltar ao anterior |
+| Pace (muito atrás, Natal) | Mansão 23/12, 25 e 26/12 | R$ 2.380 / 1.973 / 1.973 | R$ 2.264 / 1.892 / 1.892 | voltar ao anterior |
+| Regra G com trava | Mansão 27/12, 28/12, 28/01 | R$ 995 / 1.502 / 914 | R$ 1.094 / 1.647 / 954 | voltar ao anterior |
+| Estadia pelo dia de chegada (nova noite no horizonte, quinta) | 16/12/2027 nos 7 quartos | 2 | 1 | voltar a 2 |
+
+- A King Spa 7 de hoje estava fora do motor porque a ordem de lotar cobre a King Spa 7 de 13 a 28/12 inteira. O preço veio do motor simulado sem essa cobertura.
+- **Envio:** gravado até 08:19, antes do envio diário (~08:47). A rotina das 10:53 confere o envio e o calendário; sem envio, `sync_now`.
+- **Segurados como ontem:**
+  - piso de Carnaval da Mansão (ficaria acima de 90% da King Spa);
+  - lote do Beds24 (52 itens: sábados e estadia máxima dos pacotes de Natal), sem credencial de escrita.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

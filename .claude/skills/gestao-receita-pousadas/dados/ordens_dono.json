@@ -16627,6 +16627,7 @@
     "2026-12-16",
     "2026-12-17",
     "2026-12-20",
+    "2026-12-21",
     "2026-12-27",
     "2026-12-28"
    ],
@@ -16654,6 +16655,9 @@
     },
     "2026-12-20": {
      "VK7": 1181.25,
+     "Q7": 1087.56
+    },
+    "2026-12-21": {
      "Q7": 1087.56
     },
     "2026-12-27": {
@@ -16703,6 +16707,15 @@
      "prova": "King Spa 7 20-22/12 Booking, lida no Beds24 14/12 13:53 UTC; Villa 4/15",
      "de": 1086.75,
      "para": 1181.25
+    },
+    {
+     "em": "2026-12-15",
+     "gatilho": "moinhos-20-22/12",
+     "noite": "2026-12-21",
+     "quarto": "Q7",
+     "prova": "D-6, Moinhos 7/7 livres no Beds24 (inventário lido 15/12 10:55 UTC)",
+     "de": 1345.14,
+     "para": 1087.56
     }
    ]
   },
@@ -16788,28 +16801,90 @@
    "texto": "Faça tudo agora",
    "contexto": "Resposta do dono (14/12 ~21:30 BRT) à pergunta 'A Moinhos volta ao piso (Booking ~R$ 397) ou fica em R$ 763 (~R$ 278) e a Panorâmica desce também?', depois de 'Faça o mesmo com a panorâmica' e 'Liberamos as taxas da booking'. Leitura: manter a Moinhos a R$ 763 (ordem dono-2026-12-14-moinhos-763), aplicar o mesmo às Panorâmicas em 14-17/12 (com a ordem do Recanto: Moinhos <= Panorâmica II <= Panorâmica I) e aplicar as decisões B2, B3, B4, B5, B6, B8 e B9 do plano para lotar (pricelabs/plano-lotar-2026-12-12.md), com as correções dos verificadores. Os preços de gatilho são enviados; a vitrine da Booking mudou em 14/12 (Moinhos 0,365 do enviado), remedir o fator antes de cada gatilho.",
    "quartos": [
-    "Q7",
     "Double",
-    "Q2",
-    "Afrodite",
-    "VK7",
-    "VK2",
-    "Balcony"
+    "Q2"
    ],
    "de": "2026-12-14",
-   "ate": "2027-02-28",
+   "ate": "2026-12-17",
    "tipo": "preco_por_data",
    "libera": [
     "data",
     "fixo",
-    "abaixo_piso",
-    "estadia"
+    "abaixo_piso"
    ],
    "noites": [
     "2026-12-14",
     "2026-12-15",
     "2026-12-16",
-    "2026-12-17",
+    "2026-12-17"
+   ],
+   "precos_enviados": {
+    "2026-12-14": {
+     "Q2": 766.15,
+     "Double": 775.5
+    },
+    "2026-12-15": {
+     "Q2": 766.15,
+     "Double": 847.88
+    },
+    "2026-12-16": {
+     "Q2": 766.15,
+     "Double": 847.88
+    },
+    "2026-12-17": {
+     "Q2": 766.15,
+     "Double": 775.5
+    }
+   },
+   "panoramicas_escada": "Panorâmicas 14-17/12 pelas vendidas da Panorâmica I na noite: 0-2 R$ 775,50; 3-4 +8,7%; 5 +16%; última unidade volta ao piso (R$ 1.096); Panorâmica II sempre entre a Moinhos e a Panorâmica I.",
+   "degrau_atual": {
+    "2026-12-15": {
+     "Double": "3-4 vendidas (4/6)"
+    },
+    "2026-12-16": {
+     "Double": "3-4 vendidas (3/6)"
+    }
+   },
+   "historico_degraus": [
+    {
+     "em": "2026-12-15",
+     "noites": [
+      "2026-12-15",
+      "2026-12-16"
+     ],
+     "quarto": "Double",
+     "de": 775.5,
+     "para": 847.88,
+     "prova": "Beds24 lido 15/12 10:55 UTC: Panorâmica I 4/6 vendidas em 15/12 e 3/6 em 16/12 (3 reservas da Booking entre 22:36 e 03:17 BRT, depois do envio de R$ 776)",
+     "nota": "+8,7% da escada arredondado ao % inteiro da base (−18%: R$ 847,88). Panorâmica II segue R$ 766, entre a Moinhos (R$ 763) e a Panorâmica I."
+    }
+   ],
+   "como_desfazer": "Panorâmicas 14-17/12: Panorâmica II +10%, Panorâmica I +6% (preço do piso).",
+   "divisao": {
+    "em": "2026-12-15",
+    "nota": "Ordem de 14/12 dividida em 15/12 (rotina das 07:53): como preco_por_data com os 7 quartos de 14/12 a 28/02, ela tirava do motor de pace todas as 427 noites (ordens.ordens_por_data usa de/ate e ignora `noites`). Esta parte fica com o preço das Panorâmicas; a estadia (B4) foi para dono-2026-12-14-faca-tudo-estadia (tipo regra, mapa estadia) e os gatilhos B2, B3, B5, B6, B8 e B9 para dono-2026-12-14-faca-tudo-gatilhos (acompanhamento: quando um gatilho disparar, a skill cria a ordem por data só com as noites dele)."
+   }
+  },
+  {
+   "id": "dono-2026-12-14-faca-tudo-estadia",
+   "data": "2026-12-14",
+   "criada_em": "2026-12-15T00:40:00Z",
+   "texto": "Faça tudo agora",
+   "contexto": "Parte B4 da ordem dono-2026-12-14-faca-tudo (dividida em 15/12): estadia 1 nas chegadas de segunda e quarta do Recanto nessas noites.",
+   "quartos": [
+    "Q7",
+    "Double",
+    "Q2",
+    "Afrodite"
+   ],
+   "de": "2026-12-16",
+   "ate": "2027-02-24",
+   "tipo": "regra",
+   "libera": [
+    "estadia"
+   ],
+   "noites": [
+    "2026-12-16",
     "2026-12-21",
     "2026-12-28",
     "2027-01-04",
@@ -16822,24 +16897,6 @@
     "2027-02-22",
     "2027-02-24"
    ],
-   "precos_enviados": {
-    "2026-12-14": {
-     "Q2": 766.15,
-     "Double": 775.5
-    },
-    "2026-12-15": {
-     "Q2": 766.15,
-     "Double": 775.5
-    },
-    "2026-12-16": {
-     "Q2": 766.15,
-     "Double": 775.5
-    },
-    "2026-12-17": {
-     "Q2": 766.15,
-     "Double": 775.5
-    }
-   },
    "estadia": {
     "2026-12-16": {
      "Q7": 1,
@@ -16908,7 +16965,27 @@
     }
    },
    "estadia_nota": "B4: estadia 1 nas chegadas de segunda e quarta do Recanto nessas noites (em fevereiro só Panorâmicas e Afrodite; a Moinhos já tem 1 pela ordem de 11/12). Sábado, feriado, Carnaval (08/02) e pacotes fora.",
-   "panoramicas_escada": "Panorâmicas 14-17/12 pelas vendidas da Panorâmica I na noite: 0-2 R$ 775,50; 3-4 +8,7%; 5 +16%; última unidade volta ao piso (R$ 1.096); Panorâmica II sempre entre a Moinhos e a Panorâmica I.",
+   "como_desfazer": "Estadias B4: voltar a 2 nessas noites."
+  },
+  {
+   "id": "dono-2026-12-14-faca-tudo-gatilhos",
+   "data": "2026-12-14",
+   "criada_em": "2026-12-15T00:40:00Z",
+   "texto": "Faça tudo agora",
+   "contexto": "Gatilhos da ordem dono-2026-12-14-faca-tudo (dividida em 15/12). Acompanhamento: não libera exceção por si; quando um gatilho disparar, a skill cria uma ordem preco_por_data só com as noites dele (id dono-2026-12-14-faca-tudo-<Bn>-<data>), com o mesmo texto do dono.",
+   "quartos": [
+    "Q7",
+    "Double",
+    "Q2",
+    "Afrodite",
+    "VK7",
+    "VK2",
+    "Balcony"
+   ],
+   "de": "2026-12-16",
+   "ate": "2027-02-28",
+   "tipo": "acompanhamento",
+   "libera": [],
    "B2_fds_fevereiro": {
     "noites": [
      "2027-02-12",
@@ -17015,7 +17092,8 @@
     ],
     "regra": "no D3, sexta com estadia 1 no Recanto se o sábado tiver 3 ou mais livres no quarto; saída de sábado aberta no Beds24 pelo dono (sem credencial de escrita)"
    },
-   "como_desfazer": "Panorâmicas 14-17/12: Panorâmica II +10%, Panorâmica I +6%. Estadias B4: voltar a 2. Gatilhos: retirar desta ordem."
+   "gatilhos_aplicados": [],
+   "como_desfazer": "Retirar os gatilhos desta ordem; desfazer as ordens por data criadas a partir dela."
   }
  ]
 }

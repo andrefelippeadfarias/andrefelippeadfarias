@@ -1,8 +1,8 @@
 {
  "_doc": "Âncora de mercado do motor de pace: percentis do preço público por noite dos hotéis com hidro na Booking (2 adultos). p50 e max medidos; p75/p90/p25 aproximados (ver ancora_mercado.py). Noite sem busca própria usa `por_tipo` do mesmo tipo e mês.",
- "atualizado_em": "2026-12-14",
+ "atualizado_em": "2026-12-15",
  "fontes": [
-  "/tmp/claude-0/-home-user-andrefelippeadfarias/02bd5933-6de8-57dc-9e2b-aeb0b12a4913/scratchpad/r1412/coleta.json"
+  "/tmp/claude-0/-home-user-andrefelippeadfarias/02bd5933-6de8-57dc-9e2b-aeb0b12a4913/scratchpad/r1512/coleta.json"
  ],
  "noites": {
   "2026-10-31": {
@@ -507,31 +507,30 @@
    "busca_em": "2026-12-14"
   },
   "2026-12-15": {
-   "p25": 532,
-   "p50": 931,
-   "p75": 1131,
-   "p90": 1928,
-   "max": 2990,
-   "n": 24,
-   "n_comparaveis": 24,
-   "p50_medido": true,
-   "comparaveis": true,
-   "tipo": "semana",
-   "fonte": "comparáveis 2026-12-15→2026-12-16",
-   "busca_em": "2026-12-04"
-  },
-  "2026-12-16": {
-   "p25": 484,
-   "p50": 755,
-   "p75": 814,
-   "p90": 1030,
-   "max": 1092,
+   "p25": 364,
+   "p50": 480,
+   "p75": 652,
+   "p90": 767,
+   "max": 1050,
    "n": 10,
-   "n_comparaveis": 7,
+   "n_comparaveis": 5,
    "p50_medido": false,
    "tipo": "semana",
-   "fonte": "qua 16-17/12 - hot tub",
-   "busca_em": "2026-12-13"
+   "fonte": "ter 15-16/12 - HOT_TUB_JACUZZI",
+   "busca_em": "2026-12-15"
+  },
+  "2026-12-16": {
+   "p25": 343,
+   "p50": 472,
+   "p75": 652,
+   "p90": 767,
+   "max": 1050,
+   "n": 10,
+   "n_comparaveis": 5,
+   "p50_medido": false,
+   "tipo": "semana",
+   "fonte": "qua 16-17/12 - HOT_TUB_JACUZZI",
+   "busca_em": "2026-12-15"
   },
   "2026-12-17": {
    "p25": 279,
@@ -547,32 +546,30 @@
    "busca_em": "2026-12-14"
   },
   "2026-12-18": {
-   "p25": 847,
-   "p50": 1416,
-   "p75": 1597,
-   "p90": 2036,
-   "max": 3611,
-   "n": 25,
-   "n_comparaveis": 25,
-   "p50_medido": true,
-   "comparaveis": true,
+   "p25": 649,
+   "p50": 850,
+   "p75": 891,
+   "p90": 1184,
+   "max": 2112,
+   "n": 10,
+   "n_comparaveis": 8,
+   "p50_medido": false,
    "tipo": "fds",
-   "fonte": "comparáveis 2026-12-18→2026-12-20",
-   "busca_em": "2026-12-04"
+   "fonte": "sex 18-20/12 - HOT_TUB_JACUZZI (2 noites)",
+   "busca_em": "2026-12-15"
   },
   "2026-12-19": {
-   "p25": 847,
-   "p50": 1416,
-   "p75": 1597,
-   "p90": 2036,
-   "max": 3611,
-   "n": 25,
-   "n_comparaveis": 25,
-   "p50_medido": true,
-   "comparaveis": true,
+   "p25": 649,
+   "p50": 850,
+   "p75": 891,
+   "p90": 1184,
+   "max": 2112,
+   "n": 10,
+   "n_comparaveis": 8,
+   "p50_medido": false,
    "tipo": "fds",
-   "fonte": "comparáveis 2026-12-18→2026-12-20",
-   "busca_em": "2026-12-04"
+   "fonte": "sex 18-20/12 - HOT_TUB_JACUZZI (2 noites)",
+   "busca_em": "2026-12-15"
   },
   "2026-12-20": {
    "p25": 412,
@@ -588,18 +585,17 @@
    "busca_em": "2026-12-14"
   },
   "2026-12-21": {
-   "p25": 761,
-   "p50": 1036,
-   "p75": 1395,
-   "p90": 2066,
-   "max": 2990,
-   "n": 26,
-   "n_comparaveis": 26,
-   "p50_medido": true,
-   "comparaveis": true,
+   "p25": 449,
+   "p50": 652,
+   "p75": 674,
+   "p90": 944,
+   "max": 1150,
+   "n": 10,
+   "n_comparaveis": 8,
+   "p50_medido": false,
    "tipo": "semana",
-   "fonte": "comparáveis 2026-12-21→2026-12-22",
-   "busca_em": "2026-11-19"
+   "fonte": "seg 21-22/12 - HOT_TUB_JACUZZI",
+   "busca_em": "2026-12-15"
   },
   "2026-12-23": {
    "p25": 1299,
@@ -660,15 +656,15 @@
   "2026-12-27": {
    "p25": 503,
    "p50": 789,
-   "p75": 1154,
-   "p90": 1770,
+   "p75": 924,
+   "p90": 1562,
    "max": 1770,
-   "n": 9,
-   "n_comparaveis": 6,
+   "n": 10,
+   "n_comparaveis": 8,
    "p50_medido": false,
    "tipo": "semana",
-   "fonte": "dom 27-28/12 - hot tub",
-   "busca_em": "2026-12-13"
+   "fonte": "dom 27-28/12 - HOT_TUB_JACUZZI",
+   "busca_em": "2026-12-15"
   },
   "2026-12-28": {
    "p25": 869,
@@ -1216,7 +1212,7 @@
     "p75": 1249,
     "p90": 1974,
     "max": 2990,
-    "n_noites": 7,
+    "n_noites": 5,
     "busca_em": "2026-12-04",
     "comparaveis": true
    },
@@ -1253,12 +1249,12 @@
     "comparaveis": true
    },
    "2026-12": {
-    "p25": 792,
-    "p50": 1430,
-    "p75": 1565,
-    "p90": 2212,
+    "p25": 738,
+    "p50": 1443,
+    "p75": 1533,
+    "p90": 2387,
     "max": 3611,
-    "n_noites": 4,
+    "n_noites": 2,
     "busca_em": "2026-12-04",
     "comparaveis": true
    },

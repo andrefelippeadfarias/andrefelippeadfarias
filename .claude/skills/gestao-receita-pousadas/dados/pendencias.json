@@ -2109,6 +2109,14 @@
       "urgencia": 6,
       "texto": "Código: ordens.ordens_por_data (e o pace, que a usa para tirar noites do motor) cobre de/ate inteiro e ignora a lista `noites`, ao contrário de ordem_valida (revisão de 02/11). Efeito hoje: a ordem de lotar (dono-2026-12-12-lotar) tira do motor a King Spa 7 e as 4 suítes do Recanto de 13 a 28/12 inteiras (só noites listadas eram a intenção); a dono-2026-12-10-recanto-fds-janeiro tira as noites de semana do Recanto de 08 a 30/01. Proposta: ordens_por_data respeitar `noites` quando houver, com teste e a suíte inteira; antes, simular o pace com a mudança e ver o que entra no motor (as subidas seguem seguradas pela ordem de 08/12). Até lá, ordem nova por data vai com de/ate e quartos justos.",
       "atualizado_em": "2026-12-15"
+    },
+    {
+      "id": "booking-mansao-acima-king-spa-1612",
+      "responsavel": "dono",
+      "desde": "2026-12-16",
+      "urgencia": 2,
+      "atualizado_em": "2026-12-16",
+      "texto": "Na Booking, a Mansão (Suíte King com Varanda) aparece mais cara que uma King Spa em algumas estadias, embora o enviado (Beds24 price1) esteja abaixo em todas as 106 noites até março. (1) Desconto de última hora maior nas King Spa que na Mansão: em 17/12, D1, King Spa a 0,37-0,38 do enviado e Mansão a 0,45. (2) Preço de 1 noite da Mansão fora do nosso: em 13/01, 0,87-0,93 contra 0,71 da King Spa 7; em 2 noites volta ao normal. (3) A 2ª tarifa 'Flexible + Breakfast' (419782010) tem preços fixos que não vêm do PriceLabs (ex.: R$ 3.078 em 27-28/12 nos 3 quartos). Conferir na extranet as promoções por quarto e, no Beds24, o mapeamento das tarifas da Booking (multiplicador, preço por noites, preço fixo). A Skill compensa só em D0-D1 com corte da Mansão (17/12 feito)."
     }
   ],
   "versao": "2026-11-12T13"

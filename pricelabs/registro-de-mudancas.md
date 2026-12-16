@@ -9320,6 +9320,31 @@ Fora do Natal, o limite de R$ 800 segue igual.
 - Recanto a R$ 1.043 na Booking (o novo degrau leva a ~R$ 993), p44.
 - Na Villa, 23→25/12 segue a R$ 1.206 por noite desde as 11:00 e não acompanhou os degraus. Já 25→27/12 acompanhou (R$ 1.269 → R$ 1.207). Conferir às 10:53.
 
+## 16/12/2026, 20:15 — Pedido do dono: Mansão mais cara que a suíte com banheira na Booking
+
+**Pedido:** "estou olhando aqui na Booking, o valor da suíte mansão, que é a balcone, está mais cara do que a suíte com banheira. Verifique por que isso está acontecendo."
+
+**O que foi conferido:**
+- **No que enviamos (Beds24 `price1`, 106 noites até 31/03):** a Mansão está abaixo das duas King Spa em todas as noites. A Regra G funciona.
+- **Na Booking (13 buscas de quartos da Villa, 17/12 a 03/02),** pela tarifa principal ("Flexible + Breakfast", tarifa 432138662), os 3 quartos aparecem a ~0,72 do enviado na maioria das datas. Assim a Mansão fica mais barata.
+- **Onde inverte:**
+
+| Estadia | King Spa 7 | King Spa 2 | Mansão | Causa provável |
+|---|---|---|---|---|
+| 17→18/12 (D1) | R$ 593 (0,38) | R$ 505 (0,37) | **R$ 533 (0,45)** | desconto de última hora da Booking maior nas King Spa que na Mansão |
+| 13→14/01 (1 noite) | R$ 805 (0,71) | R$ 691 (0,53) | **R$ 857-920 (0,87-0,93)** | preço de 1 noite da Mansão não segue o nosso; em 13→15/01 (2 noites) a Mansão volta a ficar abaixo (R$ 1.424 contra R$ 1.611) |
+| 06→07/01 (1 noite) | R$ 843 (0,75) | esgotada | R$ 839 (0,83) | idem: quase empatada |
+
+- **A 2ª tarifa da Booking (419782010, também "Flexible + Breakfast") não segue o PriceLabs.**
+  - Tem preços fixos: 27 e 28/12 a R$ 3.078 nos 3 quartos; 20-22/12 a R$ 1.596 na King Spa 7 e R$ 1.397 na Mansão.
+  - É sempre a mais cara, mas está solta.
+
+**Feito:** Mansão 17/12, R$ 1.187 → R$ 1.013 (corte de D1, 6/6 livres), para ficar abaixo da King Spa 2 na Booking (~R$ 455). Gravado e conferido. Sem cota de recálculo da Mansão até 10:55, vai no envio diário de ~07:58.
+
+**Com o dono (tela):** conferir na extranet e no Beds24 (pendência `booking-mansao-acima-king-spa-1612`):
+1. Promoções da Booking (última hora e outras): quais quartos e qual %. A Mansão está com desconto menor que as King Spa.
+2. No Beds24, o mapeamento das tarifas da Booking (432138662, 419782010, 445484962) por quarto: se há multiplicador, preço por número de noites (1 noite) ou um preço fixo que não vem do PriceLabs.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

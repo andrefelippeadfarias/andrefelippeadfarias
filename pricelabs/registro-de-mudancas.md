@@ -9164,6 +9164,45 @@ Não desceu. O limite é do dono, e a pergunta foi feita a ele.
 - Estadias de 2 noites mantidas.
 - Como desfazer: voltar a `precos_antes` da ordem.
 
+## 16/12/2026, 14:05 — Rotina das 13:53 + pedido do dono: Natal desce em todas as suítes até a 1ª reserva
+
+**Pedido do dono (~14:00):** "Na verdade vai baixando os valores até de 5 em 5% até entrar a primeira reserva. A partir do momento que entrar a primeira reserva, vamos deixar o valor subindo de acordo com a nossa escala de sempre. Baixe os valores de todas as suítes de acordo com o mercado para conseguirmos performar da melhor forma."
+
+**O que mudou na regra (ordem `dono-2026-12-16-natal-decrescente`):**
+- A descida não para mais no p25 da categoria: −5% por recálculo (07:53, 13:53, 19:53) até a 1ª reserva nova da noite do quarto; depois, a escada de sempre.
+- Vale para todas as suítes. O Recanto, porém, está no limite de segurança de feriado (R$ 800 líquidos), que só o dono muda. A Skill tentou gravar um limite do Natal de R$ 600 líquidos e a gravação foi barrada: o valor tem de vir do dono.
+- O validador ganhou a exceção do dono por período (`limites_seguranca.excecoes_feriado_dono`: quartos, de, até, `limite_real`, `ordem_id`). Ela vale só para itens com `excecao` "dono" e essa ordem. Teste novo `test_limite_feriado_com_excecao_do_dono`. Sem a entrada, nada muda.
+
+**Beds24 desde 10:48:**
+- Reservas novas:
+  - Panorâmica I 16-18/12 (Booking, 12:24);
+  - Panorâmica I 17/12 (Booking, 13:40);
+  - King Spa 7 16/12 (direta);
+  - King Spa 7 28/12 (direta).
+- Cancelamento: Mansão 18-20/12 (Booking, 11:28).
+- Nenhuma reserva de Natal. Logs do PriceLabs: só a Skill.
+
+**Gravado, recalculado e enviado (conferido na resposta da API):**
+
+| Motivo | Quarto e noite | Antes | Depois |
+|---|---|---|---|
+| Natal, 2º degrau (−5%) | King Spa 7 23/24/25/26 | R$ 3.100 / 2.788 / 2.438 / 2.438 | R$ 2.948 / 2.655 / 2.325 / 2.325 |
+| Natal, 2º degrau (−5%) | King Spa 2 23/24/25/26 | R$ 3.181 / 2.469 / 2.442 / 2.442 | R$ 3.027 / 2.352 / 2.325 / 2.325 (gravado; recálculo falhou por limite do Beds24, vai às 19:53) |
+| Natal, 2º degrau (−5%) | Mansão 23/24/25/26 | R$ 2.153 / 2.217 / 1.798 / 1.798 | R$ 2.049 / 2.107 / 1.711 / 1.711 ✅ Beds24 |
+| Escada (4/6 vendidas, ordem Faça tudo) | Panorâmica I 16/12 | R$ 776 | R$ 848 ✅ Beds24 |
+
+- Mansão ÷ King Spa livre mais barata no Natal: 0,70 / 0,90 / 0,74 / 0,74 (Regra G: até 0,90).
+- Recanto sem mudança no Natal: Moinhos R$ 1.908, Panorâmica II R$ 1.910, Panorâmica I R$ 2.006, Afrodite R$ 2.302.
+- Sem mudança:
+  - King Spa 7 28/12: segue em 3/7 vendidas, a mesma contagem do último degrau.
+  - Mansão 18-19/12, R$ 1.374: segue a Regra G (81% da King Spa 7 de R$ 1.692). O cancelamento não muda a régua.
+  - Panorâmica I 17/12, R$ 776: 2/6 vendidas, segue na faixa de 0-2.
+- Recálculos usados:
+  - King Spa 7: 2/3 (ok).
+  - King Spa 2: 2/3 (1 falha).
+  - Mansão: 3/3, próxima vaga 17/12 10:55.
+  - Panorâmica I: 3/3, próxima vaga 17:58.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

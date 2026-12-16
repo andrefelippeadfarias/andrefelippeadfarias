@@ -429,6 +429,16 @@ class Validador:
                     return float(ex["limite"])
         return round(self.fracao * q["min_referencia"], 2)
 
+    def piso_seg_para(self, q, d: date, it: dict) -> float:
+        """Limite de segurança de feriado (valor real) da noite. Só o dono abre exceção, por quartos, período e ordem,
+        em limites_seguranca.excecoes_feriado_dono (quartos.json); vale só para item com excecao "dono" e o ordem_id
+        da exceção (dono, 16/12: Natal decrescente em todas as suítes, inclusive o Recanto)."""
+        for ex in self.cfg["limites_seguranca"].get("excecoes_feriado_dono", []) or []:
+            if q["curto"] in (ex.get("quartos") or []) and data(ex["de"]) <= d <= data(ex["ate"]) \
+               and it.get("excecao") == "dono" and it.get("ordem_id") == ex.get("ordem_id"):
+                return float(ex["limite_real"])
+        return self.piso_seg
+
     def fator_piso(self, q) -> float:
         return q["fator_vitrine"] if q.get("piso_feriado_base") == "vitrine" else q["fator_real"]
 
@@ -753,9 +763,10 @@ class Validador:
             if fer:
                 valor = minimo * self.fator_piso(q)
                 base = "vitrine" if q.get("piso_feriado_base") == "vitrine" else "real"
-                if valor < self.piso_seg:
+                piso_seg = self.piso_seg_para(q, d, it)
+                if valor < piso_seg:
                     self.erro(i, it, f"feriado: valor {base} estimado {valor:.0f} abaixo do limite de "
-                                     f"segurança {self.piso_seg}")
+                                     f"segurança {piso_seg:g}")
                 piso = (fer.get("piso_real_por_quarto") or {}).get(q["curto"], fer.get("piso_real"))
                 if piso and valor < piso - 1 and excecao != "dono":
                     self.erro(i, it, f"feriado: valor {base} estimado {valor:.0f} abaixo do piso do "

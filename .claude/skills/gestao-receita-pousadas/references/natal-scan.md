@@ -9,13 +9,10 @@ O `precos.json` leva o enviado por noite (média das noites do período) de cada
 - Recanto: o público do Recanto ÷ o enviado da Moinhos (ou do quarto mais barato livre);
 - Villa: o público da Villa ÷ o enviado do quarto mais barato livre.
 
-**Como decidir** (por quarto e noite; categoria "hidro" para as suítes com banheira, "sem_hidro" para a Mansão):
-- **Sem reserva nova na noite do quarto desde 16/12 11:00 BRT:**
-  - acima do p75 da categoria: desce −5% no recálculo (07:53, 13:53, 19:53);
-  - na faixa: desce até o p25 da categoria;
-  - no p25 ou abaixo: para.
-  - Nunca abaixo do piso de segurança de feriado (R$ 800 líquidos). O Recanto fica no piso atual (dono, 16/12).
-- **Com reserva nova:** o preço daquele momento vira a base (`base_apos_reserva` na ordem). Cada venda nova sobe um degrau da escada (até 15% por dia), pela régua da categoria para cima: p50, p75, mediana dos nota 9+. O teto é o preço de antes da descida (`precos_antes`). Cancelamento desce a mesma escada, nunca abaixo da base.
+**Como decidir** (por quarto e noite; categoria "hidro" para as suítes com banheira, "sem_hidro" para a Mansão). Dono, 16/12 ~14:00: "Na verdade vai baixando os valores até de 5 em 5% até entrar a primeira reserva. A partir do momento que entrar a primeira reserva, vamos deixar o valor subindo de acordo com a nossa escala de sempre. Baixe os valores de todas as suítes de acordo com o mercado":
+- **Sem reserva nova na noite do quarto desde 16/12 11:00 BRT:** desce −5% a cada recálculo (07:53, 13:53, 19:53), **sem parar no p25** da categoria, até a 1ª reserva nova. O scan mostra onde cada suíte está na régua da categoria (relatório), mas não segura a descida.
+  - Limite: o piso de segurança de feriado (R$ 800 líquidos) ou a exceção do dono para o Natal (`limites_seguranca.excecoes_feriado_dono`, com `ordem_id` desta ordem). O Recanto está nesse limite; desce quando o dono disser o valor (proposta de 16/12: R$ 600 líquidos ≈ R$ 822 na Booking, perto do p25 hidro). Mansão até 90% da King Spa livre mais barata (Regra G). Recanto sempre Moinhos ≤ Panorâmica II ≤ Panorâmica I < Afrodite.
+- **Com reserva nova:** o preço daquele momento vira a base (`base_apos_reserva` na ordem). Cada venda nova sobe um degrau da escada de sempre (até 15% por dia), pela régua da categoria para cima: p50, p75, mediana dos nota 9+. O teto é o preço de antes da descida (`precos_antes`). Cancelamento desce a mesma escada, nunca abaixo da base.
 - Nas rotinas sem recálculo (10:53, 16:53), o scan só mede e registra. Mudança de preço só vai aos canais com recálculo e `sync_now`.
 
 ## Prompt do leitor (copiar)

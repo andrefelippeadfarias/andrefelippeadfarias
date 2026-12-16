@@ -2957,6 +2957,34 @@
    "resultado": "ok",
    "id_ms": 1797430768994,
    "registrado_em": "2026-12-16T14:19:33Z"
+  },
+  {
+   "quarto": "VK7",
+   "em": "2026-12-16T17:02:38Z",
+   "resultado": "ok",
+   "id_ms": 1797440558314,
+   "registrado_em": "2026-12-16T17:02:42Z"
+  },
+  {
+   "quarto": "VK2",
+   "em": "2026-12-16T17:02:51Z",
+   "resultado": "falha",
+   "id_ms": 1797440571328,
+   "registrado_em": "2026-12-16T17:02:51Z"
+  },
+  {
+   "quarto": "Balcony",
+   "em": "2026-12-16T17:03:34Z",
+   "resultado": "ok",
+   "id_ms": 1797440614539,
+   "registrado_em": "2026-12-16T17:03:38Z"
+  },
+  {
+   "quarto": "Double",
+   "em": "2026-12-16T17:03:48Z",
+   "resultado": "ok",
+   "id_ms": 1797440628692,
+   "registrado_em": "2026-12-16T17:03:52Z"
   }
  ]
 }

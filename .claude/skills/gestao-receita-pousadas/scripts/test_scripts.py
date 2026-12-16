@@ -178,6 +178,26 @@ class TestValidador(unittest.TestCase):
         v.validar([dict(it, data="2026-11-10")])  # fora do período: o limite normal volta
         self.assertTrue(any("segurança" in x for x in v.erros))
 
+    def test_limite_feriado_com_excecao_do_dono(self):
+        # dono, 16/12: Natal decrescente em todas as suítes; o limite de feriado cai só com a ordem da exceção
+        oid = "dono-2026-12-16-natal-decrescente"
+        cfg = dict(CFG, limites_seguranca=dict(CFG["limites_seguranca"], excecoes_feriado_dono=[
+            {"quartos": ["Q7"], "de": "2026-12-23", "ate": "2026-12-26", "limite_real": 600, "ordem_id": oid}]))
+        ordens = dict(ORDENS, **{oid: {"id": oid, "data": "2026-12-16", "quartos": ["Q7"], "de": "2026-12-23",
+                                       "ate": "2026-12-26", "tipo": "preco_por_data",
+                                       "libera": ["data", "fixo", "abaixo_piso"]}})
+        it = dict(tipo="data", motivo="teste", quarto="Q7", data="2026-12-24", min_price=1700, max_price=1700)
+
+        def seg(item, c=cfg):
+            v = Validador(c, date(2026, 12, 16), {}, ordens=ordens)
+            v.validar([item])
+            return [x for x in v.erros if "limite de segurança" in x]
+        self.assertFalse(seg(dict(it, excecao="dono", ordem_id=oid)))          # 1700 x 0,42 = 714 >= 600
+        self.assertTrue(seg(dict(it, excecao="dono", ordem_id=oid), CFG))       # sem a exceção, 800 volta
+        self.assertTrue(seg(dict(it, excecao="dono", ordem_id="outra")))        # outra ordem não abre
+        self.assertTrue(seg(dict(it, excecao="dono", ordem_id=oid, min_price=1300, max_price=1300)))  # 546 < 600
+        self.assertTrue(seg(dict(it, data="2026-12-30", excecao="dono", ordem_id=oid)))  # fora do período
+
     def test_escada_por_reserva(self):
         from escada_reservas import passo, ordem, teto
         hoje = date(2026, 10, 26)

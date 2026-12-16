@@ -16875,7 +16875,7 @@
     },
     "2026-12-16": {
      "Q2": 766.15,
-     "Double": 775.5
+     "Double": 847.88
     },
     "2026-12-17": {
      "Q2": 766.15,
@@ -16958,6 +16958,17 @@
       "Double 16/12": "847.88 -> 775.5 (cancelamento: 0-2 vendidas)",
       "Q2 16/12": "845.75 -> 766.15 (não passa da Panorâmica I, ordem do Recanto)"
      }
+    },
+    {
+     "em": "2026-12-16T17:01Z",
+     "noites": [
+      "2026-12-16"
+     ],
+     "quarto": "Double",
+     "de": 775.5,
+     "para": 847.88,
+     "prova": "Beds24 lido 16/12 16:52 UTC: Panorâmica I 4/6 vendidas em 16/12 (Booking 12:24 BRT, 16-18/12) e 2/6 em 17/12 (+ Booking 13:40 BRT, 17/12)",
+     "nota": "degrau de 3-4 vendidas (−18%); 17/12 segue R$ 775,50 (2 vendidas). Ordem do Recanto: Moinhos 763 <= Panorâmica II (esgotada) <= Panorâmica I 848 < Afrodite 1.512."
     }
    ],
    "como_desfazer": "Panorâmicas 14-17/12: Panorâmica II +10%, Panorâmica I +6% (preço do piso).",
@@ -17269,7 +17280,7 @@
     "fixo",
     "abaixo_piso"
    ],
-   "como_aplicar": "Noites de Natal 23 a 26/12, por quarto e noite. (1) Descida: -5% do preço vigente a cada recálculo, 3 por dia (07:53 antes do envio diário; 13:53 e 19:53 com recálculo e sync_now), até a primeira reserva nova naquela noite do quarto. Nunca abaixo do piso de segurança de feriado (limites_seguranca.piso_feriado_real_seguranca, R$ 800 líquidos) nem do limite de 70% da referência; a Mansão sempre até 90% da King Spa livre mais barata (Regra G). (2) Primeira reserva nova na noite do quarto: o preço do momento da reserva vira a nova base (para de descer). (3) Daí em diante, escada de vendas (dono 01/11): um degrau por venda nova, por rotina, até o ticket ideal (o preço de antes da descida, em precos_antes; acima disso só com nova ordem). Cancelamento desce a mesma escada, nunca abaixo da base. (4) Recanto: as 4 suítes já estão no piso de segurança de feriado (R$ 800 líquidos: Moinhos/Panorâmica II ~R$ 1.905, Panorâmica I ~R$ 2.000, Afrodite ~R$ 2.300); só descem quando o dono baixar esse limite (pergunta feita em 16/12).",
+   "como_aplicar": "Noites de Natal 23 a 26/12, por quarto e noite. (1) Descida: -5% do preço vigente a cada recálculo, 3 por dia (07:53 antes do envio diário; 13:53 e 19:53 com recálculo e sync_now), até a primeira reserva nova naquela noite do quarto, sem parar no p25 da categoria (dono 16/12 ~14:00: 'vai baixando ... até entrar a primeira reserva'). Nunca abaixo do piso de segurança de feriado (limites_seguranca.piso_feriado_real_seguranca, R$ 800 líquidos) nem do limite de 70% da referência; a Mansão sempre até 90% da King Spa livre mais barata (Regra G). (2) Primeira reserva nova na noite do quarto: o preço do momento da reserva vira a nova base (para de descer). (3) Daí em diante, escada de vendas (dono 01/11): um degrau por venda nova, por rotina, até o ticket ideal (o preço de antes da descida, em precos_antes; acima disso só com nova ordem). Cancelamento desce a mesma escada, nunca abaixo da base. (4) Recanto: o dono mandou baixar todas as suítes (16/12 ~14:00), mas as 4 estão no limite de segurança de feriado (R$ 800 líquidos: Moinhos/Panorâmica II ~R$ 1.905, Panorâmica I ~R$ 2.000, Afrodite ~R$ 2.300); descem quando o dono disser o novo limite do Natal (entrada em limites_seguranca.excecoes_feriado_dono com ordem_id desta ordem). Em cada degrau, manter Moinhos <= Panorâmica II <= Panorâmica I < Afrodite.",
    "precos_antes": {
     "2026-12-23": {
      "VK7": 3260,
@@ -17294,24 +17305,24 @@
    },
    "precos_enviados": {
     "2026-12-23": {
-     "VK7": 3099.6,
-     "VK2": 3180.53,
-     "Balcony": 2153.4
+     "VK7": 2948.4,
+     "VK2": 3027.36,
+     "Balcony": 2048.64
     },
     "2026-12-24": {
-     "VK7": 2787.75,
-     "VK2": 2468.74,
-     "Balcony": 2217.42
+     "VK7": 2655.45,
+     "VK2": 2351.61,
+     "Balcony": 2106.84
     },
     "2026-12-25": {
-     "VK7": 2438.1,
-     "VK2": 2441.71,
-     "Balcony": 1798.38
+     "VK7": 2324.7,
+     "VK2": 2324.58,
+     "Balcony": 1711.08
     },
     "2026-12-26": {
-     "VK7": 2438.1,
-     "VK2": 2441.71,
-     "Balcony": 1798.38
+     "VK7": 2324.7,
+     "VK2": 2324.58,
+     "Balcony": 1711.08
     }
    },
    "base_apos_reserva": {},
@@ -17346,6 +17357,38 @@
        "Balcony": 1798.38
       }
      }
+    },
+    {
+     "em": "2026-12-16T17:02Z",
+     "passo": 2,
+     "quartos": [
+      "VK7",
+      "VK2",
+      "Balcony"
+     ],
+     "precos": {
+      "2026-12-23": {
+       "VK7": 2948.4,
+       "VK2": 3027.36,
+       "Balcony": 2048.64
+      },
+      "2026-12-24": {
+       "VK7": 2655.45,
+       "VK2": 2351.61,
+       "Balcony": 2106.84
+      },
+      "2026-12-25": {
+       "VK7": 2324.7,
+       "VK2": 2324.58,
+       "Balcony": 1711.08
+      },
+      "2026-12-26": {
+       "VK7": 2324.7,
+       "VK2": 2324.58,
+       "Balcony": 1711.08
+      }
+     },
+     "envio": "King Spa 7 recalculada e enviada (sync_now) às 14:02 BRT; Mansão e King Spa 2 no recálculo seguinte (King Spa 2: recálculo das 14:02 falhou por limite do Beds24, vai às 19:53 ou no envio diário)."
     }
    ],
    "como_desfazer": "Voltar cada noite ao preço de precos_antes (Villa) e retirar a ordem.",
@@ -17355,6 +17398,12 @@
      "texto": "Perfeito, vamos implantar e vamos trabalhar dentro das categorias. Vamos fazer esse scan aí pelo menos uns 5 vezes por dia, verificando tudo, e aí se a gente tiver reserva, você atualiza os valores, mas verifica só a questão da gente sempre estar trabalhando dentro da mesma categoria que os nossos concorrentes, entendeu? E aí começando a entrar as reservas, você vai qualificando ela da régua para cima.",
      "contexto": "Resposta à pesquisa de concorrência de 16/12 (pricelabs/pesquisa-booking/natal-2026-12-16.md) e à recomendação de manter o Recanto no piso de segurança e descer só a Villa.",
      "decisao": "(1) Recanto fica no piso de segurança de feriado (R$ 800 líquidos); o limite não muda. (2) Scan da Booking em toda rotina (5 por dia) até 26/12 (references/natal-scan.md; scripts/natal_categoria.py). (3) Categorias: suítes com banheira contra hotéis com hidro; Mansão contra hotéis sem hidro. A descida de −5% por recálculo só segue enquanto o público estiver acima do p25 da categoria; acima do p75 é prioridade. (4) Com reserva nova: o preço vira a base e a escada sobe pela régua da categoria (p50 → p75 → mediana nota 9+), um degrau por venda, até precos_antes."
+    },
+    {
+     "em": "2026-12-16T17:00:00Z",
+     "texto": "Na verdade vai baixando os valores até de 5 em 5% até entrar a primeira reserva. A partir do momento que entrar a primeira reserva, vamos deixar o valor subindo de acordo com a nossa escala de sempre. Baixe os valores de todas as suítes de acordo com o mercado para conseguirmos performar da melhor forma.",
+     "contexto": "Resposta à mensagem da Skill que parava a descida no p25 da categoria e deixava o Recanto no piso de feriado.",
+     "decisao": "(a) Sem parada no p25 da categoria: −5% por recálculo (3 por dia) até a 1ª reserva nova da noite do quarto; daí a escada de sempre. (b) Vale para todas as suítes, inclusive o Recanto. (c) O Recanto está no limite de segurança de feriado (R$ 800 líquidos, limites_seguranca, 'Só o dono muda'): a Skill não fixa sozinha um limite mais baixo (gravação barrada em 16/12 14:00). O validador já aceita uma exceção do dono por período e ordem (limites_seguranca.excecoes_feriado_dono, com limite_real e ordem_id); falta o dono dizer o valor (proposta da Skill: R$ 600 líquidos ≈ Moinhos R$ 1.429 enviados ≈ R$ 822 na Booking, perto do p25 hidro de R$ 860). Até lá o Recanto fica em Moinhos R$ 1.908, Panorâmica II R$ 1.910, Panorâmica I R$ 2.006, Afrodite R$ 2.302."
     }
    ],
    "categorias": {

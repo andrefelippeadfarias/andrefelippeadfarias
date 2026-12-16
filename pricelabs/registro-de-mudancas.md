@@ -9181,6 +9181,7 @@ Não desceu. O limite é do dono, e a pergunta foi feita a ele.
   - King Spa 7 28/12 (direta).
 - Cancelamento: Mansão 18-20/12 (Booking, 11:28).
 - Nenhuma reserva de Natal. Logs do PriceLabs: só a Skill.
+- Vigia (14:07): só "reserva sem valor" (9; a leitura do Beds24 não traz valores, pendência conhecida). Reservas abaixo do planejado: 0. Recanto (7562933) e Villa aparecem na Booking (scan das 14:05). Movimento de 13:50 a 14:07: nenhum.
 
 **Gravado, recalculado e enviado (conferido na resposta da API):**
 

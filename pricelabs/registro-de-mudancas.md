@@ -9292,6 +9292,10 @@ Fora do Natal, o limite de R$ 800 segue igual.
   - Mansão 30-31/12 e 31/12-01/01 (3 reservas feitas em 09/09 no mesmo segundo).
 - Pedido ao dono: confirmar com a recepção e os hóspedes se foram eles. A Skill não mexe em reservas.
 - As noites do Réveillon que reabriram ficam como estão (ordem "segurar e subir") até a confirmação.
+- **Dono, 16/12 ~20:10: "Sim"** (os 7 cancelamentos foram dos hóspedes). Alerta encerrado. As noites reabertas seguem as regras de sempre:
+  - Réveillon (King Spa 7 30-31/12; Mansão 30/12 a 01/01): sem descida (ordem `dono-2026-12-12-reveillon-ultimos-10-dias`: preço mantido até 20/12 e alta com o mercado de 21 a 29/12).
+  - Mansão 24/12: já na descida do Natal.
+  - Moinhos 18-19/12: R$ 1.355 (B6).
 
 **Beds24 desde 16:53:**
 - Reserva nova: Moinhos 22/12 (Booking, 17:10), 1/7 vendidas. Fica a R$ 1.088 (gatilho moinhos-20-22/12; B1 conferido em 19/12).

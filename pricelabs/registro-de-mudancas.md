@@ -9186,7 +9186,7 @@ Não desceu. O limite é do dono, e a pergunta foi feita a ele.
 
 | Motivo | Quarto e noite | Antes | Depois |
 |---|---|---|---|
-| Natal, 2º degrau (−5%) | King Spa 7 23/24/25/26 | R$ 3.100 / 2.788 / 2.438 / 2.438 | R$ 2.948 / 2.655 / 2.325 / 2.325 |
+| Natal, 2º degrau (−5%) | King Spa 7 23/24/25/26 | R$ 3.100 / 2.788 / 2.438 / 2.438 | R$ 2.948 / 2.655 / 2.325 / 2.325 ✅ Beds24 |
 | Natal, 2º degrau (−5%) | King Spa 2 23/24/25/26 | R$ 3.181 / 2.469 / 2.442 / 2.442 | R$ 3.027 / 2.352 / 2.325 / 2.325 (gravado; recálculo falhou por limite do Beds24, vai às 19:53) |
 | Natal, 2º degrau (−5%) | Mansão 23/24/25/26 | R$ 2.153 / 2.217 / 1.798 / 1.798 | R$ 2.049 / 2.107 / 1.711 / 1.711 ✅ Beds24 |
 | Escada (4/6 vendidas, ordem Faça tudo) | Panorâmica I 16/12 | R$ 776 | R$ 848 ✅ Beds24 |
@@ -9202,6 +9202,20 @@ Não desceu. O limite é do dono, e a pergunta foi feita a ele.
   - King Spa 2: 2/3 (1 falha).
   - Mansão: 3/3, próxima vaga 17/12 10:55.
   - Panorâmica I: 3/3, próxima vaga 17:58.
+
+**Scan da Booking do Natal (14:05, leitor barato, 12 buscas; público por noite):**
+
+| Período | Hidro p25 | Hidro mediana | Hidro p75 | Nota 9+ | Sem hidro mediana | Recanto | Villa |
+|---|---|---|---|---|---|---|---|
+| 23→25/12 | R$ 852 | R$ 1.412 | R$ 1.666 | R$ 1.662 | R$ 733 | R$ 1.097 | R$ 1.206 |
+| 25→27/12 | R$ 882 | R$ 1.384 | R$ 1.733 | R$ 1.692 | R$ 738 | R$ 1.097 | R$ 1.269 |
+
+- Posição estimada, com os preços do 2º degrau (a Booking ainda mostra o 1º):
+  - Recanto: p38-p50 da categoria hidro;
+  - King Spa: p44-p56;
+  - Mansão: p75-p78 da categoria sem hidro (acima da faixa).
+- A mediana hidro subiu desde as 11:00 (R$ 1.175 → R$ 1.412).
+- King Spa 7: o primeiro envio (14:02) chegou ao Beds24 só às 14:06 (fila do PriceLabs). O reenvio devolveu o mesmo job.
 
 ## O que só pode ser feito na tela (passo a passo para você)
 

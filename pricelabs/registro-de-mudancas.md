@@ -9104,6 +9104,32 @@ Nada gravado.
 - Escada da King Spa 7 e da Mansão em 18-19/12 e da King Spa 7 em 20/12 (vendas novas).
 - A coleta e o motor dos 60 dias.
 
+## 16/12/2026, 10:57 — Rotina das 10:53: PriceLabs liberado (envio às 07:58); escada da Villa em 18-20/12
+
+**PriceLabs liberado:** o envio dos 7 quartos saiu às 07:58 BRT de hoje, com recálculo, e levou tudo o que estava gravado:
+- Moinhos: 16-17/12 a R$ 763, 18-19/12 a R$ 1.355 (B6) e 22/12 a R$ 1.088;
+- Panorâmica I 16/12 a R$ 776.
+
+Conferido no price1 do Beds24. Pendência `pricelabs-pagamento-pendente-1512` resolvida.
+
+**Beds24 desde 07:48:** 1 reserva nova, Mansão 26-30/11/2027 (Booking). Vigia: só "reserva sem valor". Nenhuma reserva abaixo do planejado. Logs: só a skill.
+
+**Booking (segurança e vitrine, 18→20/12):** ids, nomes e endereços conferem.
+- Recanto R$ 658,53 por noite: Moinhos R$ 1.355 → 0,486. A D2 o desconto de última hora é menor que em D0-D1 (0,365).
+- Villa R$ 825,75 por noite.
+
+**Gravado e conferido no recálculo das 10:55 (2 chamadas, uma por vez), com `sync_now`:**
+
+| Mudança | Onde | Antes | Depois | Como desfazer |
+|---|---|---|---|---|
+| Escada de vendas: 4/7 vendidas (venda de 18-20/12); um degrau de até 15% (regras 4c) | King Spa 7 18 e 19/12 | R$ 1.474 (+56%) | R$ 1.692 (+79%) ✅ | voltar a +56% |
+| Ordem de lotar: Villa 20/12 +8% por venda nova (teto R$ 1.342) | King Spa 7 20/12 | R$ 1.181 (+25%) | R$ 1.276 (+35%) ✅ | voltar a +25% |
+| Regra G até 90% da King Spa livre (venda nova da Mansão) | Mansão 18 e 19/12 | R$ 1.263 (+117%) | R$ 1.374 (+136%) ✅ | voltar a +117% |
+| Regra G até 90% da King Spa 7 de 20/12 | Mansão 20/12 | R$ 1.059 (+82%) | R$ 1.147 (+97%) ✅ | voltar a +82% |
+
+- Os degraus da King Spa 7 de 18-19/12 foram calculados à mão pela regra da escada; o motor não roda nessas noites, por causa da cobertura larga da ordem de lotar (pendência `skill-ordens-por-data-noites-1512`).
+- O validador limitou o degrau a 15%.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

@@ -2929,6 +2929,20 @@
    "resultado": "falha",
    "erro": "400 Please clear your dues before reviewing prices",
    "registrado_em": "2026-12-16T10:54:32Z"
+  },
+  {
+   "quarto": "VK7",
+   "em": "2026-12-16T13:55:36Z",
+   "resultado": "ok",
+   "id_ms": 1797429336607,
+   "registrado_em": "2026-12-16T13:55:40Z"
+  },
+  {
+   "quarto": "Balcony",
+   "em": "2026-12-16T13:55:47Z",
+   "resultado": "ok",
+   "id_ms": 1797429347755,
+   "registrado_em": "2026-12-16T13:55:51Z"
   }
  ]
 }

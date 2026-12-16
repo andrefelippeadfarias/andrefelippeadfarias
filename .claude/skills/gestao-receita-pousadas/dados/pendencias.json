@@ -6,8 +6,9 @@
       "responsavel": "dono",
       "desde": "2026-12-15",
       "urgencia": 0,
-      "texto": "URGENTE: o PriceLabs recusou o recálculo às 17:58 BRT de 15/12 com 'Please clear your dues before reviewing prices' (pagamento pendente da conta). Último envio aos canais: 14:08 BRT de 15/12. Sem regularizar, as regras gravadas não viram preço nos canais e o envio diário pode parar. Caminho: PriceLabs → Account Settings (ícone do perfil) → Billing / Subscription → pagar a fatura em aberto ou atualizar o cartão. Depois, a skill recalcula e envia (sync_now) os 4 quartos do Recanto e os da Villa com mudança pendente. | 16/12 07:54: segue bloqueado (400 na Moinhos); último envio 15/12 14:08 BRT. Rotina completa reduzida até o pagamento.",
-      "atualizado_em": "2026-12-16"
+      "texto": "URGENTE: o PriceLabs recusou o recálculo às 17:58 BRT de 15/12 com 'Please clear your dues before reviewing prices' (pagamento pendente da conta). Último envio aos canais: 14:08 BRT de 15/12. Sem regularizar, as regras gravadas não viram preço nos canais e o envio diário pode parar. Caminho: PriceLabs → Account Settings (ícone do perfil) → Billing / Subscription → pagar a fatura em aberto ou atualizar o cartão. Depois, a skill recalcula e envia (sync_now) os 4 quartos do Recanto e os da Villa com mudança pendente. | 16/12 07:54: segue bloqueado (400 na Moinhos); último envio 15/12 14:08 BRT. Rotina completa reduzida até o pagamento. | RESOLVIDO 16/12: envio com recálculo às 07:58 BRT (last_date_pushed 10:58 UTC); tudo o que estava gravado chegou ao Beds24.",
+      "atualizado_em": "2026-12-16",
+      "resolvido_em": "2026-12-16"
     },
     {
       "id": "booking-invadida-2026-11-03",

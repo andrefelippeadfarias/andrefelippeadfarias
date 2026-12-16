@@ -9070,6 +9070,40 @@ Nada gravado.
 - Moinhos 16-17/12: R$ 830 no canal, R$ 763 gravado.
 - Panorâmica I: 15/12 R$ 848 no canal e R$ 900 gravado; 16/12 R$ 848 no canal e R$ 776 gravado.
 
+## 16/12/2026, 07:58 — Rotina das 07:53 (reduzida): PriceLabs segue bloqueado por pagamento; gatilhos B6 e D-6 da Moinhos gravados
+
+**🔴 PriceLabs:** às 07:54 o recálculo da Moinhos voltou com 400 "Please clear your dues before reviewing prices".
+- Último envio e recálculo: 15/12 às 14:08 BRT, 17 horas atrás. O envio da madrugada não saiu.
+- Sem recálculo, a coleta completa, o motor de pace e a conferência não fazem efeito. A rotina ficou reduzida (economia de tokens): Beds24, os 2 gatilhos com data e este registro.
+
+**Beds24 desde 19:48 BRT de 15/12:**
+- 4 reservas novas:
+  - Panorâmica II 15/12 e 16/12 (16/12 esgotou, 2/2);
+  - King Spa 7 20/12;
+  - Mansão em julho/2027.
+- Vigia: só "reserva sem valor". Nenhuma reserva abaixo do planejado.
+- **Ocupação real:**
+
+| Pousada | 7 dias | 15 dias | 30 dias | 45 dias | 60 dias |
+|---|---|---|---|---|---|
+| Recanto | 39% | 25% | 19% | 15% | 13% |
+| Villa | 40% | 29% | 30% | 22% | 19% |
+
+**Gravado e conferido na resposta (1 chamada; sem recálculo, só vale nos canais depois do pagamento):**
+
+| Mudança | Onde | Antes | Depois | Como desfazer |
+|---|---|---|---|---|
+| Gatilho B6 (ordem nova `dono-2026-12-14-faca-tudo-B6-2026-12-16`), 4/7 livres a D2 | Moinhos 18 e 19/12 | R$ 1.622 (+70%) | R$ 1.355 (+42%) | voltar a +70% |
+| Gatilho D-6 do plano de lotar, 7/7 livres | Moinhos 22/12 | R$ 1.212 (+27%) | R$ 1.088 (+14%) | voltar a +27% |
+
+- Estadias mantidas: 18-19/12 com 2 noites, 22/12 com 1.
+
+**Pendentes até o recálculo voltar:**
+- Moinhos 16-17/12: R$ 763 gravado, R$ 830 no canal.
+- Panorâmica I 16/12: R$ 776 gravado, R$ 848 no canal.
+- Escada da King Spa 7 e da Mansão em 18-19/12 e da King Spa 7 em 20/12 (vendas novas).
+- A coleta e o motor dos 60 dias.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

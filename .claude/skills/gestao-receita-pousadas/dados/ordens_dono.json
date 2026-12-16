@@ -16628,6 +16628,7 @@
     "2026-12-17",
     "2026-12-20",
     "2026-12-21",
+    "2026-12-22",
     "2026-12-27",
     "2026-12-28"
    ],
@@ -16658,6 +16659,9 @@
      "Q7": 1087.56
     },
     "2026-12-21": {
+     "Q7": 1087.56
+    },
+    "2026-12-22": {
      "Q7": 1087.56
     },
     "2026-12-27": {
@@ -16715,6 +16719,15 @@
      "quarto": "Q7",
      "prova": "D-6, Moinhos 7/7 livres no Beds24 (inventário lido 15/12 10:55 UTC)",
      "de": 1345.14,
+     "para": 1087.56
+    },
+    {
+     "em": "2026-12-16",
+     "gatilho": "moinhos-20-22/12",
+     "noite": "2026-12-22",
+     "quarto": "Q7",
+     "prova": "D-6, Moinhos 7/7 livres no Beds24 (inventário lido 16/12 10:55 UTC)",
+     "de": 1211.58,
      "para": 1087.56
     }
    ]
@@ -17171,8 +17184,53 @@
     ],
     "regra": "no D3, sexta com estadia 1 no Recanto se o sábado tiver 3 ou mais livres no quarto; saída de sábado aberta no Beds24 pelo dono (sem credencial de escrita)"
    },
-   "gatilhos_aplicados": [],
+   "gatilhos_aplicados": [
+    {
+     "em": "2026-12-16",
+     "gatilho": "B6",
+     "noites": [
+      "2026-12-18",
+      "2026-12-19"
+     ],
+     "quarto": "Q7",
+     "prova": "Moinhos 4/7 livres em 18 e 19/12 (Beds24 10:55 UTC)",
+     "de": 1621.8,
+     "para": 1354.68,
+     "ordem_criada": "dono-2026-12-14-faca-tudo-B6-2026-12-16"
+    }
+   ],
    "como_desfazer": "Retirar os gatilhos desta ordem; desfazer as ordens por data criadas a partir dela."
+  },
+  {
+   "id": "dono-2026-12-14-faca-tudo-B6-2026-12-16",
+   "data": "2026-12-14",
+   "criada_em": "2026-12-16T10:56:00Z",
+   "texto": "Faça tudo agora",
+   "contexto": "Gatilho B6 da ordem dono-2026-12-14-faca-tudo-gatilhos: em 16/12 (D2), Moinhos com 4 ou mais livres em 18-19/12 vai a R$ 1.354,68 (+42%). Inventário do Beds24 lido 16/12 10:55 UTC: 4 livres nas duas noites.",
+   "quartos": [
+    "Q7"
+   ],
+   "de": "2026-12-18",
+   "ate": "2026-12-19",
+   "tipo": "preco_por_data",
+   "libera": [
+    "data",
+    "fixo",
+    "abaixo_piso"
+   ],
+   "noites": [
+    "2026-12-18",
+    "2026-12-19"
+   ],
+   "precos_enviados": {
+    "2026-12-18": {
+     "Q7": 1354.68
+    },
+    "2026-12-19": {
+     "Q7": 1354.68
+    }
+   },
+   "como_desfazer": "Moinhos 18-19/12 de volta a +70% (R$ 1.622)."
   }
  ]
 }

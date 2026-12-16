@@ -9218,6 +9218,34 @@ Não desceu. O limite é do dono, e a pergunta foi feita a ele.
 - A mediana hidro subiu desde as 11:00 (R$ 1.175 → R$ 1.412).
 - King Spa 7: o primeiro envio (14:02) chegou ao Beds24 só às 14:06 (fila do PriceLabs). O reenvio devolveu o mesmo job.
 
+## 16/12/2026, 14:25 — Pedido do dono: Recanto entra na descida do Natal (limite R$ 600 líquidos)
+
+**Pedido do dono (~14:10):** "Faça o avlore que for necessário para estamos no padrão do mercado e lotar nosso hotel". Foi a resposta à pergunta "Libero o Recanto no Natal com limite de R$ 600 líquidos?".
+
+**Limite do Natal 2026 (23 a 26/12, os 7 quartos): R$ 600 líquidos.** Fica em `limites_seguranca.excecoes_feriado_dono` e vale só para a ordem `dono-2026-12-16-natal-decrescente`. É o p25 de cada categoria na Booking de 16/12:
+- Moinhos: ~R$ 1.429 enviados ≈ R$ 822 públicos (hidro p25 R$ 852-882);
+- King Spa: ~R$ 1.538 ≈ R$ 849;
+- Mansão: ~R$ 1.132 ≈ R$ 625 (sem hidro p25 R$ 608-611).
+
+Fora do Natal, o limite de R$ 800 segue igual.
+
+**1º degrau do Recanto (−5%), conferido na resposta da API e no Beds24:**
+
+| Quarto | Livres 23/24/25/26 | Antes | Depois (enviado) | Líquido |
+|---|---|---|---|---|
+| Moinhos | 7/7/6/6 | R$ 1.908 | R$ 1.813 ✅ | ~R$ 761 |
+| Panorâmica II | 2/2/1/1 | R$ 1.910 | R$ 1.821 ✅ | ~R$ 765 |
+| Panorâmica I | 5/5/5/5 | R$ 2.006 | R$ 1.913 (gravada; recálculo às 19:53, cota até 17:58) | ~R$ 803 |
+| Afrodite | 1/1/1/1 | R$ 2.302 | R$ 2.201 ✅ | ~R$ 924 |
+
+- Ordem do Recanto mantida: Moinhos ≤ Panorâmica II ≤ Panorâmica I < Afrodite.
+- Estadia mínima 2 e restrições da Afrodite mantidas.
+- Recálculos usados:
+  - Moinhos: 2/3.
+  - Panorâmica II: 1/3.
+  - Afrodite: 1/3.
+- Caminho da Moinhos sem reserva, 3 degraus por dia: R$ 1.722 (hoje, 19:53) → R$ 1.636 → R$ 1.554 → R$ 1.477 → R$ 1.429 (limite, 18/12 às 07:53).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

@@ -16879,7 +16879,7 @@
     },
     "2026-12-17": {
      "Q2": 766.15,
-     "Double": 775.5
+     "Double": 847.88
     }
    },
    "panoramicas_escada": "Panorâmicas 14-17/12 pelas vendidas da Panorâmica I na noite: 0-2 R$ 775,50; 3-4 +8,7%; 5 +16%; última unidade volta ao piso (R$ 1.096); Panorâmica II sempre entre a Moinhos e a Panorâmica I.",
@@ -16969,6 +16969,17 @@
      "para": 847.88,
      "prova": "Beds24 lido 16/12 16:52 UTC: Panorâmica I 4/6 vendidas em 16/12 (Booking 12:24 BRT, 16-18/12) e 2/6 em 17/12 (+ Booking 13:40 BRT, 17/12)",
      "nota": "degrau de 3-4 vendidas (−18%); 17/12 segue R$ 775,50 (2 vendidas). Ordem do Recanto: Moinhos 763 <= Panorâmica II (esgotada) <= Panorâmica I 848 < Afrodite 1.512."
+    },
+    {
+     "em": "2026-12-16T19:55Z",
+     "noites": [
+      "2026-12-17"
+     ],
+     "quarto": "Double",
+     "de": 775.5,
+     "para": 847.88,
+     "prova": "Beds24 lido 16/12 19:53 UTC: Panorâmica I 3/6 vendidas em 17/12 (Booking 16:34 BRT)",
+     "nota": "degrau de 3-4 vendidas (−18%); gravado às 16:55, recálculo às 19:53 (cota da Panorâmica I até 17:58). Ordem do Recanto: Moinhos 763 <= Panorâmica II 766 <= Panorâmica I 848 < Afrodite 1.512."
     }
    ],
    "como_desfazer": "Panorâmicas 14-17/12: Panorâmica II +10%, Panorâmica I +6% (preço do piso).",

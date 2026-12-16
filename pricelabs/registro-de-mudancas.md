@@ -9129,6 +9129,7 @@ Conferido no price1 do Beds24. Pendência `pricelabs-pagamento-pendente-1512` re
 
 - Os degraus da King Spa 7 de 18-19/12 foram calculados à mão pela regra da escada; o motor não roda nessas noites, por causa da cobertura larga da ordem de lotar (pendência `skill-ordens-por-data-noites-1512`).
 - O validador limitou o degrau a 15%.
+- Às 10:56 o price1 do Beds24 já mostrava os 6 preços novos.
 
 ## O que só pode ser feito na tela (passo a passo para você)
 

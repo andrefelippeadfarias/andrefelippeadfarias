@@ -17348,7 +17348,29 @@
      }
     }
    ],
-   "como_desfazer": "Voltar cada noite ao preço de precos_antes (Villa) e retirar a ordem."
+   "como_desfazer": "Voltar cada noite ao preço de precos_antes (Villa) e retirar a ordem.",
+   "alteracoes": [
+    {
+     "em": "2026-12-16T16:55:00Z",
+     "texto": "Perfeito, vamos implantar e vamos trabalhar dentro das categorias. Vamos fazer esse scan aí pelo menos uns 5 vezes por dia, verificando tudo, e aí se a gente tiver reserva, você atualiza os valores, mas verifica só a questão da gente sempre estar trabalhando dentro da mesma categoria que os nossos concorrentes, entendeu? E aí começando a entrar as reservas, você vai qualificando ela da régua para cima.",
+     "contexto": "Resposta à pesquisa de concorrência de 16/12 (pricelabs/pesquisa-booking/natal-2026-12-16.md) e à recomendação de manter o Recanto no piso de segurança e descer só a Villa.",
+     "decisao": "(1) Recanto fica no piso de segurança de feriado (R$ 800 líquidos); o limite não muda. (2) Scan da Booking em toda rotina (5 por dia) até 26/12 (references/natal-scan.md; scripts/natal_categoria.py). (3) Categorias: suítes com banheira contra hotéis com hidro; Mansão contra hotéis sem hidro. A descida de −5% por recálculo só segue enquanto o público estiver acima do p25 da categoria; acima do p75 é prioridade. (4) Com reserva nova: o preço vira a base e a escada sobe pela régua da categoria (p50 → p75 → mediana nota 9+), um degrau por venda, até precos_antes."
+    }
+   ],
+   "categorias": {
+    "hidro": [
+     "Q7",
+     "Double",
+     "Q2",
+     "Afrodite",
+     "VK7",
+     "VK2"
+    ],
+    "sem_hidro": [
+     "Balcony"
+    ]
+   },
+   "scan": "references/natal-scan.md"
   }
  ]
 }

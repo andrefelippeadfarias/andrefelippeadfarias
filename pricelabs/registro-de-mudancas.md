@@ -9281,6 +9281,41 @@ Fora do Natal, o limite de R$ 800 segue igual.
   - King Spa: p53-p60;
   - Mansão: p75-p89 da categoria sem hidro, acima da faixa.
 
+## 16/12/2026, 20:05 — Rotina das 19:53: alerta de cancelamentos em rajada; 3º degrau do Natal
+
+**⚠️ Vigia: rajada de 7 cancelamentos da Booking entre 18:15 e 18:42.**
+- Reservas 97724726, 94281167, 95613289, 96343992, 92857558, 92857553 e 92857565.
+- Noites atingidas:
+  - Moinhos 18-19/12;
+  - Mansão 24/12 (2 reservas antigas, de out e nov);
+  - King Spa 7 30-31/12;
+  - Mansão 30-31/12 e 31/12-01/01 (3 reservas feitas em 09/09 no mesmo segundo).
+- Pedido ao dono: confirmar com a recepção e os hóspedes se foram eles. A Skill não mexe em reservas.
+- As noites do Réveillon que reabriram ficam como estão (ordem "segurar e subir") até a confirmação.
+
+**Beds24 desde 16:53:**
+- Reserva nova: Moinhos 22/12 (Booking, 17:10), 1/7 vendidas. Fica a R$ 1.088 (gatilho moinhos-20-22/12; B1 conferido em 19/12).
+- Moinhos 18-19/12 reabriu 1 unidade (5 livres): segue a R$ 1.355 (B6, 4 ou mais livres).
+- Nenhuma reserva nova de Natal.
+- Reservas abaixo do planejado: 0. Logs do PriceLabs: só a Skill.
+
+**Natal, mais um degrau de −5% (3º da Villa, 2º do Recanto)** (limite R$ 600 líquidos; ordem do Recanto e Regra G conferidas):
+
+| Quarto | 23/12 | 24/12 | 25/12 | 26/12 | Envio |
+|---|---|---|---|---|---|
+| Moinhos | R$ 1.727 | R$ 1.727 | R$ 1.727 | R$ 1.727 | ✅ Beds24 |
+| Panorâmica II | R$ 1.731 | = | = | = | ✅ |
+| Panorâmica I | R$ 1.820 | = | = | = | ✅ (com 17/12 a R$ 848) |
+| Afrodite | R$ 2.100 | = | = | = | ✅ |
+| King Spa 7 | R$ 2.807 | R$ 2.523 | R$ 2.211 | R$ 2.211 | recalculada; `sync_now` recusado (3 envios no dia), vai no envio automático |
+| King Spa 2 | R$ 2.883 | R$ 2.234 | R$ 2.216 | R$ 2.216 | ✅ |
+| Mansão | R$ 1.950 | R$ 2.002 | R$ 1.630 | R$ 1.630 | sem cota (até 17/12 10:55), vai no envio automático |
+
+**Scan da Booking (19:55):**
+- Hidro: p25 R$ 842, p50 R$ 1.342-1.370, p75 R$ 1.648-1.685. Sem hidro: p50 R$ 608-617.
+- Recanto a R$ 1.043 na Booking (o novo degrau leva a ~R$ 993), p44.
+- Na Villa, 23→25/12 segue a R$ 1.206 por noite desde as 11:00 e não acompanhou os degraus. Já 25→27/12 acompanhou (R$ 1.269 → R$ 1.207). Conferir às 10:53.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

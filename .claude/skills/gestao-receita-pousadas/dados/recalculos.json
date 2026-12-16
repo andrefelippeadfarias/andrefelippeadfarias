@@ -3006,6 +3006,48 @@
    "resultado": "ok",
    "id_ms": 1797441846814,
    "registrado_em": "2026-12-16T17:24:10Z"
+  },
+  {
+   "quarto": "Q7",
+   "em": "2026-12-16T23:01:53Z",
+   "resultado": "ok",
+   "id_ms": 1797462113342,
+   "registrado_em": "2026-12-16T23:01:57Z"
+  },
+  {
+   "quarto": "Q2",
+   "em": "2026-12-16T23:02:10Z",
+   "resultado": "ok",
+   "id_ms": 1797462130407,
+   "registrado_em": "2026-12-16T23:02:15Z"
+  },
+  {
+   "quarto": "Double",
+   "em": "2026-12-16T23:02:25Z",
+   "resultado": "ok",
+   "id_ms": 1797462145545,
+   "registrado_em": "2026-12-16T23:02:29Z"
+  },
+  {
+   "quarto": "Afrodite",
+   "em": "2026-12-16T23:02:39Z",
+   "resultado": "ok",
+   "id_ms": 1797462159336,
+   "registrado_em": "2026-12-16T23:02:42Z"
+  },
+  {
+   "quarto": "VK7",
+   "em": "2026-12-16T23:02:51Z",
+   "resultado": "ok",
+   "id_ms": 1797462171368,
+   "registrado_em": "2026-12-16T23:02:55Z"
+  },
+  {
+   "quarto": "VK2",
+   "em": "2026-12-16T23:03:07Z",
+   "resultado": "ok",
+   "id_ms": 1797462187509,
+   "registrado_em": "2026-12-16T23:03:15Z"
   }
  ]
 }

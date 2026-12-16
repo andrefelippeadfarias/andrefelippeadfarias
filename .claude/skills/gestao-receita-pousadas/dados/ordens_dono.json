@@ -17332,40 +17332,40 @@
    },
    "precos_enviados": {
     "2026-12-23": {
-     "VK7": 2948.4,
-     "VK2": 3027.36,
-     "Balcony": 2048.64,
-     "Q7": 1812.6,
-     "Q2": 1820.85,
-     "Double": 1912.9,
-     "Afrodite": 2200.8
+     "VK7": 2806.65,
+     "VK2": 2883.2,
+     "Balcony": 1949.7,
+     "Q7": 1726.74,
+     "Q2": 1731.3,
+     "Double": 1819.84,
+     "Afrodite": 2100.0
     },
     "2026-12-24": {
-     "VK7": 2655.45,
-     "VK2": 2351.61,
-     "Balcony": 2106.84,
-     "Q7": 1812.6,
-     "Q2": 1820.85,
-     "Double": 1912.9,
-     "Afrodite": 2200.8
+     "VK7": 2523.15,
+     "VK2": 2234.48,
+     "Balcony": 2002.08,
+     "Q7": 1726.74,
+     "Q2": 1731.3,
+     "Double": 1819.84,
+     "Afrodite": 2100.0
     },
     "2026-12-25": {
-     "VK7": 2324.7,
-     "VK2": 2324.58,
-     "Balcony": 1711.08,
-     "Q7": 1812.6,
-     "Q2": 1820.85,
-     "Double": 1912.9,
-     "Afrodite": 2200.8
+     "VK7": 2211.3,
+     "VK2": 2216.46,
+     "Balcony": 1629.6,
+     "Q7": 1726.74,
+     "Q2": 1731.3,
+     "Double": 1819.84,
+     "Afrodite": 2100.0
     },
     "2026-12-26": {
-     "VK7": 2324.7,
-     "VK2": 2324.58,
-     "Balcony": 1711.08,
-     "Q7": 1812.6,
-     "Q2": 1820.85,
-     "Double": 1912.9,
-     "Afrodite": 2200.8
+     "VK7": 2211.3,
+     "VK2": 2216.46,
+     "Balcony": 1629.6,
+     "Q7": 1726.74,
+     "Q2": 1731.3,
+     "Double": 1819.84,
+     "Afrodite": 2100.0
     }
    },
    "base_apos_reserva": {},
@@ -17469,6 +17469,59 @@
       }
      },
      "envio": "Moinhos, Panorâmica II e Afrodite recalculadas e enviadas (sync_now) às 14:24 BRT; Panorâmica I gravada, recálculo às 19:53 (cota até 17:58)."
+    },
+    {
+     "em": "2026-12-16T23:01Z",
+     "passo": "3 (Villa) / 2 (Recanto)",
+     "quartos": [
+      "Q7",
+      "Q2",
+      "Double",
+      "Afrodite",
+      "VK7",
+      "VK2",
+      "Balcony"
+     ],
+     "precos": {
+      "2026-12-23": {
+       "Q7": 1726.74,
+       "Q2": 1731.3,
+       "Double": 1819.84,
+       "Afrodite": 2100.0,
+       "VK7": 2806.65,
+       "VK2": 2883.2,
+       "Balcony": 1949.7
+      },
+      "2026-12-24": {
+       "Q7": 1726.74,
+       "Q2": 1731.3,
+       "Double": 1819.84,
+       "Afrodite": 2100.0,
+       "VK7": 2523.15,
+       "VK2": 2234.48,
+       "Balcony": 2002.08
+      },
+      "2026-12-25": {
+       "Q7": 1726.74,
+       "Q2": 1731.3,
+       "Double": 1819.84,
+       "Afrodite": 2100.0,
+       "VK7": 2211.3,
+       "VK2": 2216.46,
+       "Balcony": 1629.6
+      },
+      "2026-12-26": {
+       "Q7": 1726.74,
+       "Q2": 1731.3,
+       "Double": 1819.84,
+       "Afrodite": 2100.0,
+       "VK7": 2211.3,
+       "VK2": 2216.46,
+       "Balcony": 1629.6
+      }
+     },
+     "envio": "Recalculados e enviados às 20:02: Moinhos, Panorâmica II, Panorâmica I, Afrodite, King Spa 2. King Spa 7 recalculada, mas o sync_now foi recusado (3 envios no dia); vai no envio automático. Mansão sem cota de recálculo até 17/12 10:55; vai no envio automático.",
+     "nota": "Sem venda nova de Natal desde 16/12 11:00. A rajada de 7 cancelamentos da Booking (18:15-18:42 BRT) reabriu 2 Mansão em 24/12 (reservas antigas, de out/nov): a noite segue descendo (não há base de reserva nova)."
     }
    ],
    "como_desfazer": "Voltar cada noite ao preço de precos_antes (Villa) e retirar a ordem.",

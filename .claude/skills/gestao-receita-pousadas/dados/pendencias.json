@@ -2,6 +2,22 @@
   "nota": "Lista única de pendências. responsavel: dono | tela | skill. Fechar com resolvido_em e commit. O relatório traz os 3 itens mais urgentes do dono.",
   "itens": [
     {
+      "id": "natal-recanto-piso-1612",
+      "responsavel": "dono",
+      "desde": "2026-12-16",
+      "urgencia": 1,
+      "texto": "Natal decrescente: o Recanto (Moinhos R$ 1.908, Panorâmicas R$ 1.910/2.006, Afrodite R$ 2.302) já está no piso de segurança de feriado (R$ 800 líquidos, limites_seguranca.piso_feriado_real_seguranca). Para descer de 5 em 5%, o dono precisa dizer até quanto líquido o Natal pode ir (ex.: R$ 600 → Moinhos ~R$ 1.430 enviados; R$ 500 → ~R$ 1.190).",
+      "atualizado_em": "2026-12-16"
+    },
+    {
+      "id": "natal-decrescente-1612",
+      "responsavel": "skill",
+      "desde": "2026-12-16",
+      "urgencia": 2,
+      "texto": "Ordem dono-2026-12-16-natal-decrescente (Natal 23-26/12): em toda rotina das 07:53 (antes do envio diário), 13:53 e 19:53 (com recálculo e sync_now), −5% em cada quarto e noite que ainda não teve reserva nova desde 16/12 11:00 BRT, até o piso de segurança de feriado (R$ 800 líquidos; o validador barra) e com a Mansão até 90% da King Spa livre. Na 1ª reserva nova da noite do quarto: congelar o preço daquele momento em base_apos_reserva da ordem; daí a escada de vendas (um degrau por venda nova, por rotina) até precos_antes. Cancelamento desce a escada, nunca abaixo da base. Feito: 1º degrau da Villa às 11:19 de 16/12 (King Spa 7 só grava, envio às 13:54). Recanto parado no piso de segurança: depende do dono baixar piso_feriado_real_seguranca.",
+      "atualizado_em": "2026-12-16"
+    },
+    {
       "id": "pricelabs-pagamento-pendente-1512",
       "responsavel": "dono",
       "desde": "2026-12-15",

@@ -2943,6 +2943,20 @@
    "resultado": "ok",
    "id_ms": 1797429347755,
    "registrado_em": "2026-12-16T13:55:51Z"
+  },
+  {
+   "quarto": "VK2",
+   "em": "2026-12-16T14:19:13Z",
+   "resultado": "ok",
+   "id_ms": 1797430753926,
+   "registrado_em": "2026-12-16T14:19:18Z"
+  },
+  {
+   "quarto": "Balcony",
+   "em": "2026-12-16T14:19:28Z",
+   "resultado": "ok",
+   "id_ms": 1797430768994,
+   "registrado_em": "2026-12-16T14:19:33Z"
   }
  ]
 }

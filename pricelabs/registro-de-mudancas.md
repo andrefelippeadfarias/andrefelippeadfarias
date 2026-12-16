@@ -9131,6 +9131,39 @@ Conferido no price1 do Beds24. Pendência `pricelabs-pagamento-pendente-1512` re
 - O validador limitou o degrau a 15%.
 - Às 10:56 o price1 do Beds24 já mostrava os 6 preços novos.
 
+## 16/12/2026, 11:20 — Pedido do dono: Natal em preço decrescente (−5% por recálculo, 3 por dia, até a 1ª reserva; depois a escada)
+
+**Ordem** `dono-2026-12-16-natal-decrescente`, texto literal do dono na ordem; linha nova em `regras.md`.
+- Noites 23 a 26/12. Cada quarto e noite desce −5% a cada recálculo, 3 por dia:
+  - 07:53, antes do envio diário;
+  - 13:53 e 19:53, com recálculo e `sync_now`.
+- A descida para na 1ª reserva nova da noite do quarto. Esse preço vira a base, e a partir dele a escada de vendas sobe um degrau por venda até o ticket ideal (o preço de antes da descida).
+- Nunca abaixo do piso de segurança de feriado (R$ 800 líquidos) nem dos 70% da referência. Mansão até 90% da King Spa livre.
+
+**Recanto:** as 4 suítes já estão no piso de segurança de feriado desde o 2º passo de 12/12:
+
+| Quarto | Preço atual | Equivalente a R$ 800 líquidos |
+|---|---|---|
+| Moinhos | R$ 1.908 | ~R$ 1.905 |
+| Panorâmica II | R$ 1.910 | ~R$ 1.905 |
+| Panorâmica I | R$ 2.006 | ~R$ 2.000 |
+| Afrodite | R$ 2.302 | ~R$ 2.300 |
+
+Não desceu. O limite é do dono, e a pergunta foi feita a ele.
+
+**1º degrau, Villa: gravado e conferido na resposta (3 chamadas, uma por vez).**
+
+| Quarto | 23/12 | 24/12 | 25/12 | 26/12 |
+|---|---|---|---|---|
+| King Spa 7 | R$ 3.260 → 3.100 | R$ 2.939 → 2.788 | R$ 2.570 → 2.438 | R$ 2.570 → 2.438 |
+| King Spa 2 | R$ 3.352 → 3.181 ✅ | R$ 2.595 → 2.469 ✅ | R$ 2.568 → 2.442 ✅ | R$ 2.568 → 2.442 ✅ |
+| Mansão | R$ 2.264 → 2.153 ✅ | R$ 2.334 → 2.217 ✅ | R$ 1.892 → 1.798 ✅ | R$ 1.892 → 1.798 ✅ |
+
+- ✅ = recalculado às 11:19 e enviado com `sync_now`.
+- King Spa 7: gravada; recálculo e envio às 13:54 (sem vaga antes).
+- Estadias de 2 noites mantidas.
+- Como desfazer: voltar a `precos_antes` da ordem.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

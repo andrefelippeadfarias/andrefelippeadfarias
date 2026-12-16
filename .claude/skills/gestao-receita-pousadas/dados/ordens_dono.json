@@ -17240,6 +17240,115 @@
     }
    },
    "como_desfazer": "Moinhos 18-19/12 de volta a +70% (R$ 1.622)."
+  },
+  {
+   "id": "dono-2026-12-16-natal-decrescente",
+   "data": "2026-12-16",
+   "criada_em": "2026-12-16T14:05:00Z",
+   "texto": "A gente aplica uma estratégia que é o seguinte: vamos fazer o Natal agora em preço decrescente. A cada recálculo que a gente fizer, vamos fazer 3 por dia. Vamos fazer no preço decrescendo de 5 em 5%. Para que quando comece a entrar as reservas, você comece a trabalhar a reserva para o período de Natal. Tá certo. Para começarmos aí tem a pausar o preço dessa primeira entrada, ele virar nosso novo preço base, e dali para frente a gente vai aumentando ele de 5 em 5%, ou usando a nossa escada mesmo. Vamos usar a nossa escada mesmo, que é melhor. A nossa escadinha até chegar num ticket que é o ideal para a gente.",
+   "quartos": [
+    "VK7",
+    "VK2",
+    "Balcony",
+    "Q7",
+    "Double",
+    "Q2",
+    "Afrodite"
+   ],
+   "de": "2026-12-23",
+   "ate": "2026-12-26",
+   "noites": [
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-26"
+   ],
+   "tipo": "preco_por_data",
+   "libera": [
+    "data",
+    "fixo",
+    "abaixo_piso"
+   ],
+   "como_aplicar": "Noites de Natal 23 a 26/12, por quarto e noite. (1) Descida: -5% do preço vigente a cada recálculo, 3 por dia (07:53 antes do envio diário; 13:53 e 19:53 com recálculo e sync_now), até a primeira reserva nova naquela noite do quarto. Nunca abaixo do piso de segurança de feriado (limites_seguranca.piso_feriado_real_seguranca, R$ 800 líquidos) nem do limite de 70% da referência; a Mansão sempre até 90% da King Spa livre mais barata (Regra G). (2) Primeira reserva nova na noite do quarto: o preço do momento da reserva vira a nova base (para de descer). (3) Daí em diante, escada de vendas (dono 01/11): um degrau por venda nova, por rotina, até o ticket ideal (o preço de antes da descida, em precos_antes; acima disso só com nova ordem). Cancelamento desce a mesma escada, nunca abaixo da base. (4) Recanto: as 4 suítes já estão no piso de segurança de feriado (R$ 800 líquidos: Moinhos/Panorâmica II ~R$ 1.905, Panorâmica I ~R$ 2.000, Afrodite ~R$ 2.300); só descem quando o dono baixar esse limite (pergunta feita em 16/12).",
+   "precos_antes": {
+    "2026-12-23": {
+     "VK7": 3260,
+     "VK2": 3352,
+     "Balcony": 2264
+    },
+    "2026-12-24": {
+     "VK7": 2939,
+     "VK2": 2595,
+     "Balcony": 2334
+    },
+    "2026-12-25": {
+     "VK7": 2570,
+     "VK2": 2568,
+     "Balcony": 1892
+    },
+    "2026-12-26": {
+     "VK7": 2570,
+     "VK2": 2568,
+     "Balcony": 1892
+    }
+   },
+   "precos_enviados": {
+    "2026-12-23": {
+     "VK7": 3099.6,
+     "VK2": 3180.53,
+     "Balcony": 2153.4
+    },
+    "2026-12-24": {
+     "VK7": 2787.75,
+     "VK2": 2468.74,
+     "Balcony": 2217.42
+    },
+    "2026-12-25": {
+     "VK7": 2438.1,
+     "VK2": 2441.71,
+     "Balcony": 1798.38
+    },
+    "2026-12-26": {
+     "VK7": 2438.1,
+     "VK2": 2441.71,
+     "Balcony": 1798.38
+    }
+   },
+   "base_apos_reserva": {},
+   "passos": [
+    {
+     "em": "2026-12-16T14:05Z",
+     "passo": 1,
+     "quartos": [
+      "VK7",
+      "VK2",
+      "Balcony"
+     ],
+     "precos": {
+      "2026-12-23": {
+       "VK7": 3099.6,
+       "VK2": 3180.53,
+       "Balcony": 2153.4
+      },
+      "2026-12-24": {
+       "VK7": 2787.75,
+       "VK2": 2468.74,
+       "Balcony": 2217.42
+      },
+      "2026-12-25": {
+       "VK7": 2438.1,
+       "VK2": 2441.71,
+       "Balcony": 1798.38
+      },
+      "2026-12-26": {
+       "VK7": 2438.1,
+       "VK2": 2441.71,
+       "Balcony": 1798.38
+      }
+     }
+    }
+   ],
+   "como_desfazer": "Voltar cada noite ao preço de precos_antes (Villa) e retirar a ordem."
   }
  ]
 }

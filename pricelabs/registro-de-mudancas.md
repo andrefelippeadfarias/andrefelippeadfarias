@@ -9464,6 +9464,44 @@ Fora do Natal, o limite de R$ 800 segue igual.
 - Mansão abaixo de 90% da King Spa livre (0,74 e 0,83).
 - Cota: King Spa 7 e King Spa 2 voltam às 20:02 e 20:03; Mansão tem 1 recálculo livre.
 
+## 17/12/2026, 17:05 — Rotina das 16:53 + avaliação do Natal
+
+**Beds24 desde 13:53:**
+- Vendas novas:
+  - Moinhos 21-23/12 (Booking), 2/7 vendidas em 21-22. Fica a R$ 1.088; o gatilho B1 do D-3 decide em 18/12 (21/12) e em 19/12 (22/12).
+  - King Spa 7 27/12 (2 diretas), 3/7 vendidas.
+  - King Spa 7 15-17/01 (direta).
+  - Mansão 09-11/04/2027 (Booking).
+- Cancelamentos:
+  - Panorâmica I 18-20/12 e 20-22/12 (diretas de 01/09), agora 3/6 em 18-19 e 2/6 em 20-21.
+  - King Spa 7 17/12 (D0).
+- Nenhuma reserva de Natal. Vigia: só "reserva sem valor". Reservas abaixo do planejado: 0.
+
+**Não gravado:**
+- O degrau da King Spa 7 em 27/12 (R$ 1.474 → R$ 1.625) foi barrado pelo validador: a Regra G exigiria subir a Mansão junto (6/6 livres), e o calendário do validador está velho.
+- Ficam para o motor de 18/12 às 07:53, com os recálculos novos:
+  - escada da King Spa 7 em 27/12 com a Regra G;
+  - cancelamentos da Panorâmica I em 18-21/12;
+  - vendas da King Spa 7 em janeiro e fevereiro.
+
+**Natal: vendidas por noite:** 23/12 5/31, 24/12 5/31, 25/12 5/31, 26/12 4/31 (sem mudança).
+
+**Vitrine da Booking (16:55, por noite):**
+
+| Suíte | 23→25 | 25→27 |
+|---|---|---|
+| Moinhos | R$ 644 | R$ 845 |
+| Panorâmica II | R$ 767 | R$ 847 |
+| Panorâmica I | R$ 803 | R$ 1.047 (base) |
+| Afrodite | R$ 908 | R$ 1.053 |
+| King Spa 7 e 2 | R$ 806-807 ✅ | R$ 858-860 ✅ |
+| Mansão | R$ 608 | R$ 715 ✅ |
+
+**Mercado:**
+- Com hidro, 23→25: p25 R$ 823, p50 R$ 1.390. 25→27: p25 R$ 854, p50 R$ 1.475.
+- Sem hidro, 23→25: p50 R$ 599. 25→27: p50 R$ 714.
+- Todas as suítes estão no alvo do plano: na faixa de entrada ou abaixo dela. Sem mudança de preço no Natal.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

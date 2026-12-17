@@ -9381,6 +9381,32 @@ Fora do Natal, o limite de R$ 800 segue igual.
 - Scan da Booking com os preços novos.
 - Conferência agendada para as 11:22.
 
+## 17/12/2026, 11:05 — Rotina das 10:53: Mansão do Natal enviada; Panorâmica I hoje e King Spa 2 18-19/12
+
+**Status do envio:** os 4 quartos do Recanto saíram às 08:03-08:04 (nosso `sync_now`). A Villa teve o último envio às 20:48 de 16/12, e o envio diário da manhã ainda não passou nela. `push_enabled` ligado nos 7.
+
+**Beds24 desde 07:53:**
+- Venda nova: King Spa 2 18-20/12 (Booking, 10:34), agora 1/2 vendida.
+- Cancelamento: Panorâmica I 17/12 (Booking, 08:52), agora 2/6 vendidas hoje.
+- Alterações sem efeito: Afrodite 20-22/12 (direta, confirmada) e 2 antigas do Recanto.
+- Nenhuma reserva de Natal nova. Vigia: só "reserva sem valor". Reservas abaixo do planejado: 0.
+
+**Gravado (conferido na resposta da API):**
+
+| Motivo | Quarto e noite | Antes | Depois | Envio |
+|---|---|---|---|---|
+| Natal, Fase 1 | Mansão 23-24 / 25-26/12 | R$ 1.950-2.002 / R$ 1.630 | R$ 1.024 / R$ 1.135 | recalculada e enviada às 10:56 ✅ |
+| Cancelamento, escada desce (Faça tudo) | Panorâmica I 17/12 (D0) | R$ 848 | R$ 776 | recálculo às 14:03 |
+| Venda nova, um degrau | King Spa 2 18 e 19/12 | R$ 1.532 | R$ 1.667 | recálculo às 11:19 (conferência agendada às 11:22) |
+
+**Falha de cota:** o recálculo da King Spa 7 às 10:54 levou 429. Foi feito 1 minuto antes da vaga (10:55) e contou na cota. A King Spa 7 do Natal vai às 14:02.
+
+**Pendentes de envio:**
+- King Spa 2 (Natal e 18-19/12): 11:19.
+- King Spa 7 (Natal): 14:02.
+- Panorâmica I 17/12: 14:03.
+- Moinhos 20/12 (B1): 14:23.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

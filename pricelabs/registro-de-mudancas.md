@@ -9345,6 +9345,42 @@ Fora do Natal, o limite de R$ 800 segue igual.
 1. Promoções da Booking (última hora e outras): quais quartos e qual %. A Mansão está com desconto menor que as King Spa.
 2. No Beds24, o mapeamento das tarifas da Booking (432138662, 419782010, 445484962) por quarto: se há multiplicador, preço por número de noites (1 noite) ou um preço fixo que não vem do PriceLabs.
 
+## 17/12/2026, 08:06 — Rotina das 07:53 (enxuta, foco no Natal): Fase 1 aplicada, 23→25 abaixo do mercado
+
+**Pedido do dono (~07:45):** aplicar a Fase 1 do plano (Natal no piso do mercado), mas com 23→25/12 "um pouquinho" mais baixo para gerar reservas. Os dois períodos ficam separados.
+
+**Beds24 desde 19:53 de 16/12:**
+- 1ª reserva de Natal: Panorâmica I 25→27/12 (Booking, 06:27), a R$ 1.819,84. Vira base dessas 2 noites e fica fora da descida.
+- King Spa 7 14→17/02 (direta).
+- Pedido de reserva (inquiry) do Airbnb, Panorâmica I 27/12.
+- Cancelamento da Panorâmica I 16/12 (D-1).
+- Vigia: só "reserva sem valor". Reservas abaixo do planejado: 0.
+
+**Limite de feriado do dono:** R$ 540 líquidos em 23-24/12; R$ 600 em 25-26/12 (`excecoes_feriado_dono`).
+
+**Natal (enviado → Booking estimada):**
+
+| Quarto | 23 e 24/12 (−10% do piso do mercado) | 25 e 26/12 (piso do mercado) | Envio |
+|---|---|---|---|
+| Moinhos | R$ 1.727 → R$ 1.326 (~R$ 762) | R$ 1.727 → R$ 1.469 (~R$ 845) | ✅ Beds24 |
+| Panorâmica II | R$ 1.731 → R$ 1.333 (~R$ 767) | R$ 1.731 → R$ 1.473 (~R$ 847) | ✅ |
+| Panorâmica I | R$ 1.820 → R$ 1.396 (~R$ 803) | vendida, R$ 1.820 (base) | ✅ |
+| Afrodite | R$ 2.100 → R$ 1.579 (~R$ 908) | R$ 2.100 → R$ 1.831 (acima da Panorâmica I) | ✅ |
+| King Spa 7 | R$ 2.807/2.523 → R$ 1.389 (~R$ 806) | R$ 2.211 → R$ 1.540 (~R$ 1.086) | gravada; recálculo às 10:55 |
+| King Spa 2 | R$ 2.883/2.234 → R$ 1.388 | R$ 2.216 → R$ 1.541 | gravada; recálculo às 11:19 |
+| Mansão | R$ 1.950/2.002 → R$ 1.024 (~R$ 594) | R$ 1.630 → R$ 1.135 (~R$ 800) | gravada; recálculo às 10:55 |
+
+- Ordem do Recanto: 23-24: 1.326 ≤ 1.333 ≤ 1.396 < 1.579. 25-26: 1.469 ≤ 1.473 ≤ 1.820 < 1.831.
+- Mansão abaixo de 90% da King Spa livre.
+- O envio diário saiu antes das gravações (às 07:5x, com a Mansão 17/12 a R$ 1.013). Recanto recalculado e enviado às 08:03.
+
+**Gatilho B1:** Moinhos 20/12, R$ 1.088 → R$ 763 (D-3, 7/7 livres). Gravado; recálculo às 14:23.
+
+**Fica para a rotina das 10:53:**
+- Escada da King Spa 7 em 14-16/02 (venda direta nova).
+- Scan da Booking com os preços novos.
+- Conferência agendada para as 11:22.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

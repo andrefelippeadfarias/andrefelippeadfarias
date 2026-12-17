@@ -237,10 +237,26 @@
      "Balcony"
     ],
     "de": "2026-12-23",
+    "ate": "2026-12-24",
+    "limite_real": 540,
+    "ordem_id": "dono-2026-12-16-natal-decrescente",
+    "ordem": "Dono, 17/12 ~07:45 BRT (resposta ao plano da Fase 1): \"Então, na verdade, vamos aplicar a fase 1, porém, vamos baixar o valor do dia 23 a 25. Eu quero baixar mais ele, para a gente começar a ter mais reservas, focar também nesse período aí, dos 23 a 25. Pois eu acredito que ainda estamos com um valor alto para esse final de semana, para esses 2 dias, né, do Natal, de 23 a 25. Então vamos baixar um pouquinho mais para ver se a gente consegue ter mais reservas para essas datas. Vamos dar um enfoque nessa e separar, né? Tanto de 23 a 25, quanto de 25 a 27.\" Noites 23 e 24/12 (pacote 23→25): 'baixar um pouquinho mais' que o piso do mercado da Fase 1, lido como −10% → limite R$ 540 líquidos (Moinhos ~R$ 1.326 enviados ≈ R$ 762 na Booking; King Spa ~R$ 1.389 ≈ R$ 806; Mansão ~R$ 1.024 ≈ R$ 594). Antes (16/12 ~14:10): R$ 600 líquidos, 'Faça o valor que for necessário para estamos no padrão do mercado e lotar nosso hotel'. Só para itens com excecao dono e esta ordem."
+   },
+   {
+    "quartos": [
+     "Q7",
+     "Double",
+     "Q2",
+     "Afrodite",
+     "VK7",
+     "VK2",
+     "Balcony"
+    ],
+    "de": "2026-12-25",
     "ate": "2026-12-26",
     "limite_real": 600,
     "ordem_id": "dono-2026-12-16-natal-decrescente",
-    "ordem": "Dono, 16/12 ~14:10 BRT, em resposta à pergunta 'Libero o Recanto no Natal com limite de R$ 600 líquidos?': \"Faça o valor que for necessário para estamos no padrão do mercado e lotar nosso hotel\". Antes (~14:00): \"Baixe os valores de todas as suítes de acordo com o mercado para conseguirmos performar da melhor forma.\" Limite do Natal 2026 = R$ 600 líquidos, o p25 de cada categoria na Booking de 16/12 (hidro R$ 852-882; sem hidro R$ 608-611): Moinhos ~R$ 1.429 enviados = ~R$ 822 na Booking; King Spa ~R$ 1.538 = ~R$ 849; Mansão ~R$ 1.132 pela vitrine = ~R$ 625. Só para itens com excecao dono e esta ordem."
+    "ordem": "Dono, 16/12 ~14:10 BRT: \"Faça o avlore que for necessário para estamos no padrão do mercado e lotar nosso hotel\". Noites 25 e 26/12 (25→27): limite R$ 600 líquidos, o p25 de cada categoria na Booking de 16/12 (Fase 1 do plano de 17/12: piso do mercado). Só para itens com excecao dono e esta ordem."
    }
   ],
   "padrao_qualidade_diaria": 1000,

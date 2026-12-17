@@ -17620,6 +17620,11 @@
      "texto": "Então, na verdade, vamos aplicar a fase 1, porém, vamos baixar o valor do dia 23 a 25. Eu quero baixar mais ele, para a gente começar a ter mais reservas, focar também nesse período aí, dos 23 a 25. Pois eu acredito que ainda estamos com um valor alto para esse final de semana, para esses 2 dias, né, do Natal, de 23 a 25. Então vamos baixar um pouquinho mais para ver se a gente consegue ter mais reservas para essas datas. Vamos dar um enfoque nessa e separar, né? Tanto de 23 a 25, quanto de 25 a 27.",
      "contexto": "Resposta ao plano da Fase 1 (17/12 ~07:40: ir direto ao piso do mercado com hidro, ~R$ 845 na Booking).",
      "decisao": "Fase 1 aplicada com os dois períodos separados. 23-24/12: 'um pouquinho mais' = −10% sobre o piso do mercado (Moinhos R$ 1.326 ≈ R$ 762 na Booking; Panorâmica II R$ 1.333; Panorâmica I R$ 1.396; Afrodite R$ 1.579; King Spa R$ 1.388-1.389 ≈ R$ 805; Mansão R$ 1.024 ≈ R$ 594), limite de feriado do dono R$ 540 líquidos nessas noites. 25-26/12: piso do mercado (Moinhos R$ 1.469 ≈ R$ 845; Panorâmica II R$ 1.473; Afrodite R$ 1.831; King Spa R$ 1.540; Mansão R$ 1.135), limite R$ 600. Sem descida automática daqui em diante: segura no piso, acompanha o p25 se o mercado cair (dentro do limite), e a 1ª venda de cada noite e quarto vira base e sobe pela escada."
+    },
+    {
+     "em": "2026-12-17T14:30:00Z",
+     "texto": "Faça uam avaliação nova do natal de 3 em 3 horas .",
+     "decisao": "Avaliação nova do Natal a cada 3 h: as 5 rotinas do dia e uma tarefa agendada às 22:53, 01:53 e 04:53 BRT até 25/12 (SKILL.md, modo 0)."
     }
    ],
    "categorias": {

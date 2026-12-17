@@ -9401,8 +9401,9 @@ Fora do Natal, o limite de R$ 800 segue igual.
 
 **Falha de cota:** o recálculo da King Spa 7 às 10:54 levou 429. Foi feito 1 minuto antes da vaga (10:55) e contou na cota. A King Spa 7 do Natal vai às 14:02.
 
+**11:22 (conferência agendada):** King Spa 2 recalculada e enviada; no Beds24: 18-19/12 a R$ 1.667, 23-24/12 a R$ 1.388, 25-26/12 a R$ 1.541 ✅. Mansão no Beds24 ✅ (R$ 1.024 / R$ 1.135).
+
 **Pendentes de envio:**
-- King Spa 2 (Natal e 18-19/12): 11:19.
 - King Spa 7 (Natal): 14:02.
 - Panorâmica I 17/12: 14:03.
 - Moinhos 20/12 (B1): 14:23.

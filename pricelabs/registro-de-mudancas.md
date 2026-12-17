@@ -9502,6 +9502,29 @@ Fora do Natal, o limite de R$ 800 segue igual.
 - Sem hidro, 23→25: p50 R$ 599. 25→27: p50 R$ 714.
 - Todas as suítes estão no alvo do plano: na faixa de entrada ou abaixo dela. Sem mudança de preço no Natal.
 
+## 17/12/2026, 20:05 — Rotina das 19:53 + avaliação do Natal
+
+**Beds24 desde 16:53:**
+- Panorâmica I 17/12 (D0, Booking).
+- King Spa 7 17/12: troca de reserva direta (cancelou e refez).
+- King Spa 7 22-24/02/2027 (Booking): fora do D60.
+- Nada de Natal. Vigia: só "reserva sem valor". Reservas abaixo do planejado: 0.
+
+**Natal: vendidas por noite:** 23/12 5/31, 24/12 5/31, 25/12 5/31, 26/12 4/31 (sem mudança).
+
+**Vitrine da Booking (19:55):** a mesma das 16:53.
+- 23→25: Moinhos R$ 644, Panorâmica II R$ 767, Panorâmica I R$ 803, Afrodite R$ 908, King Spa R$ 806-807, Mansão R$ 596.
+- 25→27: R$ 845 / 847 / 1.047 / 1.053, King Spa R$ 858-860, Mansão R$ 715.
+
+**Mercado com hidro:**
+- 23→25/12: p25 R$ 823 → R$ 786.
+  - A Pousada Vila Tio Lé cortou de R$ 1.515 para R$ 825.
+  - Entrou a Matsubara a R$ 864 (as duas sem nota).
+  - Abaixo das nossas suítes com hidro só ficam Villa Belle Chalés (R$ 477, sem nota), Hotel Ascona (R$ 547) e Café Poesia (R$ 632, sem nota).
+  - O hotel com hidro mais barato e bem avaliado segue sendo a Village della Nonna (R$ 920, nota 9,5).
+- 25→27/12: p25 R$ 854 → R$ 866; p50 R$ 1.475 → R$ 1.569.
+- **Decisão:** manter. Seguimos entre as hidros mais baratas de 23→25 e na faixa de entrada de 25→27. Sinal de alerta: concorrentes começaram a cortar para 23→25.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

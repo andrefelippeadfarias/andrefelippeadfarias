@@ -9446,6 +9446,24 @@ Fora do Natal, o limite de R$ 800 segue igual.
 - A Mansão fica em R$ 723 e R$ 801, acima da faixa dos hotéis sem hidro.
 - Para a Villa chegar ao alvo, o limite dela teria de ser ~R$ 445 líquidos em 23-24/12 e ~R$ 470 em 25-26/12. Decisão do dono.
 
+## 17/12/2026, 15:58 — Pedido do dono: Villa do Natal no alvo da vitrine
+
+**Pedido (~15:50):** "Se precisar baixar mais pode baixar mais ...", em resposta a "Baixo o limite da Villa para chegar ao alvo do plano no Natal?".
+
+**Limite de feriado da Villa:** R$ 445 líquidos em 23-24/12 e R$ 470 em 25-26/12 (`excecoes_feriado_dono`). O Recanto segue com R$ 540 e R$ 600.
+
+**Gravado, recalculado e enviado às 15:56 (conferido no Beds24 ✅):**
+
+| Quarto | 23 e 24/12 | 25 e 26/12 |
+|---|---|---|
+| King Spa 7 | R$ 1.389 → R$ 1.143 (~R$ 806 na Booking) | R$ 1.540 → R$ 1.219 (~R$ 859) |
+| King Spa 2 | R$ 1.388 → R$ 1.144 (~R$ 807) | R$ 1.541 → R$ 1.216 (~R$ 858) |
+| Mansão | R$ 1.024 → R$ 844 (~R$ 595) | R$ 1.135 → R$ 1.013 (~R$ 714) |
+
+- Vitrine estimada pelo fator 0,705 de 17/12 13:55.
+- Mansão abaixo de 90% da King Spa livre (0,74 e 0,83).
+- Cota: King Spa 7 e King Spa 2 voltam às 20:02 e 20:03; Mansão tem 1 recálculo livre.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

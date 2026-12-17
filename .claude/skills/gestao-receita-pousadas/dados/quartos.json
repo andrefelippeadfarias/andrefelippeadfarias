@@ -231,10 +231,7 @@
      "Q7",
      "Double",
      "Q2",
-     "Afrodite",
-     "VK7",
-     "VK2",
-     "Balcony"
+     "Afrodite"
     ],
     "de": "2026-12-23",
     "ate": "2026-12-24",
@@ -247,16 +244,37 @@
      "Q7",
      "Double",
      "Q2",
-     "Afrodite",
-     "VK7",
-     "VK2",
-     "Balcony"
+     "Afrodite"
     ],
     "de": "2026-12-25",
     "ate": "2026-12-26",
     "limite_real": 600,
     "ordem_id": "dono-2026-12-16-natal-decrescente",
     "ordem": "Dono, 16/12 ~14:10 BRT: \"Faça o avlore que for necessário para estamos no padrão do mercado e lotar nosso hotel\". Noites 25 e 26/12 (25→27): limite R$ 600 líquidos, o p25 de cada categoria na Booking de 16/12 (Fase 1 do plano de 17/12: piso do mercado). Só para itens com excecao dono e esta ordem."
+   },
+   {
+    "quartos": [
+     "VK7",
+     "VK2",
+     "Balcony"
+    ],
+    "de": "2026-12-23",
+    "ate": "2026-12-24",
+    "limite_real": 445,
+    "ordem_id": "dono-2026-12-16-natal-decrescente",
+    "ordem": "Dono, 17/12 ~14:10 BRT, em resposta a 'Baixo o limite da Villa para chegar ao alvo do plano no Natal?': \"Se precisar baixar mais pode baixar mais ...\". A Booking passou a mostrar a Villa a ~0,705 do enviado (antes 0,58 em 23→25), e o limite anterior deixava a King Spa a ~R$ 980 e a Mansão a R$ 723-801 na vitrine. Villa 23-24/12: limite R$ 445 líquidos (King Spa ~R$ 1.144 enviados ≈ R$ 806 na Booking; Mansão ~R$ 844 ≈ R$ 594). Só para itens com excecao dono e esta ordem."
+   },
+   {
+    "quartos": [
+     "VK7",
+     "VK2",
+     "Balcony"
+    ],
+    "de": "2026-12-25",
+    "ate": "2026-12-26",
+    "limite_real": 470,
+    "ordem_id": "dono-2026-12-16-natal-decrescente",
+    "ordem": "Dono, 17/12 ~14:10 BRT, em resposta a 'Baixo o limite da Villa para chegar ao alvo do plano no Natal?': \"Se precisar baixar mais pode baixar mais ...\". A Booking passou a mostrar a Villa a ~0,705 do enviado (antes 0,58 em 23→25), e o limite anterior deixava a King Spa a ~R$ 980 e a Mansão a R$ 723-801 na vitrine. Villa 25-26/12: limite R$ 470 líquidos (King Spa ~R$ 1.216-1.219 ≈ R$ 857, p25 hidro; Mansão ~R$ 1.013 ≈ R$ 714, mediana sem hidro). Só para itens com excecao dono e esta ordem."
    }
   ],
   "padrao_qualidade_diaria": 1000,

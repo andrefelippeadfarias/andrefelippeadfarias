@@ -106,6 +106,13 @@ Implementados em 07/11 (`pricelabs/plano-reducao-chamadas.md`, aprovado pelo don
 - A página (`files/index.html`) não muda a cada semana; ela lê os arquivos. Mudou a página? Leia `data/users/me/check` (até 5 leituras).
 - O Beds24 não é conector do painel: os dados são arquivos, e por isso o painel mostra a data da última atualização (fica "velho" depois de 336 h).
 
+## Painel de horizontes (painel "Revisão por horizonte", desde 18/12/2026)
+- Link: https://claude.ai/artifact/5kWRQQnQy7zKAAYgyXK8Vj (tipo Dashboard; privado até o dono compartilhar pelo menu Share).
+- Todo dia, na rotina completa, depois do `revisao_horizontes.py --painel <rascunho>/painel`: suba os 5 arquivos (`horizontes.json`, `recomendacoes.json`, `meses.json`, `noites.json`, `acoes.json`) com `Artifact` (`url` do painel, `file_path`, `asset: true`; um arquivo por chamada). Depois, num `ArtifactData` batch, faça `update` em `datasets/<nome>` com `source.url` = a url devolvida e `updated: {at, by}`, com o `if_version` lido antes (`list` de `datasets`).
+- Apague os uploads do dia anterior (`Artifact` `delete` com `url` e `path` = id do asset) só depois de gravar os novos.
+- A página (`files/index.html`) não muda a cada dia; ela lê os arquivos. Depois de atualizar, leia `data/users/me/check` (até 5 leituras); `failed` é da rotina corrigir.
+- Os ids dos datasets e as colunas dos arquivos são o contrato com a página: mudou o script, mude a página junto.
+
 ## Calendário de 12 meses (`calendario_12m.py`, 21/10/2026)
 - Fonte: o recálculo do PriceLabs (`refresh_listing_pricing`), que traz 541 noites por quarto com `min_price`, `min_stay`, `check_in` e `check_out` efetivos e `dso_flag`. Não precisa ler as regras por data uma a uma.
 - `auditar` compara cada noite com a regra; `plano` gera os itens só do que falta, no formato do `validar_plano.py`. A Queen (2) vai com `excecao: "dono"` nos pisos (ordem de 20/10, "Serve para todo o piso"): o piso protege, não é desconto.

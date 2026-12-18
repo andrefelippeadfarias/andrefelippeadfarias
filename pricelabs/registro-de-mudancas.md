@@ -9681,6 +9681,25 @@ Fora do Natal, o limite de R$ 800 segue igual.
 - Recanto mantido: Panorâmica I já está no piso de fds do dono (R$ 1.778). A Moinhos segue na ordem B6 (R$ 1.355), com vitrine de R$ 659, perto da mediana.
 - Villa sem cota de recálculo até 10:54. Envio agendado para 11:23 (King Spa 2), com a King Spa 7 e a Mansão na rotina das 10:53.
 
+## 18/12/2026, 09:30 — Pedido do dono: revisão diária por horizonte (7 a 720 dias) e painel online
+
+**Pedido (~08:55):** "Vamos fazer sempre uma revisão dos nossos valores de acordo com o planejado. Devemos fazer isso diariamente [...] 7 dias (Urgente) 15 Dias (Atenção) 30 dias (Observação) 60 dias (Analisar e Estudar) 120 dias (Acompanhar o Mercado de forma mediana) 360 dias (Precificar de acordo com nossa realidade atual) 720 dias (Valores de Base de Mercado para a Categoria)".
+
+**Respostas e plano aprovado:** a skill altera em todos os horizontes, dentro dos limites; revisão leve todo dia e funda periódica; painel online diário.
+
+**O que entrou:**
+- Ordem `dono-2026-12-18-revisao-horizontes` e regra em `regras.md` 4h.
+- Script `revisao_horizontes.py`, com 17 testes; o arquivo do dia fica em `pricelabs/revisao-horizontes/`.
+- Painel online "Revisão por horizonte": https://claude.ai/artifact/5kWRQQnQy7zKAAYgyXK8Vj (privado até você compartilhar).
+- Até 60 dias decidem as regras de sempre (motor de pace, Regra I, gatilhos, ordens). De 61 a 720 dias, o alinhamento ao plano de 24 meses mexe em piso e teto, sem fixar preço onde a noite flutua. A Afrodite e a Mansão seguem a relação com as outras suítes.
+- O preço base do anúncio só vira recomendação.
+
+**Rodada a seco de hoje (nada gravado):**
+- 7, 15 e 30 dias no vermelho: Recanto com 34%, 28% e 18% vendidos, contra metas de 70%, 50% e 35%.
+- 60 dias no amarelo; 120, 360 e 720 dias no verde.
+- Revisão diária: 38 noites fora da faixa do plano, quase todas da Moinhos acima da Panorâmica II em maio, junho, julho, novembro e dezembro de 2027. Nessas noites o piso é de +14% e o PriceLabs flutua até R$ 2.308. O validador passou sem erros.
+- A revisão diária começa amanhã, 19/12. A primeira funda (61-120 dias) é na segunda, 21/12.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

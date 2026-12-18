@@ -618,6 +618,42 @@ def painel(cfg, hoje, noites, med, itens, fora, saz, fundo):
             "base": recomendacao_base(med), "fora_do_alinhamento": len(fora)}
 
 
+def arquivos_painel(p: dict, cfg: dict, pasta: str) -> list[str]:
+    """Os 5 arquivos do painel online (dono, 18/12: "Painel online diário"), linhas planas, sem dados de hóspedes."""
+    os.makedirs(pasta, exist_ok=True)
+    hoje = p["hoje"]
+    hz, rec = [], []
+    for i, h in enumerate(p["horizontes"]):
+        for pz in POUSADAS:
+            m = h["pousadas"][pz]
+            hz.append({"hoje": hoje, "ordem": i + 1, "horizonte": f"{h['horizonte']} dias", "faixa": f"D{h['de']}-D{h['ate']}",
+                       "papel": h["rotulo"], "pousada": pz, "chave": f"{h['horizonte']}-{pz}", "sinal": sinal(h["horizonte"], m),
+                       "sinal_horizonte": h["sinal"], "ocupacao": m["ocupacao"], "meta": m["meta"],
+                       "atras": m["status"].get("atras", 0) + m["status"].get("muito_atras", 0),
+                       "esgotadas": m["status"].get("esgotada", 0), "noites": m["noites"],
+                       "abaixo_do_piso": m["preco"].get("abaixo", 0), "acima_do_teto": m["preco"].get("acima", 0),
+                       "desvio_plano": m["desvio_plano"], "desvio_mercado": m["desvio_mercado"],
+                       "alinhamento": h["alinhamento"], "revisao_funda": h["fundo_hoje"]})
+        for j, r in enumerate(h["recomendacoes"]):
+            rec.append({"hoje": hoje, "ordem": (i + 1) * 10 + j, "horizonte": f"{h['horizonte']} dias", "papel": h["rotulo"],
+                        "recomendacao": r})
+    if p.get("base"):
+        rec.append({"hoje": hoje, "ordem": 999, "horizonte": "base", "papel": "Preço base do anúncio (decisão do dono)",
+                    "recomendacao": p["base"]})
+    fp = {pz: pace.fator_publico(cfg, pz) for pz in POUSADAS}
+    noites = [dict(n, hoje=hoje, chave=f"{n['quarto']}|{n['data']}",
+                   publico=round(n["preco"] * fp[n["pousada"]]) if n["preco"] else None) for n in p["noites"]]
+    acoes = [dict(a, hoje=hoje, chave=f"{a['quarto']}|{a['data']}") for a in p["acoes"]]
+    meses = [dict(m, hoje=hoje, chave=f"{m['mes']}|{m['pousada']}") for m in p["meses"]]
+    saida = []
+    for nome, linhas in (("horizontes", hz), ("recomendacoes", rec), ("meses", meses), ("noites", noites), ("acoes", acoes)):
+        caminho = os.path.join(pasta, f"{nome}.json")
+        with open(caminho, "w", encoding="utf-8") as f:
+            f.write("[\n" + ",\n".join(json.dumps(x, ensure_ascii=False) for x in linhas) + "\n]\n")
+        saida.append(caminho)
+    return saida
+
+
 def fmt_pct(x):
     return "—" if x is None else f"{x * 100:.0f}%"
 
@@ -658,6 +694,7 @@ def main(argv=None) -> int:
     ap.add_argument("--saida-json")
     ap.add_argument("--md")
     ap.add_argument("--plano")
+    ap.add_argument("--painel", help="pasta dos 5 arquivos do painel online")
     a = ap.parse_args(argv)
     hoje = dt.date.fromisoformat(a.hoje)
     cfg = carregar_quartos()
@@ -688,6 +725,8 @@ def main(argv=None) -> int:
     if a.md:
         os.makedirs(os.path.dirname(os.path.abspath(a.md)), exist_ok=True)
         open(a.md, "w", encoding="utf-8").write(md)
+    if a.painel:
+        arquivos_painel(p, cfg, a.painel)
     if a.plano:
         json.dump({"hoje": hoje.isoformat(), "itens": itens}, open(a.plano, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(md)

@@ -3167,6 +3167,24 @@
    "resultado": "ok",
    "id_ms": 1797555189173,
    "registrado_em": "2026-12-18T00:53:09Z"
+  },
+  {
+   "quarto": "Q7",
+   "em": "2026-12-18T11:06:16Z",
+   "resultado": "ok",
+   "registrado_em": "2026-12-18T11:06:16Z"
+  },
+  {
+   "quarto": "Double",
+   "em": "2026-12-18T11:06:28Z",
+   "resultado": "ok",
+   "registrado_em": "2026-12-18T11:06:28Z"
+  },
+  {
+   "quarto": "Afrodite",
+   "em": "2026-12-18T11:06:40Z",
+   "resultado": "ok",
+   "registrado_em": "2026-12-18T11:06:40Z"
   }
  ]
 }

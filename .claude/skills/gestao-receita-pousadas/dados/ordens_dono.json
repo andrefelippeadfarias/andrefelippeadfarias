@@ -16784,6 +16784,9 @@
     },
     "2026-12-20": {
      "Q7": 763.2
+    },
+    "2026-12-21": {
+     "Q7": 829.98
     }
    },
    "condicionais": {
@@ -17351,8 +17354,8 @@
      "Balcony": 803.16,
      "Q7": 1268.82,
      "Q2": 1273.6,
-     "Double": 1333.86,
-     "Afrodite": 1512.0
+     "Double": 1282.16,
+     "Afrodite": 1444.8
     },
     "2026-12-24": {
      "VK7": 1247.4,
@@ -17360,8 +17363,8 @@
      "Balcony": 803.16,
      "Q7": 1268.82,
      "Q2": 1273.6,
-     "Double": 1333.86,
-     "Afrodite": 1512.0
+     "Double": 1282.16,
+     "Afrodite": 1444.8
     },
     "2026-12-25": {
      "VK7": 1162.35,
@@ -17695,6 +17698,25 @@
       }
      },
      "nota": "Venda nova 23→25 (Booking, 17/12 23:17 BRT) ao preço de R$ 1.086,75: vira a base. Degrau de até 15% (+32% sobre a base do anúncio, R$ 1.247,40). 23/12: 4/7 vendidas; 24/12: 3/7. Gravado sem recálculo (noite); vai no envio automático."
+    },
+    {
+     "em": "2026-12-18T11:05Z",
+     "passo": "acompanha o p25 (Fase 1)",
+     "quartos": [
+      "Double",
+      "Afrodite"
+     ],
+     "precos": {
+      "2026-12-23": {
+       "Double": 1282.16,
+       "Afrodite": 1444.8
+      },
+      "2026-12-24": {
+       "Double": 1282.16,
+       "Afrodite": 1444.8
+      }
+     },
+     "nota": "p25 com hidro em 23→25 caiu de R$ 786 (17/12 22:53) para R$ 749 por noite, confirmado às 01:53, 04:53 e 07:53. Moinhos, Panorâmica II, King Spa 2 e Mansão já estão no limite do dono (R$ 530/420 líquidos) e ficam. Panorâmica I limitada à Panorâmica II (ordem do Recanto). Recalculadas e enviadas (sync_now) às 08:06 BRT."
     }
    ],
    "como_desfazer": "Voltar cada noite ao preço de precos_antes (Villa) e retirar a ordem.",

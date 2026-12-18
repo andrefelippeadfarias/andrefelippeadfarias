@@ -9611,6 +9611,45 @@ Fora do Natal, o limite de R$ 800 segue igual.
 - 25→27: no p25 (±1%).
 - Mansão abaixo da mediana sem hidro nos dois períodos.
 
+## 18/12/2026, 08:10 — Rotina das 07:53: B1 da Moinhos em 21/12; Natal acompanha o p25 (Panorâmica I e Afrodite); escada da Villa em jan/fev
+
+**Leitura:**
+- **Beds24 desde 04:53:** nenhuma reserva nova, cancelamento ou alteração. Vigia e reservas abaixo do planejado: 0.
+- **Logs:** só gravações da skill (a última às 07:06). **Envio:** os 7 quartos recalculados e enviados pelo PriceLabs às 07:14-07:15 (já com o degrau da King Spa 7 no Natal).
+- **Comparação Beds24 × PriceLabs (D0-D60):** sem overbooking e sem bloqueio.
+- **Ocupação real (Beds24):**
+
+| Pousada | 7 dias | 15 dias | 30 dias | 45 dias | 60 dias |
+|---|---|---|---|---|---|
+| Recanto | 35% | 28% | 18% | 15% | 13% |
+| Villa | 38% | 29% | 27% | 21% | 18% |
+
+**Natal (scan das 07:53):** com hidro, 23→25 p25 R$ 749 e p50 R$ 1.417; 25→27 p25 R$ 814 e p50 R$ 1.390. Sem hidro: p50 R$ 599 e R$ 678.
+
+**Gravado e conferido (6 chamadas, 15 datas, uma por vez):**
+
+| Mudança | Onde | Antes | Depois | Envio |
+|---|---|---|---|---|
+| Natal, Fase 1: acompanha o p25 com hidro de 23→25 (R$ 786 → R$ 749, 3 leituras) | Panorâmica I 23 e 24/12 | R$ 1.333,86 (+29%) | R$ 1.282,16 (+24%) | ✅ Beds24 (sync_now 08:07) |
+| idem | Afrodite 23 e 24/12 | R$ 1.512 (−10%) | R$ 1.444,80 (−14%) | ✅ Beds24 |
+| Gatilho B1 da Moinhos (D-3, 4/7 livres; 3 vendidas → R$ 830) | Moinhos 21/12 | R$ 1.088 | R$ 829,98 (−13%) | ✅ Beds24 |
+| Escada de vendas (vendas de 16-17/12) | King Spa 7 26, 27 e 28/01 | R$ 983 / 1.021 / 1.077 | R$ 1.033 / 1.073 / 1.131 | envio automático |
+| idem | King Spa 7 14 e 15/02 | R$ 917 | R$ 994 | envio automático |
+| idem | King Spa 2 11/02 | R$ 1.018 | R$ 1.069 | envio automático |
+| Regra G (trava de 10% / 5% por rodada) | Mansão 27/12 e 26, 27, 28/01 | R$ 1.094 / 844 / 873 / 954 | R$ 1.199 / 902 / 914 / 989 | envio automático |
+
+- No Natal, Moinhos, Panorâmica II, King Spa 2 e Mansão já estão no limite líquido do dono (R$ 530 no Recanto e R$ 420 na Villa) e ficam. A Panorâmica I parou na Panorâmica II (ordem do Recanto: 1.269 ≤ 1.274 ≤ 1.282 < 1.445).
+- 25→27 mantido (no p25).
+- Moinhos, Panorâmica I e Afrodite recalculadas às 08:06 (restam 1 cada em 24 h). Villa sem cota até 10:54; as mudanças dela são de 27/12 em diante e vão no envio da tarde.
+
+**Motor de pace (calendário das 07:14, sem gastar recálculo):** 176 itens na passada geral: 145 subidas seguradas (ordem de 08/12, "cair, mas proteger picos", e plano de janeiro, 5.5) e 31 descidas de arredondamento (< 1%), não gravadas. Nas noites com venda: 15 itens; gravados 10.
+- King Spa 7 15-16/01: o motor pedia o salto ao plano de 09/11 (R$ 1.323 → R$ 1.984). Segurado: o plano de janeiro manda "segurar até vender metade" (1/7).
+- Mansão 19/12 (D1, 5/6 livres): a Regra G pedia R$ 1.374 → R$ 1.496. Segurado: subir na véspera, com a Mansão quase vazia, vai contra lotar.
+- King Spa 7 27/12 sem degrau (cadência: 3/7, a mesma contagem); a Mansão acompanhou pela Regra G.
+- Regra I em 18-19/12: sem corte (fim de semana; o desconto de última hora da Booking já leva a vitrine a ~0,37-0,45 do enviado).
+
+**Auditoria do Beds24 (só leitura; sem credencial de escrita):** 34 itens no lote para o dono. Estadia máxima 2 → 3 em 23, 24 e 29/12 (pacotes flexíveis de 30/11). Chegada/saída fora da regra em 24-26/12. Sábado 16/01 com estadia 1 na Moinhos e na Panorâmica II.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

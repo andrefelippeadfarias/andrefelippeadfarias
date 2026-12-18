@@ -778,3 +778,10 @@ Dono, 18/12: "faça uma integração de tudo que já fizemos até agora para que
 - `scripts/rotina.py`: `suite_entrada()` e `suite_entrada_md()`; a rotina leve e a completa listam as noites que precisam trocar de estado (entrada ↔ normal) pela lotação do Beds24. Ordem com o campo `entrada` ({quarto: {limiar, sem, fds}}), estado normal pelas `noites_fora`. 4 testes em `test_rotina.py`.
 - Aviso da vigia sobre "reserva sem valor" passou a citar a pendência do token do Beds24.
 
+## 18/12/2026 — Painel de receita mês a mês (pedido do dono)
+- Pedido do dono: "Vamos fazer essa pagina com mais dados, colocar nossos concorrentes. Indices sobre o mercado. Fazer analise de datas especiais, feriados nacionais e regionais que possam influenciar nos valores das estadias. Tudo mês a mês de forma dinamica e intuitiva com gráficos e analises completas. [...] Estilo PowerBI com AI".
+- O painel de horizontes virou o "Painel de receita": 6 abas, filtro de mês e pousada, 25 meses (dez/2026 a dez/2028).
+- Novos scripts em `scripts/painel_receita/` (`montar_painel.py`, `analises_ia.py`, `index.html`); como atualizar em `references/ferramentas.md`, "Painel de receita".
+- Concorrentes: 35 buscas da Booking (3 km do Capivari, hidromassagem e café) com as 10 primeiras propriedades; índice = nosso menor quarto ÷ mediana delas.
+- Análises da IA: texto por mês e pousada a partir dos números, com sinal só nos meses perto da data (curva de venda 70/50/35/15% em 7/15/30/60 dias).
+

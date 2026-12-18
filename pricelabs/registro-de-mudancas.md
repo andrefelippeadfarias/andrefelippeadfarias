@@ -9927,6 +9927,28 @@ Fora do Natal, o limite de R$ 800 segue igual.
 
 **Natal (vendidas de 31):** 23/12 6, 24/12 6, 25/12 5, 26/12 4. Sem venda nova.
 
+## 18/12/2026, 17:40 — Painel de receita mês a mês (pedido do dono)
+
+**O que mudou:** o painel https://claude.ai/artifact/5kWRQQnQy7zKAAYgyXK8Vj ganhou 5 abas novas, além dos horizontes diários. Sem gravação no PriceLabs, no Beds24 ou na Booking.
+- **Visão geral:** ocupação vendida, receita no livro, preço contra os concorrentes, mercado e datas especiais do mês, mais a leitura da IA, os gráficos de 25 meses e o calendário noite a noite.
+- **Mês a mês:** os 25 meses lado a lado e o termômetro da IA.
+- **Mercado e concorrentes:** nosso menor quarto contra a mediana de 10 concorrentes com hidromassagem, no dia de semana e no fim de semana. Mostra cada concorrente nas estadias do mês e o mercado típico do PriceLabs.
+- **Datas especiais:** mapa de demanda de 24 meses e 71 feriados, eventos e temporadas (nacionais, estaduais, municipais e de Campos), com nossa ocupação e o preço dos concorrentes.
+- **Análises da IA:** destaques gerais e a análise completa do mês (o que fazer e riscos).
+
+**Leituras:**
+- Beds24: inventário de 730 dias.
+- PriceLabs: reservas, 583 linhas.
+- Booking: 35 buscas.
+- Verificação do painel aprovada.
+
+**O que os números mostram:**
+- **Janeiro (as duas pousadas):** 13% vendido contra a meta de 37%; R$ 92 mil no livro, 35% da meta.
+- **Índice de preço em janeiro:** semana 1,17, fim de semana 0,84.
+- **De fevereiro em diante:** índice de dia de semana entre 1,3 e 2,1. O nosso menor quarto fica bem acima da mediana na semana, longe da data.
+- **Villa na Booking:** não apareceu em nenhuma das 35 buscas com filtro de hidromassagem. O Recanto apareceu em 24.
+- **Receita:** o Beds24 segue sem mandar os valores; a receita vem do PriceLabs.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

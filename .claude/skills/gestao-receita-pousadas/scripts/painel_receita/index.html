@@ -1,0 +1,952 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.pb{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:grid;gap:var(--cds-gap-lg)}
+.pb h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(26px,3.6vw,38px);line-height:1.1;margin:0}
+.pb h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.pb h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.pb-lead{font-size:var(--cds-font-size-heading);line-height:1.4;margin:var(--cds-gap-sm) 0 0;max-width:70ch}
+.pb-note,.pb-date{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:var(--cds-gap-xs) 0 0;max-width:80ch}
+.pb-bar{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);align-items:center;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-sm) var(--cds-pad-md);position:sticky;top:0;z-index:3}
+.pb-bar label{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);display:flex;align-items:center;gap:6px}
+.pb-step{font:inherit;background:var(--color-bg);color:var(--color-fg);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:4px 10px;cursor:pointer}
+.pb-step:focus-visible,.pb-tabs button:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.pb-tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--color-border-line)}
+.pb-tabs button{font:inherit;font-size:var(--cds-font-size-body);background:none;border:0;border-bottom:2px solid transparent;color:var(--color-fg-muted);padding:8px 12px;cursor:pointer}
+.pb-tabs button[aria-selected="true"]{color:var(--color-fg);border-bottom-color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.pb-sec{display:grid;gap:var(--cds-gap-lg)}
+.pb [hidden]{display:none !important}
+.pb-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:var(--cds-gap-md)}
+.pb-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:grid;gap:6px;min-width:0;align-content:start}
+.pb-k{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:0}
+.pb-n{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);line-height:1.05;font-variant-numeric:tabular-nums}
+.pb-s{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-variant-numeric:tabular-nums;margin:0}
+.pb-ok{color:var(--color-ok)}.pb-warn{color:var(--color-warn)}.pb-bad{color:var(--color-bad)}
+.pb-panel{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.pb-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:var(--cds-gap-lg)}
+.pb-chart{position:relative;min-height:250px}
+.pb-chart svg{display:block;width:100%;overflow:visible}
+.pb-chart text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.pb-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 var(--cds-gap-sm)}
+.pb-legend i{display:inline-block;width:14px;height:8px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.pb-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 8px;font-size:var(--cds-font-size-caption);z-index:4;max-width:280px;line-height:1.35}
+.pb-tip b{font-weight:var(--cds-font-weight-medium)}
+.pb-scroll{overflow:auto;max-height:520px}
+.pb table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:var(--cds-font-size-caption)}
+.pb th,.pb td{padding:6px 8px;border-bottom:1px solid var(--color-border-line);text-align:right;white-space:nowrap}
+.pb th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium);position:sticky;top:0;background:var(--color-panel);z-index:1}
+.pb .pb-l{text-align:left}
+.pb td.pb-wrap{white-space:normal;min-width:220px;text-align:left}
+.pb tr.pb-sel td{background:color-mix(in srgb,var(--color-fg) 6%,transparent)}
+.pb tbody tr{cursor:pointer}
+.pb-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.pb-cal .pb-dow{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);text-align:center}
+.pb-day{border:1px solid var(--color-border-line);border-radius:6px;padding:4px 6px;min-height:68px;display:grid;align-content:start;gap:2px;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums;position:relative;cursor:default}
+.pb-day .pb-dn{font-weight:var(--cds-font-weight-medium)}
+.pb-day .pb-ev{position:absolute;top:4px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--color-warn)}
+.pb-day.pb-fer{border-color:var(--color-warn);border-width:2px}
+.pb-day .pb-ob{height:4px;border-radius:2px;background:var(--color-border-line);overflow:hidden}
+.pb-day .pb-ob i{display:block;height:100%}
+.pb-ia{display:grid;gap:var(--cds-gap-md)}
+.pb-ia article{background:var(--color-panel);border:1px solid var(--color-border-line);border-left-width:4px;border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:grid;gap:8px}
+.pb-ia p{margin:0;line-height:1.5;max-width:90ch}
+.pb-ia ul{margin:0;padding-left:1.2em;display:grid;gap:4px;line-height:1.45}
+.pb-ia .pb-k{text-transform:none}
+.pb-chip{display:inline-block;font-size:var(--cds-font-size-caption);border:1px solid var(--color-border-line);border-radius:999px;padding:1px 8px;color:var(--color-fg-muted)}
+.pb details{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.pb details p{max-width:80ch;line-height:1.5}
+.pb-toggle{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);display:inline-flex;gap:6px;align-items:center}
+/* horizontes (aba diária) */
+.rh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:var(--cds-gap-md)}
+.rh-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:grid;gap:var(--cds-gap-sm);min-width:0}
+.rh-top{display:flex;justify-content:space-between;align-items:baseline;gap:var(--cds-gap-sm)}
+.rh-n{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-title);line-height:1}
+.rh-sig{font-size:22px;line-height:1}
+.rh-role{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:0}
+.rh-card dl{display:grid;grid-template-columns:auto 1fr;gap:4px var(--cds-gap-sm);margin:0;font-variant-numeric:tabular-nums}
+.rh-card dt{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);align-self:center}
+.rh-card dd{margin:0;text-align:right}
+.rh-big{font-weight:var(--cds-font-weight-medium)}
+.rh-sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.rh-recs{margin:0;padding-left:1.2em;display:grid;gap:var(--cds-gap-sm)}
+.rh-recs li{line-height:1.45}
+.rh-recs .rh-tag{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);display:block}
+@media print{.pb-bar,.pb-tabs{display:none}.pb-sec{break-before:page}.pb-scroll{max-height:none;overflow:visible}}
+</style>
+
+<div class="pb">
+  <header id="topo">
+    <h1>Painel de receita · Recanto dos Moinhos e Villa Dolce Amore</h1>
+    <p class="pb-lead" data-read lang="pt-BR">Em <b data-draw="mesnome">—</b>, <b data-draw="pznome">—</b>: <b data-draw="kpi" data-source="meses_painel" data-field="ocupacao" data-fmt="pct">—</b> das suítes-noite vendidas, contra a meta de <b data-draw="kpi" data-source="meses_painel" data-field="meta_ocupacao" data-fmt="pct">—</b>, e <b data-draw="kpi" data-source="meses_painel" data-field="receita_livro" data-fmt="brl">—</b> já no livro (<b data-draw="kpi" data-source="meses_painel" data-field="atingimento_receita" data-fmt="pct">—</b> da meta do mês).</p>
+    <p class="pb-date">Ocupação e preço: Beds24 de 18/12/2026, de hoje a 17/12/2028 (calendário aberto até 10/06/2028). Receita: reservas no PriceLabs. Concorrentes: 35 buscas na Booking em <span data-draw="cell" data-source="estadias_conc" data-field="capturado_em" data-row="0" data-fmt="dataiso">—</span>. Análises escritas pela IA em <span data-draw="cell" data-source="analises_ia" data-field="gerado_em" data-row="0" data-fmt="dataiso">—</span>.</p>
+  </header>
+
+  <div class="pb-bar" role="group" aria-label="Filtros">
+    <label>Mês <select class="dash-select" data-draw="selmes" data-source="meses_painel" aria-label="Mês"></select></label>
+    <button type="button" class="pb-step" id="mes-ant" aria-label="Mês anterior">◀</button>
+    <button type="button" class="pb-step" id="mes-prox" aria-label="Próximo mês">▶</button>
+    <label>Pousada
+      <select class="dash-select" id="sel-pousada" aria-label="Pousada">
+        <option value="Ambas">Recanto e Villa</option>
+        <option value="Recanto">Recanto dos Moinhos</option>
+        <option value="Villa">Villa Dolce Amore</option>
+      </select>
+    </label>
+  </div>
+
+  <nav class="pb-tabs" role="tablist" aria-label="Seções do painel">
+    <button type="button" role="tab" data-tab="visao" aria-selected="true">Visão geral</button>
+    <button type="button" role="tab" data-tab="mes-a-mes" aria-selected="false">Mês a mês</button>
+    <button type="button" role="tab" data-tab="mercado" aria-selected="false">Mercado e concorrentes</button>
+    <button type="button" role="tab" data-tab="datas" aria-selected="false">Datas especiais</button>
+    <button type="button" role="tab" data-tab="ia" aria-selected="false">Análises da IA</button>
+    <button type="button" role="tab" data-tab="horizontes" aria-selected="false">Horizontes (diário)</button>
+  </nav>
+
+  <!-- ===================================================== VISÃO GERAL -->
+  <section id="visao" class="pb-sec" role="tabpanel" aria-label="Visão geral">
+    <div class="pb-kpis">
+      <article class="pb-card" id="kpi-ocupacao" data-embeddable>
+        <p class="pb-k">Ocupação vendida no mês</p>
+        <span class="pb-n" data-draw="kpi" data-source="meses_painel" data-field="ocupacao" data-fmt="pct">—</span>
+        <p class="pb-s">Meta do plano <span data-draw="kpi" data-source="meses_painel" data-field="meta_ocupacao" data-fmt="pct">—</span> · <span data-draw="kpi" data-source="meses_painel" data-field="gap_ocupacao" data-fmt="pp" data-cor="maior">—</span></p>
+        <p class="pb-s"><span data-draw="kpi" data-source="meses_painel" data-field="vendidas" data-fmt="int">—</span> de <span data-draw="kpi" data-source="meses_painel" data-field="oferta" data-fmt="int">—</span> suítes-noite</p>
+      </article>
+      <article class="pb-card" id="kpi-receita" data-embeddable>
+        <p class="pb-k">Receita no livro (valor das reservas)</p>
+        <span class="pb-n" data-draw="kpi" data-source="meses_painel" data-field="receita_livro" data-fmt="brlk">—</span>
+        <p class="pb-s">Meta <span data-draw="kpi" data-source="meses_painel" data-field="meta_receita" data-fmt="brlk">—</span> · <span data-draw="kpi" data-source="meses_painel" data-field="atingimento_receita" data-fmt="pct" data-cor="meta">—</span> da meta</p>
+        <p class="pb-s">Base do plano <span data-draw="kpi" data-source="meses_painel" data-field="base_receita_mes" data-fmt="brlk">—</span> no mês inteiro</p>
+      </article>
+      <article class="pb-card" id="kpi-preco-fds" data-embeddable>
+        <p class="pb-k">Menor quarto na Booking · fim de semana</p>
+        <span class="pb-n" data-draw="kpi" data-source="meses_painel" data-field="nosso_fds" data-fmt="brl">—</span>
+        <p class="pb-s">Mediana de 10 concorrentes <span data-draw="kpi" data-source="meses_painel" data-field="conc_fds_mediana" data-fmt="brl">—</span></p>
+        <p class="pb-s">Índice <span data-draw="kpi" data-source="meses_painel" data-field="indice_fds" data-fmt="idx" data-cor="indice">—</span> (1,00 = mediana)</p>
+      </article>
+      <article class="pb-card" id="kpi-preco-semana" data-embeddable>
+        <p class="pb-k">Menor quarto na Booking · dia de semana</p>
+        <span class="pb-n" data-draw="kpi" data-source="meses_painel" data-field="nosso_semana" data-fmt="brl">—</span>
+        <p class="pb-s">Mediana de 10 concorrentes <span data-draw="kpi" data-source="meses_painel" data-field="conc_semana_mediana" data-fmt="brl">—</span></p>
+        <p class="pb-s">Índice <span data-draw="kpi" data-source="meses_painel" data-field="indice_semana" data-fmt="idx" data-cor="indice">—</span> (1,00 = mediana)</p>
+      </article>
+      <article class="pb-card" id="kpi-mercado" data-embeddable>
+        <p class="pb-k">Mercado no mês (PriceLabs)</p>
+        <span class="pb-n" data-draw="kpi" data-source="meses_painel" data-field="mercado_ocupacao_tipica" data-fmt="pct">—</span>
+        <p class="pb-s">ocupação típica · diária média <span data-draw="kpi" data-source="meses_painel" data-field="mercado_adr_tipico" data-fmt="brl">—</span></p>
+        <p class="pb-s">Demanda esperada: <span data-draw="kpi" data-source="meses_painel" data-field="demanda" data-fmt="txt">—</span></p>
+      </article>
+      <article class="pb-card" id="kpi-datas" data-embeddable>
+        <p class="pb-k">Datas especiais no mês</p>
+        <span class="pb-n" data-draw="kpi" data-source="meses_painel" data-field="n_eventos" data-fmt="int">—</span>
+        <p class="pb-s"><span data-draw="kpi" data-source="meses_painel" data-field="n_feriados" data-fmt="int">—</span> feriados · temporada do dono: <span data-draw="kpi" data-source="meses_painel" data-field="temporada" data-fmt="txt">—</span></p>
+      </article>
+    </div>
+
+    <section class="pb-panel" id="ia-resumo" data-embeddable>
+      <h2>O que a IA lê neste mês</h2>
+      <div class="pb-ia" data-draw="ia-mes" data-source="analises_ia" data-modo="resumo"></div>
+    </section>
+
+    <div class="pb-two">
+      <section class="pb-panel" id="graf-ocupacao" data-embeddable>
+        <h2>Ocupação vendida, meta e mercado, mês a mês</h2>
+        <p class="pb-legend"><span><i style="background:var(--pb-c0)"></i>Vendido</span><span><i style="background:var(--cds-chart-reference);height:3px"></i>Meta do plano</span><span><i style="background:var(--pb-c1);height:3px"></i>Mercado típico</span></p>
+        <div class="pb-chart" data-draw="g-ocup" data-source="meses_painel"></div>
+        <p class="pb-note">Toque numa barra para escolher o mês. Depois de 10/06/2028 o calendário ainda não está aberto para venda.</p>
+      </section>
+      <section class="pb-panel" id="graf-receita" data-embeddable>
+        <h2>Receita no livro contra a meta, mês a mês</h2>
+        <p class="pb-legend"><span><i style="background:var(--pb-c0)"></i>No livro</span><span><i style="background:transparent;border:1.5px solid var(--cds-chart-reference)"></i>Meta do plano</span></p>
+        <div class="pb-chart" data-draw="g-receita" data-source="meses_painel"></div>
+      </section>
+    </div>
+
+    <section class="pb-panel" id="cal-mes" data-embeddable>
+      <h2>Noite a noite no mês escolhido</h2>
+      <p class="pb-legend"><span><i style="background:color-mix(in srgb,var(--pb-c0) 70%,transparent)"></i>Cor do fundo: demanda esperada (mais forte = mais alta)</span><span><i style="background:var(--pb-c1)"></i>Barra: ocupação vendida</span><span><i style="background:var(--color-warn);border-radius:50%;width:8px"></i>Data especial</span></p>
+      <div data-draw="cal" data-source="dias"></div>
+      <p class="pb-note" data-draw="cal-det" data-source="dias">—</p>
+    </section>
+  </section>
+
+  <!-- ===================================================== MÊS A MÊS -->
+  <section id="mes-a-mes" class="pb-sec" role="tabpanel" aria-label="Mês a mês" hidden>
+    <section class="pb-panel" id="tabela-meses" data-embeddable>
+      <h2>Os 25 meses lado a lado</h2>
+      <p class="pb-note">Toque numa linha para escolher o mês. Preço do menor quarto com café como a Booking mostra (Recanto pela busca ou Moinhos × 0,63; Villa pela Mansão × 0,65). Índice: nosso preço ÷ mediana dos 10 concorrentes da mesma busca.</p>
+      <div class="pb-scroll">
+        <table data-source="meses_painel" data-row-key="chave">
+          <thead><tr>
+            <th class="pb-l" data-field="rotulo">Mês</th><th data-field="ocupacao">Vendido</th><th data-field="meta_ocupacao">Meta</th><th data-field="gap_ocupacao">Δ meta</th>
+            <th data-field="receita_livro">No livro</th><th data-field="meta_receita">Meta R$</th><th data-field="atingimento_receita">% meta</th>
+            <th data-field="nosso_semana">Nosso semana</th><th data-field="conc_semana_mediana">Conc. semana</th><th data-field="indice_semana">Índice</th>
+            <th data-field="nosso_fds">Nosso fds</th><th data-field="conc_fds_mediana">Conc. fds</th><th data-field="indice_fds">Índice</th>
+            <th data-field="mercado_ocupacao_tipica">Mercado típico</th><th data-field="mercado_adr_tipico">Diária mercado</th>
+            <th class="pb-l" data-field="demanda">Demanda</th><th data-field="n_eventos">Datas</th>
+          </tr></thead>
+          <tbody data-draw="t-meses"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="pb-panel" id="graf-termometro" data-embeddable>
+      <h2>Termômetro da IA, 25 meses</h2>
+      <p class="pb-legend"><span><i style="background:var(--color-ok)"></i>No ritmo</span><span><i style="background:var(--color-warn)"></i>Um pouco atrás</span><span><i style="background:var(--color-bad)"></i>Atrás</span><span><i style="background:var(--cds-chart-grid)"></i>Longe da data, ainda sem venda ou calendário fechado</span></p>
+      <div class="pb-chart" style="min-height:110px" data-draw="g-termo" data-source="analises_ia"></div>
+    </section>
+  </section>
+
+  <!-- ===================================================== MERCADO E CONCORRENTES -->
+  <section id="mercado" class="pb-sec" role="tabpanel" aria-label="Mercado e concorrentes" hidden>
+    <p class="pb-note">Concorrentes: as 10 primeiras pousadas e hotéis da Booking a até 3 km do Capivari, com hidromassagem e café da manhã, para 2 adultos, em 35 estadias de 2027 (um dia de semana e um fim de semana por mês, mais 11 feriados). O preço é o do menor quarto com café, como a Booking mostra sem login.</p>
+    <div class="pb-two">
+      <section class="pb-panel" id="graf-preco-semana" data-embeddable>
+        <h2>Dia de semana: nosso menor quarto contra os concorrentes</h2>
+        <p class="pb-legend"><span><i style="background:var(--pb-c0)"></i>Nosso</span><span><i style="background:var(--cds-chart-reference);height:3px"></i>Mediana dos concorrentes</span><span><i style="background:color-mix(in srgb,var(--cds-chart-reference) 25%,transparent)"></i>25% mais baratos até</span></p>
+        <div class="pb-chart" data-draw="g-preco" data-cat="semana" data-source="meses_painel"></div>
+      </section>
+      <section class="pb-panel" id="graf-preco-fds" data-embeddable>
+        <h2>Fim de semana: nosso menor quarto contra os concorrentes</h2>
+        <p class="pb-legend"><span><i style="background:var(--pb-c0)"></i>Nosso</span><span><i style="background:var(--cds-chart-reference);height:3px"></i>Mediana dos concorrentes</span><span><i style="background:color-mix(in srgb,var(--cds-chart-reference) 25%,transparent)"></i>Do p25 ao p75</span></p>
+        <div class="pb-chart" data-draw="g-preco" data-cat="fds" data-source="meses_painel"></div>
+      </section>
+    </div>
+    <section class="pb-panel" id="graf-concorrentes-mes" data-embeddable>
+      <h2>Cada concorrente nas estadias do mês escolhido</h2>
+      <p class="pb-legend"><span><i style="background:var(--cds-chart-muted);border-radius:50%;width:8px"></i>Concorrente</span><span><i style="background:var(--pb-c0);border-radius:50%;width:8px"></i>Recanto na busca</span><span><i style="background:transparent;border:2px solid var(--pb-c1);border-radius:50%;width:8px;height:8px"></i>Villa (Mansão × 0,65; não aparece na busca)</span></p>
+      <div class="pb-chart" style="min-height:160px" data-draw="g-strip" data-source="concorrentes estadias_conc"></div>
+    </section>
+    <section class="pb-panel" id="tabela-concorrentes" data-embeddable>
+      <h2>Concorrentes no mês escolhido</h2>
+      <div class="pb-scroll">
+        <table data-source="conc_mes" data-row-key="chave">
+          <thead><tr><th class="pb-l" data-field="hotel">Hotel</th><th data-field="nota">Nota</th><th data-field="avaliacoes">Avaliações</th><th data-field="distancia_km">Distância</th><th data-field="semana">Semana</th><th data-field="fds">Fim de semana</th><th data-field="feriado">Feriado</th><th class="pb-l" data-field="hidro">Hidro no quarto</th></tr></thead>
+          <tbody data-draw="t-conc"></tbody>
+        </table>
+      </div>
+      <p class="pb-note">Preço por noite. “Confirmado”: hotel da classe A, com banheira de hidromassagem no quarto conferida; os demais têm hidromassagem na propriedade.</p>
+    </section>
+    <section class="pb-panel" id="graf-mercado" data-embeddable>
+      <h2>Mercado do PriceLabs: ocupação típica e diária média por mês</h2>
+      <p class="pb-legend"><span><i style="background:var(--pb-c1)"></i>Ocupação típica do mercado</span><span><i style="background:var(--cds-chart-reference);height:3px"></i>Nossa meta de ocupação</span></p>
+      <div class="pb-chart" data-draw="g-mercado" data-source="meses_painel"></div>
+      <p class="pb-note">Ocupação típica: a ocupação final do mercado no mesmo mês do último ano medido (PriceLabs, vizinhança das duas pousadas, pesquisa de sazonalidade de out/2026). Serve como régua de sazonalidade; a meta do plano já parte dela.</p>
+    </section>
+  </section>
+
+  <!-- ===================================================== DATAS ESPECIAIS -->
+  <section id="datas" class="pb-sec" role="tabpanel" aria-label="Datas especiais" hidden>
+    <section class="pb-panel" id="mapa-demanda" data-embeddable>
+      <h2>Mapa de demanda: 24 meses, noite a noite</h2>
+      <p class="pb-legend"><span><i style="background:color-mix(in srgb,var(--pb-c0) 15%,transparent)"></i>Muito baixa</span><span><i style="background:color-mix(in srgb,var(--pb-c0) 40%,transparent)"></i>Baixa</span><span><i style="background:color-mix(in srgb,var(--pb-c0) 60%,transparent)"></i>Média</span><span><i style="background:color-mix(in srgb,var(--pb-c0) 80%,transparent)"></i>Alta</span><span><i style="background:var(--pb-c0)"></i>Muito alta</span><span><i style="background:transparent;border:2px solid var(--color-warn)"></i>Feriado</span></p>
+      <div class="pb-chart" data-draw="g-mapa" data-source="dias"></div>
+      <p class="pb-note">Nível de demanda da pesquisa de sazonalidade de Campos do Jordão (eventos, feriados, estações e ocupação do mercado). Toque numa linha para escolher o mês.</p>
+    </section>
+    <section class="pb-panel" id="tabela-datas" data-embeddable>
+      <h2>Feriados, eventos e temporadas que mexem no preço</h2>
+      <label class="pb-toggle"><input type="checkbox" id="so-mes"> Só o mês escolhido</label>
+      <div class="pb-scroll">
+        <table data-source="eventos" data-row-key="chave">
+          <thead><tr><th class="pb-l" data-field="inicio">Quando</th><th class="pb-l" data-field="nome">Data especial</th><th class="pb-l" data-field="tipo">Tipo</th><th class="pb-l" data-field="abrangencia">Abrangência</th><th class="pb-l" data-field="impacto">Demanda</th><th data-field="noites">Noites</th><th data-field="rec_ocupacao">Recanto vendido</th><th data-field="villa_ocupacao">Villa vendido</th><th data-field="rec_publico">Recanto público</th><th data-field="villa_publico">Villa público</th><th data-field="conc_mediana">Concorrentes</th><th data-field="recanto_booking">Recanto na Booking</th></tr></thead>
+          <tbody data-draw="t-datas"></tbody>
+        </table>
+      </div>
+      <p class="pb-note">Público: média das suítes com banheira × fator público (0,63 Recanto; 0,65 Villa). Concorrentes e Recanto na Booking: preço por noite do menor quarto com café na busca do feriado. Datas de 2028 e as marcadas como estimadas seguem o calendário oficial e o padrão dos anos anteriores.</p>
+    </section>
+  </section>
+
+  <!-- ===================================================== ANÁLISES DA IA -->
+  <section id="ia" class="pb-sec" role="tabpanel" aria-label="Análises da IA" hidden>
+    <section class="pb-panel" id="ia-destaques" data-embeddable>
+      <h2>Destaques gerais</h2>
+      <div class="pb-ia" data-draw="ia-geral" data-source="analises_ia"></div>
+    </section>
+    <section class="pb-panel" id="ia-mes-completo" data-embeddable>
+      <h2>Análise completa do mês escolhido</h2>
+      <div class="pb-ia" data-draw="ia-mes" data-source="analises_ia" data-modo="completo"></div>
+    </section>
+    <details>
+      <summary>Como a IA escreve estas análises</summary>
+      <p>Cada texto é montado pela IA (Claude) a partir dos números deste painel, sem digitação à mão: ocupação vendida contra a meta do plano de 24 meses e contra a curva de venda da skill (70% a 7 dias, 50% a 15, 35% a 30, 15% a 60, proporcional à meta do mês), receita no livro contra a meta, preço do menor quarto contra a mediana dos concorrentes da Booking, demanda esperada e datas especiais. As recomendações seguem as regras da operação (tarifa de entrada, gatilhos de última hora, pacotes de feriado, escada de vendas). As análises são refeitas a cada atualização do painel.</p>
+    </details>
+  </section>
+
+  <!-- ===================================================== HORIZONTES (diário) -->
+  <section id="horizontes" class="pb-sec" role="tabpanel" aria-label="Horizontes" hidden>
+    <p class="pb-note"><b data-draw="nverm" data-source="horizontes">—</b> dos 7 horizontes estão no vermelho. Dados de <span data-draw="v" data-source="horizontes" data-field="hoje" data-row="0" data-fmt="data">—</span>, revisão das 07:53. Suítes com banheira; preço enviado ao PriceLabs; mercado com hidro. Em cada cartão, Recanto / Villa.</p>
+    <div class="rh-grid" aria-label="Os 7 horizontes">
+      <article class="rh-card" id="h7" data-embeddable>
+        <div class="rh-top"><span class="rh-n">7 dias</span><span class="rh-sig" data-draw="v" data-source="horizontes" data-field="sinal_horizonte" data-where="chave=7-Recanto">—</span></div>
+        <p class="rh-role">Urgente · D0 a D7</p>
+        <dl>
+          <dt>Recanto</dt><dd><span class="rh-big" data-draw="v" data-source="horizontes" data-field="ocupacao" data-where="chave=7-Recanto" data-fmt="pct">—</span> <span class="rh-sub">de 70%</span></dd>
+          <dt>Villa</dt><dd><span class="rh-big" data-draw="v" data-source="horizontes" data-field="ocupacao" data-where="chave=7-Villa" data-fmt="pct">—</span> <span class="rh-sub">de 70%</span></dd>
+          <dt>Preço × plano</dt><dd><span data-draw="v" data-source="horizontes" data-field="desvio_plano" data-where="chave=7-Recanto" data-fmt="sgn">—</span> / <span data-draw="v" data-source="horizontes" data-field="desvio_plano" data-where="chave=7-Villa" data-fmt="sgn">—</span></dd>
+          <dt>Preço × mercado</dt><dd><span data-draw="v" data-source="horizontes" data-field="desvio_mercado" data-where="chave=7-Recanto" data-fmt="sgn">—</span> / <span data-draw="v" data-source="horizontes" data-field="desvio_mercado" data-where="chave=7-Villa" data-fmt="sgn">—</span></dd>
+        </dl>
+      </article>
+      <article class="rh-card" id="h15" data-embeddable>
+        <div class="rh-top"><span class="rh-n">15 dias</span><span class="rh-sig" data-draw="v" data-source="horizontes" data-field="sinal_horizonte" data-where="chave=15-Recanto">—</span></div>
+        <p class="rh-role">Atenção · D8 a D15</p>
+        <dl>
+          <dt>Recanto</dt><dd><span class="rh-big" data-draw="v" data-source="horizontes" data-field="ocupacao" data-where="chave=15-Recanto" data-fmt="pct">—</span> <span class="rh-sub">de 50%</span></dd>
+          <dt>Villa</dt><dd><span class="rh-big" data-draw="v" data-source="horizontes" data-field="ocupacao" data-where="chave=15-Villa" data-fmt="pct">—</span> <span class="rh-sub">de 50%</span></dd>
+          <dt>Preço × plano</dt><dd><span data-draw="v" data-source="horizontes" data-field="desvio_plano" data-where="chave=15-Recanto" data-fmt="sgn">—</span> / <span data-draw="v" data-source="horizontes" data-field="desvio_plano" data-where="chave=15-Villa" data-fmt="sgn">—</span></dd>
+          <dt>Preço × mercado</dt><dd><span data-draw="v" data-source="horizontes" data-field="desvio_mercado" data-where="chave=15-Recanto" data-fmt="sgn">—</span> / <span data-draw="v" data-source="horizontes" data-field="desvio_mercado" data-where="chave=15-Villa" data-fmt="sgn">—</span></dd>
+        </dl>
+      </article>
+      <article class="rh-card" id="h30" data-embeddable>
+        <div class="rh-top"><span class="rh-n">30 dias</span><span class="rh-sig" data-draw="v" data-source="horizontes" data-field="sinal_horizonte" data-where="chave=30-Recanto">—</span></div>
+        <p class="rh-role">Observação · D16 a D30</p>
+        <dl>
+          <dt>Recanto</dt><dd><span class="rh-big" data-draw="v" data-source="horizontes" data-field="ocupacao" data-where="chave=30-Recanto" data-fmt="pct">—</span> <span class="rh-sub">de 35%</span></dd>
+          <dt>Villa</dt><dd><span class="rh-big" data-draw="v" data-source="horizontes" data-field="ocupacao" data-where="chave=30-Villa" data-fmt="pct">—</span> <span class="rh-sub">de 35%</span></dd>
+          <dt>Preço × plano</dt><dd><span data-draw="v" data-source="horizontes" data-field="desvio_plano" data-where="chave=30-Recanto" data-fmt="sgn">—</span> / <span data-draw="v" data-source="horizontes" data-field="desvio_plano" data-where="chave=30-Villa" data-fmt="sgn">—</span></dd>
+          <dt>Preço × mercado</dt><dd><span data-draw="v" data-source="horizontes" data-field="desvio_mercado" data-where="chave=30-Recanto" data-fmt="sgn">—</span> / <span data-draw="v" data-source="horizontes" data-field="desvio_mercado" data-where="chave=30-Villa" data-fmt="sgn">—</span></dd>
+        </dl>
+      </article>
+      <article class="rh-card" id="h60" data-embeddable>
+        <div class="rh-top"><span class="rh-n">60 dias</span><span class="rh-sig" data-draw="v" data-source="horizontes" data-field="sinal_horizonte" data-where="chave=60-Recanto">—</span></div>
+        <p class="rh-role">Analisar e estudar · D31 a D60</p>
+        <dl>
+          <dt>Recanto</dt><dd><span class="rh-big" data-draw="v" data-source="horizontes" data-field="ocupacao" data-where="chave=60-Recanto" data-fmt="pct">—</span> <span class="rh-sub">de 15%</span></dd>
+          <dt>Villa</dt><dd><span class="rh-big" data-draw="v" data-source="horizontes" data-field="ocupacao" data-where="chave=60-Villa" data-fmt="pct">—</span> <span class="rh-sub">de 15%</span></dd>
+          <dt>Preço × plano</dt><dd><span data-draw="v" data-source="horizontes" data-field="desvio_plano" data-where="chave=60-Recanto" data-fmt="sgn">—</span> / <span data-draw="v" data-source="horizontes" data-field="desvio_plano" data-where="chave=60-Villa" data-fmt="sgn">—</span></dd>
+          <dt>Preço × mercado</dt><dd><span data-draw="v" data-source="horizontes" data-field="desvio_mercado" data-where="chave=60-Recanto" data-fmt="sgn">—</span> / <span data-draw="v" data-source="horizontes" data-field="desvio_mercado" data-where="chave=60-Villa" data-fmt="sgn">—</span></dd>
+        </dl>
+      </article>
+      <article class="rh-card" id="h120" data-embeddable>
+        <div class="rh-top"><span class="rh-n">120 dias</span><span class="rh-sig" data-draw="v" data-source="horizontes" data-field="sinal_horizonte" data-where="chave=120-Recanto">—</span></div>
+        <p class="rh-role">Acompanhar o mercado pela mediana · D61 a D120</p>
+        <dl>
+          <dt>Vendido</dt><dd><span data-draw="v" data-source="horizontes" data-field="ocupacao" data-where="chave=120-Recanto" data-fmt="pct">—</span> / <span data-draw="v" data-source="horizontes" data-field="ocupacao" data-where="chave=120-Villa" data-fmt="pct">—</span></dd>
+          <dt>Atrás da curva</dt><dd><span data-draw="v" data-source="horizontes" data-field="atras" data-where="chave=120-Recanto">—</span> / <span data-draw="v" data-source="horizontes" data-field="atras" data-where="chave=120-Villa">—</span></dd>
+          <dt>Preço × plano</dt><dd><span data-draw="v" data-source="horizontes" data-field="desvio_plano" data-where="chave=120-Recanto" data-fmt="sgn">—</span> / <span data-draw="v" data-source="horizontes" data-field="desvio_plano" data-where="chave=120-Villa" data-fmt="sgn">—</span></dd>
+          <dt>Alinhamento hoje</dt><dd><span data-draw="v" data-source="horizontes" data-field="alinhamento" data-where="chave=120-Recanto">—</span> <span class="rh-sub">noites</span></dd>
+        </dl>
+      </article>
+      <article class="rh-card" id="h360" data-embeddable>
+        <div class="rh-top"><span class="rh-n">360 dias</span><span class="rh-sig" data-draw="v" data-source="horizontes" data-field="sinal_horizonte" data-where="chave=360-Recanto">—</span></div>
+        <p class="rh-role">Precificar pela nossa realidade · D121 a D360</p>
+        <dl>
+          <dt>Vendido</dt><dd><span data-draw="v" data-source="horizontes" data-field="ocupacao" data-where="chave=360-Recanto" data-fmt="pct">—</span> / <span data-draw="v" data-source="horizontes" data-field="ocupacao" data-where="chave=360-Villa" data-fmt="pct">—</span></dd>
+          <dt>Atrás da curva</dt><dd><span data-draw="v" data-source="horizontes" data-field="atras" data-where="chave=360-Recanto">—</span> / <span data-draw="v" data-source="horizontes" data-field="atras" data-where="chave=360-Villa">—</span></dd>
+          <dt>Preço × plano</dt><dd><span data-draw="v" data-source="horizontes" data-field="desvio_plano" data-where="chave=360-Recanto" data-fmt="sgn">—</span> / <span data-draw="v" data-source="horizontes" data-field="desvio_plano" data-where="chave=360-Villa" data-fmt="sgn">—</span></dd>
+          <dt>Alinhamento hoje</dt><dd><span data-draw="v" data-source="horizontes" data-field="alinhamento" data-where="chave=360-Recanto">—</span> <span class="rh-sub">noites</span></dd>
+        </dl>
+      </article>
+      <article class="rh-card" id="h720" data-embeddable>
+        <div class="rh-top"><span class="rh-n">720 dias</span><span class="rh-sig" data-draw="v" data-source="horizontes" data-field="sinal_horizonte" data-where="chave=720-Recanto">—</span></div>
+        <p class="rh-role">Base de mercado da categoria · D361 a D720</p>
+        <dl>
+          <dt>Vendido</dt><dd><span data-draw="v" data-source="horizontes" data-field="ocupacao" data-where="chave=720-Recanto" data-fmt="pct">—</span> / <span data-draw="v" data-source="horizontes" data-field="ocupacao" data-where="chave=720-Villa" data-fmt="pct">—</span></dd>
+          <dt>Atrás da curva</dt><dd><span data-draw="v" data-source="horizontes" data-field="atras" data-where="chave=720-Recanto">—</span> / <span data-draw="v" data-source="horizontes" data-field="atras" data-where="chave=720-Villa">—</span></dd>
+          <dt>Preço × plano</dt><dd><span data-draw="v" data-source="horizontes" data-field="desvio_plano" data-where="chave=720-Recanto" data-fmt="sgn">—</span> / <span data-draw="v" data-source="horizontes" data-field="desvio_plano" data-where="chave=720-Villa" data-fmt="sgn">—</span></dd>
+          <dt>Alinhamento hoje</dt><dd><span data-draw="v" data-source="horizontes" data-field="alinhamento" data-where="chave=720-Recanto">—</span> <span class="rh-sub">noites</span></dd>
+        </dl>
+      </article>
+    </div>
+    <section id="recomendacoes" class="pb-panel" data-embeddable>
+      <h2>O que fazer em cada horizonte</h2>
+      <ol class="rh-recs" data-draw="recs" data-source="recomendacoes"></ol>
+    </section>
+    <section id="ocupacao-noites" class="pb-panel" data-embeddable>
+      <h2>Ocupação vendida por noite, próximos 120 dias</h2>
+      <p class="pb-legend"><span><i style="background:var(--pb-c0);height:3px"></i>Recanto</span><span><i style="background:var(--pb-c1);height:3px"></i>Villa</span></p>
+      <div class="pb-chart" data-draw="ocup" data-source="ocup_noite"></div>
+    </section>
+    <section id="acoes" class="pb-panel" data-embeddable>
+      <h2>Alinhamento ao plano de hoje (61 a 720 dias)</h2>
+      <p class="pb-note">Noites fora da faixa do plano ganham piso ou teto todo dia; na revisão funda (segundas), um passo de até 10% rumo ao alvo. Noites com ordem do dono, feriados, pacotes e esgotadas ficam fora.</p>
+      <div class="pb-scroll">
+        <table data-source="acoes" data-row-key="chave">
+          <thead><tr><th class="pb-l" data-field="quarto">Suíte</th><th class="pb-l" data-field="data">Noite</th><th class="pb-l" data-field="horizonte">Horizonte</th><th data-field="preco_antes">Hoje</th><th data-field="min_price">Piso</th><th data-field="max_price">Teto</th><th data-field="preco_estimado">Estimado</th></tr></thead>
+          <tbody data-draw="acoes"></tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+
+  <details>
+    <summary>Definições e fontes</summary>
+    <p><b>Ocupação vendida:</b> suítes-noite vendidas ou bloqueadas ÷ suítes-noite à venda no Beds24 (Recanto 16 suítes, Villa 15, com a Mansão). <b>Meta:</b> ocupação e receita alvo do plano de 24 meses (cenário meta), proporcional aos dias do mês dentro do painel. <b>Receita no livro:</b> valor das reservas confirmadas no PriceLabs, por noite de estadia (o Beds24 não está mandando valores; reservas diretas e muito recentes podem faltar). <b>Mercado típico:</b> ocupação final do mercado no mesmo mês do último ano medido, e diária média do mercado (PriceLabs). <b>Concorrentes:</b> busca oficial da Booking, 3 km do Capivari, hidromassagem, café incluído, 2 adultos; as 10 primeiras propriedades de cada busca. <b>Demanda:</b> pesquisa de sazonalidade de Campos do Jordão (feriados, eventos, estações e mercado). <b>Análises:</b> escritas pela IA (Claude) a partir destes números.</p>
+  </details>
+</div>
+
+<script>
+{
+  const MES0 = '2027-01';
+  const NOMES = {Q7: 'Moinhos', Q2: 'Panorâmica II', Double: 'Panorâmica I', Afrodite: 'Afrodite', VK7: 'King Spa 7', VK2: 'King Spa 2', Balcony: 'Mansão'};
+  const PZ = {Ambas: 'Recanto e Villa', Recanto: 'Recanto dos Moinhos', Villa: 'Villa Dolce Amore'};
+  const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  const nf0 = new Intl.NumberFormat('pt-BR', {maximumFractionDigits: 0});
+  const num = (v) => (v == null || v === '' || isNaN(+v)) ? null : +v;
+  const brl = (v) => num(v) == null ? '—' : 'R$ ' + nf0.format(Math.round(+v));
+  const brlk = (v) => { const n = num(v); if (n == null) return '—'; return Math.abs(n) >= 1e6 ? 'R$ ' + (n / 1e6).toFixed(2).replace('.', ',') + ' mi' : Math.abs(n) >= 1e4 ? 'R$ ' + nf0.format(Math.round(n / 1000)) + ' mil' : brl(n); };
+  const pct = (v) => num(v) == null ? '—' : Math.round(+v * 100) + '%';
+  const pp = (v) => num(v) == null ? '—' : (+v >= 0 ? '+' : '−') + Math.abs(Math.round(+v * 100)) + ' p.p. da meta';
+  const idx = (v) => num(v) == null ? '—' : (+v).toFixed(2).replace('.', ',');
+  const int = (v) => num(v) == null ? '—' : nf0.format(+v);
+  const sgn = (v) => num(v) == null ? '—' : (+v > 0 ? '+' : '') + Math.round(+v * 100) + '%';
+  const dataBR = (s) => s ? d3.utcFormat('%d/%m/%y')(new Date(s.slice(0, 10) + 'T00:00:00Z')) : '—';
+  const dataISO = (s) => s ? d3.utcFormat('%d/%m/%Y')(new Date(String(s).slice(0, 10) + 'T00:00:00Z')) : '—';
+  const txt = (v) => v == null || v === '' ? '—' : String(v);
+  const FMT = {pct, pp, brl, brlk, idx, int, sgn, data: dataBR, dataiso: dataISO, txt};
+  const nomeMes = (m) => { if (!m) return '—'; const [y, mm] = m.split('-'); return MESES[+mm - 1] + ' de ' + y; };
+
+  const root = document.getElementById('dash-root');
+  if (root) { root.style.setProperty('--pb-c0', dash.colors[0]); root.style.setProperty('--pb-c1', dash.colors[1]); root.style.setProperty('--pb-c2', dash.colors[2] || dash.colors[0]); }
+
+  const P = () => { const p = dash.params() || {}; return {mes: p.mes || MES0, pousada: p.pousada || 'Ambas'}; };
+  const mesesLista = () => { const r = dash.data('meses_painel'); return r.status === 'ok' ? [...new Set(r.data.map((x) => x.mes))].sort() : []; };
+  const linhaMes = (mes, pz) => { const r = dash.data('meses_painel'); return r.status === 'ok' ? r.data.find((x) => x.chave === `${mes}|${pz}`) : null; };
+  // Ocupação e receita só ganham cor quando o mês já está perto (a IA dá sinal bom, atenção ou ruim);
+  // longe da data, vendido baixo é o normal e não deve aparecer em vermelho.
+  const PERTO = new Set(['bom', 'atencao', 'ruim']);
+  const perto = (chave) => { const a = dash.data('analises_ia'); if (a.status !== 'ok') return false; const r = a.data.find((x) => x.chave === chave); return !!(r && PERTO.has(r.sinal)); };
+  const corClasse = (tipo, v, chave) => {
+    const n = num(v); if (n == null) return '';
+    if ((tipo === 'maior' || tipo === 'meta') && chave && !perto(chave)) return '';
+    if (tipo === 'maior') return n >= -0.02 ? 'pb-ok' : n >= -0.1 ? 'pb-warn' : 'pb-bad';
+    if (tipo === 'meta') return n >= 0.6 ? 'pb-ok' : n >= 0.3 ? 'pb-warn' : 'pb-bad';
+    if (tipo === 'indice') return n <= 1.15 ? 'pb-ok' : n <= 1.5 ? 'pb-warn' : 'pb-bad';
+    return '';
+  };
+
+  // ---------------------------------------------------------------- abas, filtros e links
+  const TABS = ['visao', 'mes-a-mes', 'mercado', 'datas', 'ia', 'horizontes'];
+  function abrir(id, link) {
+    if (!TABS.includes(id)) return;
+    for (const t of TABS) document.querySelectorAll('#' + t).forEach((s) => { s.hidden = t !== id; });
+    document.querySelectorAll('.pb-tabs [data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === id)));
+    if (link) dash.setLink(id);
+  }
+  document.querySelectorAll('.pb-tabs [data-tab]').forEach((b) => b.addEventListener('click', () => abrir(b.dataset.tab, true)));
+  const h = (location.hash || '').slice(1);
+  if (TABS.includes(h)) abrir(h, false);
+  else if (h) { const el = document.getElementById(h); const sec = el && el.closest('.pb-sec'); if (sec && TABS.includes(sec.id)) abrir(sec.id, false); }
+
+  const passo = (d) => { const ms = mesesLista(); const i = ms.indexOf(P().mes); const j = Math.min(ms.length - 1, Math.max(0, i + d)); if (ms[j]) dash.setParams({mes: ms[j]}); };
+  document.querySelectorAll('#mes-ant').forEach((b) => b.addEventListener('click', () => passo(-1)));
+  document.querySelectorAll('#mes-prox').forEach((b) => b.addEventListener('click', () => passo(1)));
+  document.querySelectorAll('#sel-pousada').forEach((s) => s.addEventListener('change', () => dash.setParams({pousada: s.value})));
+  dash.onData(() => { document.querySelectorAll('#sel-pousada').forEach((s) => { if (document.activeElement !== s) s.value = P().pousada; }); });
+
+  let soMes = false;
+  document.querySelectorAll('#so-mes').forEach((c) => c.addEventListener('change', () => { soMes = c.checked; dash.draw('t-datas'); }));
+
+  let antes = null;
+  window.addEventListener('beforeprint', () => { if (antes) return; antes = TABS.find((t) => { const s = document.getElementById(t); return s && !s.hidden; }) || 'visao'; for (const t of TABS) document.querySelectorAll('#' + t).forEach((s) => { s.hidden = false; }); });
+  window.addEventListener('afterprint', () => { if (!antes) return; const a = antes; antes = null; abrir(a, false); });
+
+  dash.draw('selmes', (sel) => {
+    const r = dash.data('meses_painel');
+    const ms = r.status === 'ok' ? [...new Map(r.data.map((x) => [x.mes, x.rotulo])).entries()].sort() : [];
+    sel.replaceChildren(...ms.map(([m, l]) => new Option(l, m)));
+    sel.value = P().mes;
+    sel.onchange = () => dash.setParams({mes: sel.value});
+  });
+
+  dash.draw('mesnome', (el) => { el.textContent = nomeMes(P().mes); });
+  dash.draw('pznome', (el) => { el.textContent = PZ[P().pousada] || P().pousada; });
+
+  dash.draw('kpi', (el) => {
+    const {mes, pousada} = P();
+    const r = dash.data('meses_painel');
+    el.classList.toggle('dash-skeleton', r.status === 'loading');
+    el.setAttribute('data-where', 'chave=' + `${mes}|${pousada}`);
+    const row = r.status === 'ok' ? r.data.find((x) => x.chave === `${mes}|${pousada}`) : null;
+    const v = row ? row[el.dataset.field] : null;
+    el.textContent = (FMT[el.dataset.fmt] || txt)(v);
+    el.classList.remove('pb-ok', 'pb-warn', 'pb-bad');
+    const c = el.dataset.cor ? corClasse(el.dataset.cor, v, `${mes}|${pousada}`) : '';
+    if (c) el.classList.add(c);
+  });
+
+  dash.draw('cell', (el) => {
+    const r = dash.data(el.dataset.source);
+    el.classList.toggle('dash-skeleton', r.status === 'loading');
+    const row = r.status === 'ok' ? r.data[+el.dataset.row || 0] : null;
+    el.textContent = (FMT[el.dataset.fmt] || txt)(row ? row[el.dataset.field] : null);
+  });
+
+  // ---------------------------------------------------------------- utilidades de gráfico
+  function eixo(g, ax) {
+    g.call(ax);
+    g.selectAll('.domain').attr('stroke', 'var(--cds-chart-axis)');
+    g.selectAll('.tick line').attr('stroke', 'var(--cds-chart-grid)');
+  }
+  function dica(el) { const t = document.createElement('div'); t.className = 'pb-tip'; t.hidden = true; el.append(t); return t; }
+  function mostrar(tip, el, linhas, x, y) {
+    tip.replaceChildren(...linhas.map((l, i) => { const d = document.createElement('div'); if (i === 0) { const b = document.createElement('b'); b.textContent = l; d.append(b); } else d.textContent = l; return d; }));
+    tip.hidden = false;
+    const W = el.clientWidth;
+    tip.style.left = Math.max(0, Math.min(W - tip.offsetWidth - 2, x + 12)) + 'px';
+    tip.style.top = Math.max(0, y - 10) + 'px';
+  }
+  const rotM = (m) => { const [y, mm] = m.split('-'); return ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'][+mm - 1] + '/' + y.slice(2); };
+
+  function barrasMes(el, rows, cfg) {
+    el.replaceChildren();
+    if (!rows.length) { el.textContent = 'Sem dados.'; return; }
+    const W = el.clientWidth || 360, H = 250, m = {t: 10, r: 8, b: 30, l: cfg.left || 44};
+    const x = d3.scaleBand().domain(rows.map((d) => d.mes)).range([m.l, W - m.r]).padding(0.18);
+    const ymax = cfg.ymax || (d3.max(rows, (d) => Math.max(...cfg.chaves.map((k) => num(d[k]) || 0))) * 1.1) || 1;
+    const y = d3.scaleLinear().domain([0, ymax]).nice().range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', cfg.label);
+    const passoX = Math.max(1, Math.ceil(rows.length / Math.max(3, Math.floor(W / 52))));
+    eixo(svg.append('g').attr('transform', `translate(0,${H - m.b})`), d3.axisBottom(x).tickValues(rows.map((d) => d.mes).filter((_, i) => i % passoX === 0)).tickFormat(rotM).tickSizeOuter(0));
+    const gy = svg.append('g').attr('transform', `translate(${m.l},0)`);
+    eixo(gy, d3.axisLeft(y).ticks(5).tickFormat(cfg.yfmt));
+    gy.selectAll('.tick line').attr('x2', W - m.l - m.r);
+    const sel = P().mes;
+    cfg.desenhar(svg, x, y, rows, sel, H, m);
+    const tip = dica(el);
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', (d) => x(d.mes) - x.step() * x.paddingInner() / 2).attr('width', x.step()).attr('y', m.t).attr('height', H - m.t - m.b)
+      .attr('fill', 'transparent').style('cursor', 'pointer')
+      .on('pointermove', (ev, d) => { const [px, py] = d3.pointer(ev, el); mostrar(tip, el, cfg.dica(d), px, py); })
+      .on('pointerleave', () => { tip.hidden = true; })
+      .on('click', (ev, d) => dash.setParams({mes: d.mes}));
+  }
+
+  dash.draw('g-ocup', (el) => {
+    const r = dash.data('meses_painel');
+    if (r.status === 'error') { el.textContent = 'Não foi possível carregar os meses.'; return; }
+    if (r.status !== 'ok') { el.replaceChildren(); return; }
+    const pz = P().pousada;
+    const rows = r.data.filter((d) => d.pousada === pz).sort((a, b) => a.mes < b.mes ? -1 : 1);
+    barrasMes(el, rows, {
+      chaves: ['ocupacao', 'meta_ocupacao', 'mercado_ocupacao_tipica'], ymax: 1, yfmt: (v) => Math.round(v * 100) + '%',
+      label: `Ocupação vendida, meta do plano e ocupação típica do mercado por mês, ${PZ[pz]}`,
+      desenhar: (svg, x, y, rows, sel, H, m) => {
+        svg.append('g').selectAll('rect').data(rows.filter((d) => num(d.ocupacao) != null)).join('rect')
+          .attr('x', (d) => x(d.mes)).attr('width', x.bandwidth()).attr('y', (d) => y(+d.ocupacao)).attr('height', (d) => Math.max(0, y(0) - y(+d.ocupacao)))
+          .attr('rx', 2).style('fill', 'var(--pb-c0)').style('opacity', (d) => d.mes === sel ? 1 : 0.55);
+        svg.append('g').selectAll('line').data(rows.filter((d) => num(d.meta_ocupacao) != null)).join('line')
+          .attr('x1', (d) => x(d.mes) - 2).attr('x2', (d) => x(d.mes) + x.bandwidth() + 2).attr('y1', (d) => y(+d.meta_ocupacao)).attr('y2', (d) => y(+d.meta_ocupacao))
+          .attr('stroke', 'var(--cds-chart-reference)').attr('stroke-width', 2.5);
+        const pts = rows.filter((d) => num(d.mercado_ocupacao_tipica) != null);
+        svg.append('path').datum(pts).attr('fill', 'none').style('stroke', 'var(--pb-c1)').attr('stroke-width', 2)
+          .attr('d', d3.line().x((d) => x(d.mes) + x.bandwidth() / 2).y((d) => y(+d.mercado_ocupacao_tipica)));
+        svg.append('g').selectAll('circle').data(pts).join('circle').attr('r', 3).attr('cx', (d) => x(d.mes) + x.bandwidth() / 2).attr('cy', (d) => y(+d.mercado_ocupacao_tipica)).style('fill', 'var(--pb-c1)');
+      },
+      dica: (d) => [d.rotulo, `Vendido: ${pct(d.ocupacao)} (${int(d.vendidas)} de ${int(d.oferta)})`, `Meta: ${pct(d.meta_ocupacao)}`, `Mercado típico: ${pct(d.mercado_ocupacao_tipica)}`],
+    });
+  });
+
+  dash.draw('g-receita', (el) => {
+    const r = dash.data('meses_painel');
+    if (r.status === 'error') { el.textContent = 'Não foi possível carregar os meses.'; return; }
+    if (r.status !== 'ok') { el.replaceChildren(); return; }
+    const pz = P().pousada;
+    const rows = r.data.filter((d) => d.pousada === pz).sort((a, b) => a.mes < b.mes ? -1 : 1);
+    barrasMes(el, rows, {
+      chaves: ['receita_livro', 'meta_receita'], left: 54, yfmt: (v) => v >= 1000 ? nf0.format(v / 1000) + ' mil' : nf0.format(v),
+      label: `Receita no livro e meta de receita por mês, ${PZ[pz]}`,
+      desenhar: (svg, x, y, rows, sel) => {
+        svg.append('g').selectAll('rect').data(rows.filter((d) => num(d.meta_receita) != null)).join('rect')
+          .attr('x', (d) => x(d.mes)).attr('width', x.bandwidth()).attr('y', (d) => y(+d.meta_receita)).attr('height', (d) => Math.max(0, y(0) - y(+d.meta_receita)))
+          .attr('rx', 2).attr('fill', 'none').attr('stroke', 'var(--cds-chart-reference)').attr('stroke-width', 1.5);
+        svg.append('g').selectAll('rect').data(rows.filter((d) => num(d.receita_livro) > 0)).join('rect')
+          .attr('x', (d) => x(d.mes) + 2).attr('width', Math.max(1, x.bandwidth() - 4)).attr('y', (d) => y(+d.receita_livro)).attr('height', (d) => Math.max(0, y(0) - y(+d.receita_livro)))
+          .attr('rx', 2).style('fill', 'var(--pb-c0)').style('opacity', (d) => d.mes === sel ? 1 : 0.55);
+      },
+      dica: (d) => [d.rotulo, `No livro: ${brl(d.receita_livro)}`, `Meta: ${brl(d.meta_receita)}`, `Atingido: ${pct(d.atingimento_receita)}`],
+    });
+  });
+
+  dash.draw('g-mercado', (el) => {
+    const r = dash.data('meses_painel');
+    if (r.status === 'error') { el.textContent = 'Não foi possível carregar os meses.'; return; }
+    if (r.status !== 'ok') { el.replaceChildren(); return; }
+    const pz = P().pousada;
+    const rows = r.data.filter((d) => d.pousada === pz).sort((a, b) => a.mes < b.mes ? -1 : 1);
+    barrasMes(el, rows, {
+      chaves: ['mercado_ocupacao_tipica', 'meta_ocupacao'], ymax: 1, yfmt: (v) => Math.round(v * 100) + '%',
+      label: `Ocupação típica do mercado e nossa meta por mês, ${PZ[pz]}`,
+      desenhar: (svg, x, y, rows, sel) => {
+        svg.append('g').selectAll('rect').data(rows.filter((d) => num(d.mercado_ocupacao_tipica) != null)).join('rect')
+          .attr('x', (d) => x(d.mes)).attr('width', x.bandwidth()).attr('y', (d) => y(+d.mercado_ocupacao_tipica)).attr('height', (d) => Math.max(0, y(0) - y(+d.mercado_ocupacao_tipica)))
+          .attr('rx', 2).style('fill', 'var(--pb-c1)').style('opacity', (d) => d.mes === sel ? 1 : 0.55);
+        svg.append('g').selectAll('line').data(rows.filter((d) => num(d.meta_ocupacao) != null)).join('line')
+          .attr('x1', (d) => x(d.mes) - 2).attr('x2', (d) => x(d.mes) + x.bandwidth() + 2).attr('y1', (d) => y(+d.meta_ocupacao)).attr('y2', (d) => y(+d.meta_ocupacao))
+          .attr('stroke', 'var(--cds-chart-reference)').attr('stroke-width', 2.5);
+      },
+      dica: (d) => [d.rotulo, `Mercado típico: ${pct(d.mercado_ocupacao_tipica)}`, `Diária média do mercado: ${brl(d.mercado_adr_tipico)}`, `Nossa meta: ${pct(d.meta_ocupacao)}`],
+    });
+  });
+
+  dash.draw('g-preco', (el) => {
+    const r = dash.data('meses_painel');
+    if (r.status === 'error') { el.textContent = 'Não foi possível carregar os meses.'; return; }
+    if (r.status !== 'ok') { el.replaceChildren(); return; }
+    const pz = P().pousada, cat = el.dataset.cat;
+    const kN = cat === 'semana' ? 'nosso_semana' : 'nosso_fds', kM = cat === 'semana' ? 'conc_semana_mediana' : 'conc_fds_mediana';
+    const kLo = cat === 'semana' ? 'conc_semana_p25' : 'conc_fds_p25', kHi = cat === 'semana' ? null : 'conc_fds_p75';
+    const rows = r.data.filter((d) => d.pousada === pz && num(d[kM]) != null).sort((a, b) => a.mes < b.mes ? -1 : 1);
+    el.replaceChildren();
+    if (!rows.length) { el.textContent = 'Sem estadias pesquisadas para esta escolha.'; return; }
+    const W = el.clientWidth || 360, H = 250, m = {t: 10, r: 10, b: 30, l: 52};
+    const x = d3.scalePoint().domain(rows.map((d) => d.mes)).range([m.l + 8, W - m.r - 8]);
+    const ymax = d3.max(rows, (d) => Math.max(num(d[kN]) || 0, num(d[kM]) || 0, kHi ? num(d[kHi]) || 0 : 0)) * 1.12;
+    const y = d3.scaleLinear().domain([0, ymax]).nice().range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+      .attr('aria-label', `Preço por noite do nosso menor quarto e mediana dos concorrentes, ${cat === 'semana' ? 'dia de semana' : 'fim de semana'}, ${PZ[pz]}, 2027`);
+    const passoX = Math.max(1, Math.ceil(rows.length / Math.max(3, Math.floor(W / 52))));
+    eixo(svg.append('g').attr('transform', `translate(0,${H - m.b})`), d3.axisBottom(x).tickValues(rows.map((d) => d.mes).filter((_, i) => i % passoX === 0)).tickFormat(rotM).tickSizeOuter(0));
+    const gy = svg.append('g').attr('transform', `translate(${m.l},0)`);
+    eixo(gy, d3.axisLeft(y).ticks(5).tickFormat((v) => 'R$ ' + nf0.format(v)));
+    gy.selectAll('.tick line').attr('x2', W - m.l - m.r);
+    const lo = (d) => num(d[kLo]), hi = (d) => kHi ? num(d[kHi]) : num(d[kM]);
+    const banda = rows.filter((d) => lo(d) != null && hi(d) != null);
+    svg.append('path').datum(banda).style('fill', 'color-mix(in srgb, var(--cds-chart-reference) 22%, transparent)')
+      .attr('d', d3.area().x((d) => x(d.mes)).y0((d) => y(lo(d))).y1((d) => y(hi(d))));
+    svg.append('path').datum(rows).attr('fill', 'none').attr('stroke', 'var(--cds-chart-reference)').attr('stroke-width', 2).attr('stroke-dasharray', '5 3')
+      .attr('d', d3.line().x((d) => x(d.mes)).y((d) => y(+d[kM])));
+    const nos = rows.filter((d) => num(d[kN]) != null);
+    svg.append('path').datum(nos).attr('fill', 'none').style('stroke', 'var(--pb-c0)').attr('stroke-width', 2)
+      .attr('d', d3.line().x((d) => x(d.mes)).y((d) => y(+d[kN])));
+    svg.append('g').selectAll('circle').data(nos).join('circle').attr('r', (d) => d.mes === P().mes ? 5 : 3).attr('cx', (d) => x(d.mes)).attr('cy', (d) => y(+d[kN])).style('fill', 'var(--pb-c0)');
+    const tip = dica(el);
+    const step = rows.length > 1 ? x(rows[1].mes) - x(rows[0].mes) : 40;
+    svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (d) => x(d.mes) - step / 2).attr('width', step).attr('y', m.t).attr('height', H - m.t - m.b)
+      .attr('fill', 'transparent').style('cursor', 'pointer')
+      .on('pointermove', (ev, d) => { const [px, py] = d3.pointer(ev, el); mostrar(tip, el, [d.rotulo, `Nosso: ${brl(d[kN])}`, `Mediana dos concorrentes: ${brl(d[kM])}`, `25% mais baratos até ${brl(d[kLo])}`, `Índice: ${idx(d[cat === 'semana' ? 'indice_semana' : 'indice_fds'])}`], px, py); })
+      .on('pointerleave', () => { tip.hidden = true; })
+      .on('click', (ev, d) => dash.setParams({mes: d.mes}));
+  });
+
+  dash.draw('g-strip', (el) => {
+    const c = dash.data('concorrentes'), e = dash.data('estadias_conc');
+    if (c.status === 'error' || e.status === 'error') { el.textContent = 'Não foi possível carregar os concorrentes.'; return; }
+    if (c.status !== 'ok' || e.status !== 'ok') { el.replaceChildren(); return; }
+    const mes = P().mes;
+    const est = e.data.filter((x) => x.mes === mes).sort((a, b) => a.checkin < b.checkin ? -1 : 1);
+    el.replaceChildren();
+    if (!est.length) { el.textContent = 'Nenhuma estadia pesquisada neste mês (a varredura cobre jan a dez de 2027).'; return; }
+    const W = el.clientWidth || 360, linhaH = 46, m = {t: 8, r: 16, b: 28, l: Math.min(190, W * 0.38)};
+    const H = m.t + m.b + linhaH * est.length;
+    const precos = c.data.filter((x) => x.mes === mes && num(x.preco_noite) != null).map((x) => +x.preco_noite);
+    const xmax = Math.max(d3.max(precos) || 1, d3.max(est, (x) => num(x.villa_comparado) || 0)) * 1.08;
+    const x = d3.scaleLinear().domain([0, xmax]).nice().range([m.l, W - m.r]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+      .attr('aria-label', `Preço por noite de cada concorrente nas estadias de ${nomeMes(mes)}, com o Recanto e a Villa`);
+    const gx = svg.append('g').attr('transform', `translate(0,${H - m.b})`);
+    eixo(gx, d3.axisBottom(x).ticks(Math.max(3, Math.floor((W - m.l) / 80))).tickFormat((v) => 'R$ ' + nf0.format(v)));
+    gx.selectAll('.tick line').attr('y2', -(H - m.t - m.b));
+    const tip = dica(el);
+    est.forEach((s, i) => {
+      const cy = m.t + linhaH * i + linhaH / 2;
+      const rot = `${dataBR(s.checkin)} · ${s.noites} ${s.noites > 1 ? 'noites' : 'noite'} · ${s.ocasiao}`;
+      svg.append('text').attr('x', m.l - 8).attr('y', cy + 4).attr('text-anchor', 'end').text(rot.length > 34 ? rot.slice(0, 33) + '…' : rot);
+      if (num(s.mediana) != null) svg.append('line').attr('x1', x(+s.mediana)).attr('x2', x(+s.mediana)).attr('y1', cy - 14).attr('y2', cy + 14).attr('stroke', 'var(--cds-chart-reference)').attr('stroke-width', 2);
+      const hs = c.data.filter((h) => h.estadia === s.estadia && num(h.preco_noite) != null);
+      svg.append('g').selectAll('circle').data(hs).join('circle')
+        .attr('cx', (h) => x(+h.preco_noite)).attr('cy', (h) => cy + (h.nosso ? 0 : ((h.hotel_id % 5) - 2) * 3)).attr('r', (h) => h.nosso ? 6 : 4.5)
+        .style('fill', (h) => h.nosso === 'Recanto' ? 'var(--pb-c0)' : 'var(--cds-chart-muted)').attr('stroke', 'var(--color-panel)').attr('stroke-width', 1.5)
+        .on('pointermove', (ev, h) => { const [px, py] = d3.pointer(ev, el); mostrar(tip, el, [h.hotel, `${brl(h.preco_noite)} por noite`, `Nota ${h.nota == null ? '—' : String(h.nota).replace('.', ',')} · ${h.distancia_km == null ? '—' : String(h.distancia_km).replace('.', ',') + ' km'}`, `Hidro no quarto: ${h.hidro_no_quarto}`], px, py); })
+        .on('pointerleave', () => { tip.hidden = true; });
+      if (num(s.villa_comparado) != null) svg.append('circle').attr('cx', x(+s.villa_comparado)).attr('cy', cy).attr('r', 6).attr('fill', 'none').style('stroke', 'var(--pb-c1)').attr('stroke-width', 2.5)
+        .on('pointermove', (ev) => { const [px, py] = d3.pointer(ev, el); mostrar(tip, el, ['Villa (estimado)', `${brl(s.villa_comparado)} por noite`, 'Mansão × 0,65; a Villa não aparece na busca'], px, py); })
+        .on('pointerleave', () => { tip.hidden = true; });
+    });
+  });
+
+  dash.calc('conc_mes', {
+    title: 'Concorrentes no mês escolhido',
+    description: 'Preço por noite de cada concorrente, por mês, nas estadias pesquisadas (média quando há mais de uma estadia do mesmo tipo no mês).',
+    inputs: ['concorrentes'],
+    fn: (concorrentes) => {
+      const m = new Map();
+      for (const h of concorrentes) {
+        if (h.nosso) continue;
+        const k = h.mes + '|' + h.hotel_id;
+        const a = m.get(k) || {chave: k, mes: h.mes, hotel_id: h.hotel_id, hotel: h.hotel, nota: h.nota, avaliacoes: h.avaliacoes, distancia_km: h.distancia_km, hidro: h.hidro_no_quarto, s: [], f: [], r: []};
+        const p = h.preco_noite == null ? null : +h.preco_noite;
+        if (p != null) (h.categoria === 'semana' ? a.s : h.categoria === 'fim de semana' ? a.f : a.r).push(p);
+        m.set(k, a);
+      }
+      const med = (v) => v.length ? Math.round(v.reduce((x, y) => x + y, 0) / v.length) : null;
+      return [...m.values()].map((a) => ({chave: a.chave, mes: a.mes, hotel_id: a.hotel_id, hotel: a.hotel, nota: a.nota, avaliacoes: a.avaliacoes, distancia_km: a.distancia_km, hidro: a.hidro, semana: med(a.s), fds: med(a.f), feriado: med(a.r)}));
+    },
+  });
+
+  dash.draw('t-conc', (el) => {
+    const r = dash.data('conc_mes');
+    if (r.status !== 'ok' || !Array.isArray(r.data)) { el.replaceChildren(); return; }
+    const mes = P().mes;
+    const rows = r.data.filter((x) => x.mes === mes).sort((a, b) => (a.fds ?? a.semana ?? 1e9) - (b.fds ?? b.semana ?? 1e9));
+    if (!rows.length) { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 8; td.className = 'pb-l'; td.textContent = 'Nenhuma estadia pesquisada neste mês.'; tr.append(td); el.replaceChildren(tr); return; }
+    el.replaceChildren(...rows.map((x) => {
+      const tr = document.createElement('tr'); tr.dataset.key = encodeURIComponent(x.chave);
+      const cel = [[x.hotel, 'pb-l'], [x.nota == null ? '—' : String(x.nota).replace('.', ',')], [int(x.avaliacoes)], [x.distancia_km == null ? '—' : String(x.distancia_km).replace('.', ',') + ' km'], [brl(x.semana)], [brl(x.fds)], [brl(x.feriado)], [x.hidro, 'pb-l']];
+      for (const [t, c] of cel) { const td = document.createElement('td'); td.textContent = t; if (c) td.className = c; tr.append(td); }
+      return tr;
+    }));
+  });
+
+  dash.draw('t-meses', (el) => {
+    const r = dash.data('meses_painel');
+    if (r.status !== 'ok') { el.replaceChildren(); return; }
+    const {mes, pousada} = P();
+    const rows = r.data.filter((d) => d.pousada === pousada).sort((a, b) => a.mes < b.mes ? -1 : 1);
+    el.replaceChildren(...rows.map((d) => {
+      const tr = document.createElement('tr'); tr.dataset.key = encodeURIComponent(d.chave);
+      if (d.mes === mes) tr.className = 'pb-sel';
+      tr.addEventListener('click', () => dash.setParams({mes: d.mes}));
+      const cel = [[d.rotulo, 'pb-l'], [pct(d.ocupacao)], [pct(d.meta_ocupacao)], [num(d.gap_ocupacao) == null ? '—' : (d.gap_ocupacao >= 0 ? '+' : '−') + Math.abs(Math.round(d.gap_ocupacao * 100)) + ' p.p.', corClasse('maior', d.gap_ocupacao, d.chave)],
+        [brl(d.receita_livro)], [brl(d.meta_receita)], [pct(d.atingimento_receita), corClasse('meta', d.atingimento_receita, d.chave)],
+        [brl(d.nosso_semana)], [brl(d.conc_semana_mediana)], [idx(d.indice_semana), corClasse('indice', d.indice_semana)],
+        [brl(d.nosso_fds)], [brl(d.conc_fds_mediana)], [idx(d.indice_fds), corClasse('indice', d.indice_fds)],
+        [pct(d.mercado_ocupacao_tipica)], [brl(d.mercado_adr_tipico)], [txt(d.demanda), 'pb-l'], [int(d.n_eventos)]];
+      for (const [t, c] of cel) { const td = document.createElement('td'); td.textContent = t; if (c) td.className = c; tr.append(td); }
+      return tr;
+    }));
+  });
+
+  // ---------------------------------------------------------------- calendário do mês
+  let detalheNoite = '';
+  const NIV = {'muito baixa': 1, baixa: 2, 'média': 3, alta: 4, 'muito alta': 5};
+  const ALFA = {1: 10, 2: 25, 3: 42, 4: 62, 5: 85};
+  dash.draw('cal', (el) => {
+    const r = dash.data('dias');
+    if (r.status === 'error') { el.textContent = 'Não foi possível carregar as noites.'; return; }
+    if (r.status !== 'ok') { el.replaceChildren(); return; }
+    const {mes, pousada} = P();
+    const ds = r.data.filter((d) => d.mes === mes);
+    el.replaceChildren();
+    const grid = document.createElement('div'); grid.className = 'pb-cal';
+    grid.setAttribute('role', 'grid'); grid.setAttribute('aria-label', `Noites de ${nomeMes(mes)}`);
+    for (const n of ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom']) { const h = document.createElement('div'); h.className = 'pb-dow'; h.textContent = n; grid.append(h); }
+    const [y, mm] = mes.split('-').map(Number);
+    const primeiro = new Date(Date.UTC(y, mm - 1, 1));
+    const vazio = (primeiro.getUTCDay() + 6) % 7;
+    for (let i = 0; i < vazio; i++) grid.append(document.createElement('div'));
+    const nDias = new Date(Date.UTC(y, mm, 0)).getUTCDate();
+    const porDia = new Map(ds.map((d) => [d.dia, d]));
+    const estreito = (el.clientWidth || 600) < 620;
+    for (let dia = 1; dia <= nDias; dia++) {
+      const d = porDia.get(dia);
+      const cel = document.createElement('div'); cel.className = 'pb-day';
+      const dn = document.createElement('span'); dn.className = 'pb-dn'; dn.textContent = String(dia); cel.append(dn);
+      if (!d) { cel.style.opacity = '0.4'; grid.append(cel); continue; }
+      const lv = NIV[d.demanda] || 0;
+      if (lv) cel.style.background = `color-mix(in srgb, var(--pb-c0) ${ALFA[lv]}%, transparent)`;
+      if (d.tipo === 'feriado') cel.classList.add('pb-fer');
+      if (d.n_eventos > 0) { const ev = document.createElement('i'); ev.className = 'pb-ev'; cel.append(ev); }
+      const vend = pousada === 'Recanto' ? d.rec_vendidas : pousada === 'Villa' ? d.villa_vendidas : (d.rec_vendidas == null && d.villa_vendidas == null ? null : (d.rec_vendidas || 0) + (d.villa_vendidas || 0));
+      const ofer = pousada === 'Recanto' ? d.rec_oferta : pousada === 'Villa' ? d.villa_oferta : (d.rec_oferta == null && d.villa_oferta == null ? null : (d.rec_oferta || 0) + (d.villa_oferta || 0));
+      const oc = ofer ? vend / ofer : null;
+      const preco = pousada === 'Villa' ? d.villa_menor_publico : d.rec_menor_publico;
+      const l1 = document.createElement('span'); l1.textContent = oc == null ? (estreito ? '—' : 'fechado') : `${Math.round(oc * 100)}%${estreito ? '' : ' vendido'}`; cel.append(l1);
+      const l2 = document.createElement('span'); l2.textContent = preco == null ? '' : (estreito ? nf0.format(Math.round(preco)) : brl(preco)); cel.append(l2);
+      const ob = document.createElement('span'); ob.className = 'pb-ob'; const bi = document.createElement('i'); bi.style.width = `${Math.round((oc || 0) * 100)}%`; bi.style.background = 'var(--pb-c1)'; ob.append(bi); cel.append(ob);
+      cel.tabIndex = 0;
+      const detalhe = `${dataISO(d.data)} (${d.dow}) · ${d.tipo} · demanda ${d.demanda || '—'}${d.eventos ? ' · ' + d.eventos : ''} · Recanto ${d.rec_vendidas ?? '—'}/${d.rec_oferta ?? '—'} vendidas, Villa ${d.villa_vendidas ?? '—'}/${d.villa_oferta ?? '—'} · menor quarto público: Recanto ${brl(d.rec_menor_publico)}, Villa ${brl(d.villa_menor_publico)}`;
+      cel.setAttribute('aria-label', detalhe);
+      const mostrarDet = () => { detalheNoite = detalhe; dash.draw('cal-det'); };
+      cel.addEventListener('pointerenter', mostrarDet); cel.addEventListener('focus', mostrarDet); cel.addEventListener('click', mostrarDet);
+      grid.append(cel);
+    }
+    el.append(grid);
+  });
+  dash.draw('cal-det', (el) => {
+    const r = dash.data('dias');
+    el.classList.toggle('dash-skeleton', r.status === 'loading');
+    el.textContent = detalheNoite || 'Aponte ou toque numa noite para ver os detalhes: tipo, demanda, datas especiais, vendidas e preço.';
+  });
+
+  // ---------------------------------------------------------------- mapa de demanda de 24 meses
+  dash.draw('g-mapa', (el) => {
+    const r = dash.data('dias');
+    if (r.status === 'error') { el.textContent = 'Não foi possível carregar as noites.'; return; }
+    if (r.status !== 'ok') { el.replaceChildren(); return; }
+    el.replaceChildren();
+    const ms = [...new Set(r.data.map((d) => d.mes))].sort();
+    const W = el.clientWidth || 360, rowH = 16, m = {t: 18, r: 6, b: 6, l: 46};
+    const H = m.t + m.b + rowH * ms.length;
+    const cw = (W - m.l - m.r) / 31;
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'Mapa de demanda esperada por noite, 24 meses, com os feriados destacados');
+    for (let d = 1; d <= 31; d += (W < 500 ? 5 : 2)) svg.append('text').attr('x', m.l + (d - 0.5) * cw).attr('y', 12).attr('text-anchor', 'middle').text(String(d));
+    const sel = P().mes;
+    ms.forEach((mes, i) => {
+      const t = svg.append('text').attr('x', m.l - 6).attr('y', m.t + i * rowH + rowH * 0.72).attr('text-anchor', 'end').text(rotM(mes)).style('cursor', 'pointer');
+      if (mes === sel) t.style('font-weight', '600').style('fill', 'var(--color-fg)');
+      t.on('click', () => dash.setParams({mes}));
+    });
+    const tip = dica(el);
+    const mi = new Map(ms.map((m_, i) => [m_, i]));
+    svg.append('g').selectAll('rect').data(r.data).join('rect')
+      .attr('x', (d) => m.l + (d.dia - 1) * cw + 0.5).attr('y', (d) => m.t + mi.get(d.mes) * rowH + 1).attr('width', Math.max(1, cw - 1)).attr('height', rowH - 2).attr('rx', 2)
+      .style('fill', 'var(--pb-c0)').style('fill-opacity', (d) => (ALFA[NIV[d.demanda]] || 4) / 100)
+      .attr('stroke', (d) => d.tipo === 'feriado' ? 'var(--color-warn)' : (d.mes === sel ? 'var(--color-fg)' : 'none')).attr('stroke-width', (d) => d.tipo === 'feriado' ? 1.6 : 0.6)
+      .style('cursor', 'pointer')
+      .on('pointermove', (ev, d) => { const [px, py] = d3.pointer(ev, el); mostrar(tip, el, [`${dataISO(d.data)} (${d.dow})`, `Demanda: ${d.demanda || '—'} · ${d.tipo}`, d.eventos || (d.periodo || ''), `Vendido: Recanto ${pct(d.rec_ocupacao)} · Villa ${pct(d.villa_ocupacao)}`].filter(Boolean), px, py); })
+      .on('pointerleave', () => { tip.hidden = true; })
+      .on('click', (ev, d) => dash.setParams({mes: d.mes}));
+  });
+
+  dash.draw('t-datas', (el) => {
+    const r = dash.data('eventos');
+    if (r.status !== 'ok') { el.replaceChildren(); return; }
+    const mes = P().mes;
+    const rows = r.data.filter((e) => !soMes || (e.inicio.slice(0, 7) <= mes && e.fim.slice(0, 7) >= mes)).sort((a, b) => a.inicio < b.inicio ? -1 : 1);
+    el.replaceChildren(...rows.map((e) => {
+      const tr = document.createElement('tr'); tr.dataset.key = encodeURIComponent(e.chave);
+      if (e.inicio.slice(0, 7) <= mes && e.fim.slice(0, 7) >= mes) tr.className = 'pb-sel';
+      tr.addEventListener('click', () => dash.setParams({mes: e.inicio.slice(0, 7) < '2026-12' ? '2026-12' : e.inicio.slice(0, 7)}));
+      const quando = e.inicio === e.fim ? dataBR(e.inicio) : `${dataBR(e.inicio)} a ${dataBR(e.fim)}`;
+      const cel = [[quando, 'pb-l'], [e.nome, 'pb-wrap'], [e.tipo, 'pb-l'], [e.abrangencia, 'pb-l'], [txt(e.impacto), 'pb-l'], [int(e.noites)], [pct(e.rec_ocupacao)], [pct(e.villa_ocupacao)], [brl(e.rec_publico)], [brl(e.villa_publico)], [brl(e.conc_mediana)], [brl(e.recanto_booking)]];
+      for (const [t, c] of cel) { const td = document.createElement('td'); td.textContent = t; if (c) td.className = c; tr.append(td); }
+      return tr;
+    }));
+  });
+
+  // ---------------------------------------------------------------- análises da IA
+  const COR_SINAL = {bom: 'var(--color-ok)', atencao: 'var(--color-warn)', ruim: 'var(--color-bad)'};
+  function cartaoIA(a, completo) {
+    const art = document.createElement('article');
+    art.style.borderLeftColor = COR_SINAL[a.sinal] || 'var(--color-border-line)';
+    art.setAttribute('data-source', 'analises_ia'); art.setAttribute('data-where', 'chave=' + a.chave);
+    const h = document.createElement('h3'); h.textContent = a.titulo; art.append(h);
+    const p = document.createElement('p'); p.setAttribute('data-field', 'analise'); p.textContent = a.analise; art.append(p);
+    if (a.acoes) {
+      const k = document.createElement('p'); k.className = 'pb-k'; k.textContent = 'O que fazer'; art.append(k);
+      const ul = document.createElement('ul'); ul.setAttribute('data-field', 'acoes');
+      for (const t of a.acoes.split(' | ')) { const li = document.createElement('li'); li.textContent = t; ul.append(li); }
+      art.append(ul);
+    }
+    if (completo && a.riscos) {
+      const k = document.createElement('p'); k.className = 'pb-k'; k.textContent = 'Riscos'; art.append(k);
+      const ul = document.createElement('ul'); ul.setAttribute('data-field', 'riscos');
+      for (const t of a.riscos.split(' | ')) { const li = document.createElement('li'); li.textContent = t; ul.append(li); }
+      art.append(ul);
+    }
+    const f = document.createElement('p'); f.className = 'pb-k'; f.textContent = `${a.autor} · ${dataISO(a.gerado_em)}`; art.append(f);
+    return art;
+  }
+  dash.draw('ia-mes', (el) => {
+    const r = dash.data('analises_ia');
+    if (r.status === 'error') { el.textContent = 'Não foi possível carregar as análises.'; return; }
+    if (r.status !== 'ok') { el.replaceChildren(); return; }
+    const {mes, pousada} = P();
+    const completo = el.dataset.modo === 'completo';
+    const pzs = completo ? (pousada === 'Ambas' ? ['Ambas', 'Recanto', 'Villa'] : [pousada]) : [pousada];
+    const rows = pzs.map((p) => r.data.find((a) => a.chave === `${mes}|${p}`)).filter(Boolean);
+    el.replaceChildren(...(rows.length ? rows.map((a) => cartaoIA(a, completo)) : [Object.assign(document.createElement('p'), {textContent: 'Sem análise para este mês.'})]));
+  });
+  dash.draw('ia-geral', (el) => {
+    const r = dash.data('analises_ia');
+    if (r.status !== 'ok') { el.replaceChildren(); return; }
+    el.replaceChildren(...r.data.filter((a) => a.escopo === 'geral').map((a) => cartaoIA(a, true)));
+  });
+  dash.draw('g-termo', (el) => {
+    const r = dash.data('analises_ia');
+    if (r.status === 'error') { el.textContent = 'Não foi possível carregar as análises.'; return; }
+    if (r.status !== 'ok') { el.replaceChildren(); return; }
+    el.replaceChildren();
+    const rows = r.data.filter((a) => a.escopo === 'mês');
+    const ms = [...new Set(rows.map((a) => a.mes))].sort();
+    const pzs = ['Recanto', 'Villa', 'Ambas'];
+    const W = el.clientWidth || 360, m = {t: 6, r: 4, b: 26, l: 70}, rowH = 26;
+    const H = m.t + m.b + rowH * pzs.length;
+    const x = d3.scaleBand().domain(ms).range([m.l, W - m.r]).padding(0.12);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Sinal da análise da IA por mês e pousada');
+    const passoX = Math.max(1, Math.ceil(ms.length / Math.max(3, Math.floor(W / 52))));
+    eixo(svg.append('g').attr('transform', `translate(0,${H - m.b})`), d3.axisBottom(x).tickValues(ms.filter((_, i) => i % passoX === 0)).tickFormat(rotM).tickSizeOuter(0));
+    pzs.forEach((p, i) => svg.append('text').attr('x', m.l - 6).attr('y', m.t + i * rowH + rowH * 0.62).attr('text-anchor', 'end').text(p === 'Ambas' ? 'As duas' : p));
+    const tip = dica(el);
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', (a) => x(a.mes)).attr('width', x.bandwidth()).attr('y', (a) => m.t + pzs.indexOf(a.pousada) * rowH + 2).attr('height', rowH - 4).attr('rx', 3)
+      .style('fill', (a) => COR_SINAL[a.sinal] || 'var(--cds-chart-grid)').style('opacity', (a) => a.mes === P().mes ? 1 : 0.75).style('cursor', 'pointer')
+      .on('pointermove', (ev, a) => { const [px, py] = d3.pointer(ev, el); mostrar(tip, el, [a.titulo, (a.acoes || '').split(' | ')[0]], px, py); })
+      .on('pointerleave', () => { tip.hidden = true; })
+      .on('click', (ev, a) => dash.setParams({mes: a.mes}));
+  });
+
+  // ---------------------------------------------------------------- horizontes (aba diária, como antes)
+  function linhaH(ds, where, rowIdx) {
+    const r = dash.data(ds);
+    if (r.status !== 'ok' || !Array.isArray(r.data)) return {status: r.status, row: null};
+    if (rowIdx != null) return {status: 'ok', row: r.data[+rowIdx] || null};
+    const [k, v] = where.split('=').map(decodeURIComponent);
+    return {status: 'ok', row: r.data.find((x) => String(x[k]) === v) || null};
+  }
+  dash.draw('v', (el) => {
+    const {status, row} = linhaH(el.dataset.source, el.dataset.where || '', el.dataset.row);
+    el.classList.toggle('dash-skeleton', status === 'loading');
+    if (!row) { el.textContent = '—'; return; }
+    const val = row[el.dataset.field];
+    const f = FMT[el.dataset.fmt];
+    el.textContent = f ? f(val) : (val == null ? '—' : String(val));
+  });
+  dash.draw('nverm', (el) => {
+    const r = dash.data('horizontes');
+    el.classList.toggle('dash-skeleton', r.status === 'loading');
+    if (r.status !== 'ok') { el.textContent = '—'; return; }
+    el.textContent = String(new Set(r.data.filter((x) => x.sinal_horizonte === '🔴').map((x) => x.horizonte)).size);
+  });
+  dash.draw('recs', (el) => {
+    const r = dash.data('recomendacoes');
+    if (r.status !== 'ok') { el.replaceChildren(); return; }
+    el.replaceChildren(...[...r.data].sort((a, b) => a.ordem - b.ordem).map((x) => {
+      const li = document.createElement('li');
+      const tag = document.createElement('span'); tag.className = 'rh-tag'; tag.textContent = x.horizonte === 'base' ? x.papel : `${x.horizonte} · ${x.papel}`;
+      const t = document.createElement('span'); t.textContent = x.recomendacao;
+      li.append(tag, t); return li;
+    }));
+  });
+  dash.calc('ocup_noite', {
+    title: 'Ocupação vendida por noite e pousada',
+    description: 'Unidades vendidas ÷ unidades das suítes com banheira (Moinhos, Panorâmicas, Afrodite, King Spa), por noite, de D0 a D120.',
+    inputs: ['noites'],
+    fn: (noites) => {
+      const hidro = new Set(['Q7', 'Q2', 'Double', 'Afrodite', 'VK7', 'VK2']);
+      const m = new Map();
+      for (const n of noites) {
+        if (!hidro.has(n.quarto)) continue;
+        const k = n.data + '|' + n.pousada;
+        const a = m.get(k) || {data: n.data, pousada: n.pousada, vendidas: 0, unidades: 0};
+        a.vendidas += +n.vendidas; a.unidades += +n.unidades;
+        m.set(k, a);
+      }
+      return [...m.values()].map((a) => ({...a, ocupacao: a.unidades ? a.vendidas / a.unidades : null})).sort((a, b) => a.data < b.data ? -1 : 1);
+    },
+  });
+  dash.draw('ocup', (el) => {
+    const r = dash.data('ocup_noite');
+    if (r.status === 'error') { el.textContent = 'Não foi possível carregar a ocupação por noite.'; return; }
+    if (r.status !== 'ok' || !Array.isArray(r.data)) { el.replaceChildren(); return; }
+    el.replaceChildren();
+    const series = ['Recanto', 'Villa'].map((p, i) => ({name: p, color: i ? 'var(--pb-c1)' : 'var(--pb-c0)', pts: r.data.filter((x) => x.pousada === p).map((x) => ({x: new Date(x.data + 'T00:00:00Z'), y: x.ocupacao}))}));
+    const all = series.flatMap((s) => s.pts);
+    if (!all.length) { el.textContent = 'Sem dados.'; return; }
+    const W = el.clientWidth || 360, H = 240, m = {t: 10, r: 12, b: 26, l: 40};
+    const x = d3.scaleUtc().domain(d3.extent(all, (p) => p.x)).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain([0, 1]).range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Ocupação vendida por noite no Recanto e na Villa, próximos 120 dias');
+    eixo(svg.append('g').attr('transform', `translate(0,${H - m.b})`), d3.axisBottom(x).ticks(Math.max(2, Math.floor(W / 90))).tickFormat(d3.utcFormat('%d/%m')).tickSizeOuter(0));
+    const gy = svg.append('g').attr('transform', `translate(${m.l},0)`); eixo(gy, d3.axisLeft(y).ticks(5).tickFormat((v) => Math.round(v * 100) + '%')); gy.selectAll('.tick line').attr('x2', W - m.l - m.r);
+    for (const s of series) svg.append('path').datum(s.pts.filter((p) => p.y != null)).attr('fill', 'none').style('stroke', s.color).attr('stroke-width', 2).attr('d', d3.line().x((p) => x(p.x)).y((p) => y(p.y)));
+    const tip = dica(el);
+    const xs = [...new Set(all.map((p) => +p.x))].sort((a, b) => a - b);
+    const guia = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', 'var(--cds-chart-reference)').attr('visibility', 'hidden');
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+      .on('pointermove', (ev) => { const [px, py] = d3.pointer(ev, el); const xv = +x.invert(d3.pointer(ev)[0]); const near = xs.reduce((a, b) => Math.abs(b - xv) < Math.abs(a - xv) ? b : a, xs[0]); guia.attr('x1', x(near)).attr('x2', x(near)).attr('visibility', 'visible'); mostrar(tip, el, [d3.utcFormat('%d/%m/%Y')(new Date(near)), ...series.map((s) => { const p = s.pts.find((q) => +q.x === near); return `${s.name}: ${p && p.y != null ? Math.round(p.y * 100) + '%' : '—'}`; })], px, py); })
+      .on('pointerleave', () => { tip.hidden = true; guia.attr('visibility', 'hidden'); });
+  });
+  dash.draw('acoes', (el) => {
+    const r = dash.data('acoes');
+    if (r.status !== 'ok') { el.replaceChildren(); return; }
+    const rows = [...r.data].sort((a, b) => a.data < b.data ? -1 : a.data > b.data ? 1 : (a.quarto < b.quarto ? -1 : 1));
+    el.replaceChildren(...rows.map((x) => {
+      const tr = document.createElement('tr'); tr.dataset.key = encodeURIComponent(x.chave);
+      const cells = [[NOMES[x.quarto] || x.quarto, 'pb-l'], [dataBR(x.data), 'pb-l'], [x.horizonte + ' dias', 'pb-l'], [brl(x.preco_antes)], [brl(x.min_price)], [x.max_price == null ? '—' : brl(x.max_price)], [brl(x.preco_estimado)]];
+      for (const [t, c] of cells) { const td = document.createElement('td'); td.textContent = t; if (c) td.className = c; tr.append(td); }
+      return tr;
+    }));
+  });
+}
+</script>

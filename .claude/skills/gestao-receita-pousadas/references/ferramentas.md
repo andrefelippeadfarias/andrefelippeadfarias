@@ -118,7 +118,15 @@ Implementados em 07/11 (`pricelabs/plano-reducao-chamadas.md`, aprovado pelo don
 - `leve --pasta P --hoje --desde`: saídas `resumo_leve.md` e `passos_leve.json`. Guarda o inventário anterior em `inv_anterior.json` para a diferença.
 - Nenhum nome de hóspede em arquivo: a `rodada` roda sem `--nomes`. Para ver nomes na tela, `reservas_abaixo.py --nomes`.
 
-## Painel de horizontes (painel "Revisão por horizonte", desde 18/12/2026)
+## Painel de receita (mesmo link; virou "Painel de receita · Recanto e Villa" em 18/12/2026, pedido do dono)
+- Link: https://claude.ai/artifact/5kWRQQnQy7zKAAYgyXK8Vj. Seis abas: Visão geral, Mês a mês, Mercado e concorrentes, Datas especiais, Análises da IA e Horizontes (diário, a seção abaixo). Filtros de mês e pousada (`dash/params`: `mes`, `pousada`; nenhuma consulta usa, redesenha na hora).
+- Scripts em `scripts/painel_receita/`: `montar_painel.py <pasta> [--hoje AAAA-MM-DD]` e depois `analises_ia.py <pasta> [--hoje ...]`; a página é `index.html` da mesma pasta (contrato com os arquivos: ids dos datasets e colunas).
+- Entradas na `<pasta>` (rascunho): `inv24.json` (`beds24.py inventario --precos`, hoje a hoje + 730), `res24.json` (`get_pms_reservations`, estadias de hoje a +24 meses, resposta inteira), `comp_*.json` (buscas da Booking por coordenadas -22.7288, -45.5797, raio 3 km, `facilities` HOT_TUB_JACUZZI e `breakfast_included`, 2 adultos: 35 estadias de 2027, um dia de semana e um fim de semana por mês e os feriados; lista com `id`, `nome`, `preco_total`, `nota`, `avaliacoes`, `estrelas`, `lat`, `lon`, e `estadias_*.json` com as datas). Os dados da skill vêm de `dados/`.
+- Saídas em `<pasta>/saida`: `dias.json`, `meses_painel.json`, `eventos.json`, `concorrentes.json`, `estadias_conc.json`, `analises_ia.json`. Cada uma é um dataset de mesmo nome no painel (tipo file).
+- Quando atualizar: ocupação, receita e análises na revisão de segunda (leitura do Beds24 de 730 dias e das reservas do PriceLabs); concorrentes na primeira segunda do mês (35 buscas na Booking pelo leitor barato). Suba cada arquivo com `Artifact` (`asset: true`, um por chamada) e faça um `ArtifactData` batch com `update` em `datasets/<nome>` (`source.url` novo e `updated`), com o `if_version` lido antes; depois leia `data/users/me/check`.
+- As análises são escritas pela IA a partir dos números (nada digitado à mão). O painel não chama a IA ao vivo; quem lê a página vê a análise da última atualização.
+
+## Painel de horizontes (aba "Horizontes (diário)" do painel de receita, desde 18/12/2026)
 - Link: https://claude.ai/artifact/5kWRQQnQy7zKAAYgyXK8Vj (tipo Dashboard; privado até o dono compartilhar pelo menu Share).
 - Todo dia, na rotina completa, depois do `revisao_horizontes.py --painel <rascunho>/painel`: suba os 5 arquivos (`horizontes.json`, `recomendacoes.json`, `meses.json`, `noites.json`, `acoes.json`) com `Artifact` (`url` do painel, `file_path`, `asset: true`; um arquivo por chamada). Depois, num `ArtifactData` batch, faça `update` em `datasets/<nome>` com `source.url` = a url devolvida e `updated: {at, by}`, com o `if_version` lido antes (`list` de `datasets`).
 - Apague os uploads do dia anterior (`Artifact` `delete` com `url` e `path` = id do asset) só depois de gravar os novos.

@@ -9732,6 +9732,28 @@ Fora do Natal, o limite de R$ 800 segue igual.
 - Panorâmica I 22/12: entrou às 09:24 e cancelou às 10:27.
 - O PriceLabs ainda não via essas vendas; a rotina das 10:53 trata.
 
+## 18/12/2026, 11:00 — Rotina das 10:53 (primeira pelo `rotina.py leve`)
+
+**Beds24 desde 07:48:**
+- Panorâmica I 18→20/12 (Booking, 09:40): 5/6 hoje e amanhã.
+- Moinhos 20→23/12 (Booking, 08:58): 20/12 2/7, 21/12 4/7, 22/12 3/7.
+- Panorâmica I 22/12 entrou (09:24) e cancelou (10:27).
+- Panorâmica II alterada no Airbnb (entrada hoje): sem efeito.
+- Vigia: só "reserva sem valor".
+
+**Decisões (sem gravação nova de preço):**
+- O motor de pace rodou com a ocupação do Beds24 (melhoria da rotina única: a venda entra no motor sem gastar recálculo para medir). Não houve degrau.
+- Panorâmica I segue no piso de fim de semana do dono (R$ 1.778; ~R$ 979 na Booking). A última unidade fica para vender.
+- Moinhos 20-22/12 na ordem B1: 20/12 a R$ 763 (0-2 vendidas) e 21/12 a R$ 830 (3-4). O 22/12 entra no gatilho de amanhã (D-3).
+- Item da Mansão em 19/12 descartado: o motor usou o preço antigo da King Spa 2 (R$ 1.667, antes do corte das 08:55).
+
+**Envio do corte de última hora do fim de semana (gravado às 08:55):**
+- King Spa 7 recalculada às 10:54, Mansão às 10:56, as duas com `sync_now`.
+- No Beds24: King Spa 7 R$ 1.323, Mansão R$ 1.129, King Spa 2 R$ 1.315 (esta já pelo envio automático).
+- A tarefa agendada das 11:23 foi cancelada.
+
+**Envio do dia:** os 7 quartos enviados às 07:14-07:15 (`last_date_pushed` de hoje).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

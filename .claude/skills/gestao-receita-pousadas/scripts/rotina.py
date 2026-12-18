@@ -124,8 +124,14 @@ def montar(pasta: str, resultado, inventario: dict | None = None) -> dict:
             origem[q] = "coleta" if dias else "faltando"
         regras = regras_cruas(ler_json(ov_p)) if os.path.exists(ov_p) else list(r.get("overrides") or [])
         longo = []
+        inv_q = (inventario or {}).get(q) or {}
         for x in dias:
             y = {k: x.get(k) for k in CAMPOS_DIA if k in x}
+            # o Beds24 é a fonte das reservas (SKILL.md, rotina leve): onde o inventário cobre a noite, a ocupação sai
+            # dele, e a venda que o PriceLabs ainda não viu já entra no motor sem gastar recálculo para medir
+            iv = inv_q.get(x["date"][:10])
+            if q != "Afrodite" and isinstance(iv, dict) and iv.get("numAvail") is not None:
+                y["multi_unit_occupancy"] = f"{max(0, UNIDADES[q] - int(iv['numAvail']))}/{UNIDADES[q]}"
             if q == "Afrodite" and not y.get("multi_unit_occupancy"):
                 v = vendida_afrodite(inventario, x["date"][:10])
                 if v is not None:

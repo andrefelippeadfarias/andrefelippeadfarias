@@ -56,7 +56,10 @@ class TestMontar(unittest.TestCase):
             json.dump(afro, open(os.path.join(P, "cal_Afrodite.json"), "w"))
             res = {"summary": "s", "result": {"hoje": "2026-12-18", "fim": "2027-02-15", "modo": "completo",
                                               "rooms": {}, "contexto": {"logs": []}}}
-            origem = R.montar(P, res, {"Afrodite": {"2026-12-20": {"numAvail": 0}}})
+            origem = R.montar(P, res, {"Afrodite": {"2026-12-20": {"numAvail": 0}},
+                                       "Q7": {"2026-12-18": {"numAvail": 2}}})   # Beds24: 5/7 (o PriceLabs dizia 3/7)
+            self.assertEqual(json.load(open(os.path.join(P, "rc_Q7.json")))["data"]["pricing_array"][0]
+                             ["multi_unit_occupancy"], "5/7")
             self.assertEqual(set(origem.values()), {"cru"})
             col = json.load(open(os.path.join(P, "coleta.json")))
             self.assertEqual(len(col["rooms"]["Q7"]["days"]), 1)                 # só até o fim da coleta

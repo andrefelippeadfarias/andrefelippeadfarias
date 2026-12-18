@@ -773,3 +773,8 @@ Dono, 18/12: "faça uma integração de tudo que já fizemos até agora para que
 - Testes isolados das ordens reais: `test_a_beds24_segunda_quarta_sexta_e_desce_terca` (`ordens={}`) e `test_trava_e_pacote_na_prova` (corrigido pela mudança acima). Suíte inteira verde: 640 testes.
 - Primeira rodada a seco do `preparar` com os dados de 18/12: 14 passos ✅, 8 s, plano de 39 itens validado (0 erros). Ele achou sozinho 3 movimentos novos do Beds24 que o PriceLabs ainda não via.
 
+## 18/12/2026 — Suíte de entrada com gatilho de 30% da pousada
+- Pedido do dono: suítes de entrada (Moinhos e Mansão) com preço competitivo até a pousada chegar a 30% da capacidade na noite; depois, valores normais. Teste em janeiro; se der certo, o ano todo.
+- `scripts/rotina.py`: `suite_entrada()` e `suite_entrada_md()`; a rotina leve e a completa listam as noites que precisam trocar de estado (entrada ↔ normal) pela lotação do Beds24. Ordem com o campo `entrada` ({quarto: {limiar, sem, fds}}), estado normal pelas `noites_fora`. 4 testes em `test_rotina.py`.
+- Aviso da vigia sobre "reserva sem valor" passou a citar a pendência do token do Beds24.
+

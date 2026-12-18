@@ -18137,9 +18137,534 @@
      "2027-01-18",
      "2027-01-19",
      "2027-01-20"
+    ],
+    "Q7": [
+     "2027-01-03",
+     "2027-01-04",
+     "2027-01-05",
+     "2027-01-06",
+     "2027-01-07",
+     "2027-01-10",
+     "2027-01-11",
+     "2027-01-12",
+     "2027-01-13",
+     "2027-01-14",
+     "2027-01-17",
+     "2027-01-18",
+     "2027-01-19",
+     "2027-01-20",
+     "2027-01-21",
+     "2027-01-25",
+     "2027-01-26",
+     "2027-01-27",
+     "2027-01-28",
+     "2027-01-31"
     ]
    },
-   "nota": "noites_fora: noites esgotadas no dia da ordem (Afrodite 03-05, 12-14 e 18-20/01) seguem com o motor (proteção da esgotada e reabertura por cancelamento)."
+   "nota": "noites_fora: noites esgotadas no dia da ordem (Afrodite 03-05, 12-14 e 18-20/01) seguem com o motor (proteção da esgotada e reabertura por cancelamento).",
+   "alteracoes": [
+    {
+     "em": "2026-12-18T18:45:00Z",
+     "ordem": "dono-2026-12-18-suite-entrada-janeiro",
+     "nota": "Moinhos sai desta ordem (noites_fora): passa à tarifa de entrada; o preço desta ordem vira o valor normal da Moinhos (precos_normais da ordem nova)."
+    }
+   ]
+  },
+  {
+   "id": "dono-2026-12-18-suite-entrada-janeiro",
+   "data": "2026-12-18",
+   "criada_em": "2026-12-18T18:45:00Z",
+   "texto": "Vamos começar janeiro nas suites de entrada mais agressivos ... Com preços de mercado bem competitivos . Nos dias que atingirmos 30% da capacidade do hotel subimos para valores normais . Como isso se adeguaria a nosso plano ? Se der certo em janeiro vamos aplicar isso para todo ano . | Resposta à proposta: \"Aplicar entrada janeiro\"",
+   "contexto": "Proposta aceita (18/12 ~15:45 BRT): Moinhos R$ 696 enviados de domingo a quinta (público ~R$ 438, Genius 1 ~R$ 321, p25 do mercado com hidro) e R$ 1.250 em sexta e sábado (público ~R$ 788, Genius 1 ~R$ 598); Mansão R$ 524 (público ~R$ 341, Genius 1 ~R$ 312) e ~R$ 940 (público ~R$ 611, Genius 1 ~R$ 608). Volta ao normal com a pousada em 30% (Recanto 5 de 16, Villa 5 de 15) e à entrada se cancelamento a derrubar. Fora: Réveillon 01-02/01 e feriadão 22-24/01. Abaixo dos pisos de vitrine do dono (R$ 500/850 no Genius 1) por esta ordem; Regra G da Mansão suspensa nas noites em entrada. Teste de janeiro: medir na revisão de 01/02 para decidir o ano todo.",
+   "tipo": "preco_por_data",
+   "quartos": [
+    "Q7",
+    "Balcony"
+   ],
+   "de": "2027-01-03",
+   "ate": "2027-01-31",
+   "noites": [
+    "2027-01-03",
+    "2027-01-04",
+    "2027-01-05",
+    "2027-01-06",
+    "2027-01-07",
+    "2027-01-08",
+    "2027-01-09",
+    "2027-01-10",
+    "2027-01-11",
+    "2027-01-12",
+    "2027-01-13",
+    "2027-01-14",
+    "2027-01-15",
+    "2027-01-16",
+    "2027-01-17",
+    "2027-01-18",
+    "2027-01-19",
+    "2027-01-20",
+    "2027-01-21",
+    "2027-01-25",
+    "2027-01-26",
+    "2027-01-27",
+    "2027-01-28",
+    "2027-01-29",
+    "2027-01-30",
+    "2027-01-31"
+   ],
+   "noites_fora": {
+    "Balcony": [
+     "2027-01-04",
+     "2027-01-05",
+     "2027-01-07",
+     "2027-01-08",
+     "2027-01-09"
+    ]
+   },
+   "libera": [
+    "data",
+    "fixo",
+    "abaixo_piso",
+    "regra_g"
+   ],
+   "entrada": {
+    "Q7": {
+     "pousada": "Recanto",
+     "capacidade": 16,
+     "limiar": 5,
+     "sem": 696.42,
+     "fds": 1249.74
+    },
+    "Balcony": {
+     "pousada": "Villa",
+     "capacidade": 15,
+     "limiar": 5,
+     "sem": 523.8,
+     "fds": 937.02
+    }
+   },
+   "precos_antes": {
+    "2027-01-03": {
+     "Q7": 1211.58,
+     "Balcony": 1007.0
+    },
+    "2027-01-04": {
+     "Q7": 1211.58,
+     "Balcony": 1187.28
+    },
+    "2027-01-05": {
+     "Q7": 1230.66,
+     "Balcony": 1099.98
+    },
+    "2027-01-06": {
+     "Q7": 1345.14,
+     "Balcony": 1082.52
+    },
+    "2027-01-07": {
+     "Q7": 1345.14,
+     "Balcony": 1268.76
+    },
+    "2027-01-08": {
+     "Q7": 1660.0,
+     "Balcony": 1502.0
+    },
+    "2027-01-09": {
+     "Q7": 1660.0,
+     "Balcony": 1502.0
+    },
+    "2027-01-10": {
+     "Q7": 1211.58,
+     "Balcony": 966.0
+    },
+    "2027-01-11": {
+     "Q7": 1211.58,
+     "Balcony": 966.0
+    },
+    "2027-01-12": {
+     "Q7": 1287.9,
+     "Balcony": 1042.0
+    },
+    "2027-01-13": {
+     "Q7": 1211.58,
+     "Balcony": 989.0
+    },
+    "2027-01-14": {
+     "Q7": 1211.58,
+     "Balcony": 989.0
+    },
+    "2027-01-15": {
+     "Q7": 1603.0,
+     "Balcony": 1187.0
+    },
+    "2027-01-16": {
+     "Q7": 1603.0,
+     "Balcony": 1187.0
+    },
+    "2027-01-17": {
+     "Q7": 1211.58,
+     "Balcony": 1083.0
+    },
+    "2027-01-18": {
+     "Q7": 1211.58,
+     "Balcony": 989.0
+    },
+    "2027-01-19": {
+     "Q7": 1249.74,
+     "Balcony": 989.0
+    },
+    "2027-01-20": {
+     "Q7": 1211.58,
+     "Balcony": 873.0
+    },
+    "2027-01-21": {
+     "Q7": 1211.58,
+     "Balcony": 873.0
+    },
+    "2027-01-25": {
+     "Q7": 1211.58,
+     "Balcony": 873.0
+    },
+    "2027-01-26": {
+     "Q7": 1173.42,
+     "Balcony": 902.0
+    },
+    "2027-01-27": {
+     "Q7": 1211.58,
+     "Balcony": 954.48
+    },
+    "2027-01-28": {
+     "Q7": 1211.58,
+     "Balcony": 989.0
+    },
+    "2027-01-29": {
+     "Q7": 1603.0,
+     "Balcony": 1187.0
+    },
+    "2027-01-30": {
+     "Q7": 1603.0,
+     "Balcony": 1187.0
+    },
+    "2027-01-31": {
+     "Q7": 1211.58,
+     "Balcony": 890.0
+    }
+   },
+   "precos_normais": {
+    "2027-01-03": {
+     "Q7": 1211.58,
+     "Balcony": 1007.0
+    },
+    "2027-01-04": {
+     "Q7": 1211.58,
+     "Balcony": 1187.28
+    },
+    "2027-01-05": {
+     "Q7": 1230.66,
+     "Balcony": 1099.98
+    },
+    "2027-01-06": {
+     "Q7": 1345.14,
+     "Balcony": 1082.52
+    },
+    "2027-01-07": {
+     "Q7": 1345.14,
+     "Balcony": 1268.76
+    },
+    "2027-01-08": {
+     "Q7": 1660.0,
+     "Balcony": 1502.0
+    },
+    "2027-01-09": {
+     "Q7": 1660.0,
+     "Balcony": 1502.0
+    },
+    "2027-01-10": {
+     "Q7": 1211.58,
+     "Balcony": 966.0
+    },
+    "2027-01-11": {
+     "Q7": 1211.58,
+     "Balcony": 966.0
+    },
+    "2027-01-12": {
+     "Q7": 1287.9,
+     "Balcony": 1042.0
+    },
+    "2027-01-13": {
+     "Q7": 1211.58,
+     "Balcony": 989.0
+    },
+    "2027-01-14": {
+     "Q7": 1211.58,
+     "Balcony": 989.0
+    },
+    "2027-01-15": {
+     "Q7": 1603.0,
+     "Balcony": 1187.0
+    },
+    "2027-01-16": {
+     "Q7": 1603.0,
+     "Balcony": 1187.0
+    },
+    "2027-01-17": {
+     "Q7": 1211.58,
+     "Balcony": 1083.0
+    },
+    "2027-01-18": {
+     "Q7": 1211.58,
+     "Balcony": 989.0
+    },
+    "2027-01-19": {
+     "Q7": 1249.74,
+     "Balcony": 989.0
+    },
+    "2027-01-20": {
+     "Q7": 1211.58,
+     "Balcony": 873.0
+    },
+    "2027-01-21": {
+     "Q7": 1211.58,
+     "Balcony": 873.0
+    },
+    "2027-01-25": {
+     "Q7": 1211.58,
+     "Balcony": 873.0
+    },
+    "2027-01-26": {
+     "Q7": 1173.42,
+     "Balcony": 902.0
+    },
+    "2027-01-27": {
+     "Q7": 1211.58,
+     "Balcony": 954.48
+    },
+    "2027-01-28": {
+     "Q7": 1211.58,
+     "Balcony": 989.0
+    },
+    "2027-01-29": {
+     "Q7": 1603.0,
+     "Balcony": 1187.0
+    },
+    "2027-01-30": {
+     "Q7": 1603.0,
+     "Balcony": 1187.0
+    },
+    "2027-01-31": {
+     "Q7": 1211.58,
+     "Balcony": 890.0
+    }
+   },
+   "precos_enviados": {
+    "2027-01-03": {
+     "Q7": 696.42,
+     "Balcony": 523.8
+    },
+    "2027-01-04": {
+     "Q7": 696.42
+    },
+    "2027-01-05": {
+     "Q7": 696.42
+    },
+    "2027-01-06": {
+     "Q7": 696.42,
+     "Balcony": 523.8
+    },
+    "2027-01-07": {
+     "Q7": 696.42
+    },
+    "2027-01-08": {
+     "Q7": 1249.74
+    },
+    "2027-01-09": {
+     "Q7": 1249.74
+    },
+    "2027-01-10": {
+     "Q7": 696.42,
+     "Balcony": 523.8
+    },
+    "2027-01-11": {
+     "Q7": 696.42,
+     "Balcony": 523.8
+    },
+    "2027-01-12": {
+     "Q7": 696.42,
+     "Balcony": 523.8
+    },
+    "2027-01-13": {
+     "Q7": 696.42,
+     "Balcony": 523.8
+    },
+    "2027-01-14": {
+     "Q7": 696.42,
+     "Balcony": 523.8
+    },
+    "2027-01-15": {
+     "Q7": 1249.74,
+     "Balcony": 937.02
+    },
+    "2027-01-16": {
+     "Q7": 1249.74,
+     "Balcony": 937.02
+    },
+    "2027-01-17": {
+     "Q7": 696.42,
+     "Balcony": 523.8
+    },
+    "2027-01-18": {
+     "Q7": 696.42,
+     "Balcony": 523.8
+    },
+    "2027-01-19": {
+     "Q7": 696.42,
+     "Balcony": 523.8
+    },
+    "2027-01-20": {
+     "Q7": 696.42,
+     "Balcony": 523.8
+    },
+    "2027-01-21": {
+     "Q7": 696.42,
+     "Balcony": 523.8
+    },
+    "2027-01-25": {
+     "Q7": 696.42,
+     "Balcony": 523.8
+    },
+    "2027-01-26": {
+     "Q7": 696.42,
+     "Balcony": 523.8
+    },
+    "2027-01-27": {
+     "Q7": 696.42,
+     "Balcony": 523.8
+    },
+    "2027-01-28": {
+     "Q7": 696.42,
+     "Balcony": 523.8
+    },
+    "2027-01-29": {
+     "Q7": 1249.74,
+     "Balcony": 937.02
+    },
+    "2027-01-30": {
+     "Q7": 1249.74,
+     "Balcony": 937.02
+    },
+    "2027-01-31": {
+     "Q7": 696.42,
+     "Balcony": 523.8
+    }
+   },
+   "como_aplicar": "Em toda rotina (leve e completa) o rotina.py lista a seção 'Suíte de entrada (30% da pousada)': noite que a pousada chegou a 5 vendidas vai a 'normal' e noite que caiu abaixo de 5 volta à 'entrada'. Entrada: piso = teto no preço de `entrada` (sem = domingo a quinta; fds = sexta e sábado), excecao 'dono' e este ordem_id; tire a noite de noites_fora. Normal: ponha a noite em noites_fora[quarto]; a Moinhos volta ao precos_normais (dia de semana = −10% da ordem dono-2026-12-18-recanto-semana-janeiro; fim de semana = preço de antes, e a partir do gatilho a ordem dono-2026-12-10-recanto-fds-janeiro pelos degraus dela); a Mansão volta ao motor e à Regra G (grave o preço da Regra G na hora). Panorâmicas e Afrodite não descem por causa da Moinhos; King Spa não descem por causa da Mansão. Noites D0-D7 que trocarem: recálculo e sync_now pelas travas da cota.",
+   "como_desfazer": "Pôr todas as noites em noites_fora e gravar o precos_normais (Moinhos) e a Regra G (Mansão).",
+   "medir": "Revisão de 01/02: noites que chegaram a 30% e a quantos dias; RevPAR de janeiro por pousada contra dezembro e o mercado; vendas das Panorâmicas e King Spa (canibalização). Se der certo, regra do ano todo nas noites comuns (fora feriados, Carnaval, julho e festas) e fevereiro passa à régua dos 30%.",
+   "estado": {
+    "2027-01-03": {
+     "Q7": "entrada",
+     "Balcony": "entrada"
+    },
+    "2027-01-04": {
+     "Q7": "entrada",
+     "Balcony": "normal"
+    },
+    "2027-01-05": {
+     "Q7": "entrada",
+     "Balcony": "normal"
+    },
+    "2027-01-06": {
+     "Q7": "entrada",
+     "Balcony": "entrada"
+    },
+    "2027-01-07": {
+     "Q7": "entrada",
+     "Balcony": "normal"
+    },
+    "2027-01-08": {
+     "Q7": "entrada",
+     "Balcony": "normal"
+    },
+    "2027-01-09": {
+     "Q7": "entrada",
+     "Balcony": "normal"
+    },
+    "2027-01-10": {
+     "Q7": "entrada",
+     "Balcony": "entrada"
+    },
+    "2027-01-11": {
+     "Q7": "entrada",
+     "Balcony": "entrada"
+    },
+    "2027-01-12": {
+     "Q7": "entrada",
+     "Balcony": "entrada"
+    },
+    "2027-01-13": {
+     "Q7": "entrada",
+     "Balcony": "entrada"
+    },
+    "2027-01-14": {
+     "Q7": "entrada",
+     "Balcony": "entrada"
+    },
+    "2027-01-15": {
+     "Q7": "entrada",
+     "Balcony": "entrada"
+    },
+    "2027-01-16": {
+     "Q7": "entrada",
+     "Balcony": "entrada"
+    },
+    "2027-01-17": {
+     "Q7": "entrada",
+     "Balcony": "entrada"
+    },
+    "2027-01-18": {
+     "Q7": "entrada",
+     "Balcony": "entrada"
+    },
+    "2027-01-19": {
+     "Q7": "entrada",
+     "Balcony": "entrada"
+    },
+    "2027-01-20": {
+     "Q7": "entrada",
+     "Balcony": "entrada"
+    },
+    "2027-01-21": {
+     "Q7": "entrada",
+     "Balcony": "entrada"
+    },
+    "2027-01-25": {
+     "Q7": "entrada",
+     "Balcony": "entrada"
+    },
+    "2027-01-26": {
+     "Q7": "entrada",
+     "Balcony": "entrada"
+    },
+    "2027-01-27": {
+     "Q7": "entrada",
+     "Balcony": "entrada"
+    },
+    "2027-01-28": {
+     "Q7": "entrada",
+     "Balcony": "entrada"
+    },
+    "2027-01-29": {
+     "Q7": "entrada",
+     "Balcony": "entrada"
+    },
+    "2027-01-30": {
+     "Q7": "entrada",
+     "Balcony": "entrada"
+    },
+    "2027-01-31": {
+     "Q7": "entrada",
+     "Balcony": "entrada"
+    }
+   },
+   "passos": []
   }
  ]
 }

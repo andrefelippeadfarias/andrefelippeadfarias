@@ -9829,6 +9829,36 @@ Fora do Natal, o limite de R$ 800 segue igual.
 
 **Beds24 sem valores (pendência `beds24-token-sem-valores-1812`):** as reservas vêm sem `price` e sem `invoiceItems` desde pelo menos 10/12. A receita de janeiro saiu do PriceLabs: R$ 30,9 mil em 25 das 42 suíte-noites.
 
+## 18/12/2026, 15:45 — Pedido do dono: suíte de entrada em janeiro (Moinhos e Mansão)
+
+**Pedido:** "Vamos começar janeiro nas suites de entrada mais agressivos ... Com preços de mercado bem competitivos . Nos dias que atingirmos 30% da capacidade do hotel subimos para valores normais . Como isso se adeguaria a nosso plano ? Se der certo em janeiro vamos aplicar isso para todo ano ."
+
+**Proposta aprovada:** "Aplicar entrada janeiro".
+
+**Gravado (ordem `dono-2026-12-18-suite-entrada-janeiro`, 47 itens validados, 0 erros; uma chamada por vez, conferidas):**
+- **Moinhos, 26 noites** (03-21 e 25-31/01):
+  - domingo a quinta: R$ 696 (−27% da base; público ~R$ 438, Genius 1 ~R$ 321);
+  - sexta e sábado: R$ 1.250 (+31%; público ~R$ 788, Genius 1 ~R$ 598).
+- **Mansão, 21 noites:**
+  - domingo a quinta: R$ 524 (−10%; público ~R$ 341, Genius 1 ~R$ 312);
+  - sexta e sábado: R$ 937 (+61%; público ~R$ 609, Genius 1 ~R$ 606).
+  - 04, 05, 07, 08 e 09/01 seguem no normal (Regra G), porque a Villa já está com 5 ou mais de 15 vendidas.
+- **Fora:** Réveillon (01-02/01) e feriadão (22-24/01).
+
+**Regras da ordem:**
+- Com 5 vendidas na pousada (Recanto 5/16, Villa 5/15), a noite volta ao normal. Cancelamento abaixo de 5 volta à entrada.
+- O `rotina.py` lista as trocas em toda rotina.
+- Panorâmicas, Afrodite e King Spa não mudam.
+- A Moinhos saiu da ordem do −10% (`noites_fora`); o preço daquela ordem é o valor normal dela nos dias de semana.
+
+**Limite de segurança:** exceção da Mansão (R$ 520 nos dias de semana de janeiro) registrada em `quartos.json` com o texto do dono, como a de fevereiro.
+
+**Envio:**
+- A Mansão vai na tarefa das 15:58 (recálculo da King Spa 7 e da Mansão).
+- A Moinhos vai no envio automático (sem cota de recálculo até ~21:51). Confiro no Beds24 amanhã.
+
+**Medição:** revisão de 01/02 (noites que chegaram a 30% e com quanta antecedência; RevPAR por pousada contra dezembro e o mercado; canibalização das Panorâmicas e King Spa). Se der certo, regra do ano todo nas noites comuns.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

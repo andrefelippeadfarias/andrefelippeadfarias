@@ -332,6 +332,46 @@
     "ate": "2027-02-28",
     "limite": 520,
     "ordem": "Dono, 11/12 (\"Vamos la , pode fazer\", ordem dono-2026-12-11-fevereiro-dias-semana): Mansão nos dias de semana de fevereiro a ~R$ 350 na vitrine (R$ 524 enviados)."
+   },
+   {
+    "quarto": "Balcony",
+    "de": "2027-01-03",
+    "ate": "2027-01-07",
+    "limite": 520,
+    "ordem_id": "dono-2026-12-18-suite-entrada-janeiro",
+    "ordem": "Dono, 18/12 ~15:45 BRT: \"Aplicar entrada janeiro\", resposta à pergunta \"Aplico a tarifa de entrada de janeiro na Moinhos e na Mansão com esses preços?\", que dizia: Mansão R$ 524 enviados de domingo a quinta (público ~R$ 341, Genius 1 ~R$ 312); \"os preços de entrada ficam abaixo dos seus pisos de segurança ... Só valem com a sua confirmação, como em fevereiro\". Pedido original: \"Vamos começar janeiro nas suites de entrada mais agressivos ... Com preços de mercado bem competitivos.\" (ordem dono-2026-12-18-suite-entrada-janeiro). Vale só nas noites em entrada (pousada abaixo de 30%)."
+   },
+   {
+    "quarto": "Balcony",
+    "de": "2027-01-10",
+    "ate": "2027-01-14",
+    "limite": 520,
+    "ordem_id": "dono-2026-12-18-suite-entrada-janeiro",
+    "ordem": "Dono, 18/12 ~15:45 BRT: \"Aplicar entrada janeiro\", resposta à pergunta \"Aplico a tarifa de entrada de janeiro na Moinhos e na Mansão com esses preços?\", que dizia: Mansão R$ 524 enviados de domingo a quinta (público ~R$ 341, Genius 1 ~R$ 312); \"os preços de entrada ficam abaixo dos seus pisos de segurança ... Só valem com a sua confirmação, como em fevereiro\". Pedido original: \"Vamos começar janeiro nas suites de entrada mais agressivos ... Com preços de mercado bem competitivos.\" (ordem dono-2026-12-18-suite-entrada-janeiro). Vale só nas noites em entrada (pousada abaixo de 30%)."
+   },
+   {
+    "quarto": "Balcony",
+    "de": "2027-01-17",
+    "ate": "2027-01-21",
+    "limite": 520,
+    "ordem_id": "dono-2026-12-18-suite-entrada-janeiro",
+    "ordem": "Dono, 18/12 ~15:45 BRT: \"Aplicar entrada janeiro\", resposta à pergunta \"Aplico a tarifa de entrada de janeiro na Moinhos e na Mansão com esses preços?\", que dizia: Mansão R$ 524 enviados de domingo a quinta (público ~R$ 341, Genius 1 ~R$ 312); \"os preços de entrada ficam abaixo dos seus pisos de segurança ... Só valem com a sua confirmação, como em fevereiro\". Pedido original: \"Vamos começar janeiro nas suites de entrada mais agressivos ... Com preços de mercado bem competitivos.\" (ordem dono-2026-12-18-suite-entrada-janeiro). Vale só nas noites em entrada (pousada abaixo de 30%)."
+   },
+   {
+    "quarto": "Balcony",
+    "de": "2027-01-25",
+    "ate": "2027-01-28",
+    "limite": 520,
+    "ordem_id": "dono-2026-12-18-suite-entrada-janeiro",
+    "ordem": "Dono, 18/12 ~15:45 BRT: \"Aplicar entrada janeiro\", resposta à pergunta \"Aplico a tarifa de entrada de janeiro na Moinhos e na Mansão com esses preços?\", que dizia: Mansão R$ 524 enviados de domingo a quinta (público ~R$ 341, Genius 1 ~R$ 312); \"os preços de entrada ficam abaixo dos seus pisos de segurança ... Só valem com a sua confirmação, como em fevereiro\". Pedido original: \"Vamos começar janeiro nas suites de entrada mais agressivos ... Com preços de mercado bem competitivos.\" (ordem dono-2026-12-18-suite-entrada-janeiro). Vale só nas noites em entrada (pousada abaixo de 30%)."
+   },
+   {
+    "quarto": "Balcony",
+    "de": "2027-01-31",
+    "ate": "2027-01-31",
+    "limite": 520,
+    "ordem_id": "dono-2026-12-18-suite-entrada-janeiro",
+    "ordem": "Dono, 18/12 ~15:45 BRT: \"Aplicar entrada janeiro\", resposta à pergunta \"Aplico a tarifa de entrada de janeiro na Moinhos e na Mansão com esses preços?\", que dizia: Mansão R$ 524 enviados de domingo a quinta (público ~R$ 341, Genius 1 ~R$ 312); \"os preços de entrada ficam abaixo dos seus pisos de segurança ... Só valem com a sua confirmação, como em fevereiro\". Pedido original: \"Vamos começar janeiro nas suites de entrada mais agressivos ... Com preços de mercado bem competitivos.\" (ordem dono-2026-12-18-suite-entrada-janeiro). Vale só nas noites em entrada (pousada abaixo de 30%)."
    }
   ],
   "excecoes_dono_nota": "Exceção ao limite de segurança por quarto e período, só por ordem expressa do dono (cite a ordem). O validador usa o 'limite' no lugar de 70% do mínimo de referência dentro do período; fora dele volta o limite normal."

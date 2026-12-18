@@ -37,6 +37,55 @@ class TestNoites(unittest.TestCase):
         self.assertEqual(lin[1]["total"], 0)
 
 
+class TestSuiteEntrada(unittest.TestCase):
+    """Dono, 18/12: suíte de entrada agressiva até a pousada chegar a 30% da capacidade na noite."""
+
+    def _inv(self, noites, vend):
+        inv = {q: {s: {"numAvail": R.UNIDADES[q]} for s in noites} for q in R.QUARTOS}
+        for (q, s), n in vend.items():
+            inv[q][s]["numAvail"] = R.UNIDADES[q] - n
+        return inv
+
+    def _ordem(self, noites, fora=None):
+        return {"o": {"id": "o", "tipo": "preco_por_data", "quartos": ["Q7", "Balcony"], "de": noites[0],
+                      "ate": noites[-1], "noites": noites, "noites_fora": fora or {},
+                      "entrada": {"Q7": {"limiar": 5, "sem": 696.42, "fds": 1249.74},
+                                  "Balcony": {"limiar": 5, "sem": 523.8, "fds": 937.02}},
+                      "precos_normais": {noites[0]: {"Q7": 1212.0}}}}
+
+    def test_pousada_a_30_por_cento_volta_ao_normal(self):
+        n = ["2027-01-05", "2027-01-06"]
+        # Recanto com 5 de 16 em 05/01 (2 Moinhos + 3 Panorâmica I): a Moinhos volta ao normal
+        inv = self._inv(n, {("Q7", n[0]): 2, ("Double", n[0]): 3, ("Q7", n[1]): 4})
+        t = R.suite_entrada(self._ordem(n), inv, HOJE)
+        self.assertEqual([(x["quarto"], x["data"], x["para"], x["vendidas"]) for x in t],
+                         [("Q7", "2027-01-05", "normal", 5)])
+        self.assertEqual(t[0]["preco_normal"], 1212.0)
+        self.assertEqual(t[0]["capacidade"], 16)
+
+    def test_cancelamento_abaixo_de_30_volta_a_entrada(self):
+        n = ["2027-01-05"]
+        inv = self._inv(n, {("VK7", n[0]): 4})            # Villa com 4 de 15 (era normal)
+        t = R.suite_entrada(self._ordem(n, {"Balcony": n}), inv, HOJE)
+        self.assertEqual([(x["quarto"], x["para"], x["preco_entrada"]) for x in t], [("Balcony", "entrada", 523.8)])
+
+    def test_estado_certo_sem_troca_e_noite_sem_leitura_fica_fora(self):
+        n = ["2027-01-08", "2027-01-09"]                  # sexta e sábado
+        inv = self._inv(n, {("VK7", n[0]): 6})            # Villa a 6 de 15 em 08/01, já normal
+        del inv["VK2"][n[1]]                              # 09/01 sem leitura completa da Villa
+        t = R.suite_entrada(self._ordem(n, {"Balcony": [n[0]]}), inv, HOJE)
+        self.assertEqual(t, [])
+        # noite passada nunca troca
+        self.assertEqual(R.suite_entrada(self._ordem(["2026-12-10"]), self._inv(["2026-12-10"], {}), HOJE), [])
+
+    def test_preco_de_fim_de_semana_e_texto(self):
+        n = ["2027-01-08"]
+        t = R.suite_entrada(self._ordem(n, {"Q7": n}), self._inv(n, {}), HOJE)
+        self.assertEqual(t[0]["preco_entrada"], 1249.74)
+        md = "\n".join(R.suite_entrada_md(t))
+        self.assertIn("Moinhos 2027-01-08: pousada com 0 de 16 → entrada (R$ 1249.74", md)
+
+
 class TestMontar(unittest.TestCase):
     def test_monta_a_coleta_das_respostas_cruas(self):
         with tempfile.TemporaryDirectory() as P:

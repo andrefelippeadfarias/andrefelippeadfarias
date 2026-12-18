@@ -226,6 +226,55 @@ def ocupacao_natal(inv: dict) -> list[dict]:
     return lin
 
 
+def suite_entrada(ordens: dict, inv: dict, hoje: dt.date) -> list[dict]:
+    """Suíte de entrada (dono, 18/12: "Vamos começar janeiro nas suites de entrada mais agressivos ... Nos dias que
+    atingirmos 30% da capacidade do hotel subimos para valores normais"). Para cada ordem de preço por data com o campo
+    `entrada` ({quarto: {limiar, ...}}), compara o estado de cada noite futura da ordem (entrada; normal quando a noite
+    está em `noites_fora[quarto]`) com a lotação da pousada no Beds24: vendidas >= limiar pede "normal"; abaixo, "entrada".
+    Devolve só as noites que precisam trocar. Noite sem leitura completa da pousada fica de fora (nada a decidir)."""
+    out = []
+    for o in (ordens or {}).values():
+        cfg = o.get("entrada")
+        if o.get("tipo") != "preco_por_data" or not isinstance(cfg, dict):
+            continue
+        nf = o.get("noites_fora") or {}
+        for q, c in cfg.items():
+            pous = POUSADA.get(q)
+            if not pous:
+                continue
+            irmaos = [x for x in QUARTOS if POUSADA[x] == pous]
+            for s in o.get("noites") or []:
+                if s < hoje.isoformat():
+                    continue
+                leit = [(inv.get(x) or {}).get(s) for x in irmaos]
+                if not all(isinstance(v, dict) and v.get("numAvail") is not None for v in leit):
+                    continue
+                vend = sum(UNIDADES[x] - int(v["numAvail"]) for x, v in zip(irmaos, leit))
+                fora = (nf.get(q) or []) if isinstance(nf, dict) else nf
+                estado = "normal" if s in fora else "entrada"
+                quer = "normal" if vend >= int(c["limiar"]) else "entrada"
+                if estado != quer:
+                    fds = dt.date.fromisoformat(s).weekday() in (4, 5)
+                    out.append({"ordem": o["id"], "quarto": q, "data": s, "vendidas": vend,
+                                "capacidade": sum(UNIDADES[x] for x in irmaos), "de": estado, "para": quer,
+                                "preco_entrada": c.get("fds" if fds else "sem"),
+                                "preco_normal": ((o.get("precos_normais") or {}).get(s) or {}).get(q)})
+    return out
+
+
+def suite_entrada_md(trocas: list[dict]) -> list[str]:
+    if not trocas:
+        return []
+    L = ["## Suíte de entrada (30% da pousada)", ""]
+    for t in trocas:
+        alvo = t["preco_normal"] if t["para"] == "normal" else t["preco_entrada"]
+        L.append(f"- {NOMES.get(t['quarto'], t['quarto'])} {t['data']}: pousada com {t['vendidas']} de {t['capacidade']} "
+                 f"→ {t['para']} (R$ {alvo if alvo is not None else 'pelo motor (Regra G)'}; ordem {t['ordem']})")
+    L += ["", "Grave piso = teto com `excecao: dono` e o `ordem_id`; para \"normal\", ponha a noite em `noites_fora` da "
+          "ordem (a Mansão volta ao motor e à Regra G); para \"entrada\", tire-a de lá. Atualize `estado` na ordem.", ""]
+    return L
+
+
 def eventos_md(mov: list[dict]) -> list[str]:
     L = []
     for e in mov or []:
@@ -329,7 +378,8 @@ def resumo_completo(P, hoje, passos, rodada, noites, junto, validacao, inv, a) -
         L += ["## Beds24 desde a rodada anterior", ""] + eventos_md(rodada.get("movimento"))
         vig = rodada.get("vigia") or rodada.get("alertas") or []
         if vig:
-            L += ["", f"Vigia: {len(vig)} alerta(s) (\"reserva sem valor\" é ruído conhecido)."]
+            L += ["", f"Vigia: {len(vig)} alerta(s) (\"reserva sem valor\" em toda reserva: o Beds24 não manda valores, "
+                      "pendência beds24-token-sem-valores-1812; confira as que não forem da recepção)."]
         ab = rodada.get("abaixo") or []
         if ab:
             L += [f"Reservas abaixo do planejado: {len(ab)} (nomes só na tela: `reservas_abaixo.py --nomes`)."]
@@ -369,6 +419,12 @@ def resumo_completo(P, hoje, passos, rodada, noites, junto, validacao, inv, a) -
             L += [f"| {x['noite'][8:10]}/{x['noite'][5:7]} | {x['recanto']} | {x['villa']} | {x['total']} |"
                   for x in ocupacao_natal(inv)]
         L += ["", "```", ler_texto(f"{P}/natal.txt", 12), "```", ""]
+    if inv:
+        try:
+            from ordens import carregar_ordens
+            L += suite_entrada_md(suite_entrada(carregar_ordens(), inv, hoje))
+        except Exception as e:  # a checagem nunca derruba a rotina; o erro vai ao resumo
+            L += ["## Suíte de entrada (30% da pousada)", "", f"- não conferida: {e}", ""]
     n = len(junto.get("itens") or [])
     L += ["## Plano do dia", "", f"{n} item(ns) (pace nas noites com movimento + alinhamento de 61 a 720 dias)."]
     if validacao is not None:
@@ -408,6 +464,12 @@ def leve(a) -> int:
               "`--noites` " + " ".join(faixas_de_noites(noites)), ""]
     else:
         L += ["Sem movimento: nenhuma chamada ao PriceLabs nesta rodada (plano de redução de chamadas).", ""]
+    if inv:
+        try:
+            from ordens import carregar_ordens
+            L += suite_entrada_md(suite_entrada(carregar_ordens(), inv, hoje))
+        except Exception as e:  # a checagem nunca derruba a rotina; o erro vai ao resumo
+            L += ["## Suíte de entrada (30% da pousada)", "", f"- não conferida: {e}", ""]
     if a.hoje <= FIM_NATAL and inv:
         L += ["## Natal", "", "| Noite | Recanto (de 16) | Villa (de 15) | Total (de 31) |", "|---|---|---|---|"]
         L += [f"| {x['noite'][8:10]}/{x['noite'][5:7]} | {x['recanto']} | {x['villa']} | {x['total']} |"

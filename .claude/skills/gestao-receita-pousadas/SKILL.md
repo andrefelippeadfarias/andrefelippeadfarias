@@ -143,6 +143,8 @@ O `scripts/rotina.py` encadeia os scripts de sempre, na ordem certa e sobre a me
 
 Sem movimento, nenhuma chamada ao PriceLabs. Com movimento, recalcule só os quartos listados, com as travas da cota, e rode o pace com as `--noites` que ele deu.
 
+**Suíte de entrada (dono, 18/12):** o `rotina.py` (leve e preparar) mostra a seção "Suíte de entrada (30% da pousada)" com as noites que precisam trocar entre entrada e normal (ordem com o campo `entrada`, hoje `dono-2026-12-18-suite-entrada-janeiro`). Troque na mesma rodada, uma chamada por vez: entrada = piso = teto no preço da ordem; normal = noite em `noites_fora` e o preço normal (Moinhos pelo `precos_normais`; Mansão pela Regra G do motor). Noites de D0 a D7 que trocarem pedem recálculo e `sync_now` (travas da cota).
+
 Os passos detalhados abaixo continuam como referência de cada peça.
 
 ## Procedimento (rotina completa e pedido do dono)

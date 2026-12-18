@@ -18669,6 +18669,50 @@
     }
    },
    "passos": []
+  },
+  {
+   "id": "dono-2026-12-18-entrada-1-diaria-1819",
+   "data": "2026-12-18",
+   "criada_em": "2026-12-18T22:44:00Z",
+   "texto": "Analisar aqui no de amanhã, tá? Verifica aí quanto é que tá uma suíte com banheira em Campos do Jordão, apenas uma diária de sábado, tá? E vamos trabalhar no preço de entrada de suítes com banheira nas suítes que não vendemos hoje e amanhã, para apenas uma diária.",
+   "contexto": "18/12 ~20:00 BRT. Livres: Moinhos 2, Panorâmica I 1, King Spa 2 2 (hoje e amanhã); Afrodite, Panorâmica II e King Spa 7 esgotadas (King Spa 7 com 1 a mais hoje). Mercado na Booking, 1 diária com café, quarto com banheira confirmado: sábado 19→20 Café Poesia 935, DOM 1.042, Lavandas 1.138, L.A.H. 1.600, Murano 2.010, Villa Casato 2.250, Secreto 2.863 (p25 ~1.042, mediana ~1.719); hoje 18→19 Poesia 495, DOM 927-1.030, Lavandas 1.138, L.A.H. 1.600, Murano 1.857, Villa Casato 2.250. Nossa vitrine sábado (sem login, com café): Moinhos 788, Panorâmica I 1.034, King Spa 2 709-723 — já abaixo do p25 (Moinhos e King Spa 2 abaixo do mais barato). Hoje 18→19 as duas pousadas não apareciam para 1 diária: estadia mínima de 2 na sexta. Decisão: preço de entrada = o preço atual (já no p25 ou abaixo das suítes com banheira comparáveis), sem corte; abrir 1 diária em 18/12 (e 19/12 da Moinhos, que tinha 2 no PriceLabs). Estudo do dia de semana de fev-dez: amanhã (19/12).",
+   "quartos": [
+    "Q7",
+    "Double",
+    "VK2"
+   ],
+   "de": "2026-12-18",
+   "ate": "2026-12-19",
+   "tipo": "preco_por_data",
+   "libera": [
+    "estadia"
+   ],
+   "precos_enviados": {
+    "2026-12-18": {
+     "Q7": 1354.68,
+     "Double": 1778.48,
+     "VK2": 1315.46
+    },
+    "2026-12-19": {
+     "Q7": 1354.68,
+     "Double": 1778.48,
+     "VK2": 1315.46
+    }
+   },
+   "estadia_minima": {
+    "2026-12-18": {
+     "Q7": 1,
+     "Double": 1,
+     "VK2": 1
+    },
+    "2026-12-19": {
+     "Q7": 1,
+     "Double": 1,
+     "VK2": 1
+    }
+   },
+   "como_desfazer": "Voltar a estadia mínima de 2 em 18/12 (Moinhos, Panorâmica I, King Spa 2) e em 19/12 (Moinhos) no PriceLabs por data.",
+   "envio": "19:47 BRT: King Spa 2 recalculada e enviada (sync_now); Beds24 conferido 19:49: minStay 1 em 18 e 19/12, price1 1.315. Moinhos e Panorâmica I: sync_now recusado 19:50 (400 'Please login to PriceLabs to update prices manually', provável limite de 3 envios no dia); recálculo e envio às 21:56 (tarefa agendada) ou Sync Now do dono na tela."
   }
  ]
 }

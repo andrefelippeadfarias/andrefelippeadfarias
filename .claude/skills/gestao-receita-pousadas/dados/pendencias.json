@@ -2149,6 +2149,22 @@
       "urgencia": 2,
       "atualizado_em": "2026-12-18",
       "texto": "Conferir com a recepção as reservas diretas da King Spa 7 abaixo do piso: 27/12 (2 reservas a R$ 358, feitas em 17/12 14:16 e 15:14), 17/12 (R$ 450 e R$ 508) e 16/12 e 28/12 (R$ 358, feitas em 16/12). Também a direta de 16/12 com R$ 35.030 numa noite (provável digitação, distorce os relatórios). Com o Beds24 sem valores, o reservas_abaixo.py não pegou nenhuma delas."
+    },
+    {
+      "id": "overbooking-vk7-1812",
+      "responsavel": "dono",
+      "desde": "2026-12-18",
+      "urgencia": 1,
+      "atualizado_em": "2026-12-18",
+      "texto": "King Spa 7 em 18/12 com -1 livre no Beds24 (8 reservas para 7 suítes), visto às 19:35. A King Spa 2 tem as 2 livres: pedir à recepção para passar uma reserva da King Spa 7 para a King Spa 2 (bloqueia a unidade e evita vender as 2 King Spa 2 de 1 diária aberta hoje)."
+    },
+    {
+      "id": "vitrine-villa-054-1812",
+      "responsavel": "dono",
+      "desde": "2026-12-18",
+      "urgencia": 3,
+      "atualizado_em": "2026-12-18",
+      "texto": "Vitrine da Villa na Booking no sábado 19/12 (sem login, Flexible + Breakfast): King Spa 2 R$ 709-723 e Mansão R$ 609-621 para R$ 1.315 e R$ 1.129 enviados = 0,54, abaixo do alerta de 0,55 (fator público 0,65). Conferir na extranet se há promoção de última hora ou tarifa nova ativa."
     }
   ],
   "versao": "2026-11-12T13"

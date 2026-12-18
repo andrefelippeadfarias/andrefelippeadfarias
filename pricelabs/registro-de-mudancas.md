@@ -9949,6 +9949,44 @@ Fora do Natal, o limite de R$ 800 segue igual.
 - **Villa na Booking:** não apareceu em nenhuma das 35 buscas com filtro de hidromassagem. O Recanto apareceu em 24.
 - **Receita:** o Beds24 segue sem mandar os valores; a receita vem do PriceLabs.
 
+## 18/12/2026, 19:50 — Entrada de 1 diária hoje e sábado (pedido do dono)
+
+**Pedido:** "Verifica aí quanto é que tá uma suíte com banheira em Campos do Jordão, apenas uma diária de sábado [...] vamos trabalhar no preço de entrada de suítes com banheira nas suítes que não vendemos hoje e amanhã, para apenas uma diária." O estudo de fevereiro a dezembro ficou para amanhã (19/12, 09:17).
+
+**Mercado na Booking, 1 diária com café (quarto com banheira de hidromassagem conferido):**
+
+| Hotel | Sábado 19→20 | Hoje 18→19 |
+|---|---|---|
+| Pousada Café Poesia | R$ 935 | R$ 495 |
+| DOM Hotel | R$ 1.042 | R$ 927 a R$ 1.030 |
+| Pousada das Lavandas | R$ 1.138 | R$ 1.138 |
+| L.A.H. Hostellerie | R$ 1.600 | R$ 1.600 |
+| Pousada Murano | R$ 2.010 | R$ 1.857 |
+| Villa Casato | R$ 2.250 | R$ 2.250 |
+| Secreto | R$ 2.863 | — |
+
+- Sábado: p25 por volta de R$ 1.042 e mediana por volta de R$ 1.719.
+- Ascona, Matsubara, Europa e Villa Belle estão sem quarto com banheira no sábado.
+
+**Nossa vitrine sábado (sem login, com café):**
+- Moinhos R$ 788 e King Spa 2 R$ 709 a R$ 723, abaixo do concorrente mais barato.
+- Panorâmica I R$ 1.034, no p25.
+- Hoje, 1 diária não aparecia nas duas pousadas, porque a sexta estava com estadia mínima de 2 noites.
+
+**Decisão (ordem `dono-2026-12-18-entrada-1-diaria-1819`, validada, 0 erros):**
+- **Preço de entrada:** o preço atual, que já está no p25 das suítes com banheira ou abaixo; sem corte.
+- **Estadia:** 1 noite em 18 e 19/12 na Moinhos, na Panorâmica I e na King Spa 2.
+- **Moinhos 20/12:** degrau de 5-6 vendidas (2 reservas novas da Booking para 18-20/12), de R$ 830 para R$ 887.
+
+**Envio:**
+- **King Spa 2:** recalculada e enviada às 19:47. Beds24 conferido às 19:49: 1 noite em 18 e 19/12, R$ 1.315.
+- **Moinhos e Panorâmica I:** `sync_now` recusado (400), provável limite de 3 envios no dia. Recálculo e envio às 21:56 (tarefa agendada), ou Sync Now do dono na tela.
+
+**Alertas:**
+- **King Spa 7 18/12 com -1 livre (overbooking):** a King Spa 2 tem as 2 livres. Pedido à recepção para mudar uma reserva da King Spa 7.
+- **Vitrine da Villa:** 0,54 do enviado no sábado (Flexible + Breakfast), abaixo de 0,55. Possível promoção de última hora a confirmar com o dono.
+- **Recanto:** 0,58 do enviado.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

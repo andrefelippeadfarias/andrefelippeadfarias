@@ -2133,6 +2133,14 @@
       "urgencia": 2,
       "atualizado_em": "2026-12-18",
       "texto": "O Beds24 devolve as reservas sem o campo price e sem invoiceItems (conferido nas leituras de 10 a 18/12; livro de dezembro e janeiro com receita 0). Por isso o 'reservas_abaixo.py' (dono, 21/10) não tem como comparar valores, e a vigia acusa 'reserva sem valor' em toda reserva. Provável causa: o long life token de leitura sem a permissão de dados financeiros das reservas. O dono gera um token novo no painel do Beds24 (SETTINGS > APPS & INTEGRATIONS > API) com leitura de reservas incluindo a parte financeira e troca o segredo de rede do beds24.com. Até lá, valores e receita vêm do PriceLabs (get_pms_reservations, plano B), que chega com atraso e não traz todas as reservas (janeiro do Recanto: 25 das 42 suíte-noites)."
+    },
+    {
+      "id": "ordens-por-data-ignora-noites-1812",
+      "responsavel": "skill",
+      "desde": "2026-12-18",
+      "urgencia": 2,
+      "atualizado_em": "2026-12-18",
+      "texto": "Defeito em scripts/ordens.py → ordens_por_data: não respeita o campo `noites` da ordem (só `de`/`ate` e `noites_fora`). A ordem dono-2026-12-10-recanto-fds-janeiro (08 a 30/01, noites = só os 6 dias de fim de semana) tira do motor de pace TODAS as noites do Recanto de 08 a 30/01 (dias de semana e feriadão 22-24/01), desde 10/12; por isso os dias de semana de janeiro não desciam. O validador (ordem_valida) e o piso_da_ordem já respeitam `noites`. Corrigir com teste, mas antes medir o efeito: com a correção, 22-24/01 (S2/P5a do plano de janeiro, gravados sem ordem por data) voltam ao motor e ao ramo do plano de 09/11 e podem sair do preço aprovado; incluir essas noites numa ordem por data (ou noites_fora) antes. Os dias de semana de janeiro já estão na ordem dono-2026-12-18-recanto-semana-janeiro."
     }
   ],
   "versao": "2026-11-12T13"

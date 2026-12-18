@@ -9803,6 +9803,32 @@ Fora do Natal, o limite de R$ 800 segue igual.
 
 **Natal (vendidas de 31):** 23/12 6, 24/12 6, 25/12 5, 26/12 4. Sem venda nova desde o corte de −5% das 11:47.
 
+## 18/12/2026, 15:30 — Pedido do dono: −10% nos dias de semana de janeiro do Recanto
+
+**Pedido:** "Os valores da Recanto para Janeiro como estão ?" e, depois do quadro, **"Descer 10% semana"**.
+
+**Quadro de janeiro (Beds24 às 14:05):**
+- 42 de 496 suíte-noites vendidas (8,5%). Meta do mês: 34,4% e R$ 136,3 mil.
+- Réveillon 8 de 32. Dias de semana 29 de 320. Fins de semana 2 de 96. Feriadão 3 de 48.
+- Dias de semana a ~R$ 1.350 enviados (público ~R$ 850, p40 do mercado), ~25% acima do alvo do plano de 24 meses (R$ 1.085).
+
+**Gravado (ordem `dono-2026-12-18-recanto-semana-janeiro`, plano de 71 itens validado, 0 erros e 0 avisos; uma chamada por vez, conferidas):**
+
+| Quarto | Noites | Antes → agora (a maioria) | Faixa nova |
+|---|---|---|---|
+| Moinhos | 20 | R$ 1.345 → R$ 1.212 | R$ 1.173 a R$ 1.345 |
+| Panorâmica II | 20 | R$ 1.353 → R$ 1.224 | R$ 1.174 a R$ 1.353 |
+| Panorâmica I | 20 | R$ 1.355 → R$ 1.230 | R$ 1.179 a R$ 1.355 |
+| Afrodite | 11 (as 9 esgotadas ficam) | R$ 1.730 → R$ 1.562 | R$ 1.512 a R$ 1.680 |
+
+- Noites: 03-07, 10-14, 17-21, 25-28 e 31/01.
+- Vitrine estimada da Moinhos a R$ 1.212: ~R$ 559 no Genius 1 e ~R$ 764 no público.
+- Envio: noites de D16 a D44, sem cota de recálculo no Recanto até ~21:52. Vão no envio automático; confiro no Beds24 na rotina de amanhã.
+
+**Defeito encontrado (pendência `ordens-por-data-ignora-noites-1812`):** o `ordens_por_data` não respeita a lista `noites` da ordem. A ordem dos fins de semana de janeiro (08-30/01) tirava do motor todas as noites do Recanto nesse período, inclusive os dias de semana, que por isso não desciam. A correção fica para a próxima rotina completa, depois de proteger o feriadão 22-24/01.
+
+**Beds24 sem valores (pendência `beds24-token-sem-valores-1812`):** as reservas vêm sem `price` e sem `invoiceItems` desde pelo menos 10/12. A receita de janeiro saiu do PriceLabs: R$ 30,9 mil em 25 das 42 suíte-noites.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

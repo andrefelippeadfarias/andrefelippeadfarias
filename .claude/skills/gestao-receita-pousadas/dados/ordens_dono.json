@@ -17855,6 +17855,291 @@
    ],
    "como_aplicar": "regras.md seção 4h. Revisão leve diária (revisao_horizontes.py, painel e arquivo do dia) e alinhamento ao plano de 24 meses nas noites de 61 a 720 dias: 61-120 às segundas (alvo de mercado), 121-360 na primeira segunda do mês, 361-720 por trimestre; passo de até 10% por noite, dentro de piso e teto do plano; noite fora da faixa corrigida todo dia. Fora: ordens por data, noites congeladas, Natal, Réveillon, feriados e D0-D60. Preço base do anúncio só recomendação.",
    "como_desfazer": "Parar o alinhamento e voltar as noites ao preço de antes (campo preco_antes de cada item gravado)."
+  },
+  {
+   "id": "dono-2026-12-18-recanto-semana-janeiro",
+   "data": "2026-12-18",
+   "criada_em": "2026-12-18T17:40:00Z",
+   "texto": "Descer 10% semana",
+   "contexto": "Resposta à pergunta 'Desço 10% os dias de semana de janeiro do Recanto?' (18/12 ~14:30 BRT), depois do quadro de janeiro: 42 de 496 suíte-noites vendidas (8,5%), dias de semana 29 de 320 (9%), preço ~25% acima do alvo do plano de 24 meses (R$ 1.085) e público ~R$ 850 (p40 do mercado). Proposta: −10% nas noites livres de domingo a quinta (03-07, 10-14, 17-21, 25-28 e 31/01); Moinhos e Panorâmicas ~R$ 1.220 (~R$ 560 no Genius 1), Afrodite ~R$ 1.500-1.575; a escada sobe a cada venda.",
+   "tipo": "preco_por_data",
+   "quartos": [
+    "Q7",
+    "Q2",
+    "Double",
+    "Afrodite"
+   ],
+   "de": "2027-01-03",
+   "ate": "2027-01-31",
+   "noites": [
+    "2027-01-03",
+    "2027-01-04",
+    "2027-01-05",
+    "2027-01-06",
+    "2027-01-07",
+    "2027-01-10",
+    "2027-01-11",
+    "2027-01-12",
+    "2027-01-13",
+    "2027-01-14",
+    "2027-01-17",
+    "2027-01-18",
+    "2027-01-19",
+    "2027-01-20",
+    "2027-01-21",
+    "2027-01-25",
+    "2027-01-26",
+    "2027-01-27",
+    "2027-01-28",
+    "2027-01-31"
+   ],
+   "libera": [
+    "data",
+    "fixo"
+   ],
+   "precos_antes": {
+    "2027-01-03": {
+     "Q7": 1345.0,
+     "Q2": 1353.0,
+     "Double": 1355.0
+    },
+    "2027-01-04": {
+     "Q7": 1345.0,
+     "Q2": 1353.0,
+     "Double": 1355.0
+    },
+    "2027-01-05": {
+     "Q7": 1364.0,
+     "Q2": 1363.0,
+     "Double": 1365.0
+    },
+    "2027-01-06": {
+     "Q7": 1488.0,
+     "Q2": 1483.0,
+     "Double": 1489.0,
+     "Afrodite": 1865.0
+    },
+    "2027-01-07": {
+     "Q7": 1488.0,
+     "Q2": 1483.0,
+     "Double": 1489.0,
+     "Afrodite": 1865.0
+    },
+    "2027-01-10": {
+     "Q7": 1345.0,
+     "Q2": 1353.0,
+     "Double": 1355.0,
+     "Afrodite": 1730.0
+    },
+    "2027-01-11": {
+     "Q7": 1345.0,
+     "Q2": 1353.0,
+     "Double": 1355.0,
+     "Afrodite": 1730.0
+    },
+    "2027-01-12": {
+     "Q7": 1421.0,
+     "Q2": 1423.0,
+     "Double": 1427.0
+    },
+    "2027-01-13": {
+     "Q7": 1345.0,
+     "Q2": 1353.0,
+     "Double": 1355.0
+    },
+    "2027-01-14": {
+     "Q7": 1345.0,
+     "Q2": 1353.0,
+     "Double": 1355.0
+    },
+    "2027-01-17": {
+     "Q7": 1345.0,
+     "Q2": 1353.0,
+     "Double": 1355.0,
+     "Afrodite": 1730.0
+    },
+    "2027-01-18": {
+     "Q7": 1345.0,
+     "Q2": 1353.0,
+     "Double": 1355.0
+    },
+    "2027-01-19": {
+     "Q7": 1383.0,
+     "Q2": 1393.0,
+     "Double": 1468.0
+    },
+    "2027-01-20": {
+     "Q7": 1345.0,
+     "Q2": 1353.0,
+     "Double": 1427.0
+    },
+    "2027-01-21": {
+     "Q7": 1345.0,
+     "Q2": 1353.0,
+     "Double": 1427.0,
+     "Afrodite": 1747.0
+    },
+    "2027-01-25": {
+     "Q7": 1345.0,
+     "Q2": 1353.0,
+     "Double": 1355.0,
+     "Afrodite": 1730.0
+    },
+    "2027-01-26": {
+     "Q7": 1297.0,
+     "Q2": 1303.0,
+     "Double": 1303.0,
+     "Afrodite": 1663.0
+    },
+    "2027-01-27": {
+     "Q7": 1345.0,
+     "Q2": 1353.0,
+     "Double": 1355.0,
+     "Afrodite": 1730.0
+    },
+    "2027-01-28": {
+     "Q7": 1345.0,
+     "Q2": 1353.0,
+     "Double": 1355.0,
+     "Afrodite": 1730.0
+    },
+    "2027-01-31": {
+     "Q7": 1345.0,
+     "Q2": 1353.0,
+     "Double": 1355.0,
+     "Afrodite": 1730.0
+    }
+   },
+   "precos_enviados": {
+    "2027-01-03": {
+     "Q7": 1211.58,
+     "Q2": 1223.85,
+     "Double": 1230.46
+    },
+    "2027-01-04": {
+     "Q7": 1211.58,
+     "Q2": 1223.85,
+     "Double": 1230.46
+    },
+    "2027-01-05": {
+     "Q7": 1230.66,
+     "Q2": 1233.8,
+     "Double": 1240.8
+    },
+    "2027-01-06": {
+     "Q7": 1345.14,
+     "Q2": 1353.2,
+     "Double": 1354.54,
+     "Afrodite": 1680.0
+    },
+    "2027-01-07": {
+     "Q7": 1345.14,
+     "Q2": 1353.2,
+     "Double": 1354.54,
+     "Afrodite": 1680.0
+    },
+    "2027-01-10": {
+     "Q7": 1211.58,
+     "Q2": 1223.85,
+     "Double": 1230.46,
+     "Afrodite": 1562.4
+    },
+    "2027-01-11": {
+     "Q7": 1211.58,
+     "Q2": 1223.85,
+     "Double": 1230.46,
+     "Afrodite": 1562.4
+    },
+    "2027-01-12": {
+     "Q7": 1287.9,
+     "Q2": 1293.5,
+     "Double": 1302.84
+    },
+    "2027-01-13": {
+     "Q7": 1211.58,
+     "Q2": 1223.85,
+     "Double": 1230.46
+    },
+    "2027-01-14": {
+     "Q7": 1211.58,
+     "Q2": 1223.85,
+     "Double": 1230.46
+    },
+    "2027-01-17": {
+     "Q7": 1211.58,
+     "Q2": 1223.85,
+     "Double": 1230.46,
+     "Afrodite": 1562.4
+    },
+    "2027-01-18": {
+     "Q7": 1211.58,
+     "Q2": 1223.85,
+     "Double": 1230.46
+    },
+    "2027-01-19": {
+     "Q7": 1249.74,
+     "Q2": 1253.7,
+     "Double": 1323.52
+    },
+    "2027-01-20": {
+     "Q7": 1211.58,
+     "Q2": 1223.85,
+     "Double": 1292.5
+    },
+    "2027-01-21": {
+     "Q7": 1211.58,
+     "Q2": 1223.85,
+     "Double": 1292.5,
+     "Afrodite": 1579.2
+    },
+    "2027-01-25": {
+     "Q7": 1211.58,
+     "Q2": 1223.85,
+     "Double": 1230.46,
+     "Afrodite": 1562.4
+    },
+    "2027-01-26": {
+     "Q7": 1173.42,
+     "Q2": 1174.1,
+     "Double": 1178.76,
+     "Afrodite": 1512.0
+    },
+    "2027-01-27": {
+     "Q7": 1211.58,
+     "Q2": 1223.85,
+     "Double": 1230.46,
+     "Afrodite": 1562.4
+    },
+    "2027-01-28": {
+     "Q7": 1211.58,
+     "Q2": 1223.85,
+     "Double": 1230.46,
+     "Afrodite": 1562.4
+    },
+    "2027-01-31": {
+     "Q7": 1211.58,
+     "Q2": 1223.85,
+     "Double": 1230.46,
+     "Afrodite": 1562.4
+    }
+   },
+   "como_aplicar": "Preço fixo (piso = teto) por noite e quarto: −10% sobre o preço de 18/12 (calendário recalculado às 11:47), nunca abaixo do mínimo do anúncio (R$ 1.085; Afrodite R$ 1.500), com a ordem do Recanto (Moinhos ≤ Panorâmica II ≤ Panorâmica I; Afrodite ≥ 1,20 × Panorâmica I). Noites esgotadas ficam fora. Escada: em cada rotina, venda nova numa noite e quarto da ordem sobe um degrau de +5% sobre o preço da ordem naquela noite, até no máximo o preço de antes (precos_antes); cancelamento desce o mesmo degrau, nunca abaixo do preço da ordem. Grave o novo preço em precos_enviados e o passo em 'passos'. De D0 a D1 vale a Regra I sobre o preço da ordem (corte de última hora dentro dos pisos). O motor de pace não mexe nessas noites (ordem por data).",
+   "como_desfazer": "Voltar cada noite ao precos_antes (min = max percent_base sobre a base), recalcular e enviar.",
+   "passos": [],
+   "noites_fora": {
+    "Afrodite": [
+     "2027-01-03",
+     "2027-01-04",
+     "2027-01-05",
+     "2027-01-12",
+     "2027-01-13",
+     "2027-01-14",
+     "2027-01-18",
+     "2027-01-19",
+     "2027-01-20"
+    ]
+   },
+   "nota": "noites_fora: noites esgotadas no dia da ordem (Afrodite 03-05, 12-14 e 18-20/01) seguem com o motor (proteção da esgotada e reabertura por cancelamento)."
   }
  ]
 }

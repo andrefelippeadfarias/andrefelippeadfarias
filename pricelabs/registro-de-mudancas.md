@@ -9650,6 +9650,37 @@ Fora do Natal, o limite de R$ 800 segue igual.
 
 **Auditoria do Beds24 (só leitura; sem credencial de escrita):** 34 itens no lote para o dono. Estadia máxima 2 → 3 em 23, 24 e 29/12 (pacotes flexíveis de 30/11). Chegada/saída fora da regra em 24-26/12. Sábado 16/01 com estadia 1 na Moinhos e na Panorâmica II.
 
+## 18/12/2026, 09:00 — Pedido do dono: lotação do fim de semana 18→20; corte de última hora na Villa
+
+**Pedido (08:50):** "Vamos manter em vista o que estamos fazendo e verifique a lotação para esse fina de seman de 18 a 20".
+
+**Lotação (Beds24, 08:49):** 16/31 nas duas noites (52%). Recanto 10/16 (Panorâmica II e Afrodite esgotadas). Villa 6/15. Livres: Moinhos 4, Panorâmica I 2, King Spa 7 3, Mansão 5, King Spa 2 1.
+
+**Vitrine da Booking 18→20 (por noite, 08:50):**
+
+| Quarto | Vitrine | Enviado | Razão |
+|---|---|---|---|
+| Moinhos | R$ 659 | R$ 1.355 | 0,486 |
+| Panorâmica I | R$ 979 | R$ 1.778 | 0,551 |
+| King Spa 7 | R$ 1.177 (com café) | R$ 1.692 | 0,696 |
+| King Spa 2 | R$ 899 (com café) | R$ 1.667 | 0,539 |
+| Mansão | R$ 956 (com café) | R$ 1.374 | 0,696 |
+
+- Mercado 18→20 (busca da coleta, 9 hotéis): com hidro, mediana ~R$ 678 por noite e máximo ~R$ 1.054. Busca geral: mediana ~R$ 509.
+- **Correção:** às 07:53 escrevi que o desconto de última hora levava a vitrine a ~0,37-0,45 do enviado. Neste fim de semana ele não aparece: a razão é de 0,49 a 0,70. A Villa estava muito acima do mercado.
+
+**Gravado e conferido na resposta (3 chamadas, 6 datas, uma por vez):**
+
+| Mudança | Onde | Antes | Depois | Envio |
+|---|---|---|---|---|
+| Regra I (D0-D1) até o piso de fds do dono (R$ 850 no Genius 1 = R$ 1.314 enviados) | King Spa 7 18 e 19/12 | R$ 1.692 | R$ 1.323 (vitrine ~R$ 921) | recálculo às 10:54 |
+| idem | King Spa 2 18 e 19/12 | R$ 1.667 | R$ 1.315 | recálculo às 11:22 |
+| Regra I até o piso da Regra G (85,5% da King Spa livre mais barata) | Mansão 18 e 19/12 | R$ 1.374 | R$ 1.129 (vitrine ~R$ 786) | recálculo às 10:56 |
+
+- A Mansão não desce mais sem descer a King Spa: o validador barra a Mansão mais de 5% abaixo de 90% da King Spa livre mais barata.
+- Recanto mantido: Panorâmica I já está no piso de fds do dono (R$ 1.778). A Moinhos segue na ordem B6 (R$ 1.355), com vitrine de R$ 659, perto da mediana.
+- Villa sem cota de recálculo até 10:54. Envio agendado para 11:23 (King Spa 2), com a King Spa 7 e a Mansão na rotina das 10:53.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

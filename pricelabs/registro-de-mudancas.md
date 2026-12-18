@@ -9987,6 +9987,27 @@ Fora do Natal, o limite de R$ 800 segue igual.
 - **Vitrine da Villa:** 0,54 do enviado no sábado (Flexible + Breakfast), abaixo de 0,55. Possível promoção de última hora a confirmar com o dono.
 - **Recanto:** 0,58 do enviado.
 
+## 18/12/2026, 19:55 — Rotina das 19:53
+
+**Beds24 desde 16:48 (`rotina.py leve`):**
+- **Reservas novas:**
+  - Moinhos: 18-20/12 (2 da Booking), 03-05/01/2027 (Booking; a tarifa de entrada de janeiro vendeu) e 09/11/2027 (direta).
+  - King Spa 2: 16-18/02/2027 (Booking).
+  - Mansão: 28-29/07/2027 (Booking).
+  - King Spa 7: 09/11/2027 (direta).
+- **Trocas de quarto:**
+  - Uma reserva da Booking de 18-19/12 passou da Mansão para a King Spa 7, que ficou com -1 livre em 18/12 (overbooking) e 0 em 19/12.
+  - King Spa 7 22/12 ganhou 1 livre; 28/12 vendeu 1.
+- **Natal (vendidas de 31):** 23/12 6, 24/12 6, 25/12 5, 26/12 4. Sem mudança.
+- **Suíte de entrada de janeiro:** nenhuma troca (nenhuma noite chegou a 5 vendidas na pousada).
+
+**Gravado:** nada além da entrada de 1 diária (19:45). O Moinhos 20/12 a R$ 887 já foi gravado nessa entrada.
+
+**Para as 21:56 (tarefa atualizada):**
+- Sem cota de recálculo antes das 21:52.
+- Moinhos e Panorâmica I: recálculo e envio.
+- Passos de pace da King Spa 7 (22 e 28/12) e da King Spa 2 (16/02).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

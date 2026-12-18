@@ -9550,6 +9550,32 @@ Fora do Natal, o limite de R$ 800 segue igual.
 - Cota: os 4 quartos do Recanto ficam com 1 recálculo; a Villa só volta às 10:54-11:22 de 18/12. A rotina das 07:53 usa o envio diário.
 - Também no Beds24 desde 19:53: cancelamentos de 2 reservas diretas antigas (01/09): Panorâmica I 22/12 e Moinhos 30-31/12 (Réveillon, sem descida pela ordem). Vão para o motor das 07:53.
 
+## 17/12/2026, 23:00 — Avaliação noturna do Natal (22:53)
+
+**Beds24 desde 21:45:**
+- Panorâmica I 18-20/12 (Booking).
+- King Spa 7 26-29/01 (Booking).
+- King Spa 2 11/02 (direta).
+- Nada de Natal. Vigia: só "reserva sem valor".
+
+**Natal: vendidas por noite:** 23/12 5/31, 24/12 5/31, 25/12 5/31, 26/12 4/31.
+
+**Vitrine da Booking (23:00, já com o −5% das 21:53):**
+- 23→25: Moinhos R$ 617, Panorâmica II R$ 733, Panorâmica I R$ 767, Afrodite R$ 870, King Spa R$ 767-769, Mansão R$ 567.
+- 25→27: Moinhos R$ 806, Panorâmica II R$ 807, Panorâmica I R$ 1.047 (base), Afrodite R$ 1.053, King Spa R$ 820, Mansão R$ 682.
+
+**Mercado:**
+- Com hidro, 23→25: p25 R$ 786, p50 R$ 1.444. 25→27: p25 R$ 819 (era R$ 866), p50 R$ 1.455.
+- Sem hidro: p50 R$ 599 (23→25) e R$ 714 (25→27).
+
+**Decisão:** manter.
+- 23→25: todas as hidros abaixo do p25, menos a Afrodite (+11%).
+- 25→27: no p25.
+- Mansão abaixo da mediana sem hidro em 25→27 e perto dela em 23→25.
+- Sem recálculo à noite.
+
+**Tarefa noturna:** o texto passou a ler os limites atuais em `excecoes_feriado_dono`, e não mais os valores de 17/12.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

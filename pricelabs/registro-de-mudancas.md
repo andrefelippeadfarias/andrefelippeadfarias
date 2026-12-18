@@ -9525,6 +9525,31 @@ Fora do Natal, o limite de R$ 800 segue igual.
 - 25→27/12: p25 R$ 854 → R$ 866; p50 R$ 1.475 → R$ 1.569.
 - **Decisão:** manter. Seguimos entre as hidros mais baratas de 23→25 e na faixa de entrada de 25→27. Sinal de alerta: concorrentes começaram a cortar para 23→25.
 
+## 17/12/2026, 21:55 — Pedido do dono: Natal mais 5% abaixo
+
+**Pedido (~21:45):** "Vamos baixar mais um pouco os dias do natal".
+
+**Limites de feriado do dono (líquidos):**
+- Recanto: R$ 540 → R$ 530 (23-24/12) e R$ 600 → R$ 585 (25-26/12).
+- Villa: R$ 445 → R$ 420 e R$ 470 → R$ 450.
+
+**Gravado, recalculado e enviado às 21:52-21:53 (conferido no Beds24 ✅).** Booking estimada a 0,575 no Recanto e 0,705 na Villa:
+
+| Quarto | 23 e 24/12 | 25 e 26/12 |
+|---|---|---|
+| Moinhos | R$ 1.326 → R$ 1.269 | R$ 1.469 → R$ 1.402 |
+| Panorâmica II | R$ 1.333 → R$ 1.274 | R$ 1.473 → R$ 1.403 |
+| Panorâmica I | R$ 1.396 → R$ 1.334 | vendida, R$ 1.820 (base) |
+| Afrodite | R$ 1.579 → R$ 1.512 | R$ 1.831 (fica acima da Panorâmica I) |
+| King Spa 7 | R$ 1.143 → R$ 1.087 (~R$ 766) | R$ 1.219 → R$ 1.162 (~R$ 819) |
+| King Spa 2 | R$ 1.144 → R$ 1.090 | R$ 1.216 → R$ 1.162 |
+| Mansão | R$ 844 → R$ 803 (~R$ 566) | R$ 1.013 → R$ 966 (~R$ 681) |
+
+- Ordem do Recanto conferida: 23-24: 1.269 ≤ 1.274 ≤ 1.334 < 1.512. 25-26: 1.402 ≤ 1.403 ≤ 1.820 < 1.831.
+- Mansão abaixo de 90% da King Spa.
+- Cota: os 4 quartos do Recanto ficam com 1 recálculo; a Villa só volta às 10:54-11:22 de 18/12. A rotina das 07:53 usa o envio diário.
+- Também no Beds24 desde 19:53: cancelamentos de 2 reservas diretas antigas (01/09): Panorâmica I 22/12 e Moinhos 30-31/12 (Réveillon, sem descida pela ordem). Vão para o motor das 07:53.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

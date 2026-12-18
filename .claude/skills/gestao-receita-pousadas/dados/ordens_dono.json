@@ -17346,38 +17346,38 @@
    },
    "precos_enviados": {
     "2026-12-23": {
-     "VK7": 1143.45,
-     "VK2": 1144.27,
-     "Balcony": 843.9,
-     "Q7": 1326.06,
-     "Q2": 1333.3,
-     "Double": 1395.9,
-     "Afrodite": 1579.2
+     "VK7": 1086.75,
+     "VK2": 1090.21,
+     "Balcony": 803.16,
+     "Q7": 1268.82,
+     "Q2": 1273.6,
+     "Double": 1333.86,
+     "Afrodite": 1512.0
     },
     "2026-12-24": {
-     "VK7": 1143.45,
-     "VK2": 1144.27,
-     "Balcony": 843.9,
-     "Q7": 1326.06,
-     "Q2": 1333.3,
-     "Double": 1395.9,
-     "Afrodite": 1579.2
+     "VK7": 1086.75,
+     "VK2": 1090.21,
+     "Balcony": 803.16,
+     "Q7": 1268.82,
+     "Q2": 1273.6,
+     "Double": 1333.86,
+     "Afrodite": 1512.0
     },
     "2026-12-25": {
-     "VK7": 1219.05,
-     "VK2": 1216.35,
-     "Balcony": 1012.68,
-     "Q7": 1469.16,
-     "Q2": 1472.6,
+     "VK7": 1162.35,
+     "VK2": 1162.29,
+     "Balcony": 966.12,
+     "Q7": 1402.38,
+     "Q2": 1402.95,
      "Double": 1819.84,
      "Afrodite": 1831.2
     },
     "2026-12-26": {
-     "VK7": 1219.05,
-     "VK2": 1216.35,
-     "Balcony": 1012.68,
-     "Q7": 1469.16,
-     "Q2": 1472.6,
+     "VK7": 1162.35,
+     "VK2": 1162.29,
+     "Balcony": 966.12,
+     "Q7": 1402.38,
+     "Q2": 1402.95,
      "Double": 1819.84,
      "Afrodite": 1831.2
     }
@@ -17625,6 +17625,54 @@
       }
      },
      "nota": "King Spa 23-24/12 R$ 1.143-1.144 (~R$ 806 na Booking), 25-26/12 R$ 1.216-1.219 (~R$ 858); Mansão 23-24/12 R$ 844 (~R$ 595), 25-26/12 R$ 1.013 (~R$ 714). Recalculadas e enviadas às 15:56."
+    },
+    {
+     "em": "2026-12-18T00:53Z",
+     "passo": "−5% a pedido do dono (17/12 ~21:45)",
+     "quartos": [
+      "Q7",
+      "Q2",
+      "Double",
+      "Afrodite",
+      "VK7",
+      "VK2",
+      "Balcony"
+     ],
+     "precos": {
+      "2026-12-23": {
+       "Q7": 1268.82,
+       "Q2": 1273.6,
+       "Double": 1333.86,
+       "Afrodite": 1512.0,
+       "VK7": 1086.75,
+       "VK2": 1090.21,
+       "Balcony": 803.16
+      },
+      "2026-12-24": {
+       "Q7": 1268.82,
+       "Q2": 1273.6,
+       "Double": 1333.86,
+       "Afrodite": 1512.0,
+       "VK7": 1086.75,
+       "VK2": 1090.21,
+       "Balcony": 803.16
+      },
+      "2026-12-25": {
+       "Q7": 1402.38,
+       "Q2": 1402.95,
+       "VK7": 1162.35,
+       "VK2": 1162.29,
+       "Balcony": 966.12
+      },
+      "2026-12-26": {
+       "Q7": 1402.38,
+       "Q2": 1402.95,
+       "VK7": 1162.35,
+       "VK2": 1162.29,
+       "Balcony": 966.12
+      }
+     },
+     "nota": "Fora: Panorâmica I 25-26/12 (vendida, base R$ 1.819,84) e Afrodite 25-26/12 (fica acima dela, R$ 1.831,20). Recalculadas e enviadas às 21:52-21:53."
     }
    ],
    "como_desfazer": "Voltar cada noite ao preço de precos_antes (Villa) e retirar a ordem.",
@@ -17663,6 +17711,11 @@
      "texto": "Se precisar baixar mais pode baixar mais ...",
      "contexto": "Resposta a 'Baixo o limite da Villa para chegar ao alvo do plano no Natal?' (vitrine da Villa a 0,705 do enviado).",
      "decisao": "Limite de feriado da Villa: R$ 445 líquidos em 23-24/12 e R$ 470 em 25-26/12 (Recanto segue R$ 540 e R$ 600). O dono autoriza baixar mais se precisar: a avaliação de 3 em 3 h pode propor e aplicar novo corte quando a vitrine sair do alvo (p25 da categoria em 25→27; −10% dele em 23→25), sempre gravando o novo limite com o texto do dono."
+    },
+    {
+     "em": "2026-12-18T00:45:00Z",
+     "texto": "Vamos baixar mais um pouco os dias do natal",
+     "decisao": "Mais um degrau de −5% em 23 a 26/12 em todas as suítes livres; limites de feriado do dono −~5%: Recanto R$ 530 (23-24) e R$ 585 (25-26); Villa R$ 420 e R$ 450."
     }
    ],
    "categorias": {

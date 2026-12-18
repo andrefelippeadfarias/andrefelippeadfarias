@@ -9754,6 +9754,36 @@ Fora do Natal, o limite de R$ 800 segue igual.
 
 **Envio do dia:** os 7 quartos enviados às 07:14-07:15 (`last_date_pushed` de hoje).
 
+## 18/12/2026, 11:50 — Pedido do dono: mais −5% no Natal
+
+**Pedido (18/12, ~11:25):** "Vamos baixar mais um pouco os dias do natal".
+
+**Ocupação no Beds24 às 11:49 (vendidas de 31):** 23/12 6, 24/12 6, 25/12 5, 26/12 4. Sem venda nova desde a manhã.
+
+**Limites de feriado do dono, mais um degrau de ~5%** (`quartos.json` → `excecoes_feriado_dono`, com o texto do dono):
+- Recanto: R$ 530 → R$ 500 em 23-24/12; R$ 585 → R$ 555 em 25-26/12.
+- Villa: R$ 420 → R$ 400 em 23-24/12; R$ 450 → R$ 430 em 25-26/12.
+
+**Gravado (plano de 22 itens validado, 0 erros; uma chamada por vez, estadia mínima 2 mantida):**
+
+| Quarto | 23-24/12 | 25-26/12 |
+|---|---|---|
+| Moinhos | R$ 1.268,82 → R$ 1.202,04 | R$ 1.402,38 → R$ 1.326,06 |
+| Panorâmica II | R$ 1.273,60 → R$ 1.213,90 | R$ 1.402,95 → R$ 1.333,30 |
+| Panorâmica I | R$ 1.282,16 → R$ 1.220,12 | fica (vendida; base R$ 1.819,84) |
+| Afrodite | R$ 1.444,80 → R$ 1.377,60 | fica (acima da Panorâmica I, R$ 1.831,20) |
+| King Spa 7 | fica (escada depois da venda, R$ 1.247,40) | R$ 1.162,35 → R$ 1.105,65 |
+| King Spa 2 | R$ 1.090,21 → R$ 1.036,15 | R$ 1.162,29 → R$ 1.108,23 |
+| Mansão | R$ 803,16 → R$ 762,42 | R$ 966,12 → R$ 919,56 |
+
+**Envio:**
+- Moinhos, Panorâmica II, Panorâmica I, Afrodite e King Spa 2: recalculadas e enviadas (`sync_now`) às 11:47-11:49. Conferido no Beds24 às 11:49: 1.202/1.326, 1.214/1.333, 1.220, 1.378, 1.036/1.108.
+- King Spa 7 e Mansão: sem saldo de recálculo até 15:56 (3 recálculos em 24 h). A tarefa agendada das 15:58 recalcula e envia as duas.
+
+**Vitrine estimada na Booking (razão medida hoje), contra o mercado com hidro:**
+- 23→25 (p25 R$ 749, p50 R$ 1.417 por noite): Moinhos ~R$ 584, Panorâmica II ~R$ 698, Panorâmica I ~R$ 702, Afrodite ~R$ 792, King Spa 2 ~R$ 730, King Spa 7 ~R$ 879, Mansão ~R$ 537.
+- 25→27 (p25 R$ 814, p50 R$ 1.390): Moinhos ~R$ 762, Panorâmica II ~R$ 767, Panorâmica I R$ 1.047 (base da venda), Afrodite ~R$ 1.053, King Spa 7 ~R$ 780, King Spa 2 ~R$ 781, Mansão ~R$ 648.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

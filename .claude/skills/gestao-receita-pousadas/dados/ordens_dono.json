@@ -17350,37 +17350,37 @@
    "precos_enviados": {
     "2026-12-23": {
      "VK7": 1247.4,
-     "VK2": 1090.21,
-     "Balcony": 803.16,
-     "Q7": 1268.82,
-     "Q2": 1273.6,
-     "Double": 1282.16,
-     "Afrodite": 1444.8
+     "VK2": 1036.15,
+     "Balcony": 762.42,
+     "Q7": 1202.04,
+     "Q2": 1213.9,
+     "Double": 1220.12,
+     "Afrodite": 1377.6
     },
     "2026-12-24": {
      "VK7": 1247.4,
-     "VK2": 1090.21,
-     "Balcony": 803.16,
-     "Q7": 1268.82,
-     "Q2": 1273.6,
-     "Double": 1282.16,
-     "Afrodite": 1444.8
+     "VK2": 1036.15,
+     "Balcony": 762.42,
+     "Q7": 1202.04,
+     "Q2": 1213.9,
+     "Double": 1220.12,
+     "Afrodite": 1377.6
     },
     "2026-12-25": {
-     "VK7": 1162.35,
-     "VK2": 1162.29,
-     "Balcony": 966.12,
-     "Q7": 1402.38,
-     "Q2": 1402.95,
+     "VK7": 1105.65,
+     "VK2": 1108.23,
+     "Balcony": 919.56,
+     "Q7": 1326.06,
+     "Q2": 1333.3,
      "Double": 1819.84,
      "Afrodite": 1831.2
     },
     "2026-12-26": {
-     "VK7": 1162.35,
-     "VK2": 1162.29,
-     "Balcony": 966.12,
-     "Q7": 1402.38,
-     "Q2": 1402.95,
+     "VK7": 1105.65,
+     "VK2": 1108.23,
+     "Balcony": 919.56,
+     "Q7": 1326.06,
+     "Q2": 1333.3,
      "Double": 1819.84,
      "Afrodite": 1831.2
     }
@@ -17717,6 +17717,52 @@
       }
      },
      "nota": "p25 com hidro em 23→25 caiu de R$ 786 (17/12 22:53) para R$ 749 por noite, confirmado às 01:53, 04:53 e 07:53. Moinhos, Panorâmica II, King Spa 2 e Mansão já estão no limite do dono (R$ 530/420 líquidos) e ficam. Panorâmica I limitada à Panorâmica II (ordem do Recanto). Recalculadas e enviadas (sync_now) às 08:06 BRT."
+    },
+    {
+     "em": "2026-12-18T14:45Z",
+     "passo": "−5% a pedido do dono (18/12 ~11:25)",
+     "quartos": [
+      "Afrodite",
+      "Balcony",
+      "Double",
+      "Q2",
+      "Q7",
+      "VK2",
+      "VK7"
+     ],
+     "precos": {
+      "2026-12-23": {
+       "Q7": 1202.04,
+       "Q2": 1213.9,
+       "Double": 1220.12,
+       "Afrodite": 1377.6,
+       "VK2": 1036.15,
+       "Balcony": 762.42
+      },
+      "2026-12-24": {
+       "Q7": 1202.04,
+       "Q2": 1213.9,
+       "Double": 1220.12,
+       "Afrodite": 1377.6,
+       "VK2": 1036.15,
+       "Balcony": 762.42
+      },
+      "2026-12-25": {
+       "Q7": 1326.06,
+       "Q2": 1333.3,
+       "VK7": 1105.65,
+       "VK2": 1108.23,
+       "Balcony": 919.56
+      },
+      "2026-12-26": {
+       "Q7": 1326.06,
+       "Q2": 1333.3,
+       "VK7": 1105.65,
+       "VK2": 1108.23,
+       "Balcony": 919.56
+      }
+     },
+     "nota": "Moinhos, Panorâmica II, Panorâmica I, Afrodite e King Spa 2 recalculadas e enviadas (sync_now) às 11:47-11:49 BRT. King Spa 7 e Mansão sem cota de recálculo até 15:56 BRT: vão no envio automático ou na rotina das 16:53."
     }
    ],
    "como_desfazer": "Voltar cada noite ao preço de precos_antes (Villa) e retirar a ordem.",
@@ -17760,6 +17806,11 @@
      "em": "2026-12-18T00:45:00Z",
      "texto": "Vamos baixar mais um pouco os dias do natal",
      "decisao": "Mais um degrau de −5% em 23 a 26/12 em todas as suítes livres; limites de feriado do dono −~5%: Recanto R$ 530 (23-24) e R$ 585 (25-26); Villa R$ 420 e R$ 450."
+    },
+    {
+     "em": "2026-12-18T14:25:00Z",
+     "texto": "Vamos baixar mais um pouco os dias do natal",
+     "decisao": "Mais um degrau de −5% em 23 a 26/12 nas suítes livres. Limites de feriado do dono −~5%: Recanto R$ 500 (23-24) e R$ 555 (25-26); Villa R$ 400 e R$ 430 líquidos. Fora: King Spa 7 23-24/12 (escada depois da venda, base R$ 1.086,75), Panorâmica I e Afrodite 25-26/12 (Panorâmica I vendida, base R$ 1.819,84; Afrodite fica acima dela)."
     }
    ],
    "categorias": {

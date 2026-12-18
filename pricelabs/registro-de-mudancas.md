@@ -9905,6 +9905,28 @@ Fora do Natal, o limite de R$ 800 segue igual.
 
 **Correção:** o livro de janeiro do Recanto é R$ 35,0 mil em 42 suíte-noites, não R$ 30,9 mil em 25 noites.
 
+## 18/12/2026, 17:00 — Rotina das 16:53
+
+**Beds24 desde 13:48:**
+- Moinhos: 21/12 (Booking, 15:29) e 20/12 (direta, 14:21). Mais uma consulta do Airbnb em 20/12, que não conta.
+  - 20/12 agora com 3 de 7 vendidas; 21/12 com 5 de 7.
+- King Spa 7 18-19/12: reserva da Booking das 14:56, lançada na King Spa 2 e passada para a King Spa 7. Agora 6 de 7; a King Spa 2 com as 2 livres.
+- Panorâmica II 15-18/08/2027 (Expedia).
+- Vigia: só "reserva sem valor" (Beds24 sem valores). Logs: só a skill.
+- Suíte de entrada: nenhuma troca (janeiro sem mudança de lotação).
+
+**Gravado (ordem `dono-2026-12-14-moinhos-763`, validado, conferido):**
+- Moinhos 20/12: R$ 763 → R$ 830 (degrau de 3-4 vendidas).
+- Moinhos 21/12: R$ 830 → R$ 887 (degrau de 5-6 vendidas).
+- Envio: sem cota de recálculo até 21:51. Tarefa agendada às 21:56 para recalcular e enviar, conferindo antes se entrou venda nova.
+
+**Sem mudança:**
+- Última unidade da King Spa 7 em 18-19/12: as 2 King Spa 2 livres seguem a R$ 1.315.
+- Mansão a R$ 1.129, dentro da Regra G.
+- Panorâmica II e Afrodite esgotadas em 18-19/12.
+
+**Natal (vendidas de 31):** 23/12 6, 24/12 6, 25/12 5, 26/12 4. Sem venda nova.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

@@ -16783,10 +16783,10 @@
      "Q7": 763.2
     },
     "2026-12-20": {
-     "Q7": 763.2
+     "Q7": 829.98
     },
     "2026-12-21": {
-     "Q7": 829.98
+     "Q7": 887.22
     }
    },
    "condicionais": {
@@ -16855,7 +16855,11 @@
      "prova": "Gatilho B1 no D-3: Moinhos 7/7 livres em 20/12 (Beds24 17/12 07:53 BRT)",
      "nota": "Recálculo da Moinhos às 14:23 (cota) ou no envio automático."
     }
-   ]
+   ],
+   "degrau_atual": {
+    "2026-12-20": "3-4",
+    "2026-12-21": "5-6"
+   }
   },
   {
    "id": "dono-2026-12-14-faca-tudo",

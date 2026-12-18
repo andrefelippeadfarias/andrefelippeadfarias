@@ -9827,7 +9827,7 @@ Fora do Natal, o limite de R$ 800 segue igual.
 
 **Defeito encontrado (pendência `ordens-por-data-ignora-noites-1812`):** o `ordens_por_data` não respeita a lista `noites` da ordem. A ordem dos fins de semana de janeiro (08-30/01) tirava do motor todas as noites do Recanto nesse período, inclusive os dias de semana, que por isso não desciam. A correção fica para a próxima rotina completa, depois de proteger o feriadão 22-24/01.
 
-**Beds24 sem valores (pendência `beds24-token-sem-valores-1812`):** as reservas vêm sem `price` e sem `invoiceItems` desde pelo menos 10/12. A receita de janeiro saiu do PriceLabs: R$ 30,9 mil em 25 das 42 suíte-noites.
+**Beds24 sem valores (pendência `beds24-token-sem-valores-1812`):** as reservas vêm sem `price` e sem `invoiceItems` desde pelo menos 10/12. A receita de janeiro saiu do PriceLabs: R$ 35,0 mil nas 42 suíte-noites (corrigido às 16:15: a primeira conta deu R$ 30,9 mil em 25 noites porque tratou a data de saída do PriceLabs como dia de partida; ela é a última noite).
 
 ## 18/12/2026, 15:45 — Pedido do dono: suíte de entrada em janeiro (Moinhos e Mansão)
 
@@ -9878,6 +9878,32 @@ Fora do Natal, o limite de R$ 800 segue igual.
 
 - Com o envio das 15:59, a Mansão deve ir a ~R$ 510 e ~R$ 618 em 15 a 35 min.
 - Natal sem venda nova desde a manhã: 6, 6, 5 e 4 de 31.
+
+## 18/12/2026, 16:15 — Pedido do dono: análise das reservas das últimas 48 h
+
+**Pedido:** "Analise as reservas que recebemos nas ultimas 48 horas . Verifique quais estratégias e o pq elas estão funcionando ."
+
+**Fonte:** Beds24 (16/12 16:00 a 18/12 16:00) e valores do PriceLabs (o Beds24 não manda valores).
+- 31 reservas novas, sem contar 2 consultas do Airbnb, e 59 noites.
+- Valor bruto R$ 32,7 mil (líquido R$ 28,5 mil); 5 reservas ainda sem valor no PriceLabs.
+- Canais: Booking 19, direta 11, Expedia 1.
+- 18 cancelamentos (26 noites): 9 eram reservas antigas de Natal e Réveillon da Villa e 4 diretas de 01/09 do Recanto.
+
+| Estratégia | Reservas | Bruto por noite | Leitura |
+|---|---|---|---|
+| Gatilho de última hora da Moinhos (ordem de 14/12, R$ 763-830) | 6 em 20-22/12 e 1 direta em 18/12 | R$ 396-535 | funcionando: vitrine ~R$ 440, perto do p25 |
+| Panorâmica I no piso de fim de semana (R$ 1.778) | 2 em 18-19/12 | R$ 816-849 | funcionando: 5 de 6 no fim de semana |
+| D0 pela escada que desce (Panorâmicas 17/12) | 3 | R$ 282-330 | enche, mas a Booking mostra ~0,37 do enviado em D0 |
+| Corte do fim de semana da Villa (18/12 08:55) | King Spa 2 18-19/12 às 14:56 | sem valor ainda | funcionou em 6 h |
+| Natal decrescente | Panorâmica I 25-26/12 (17/12 06:27) e King Spa 7 23-24/12 (17/12 23:17, 1h25 depois do −5%) | R$ 900 e R$ 526 | responde a cada degrau; nenhuma venda desde 17/12 23:17 |
+| Venda direta (recepção) | 11, sendo 8 na King Spa 7 | R$ 1.000-1.512 em janeiro e fevereiro | o canal mais rentável |
+| Horizonte longo (Booking e Expedia) | King Spa 7 jan/fev (3), Mansão abr e jun/2027 (2), Panorâmica II ago/2027 (1) | R$ 511-567 | preço de plano atrai antecedência; a escada sobe a cada venda |
+
+**A conferir:**
+- Diretas da King Spa 7 em 27/12 (2 × R$ 358) e 17/12 (R$ 450 e R$ 508), abaixo do piso do dono.
+- Direta de 16/12 com R$ 35.030 numa noite, provável erro de digitação.
+
+**Correção:** o livro de janeiro do Recanto é R$ 35,0 mil em 42 suíte-noites, não R$ 30,9 mil em 25 noites.
 
 ## O que só pode ser feito na tela (passo a passo para você)
 

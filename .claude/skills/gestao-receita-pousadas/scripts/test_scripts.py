@@ -193,7 +193,9 @@ class TestValidador(unittest.TestCase):
             v.validar([item])
             return [x for x in v.erros if "limite de segurança" in x]
         self.assertFalse(seg(dict(it, excecao="dono", ordem_id=oid)))          # 1700 x 0,42 = 714 >= 600
-        self.assertTrue(seg(dict(it, excecao="dono", ordem_id=oid), CFG))       # sem a exceção, 800 volta
+        # sem a exceção, 800 volta (cópia sem exceções: desde 17/12 o quartos.json real traz as do Natal)
+        sem_exc = dict(CFG, limites_seguranca=dict(CFG["limites_seguranca"], excecoes_feriado_dono=[]))
+        self.assertTrue(seg(dict(it, excecao="dono", ordem_id=oid), sem_exc))
         self.assertTrue(seg(dict(it, excecao="dono", ordem_id="outra")))        # outra ordem não abre
         self.assertTrue(seg(dict(it, excecao="dono", ordem_id=oid, min_price=1300, max_price=1300)))  # 546 < 600
         self.assertTrue(seg(dict(it, data="2026-12-30", excecao="dono", ordem_id=oid)))  # fora do período

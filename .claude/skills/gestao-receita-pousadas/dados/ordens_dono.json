@@ -17776,6 +17776,34 @@
     ]
    },
    "scan": "references/natal-scan.md"
+  },
+  {
+   "id": "dono-2026-12-18-revisao-horizontes",
+   "data": "2026-12-18",
+   "criada_em": "2026-12-18T12:10:00Z",
+   "texto": "Vamos fazer sempre uma revisão dos nossos valores de acordo com o planejado . Devemos fazer isso diariamente . PAra que possamos manter nossos numeros dentro das metas e do escopo do mercado . Vamos fazer sempre as alterações olhando no futuro e orientando com recomendações de acordo com as bases do mercado de hotelaria da região  : 7 dias (Urgente) 15 Dias (Atenção) 30 dias (Observação) 60 dias (Analisar e Estudar) 120 dias (Acompanhar o Mercado de forma mediana) 360 dias (Precificar de acordo com nossa realidade atual) 720 dias (Valores de Base de Mercado para a Categoria)",
+   "respostas": {
+    "autonomia": "Todos os horizontes",
+    "profundidade": "Leve diária, funda periódica (Recomendado)",
+    "onde_ver": "Painel online diário"
+   },
+   "quartos": [
+    "Q7",
+    "Double",
+    "Afrodite",
+    "Q2",
+    "VK7",
+    "Balcony",
+    "VK2"
+   ],
+   "de": "2026-12-18",
+   "ate": "2028-12-31",
+   "tipo": "regra",
+   "libera": [
+    "data"
+   ],
+   "como_aplicar": "regras.md seção 4h. Revisão leve diária (revisao_horizontes.py, painel e arquivo do dia) e alinhamento ao plano de 24 meses nas noites de 61 a 720 dias: 61-120 às segundas (alvo de mercado), 121-360 na primeira segunda do mês, 361-720 por trimestre; passo de até 10% por noite, dentro de piso e teto do plano; noite fora da faixa corrigida todo dia. Fora: ordens por data, noites congeladas, Natal, Réveillon, feriados e D0-D60. Preço base do anúncio só recomendação.",
+   "como_desfazer": "Parar o alinhamento e voltar as noites ao preço de antes (campo preco_antes de cada item gravado)."
   }
  ]
 }

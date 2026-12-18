@@ -9859,6 +9859,26 @@ Fora do Natal, o limite de R$ 800 segue igual.
 
 **Medição:** revisão de 01/02 (noites que chegaram a 30% e com quanta antecedência; RevPAR por pousada contra dezembro e o mercado; canibalização das Panorâmicas e King Spa). Se der certo, regra do ano todo nas noites comuns.
 
+## 18/12/2026, 16:00 — Envio da King Spa 7 e da Mansão (Natal −5%, degraus e suíte de entrada)
+
+**Recálculo e envio:**
+- King Spa 7 recalculada às 15:58 e Mansão às 15:59, as duas com `sync_now`.
+- Conferido no Beds24 às 16:00:
+  - King Spa 7: 25-26/12 a R$ 1.106; janeiro com os degraus (04/01 R$ 1.399, 05/01 R$ 1.276, 06/01 R$ 1.247, 07/01 R$ 1.465, 27/01 R$ 1.134, 28/01 R$ 1.200).
+  - Mansão: 23-24/12 a R$ 762 e 25-26/12 a R$ 920; entrada de janeiro a R$ 524 / R$ 937 nas 21 noites. 04, 05, 07, 08 e 09/01 no normal.
+  - Moinhos: janeiro já no Beds24 a R$ 696 / R$ 1.250, pelo envio automático.
+- Sem saldo de recálculo até ~21:52: King Spa 7 e Mansão, como todo o Recanto.
+
+**Vitrine na Booking (2 adultos, mais barato do anúncio, ISS incluso; ids e nomes conferidos, sem oferta nem Genius marcados):**
+
+| Estadia | Recanto (Moinhos) | Villa (Mansão) | Mercado com hidro |
+|---|---|---|---|
+| 23→25/12 | R$ 584 por noite (0,486 do enviado) | R$ 538 por noite, ainda o preço de antes (R$ 803; 0,67) | p25 R$ 749 |
+| 25→27/12 | R$ 763 por noite (0,575) | R$ 649 por noite, ainda o preço de antes (R$ 966; 0,67) | p25 R$ 814 |
+
+- Com o envio das 15:59, a Mansão deve ir a ~R$ 510 e ~R$ 618 em 15 a 35 min.
+- Natal sem venda nova desde a manhã: 6, 6, 5 e 4 de 31.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

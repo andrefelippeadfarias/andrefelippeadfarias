@@ -17346,7 +17346,7 @@
    },
    "precos_enviados": {
     "2026-12-23": {
-     "VK7": 1086.75,
+     "VK7": 1247.4,
      "VK2": 1090.21,
      "Balcony": 803.16,
      "Q7": 1268.82,
@@ -17355,7 +17355,7 @@
      "Afrodite": 1512.0
     },
     "2026-12-24": {
-     "VK7": 1086.75,
+     "VK7": 1247.4,
      "VK2": 1090.21,
      "Balcony": 803.16,
      "Q7": 1268.82,
@@ -17388,6 +17388,12 @@
     },
     "2026-12-26": {
      "Double": 1819.84
+    },
+    "2026-12-23": {
+     "VK7": 1086.75
+    },
+    "2026-12-24": {
+     "VK7": 1086.75
     }
    },
    "passos": [
@@ -17673,6 +17679,22 @@
       }
      },
      "nota": "Fora: Panorâmica I 25-26/12 (vendida, base R$ 1.819,84) e Afrodite 25-26/12 (fica acima dela, R$ 1.831,20). Recalculadas e enviadas às 21:52-21:53."
+    },
+    {
+     "em": "2026-12-18T10:06Z",
+     "passo": "escada: 1º degrau da King Spa 7 depois da venda de Natal",
+     "quartos": [
+      "VK7"
+     ],
+     "precos": {
+      "2026-12-23": {
+       "VK7": 1247.4
+      },
+      "2026-12-24": {
+       "VK7": 1247.4
+      }
+     },
+     "nota": "Venda nova 23→25 (Booking, 17/12 23:17 BRT) ao preço de R$ 1.086,75: vira a base. Degrau de até 15% (+32% sobre a base do anúncio, R$ 1.247,40). 23/12: 4/7 vendidas; 24/12: 3/7. Gravado sem recálculo (noite); vai no envio automático."
     }
    ],
    "como_desfazer": "Voltar cada noite ao preço de precos_antes (Villa) e retirar a ordem.",

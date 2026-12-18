@@ -9576,6 +9576,41 @@ Fora do Natal, o limite de R$ 800 segue igual.
 
 **Tarefa noturna:** o texto passou a ler os limites atuais em `excecoes_feriado_dono`, e não mais os valores de 17/12.
 
+## 18/12/2026, 07:10 — Avaliações noturnas do Natal (01:53 e 04:53): venda da King Spa 7 em 23→25, base congelada e 1º degrau
+
+**Beds24 desde 22:45:**
+- King Spa 7 23→25/12 (Booking, 17/12 23:17). É a primeira venda de Natal desde a descida.
+- Moinhos 20→22/12 (Booking, 17/12 23:37). Fora do Natal; a escada e o gatilho B1 de 21/12 ficam com a rotina das 07:53.
+- Nada mais até 04:53. Vigia: só "reserva sem valor" (ruído conhecido).
+
+**Natal: vendidas por noite:** 23/12 6/31 (Villa 5), 24/12 6/31 (Villa 5), 25/12 5/31, 26/12 4/31.
+
+**Gravado e conferido na resposta da API (1 chamada):**
+
+| Mudança | Onde | Antes | Depois | Como desfazer |
+|---|---|---|---|---|
+| Ordem do Natal: venda nova vira base (R$ 1.086,75) e sobe um degrau da escada (até 15%) | King Spa 7 23 e 24/12 | R$ 1.086,75 (+15%) | R$ 1.247,40 (+32%) | voltar a +15% |
+
+- A gravação da 01:53 não rodou: o pedido de aprovação ficou sem resposta antes do reinício do processo. Foi gravada às 07:06, depois de conferir os logs (sem mudança manual desde 21:51).
+- Sem recálculo (madrugada); o preço vai no envio automático da manhã.
+- O validador pediu um calendário mais novo: o arquivo de 15/12 dava a Mansão a R$ 2.380 e acusava a Regra G. Com os recálculos de 17/12 21:51-21:53 mesclados, ficou OK.
+- A Mansão (R$ 803) segue abaixo de 90% da King Spa livre mais barata (King Spa 2, R$ 1.090).
+- `ordens_dono.json`: `base_apos_reserva` da King Spa 7 em 23 e 24/12 = R$ 1.086,75; `precos_enviados` = R$ 1.247,40; novo passo.
+
+**Vitrine da Booking (04:53, antes do degrau, por noite):**
+- 23→25: Moinhos R$ 617, Panorâmica II R$ 733, Panorâmica I R$ 767, Afrodite R$ 870, King Spa R$ 767-769, Mansão R$ 567.
+- 25→27: Moinhos R$ 806, Panorâmica II R$ 807, Panorâmica I R$ 1.047 (base), Afrodite R$ 1.053, King Spa R$ 820, Mansão R$ 682.
+- Com o degrau, a King Spa 7 em 23→25 deve ir a ~R$ 879 por noite (fator 0,705).
+
+**Mercado:**
+- Com hidro, 23→25: p25 R$ 749 (era R$ 786), p50 R$ 1.417. 25→27: p25 R$ 814, p50 R$ 1.390.
+- Sem hidro: p50 R$ 617 (23→25) e R$ 714 (25→27).
+
+**Decisão:** manter os demais.
+- 23→25: Moinhos e Panorâmica II abaixo do p25. Panorâmica I e King Spa 2 ficam 2-3% acima dele. Afrodite +16% (suíte única, no topo). A queda do p25 é pequena; a rotina das 07:53 decide com recálculo.
+- 25→27: no p25 (±1%).
+- Mansão abaixo da mediana sem hidro nos dois períodos.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

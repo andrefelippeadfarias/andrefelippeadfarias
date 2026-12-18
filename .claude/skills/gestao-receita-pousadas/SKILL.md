@@ -104,6 +104,47 @@ Nas rotinas de 08/11, os comandos atuais continuam decidindo e gravando. Logo de
 
 Já valem em todos os comandos do Beds24, sem flag nova: a espera pelo crédito de 5 min (até 310 s por chamada, em vez de tomar o 429) e o token de escrita guardado em `/root/.beds24/token_escrita` (nunca imprima). Rode os comandos do Beds24 com timeout de 10 min: com o padrão de 2 min, o `editar-lote` pode morrer entre o POST e a releitura.
 
+## Rotina única (dono, 18/12: "faça uma integração de tudo que já fizemos até agora para que tudo funcione de forma única, síncrona e perfeita")
+O `scripts/rotina.py` encadeia os scripts de sempre, na ordem certa e sobre a mesma fotografia dos dados. Ele não muda regra nenhuma (`regras.md` e a precedência seguem valendo) e não grava nada: decidir e gravar ficam na sessão.
+
+**Rotina completa (07:53)**, com uma pasta de rascunho do dia (`<rascunho>`):
+1. **Coleta:** Workflow `coleta-pricelabs` com os args de sempre mais `pasta: <rascunho>`. O leitor barato salva as respostas cruas do PriceLabs (`cal_<Q>.json`, de hoje a hoje + 720; `ov_<Q>.json`, as regras por data completas). Contexto, mercado e concorrentes vêm como antes.
+2. `python3 scripts/rotina.py montar --pasta <rascunho> --resultado <saída do workflow>`: escreve `coleta.json`, `rc_<Q>.json` e `ov_<Q>.json`. Os números saem dos arquivos crus, não de cópia de agente.
+3. **Natal, até 26/12:** scan da Booking pelo leitor barato (`references/natal-scan.md`), em `<rascunho>/natal_scan.json`.
+4. `python3 scripts/rotina.py preparar --pasta <rascunho> --hoje <hoje> --desde <UTC da rodada anterior − 5 min> [--natal-scan <rascunho>/natal_scan.json]`. Faz, nesta ordem:
+   - Beds24 (inventário, reservas, rodada);
+   - ocupação do calendário e ocupação real;
+   - comparação Beds24 × PriceLabs;
+   - auditoria do calendário;
+   - motor de pace nas noites com movimento, mais a passada geral só para o relatório;
+   - revisão por horizonte (com o painel);
+   - Natal;
+   - junção e validação do plano do dia.
+
+   Sai `resumo.md`, a base do relatório, com o `plano_dia.json` validado e as fatias.
+5. **A sessão decide sobre o resumo.** Ficam com ela:
+   - ordens do dono;
+   - gatilhos B1-B9;
+   - Natal;
+   - Regra I de D0 a D1, com a vitrine da Booking conferida.
+
+   Se acrescentar itens, junte com `reveillon_250k.juntar_planos` e valide de novo.
+6. **Grava uma chamada por vez**, com `get_user_logs` antes, e confere cada resposta. Depois:
+   - `pace.py registrar` com os itens de pace gravados;
+   - recálculo e `sync_now` só para noites de D0 a D7 (travas da cota);
+   - painel de horizontes (`references/ferramentas.md`);
+   - registro, aprendizados, commit e push, relatório.
+
+**Rotina leve (10:53, 13:53, 16:53, 19:53):** `python3 scripts/rotina.py leve --pasta <rascunho do dia> --hoje <hoje> --desde <UTC da rodada anterior − 5 min>`. Ele faz:
+- Beds24 (rodada e inventário D0-D68);
+- diferença de inventário contra a leitura anterior;
+- noites com movimento, já no formato `--noites` do pace;
+- ocupação do Natal.
+
+Sem movimento, nenhuma chamada ao PriceLabs. Com movimento, recalcule só os quartos listados, com as travas da cota, e rode o pace com as `--noites` que ele deu.
+
+Os passos detalhados abaixo continuam como referência de cada peça.
+
 ## Procedimento (rotina completa e pedido do dono)
 1. **Prepare.** `git pull` na branch `claude/pricelabs-hotel-occupancy-ku6zn5`. Veja a data e hora em America/Sao_Paulo. Leia `references/estrategia.md` e `references/regras.md`.
 2. **Colete.** Chame o Workflow `coleta-pricelabs` (veja `references/ferramentas.md`) com:

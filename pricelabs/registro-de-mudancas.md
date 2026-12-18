@@ -9700,6 +9700,38 @@ Fora do Natal, o limite de R$ 800 segue igual.
 - Revisão diária: 38 noites fora da faixa do plano, quase todas da Moinhos acima da Panorâmica II em maio, junho, julho, novembro e dezembro de 2027. Nessas noites o piso é de +14% e o PriceLabs flutua até R$ 2.308. O validador passou sem erros.
 - A revisão diária começa amanhã, 19/12. A primeira funda (61-120 dias) é na segunda, 21/12.
 
+## 18/12/2026, 10:40 — Pedido do dono: correção da Moinhos aplicada e rotina única
+
+**Pedido (~09:45):** "Pode aplicar a correção da Moinhos hoje mesmo. e faça uma integração de tudo que já fizemos até agora para que tudo funcione de forma única, síncrona e perfeita."
+
+**Moinhos (revisão por horizonte): gravado e conferido na resposta da API (1 chamada, 36 noites, 36 de 36 iguais ao enviado):**
+
+| Noites | Antes | Depois | Por quê |
+|---|---|---|---|
+| 23-25/05, 30-31/05, 02-04/11/2027 | flutuando até R$ 2.308 (piso +14%) | R$ 1.087,56 (piso = teto = +14%) | estava acima da Panorâmica II (R$ 1.094) |
+| 13-17/06 e 20-24/06/2027 | até R$ 2.375 | piso +14%, teto R$ 1.135 a R$ 1.173 (no preço da Panorâmica II) | idem |
+| 04-07/07 e 11-15/07/2027 | até R$ 2.577 | piso +30%, teto R$ 1.898 a R$ 1.965 | idem (julho, pico) |
+| 19-22/12 e 26-28/12/2027 | até R$ 1.906 | piso +14%, teto R$ 1.402 | idem |
+| 02-03/06/2028 | R$ 1.533 | piso R$ 1.774 (+87%) | abaixo do piso do plano de 24 meses |
+
+- Vão aos canais no envio automático (noites distantes; sem recálculo).
+- Panorâmica II em 02-03/06/2028 (piso do plano) fica para a revisão diária de amanhã.
+- Como desfazer: voltar o teto da Moinhos a vazio e o piso a +14% nessas noites.
+
+**Rotina única:**
+- `scripts/rotina.py`: `montar`, `preparar` e `leve`.
+- Coleta com as respostas cruas do PriceLabs (`args.pasta`).
+- Defeito corrigido: `calcular_janelas` repassa as ordens.
+- Testes isolados das ordens reais; a suíte inteira está verde, com 640 testes.
+- Tarefas agendadas (rotina e avaliação noturna do Natal) apontam para o fluxo único.
+- Rodada a seco do `preparar`: 14 passos ✅ em 8 s e plano de 39 itens validado, com 0 erros.
+
+**Movimento novo achado pelo `preparar` (Beds24):**
+- Panorâmica I 18→20/12 (Booking, 09:40); agora está em 5 de 6 hoje e amanhã.
+- Moinhos 20→23/12 (Booking, 08:58).
+- Panorâmica I 22/12: entrou às 09:24 e cancelou às 10:27.
+- O PriceLabs ainda não via essas vendas; a rotina das 10:53 trata.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

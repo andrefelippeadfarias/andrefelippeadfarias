@@ -943,7 +943,9 @@ def calcular_janelas(cfg: dict, inv: dict | None, hoje: dt.date, lido_em: str | 
     if not par.get("ativa") or not datas:
         return None
     ult = max(datas)
-    classif0 = classificar_beds24(cfg, inv, hoje, ult, hoje=hoje, lido_em=lido_em)
+    # as mesmas ordens em toda a cadeia (18/12: sem `ordens=`, o classificar relia o arquivo de ordens, e a janela
+    # calculada com um conjunto de ordens era classificada com outro)
+    classif0 = classificar_beds24(cfg, inv, hoje, ult, hoje=hoje, lido_em=lido_em, ordens=ordens)
     regra = inventario_da_regra(cfg, inv, classif0, hoje, lido_em)
     return vender_janelas.propor(cfg, ordens or {}, regra, inv, hoje, min(ate, ult), lido_em)
 

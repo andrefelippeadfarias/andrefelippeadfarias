@@ -1714,7 +1714,10 @@ class TestEstadiaDiaDeChegada(unittest.TestCase):
                       "2027-01-03": {"numAvail": 2, "minStay": 2, "override": "none"},    # saída do pacote: não mexe
                       "2027-01-04": {"numAvail": 2, "minStay": 1, "override": "none"}},   # segunda depois: 1 -> 2
                "Balcony": {"2027-02-04": {"numAvail": 6, "minStay": 3, "override": "none"}}}   # quinta com 3 -> 1
-        cl = {x["quarto"]: x for x in c12.classificar_beds24(CFG, inv, dt.date(2026, 11, 9), dt.date(2027, 7, 13))}
+        # sem ordens do dono (ordens={}): o teste é da Regra A; desde 14/12 a ordem "Faça tudo" (B4) põe estadia 1 nas
+        # segundas de dez/jan do Recanto, e 04/01 ficaria fora pela ordem, não pela regra
+        cl = {x["quarto"]: x for x in c12.classificar_beds24(CFG, inv, dt.date(2026, 11, 9), dt.date(2027, 7, 13),
+                                                              ordens={})}
         self.assertEqual(cl["VK7"]["semana_estadia_acima"], [])
         self.assertEqual([(s["data"], s["min_stay"], s["alvo"], s.get("orfa")) for s in cl["VK7"]["estadia_dia_chegada"]],
                          [("2026-11-09", 1, 2, None), ("2026-11-10", 2, 1, None), ("2026-11-11", 2, 1, "seguinte"),

@@ -106,6 +106,18 @@ Implementados em 07/11 (`pricelabs/plano-reducao-chamadas.md`, aprovado pelo don
 - A página (`files/index.html`) não muda a cada semana; ela lê os arquivos. Mudou a página? Leia `data/users/me/check` (até 5 leituras).
 - O Beds24 não é conector do painel: os dados são arquivos, e por isso o painel mostra a data da última atualização (fica "velho" depois de 336 h).
 
+## Rotina única (`rotina.py`, desde 18/12/2026)
+- `montar --pasta P --resultado <saída do workflow coleta-pricelabs> [--inventario inv.json]`:
+  - lê `cal_<Q>.json` e `ov_<Q>.json` crus, quando a coleta foi chamada com `pasta`; sem eles, usa os dias da coleta antiga;
+  - escreve `coleta.json` (ocupacao.py, beds24 comparar, validador), `rc_<Q>.json` (pace, revisão por horizonte, validador) e `ov_<Q>.json`;
+  - na Afrodite, a venda vem do inventário do Beds24.
+- `preparar --pasta P --hoje --desde [--natal-scan] [--fundo] [--sem-beds24]`:
+  - saídas: `resumo.md`, `passos.json` (cada passo com ✅/❌), `plano_dia.json`, `validar.txt` e `fatias/`;
+  - roda a passada geral do pace com `--sem-registro`;
+  - o plano do dia junta o pace das noites com movimento e o alinhamento de 61 a 720 dias.
+- `leve --pasta P --hoje --desde`: saídas `resumo_leve.md` e `passos_leve.json`. Guarda o inventário anterior em `inv_anterior.json` para a diferença.
+- Nenhum nome de hóspede em arquivo: a `rodada` roda sem `--nomes`. Para ver nomes na tela, `reservas_abaixo.py --nomes`.
+
 ## Painel de horizontes (painel "Revisão por horizonte", desde 18/12/2026)
 - Link: https://claude.ai/artifact/5kWRQQnQy7zKAAYgyXK8Vj (tipo Dashboard; privado até o dono compartilhar pelo menu Share).
 - Todo dia, na rotina completa, depois do `revisao_horizontes.py --painel <rascunho>/painel`: suba os 5 arquivos (`horizontes.json`, `recomendacoes.json`, `meses.json`, `noites.json`, `acoes.json`) com `Artifact` (`url` do painel, `file_path`, `asset: true`; um arquivo por chamada). Depois, num `ArtifactData` batch, faça `update` em `datasets/<nome>` com `source.url` = a url devolvida e `updated: {at, by}`, com o `if_version` lido antes (`list` de `datasets`).

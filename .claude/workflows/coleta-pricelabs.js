@@ -9,12 +9,16 @@ export const meta = {
 
 // args: { hoje: 'AAAA-MM-DD', fim: 'AAAA-MM-DD' (hoje+59), desde: 'AAAA-MM-DD' (logs desde: data UTC do inicio da rodada
 //         anterior menos 15 min, em geral ontem),
-//         modo: 'rotina' | 'completo', buscas: [{label, checkin, checkout}], eventos: bool, rooms?: [...] }
+//         modo: 'rotina' | 'completo', buscas: [{label, checkin, checkout}], eventos: bool, rooms?: [...],
+//         pasta?: '<rascunho da rotina>' (rotina única, dono 18/12: o leitor salva as respostas CRUAS do PriceLabs na
+//         pasta, cal_<Q>.json de hoje a hoje+720 e ov_<Q>.json; o `rotina.py montar` monta a coleta delas, sem numero
+//         copiado por agente) }
 const A = args || {}
 const HOJE = A.hoje
 const FIM = A.fim
 const DESDE = A.desde || A.hoje
 const MODO = A.modo || 'rotina'
+const PASTA = A.pasta || null
 const ROOMS = A.rooms || [
   { id: '350362___722805', short: 'Q7', name: 'Queen (7)', units: 7 },
   { id: '350362___722806', short: 'Double', name: 'Double', units: 6 },
@@ -158,7 +162,29 @@ const MARKET_SCHEMA = {
 
 phase('Coleta')
 
-const tarefas = ROOMS.map(r => () => agent(
+// Rotina única (dono, 18/12): com `pasta`, o leitor barato salva as respostas cruas e devolve só o resumo; os números
+// saem dos arquivos (rotina.py montar). Sem `pasta`, o formato antigo (dias e regras copiados pelo agente).
+const RAW_SCHEMA = {
+  type: 'object',
+  properties: {
+    listing_id: { type: 'string' }, last_refreshed_at: { type: 'string' }, error: { type: 'string' },
+    arquivo_precos: { type: 'string' }, dias: { type: 'number' }, primeira_data: { type: 'string' }, ultima_data: { type: 'string' },
+    arquivo_regras: { type: 'string' }, regras: { type: 'number' },
+  },
+  required: ['listing_id', 'arquivo_precos', 'arquivo_regras'],
+}
+const FIM_LONGO = (() => { const d = new Date(HOJE + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + 720); return d.toISOString().slice(0, 10) })()
+
+const tarefas = PASTA ? ROOMS.map(r => () => agent(
+  `${READONLY}
+
+Tarefa: salvar, SEM MUDAR NADA, as respostas cruas do PriceLabs do quarto "${r.name}" (listing_id "${r.id}", pms "beds24").
+1) mcp__PriceLabs__get_listing_prices com listing_id="${r.id}", pms_name="beds24", date_from="${HOJE}", date_to="${FIM_LONGO}". Se vier LISTING_NO_DATA ou erro, tente mais uma vez; se persistir, explique em error.
+   A resposta é grande: a ferramenta a salva num arquivo de tool-results. Copie esse arquivo com cp, intacto, para ${PASTA}/cal_${r.short}.json (se vier na conversa, grave o JSON exatamente como veio).
+2) mcp__PriceLabs__get_listing_date_overrides com listing_id="${r.id}", pms="beds24", start_date="${HOJE}" (sem end_date). Copie a resposta intacta para ${PASTA}/ov_${r.short}.json da mesma forma.
+Confira com python3 que os dois arquivos são JSON válidos. Devolva: listing_id, last_refreshed_at (topo da resposta de preços, em data[0]), arquivo_precos, dias (quantos dias em data[0].data), primeira_data, ultima_data, arquivo_regras e regras (quantas em data.overrides). Não copie números de preço na resposta.`,
+  { label: `quarto:${r.short}`, phase: 'Coleta', schema: RAW_SCHEMA, agentType: 'leitor-dados', model: 'haiku', effort: 'low' }
+)) : ROOMS.map(r => () => agent(
   `${READONLY}
 
 Tarefa: dados do quarto "${r.name}" (listing_id "${r.id}", pms "beds24") no PriceLabs.
@@ -211,6 +237,11 @@ const rooms = {}
 const faltando = []
 ROOMS.forEach((r, i) => {
   const L = res[i]
+  if (PASTA) {
+    if (!L || !L.arquivo_precos || !L.dias) { faltando.push(r.short); return }
+    rooms[r.short] = { ...L, units: r.units, days: [], overrides: [] }
+    return
+  }
   if (!L || !L.days || !L.days.length) { faltando.push(r.short); return }
   rooms[r.short] = { ...L, units: r.units }
 })
@@ -220,4 +251,4 @@ const mercado = completo ? res[k++] || null : null
 const concorrentes = completo && (A.buscas || []).length ? res[k++] || null : null
 const eventos = completo && A.eventos ? res[k++] || null : null
 if (faltando.length) log(`Sem dados: ${faltando.join(', ')}`)
-return { hoje: HOJE, fim: FIM, modo: MODO, rooms, faltando, contexto, mercado, concorrentes, eventos }
+return { hoje: HOJE, fim: FIM, modo: MODO, pasta: PASTA, rooms, faltando, contexto, mercado, concorrentes, eventos }

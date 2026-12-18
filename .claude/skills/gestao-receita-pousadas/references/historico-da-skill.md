@@ -765,3 +765,11 @@ Dono, 18/12 ~08:55 BRT: "Vamos fazer sempre uma revisão dos nossos valores de a
 - Rodada a seco de 18/12, validada sem gravar: na revisão diária, 38 noites (Moinhos acima da Panorâmica II em maio, junho, julho, novembro e dezembro de 2027, com o PriceLabs flutuando acima de piso de +14%); na funda de segunda, 133; com todas, 788. 0 erros no validador.
 - `test_scripts.py`: o teste do limite de feriado usava o `quartos.json` real como "sem exceção"; desde 17/12 ele tem as do Natal. Agora usa uma cópia sem exceções.
 
+## 18/12/2026 — Rotina única (pedido do dono)
+Dono, 18/12: "faça uma integração de tudo que já fizemos até agora para que tudo funcione de forma única, síncrona e perfeita".
+- `scripts/rotina.py` (novo; `montar`, `preparar` e `leve`) e `scripts/test_rotina.py` (7 testes). Encadeia os scripts de sempre sobre a mesma fotografia dos dados e entrega o resumo, o plano do dia validado e as fatias. Não grava nada.
+- `.claude/workflows/coleta-pricelabs.js`: com `args.pasta`, o leitor barato (`leitor-dados`) salva as respostas cruas do PriceLabs (`cal_<Q>.json` de hoje a hoje + 720, `ov_<Q>.json`) e devolve só o resumo. Os números deixam de ser copiados por agente, e o mesmo calendário serve a D0-D60 e à revisão de 720 dias. Sem `pasta`, o formato antigo continua.
+- `calendario_12m.calcular_janelas` passa as ordens recebidas ao `classificar_beds24`. Antes ele relia o arquivo de ordens, e a janela era calculada com um conjunto de ordens e classificada com outro.
+- Testes isolados das ordens reais: `test_a_beds24_segunda_quarta_sexta_e_desce_terca` (`ordens={}`) e `test_trava_e_pacote_na_prova` (corrigido pela mudança acima). Suíte inteira verde: 640 testes.
+- Primeira rodada a seco do `preparar` com os dados de 18/12: 14 passos ✅, 8 s, plano de 39 itens validado (0 erros). Ele achou sozinho 3 movimentos novos do Beds24 que o PriceLabs ainda não via.
+

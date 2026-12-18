@@ -2125,6 +2125,14 @@
       "urgencia": 2,
       "atualizado_em": "2026-12-17",
       "texto": "Tarefa agendada 'Natal: avaliação noturna de 3 em 3 horas' (trig_01FFkRiWnT39UpeRZQ7GLCxd, 22:53, 01:53 e 04:53 BRT, nesta sessão), criada a pedido do dono em 17/12 ('Faça uam avaliação nova do natal de 3 em 3 horas .'). Ela mesma se apaga a partir de 26/12. Se ainda existir na rotina das 07:53 de 26/12, apagar com delete_trigger."
+    },
+    {
+      "id": "beds24-token-sem-valores-1812",
+      "responsavel": "dono",
+      "desde": "2026-12-18",
+      "urgencia": 2,
+      "atualizado_em": "2026-12-18",
+      "texto": "O Beds24 devolve as reservas sem o campo price e sem invoiceItems (conferido nas leituras de 10 a 18/12; livro de dezembro e janeiro com receita 0). Por isso o 'reservas_abaixo.py' (dono, 21/10) não tem como comparar valores, e a vigia acusa 'reserva sem valor' em toda reserva. Provável causa: o long life token de leitura sem a permissão de dados financeiros das reservas. O dono gera um token novo no painel do Beds24 (SETTINGS > APPS & INTEGRATIONS > API) com leitura de reservas incluindo a parte financeira e troca o segredo de rede do beds24.com. Até lá, valores e receita vêm do PriceLabs (get_pms_reservations, plano B), que chega com atraso e não traz todas as reservas (janeiro do Recanto: 25 das 42 suíte-noites)."
     }
   ],
   "versao": "2026-11-12T13"

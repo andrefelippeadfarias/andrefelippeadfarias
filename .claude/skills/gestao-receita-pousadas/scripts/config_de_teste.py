@@ -98,6 +98,11 @@ def neutra(cfg: dict) -> dict:
             if q.get("curto") in (lim.get("quartos") or []):
                 q["max"] = int(lim["teto_fora"])
     cfg["feriados"] = feriados_fixos(cfg.get("feriados"))
+    # 18/12: exceções ao limite de segurança da operação (as que citam `ordem_id`, como a da suíte de entrada de
+    # janeiro) não entram nos testes, que conferem a lógica com o limite normal; as antigas, sem ordem_id, ficam
+    ls = cfg.get("limites_seguranca") or {}
+    if isinstance(ls.get("excecoes_dono"), list):
+        ls["excecoes_dono"] = [e for e in ls["excecoes_dono"] if not e.get("ordem_id")]
     for q in cfg.get("quartos") or []:
         if q.get("curto") in BASES_FIXAS:
             q["base"] = BASES_FIXAS[q["curto"]]

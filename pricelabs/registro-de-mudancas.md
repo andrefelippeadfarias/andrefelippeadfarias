@@ -9784,6 +9784,25 @@ Fora do Natal, o limite de R$ 800 segue igual.
 - 23→25 (p25 R$ 749, p50 R$ 1.417 por noite): Moinhos ~R$ 584, Panorâmica II ~R$ 698, Panorâmica I ~R$ 702, Afrodite ~R$ 792, King Spa 2 ~R$ 730, King Spa 7 ~R$ 879, Mansão ~R$ 537.
 - 25→27 (p25 R$ 814, p50 R$ 1.390): Moinhos ~R$ 762, Panorâmica II ~R$ 767, Panorâmica I R$ 1.047 (base da venda), Afrodite ~R$ 1.053, King Spa 7 ~R$ 780, King Spa 2 ~R$ 781, Mansão ~R$ 648.
 
+## 18/12/2026, 14:00 — Rotina das 13:53
+
+**Beds24 desde 10:48:**
+- King Spa 7: 2 reservas diretas novas, 04→08/01 (4 noites) e 27→29/01 (2 noites).
+- Fim de semana 18-19/12: uma reserva da Booking trocou da King Spa 2 para a King Spa 7. King Spa 7 agora com 2 livres; King Spa 2 com as 2 livres.
+- Canceladas 2 reservas diretas de 1 noite em 09/11/2027 (King Spa 7 e Moinhos).
+- O resto são alterações de estadias em curso, sem mudança de inventário.
+- Vigia: só "reserva sem valor" (as duas diretas novas, ainda sem valor lançado, e as alterações de estadias em curso). Nenhuma origem desconhecida. Nenhuma reserva abaixo de 70%.
+- Logs do PriceLabs desde 07:00: só gravações da skill, sem mudança manual.
+
+**Gravado (plano de 11 itens validado, 0 erros; uma chamada por vez, estadia mínima mantida):**
+- King Spa 7, degrau da escada de vendas: 04/01 R$ 1.266 → R$ 1.399 (6/7), 05/01 R$ 1.153 → R$ 1.276 (4/7), 06/01 R$ 1.125 → R$ 1.247 (2/7), 07/01 R$ 1.323 → R$ 1.465 (4/7), 27/01 R$ 1.077 → R$ 1.134 (2/7), 28/01 R$ 1.134 → R$ 1.200 (3/7). Passos registrados no ledger.
+- Mansão, Regra G: 04/01 R$ 1.083 → R$ 1.187 e 05/01 R$ 1.001 → R$ 1.100 (trava de 10%); 06/01 R$ 1.007 → R$ 1.083; 07/01 R$ 1.187 → R$ 1.269; 27/01 R$ 914 → R$ 954 (trava de 5%).
+- Sem recálculo agora: a King Spa 7 e a Mansão só têm cota às 15:56. O envio sai junto com o do Natal, na tarefa das 15:58.
+
+**Fim de semana 18-19/12, Regra I:** a Villa já está no piso do dono (King Spa 2 R$ 1.315, King Spa 7 R$ 1.323) e a Mansão (R$ 1.129) está dentro da Regra G (85,5% a 90% da King Spa livre mais barata). Nada a mudar.
+
+**Natal (vendidas de 31):** 23/12 6, 24/12 6, 25/12 5, 26/12 4. Sem venda nova desde o corte de −5% das 11:47.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

@@ -10028,6 +10028,29 @@ Fora do Natal, o limite de R$ 800 segue igual.
   - Sem `sync_now`: as noites são D10 e D60, e o envio diário basta.
 - **King Spa 2 19/12:** ainda 2 livres no Beds24 às 21:59, ou seja, a troca da King Spa 7 para a King Spa 2 ainda não foi feita. A King Spa 7 19/12 está com 0 livre.
 
+## 18/12/2026, 23:00 — Avaliação noturna do Natal (22:53)
+
+**Ocupação do Natal (vendidas de 31):** 23/12 6, 24/12 6, 25/12 5, 26/12 4. Sem venda nem cancelamento novo no Natal.
+
+**Mercado do Natal, faixa das suítes com banheira (scan pelo leitor barato):**
+
+| Período | p25 | Mediana | Nota 9+ |
+|---|---|---|---|
+| 23→25 | R$ 800 | R$ 1.459 | R$ 1.553 |
+| 25→27 | R$ 852 | R$ 1.475 | R$ 1.691 |
+
+O p25 não caiu: nas leituras anteriores, R$ 749-786 em 23→25 e R$ 814 em 25→27.
+
+**Nossa vitrine** (fator Recanto 0,607; Villa 0,706 pela Mansão):
+- 23→25: Moinhos, Panorâmica I e II e King Spa 2 por volta de R$ 730-741 (p19); Afrodite R$ 836 e King Spa 7 R$ 880 (p31); Mansão R$ 538, abaixo da faixa sem banheira (R$ 658-831).
+- 25→27: Moinhos e Panorâmica II por volta de R$ 805-809 (p20); King Spa 7 e King Spa 2 R$ 781-782 (p13); Panorâmica I e Afrodite por volta de R$ 1.105-1.111 (p33); Mansão R$ 650 (p12).
+
+**Decisão:** segurar. Nada gravado; à noite não há recálculo.
+
+**Fora do Natal:**
+- Moinhos vendeu 1 diária no sábado 19/12 (Booking), na abertura de 1 noite de hoje.
+- Panorâmica II vendeu 11-12/01 e 29/06/2027 (Booking). O degrau da escada de janeiro da Panorâmica II (11-12/01) fica para a rotina das 07:53.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

@@ -10051,6 +10051,21 @@ O p25 não caiu: nas leituras anteriores, R$ 749-786 em 23→25 e R$ 814 em 25�
 - Moinhos vendeu 1 diária no sábado 19/12 (Booking), na abertura de 1 noite de hoje.
 - Panorâmica II vendeu 11-12/01 e 29/06/2027 (Booking). O degrau da escada de janeiro da Panorâmica II (11-12/01) fica para a rotina das 07:53.
 
+## 19/12/2026, 08:35 — Madrugada (01:53 e 04:53) e começo da rotina das 07:53
+
+**Vendas da madrugada (Booking):**
+- King Spa 2: 2 diárias de sábado 19/12 (esgotou) e 25-26/12 (Natal).
+- Moinhos: 19-20/12, 21/12 e mais 1 diária de sábado. Moinhos 19/12 esgotou; 20 e 21/12 com 1 livre.
+
+**Natal (vendidas de 31):** 23/12 6, 24/12 6, 25/12 6, 26/12 5.
+
+**Gravado** (validado à 01:53 e de novo às 04:53, 0 erros; gravado às 08:29-08:31 porque a sessão reiniciou duas vezes antes):
+- **King Spa 2 25 e 26/12 (Natal):** a venda a R$ 1.108 vira a base; 1º degrau de R$ 1.108 para R$ 1.270 (+15%), ordem `dono-2026-12-16-natal-decrescente`.
+- **Moinhos 20 e 21/12:** última unidade (6 de 7 vendidas), de R$ 887 para R$ 1.087,56, ordem `dono-2026-12-14-moinhos-763`.
+- Sem recálculo: as duas gravações vão no envio automático da manhã.
+
+**Overbooking da King Spa 7 (noite de 18/12):** a King Spa 2 esgotou no sábado com 2 diárias. A troca "subir para King Spa 2" só caberia na noite de 18/12; no sábado o hóspede segue na King Spa 7 (0 livre, sem número negativo).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

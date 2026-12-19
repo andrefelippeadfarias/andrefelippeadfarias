@@ -16783,10 +16783,10 @@
      "Q7": 763.2
     },
     "2026-12-20": {
-     "Q7": 829.98
+     "Q7": 1087.56
     },
     "2026-12-21": {
-     "Q7": 887.22
+     "Q7": 1087.56
     }
    },
    "condicionais": {
@@ -16857,8 +16857,8 @@
     }
    ],
    "degrau_atual": {
-    "2026-12-20": "3-4",
-    "2026-12-21": "5-6"
+    "2026-12-20": "ultima unidade",
+    "2026-12-21": "ultima unidade"
    }
   },
   {
@@ -17372,7 +17372,7 @@
     },
     "2026-12-25": {
      "VK7": 1105.65,
-     "VK2": 1108.23,
+     "VK2": 1270.41,
      "Balcony": 919.56,
      "Q7": 1326.06,
      "Q2": 1333.3,
@@ -17381,7 +17381,7 @@
     },
     "2026-12-26": {
      "VK7": 1105.65,
-     "VK2": 1108.23,
+     "VK2": 1270.41,
      "Balcony": 919.56,
      "Q7": 1326.06,
      "Q2": 1333.3,
@@ -17391,10 +17391,12 @@
    },
    "base_apos_reserva": {
     "2026-12-25": {
-     "Double": 1819.84
+     "Double": 1819.84,
+     "VK2": 1108.23
     },
     "2026-12-26": {
-     "Double": 1819.84
+     "Double": 1819.84,
+     "VK2": 1108.23
     },
     "2026-12-23": {
      "VK7": 1086.75
@@ -17767,6 +17769,22 @@
       }
      },
      "nota": "Moinhos, Panorâmica II, Panorâmica I, Afrodite e King Spa 2 recalculadas e enviadas (sync_now) às 11:47-11:49 BRT. King Spa 7 e Mansão sem cota de recálculo até 15:56 BRT: vão no envio automático ou na rotina das 16:53."
+    },
+    {
+     "em": "2026-12-19T11:29Z",
+     "passo": "escada: 1º degrau da King Spa 2 depois da venda de Natal",
+     "quartos": [
+      "VK2"
+     ],
+     "precos": {
+      "2026-12-25": {
+       "VK2": 1270.41
+      },
+      "2026-12-26": {
+       "VK2": 1270.41
+      }
+     },
+     "nota": "Venda nova 25→27 (Booking, 19/12 ~01:00 BRT) a R$ 1.108,23: vira a base. Degrau de até 15% (+41% sobre a base do anúncio, R$ 1.270,41). King Spa 2 25 e 26/12: 1/2 vendida. Validado à 01:53; gravação feita às 08:29 (a sessão reiniciou duas vezes antes). Sem recálculo: vai no envio automático."
     }
    ],
    "como_desfazer": "Voltar cada noite ao preço de precos_antes (Villa) e retirar a ordem.",

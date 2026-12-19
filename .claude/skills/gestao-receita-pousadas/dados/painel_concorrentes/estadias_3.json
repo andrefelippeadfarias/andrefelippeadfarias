@@ -1,0 +1,47 @@
+[
+ {
+  "checkin": "2027-07-08",
+  "checkout": "2027-07-11",
+  "tipo": "feriado: 9 de Julho (SP)"
+ },
+ {
+  "checkin": "2027-08-11",
+  "checkout": "2027-08-12",
+  "tipo": "semana"
+ },
+ {
+  "checkin": "2027-08-13",
+  "checkout": "2027-08-15",
+  "tipo": "fim de semana"
+ },
+ {
+  "checkin": "2027-09-15",
+  "checkout": "2027-09-16",
+  "tipo": "semana"
+ },
+ {
+  "checkin": "2027-09-17",
+  "checkout": "2027-09-19",
+  "tipo": "fim de semana"
+ },
+ {
+  "checkin": "2027-09-03",
+  "checkout": "2027-09-07",
+  "tipo": "feriado: Independência"
+ },
+ {
+  "checkin": "2027-10-20",
+  "checkout": "2027-10-21",
+  "tipo": "semana"
+ },
+ {
+  "checkin": "2027-10-22",
+  "checkout": "2027-10-24",
+  "tipo": "fim de semana"
+ },
+ {
+  "checkin": "2027-10-08",
+  "checkout": "2027-10-12",
+  "tipo": "feriado: Nossa Senhora Aparecida"
+ }
+]

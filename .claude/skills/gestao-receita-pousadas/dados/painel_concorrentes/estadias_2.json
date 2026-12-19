@@ -1,0 +1,47 @@
+[
+ {
+  "checkin": "2027-04-14",
+  "checkout": "2027-04-15",
+  "tipo": "semana"
+ },
+ {
+  "checkin": "2027-04-09",
+  "checkout": "2027-04-11",
+  "tipo": "fim de semana"
+ },
+ {
+  "checkin": "2027-05-12",
+  "checkout": "2027-05-13",
+  "tipo": "semana"
+ },
+ {
+  "checkin": "2027-05-14",
+  "checkout": "2027-05-16",
+  "tipo": "fim de semana"
+ },
+ {
+  "checkin": "2027-05-27",
+  "checkout": "2027-05-30",
+  "tipo": "feriado: Corpus Christi"
+ },
+ {
+  "checkin": "2027-06-16",
+  "checkout": "2027-06-17",
+  "tipo": "semana"
+ },
+ {
+  "checkin": "2027-06-18",
+  "checkout": "2027-06-20",
+  "tipo": "fim de semana"
+ },
+ {
+  "checkin": "2027-07-14",
+  "checkout": "2027-07-15",
+  "tipo": "semana"
+ },
+ {
+  "checkin": "2027-07-16",
+  "checkout": "2027-07-18",
+  "tipo": "fim de semana (Festival de Inverno)"
+ }
+]

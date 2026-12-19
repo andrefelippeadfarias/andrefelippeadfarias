@@ -10136,6 +10136,15 @@ O p25 não caiu: nas leituras anteriores, R$ 749-786 em 23→25 e R$ 814 em 25�
 
 **Natal (vendidas de 31):** 23/12 6, 24/12 6, 25/12 7, 26/12 6.
 
+## 19/12/2026, 16:00 — Painel de receita duas vezes por dia (pedido do dono)
+
+- **Pedido:** "Atualize nosso painel de receita 2 x ao dia". Fica nas rotinas das 07:53 e das 19:53.
+- **Primeira atualização às 15:56:**
+  - Leituras: 612 reservas do PriceLabs e inventário do Beds24 de 730 dias.
+  - Saída: 6 arquivos e 79 análises da IA refeitas.
+  - Janeiro (Recanto e Villa): 13,9% vendido e R$ 95 mil no livro.
+- Sem gravação no PriceLabs ou no Beds24.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

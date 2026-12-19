@@ -1,0 +1,968 @@
+{
+ "capturado_em": "2026-12-18T20:20:01Z",
+ "estadias": [
+  {
+   "checkin": "2027-07-08",
+   "checkout": "2027-07-11",
+   "tipo": "feriado: 9 de Julho (SP)",
+   "hoteis": [
+    {
+     "id": 303535,
+     "nome": "Hotel Ascona",
+     "preco_total": 2575.8,
+     "nota": 8.9,
+     "avaliacoes": 773,
+     "estrelas": 3,
+     "lat": -22.725823,
+     "lon": -45.577363
+    },
+    {
+     "id": 11111842,
+     "nome": "Villa Belle Chalés",
+     "preco_total": 2494.05,
+     "nota": null,
+     "avaliacoes": null,
+     "estrelas": null,
+     "lat": -22.715293,
+     "lon": -45.581201
+    },
+    {
+     "id": 1526492,
+     "nome": "Pousada Vila Tio Lé",
+     "preco_total": 3450,
+     "nota": null,
+     "avaliacoes": null,
+     "estrelas": null,
+     "lat": -22.720598,
+     "lon": -45.571952
+    },
+    {
+     "id": 12338812,
+     "nome": "Pousada Impera - Campos do Jordão",
+     "preco_total": 1808.73,
+     "nota": 9.2,
+     "avaliacoes": 154,
+     "estrelas": 3,
+     "lat": -22.746166,
+     "lon": -45.587897
+    },
+    {
+     "id": 13784447,
+     "nome": "LAUF Pousada Blue Village",
+     "preco_total": 1707.91,
+     "nota": 8.7,
+     "avaliacoes": 151,
+     "estrelas": 4,
+     "lat": -22.737783,
+     "lon": -45.556682
+    },
+    {
+     "id": 6866038,
+     "nome": "Pousada das Lavandas",
+     "preco_total": 3823.5,
+     "nota": 9.7,
+     "avaliacoes": 75,
+     "estrelas": 4,
+     "lat": -22.727107,
+     "lon": -45.575772
+    },
+    {
+     "id": 7562933,
+     "nome": "Recanto dos Moinhos - Boutique Hotel",
+     "preco_total": 4496.38,
+     "nota": null,
+     "avaliacoes": null,
+     "estrelas": null,
+     "lat": -22.728453,
+     "lon": -45.556345
+    },
+    {
+     "id": 786418,
+     "nome": "Pousada Recanto Feliz",
+     "preco_total": 2975.4,
+     "nota": 8.8,
+     "avaliacoes": 516,
+     "estrelas": 4,
+     "lat": -22.715156,
+     "lon": -45.558889
+    },
+    {
+     "id": 336912,
+     "nome": "Hotel Estoril",
+     "preco_total": 5337.99,
+     "nota": 8.9,
+     "avaliacoes": 1469,
+     "estrelas": 4,
+     "lat": -22.719796,
+     "lon": -45.567173
+    },
+    {
+     "id": 14525119,
+     "nome": "Pousada Di Oliva",
+     "preco_total": 1863,
+     "nota": null,
+     "avaliacoes": null,
+     "estrelas": null,
+     "lat": -22.7148,
+     "lon": -45.592503
+    }
+   ]
+  },
+  {
+   "checkin": "2027-08-11",
+   "checkout": "2027-08-12",
+   "tipo": "semana",
+   "hoteis": [
+    {
+     "id": 303535,
+     "nome": "Hotel Ascona",
+     "preco_total": 315.9,
+     "nota": 8.9,
+     "avaliacoes": 773,
+     "estrelas": 3,
+     "lat": -22.725823,
+     "lon": -45.577363
+    },
+    {
+     "id": 13784447,
+     "nome": "LAUF Pousada Blue Village",
+     "preco_total": 207.41,
+     "nota": 8.7,
+     "avaliacoes": 151,
+     "estrelas": 4,
+     "lat": -22.737783,
+     "lon": -45.556682
+    },
+    {
+     "id": 295061,
+     "nome": "Pousada Nacional Inn Campos do Jordão",
+     "preco_total": 328.05,
+     "nota": 9.1,
+     "avaliacoes": 1663,
+     "estrelas": 3,
+     "lat": -22.71399,
+     "lon": -45.560449
+    },
+    {
+     "id": 1526492,
+     "nome": "Pousada Vila Tio Lé",
+     "preco_total": 450,
+     "nota": null,
+     "avaliacoes": null,
+     "estrelas": null,
+     "lat": -22.720598,
+     "lon": -45.571952
+    },
+    {
+     "id": 1092370,
+     "nome": "Pousada Apple House Campos do Jordao",
+     "preco_total": 374.63,
+     "nota": 8.9,
+     "avaliacoes": 758,
+     "estrelas": 4,
+     "lat": -22.713942,
+     "lon": -45.560114
+    },
+    {
+     "id": 11111842,
+     "nome": "Villa Belle Chalés",
+     "preco_total": 453.58,
+     "nota": null,
+     "avaliacoes": null,
+     "estrelas": null,
+     "lat": -22.715293,
+     "lon": -45.581201
+    },
+    {
+     "id": 336912,
+     "nome": "Hotel Estoril",
+     "preco_total": 729.94,
+     "nota": 8.9,
+     "avaliacoes": 1469,
+     "estrelas": 4,
+     "lat": -22.719796,
+     "lon": -45.567173
+    },
+    {
+     "id": 2280778,
+     "nome": "Pousada Cafe Poesia",
+     "preco_total": 440,
+     "nota": null,
+     "avaliacoes": null,
+     "estrelas": null,
+     "lat": -22.725894,
+     "lon": -45.561825
+    },
+    {
+     "id": 285323,
+     "nome": "Pousada Big Bear",
+     "preco_total": 485.64,
+     "nota": null,
+     "avaliacoes": null,
+     "estrelas": null,
+     "lat": -22.718893,
+     "lon": -45.565155
+    },
+    {
+     "id": 12338812,
+     "nome": "Pousada Impera - Campos do Jordão",
+     "preco_total": 295.81,
+     "nota": 9.2,
+     "avaliacoes": 154,
+     "estrelas": 3,
+     "lat": -22.746166,
+     "lon": -45.587897
+    }
+   ]
+  },
+  {
+   "checkin": "2027-08-13",
+   "checkout": "2027-08-15",
+   "tipo": "fim de semana",
+   "hoteis": [
+    {
+     "id": 303535,
+     "nome": "Hotel Ascona",
+     "preco_total": 1215,
+     "nota": 8.9,
+     "avaliacoes": 773,
+     "estrelas": 3,
+     "lat": -22.725823,
+     "lon": -45.577363
+    },
+    {
+     "id": 11111842,
+     "nome": "Villa Belle Chalés",
+     "preco_total": 1293.62,
+     "nota": null,
+     "avaliacoes": null,
+     "estrelas": null,
+     "lat": -22.715293,
+     "lon": -45.581201
+    },
+    {
+     "id": 336912,
+     "nome": "Hotel Estoril",
+     "preco_total": 2284.28,
+     "nota": 8.9,
+     "avaliacoes": 1469,
+     "estrelas": 4,
+     "lat": -22.719796,
+     "lon": -45.567173
+    },
+    {
+     "id": 12338812,
+     "nome": "Pousada Impera - Campos do Jordão",
+     "preco_total": 1037.12,
+     "nota": 9.2,
+     "avaliacoes": 154,
+     "estrelas": 3,
+     "lat": -22.746166,
+     "lon": -45.587897
+    },
+    {
+     "id": 1526492,
+     "nome": "Pousada Vila Tio Lé",
+     "preco_total": 2025,
+     "nota": null,
+     "avaliacoes": null,
+     "estrelas": null,
+     "lat": -22.720598,
+     "lon": -45.571952
+    },
+    {
+     "id": 13784447,
+     "nome": "LAUF Pousada Blue Village",
+     "preco_total": 1114.37,
+     "nota": 8.7,
+     "avaliacoes": 151,
+     "estrelas": 4,
+     "lat": -22.737783,
+     "lon": -45.556682
+    },
+    {
+     "id": 7562933,
+     "nome": "Recanto dos Moinhos - Boutique Hotel",
+     "preco_total": 2226.97,
+     "nota": null,
+     "avaliacoes": null,
+     "estrelas": null,
+     "lat": -22.728453,
+     "lon": -45.556345
+    },
+    {
+     "id": 295061,
+     "nome": "Pousada Nacional Inn Campos do Jordão",
+     "preco_total": 1555.85,
+     "nota": 9.1,
+     "avaliacoes": 1663,
+     "estrelas": 3,
+     "lat": -22.71399,
+     "lon": -45.560449
+    },
+    {
+     "id": 6866038,
+     "nome": "Pousada das Lavandas",
+     "preco_total": 2648.47,
+     "nota": 9.7,
+     "avaliacoes": 75,
+     "estrelas": 4,
+     "lat": -22.727107,
+     "lon": -45.575772
+    },
+    {
+     "id": 786418,
+     "nome": "Pousada Recanto Feliz",
+     "preco_total": 1539,
+     "nota": 8.8,
+     "avaliacoes": 516,
+     "estrelas": 4,
+     "lat": -22.715156,
+     "lon": -45.558889
+    }
+   ]
+  },
+  {
+   "checkin": "2027-09-15",
+   "checkout": "2027-09-16",
+   "tipo": "semana",
+   "hoteis": [
+    {
+     "id": 303535,
+     "nome": "Hotel Ascona",
+     "preco_total": 291.6,
+     "nota": 8.9,
+     "avaliacoes": 773,
+     "estrelas": 3,
+     "lat": -22.725823,
+     "lon": -45.577363
+    },
+    {
+     "id": 1526492,
+     "nome": "Pousada Vila Tio Lé",
+     "preco_total": 405,
+     "nota": null,
+     "avaliacoes": null,
+     "estrelas": null,
+     "lat": -22.720598,
+     "lon": -45.571952
+    },
+    {
+     "id": 2280778,
+     "nome": "Pousada Cafe Poesia",
+     "preco_total": 330,
+     "nota": null,
+     "avaliacoes": null,
+     "estrelas": null,
+     "lat": -22.725894,
+     "lon": -45.561825
+    },
+    {
+     "id": 11111842,
+     "nome": "Villa Belle Chalés",
+     "preco_total": 394.42,
+     "nota": null,
+     "avaliacoes": null,
+     "estrelas": null,
+     "lat": -22.715293,
+     "lon": -45.581201
+    },
+    {
+     "id": 13784447,
+     "nome": "LAUF Pousada Blue Village",
+     "preco_total": 236.93,
+     "nota": 8.7,
+     "avaliacoes": 151,
+     "estrelas": 4,
+     "lat": -22.737783,
+     "lon": -45.556682
+    },
+    {
+     "id": 295061,
+     "nome": "Pousada Nacional Inn Campos do Jordão",
+     "preco_total": 362.88,
+     "nota": 9.1,
+     "avaliacoes": 1663,
+     "estrelas": 3,
+     "lat": -22.71399,
+     "lon": -45.560449
+    },
+    {
+     "id": 6866038,
+     "nome": "Pousada das Lavandas",
+     "preco_total": 783.15,
+     "nota": 9.7,
+     "avaliacoes": 75,
+     "estrelas": 4,
+     "lat": -22.727107,
+     "lon": -45.575772
+    },
+    {
+     "id": 12338812,
+     "nome": "Pousada Impera - Campos do Jordão",
+     "preco_total": 313.63,
+     "nota": 9.2,
+     "avaliacoes": 154,
+     "estrelas": 3,
+     "lat": -22.746166,
+     "lon": -45.587897
+    },
+    {
+     "id": 336912,
+     "nome": "Hotel Estoril",
+     "preco_total": 837.04,
+     "nota": 8.9,
+     "avaliacoes": 1469,
+     "estrelas": 4,
+     "lat": -22.719796,
+     "lon": -45.567173
+    },
+    {
+     "id": 11496463,
+     "nome": "LAUF Pousada Casa de Campos Guesthouse",
+     "preco_total": 288.95,
+     "nota": null,
+     "avaliacoes": null,
+     "estrelas": null,
+     "lat": -22.712952,
+     "lon": -45.596925
+    }
+   ]
+  },
+  {
+   "checkin": "2027-09-17",
+   "checkout": "2027-09-19",
+   "tipo": "fim de semana",
+   "hoteis": [
+    {
+     "id": 303535,
+     "nome": "Hotel Ascona",
+     "preco_total": 1093.5,
+     "nota": 8.9,
+     "avaliacoes": 773,
+     "estrelas": 3,
+     "lat": -22.725823,
+     "lon": -45.577363
+    },
+    {
+     "id": 13784447,
+     "nome": "LAUF Pousada Blue Village",
+     "preco_total": 614.37,
+     "nota": 8.7,
+     "avaliacoes": 151,
+     "estrelas": 4,
+     "lat": -22.737783,
+     "lon": -45.556682
+    },
+    {
+     "id": 11111842,
+     "nome": "Villa Belle Chalés",
+     "preco_total": 1041.22,
+     "nota": null,
+     "avaliacoes": null,
+     "estrelas": null,
+     "lat": -22.715293,
+     "lon": -45.581201
+    },
+    {
+     "id": 6866038,
+     "nome": "Pousada das Lavandas",
+     "preco_total": 1801.26,
+     "nota": 9.7,
+     "avaliacoes": 75,
+     "estrelas": 4,
+     "lat": -22.727107,
+     "lon": -45.575772
+    },
+    {
+     "id": 2280778,
+     "nome": "Pousada Cafe Poesia",
+     "preco_total": 1320,
+     "nota": null,
+     "avaliacoes": null,
+     "estrelas": null,
+     "lat": -22.725894,
+     "lon": -45.561825
+    },
+    {
+     "id": 336912,
+     "nome": "Hotel Estoril",
+     "preco_total": 2140.91,
+     "nota": 8.9,
+     "avaliacoes": 1469,
+     "estrelas": 4,
+     "lat": -22.719796,
+     "lon": -45.567173
+    },
+    {
+     "id": 1526492,
+     "nome": "Pousada Vila Tio Lé",
+     "preco_total": 2025,
+     "nota": null,
+     "avaliacoes": null,
+     "estrelas": null,
+     "lat": -22.720598,
+     "lon": -45.571952
+    },
+    {
+     "id": 12338812,
+     "nome": "Pousada Impera - Campos do Jordão",
+     "preco_total": 990.79,
+     "nota": 9.2,
+     "avaliacoes": 154,
+     "estrelas": 3,
+     "lat": -22.746166,
+     "lon": -45.587897
+    },
+    {
+     "id": 7562933,
+     "nome": "Recanto dos Moinhos - Boutique Hotel",
+     "preco_total": 2226.97,
+     "nota": null,
+     "avaliacoes": null,
+     "estrelas": null,
+     "lat": -22.728453,
+     "lon": -45.556345
+    },
+    {
+     "id": 786418,
+     "nome": "Pousada Recanto Feliz",
+     "preco_total": 1539,
+     "nota": 8.8,
+     "avaliacoes": 516,
+     "estrelas": 4,
+     "lat": -22.715156,
+     "lon": -45.558889
+    }
+   ]
+  },
+  {
+   "checkin": "2027-09-03",
+   "checkout": "2027-09-07",
+   "tipo": "feriado: Independência",
+   "hoteis": [
+    {
+     "id": 2280778,
+     "nome": "Pousada Cafe Poesia",
+     "preco_total": 1980,
+     "nota": null,
+     "avaliacoes": null,
+     "estrelas": null,
+     "lat": -22.725894,
+     "lon": -45.561825
+    },
+    {
+     "id": 11111842,
+     "nome": "Villa Belle Chalés",
+     "preco_total": 2295.22,
+     "nota": null,
+     "avaliacoes": null,
+     "estrelas": null,
+     "lat": -22.715293,
+     "lon": -45.581201
+    },
+    {
+     "id": 13784447,
+     "nome": "LAUF Pousada Blue Village",
+     "preco_total": 1431.22,
+     "nota": 8.7,
+     "avaliacoes": 151,
+     "estrelas": 4,
+     "lat": -22.737783,
+     "lon": -45.556682
+    },
+    {
+     "id": 303535,
+     "nome": "Hotel Ascona",
+     "preco_total": 2673,
+     "nota": 8.9,
+     "avaliacoes": 773,
+     "estrelas": 3,
+     "lat": -22.725823,
+     "lon": -45.577363
+    },
+    {
+     "id": 1526492,
+     "nome": "Pousada Vila Tio Lé",
+     "preco_total": 3825,
+     "nota": null,
+     "avaliacoes": null,
+     "estrelas": null,
+     "lat": -22.720598,
+     "lon": -45.571952
+    },
+    {
+     "id": 6866038,
+     "nome": "Pousada das Lavandas",
+     "preco_total": 5098,
+     "nota": 9.7,
+     "avaliacoes": 75,
+     "estrelas": 4,
+     "lat": -22.727107,
+     "lon": -45.575772
+    },
+    {
+     "id": 12338812,
+     "nome": "Pousada Impera - Campos do Jordão",
+     "preco_total": 2231.07,
+     "nota": 9.2,
+     "avaliacoes": 154,
+     "estrelas": 3,
+     "lat": -22.746166,
+     "lon": -45.587897
+    },
+    {
+     "id": 7562933,
+     "nome": "Recanto dos Moinhos - Boutique Hotel",
+     "preco_total": 5954.39,
+     "nota": null,
+     "avaliacoes": null,
+     "estrelas": null,
+     "lat": -22.728453,
+     "lon": -45.556345
+    },
+    {
+     "id": 336912,
+     "nome": "Hotel Estoril",
+     "preco_total": 4928.25,
+     "nota": 8.9,
+     "avaliacoes": 1469,
+     "estrelas": 4,
+     "lat": -22.719796,
+     "lon": -45.567173
+    },
+    {
+     "id": 786418,
+     "nome": "Pousada Recanto Feliz",
+     "preco_total": 4104,
+     "nota": 8.8,
+     "avaliacoes": 516,
+     "estrelas": 4,
+     "lat": -22.715156,
+     "lon": -45.558889
+    }
+   ]
+  },
+  {
+   "checkin": "2027-10-20",
+   "checkout": "2027-10-21",
+   "tipo": "semana",
+   "hoteis": [
+    {
+     "id": 1526492,
+     "nome": "Pousada Vila Tio Lé",
+     "preco_total": 345,
+     "nota": null,
+     "avaliacoes": null,
+     "estrelas": null,
+     "lat": -22.720598,
+     "lon": -45.571952
+    },
+    {
+     "id": 13784447,
+     "nome": "LAUF Pousada Blue Village",
+     "preco_total": 193.07,
+     "nota": 8.7,
+     "avaliacoes": 151,
+     "estrelas": 4,
+     "lat": -22.737783,
+     "lon": -45.556682
+    },
+    {
+     "id": 295061,
+     "nome": "Pousada Nacional Inn Campos do Jordão",
+     "preco_total": 292.41,
+     "nota": 9.1,
+     "avaliacoes": 1663,
+     "estrelas": 3,
+     "lat": -22.71399,
+     "lon": -45.560449
+    },
+    {
+     "id": 2280778,
+     "nome": "Pousada Cafe Poesia",
+     "preco_total": 330,
+     "nota": null,
+     "avaliacoes": null,
+     "estrelas": null,
+     "lat": -22.725894,
+     "lon": -45.561825
+    },
+    {
+     "id": 11111842,
+     "nome": "Villa Belle Chalés",
+     "preco_total": 394.42,
+     "nota": null,
+     "avaliacoes": null,
+     "estrelas": null,
+     "lat": -22.715293,
+     "lon": -45.581201
+    },
+    {
+     "id": 6866038,
+     "nome": "Pousada das Lavandas",
+     "preco_total": 783.15,
+     "nota": 9.7,
+     "avaliacoes": 75,
+     "estrelas": 4,
+     "lat": -22.727107,
+     "lon": -45.575772
+    },
+    {
+     "id": 336912,
+     "nome": "Hotel Estoril",
+     "preco_total": 697.53,
+     "nota": 8.9,
+     "avaliacoes": 1469,
+     "estrelas": 4,
+     "lat": -22.719796,
+     "lon": -45.567173
+    },
+    {
+     "id": 336942,
+     "nome": "Hotel Serra da Estrela",
+     "preco_total": 679,
+     "nota": 9,
+     "avaliacoes": 812,
+     "estrelas": 4,
+     "lat": -22.721026,
+     "lon": -45.568113
+    },
+    {
+     "id": 267296,
+     "nome": "Canada Lodge Campos do Jordão",
+     "preco_total": 439,
+     "nota": null,
+     "avaliacoes": null,
+     "estrelas": null,
+     "lat": -22.722758,
+     "lon": -45.56953
+    },
+    {
+     "id": 12338812,
+     "nome": "Pousada Impera - Campos do Jordão",
+     "preco_total": 295.81,
+     "nota": 9.2,
+     "avaliacoes": 154,
+     "estrelas": 3,
+     "lat": -22.746166,
+     "lon": -45.587897
+    }
+   ]
+  },
+  {
+   "checkin": "2027-10-22",
+   "checkout": "2027-10-24",
+   "tipo": "fim de semana",
+   "hoteis": [
+    {
+     "id": 13784447,
+     "nome": "LAUF Pousada Blue Village",
+     "preco_total": 601.13,
+     "nota": 8.7,
+     "avaliacoes": 151,
+     "estrelas": 4,
+     "lat": -22.737783,
+     "lon": -45.556682
+    },
+    {
+     "id": 11111842,
+     "nome": "Villa Belle Chalés",
+     "preco_total": 1041.22,
+     "nota": null,
+     "avaliacoes": null,
+     "estrelas": null,
+     "lat": -22.715293,
+     "lon": -45.581201
+    },
+    {
+     "id": 336912,
+     "nome": "Hotel Estoril",
+     "preco_total": 1946.28,
+     "nota": 8.9,
+     "avaliacoes": 1469,
+     "estrelas": 4,
+     "lat": -22.719796,
+     "lon": -45.567173
+    },
+    {
+     "id": 6866038,
+     "nome": "Pousada das Lavandas",
+     "preco_total": 1801.26,
+     "nota": 9.7,
+     "avaliacoes": 75,
+     "estrelas": 4,
+     "lat": -22.727107,
+     "lon": -45.575772
+    },
+    {
+     "id": 336942,
+     "nome": "Hotel Serra da Estrela",
+     "preco_total": 2118,
+     "nota": 9,
+     "avaliacoes": 812,
+     "estrelas": 4,
+     "lat": -22.721026,
+     "lon": -45.568113
+    },
+    {
+     "id": 1526492,
+     "nome": "Pousada Vila Tio Lé",
+     "preco_total": 2025,
+     "nota": null,
+     "avaliacoes": null,
+     "estrelas": null,
+     "lat": -22.720598,
+     "lon": -45.571952
+    },
+    {
+     "id": 12338812,
+     "nome": "Pousada Impera - Campos do Jordão",
+     "preco_total": 939.12,
+     "nota": 9.2,
+     "avaliacoes": 154,
+     "estrelas": 3,
+     "lat": -22.746166,
+     "lon": -45.587897
+    },
+    {
+     "id": 7562933,
+     "nome": "Recanto dos Moinhos - Boutique Hotel",
+     "preco_total": 2226.97,
+     "nota": null,
+     "avaliacoes": null,
+     "estrelas": null,
+     "lat": -22.728453,
+     "lon": -45.556345
+    },
+    {
+     "id": 2280778,
+     "nome": "Pousada Cafe Poesia",
+     "preco_total": 1430,
+     "nota": null,
+     "avaliacoes": null,
+     "estrelas": null,
+     "lat": -22.725894,
+     "lon": -45.561825
+    },
+    {
+     "id": 786418,
+     "nome": "Pousada Recanto Feliz",
+     "preco_total": 1590.3,
+     "nota": 8.8,
+     "avaliacoes": 516,
+     "estrelas": 4,
+     "lat": -22.715156,
+     "lon": -45.558889
+    }
+   ]
+  },
+  {
+   "checkin": "2027-10-08",
+   "checkout": "2027-10-12",
+   "tipo": "feriado: Nossa Senhora Aparecida",
+   "hoteis": [
+    {
+     "id": 2280778,
+     "nome": "Pousada Cafe Poesia",
+     "preco_total": 2090,
+     "nota": null,
+     "avaliacoes": null,
+     "estrelas": null,
+     "lat": -22.725894,
+     "lon": -45.561825
+    },
+    {
+     "id": 11111842,
+     "nome": "Villa Belle Chalés",
+     "preco_total": 2295.22,
+     "nota": null,
+     "avaliacoes": null,
+     "estrelas": null,
+     "lat": -22.715293,
+     "lon": -45.581201
+    },
+    {
+     "id": 1526492,
+     "nome": "Pousada Vila Tio Lé",
+     "preco_total": 3375,
+     "nota": null,
+     "avaliacoes": null,
+     "estrelas": null,
+     "lat": -22.720598,
+     "lon": -45.571952
+    },
+    {
+     "id": 13784447,
+     "nome": "LAUF Pousada Blue Village",
+     "preco_total": 1553.11,
+     "nota": 8.7,
+     "avaliacoes": 151,
+     "estrelas": 4,
+     "lat": -22.737783,
+     "lon": -45.556682
+    },
+    {
+     "id": 12338812,
+     "nome": "Pousada Impera - Campos do Jordão",
+     "preco_total": 1707.17,
+     "nota": 9.2,
+     "avaliacoes": 154,
+     "estrelas": 3,
+     "lat": -22.746166,
+     "lon": -45.587897
+    },
+    {
+     "id": 6866038,
+     "nome": "Pousada das Lavandas",
+     "preco_total": 5098,
+     "nota": 9.7,
+     "avaliacoes": 75,
+     "estrelas": 4,
+     "lat": -22.727107,
+     "lon": -45.575772
+    },
+    {
+     "id": 7562933,
+     "nome": "Recanto dos Moinhos - Boutique Hotel",
+     "preco_total": 5954.39,
+     "nota": null,
+     "avaliacoes": null,
+     "estrelas": null,
+     "lat": -22.728453,
+     "lon": -45.556345
+    },
+    {
+     "id": 336912,
+     "nome": "Hotel Estoril",
+     "preco_total": 4928.25,
+     "nota": 8.9,
+     "avaliacoes": 1469,
+     "estrelas": 4,
+     "lat": -22.719796,
+     "lon": -45.567173
+    },
+    {
+     "id": 786418,
+     "nome": "Pousada Recanto Feliz",
+     "preco_total": 3796.2,
+     "nota": 8.8,
+     "avaliacoes": 516,
+     "estrelas": 4,
+     "lat": -22.715156,
+     "lon": -45.558889
+    },
+    {
+     "id": 236397,
+     "nome": "Pousada Villa Capivary Campos do Jordão",
+     "preco_total": 4280,
+     "nota": null,
+     "avaliacoes": null,
+     "estrelas": null,
+     "lat": -22.719737,
+     "lon": -45.568281
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+[
+ {
+  "checkin": "2027-11-10",
+  "checkout": "2027-11-11",
+  "tipo": "semana"
+ },
+ {
+  "checkin": "2027-11-05",
+  "checkout": "2027-11-07",
+  "tipo": "fim de semana"
+ },
+ {
+  "checkin": "2027-10-29",
+  "checkout": "2027-11-02",
+  "tipo": "feriado: Finados"
+ },
+ {
+  "checkin": "2027-11-12",
+  "checkout": "2027-11-15",
+  "tipo": "feriado: Proclamação da República"
+ },
+ {
+  "checkin": "2027-12-08",
+  "checkout": "2027-12-09",
+  "tipo": "semana"
+ },
+ {
+  "checkin": "2027-12-10",
+  "checkout": "2027-12-12",
+  "tipo": "fim de semana"
+ },
+ {
+  "checkin": "2027-12-24",
+  "checkout": "2027-12-26",
+  "tipo": "feriado: Natal"
+ },
+ {
+  "checkin": "2027-12-29",
+  "checkout": "2028-01-01",
+  "tipo": "feriado: Réveillon"
+ }
+]

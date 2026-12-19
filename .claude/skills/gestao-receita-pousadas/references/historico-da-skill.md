@@ -785,3 +785,9 @@ Dono, 18/12: "faça uma integração de tudo que já fizemos até agora para que
 - Concorrentes: 35 buscas da Booking (3 km do Capivari, hidromassagem e café) com as 10 primeiras propriedades; índice = nosso menor quarto ÷ mediana delas.
 - Análises da IA: texto por mês e pousada a partir dos números, com sinal só nos meses perto da data (curva de venda 70/50/35/15% em 7/15/30/60 dias).
 
+## 19/12/2026 — Painel de receita duas vezes por dia (pedido do dono)
+- Dono: "Atualize nosso painel de receita 2 x ao dia".
+- Novo `scripts/painel_receita/atualizar.py` (inventário do Beds24 de 730 dias, reservas do PriceLabs, `montar_painel.py`, `analises_ia.py` e lista do que mudou). Roda nas rotinas das 07:53 e das 19:53 (`SKILL.md`, "Rotina única"; `references/ferramentas.md`, "Painel de receita").
+- A pesquisa de concorrentes da Booking passou do rascunho para `dados/painel_concorrentes/`, para sobreviver ao reinício do contêiner.
+- Primeira atualização às 15:56 de 19/12.
+

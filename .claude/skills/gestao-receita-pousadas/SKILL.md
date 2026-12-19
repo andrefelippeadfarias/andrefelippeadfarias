@@ -133,6 +133,7 @@ O `scripts/rotina.py` encadeia os scripts de sempre, na ordem certa e sobre a me
    - `pace.py registrar` com os itens de pace gravados;
    - recálculo e `sync_now` só para noites de D0 a D7 (travas da cota);
    - painel de horizontes (`references/ferramentas.md`);
+   - **painel de receita, às 07:53 e às 19:53** (dono, 19/12: "Atualize nosso painel de receita 2 x ao dia"): `get_pms_reservations` (pms beds24, `start_date` 2026-12-01, `end_date` 2028-12-31, `limit` 1000; a resposta grande vai para um arquivo), `python3 scripts/painel_receita/atualizar.py --pasta <rascunho>/painel_receita --reservas <arquivo>`, suba só os arquivos de `saida/enviar.json` → `enviar` e faça o batch dos `datasets` (`references/ferramentas.md`, "Painel de receita"); depois grave `sha` em `dados/painel_concorrentes/ultimo_envio.json`. Na rotina das 19:53 isso vem depois da rotina leve;
    - registro, aprendizados, commit e push, relatório.
 
 **Rotina leve (10:53, 13:53, 16:53, 19:53):** `python3 scripts/rotina.py leve --pasta <rascunho do dia> --hoje <hoje> --desde <UTC da rodada anterior − 5 min>`. Ele faz:

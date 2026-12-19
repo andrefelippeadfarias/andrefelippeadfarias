@@ -10008,6 +10008,15 @@ Fora do Natal, o limite de R$ 800 segue igual.
 - Moinhos e Panorâmica I: recálculo e envio.
 - Passos de pace da King Spa 7 (22 e 28/12) e da King Spa 2 (16/02).
 
+## 18/12/2026, 21:40 — Overbooking da King Spa 7: decisão do dono
+
+- **Dono:** "Subir para King Spa 2". A recepção passa no Beds24 a reserva da King Spa 7 de 18-19/12 para uma King Spa 2; a Skill não altera reservas.
+- **Depois da troca:** a King Spa 2 fica com 1 livre em 18 e 19/12, na diária única de entrada (R$ 1.315 enviados). A Regra G da Mansão segue atendida: R$ 1.129 contra o teto de R$ 1.184, que é 90% da King Spa 2.
+- **Beds24 às 21:38 (outras trocas da recepção):**
+  - Panorâmica I esgotou 19/12.
+  - Moinhos 19/12 ficou com 3 livres (uma reserva passou da Moinhos para a Panorâmica I).
+  - Moinhos 03-05/01 cancelada e Panorâmica II 03-05/01 nova, no mesmo minuto: é troca de quarto, não perda de venda.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

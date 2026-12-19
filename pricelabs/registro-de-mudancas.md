@@ -10121,6 +10121,21 @@ O p25 não caiu: nas leituras anteriores, R$ 749-786 em 23→25 e R$ 814 em 25�
   - Validado (0 erros), gravado, recalculado e enviado às 12:03. Beds24 conferido: R$ 873; 23/12 com 5 livres e 24/12 com 3.
 - **Natal (vendidas de 31):** 23/12 7, 24/12 7, 25/12 6, 26/12 5.
 
+## 19/12/2026, 14:20 — Rotina das 13:53
+
+**Beds24 desde 11:55:**
+- Nova: King Spa 7 25-26/12 (direta, Natal).
+- Nova: King Spa 2 19/12 (direta).
+- Cancelada: Mansão 23→25/12 (Booking, a venda das 11:30).
+- Alterações em reservas de 18-19/12 (Airbnb e Booking).
+
+**Gravado** (validado, 0 erros; ordem `dono-2026-12-16-natal-decrescente`):
+- **King Spa 7 25 e 26/12:** a venda a R$ 1.106 vira a base; 1º degrau, R$ 1.266.
+- **Mansão 23 e 24/12:** cancelamento, de R$ 873 de volta à base de R$ 762.
+- King Spa 7 e Mansão recalculadas e enviadas às 14:15.
+
+**Natal (vendidas de 31):** 23/12 6, 24/12 6, 25/12 7, 26/12 6.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

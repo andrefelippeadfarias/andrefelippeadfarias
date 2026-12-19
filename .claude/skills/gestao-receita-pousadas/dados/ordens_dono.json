@@ -17359,7 +17359,7 @@
     "2026-12-23": {
      "VK7": 1247.4,
      "VK2": 1036.15,
-     "Balcony": 873.0,
+     "Balcony": 762.42,
      "Q7": 1202.04,
      "Q2": 1213.9,
      "Double": 1220.12,
@@ -17368,14 +17368,14 @@
     "2026-12-24": {
      "VK7": 1247.4,
      "VK2": 1036.15,
-     "Balcony": 873.0,
+     "Balcony": 762.42,
      "Q7": 1202.04,
      "Q2": 1213.9,
      "Double": 1220.12,
      "Afrodite": 1377.6
     },
     "2026-12-25": {
-     "VK7": 1105.65,
+     "VK7": 1266.3,
      "VK2": 1270.41,
      "Balcony": 919.56,
      "Q7": 1326.06,
@@ -17384,7 +17384,7 @@
      "Afrodite": 1831.2
     },
     "2026-12-26": {
-     "VK7": 1105.65,
+     "VK7": 1266.3,
      "VK2": 1270.41,
      "Balcony": 919.56,
      "Q7": 1326.06,
@@ -17396,11 +17396,13 @@
    "base_apos_reserva": {
     "2026-12-25": {
      "Double": 1819.84,
-     "VK2": 1108.23
+     "VK2": 1108.23,
+     "VK7": 1105.65
     },
     "2026-12-26": {
      "Double": 1819.84,
-     "VK2": 1108.23
+     "VK2": 1108.23,
+     "VK7": 1105.65
     },
     "2026-12-23": {
      "VK7": 1086.75,
@@ -17807,6 +17809,29 @@
       }
      },
      "nota": "Venda nova 23→25 (Booking, 19/12 ~11:30 BRT) a R$ 762,42: vira a base. Degrau de até 15% (+50% sobre a base do anúncio, R$ 873). Regra G atendida (90% da King Spa 2 livre de R$ 1.036 = R$ 932). Recalculada e enviada (sync_now) às 12:03 BRT."
+    },
+    {
+     "em": "2026-12-19T17:14Z",
+     "passo": "escada: 1º degrau da King Spa 7 (venda direta 25→27); Mansão de volta à base (cancelamento 23→25)",
+     "quartos": [
+      "VK7",
+      "Balcony"
+     ],
+     "precos": {
+      "2026-12-25": {
+       "VK7": 1266.3
+      },
+      "2026-12-26": {
+       "VK7": 1266.3
+      },
+      "2026-12-23": {
+       "Balcony": 762.42
+      },
+      "2026-12-24": {
+       "Balcony": 762.42
+      }
+     },
+     "nota": "King Spa 7: venda direta 25→27 a R$ 1.105,65 vira a base; degrau +14,5% (+34% sobre a base do anúncio). Mansão: a venda 23→25 das 11:30 foi cancelada (Booking); desce de R$ 873 à base de R$ 762,42 (a base fica). Recalculadas e enviadas às 14:15 BRT."
     }
    ],
    "como_desfazer": "Voltar cada noite ao preço de precos_antes (Villa) e retirar a ordem.",

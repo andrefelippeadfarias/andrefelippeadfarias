@@ -31010,6 +31010,58 @@
    "total": 9,
    "gravado_em": "2026-12-19T00:59:03+00:00",
    "chegou_ao_canal": false
+  },
+  {
+   "quarto": "VK7",
+   "noite": "2027-01-25",
+   "de": 1021.0,
+   "para": 1073,
+   "direcao": "sobe",
+   "status": "ritmo",
+   "vendidas": 1,
+   "base": "quarto",
+   "total": 7,
+   "gravado_em": "2026-12-19T19:56:21+00:00",
+   "chegou_ao_canal": false
+  },
+  {
+   "quarto": "VK7",
+   "noite": "2027-01-26",
+   "de": 1040.0,
+   "para": 1092,
+   "direcao": "sobe",
+   "status": "frente",
+   "vendidas": 2,
+   "base": "quarto",
+   "total": 7,
+   "gravado_em": "2026-12-19T19:56:21+00:00",
+   "chegou_ao_canal": false
+  },
+  {
+   "quarto": "VK7",
+   "noite": "2027-01-27",
+   "de": 1134.0,
+   "para": 1191,
+   "direcao": "sobe",
+   "status": "frente",
+   "vendidas": 3,
+   "base": "quarto",
+   "total": 7,
+   "gravado_em": "2026-12-19T19:56:21+00:00",
+   "chegou_ao_canal": false
+  },
+  {
+   "quarto": "VK7",
+   "noite": "2027-01-28",
+   "de": 1200.0,
+   "para": 1260,
+   "direcao": "sobe",
+   "status": "frente",
+   "vendidas": 4,
+   "base": "quarto",
+   "total": 7,
+   "gravado_em": "2026-12-19T19:56:21+00:00",
+   "chegou_ao_canal": false
   }
  ]
 }

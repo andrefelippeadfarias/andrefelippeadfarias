@@ -10145,6 +10145,22 @@ O p25 não caiu: nas leituras anteriores, R$ 749-786 em 23→25 e R$ 814 em 25�
   - Janeiro (Recanto e Villa): 13,9% vendido e R$ 95 mil no livro.
 - Sem gravação no PriceLabs ou no Beds24.
 
+## 19/12/2026, 17:00 — Rotina das 16:53
+
+**Beds24 desde 14:10:**
+- Nova: King Spa 7 25-28/01/2027 (Booking, 4 noites).
+- Cancelada: Panorâmica II 03-05/01 (Booking; era a reserva que tinha passado da Moinhos). A Panorâmica II já estava no preço de base da semana de janeiro: sem degrau a descer.
+- Alterações em estadias de 16-19/12 (King Spa 7 e King Spa 2), sem mudança de inventário.
+
+**Gravado** (King Spa 7 recalculada; `pace.py plano --noites VK7=2027-01-25..28`; validado, 0 erros; escada de vendas):
+- 25/01: R$ 1.021 → R$ 1.073.
+- 26/01: R$ 1.040 → R$ 1.092.
+- 27/01: R$ 1.134 → R$ 1.191.
+- 28/01: R$ 1.200 → R$ 1.260.
+- Vai no envio diário (D37-D40).
+
+**Natal (vendidas de 31):** 23/12 6, 24/12 6, 25/12 7, 26/12 6. Sem mudança.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

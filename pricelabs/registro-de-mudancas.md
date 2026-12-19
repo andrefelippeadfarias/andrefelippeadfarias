@@ -10112,6 +10112,15 @@ O p25 não caiu: nas leituras anteriores, R$ 749-786 em 23→25 e R$ 814 em 25�
 
 **Natal:** 6, 6, 6 e 5 vendidas de 31. Sem mudança.
 
+## 19/12/2026, 12:05 — Envio da Moinhos (11:50) e venda de Natal da Mansão
+
+- **Moinhos:** recalculada e enviada às 11:50. Beds24 conferido: 22/12 R$ 763 (5 livres), 20 e 21/12 R$ 1.088.
+- **Mansão 23→25/12 (Natal):** venda nova da Booking (~11:30) a R$ 762, que vira a base.
+  - 1º degrau da escada: R$ 873 em 23 e 24/12 (+15%, ordem `dono-2026-12-16-natal-decrescente`).
+  - Regra G atendida: 90% da King Spa 2 livre = R$ 932.
+  - Validado (0 erros), gravado, recalculado e enviado às 12:03. Beds24 conferido: R$ 873; 23/12 com 5 livres e 24/12 com 3.
+- **Natal (vendidas de 31):** 23/12 7, 24/12 7, 25/12 6, 26/12 5.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

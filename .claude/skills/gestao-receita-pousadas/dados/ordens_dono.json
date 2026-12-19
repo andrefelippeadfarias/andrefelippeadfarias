@@ -17359,7 +17359,7 @@
     "2026-12-23": {
      "VK7": 1247.4,
      "VK2": 1036.15,
-     "Balcony": 762.42,
+     "Balcony": 873.0,
      "Q7": 1202.04,
      "Q2": 1213.9,
      "Double": 1220.12,
@@ -17368,7 +17368,7 @@
     "2026-12-24": {
      "VK7": 1247.4,
      "VK2": 1036.15,
-     "Balcony": 762.42,
+     "Balcony": 873.0,
      "Q7": 1202.04,
      "Q2": 1213.9,
      "Double": 1220.12,
@@ -17403,10 +17403,12 @@
      "VK2": 1108.23
     },
     "2026-12-23": {
-     "VK7": 1086.75
+     "VK7": 1086.75,
+     "Balcony": 762.42
     },
     "2026-12-24": {
-     "VK7": 1086.75
+     "VK7": 1086.75,
+     "Balcony": 762.42
     }
    },
    "passos": [
@@ -17789,6 +17791,22 @@
       }
      },
      "nota": "Venda nova 25→27 (Booking, 19/12 ~01:00 BRT) a R$ 1.108,23: vira a base. Degrau de até 15% (+41% sobre a base do anúncio, R$ 1.270,41). King Spa 2 25 e 26/12: 1/2 vendida. Validado à 01:53; gravação feita às 08:29 (a sessão reiniciou duas vezes antes). Sem recálculo: vai no envio automático."
+    },
+    {
+     "em": "2026-12-19T15:02Z",
+     "passo": "escada: 1º degrau da Mansão depois da venda de Natal",
+     "quartos": [
+      "Balcony"
+     ],
+     "precos": {
+      "2026-12-23": {
+       "Balcony": 873.0
+      },
+      "2026-12-24": {
+       "Balcony": 873.0
+      }
+     },
+     "nota": "Venda nova 23→25 (Booking, 19/12 ~11:30 BRT) a R$ 762,42: vira a base. Degrau de até 15% (+50% sobre a base do anúncio, R$ 873). Regra G atendida (90% da King Spa 2 livre de R$ 1.036 = R$ 932). Recalculada e enviada (sync_now) às 12:03 BRT."
     }
    ],
    "como_desfazer": "Voltar cada noite ao preço de precos_antes (Villa) e retirar a ordem.",

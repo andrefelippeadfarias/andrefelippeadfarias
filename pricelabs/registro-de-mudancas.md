@@ -10093,6 +10093,25 @@ O p25 não caiu: nas leituras anteriores, R$ 749-786 em 23→25 e R$ 814 em 25�
 
 **Lote do Beds24:** 41 itens (sábados, estadia máxima do Natal). Fica com o dono, sem credencial de escrita.
 
+## 19/12/2026, 11:25 — Rotina das 10:53
+
+**Beds24 desde 08:25:**
+- Cancelada: Moinhos 22/12 (Booking, 1 noite). Agora 2 de 7 vendidas.
+- Nova: Mansão 13-15/06/2027 (Booking).
+- Alterações só de estadias de 18/12.
+
+**Envio do dia:** saiu. O Beds24 já mostra a King Spa 2 25-26/12 a R$ 1.270 e a Moinhos 20-21/12 a R$ 1.088.
+
+**Vitrine e segurança na Booking (22→23/12):**
+- Recanto: id 7562933, endereço confere, R$ 477 público ÷ Moinhos R$ 830 = 0,575.
+- Villa: id 14824789, endereço confere, R$ 900 ÷ Mansão R$ 1.275 = 0,706.
+- As duas dentro de 0,42-0,72.
+- A Villa segue sem "Jacuzzi" nas comodidades da propriedade (pendência da extranet).
+
+**Gravado:** Moinhos 22/12 de R$ 830 para R$ 763 (degrau de 0-2 vendidas, ordem `dono-2026-12-14-moinhos-763`; validado, 0 erros). Recálculo e envio agendados para as 11:50, quando a cota da Moinhos libera.
+
+**Natal:** 6, 6, 6 e 5 vendidas de 31. Sem mudança.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

@@ -30997,6 +30997,19 @@
    "total": 7,
    "gravado_em": "2026-12-18T16:56:40+00:00",
    "chegou_ao_canal": false
+  },
+  {
+   "quarto": "VK2",
+   "noite": "2027-02-16",
+   "de": 1018.0,
+   "para": 1069,
+   "direcao": "sobe",
+   "status": "ritmo",
+   "vendidas": 2,
+   "base": "pousada",
+   "total": 9,
+   "gravado_em": "2026-12-19T00:59:03+00:00",
+   "chegou_ao_canal": false
   }
  ]
 }

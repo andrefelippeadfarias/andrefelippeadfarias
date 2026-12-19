@@ -10017,6 +10017,17 @@ Fora do Natal, o limite de R$ 800 segue igual.
   - Moinhos 19/12 ficou com 3 livres (uma reserva passou da Moinhos para a Panorâmica I).
   - Moinhos 03-05/01 cancelada e Panorâmica II 03-05/01 nova, no mesmo minuto: é troca de quarto, não perda de venda.
 
+## 18/12/2026, 22:00 — Envio das 21:56
+
+- **Moinhos:** recalculada (21:56) e enviada (`sync_now` aceito no novo dia UTC). Beds24 conferido às 21:59: 19/12 com 1 noite a R$ 1.355; 20/12 e 21/12 a R$ 887 (degrau de 5-6 vendidas). Movimento desde 21:35: só alterações de reservas passadas, sem venda nova na Moinhos 20-21/12.
+- **Panorâmica I:** sem envio, porque esgotou 18 e 19/12 (troca de quarto da recepção). A cota fica para as 07:53.
+- **Passos de pace** (King Spa 7 e King Spa 2 recalculadas; `pace.py plano` com `--noites`; validado com 0 erros; um por vez):
+  - King Spa 2 16/02: de R$ 1.018 para R$ 1.069 (escada de vendas, 2 de 9 vendidas).
+  - Mansão 28/12: de R$ 1.647 para R$ 1.793 (Regra G, com a King Spa 7 a R$ 2.079).
+  - King Spa 7 22 e 28/12 ficaram fora do motor (ordem por data).
+  - Sem `sync_now`: as noites são D10 e D60, e o envio diário basta.
+- **King Spa 2 19/12:** ainda 2 livres no Beds24 às 21:59, ou seja, a troca da King Spa 7 para a King Spa 2 ainda não foi feita. A King Spa 7 19/12 está com 0 livre.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

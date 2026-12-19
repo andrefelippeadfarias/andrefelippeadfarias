@@ -10066,6 +10066,33 @@ O p25 não caiu: nas leituras anteriores, R$ 749-786 em 23→25 e R$ 814 em 25�
 
 **Overbooking da King Spa 7 (noite de 18/12):** a King Spa 2 esgotou no sábado com 2 diárias. A troca "subir para King Spa 2" só caberia na noite de 18/12; no sábado o hóspede segue na King Spa 7 (0 livre, sem número negativo).
 
+## 19/12/2026, 08:50 — Rotina completa das 07:53
+
+**Coleta, montagem e preparo:**
+- Coleta completa (10 leitores, 0 faltas). `rotina.py montar` e `preparar` ok.
+- Calendário do PriceLabs recalculado às 05:41.
+- Beds24 sem movimento desde 07:40; sem divergência com o PriceLabs.
+- Logs: só a skill.
+
+**Ocupação das suítes com banheira (até 7 / 15 / 30 dias):**
+- Recanto 41% / 31% / 21% (metas 70% / 50% / 35%).
+- Villa 51% / 44% / 44%.
+- Mansão 5% em 7 dias.
+
+**Gravado** (validado, 0 erros; uma chamada por vez):
+- **Gatilho B1:** Moinhos 22/12 com 4 de 7 livres no D-3, de R$ 1.088 para R$ 830 (degrau 3-4, ordem `dono-2026-12-14-moinhos-763`).
+- **Alinhamento de 720 dias:**
+  - Panorâmica II 02-03/06/2028: piso do plano, R$ 1.778.
+  - Moinhos nas mesmas noites: R$ 1.784.
+- **Moinhos:** recalculada (08:41) e enviada. Beds24 conferido às 08:44: 20 e 21/12 R$ 1.088 (última unidade), 22/12 R$ 830.
+- **King Spa 2 25-26/12 (R$ 1.270):** gravada às 08:29, sem cota de recálculo até 11:49. Vai no envio automático ou na rotina das 13:53; às 08:44 o Beds24 ainda mostrava R$ 1.108.
+
+**Natal:** 6, 6, 6 e 5 vendidas de 31. Mercado estável (scan da 01:53: p25 com banheira R$ 786 em 23→25 e R$ 852 em 25→27). Preços mantidos.
+
+**Painel:** horizontes atualizados (5 arquivos).
+
+**Lote do Beds24:** 41 itens (sábados, estadia máxima do Natal). Fica com o dono, sem credencial de escrita.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

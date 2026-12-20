@@ -10289,6 +10289,33 @@ O p25 não caiu: nas leituras anteriores, R$ 749-786 em 23→25 e R$ 814 em 25�
 - Receita: 5 arquivos, versão 5 (estadias_conc 4).
 - Arquivos de ontem apagados.
 
+## 20/12/2026, 11:05 — Rotina das 10:53
+
+**Beds24 desde 07:48:** reorganização de quartos pela recepção, sem overbooking.
+- Cancelada: reserva direta King Spa 7 20→24/12. A King Spa 2 reabriu 2 suítes em 20 e 21/12, 1 em 22/12 e 1 em 23/12 (Natal).
+- Nova: Moinhos 22/12 (3 de 7).
+- Cancelada: Moinhos 21/12. A Moinhos reabriu 1 suíte em 20 e 21/12; segue na última unidade, a R$ 1.088.
+- Nova: King Spa 2 16→18/07.
+- Alterações em reservas antigas de 18-20/12 (Booking, Airbnb e diretas). A King Spa 7 ficou com 1 livre em 21/12.
+- **Mansão 31/12 (Réveillon):** o Beds24 mostra 0 livre com 3 reservas confirmadas para 6 suítes. As 3 reservas antigas da Booking (09/09) vieram como canceladas às 10:39. Parece bloqueio manual; não mexi (aviso ao dono).
+
+**Logs:** só gravações da skill, nenhuma mudança manual.
+
+**Envio do dia:** saiu às 07:47, nos 7 quartos.
+
+**Gravado** (validado, 0 erros; uma chamada por vez; conferido na resposta):
+- **King Spa 2 20 e 21/12** (D0-D1, reaberta): do preço de proteção da esgotada (R$ 3.045/3.181) a R$ 847, o mínimo do quarto (Regra I).
+- **Mansão 21/12:** de R$ 1.286 a R$ 757, pela Regra G (90% da King Spa 2 livre).
+- **King Spa 2 23/12** (Natal): o cancelamento deixou 1/2; desce o degrau de R$ 1.189 à base de R$ 1.036.
+- **Moinhos 22/12** (ordem `dono-2026-12-14-moinhos-763`): 3 de 7 vendidas, degrau de 3-4, de R$ 763 a R$ 830. Recalculada e enviada às 10:57.
+
+**Recálculo pendente (cota):**
+- Mansão às 12:05 (tarefa agendada).
+- King Spa 2 às 19:57 (rotina das 19:53).
+- Até lá, o canal mostra os preços antigos dessas noites.
+
+**Natal (vendidas de 31):** 23/12 7, 24/12 8, 25/12 7, 26/12 6.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

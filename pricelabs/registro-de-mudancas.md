@@ -10161,6 +10161,36 @@ O p25 não caiu: nas leituras anteriores, R$ 749-786 em 23→25 e R$ 814 em 25�
 
 **Natal (vendidas de 31):** 23/12 6, 24/12 6, 25/12 7, 26/12 6. Sem mudança.
 
+## 19/12/2026, 21:10 — Rotina das 19:53 + painel de receita
+
+**Beds24 desde 16:48:**
+- Nova: Panorâmica II 20→23/12 (Booking): 20 e 21/12 esgotadas; 22/12 com 1 livre.
+- Nova: Panorâmica I 23→25/12 (Booking, Natal).
+- Nova: King Spa 2 23→25/12 (Booking, Natal): 23/12 esgotada.
+- Cancelada: King Spa 7 04→08/01 (direta).
+- Alterações em 3 reservas da Moinhos de 18-19/12 (Booking), sem mudar o inventário.
+- "Reserva sem valor" nas 6 da Booking: é a pendência conhecida (o token do Beds24 não traz valores), não alerta de segurança.
+- Logs do PriceLabs: nenhuma mudança manual desde 16:53.
+
+**Gravado** (validado com 0 erros; uma chamada por vez; conferido na resposta):
+- **Panorâmica I 23 e 24/12** (ordem `dono-2026-12-16-natal-decrescente`): a venda a R$ 1.220 vira a base; 1º degrau a R$ 1.375 (+12,7%). O degrau ficou abaixo do máximo de 15% para manter Panorâmica I < Afrodite (R$ 1.378).
+- **King Spa 2 23 e 24/12** (mesma ordem): a venda a R$ 1.036 vira a base; 1º degrau a R$ 1.189 (+14,8%).
+  - Regra G atendida: Mansão a R$ 762, abaixo de 90% da King Spa livre mais barata.
+- Panorâmica I e King Spa 2 recalculadas e enviadas (`sync_now`) às 21:03. No Beds24 às 21:06: R$ 1.375 e R$ 1.189.
+- **Mansão 05/01** (ordem `dono-2026-12-18-suite-entrada-janeiro`): o cancelamento da King Spa 7 deixou a Villa com 4 de 15. Volta à entrada: de R$ 1.100 para R$ 523,80 (−10% da base). Saiu de `noites_fora`. Vai no envio automático (D17).
+
+**Sem mudança:**
+- **Panorâmica II 22/12** (última unidade, D3): o motor de pace não mexe em D0-D9, e o Recanto está com 6 de 16 nessa noite.
+- **King Spa 7 04-07/01** (cancelamento): sem saldo de recálculo até 21:57; a descida fica para a rotina das 07:53.
+
+**Natal (vendidas de 31):** 23/12 8, 24/12 8, 25/12 7, 26/12 6.
+
+**Painel de receita** (2ª atualização do dia):
+- Subiram `dias`, `meses_painel`, `eventos` e `analises_ia` (versão 4 nos datasets); os 4 arquivos antigos foram apagados.
+- Dezembro (20 a 31/12): 31,2% vendido, R$ 104 mil nos livros.
+- Janeiro: 13,5% vendido, R$ 95 mil.
+- A lista de reservas do PriceLabs ainda não trazia as vendas da noite (612 linhas): elas entram na atualização das 07:53.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

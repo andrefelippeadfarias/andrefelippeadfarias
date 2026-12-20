@@ -10342,6 +10342,12 @@ O p25 não caiu: nas leituras anteriores, R$ 749-786 em 23→25 e R$ 814 em 25�
 
 **Natal (vendidas de 31):** 23/12 8, 24/12 10, 25/12 8, 26/12 6.
 
+## 20/12/2026, 14:25 — King Spa 7 de Natal no canal (tarefa das 14:20)
+
+- Às 14:20 o Beds24 ainda mostrava R$ 1.247 em 23-24/12: desta vez o PriceLabs não enviou sozinho.
+- King Spa 7 recalculada (cota reaberta às 14:14; 3/3 até 16:53) e enviada (`sync_now`).
+- Conferido no Beds24 às 14:22: R$ 1.427 em 23 e 24/12.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

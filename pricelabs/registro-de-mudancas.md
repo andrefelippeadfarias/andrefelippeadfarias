@@ -10316,6 +10316,14 @@ O p25 não caiu: nas leituras anteriores, R$ 749-786 em 23→25 e R$ 814 em 25�
 
 **Natal (vendidas de 31):** 23/12 7, 24/12 8, 25/12 7, 26/12 6.
 
+## 20/12/2026, 12:10 — Mansão recalculada (tarefa das 12:05)
+
+- Mansão recalculada (cota reaberta às 12:02) e enviada (`sync_now`).
+- No Beds24 às 12:08:
+  - Mansão: R$ 757 em 20, 21 e 22/12.
+  - King Spa 2: R$ 847 em 20 e 21/12 e R$ 1.036 em 23/12. Já chegou sem recálculo nosso (o PriceLabs enviou sozinho entre 10:57 e 12:08); não precisa esperar as 19:57.
+  - Vendas novas no inventário, para a rotina das 13:53: King Spa 2 22/12 (2 → 1 livre) e King Spa 7 23/12 (Natal, 3 → 2 livres).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

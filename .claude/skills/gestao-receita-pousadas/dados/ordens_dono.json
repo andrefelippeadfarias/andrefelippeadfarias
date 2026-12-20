@@ -16789,7 +16789,7 @@
      "Q7": 1087.56
     },
     "2026-12-22": {
-     "Q7": 829.98
+     "Q7": 887.22
     }
    },
    "condicionais": {
@@ -16879,12 +16879,23 @@
      "para": 887.22,
      "prova": "Cancelamento Booking (Moinhos 20→22/12): 5 de 7 vendidas hoje no Beds24 às 13:53 BRT",
      "nota": "Recalculada e enviada às 13:55."
+    },
+    {
+     "em": "2026-12-20T22:54Z",
+     "noites": [
+      "2026-12-22"
+     ],
+     "quarto": "Q7",
+     "de": 829.98,
+     "para": 887.22,
+     "prova": "Venda nova Booking (Moinhos 22→23/12): 5 de 7 vendidas no Beds24 às 19:53 BRT",
+     "nota": "Recalculada e enviada às 19:55."
     }
    ],
    "degrau_atual": {
     "2026-12-20": "5-6",
     "2026-12-21": "ultima unidade",
-    "2026-12-22": "3-4"
+    "2026-12-22": "5-6"
    }
   },
   {
@@ -17420,12 +17431,14 @@
      "Double": 1819.84,
      "VK2": 1108.23,
      "VK7": 1105.65,
-     "Afrodite": 1831.2
+     "Afrodite": 1831.2,
+     "Q2": 1333.3
     },
     "2026-12-26": {
      "Double": 1819.84,
      "VK2": 1108.23,
-     "VK7": 1105.65
+     "VK7": 1105.65,
+     "Q2": 1333.3
     },
     "2026-12-23": {
      "VK7": 1086.75,
@@ -17925,6 +17938,15 @@
       }
      },
      "nota": "Venda nova 25→27 (Booking, 20/12 ~16h): de R$ 1.266,30 a R$ 1.455,30 (+14,9%; base R$ 1.105,65); 25/12 3/7, 26/12 2/7. Regra G atendida (Mansão R$ 920 abaixo de 90% da King Spa 2 livre, R$ 1.270). Recalculada e enviada às 16:56."
+    },
+    {
+     "em": "2026-12-20T22:55Z",
+     "passo": "Panorâmica II 25-26/12 esgotada",
+     "quartos": [
+      "Q2"
+     ],
+     "precos": {},
+     "nota": "Venda nova 25→27 (Booking, 20/12 ~17-19h) a R$ 1.333,30 vira a base; a Panorâmica II (2 unidades) esgotou nas duas noites, sem preço a mexer."
     }
    ],
    "como_desfazer": "Voltar cada noite ao preço de precos_antes (Villa) e retirar a ordem.",
@@ -18928,6 +18950,12 @@
       }
      },
      "nota": "Gravado e conferido no PriceLabs às 18:53 BRT (preço fixo + piso = teto). Mansão recalculada (R$ 1.548); o sync_now foi recusado (limite diário do quarto; zera às 21:00 BRT): envio da Mansão e recálculo + envio da King Spa 2 agendados para 21:03. King Spa 7 sem recálculo até 08:08 de 21/12 (cota): fica a R$ 841 nos canais hoje, com 1 suíte livre; o dono foi avisado para fechar essa unidade pela recepção, se quiser."
+    },
+    {
+     "em": "2026-12-20T22:54Z",
+     "passo": "conferido no canal",
+     "precos": {},
+     "nota": "Às 19:53 o Beds24 já mostrava King Spa 7 R$ 1.550, King Spa 2 R$ 1.550 e Mansão R$ 1.548 em 20/12: o PriceLabs enviou sozinho (inclusive a King Spa 7, sem recálculo nosso). A tarefa das 21:03 foi cancelada."
     }
    ]
   }

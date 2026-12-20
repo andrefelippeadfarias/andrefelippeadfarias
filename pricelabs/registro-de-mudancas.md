@@ -10394,6 +10394,33 @@ O p25 não caiu: nas leituras anteriores, R$ 749-786 em 23→25 e R$ 814 em 25�
 - As duas vão às 21:03, quando o limite de envios zera (tarefa agendada).
 - King Spa 7: sem recálculo até 08:08 de amanhã. Continua a R$ 841 nos canais hoje, com 1 suíte livre. Se for preciso fechar, só a recepção pelo Beds24 ou pela extranet (a skill não tem acesso de escrita no Beds24).
 
+## 20/12/2026, 20:05 — Rotina das 19:53 + painel de receita
+
+**Villa no topo hoje (ordem do dono das 18:50):**
+- No Beds24 às 19:53: King Spa 7 R$ 1.550, King Spa 2 R$ 1.550 e Mansão R$ 1.548 em 20/12.
+- O PriceLabs enviou sozinho, inclusive a King Spa 7, que estava sem cota de recálculo.
+- A tarefa das 21:03 foi cancelada.
+
+**Beds24 desde 16:48:**
+- Natal: Panorâmica II 25→27/12 (Booking); esgotou 25 e 26/12, a venda vira a base.
+- Moinhos 22/12: venda nova, 5 de 7.
+- Panorâmica II hoje: direta (esgotou).
+- King Spa 2 hoje: Booking.
+- Cancelada: King Spa 7 01→04/01 (direta). O 03/01 segue abaixo da reta; o Réveillon tem a escada parada. Nada a mudar.
+- Trocas de quarto na Panorâmica I (hoje 1 livre, 21/12 3 livres), que segue a R$ 1.096 (Regra I).
+- Logs: só gravações da skill.
+
+**Gravado** (validado, 0 erros; conferido na resposta e no Beds24):
+- **Moinhos 22/12** (ordem `dono-2026-12-14-moinhos-763`): 5 de 7, degrau de 5-6, de R$ 830 a R$ 887. Recalculada e enviada às 19:55.
+
+**Natal (vendidas de 31):** 23/12 8, 24/12 10, 25/12 10, 26/12 8.
+
+**Painel de receita** (2ª atualização do dia):
+- 5 arquivos (`dias`, `meses_painel`, `eventos`, `estadias_conc`, `analises_ia`); os de manhã apagados.
+- A lista do PriceLabs tem 632 reservas, 20 a mais que de manhã.
+- Dezembro (20 a 31/12): 35,8% vendido, R$ 92 mil nos livros.
+- Janeiro: 13,8% vendido, R$ 93 mil.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

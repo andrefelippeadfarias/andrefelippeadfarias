@@ -10234,6 +10234,17 @@ O p25 não caiu: nas leituras anteriores, R$ 749-786 em 23→25 e R$ 814 em 25�
 - Nossa vitrine não mudou.
 - **Decisão: segurar todos os preços do Natal. Nada gravado.**
 
+## 20/12/2026, 05:05 — Avaliação noturna do Natal (04:53)
+
+**Beds24 desde 01:48:** nenhuma reserva nova, cancelada ou alterada.
+
+**Natal (vendidas de 31):** 23/12 8, 24/12 8, 25/12 7, 26/12 6.
+
+**Scan da Booking (0 erros):**
+- p25 com hidro R$ 786 (23→25) e R$ 801 (25→27); mediana R$ 1.444 e R$ 1.527.
+- Os 23 hotéis em comum com o scan das 01:53 ficaram com o mesmo preço (variação mediana de 0%). Nossa vitrine também não mudou.
+- **Decisão: segurar os preços do Natal. Nada gravado.**
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

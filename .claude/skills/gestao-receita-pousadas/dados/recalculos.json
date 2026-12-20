@@ -3299,6 +3299,24 @@
    "em": "2026-12-19T19:53:54Z",
    "resultado": "ok",
    "registrado_em": "2026-12-19T19:53:54Z"
+  },
+  {
+   "quarto": "Q2",
+   "em": "2026-12-19T22:56:55Z",
+   "resultado": "ok",
+   "registrado_em": "2026-12-19T22:56:55Z"
+  },
+  {
+   "quarto": "Double",
+   "em": "2026-12-19T22:57:11Z",
+   "resultado": "ok",
+   "registrado_em": "2026-12-19T22:57:11Z"
+  },
+  {
+   "quarto": "VK2",
+   "em": "2026-12-19T22:57:32Z",
+   "resultado": "ok",
+   "registrado_em": "2026-12-19T22:57:32Z"
   }
  ]
 }

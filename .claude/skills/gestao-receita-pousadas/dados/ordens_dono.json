@@ -17358,20 +17358,20 @@
    "precos_enviados": {
     "2026-12-23": {
      "VK7": 1247.4,
-     "VK2": 1036.15,
+     "VK2": 1189.32,
      "Balcony": 762.42,
      "Q7": 1202.04,
      "Q2": 1213.9,
-     "Double": 1220.12,
+     "Double": 1375.22,
      "Afrodite": 1377.6
     },
     "2026-12-24": {
      "VK7": 1247.4,
-     "VK2": 1036.15,
+     "VK2": 1189.32,
      "Balcony": 762.42,
      "Q7": 1202.04,
      "Q2": 1213.9,
-     "Double": 1220.12,
+     "Double": 1375.22,
      "Afrodite": 1377.6
     },
     "2026-12-25": {
@@ -17406,11 +17406,15 @@
     },
     "2026-12-23": {
      "VK7": 1086.75,
-     "Balcony": 762.42
+     "Balcony": 762.42,
+     "Double": 1220.12,
+     "VK2": 1036.15
     },
     "2026-12-24": {
      "VK7": 1086.75,
-     "Balcony": 762.42
+     "Balcony": 762.42,
+     "Double": 1220.12,
+     "VK2": 1036.15
     }
    },
    "passos": [
@@ -17832,6 +17836,25 @@
       }
      },
      "nota": "King Spa 7: venda direta 25→27 a R$ 1.105,65 vira a base; degrau +14,5% (+34% sobre a base do anúncio). Mansão: a venda 23→25 das 11:30 foi cancelada (Booking); desce de R$ 873 à base de R$ 762,42 (a base fica). Recalculadas e enviadas às 14:15 BRT."
+    },
+    {
+     "em": "2026-12-20T00:02Z",
+     "passo": "escada: 1º degrau da Panorâmica I e da King Spa 2 depois das vendas de Natal 23→25",
+     "quartos": [
+      "Double",
+      "VK2"
+     ],
+     "precos": {
+      "2026-12-23": {
+       "Double": 1375.22,
+       "VK2": 1189.32
+      },
+      "2026-12-24": {
+       "Double": 1375.22,
+       "VK2": 1189.32
+      }
+     },
+     "nota": "Panorâmica I: venda nova 23→25 (Booking, 19/12 ~17-19h BRT) a R$ 1.220,12 vira a base; degrau +12,7% (+33% sobre a base do anúncio), limitado para manter Panorâmica I < Afrodite (R$ 1.377,60); 2/6 vendidas. King Spa 2: venda nova 23→25 (Booking) a R$ 1.036,15 vira a base; degrau +14,8% (+32%); 23/12 esgotada (2/2), 24/12 1/2. Regra G atendida (Mansão R$ 762 abaixo de 90% da King Spa livre mais barata). Validado com 0 erros; gravado um por vez às 20:52 e 21:02 BRT (a sessão reiniciou entre as duas)."
     }
    ],
    "como_desfazer": "Voltar cada noite ao preço de precos_antes (Villa) e retirar a ordem.",
@@ -18283,7 +18306,6 @@
    "noites_fora": {
     "Balcony": [
      "2027-01-04",
-     "2027-01-05",
      "2027-01-07",
      "2027-01-08",
      "2027-01-09"
@@ -18532,7 +18554,8 @@
      "Q7": 696.42
     },
     "2027-01-05": {
-     "Q7": 696.42
+     "Q7": 696.42,
+     "Balcony": 523.8
     },
     "2027-01-06": {
      "Q7": 696.42,
@@ -18638,7 +18661,7 @@
     },
     "2027-01-05": {
      "Q7": "entrada",
-     "Balcony": "normal"
+     "Balcony": "entrada"
     },
     "2027-01-06": {
      "Q7": "entrada",
@@ -18733,7 +18756,21 @@
      "Balcony": "entrada"
     }
    },
-   "passos": []
+   "passos": [
+    {
+     "em": "2026-12-20T00:02Z",
+     "passo": "Mansão 05/01 volta à entrada",
+     "quartos": [
+      "Balcony"
+     ],
+     "precos": {
+      "2027-01-05": {
+       "Balcony": 523.8
+      }
+     },
+     "nota": "Cancelamento da King Spa 7 04→08/01 (direta) deixou a Villa com 4 de 15 em 05/01 (limiar 5). Saiu de noites_fora; preço de R$ 1.099,98 para R$ 523,80 (−10% da base). Sem recálculo (D17): vai no envio automático."
+    }
+   ]
   },
   {
    "id": "dono-2026-12-18-entrada-1-diaria-1819",

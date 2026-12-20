@@ -1,0 +1,57 @@
+{
+    "archives": [
+        {
+            "chunker_params": [
+                "buzhash",
+                19,
+                23,
+                21,
+                4095
+            ],
+            "command_line": [
+                "/usr/bin/borg",
+                "create",
+                "--comment",
+                "comentario de teste",
+                "/tmp/claude-0/s/134226392302/scratchpad/amostras-trabalho/backup/borg-repo::diario-{now:%Y-%m-%dT%H:%M:%S}",
+                "/tmp/claude-0/s/134226392302/scratchpad/amostras-trabalho/backup/dados"
+            ],
+            "comment": "comentario de teste",
+            "duration": 0.003542,
+            "end": "2026-12-09T01:16:30.000000",
+            "hostname": "vm",
+            "id": "d3d3650d21bbb3f479928eac63caf701b63ac4150caa0ef896fe72e67b1c054d",
+            "limits": {
+                "max_archive_size": 2.942091017996394e-05
+            },
+            "name": "diario-2026-12-09T01:16:30",
+            "start": "2026-12-09T01:16:30.000000",
+            "stats": {
+                "compressed_size": 169,
+                "deduplicated_size": 617,
+                "nfiles": 3,
+                "original_size": 40
+            },
+            "username": "root"
+        }
+    ],
+    "cache": {
+        "path": "/tmp/claude-0/s/134226392302/scratchpad/amostras-trabalho/backup/borg-base/.cache/borg/0acce2ed53f3b44a86ca02c0b8048b51fce4be384cfb6bf93a73de0577ba5b13",
+        "stats": {
+            "total_chunks": 10,
+            "total_csize": 338,
+            "total_size": 80,
+            "total_unique_chunks": 6,
+            "unique_csize": 1762,
+            "unique_size": 2206
+        }
+    },
+    "encryption": {
+        "mode": "repokey"
+    },
+    "repository": {
+        "id": "0acce2ed53f3b44a86ca02c0b8048b51fce4be384cfb6bf93a73de0577ba5b13",
+        "last_modified": "2026-12-09T01:16:30.000000",
+        "location": "/tmp/claude-0/s/134226392302/scratchpad/amostras-trabalho/backup/borg-repo"
+    }
+}

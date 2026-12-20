@@ -1,0 +1,150 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://guardiao.invalid/schemas/evento.schema.json",
+ "title": "Evento",
+ "description": "Forma de modelos.Evento.para_dict(). No diário o evento vai sempre com `hostil` vazio (Evento.sem_hostis).",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["id", "detector", "quando", "gravidade", "entidade", "resumo", "hostil", "impressao", "fatos"],
+ "properties": {
+  "id": {"type": "string", "pattern": "^ev-[0-9a-f]{12}$"},
+  "detector": {
+   "type": "string",
+   "enum": [
+    "DAC-01",
+    "DAC-02",
+    "DAC-03",
+    "DAC-04",
+    "DAC-05",
+    "DAC-06",
+    "DAC-07",
+    "DPO-01",
+    "DPO-02",
+    "DCO-01",
+    "DCO-02",
+    "DCO-03",
+    "DCO-04",
+    "DCH-01",
+    "DCH-02",
+    "DPE-01",
+    "DPE-02",
+    "DPE-03",
+    "DAR-01",
+    "DAR-02",
+    "DAR-03",
+    "DPR-01",
+    "DPR-02",
+    "DPR-03",
+    "DPR-04",
+    "DPR-05",
+    "DPR-06",
+    "DIN-01",
+    "DIN-02",
+    "DIN-03",
+    "DIN-04",
+    "DIN-05",
+    "DIN-06",
+    "DIN-07",
+    "DIN-08",
+    "DWE-01",
+    "DWE-02",
+    "DIJ-01",
+    "DAU-01",
+    "DAU-02",
+    "DAU-03",
+    "DFE-01",
+    "DFE-02",
+    "DFE-03",
+    "DFE-04",
+    "DFE-05",
+    "DFE-06",
+    "DDO-01",
+    "DDO-02",
+    "DDO-03"
+   ]
+  },
+  "quando": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+  "gravidade": {"type": "string", "enum": ["info", "baixa", "media", "alta", "critica"]},
+  "entidade": {
+   "oneOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": ["tipo", "ip"],
+     "properties": {"tipo": {"const": "ip"}, "ip": {"type": "string", "pattern": "^[0-9a-f:.]{2,45}$"}}
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": ["tipo", "pid", "inicio", "boot_id"],
+     "properties": {
+      "tipo": {"const": "processo"},
+      "pid": {"type": "integer", "minimum": 1},
+      "inicio": {"type": "integer", "minimum": 0},
+      "boot_id": {"type": "string", "minLength": 1, "maxLength": 255}
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": ["tipo", "caminho"],
+     "properties": {
+      "tipo": {"const": "arquivo"},
+      "caminho": {"type": "string", "pattern": "^/([A-Za-z0-9/._+:=,@~-]|%[0-9A-F]{2})*$", "maxLength": 12288},
+      "detalhe": {"type": "string", "minLength": 1, "maxLength": 255}
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": ["tipo", "nome"],
+     "properties": {
+      "tipo": {"const": "usuario"},
+      "nome": {"type": "string", "minLength": 1, "maxLength": 255},
+      "detalhe": {"type": "string", "minLength": 1, "maxLength": 255}
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": ["tipo", "proto", "porta"],
+     "properties": {"tipo": {"const": "porta"}, "proto": {"type": "string", "enum": ["tcp", "udp"]}, "porta": {"type": "integer", "minimum": 1, "maximum": 65535}}
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": ["tipo", "nome"],
+     "properties": {
+      "tipo": {"const": "servico"},
+      "nome": {"type": "string", "minLength": 1, "maxLength": 255},
+      "detalhe": {"type": "string", "minLength": 1, "maxLength": 255}
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": ["tipo", "id"],
+     "properties": {
+      "tipo": {"const": "conteiner"},
+      "id": {"type": "string", "minLength": 1, "maxLength": 255},
+      "detalhe": {"type": "string", "minLength": 1, "maxLength": 255}
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": ["tipo", "item"],
+     "properties": {
+      "tipo": {"const": "sistema"},
+      "item": {"type": "string", "minLength": 1, "maxLength": 255},
+      "detalhe": {"type": "string", "minLength": 1, "maxLength": 255}
+     }
+    }
+   ]
+  },
+  "resumo": {"type": "object"},
+  "hostil": {"type": "object", "propertyNames": {"pattern": "^[a-z][a-z0-9_]{1,39}$"}, "additionalProperties": {"type": "string", "maxLength": 8192}},
+  "impressao": {"type": "string", "pattern": "^[0-9a-f]{16}$"},
+  "fatos": {"type": "array", "items": {"type": "string", "minLength": 1}}
+ }
+}

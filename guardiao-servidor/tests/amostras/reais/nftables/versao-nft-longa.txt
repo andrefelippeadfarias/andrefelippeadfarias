@@ -1,0 +1,5 @@
+nftables v1.0.9 (Old Doc Yak #3)
+  cli:		editline
+  json:		yes
+  minigmp:	no
+  libxtables:	yes

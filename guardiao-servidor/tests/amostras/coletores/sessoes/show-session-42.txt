@@ -1,0 +1,15 @@
+Id=42
+Name=root
+User=0
+Type=tty
+Class=user
+State=active
+Active=yes
+Remote=yes
+RemoteHost=::ffff:203.0.113.9
+RemoteUser=
+Service=sshd
+TTY=pts/0
+Leader=4242
+Scope=session-42.scope
+Timestamp=Tue 2026-12-08 10:00:00 UTC

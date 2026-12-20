@@ -1,0 +1,1 @@
+{"level":"fatal","msg":"Unable to list decisions : performing request: Get \"http://127.0.0.1:8080/v1/alerts?has_active_decision=true\u0026include_capi=false\u0026limit=0\": could not get jwt token: Post \"http://127.0.0.1:8080/v1/watchers/login\": dial tcp 127.0.0.1:8080: connect: connection refused","time":"2026-12-09T02:26:52Z"}

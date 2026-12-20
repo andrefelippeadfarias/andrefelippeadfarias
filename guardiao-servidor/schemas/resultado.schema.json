@@ -1,0 +1,17 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://guardiao.invalid/schemas/resultado.schema.json",
+ "title": "Resultado",
+ "description": "Forma de modelos.Resultado.para_dict(): veredito de uma verificação do checklist.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["id", "veredito", "gravidade", "encontrado", "esperado"],
+ "properties": {
+  "id": {"type": "string", "pattern": "^[A-Z]{2,3}-[0-9]{2}$"},
+  "veredito": {"type": "string", "enum": ["passou", "falhou", "nao_se_aplica", "erro"]},
+  "gravidade": {"type": "string", "enum": ["info", "baixa", "media", "alta", "critica"]},
+  "encontrado": {"type": "string", "maxLength": 2000},
+  "esperado": {"type": "string", "maxLength": 2000},
+  "detalhe": {"type": "string", "maxLength": 2000, "default": ""}
+ }
+}

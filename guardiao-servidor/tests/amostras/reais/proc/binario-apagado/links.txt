@@ -1,0 +1,5 @@
+lrwxrwxrwx 1 root root  0 Dec  9 01:04 /proc/4558/cwd -> /tmp/claude-0/s/134226392302/scratchpad/amostras-trabalho/proc
+lrwxrwxrwx 1 root root  0 Dec  9 01:04 /proc/4558/exe -> /tmp/claude-0/s/134226392302/scratchpad/amostras-trabalho/proc/sleep-apagado (deleted)
+lrwx------ 1 root root 64 Dec  9 01:04 /proc/4558/fd/0 -> socket:[10997]
+l-wx------ 1 root root 64 Dec  9 01:04 /proc/4558/fd/1 -> /dev/null
+l-wx------ 1 root root 64 Dec  9 01:04 /proc/4558/fd/2 -> /dev/null

@@ -1,0 +1,40 @@
+table inet guardiao {
+  set admins4 { type ipv4_addr; flags interval; }
+  set admins6 { type ipv6_addr; flags interval; }
+  set essenciais4 { type ipv4_addr; flags interval; }
+  set essenciais6 { type ipv6_addr; flags interval; }
+  set portas_ssh { type inet_service; }
+  set banidos4 { type ipv4_addr; flags timeout; size 65536; }
+  set banidos6 { type ipv6_addr; flags timeout; size 65536; }
+  set saida4 { type ipv4_addr; flags timeout; size 4096; }
+  set saida6 { type ipv6_addr; flags timeout; size 4096; }
+  set portas_tcp { type inet_service; flags timeout; size 256; }
+  set portas_udp { type inet_service; flags timeout; size 256; }
+  set isolamento { type nf_proto; flags timeout; }
+  chain entrada { type filter hook prerouting priority -150; policy accept;
+    iif lo accept
+    fib daddr type local tcp dport 11434 counter drop
+    ip saddr @admins4 accept
+    ip6 saddr @admins6 accept
+    ip daddr @saida4 counter drop
+    ip6 daddr @saida6 counter drop
+    ct direction reply accept
+    ip saddr @banidos4 counter drop
+    ip6 saddr & ffff:ffff:ffff:ffff:: @banidos6 counter drop
+    fib daddr type local tcp dport @portas_ssh accept
+    fib daddr type local tcp dport @portas_tcp counter drop
+    fib daddr type local udp dport @portas_udp counter drop
+    meta nfproto @isolamento meta l4proto != ipv6-icmp counter drop
+  }
+  chain saida { type filter hook output priority 0; policy accept;
+    oif lo tcp dport 11434 meta skuid != { 0, 998 } counter reject with tcp reset
+    oif lo accept
+    ip daddr @admins4 accept
+    ip6 daddr @admins6 accept
+    ip daddr @saida4 counter drop
+    ip6 daddr @saida6 counter drop
+    meta nfproto @isolamento ct direction original ip daddr @essenciais4 accept
+    meta nfproto @isolamento ct direction original ip6 daddr @essenciais6 accept
+    meta nfproto @isolamento ct direction original meta l4proto != ipv6-icmp counter drop
+  }
+}

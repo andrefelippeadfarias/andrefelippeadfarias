@@ -1,0 +1,4 @@
+NODE,EVENT,DATE,TIME,SERIAL_NUM,EVENT_KIND,SESSION,SUBJ_PRIME,SUBJ_SEC,SUBJ_KIND,ACTION,RESULT,OBJ_PRIME,OBJ_SEC,OBJ_KIND,HOW
+,SYSCALL,12/09/26,01:17:54,558,audit-rule,unset,system,root,privileged-acct,opened-file,success,/srv/guardiao-teste/sensivel.conf,639015,file,bash
+,SYSCALL,12/09/26,01:17:54,559,audit-rule,unset,system,root,privileged-acct,changed-file-permissions-of,success,/srv/guardiao-teste/sensivel.conf,639015,file,/usr/bin/chmod
+,SYSCALL,12/09/26,01:17:54,564,audit-rule,unset,system,teste_guardiao,user-acct,opened-file,failed,/srv/guardiao-teste/sensivel.conf,639015,file,/usr/bin/dash

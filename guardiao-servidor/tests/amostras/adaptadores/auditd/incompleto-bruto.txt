@@ -1,0 +1,8 @@
+----
+type=EXECVE msg=audit(1796779080.100:600): argc=2 a0="sh" a1=ZZZ
+type=SYSCALL msg=audit(1796779080.200:601): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=1 pid=0 auid=4294967295 uid=33 comm="sh" exe="relativo" key="guardiao_exec_web"
+type=EXECVE msg=audit(1796779080.200:601): argc=3 a0="sh" a1=ABC a2="-c"
+type=PATH msg=audit(1796779080.200:601): item=0 name="sh" nametype=NORMAL
+type=SYSCALL msg=audit(1796779080.300:602): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=1 pid=7 uid=33 comm="x" exe="/bin/x" key="outra_chave"
+lixo sem formato
+type=SYSCALL msg=audit(1796779080.400:603): arch=c000003e syscall=59 success=yes pid=8 uid=33 comm="cu

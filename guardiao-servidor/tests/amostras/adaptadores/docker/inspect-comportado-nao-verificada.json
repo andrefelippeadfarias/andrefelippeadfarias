@@ -1,0 +1,1 @@
+[{"Id":"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef","Created":"2026-11-30T12:00:00Z","State":{"Running":true},"Name":"/web","HostConfig":{"NetworkMode":"bridge","PortBindings":{},"Privileged":false,"PidMode":"","CapAdd":null,"SecurityOpt":null,"ReadonlyRootfs":true},"Mounts":[],"Config":{"User":"1000:1000","Image":"nginx:1.27"}}]

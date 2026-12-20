@@ -1,0 +1,60 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://guardiao.invalid/schemas/pergunta.schema.json",
+ "title": "Pergunta fechada",
+ "description": "Um item de guardiao/catalogo/perguntas.json. `instrucao` e `exemplos` são acrescentados por quem escreve o cérebro. O modelo responde {\"r\": \"<letra>\"}, e nada mais.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["id", "nome", "titulo", "le", "limite_dado", "alto_impacto", "depende_de", "respostas", "brandura", "efeito", "agrava"],
+ "properties": {
+  "id": {"type": "string", "pattern": "^P-[0-9]{2}$"},
+  "nome": {"type": "string", "pattern": "^[a-z][a-z0-9_]{1,39}$"},
+  "titulo": {"type": "string", "minLength": 1},
+  "le": {"type": "string", "minLength": 1},
+  "limite_dado": {"type": "integer", "minimum": 0, "maximum": 1500},
+  "alto_impacto": {"type": "boolean"},
+  "depende_de": {
+   "anyOf": [
+    {"type": "null"},
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": ["pergunta", "letra"],
+     "properties": {"pergunta": {"type": "string", "pattern": "^P-[0-9]{2}$"}, "letra": {"type": "string", "pattern": "^[A-E]$"}}
+    }
+   ]
+  },
+  "respostas": {
+   "type": "array",
+   "minItems": 2,
+   "maxItems": 5,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["letra", "significado", "rotulo", "gravidade"],
+    "properties": {
+     "letra": {"type": "string", "pattern": "^[A-E]$"},
+     "significado": {"type": "string", "minLength": 1},
+     "rotulo": {"type": "string", "pattern": "^[a-z][a-z0-9_]{1,39}$"},
+     "gravidade": {"anyOf": [{"type": "null"}, {"type": "string", "enum": ["info", "baixa", "media", "alta", "critica"]}]}
+    }
+   }
+  },
+  "brandura": {"type": "array", "items": {"type": "string", "pattern": "^[A-E]$"}, "uniqueItems": true},
+  "efeito": {"type": "string", "minLength": 1},
+  "agrava": {"type": "array", "items": {"type": "string", "pattern": "^D[A-Z]{2}$"}, "uniqueItems": true},
+  "instrucao": {"type": "string", "minLength": 1},
+  "exemplos": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["dado", "letra"],
+    "properties": {"dado": {"type": "string"}, "letra": {"type": "string", "pattern": "^[A-E]$"}}
+   }
+  }
+ },
+ "$defs": {
+  "resposta_do_modelo": {"type": "object", "additionalProperties": false, "required": ["r"], "properties": {"r": {"type": "string", "pattern": "^[A-E]$"}}}
+ }
+}

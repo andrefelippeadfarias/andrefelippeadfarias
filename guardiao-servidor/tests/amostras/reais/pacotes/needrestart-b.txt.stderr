@@ -1,0 +1,3 @@
+readline() on closed filehandle HENV at /usr/sbin/needrestart line 79.
+Use of uninitialized value in unpack at /usr/sbin/needrestart line 79.
+Use of uninitialized value $ucode_vars{"AVAIL"} in concatenation (.) or string at /usr/sbin/needrestart line 993.

@@ -1,0 +1,4 @@
+[
+ {"id": 1, "name": "cs-firewall-bouncer", "api_key": "segredo-que-nao-pode-vazar", "revoked": false, "last_pull": "2026-12-09T11:58:00.123456789Z"},
+ {"id": 2, "name": "velho", "revoked": true, "last_pull": "2026-12-09T11:59:00Z"}
+]

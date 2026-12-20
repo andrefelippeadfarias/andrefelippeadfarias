@@ -1,0 +1,628 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://guardiao.invalid/schemas/config.schema.json",
+ "title": "Config do Guardião do Servidor",
+ "description": "Espelho de guardiao/config.py (ESPEC). Tudo é opcional e tem padrão seguro. O validador do código é mais rígido em três pontos que o schema não exprime: semântica de IP e de loopback (ipaddress), prazos e cadências crescentes, e pastas de upload fora das pastas de sistema.",
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "versao": {"type": "integer", "minimum": 1, "maximum": 1, "default": 1, "description": "Versão do formato do config."},
+  "modo_inicial": {
+   "type": "string",
+   "enum": ["observar", "proteger"],
+   "default": "observar",
+   "description": "Modo em que o guardião parte. `proteger` exige administradores e Telegram definidos."
+  },
+  "fuso_utc": {"type": "integer", "minimum": -12, "maximum": 14, "default": -3, "description": "Fuso do dono em horas em relação ao UTC, para as mensagens."},
+  "administradores": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "ips": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 64,
+     "uniqueItems": true,
+     "items": {
+      "type": "string",
+      "pattern": "^([0-9.]{7,15}(/([89]|[12][0-9]|3[0-2]))?|[0-9A-Fa-f.]*:[0-9A-Fa-f:.]*(/(3[2-9]|[4-9][0-9]|1[01][0-9]|12[0-8]))?)$"
+     },
+     "default": [],
+     "description": "IPs e prefixos que nunca são bloqueados. Prefixo de /8 a /32 (IPv4) ou de /32 a /128 (IPv6)."
+    },
+    "usuarios": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 32,
+     "uniqueItems": true,
+     "items": {"type": "string", "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]{0,63}$"},
+     "default": [],
+     "description": "Contas de administrador do servidor."
+    },
+    "aprender_por_chave": {"type": "boolean", "default": true, "description": "Login com chave SSH de um administrador ensina o IP de origem."},
+    "validade_aprendido_dias": {"type": "integer", "minimum": 1, "maximum": 90, "default": 30, "description": "Por quantos dias vale um IP aprendido."}
+   }
+  },
+  "ssh": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "portas": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 8,
+     "uniqueItems": true,
+     "items": {"type": "integer", "minimum": 1, "maximum": 65535},
+     "default": [22],
+     "description": "Portas do SSH; o guardião nunca as fecha."
+    },
+    "limiar_falhas": {"type": "integer", "minimum": 3, "maximum": 30, "default": 8, "description": "Falhas de um IP, dentro da janela, que contam como força bruta."},
+    "janela_s": {"type": "integer", "minimum": 60, "maximum": 3600, "default": 600, "description": "Janela das falhas, em segundos."},
+    "limiar_distribuida": {
+     "type": "integer",
+     "minimum": 5,
+     "maximum": 500,
+     "default": 30,
+     "description": "IPs diferentes falhando na janela que contam como ataque distribuído."
+    }
+   }
+  },
+  "bloqueio": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "primeiro": {
+     "type": "string",
+     "enum": ["1min", "5min", "15min", "30min", "1h", "2h", "6h", "12h", "24h"],
+     "default": "1h",
+     "description": "Prazo do primeiro bloqueio de um IP (até 24 h)."
+    },
+    "segundo": {
+     "type": "string",
+     "enum": ["1min", "5min", "15min", "30min", "1h", "2h", "6h", "12h", "24h", "2d", "3d", "7d"],
+     "default": "24h",
+     "description": "Prazo do segundo bloqueio do mesmo IP."
+    },
+    "teto": {
+     "type": "string",
+     "enum": ["1min", "5min", "15min", "30min", "1h", "2h", "6h", "12h", "24h", "2d", "3d", "7d"],
+     "default": "7d",
+     "description": "Prazo do terceiro bloqueio em diante (até 7 dias)."
+    }
+   }
+  },
+  "tetos": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "bloqueios_hora": {"type": "integer", "minimum": 1, "maximum": 300, "default": 60, "description": "Bloqueios de IP por hora. Ao atingir, o guardião avisa o dono e para de bloquear sozinho até a conta baixar."},
+    "desbloqueios_hora": {"type": "integer", "minimum": 1, "maximum": 600, "default": 120, "description": "Desbloqueios de IP por hora."},
+    "fechamentos_hora": {"type": "integer", "minimum": 1, "maximum": 30, "default": 10, "description": "Fechamentos de porta por hora."},
+    "saidas_hora": {"type": "integer", "minimum": 1, "maximum": 60, "default": 20, "description": "Bloqueios de saída por hora."},
+    "congelamentos_hora": {"type": "integer", "minimum": 1, "maximum": 30, "default": 10, "description": "Processos congelados por hora."},
+    "encerramentos_hora": {"type": "integer", "minimum": 1, "maximum": 20, "default": 5, "description": "Processos encerrados por hora."},
+    "sessoes_hora": {"type": "integer", "minimum": 1, "maximum": 20, "default": 5, "description": "Sessões encerradas por hora."},
+    "evidencias_hora": {"type": "integer", "minimum": 1, "maximum": 60, "default": 20, "description": "Coletas de evidência por hora."},
+    "alertas_hora": {"type": "integer", "minimum": 1, "maximum": 120, "default": 30, "description": "Alertas na hora por hora; o resto vai para o resumo."},
+    "recriacoes_hora": {"type": "integer", "minimum": 1, "maximum": 12, "default": 6, "description": "Recriações da tabela do firewall por hora."}
+   }
+  },
+  "ollama": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "ligado": {"type": "boolean", "default": true, "description": "Usar o cérebro. Desligado, vale só a regra fixa."},
+    "url": {
+     "type": "string",
+     "pattern": "^http://(127\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}|\\[::1\\])(:[0-9]{1,5})?/?$",
+     "default": "http://127.0.0.1:11434",
+     "description": "Endereço do Ollama; só loopback (127.0.0.0/8 ou ::1), em http."
+    },
+    "modelo": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._/:-]{0,119}$", "default": "qwen3:4b", "description": "Modelo aprovado."},
+    "digest": {
+     "type": "string",
+     "pattern": "^([0-9a-f]{64})?$",
+     "default": "",
+     "description": "Impressão digital do modelo aprovado (64 hex); vazio antes do avaliar-modelo."
+    },
+    "uid": {
+     "type": ["integer", "null"],
+     "minimum": 1,
+     "maximum": 65533,
+     "default": null,
+     "description": "UID da conta do Ollama, para a regra do firewall; nulo se não se sabe."
+    },
+    "uids_extras": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 16,
+     "uniqueItems": true,
+     "items": {"type": "integer", "minimum": 1, "maximum": 65533},
+     "default": [],
+     "description": "UIDs de outras contas do servidor que podem usar o Ollama local (programas seus que consultam o modelo). O root e a conta do Ollama já podem."
+    },
+    "orcamento_hora": {"type": "integer", "minimum": 1, "maximum": 240, "default": 120, "description": "Chamadas ao modelo por hora."},
+    "fila": {"type": "integer", "minimum": 1, "maximum": 200, "default": 50, "description": "Perguntas esperando na fila."},
+    "tempo_limite_s": {"type": "integer", "minimum": 5, "maximum": 120, "default": 60, "description": "Tempo máximo de uma resposta."},
+    "tempo_conexao_s": {"type": "integer", "minimum": 1, "maximum": 10, "default": 3, "description": "Tempo máximo para conectar."}
+   }
+  },
+  "telegram": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "id_dono": {
+     "type": ["integer", "null"],
+     "minimum": 1,
+     "maximum": 9999999999999,
+     "default": null,
+     "description": "Id numérico do dono no Telegram; nulo enquanto não configurado."
+    },
+    "arquivo_token": {
+     "type": "string",
+     "pattern": "^/[A-Za-z0-9._@%+=:,~/ -]{0,1023}$",
+     "not": {"pattern": "(^|/)\\.\\.(/|$)"},
+     "default": "/etc/guardiao/segredos/telegram",
+     "description": "Arquivo (root, 0600) com o token do robô."
+    },
+    "tempo_limite_s": {"type": "integer", "minimum": 5, "maximum": 60, "default": 20, "description": "Tempo máximo de uma chamada ao Telegram."}
+   }
+  },
+  "web": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "pastas_upload": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 64,
+     "uniqueItems": true,
+     "items": {"type": "string", "pattern": "^/[A-Za-z0-9._@%+=:,~/ -]{0,1023}$", "not": {"pattern": "(^|/)\\.\\.(/|$)"}},
+     "default": [],
+     "description": "Pastas de upload vigiadas; a quarentena só age dentro delas."
+    },
+    "sites_wordpress": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 32,
+     "uniqueItems": true,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["caminho", "usuario"],
+      "properties": {
+       "caminho": {"type": "string", "pattern": "^/[A-Za-z0-9._@%+=:,~/ -]{0,1023}$", "not": {"pattern": "(^|/)\\.\\.(/|$)"}, "description": "Raiz do site."},
+       "usuario": {"type": "string", "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]{0,63}$", "description": "Conta do site; o wp-cli roda com ela."}
+      }
+     },
+     "default": [],
+     "description": "Sites WordPress."
+    },
+    "logs": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 32,
+     "uniqueItems": true,
+     "items": {"type": "string", "pattern": "^/[A-Za-z0-9._@%+=:,~/ -]{0,1023}$", "not": {"pattern": "(^|/)\\.\\.(/|$)"}},
+     "default": [],
+     "description": "Logs de acesso do servidor web."
+    },
+    "usuarios_web": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 16,
+     "uniqueItems": true,
+     "items": {"type": "string", "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]{0,63}$"},
+     "default": ["www-data"],
+     "description": "Contas do servidor web e do PHP."
+    },
+    "comandos_aceitos": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 16,
+     "uniqueItems": true,
+     "items": {"type": "string", "pattern": "^/[A-Za-z0-9._/+-]{1,254}$", "not": {"pattern": "\\.\\."}},
+     "default": ["/usr/sbin/sendmail"],
+     "description": "Programas que o servidor web pode chamar por `sh -c` sem alarme (ex.: o envio de e-mail do PHP)."
+    },
+    "cdn_redes": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 64,
+     "uniqueItems": true,
+     "items": {"type": "string", "pattern": "^([0-9.]{7,15}(/([89]|[12][0-9]|3[0-2]))?|[0-9A-Fa-f.]*:[0-9A-Fa-f:.]*(/(1[6-9]|[2-9][0-9]|1[01][0-9]|12[0-8]))?)$"},
+     "default": [],
+     "description": "Faixas de IP da CDN ou do proxy que fica na frente do site. O guardião nunca carrega lista de reputação que toque nelas."
+    },
+    "bloqueio_automatico": {"type": "boolean", "default": false, "description": "Bloquear IP por log web. Desligado por padrão: atrás de CDN o IP é o da CDN."},
+    "limiar_erros": {"type": "integer", "minimum": 20, "maximum": 5000, "default": 100, "description": "Erros de um IP, dentro da janela, que contam como rajada."},
+    "janela_s": {"type": "integer", "minimum": 60, "maximum": 3600, "default": 300, "description": "Janela dos erros web, em segundos."}
+   }
+  },
+  "docker": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "privilegiados_permitidos": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 32,
+     "uniqueItems": true,
+     "items": {"type": "string", "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]{0,63}$"},
+     "default": [],
+     "description": "Contêineres que podem ser privilegiados."
+    },
+    "sock_permitido": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 32,
+     "uniqueItems": true,
+     "items": {"type": "string", "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]{0,63}$"},
+     "default": [],
+     "description": "Contêineres que podem montar o docker.sock."
+    }
+   }
+  },
+  "bancos": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "redis_portas": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 8,
+     "uniqueItems": true,
+     "items": {"type": "integer", "minimum": 1, "maximum": 65535},
+     "default": [6379],
+     "description": "Portas do Redis em 127.0.0.1 a consultar."
+    },
+    "postgres": {"type": "boolean", "default": true, "description": "Consultar as regras do PostgreSQL."},
+    "mysql": {"type": "boolean", "default": true, "description": "Consultar as contas do MySQL ou MariaDB."}
+   }
+  },
+  "adaptadores": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "auditd": {"type": "boolean", "default": true, "description": "Usar o adaptador auditd."},
+    "lynis": {"type": "boolean", "default": true, "description": "Usar o adaptador lynis."},
+    "crowdsec": {"type": "boolean", "default": true, "description": "Usar o adaptador crowdsec."},
+    "fail2ban": {"type": "boolean", "default": true, "description": "Usar o adaptador fail2ban."},
+    "wpcli": {"type": "boolean", "default": true, "description": "Usar o adaptador wpcli."},
+    "yarax": {"type": "boolean", "default": true, "description": "Usar o adaptador yarax."},
+    "ssh_audit": {"type": "boolean", "default": true, "description": "Usar o adaptador ssh_audit."},
+    "docker": {"type": "boolean", "default": true, "description": "Usar o adaptador docker."},
+    "bancos": {"type": "boolean", "default": true, "description": "Usar o adaptador bancos."},
+    "backup": {"type": "boolean", "default": false, "description": "Usar o adaptador backup."},
+    "reputacao": {"type": "boolean", "default": false, "description": "Usar o adaptador reputacao."},
+    "batimento": {"type": "boolean", "default": false, "description": "Usar o adaptador batimento."}
+   }
+  },
+  "iscas": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "arquivos": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 32,
+     "uniqueItems": true,
+     "items": {"type": "string", "pattern": "^/[A-Za-z0-9._@%+=:,~/ -]{0,1023}$", "not": {"pattern": "(^|/)\\.\\.(/|$)|//|/\\.(/|$)|./$"}},
+     "default": [],
+     "description": "Arquivos-isca vigiados pelo auditd."
+    },
+    "excecoes": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 16,
+     "uniqueItems": true,
+     "items": {"type": "string", "pattern": "^/[A-Za-z0-9._@%+=:,~/ -]{0,1023}$", "not": {"pattern": "(^|/)\\.\\.(/|$)|//|/\\.(/|$)|./$"}},
+     "default": [],
+     "description": "Executáveis que podem ler as iscas (o backup)."
+    }
+   }
+  },
+  "backup": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "ferramenta": {"type": "string", "enum": ["nenhuma", "restic", "borg"], "default": "nenhuma", "description": "Ferramenta de backup em uso."},
+    "repositorio": {"type": "string", "pattern": "^[A-Za-z0-9._@%+=:,~/-]{0,500}$", "default": "", "description": "Repositório; nunca com senha dentro."},
+    "arquivo_senha": {
+     "type": "string",
+     "pattern": "^(/[A-Za-z0-9._@%+=:,~/ -]{0,1023})?$",
+     "not": {"pattern": "(^|/)\\.\\.(/|$)"},
+     "default": "",
+     "description": "Arquivo (root, 0600) com a senha do repositório."
+    },
+    "idade_max_h": {"type": "integer", "minimum": 1, "maximum": 168, "default": 26, "description": "Idade máxima do último backup, em horas."}
+   }
+  },
+  "reputacao": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "idade_max_h": {"type": "integer", "minimum": 24, "maximum": 168, "default": 72, "description": "Idade máxima da lista Spamhaus DROP antes de avisar."}
+   }
+  },
+  "batimento": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "arquivo_url": {
+     "type": "string",
+     "pattern": "^/[A-Za-z0-9._@%+=:,~/ -]{0,1023}$",
+     "not": {"pattern": "(^|/)\\.\\.(/|$)"},
+     "default": "/etc/guardiao/segredos/batimento",
+     "description": "Arquivo (root, 0600) com o endereço do aviso de queda."
+    },
+    "intervalo_s": {"type": "integer", "minimum": 30, "maximum": 3600, "default": 60, "description": "Intervalo entre sinais."}
+   }
+  },
+  "essenciais": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "dns": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 8,
+     "uniqueItems": true,
+     "items": {"type": "string", "pattern": "^[0-9A-Fa-f:.]{2,45}$"},
+     "default": [],
+     "description": "Servidores DNS que nunca são bloqueados, além dos detectados."
+    },
+    "gateway": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 4,
+     "uniqueItems": true,
+     "items": {"type": "string", "pattern": "^[0-9A-Fa-f:.]{2,45}$"},
+     "default": [],
+     "description": "Gateways que nunca são bloqueados, além dos detectados."
+    },
+    "extras": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 32,
+     "uniqueItems": true,
+     "items": {
+      "type": "string",
+      "pattern": "^([0-9.]{7,15}(/([89]|[12][0-9]|3[0-2]))?|[0-9A-Fa-f.]*:[0-9A-Fa-f:.]*(/(3[2-9]|[4-9][0-9]|1[01][0-9]|12[0-8]))?)$"
+     },
+     "default": [],
+     "description": "Outros destinos que continuam alcançáveis no isolamento."
+    }
+   }
+  },
+  "protegidos": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "unidades": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 64,
+     "uniqueItems": true,
+     "items": {"type": "string", "pattern": "^[A-Za-z0-9_.@:-]{1,240}\\.service$"},
+     "default": [],
+     "description": "Serviços do sistema cujos processos nunca são congelados nem encerrados; tudo que o serviço lançar fica protegido."
+    },
+    "executaveis": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 64,
+     "uniqueItems": true,
+     "items": {"type": "string", "pattern": "^/[A-Za-z0-9._@%+=:,~/ -]{0,1023}$", "not": {"pattern": "(^|/)\\.\\.(/|$)"}},
+     "default": [],
+     "description": "Executáveis que nunca são congelados nem encerrados; só vale quando o arquivo em execução é o mesmo desse caminho."
+    }
+   }
+  },
+  "quarentena": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "tamanho_max_mb": {"type": "integer", "minimum": 1, "maximum": 50, "default": 50, "description": "Maior arquivo que vai para a quarentena."},
+    "teto_hora": {"type": "integer", "minimum": 1, "maximum": 60, "default": 20, "description": "Arquivos em quarentena por hora."}
+   }
+  },
+  "isolamento": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {"max_min": {"type": "integer", "minimum": 1, "maximum": 60, "default": 60, "description": "Duração máxima de um /isolar, em minutos."}}
+  },
+  "congelamento": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "prazo": {
+     "type": "string",
+     "enum": ["15min", "30min", "1h", "2h", "6h", "12h", "24h"],
+     "default": "1h",
+     "description": "Por quanto tempo um processo fica congelado antes de voltar a rodar sozinho."
+    }
+   }
+  },
+  "dados": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "pasta": {
+     "type": "string",
+     "pattern": "^/[A-Za-z0-9._@%+=:,~/ -]{0,1023}$",
+     "not": {"pattern": "(^|/)\\.\\.(/|$)"},
+     "default": "/var/lib/guardiao",
+     "description": "Pasta de dados; as subpastas têm nome fixo (config.SUBPASTAS)."
+    }
+   }
+  },
+  "vigia": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "rapida_s": {"type": "integer", "minimum": 5, "maximum": 60, "default": 10, "description": "Cadência rápida: registros, portas, processos."},
+    "media_s": {"type": "integer", "minimum": 30, "maximum": 600, "default": 60, "description": "Cadência média: sessões, contas, chaves, agendamentos."},
+    "lenta_s": {"type": "integer", "minimum": 300, "maximum": 3600, "default": 900, "description": "Cadência lenta: uploads, SSH efetivo, firewall, Ollama."},
+    "hora_diaria": {"type": "integer", "minimum": 0, "maximum": 23, "default": 6, "description": "Hora local da rotina diária e do resumo."}
+   }
+  },
+  "disco": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {"uso_max_pct": {"type": "integer", "minimum": 50, "maximum": 99, "default": 90, "description": "Uso de disco que dispara o alerta."}}
+  },
+  "registros": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "max_linhas_ciclo": {"type": "integer", "minimum": 100, "maximum": 50000, "default": 5000, "description": "Teto de linhas de log lidas por ciclo."},
+    "enxurrada_por_min": {"type": "integer", "minimum": 100, "maximum": 100000, "default": 3000, "description": "Linhas por minuto que contam como enxurrada."}
+   }
+  },
+  "arquivos": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "criticos_extras": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 64,
+     "uniqueItems": true,
+     "items": {"type": "string", "pattern": "^/[A-Za-z0-9._@%+=:,~/ -]{0,1023}$", "not": {"pattern": "(^|/)\\.\\.(/|$)"}},
+     "default": [],
+     "description": "Arquivos e pastas críticos além da lista fixa."
+    },
+    "certificados": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 32,
+     "uniqueItems": true,
+     "items": {"type": "string", "pattern": "^/[A-Za-z0-9._@%+=:,~/ -]{0,1023}$", "not": {"pattern": "(^|/)\\.\\.(/|$)"}},
+     "default": [],
+     "description": "Certificados TLS a conferir."
+    },
+    "aviso_certificado_dias": {"type": "integer", "minimum": 1, "maximum": 60, "default": 14, "description": "Dias antes do vencimento para avisar."}
+   }
+  },
+  "painel": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "ligado": {"type": "boolean", "default": false, "description": "Ligar o painel no navegador. Desligado, o guardião não publica nada para ele."},
+    "porta": {"type": "integer", "minimum": 1024, "maximum": 65535, "default": 8787, "description": "Porta do painel em 127.0.0.1. Só muda pela linha de comando."},
+    "conta": {"type": "string", "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]{0,63}$", "default": "guardiao-painel", "description": "Conta do sistema com que o painel roda, sem poderes."},
+    "pasta_troca": {
+     "type": "string",
+     "pattern": "^/[A-Za-z0-9._@%+=:,~/ -]{0,1023}$",
+     "not": {"pattern": "(^|/)\\.\\.(/|$)"},
+     "default": "/run/guardiao-painel",
+     "description": "Pasta onde o guardião publica os dados e o painel deixa os pedidos."
+    },
+    "arquivo_senha": {
+     "type": "string",
+     "pattern": "^/[A-Za-z0-9._@%+=:,~/ -]{0,1023}$",
+     "not": {"pattern": "(^|/)\\.\\.(/|$)"},
+     "default": "/var/lib/guardiao-painel/senha.json",
+     "description": "Arquivo com o resumo da senha do painel; grave com guardiao painel-senha."
+    },
+    "sessao_min": {"type": "integer", "minimum": 5, "maximum": 240, "default": 30, "description": "Minutos sem mexer na tela até a sessão do painel cair."},
+    "https": {"type": "boolean", "default": false, "description": "Ligue quando o painel fica atrás de um proxy com HTTPS: o cookie passa a ser Secure."},
+    "nomes": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 8,
+     "uniqueItems": true,
+     "items": {"type": "string", "pattern": "^(?=.{1,253}$)[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?(\\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*$"},
+     "default": [],
+     "description": "Nomes de endereço aceitos além de 127.0.0.1 e localhost (para quem usa proxy), sem porta."
+    },
+    "conversa": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "ligada": {"type": "boolean", "default": true, "description": "Mostrar a conversa com o guardião no painel."},
+      "explicar": {"type": "boolean", "default": true, "description": "Pedir à IA local uma explicação curta abaixo de cada resposta da conversa."},
+      "orcamento_hora": {"type": "integer", "minimum": 0, "maximum": 120, "default": 30, "description": "Explicações da IA por hora pedidas pela conversa."}
+     }
+    }
+   }
+  }
+,
+  "ia": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "servicos_publicos_aceitos": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 20,
+     "uniqueItems": true,
+     "items": {"type": "string", "pattern": "^(anythingllm|chroma|comfyui|dify|flowise|jupyter|langflow|litellm|llama_cpp|lm_studio|localai|mcp|milvus|mlflow|n8n|ollama|open_webui|openclaw|qdrant|ray|text_generation_webui|vllm|weaviate)$"},
+     "default": [],
+     "description": "Serviços de IA (nomes de ia.SERVICOS) que o dono expõe de propósito."
+    },
+    "clientes_aceitos": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 20,
+     "uniqueItems": true,
+     "items": {"type": "string", "pattern": "^(/[A-Za-z0-9._/+-]{1,254}|[A-Za-z0-9_.@:-]{1,240}\\.service)$", "not": {"pattern": "\\.\\."}},
+     "default": [],
+     "description": "Programas ou serviços do systemd que podem usar a IA local."
+    },
+    "agentes_aceitos": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 20,
+     "uniqueItems": true,
+     "items": {"type": "string", "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]{0,63}$"},
+     "default": [],
+     "description": "Serviços ou contas onde um agente de IA pode rodar sem confirmações."
+    },
+    "ferramentas_aceitas": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 20,
+     "uniqueItems": true,
+     "items": {"type": "string", "pattern": "^(anydesk|atera|bore|chisel|cyberstrike|dwagent|feroxbuster|ffuf|frpc|frps|gitleaks|gobuster|gost|hexstrike|hydra|lazagne|ligolo|linpeas|localtunnel|masscan|medusa|meshagent|mimipenguin|msfconsole|msfvenom|ngrok|noseyparker|nuclei|pentagi|pinggy|pspy|rustdesk|screenconnect|sliver|splashtop|sqlmap|teamviewer|trufflehog|wpscan|zmap)$"},
+     "default": [],
+     "description": "Ferramentas da lista (ia.FERRAMENTAS) que o dono usa de verdade."
+    },
+    "pastas_de_projeto": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 20,
+     "uniqueItems": true,
+     "items": {"type": "string", "pattern": "^/[A-Za-z0-9._@%+=:,~/ -]{0,1023}$", "not": {"pattern": "(^|/)\\.\\.(/|$)|//|/\\.(/|$)|./$"}},
+     "default": [],
+     "description": "Pastas onde mais procurar arquivos de agente de IA e chaves de API."
+    },
+    "limiar_sondas": {"type": "integer", "minimum": 2, "maximum": 100, "default": 5, "description": "Sondagens de IA ou de segredos de um IP, na janela web, que viram evento."},
+    "limiar_plugins": {"type": "integer", "minimum": 5, "maximum": 200, "default": 15, "description": "Plugins distintos do WordPress sondados por um IP na janela web."},
+    "rastreadores_limiar": {"type": "integer", "minimum": 50, "maximum": 100000, "default": 600, "description": "Pedidos de rastreadores de IA na janela web que pesam no site."},
+    "lenta_janela_h": {"type": "integer", "minimum": 1, "maximum": 24, "default": 6, "description": "Janela da pulverização lenta de senhas, em horas."},
+    "lenta_ips": {"type": "integer", "minimum": 5, "maximum": 1000, "default": 50, "description": "IPs distintos, cada um com poucas tentativas, que contam como pulverização."},
+    "lenta_max_por_ip": {"type": "integer", "minimum": 1, "maximum": 20, "default": 4, "description": "Tentativas por IP que ainda contam como poucas."},
+    "rajada_janela_s": {"type": "integer", "minimum": 60, "maximum": 3600, "default": 600, "description": "Janela da invasão em velocidade de máquina, em segundos."},
+    "rajada_grupos": {"type": "integer", "minimum": 2, "maximum": 6, "default": 3, "description": "Grupos distintos de detector com alerta grave na janela da rajada."}
+   }
+  }
+ },
+ "allOf": [
+  {
+   "if": {"properties": {"modo_inicial": {"const": "proteger"}}, "required": ["modo_inicial"]},
+   "then": {
+    "required": ["administradores", "telegram"],
+    "properties": {
+     "administradores": {"required": ["ips"], "properties": {"ips": {"minItems": 1}}},
+     "telegram": {"required": ["id_dono"], "properties": {"id_dono": {"type": "integer"}}}
+    }
+   }
+  },
+  {
+   "if": {"properties": {"backup": {"properties": {"ferramenta": {"enum": ["restic", "borg"]}}, "required": ["ferramenta"]}}, "required": ["backup"]},
+   "then": {"properties": {"backup": {"required": ["repositorio"], "properties": {"repositorio": {"minLength": 1}}}}}
+  }
+ ]
+}

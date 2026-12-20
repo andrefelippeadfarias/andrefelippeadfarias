@@ -1,0 +1,18 @@
+rule Guardiao_Teste_Marca : teste webshell
+{
+    meta:
+        description = "Regra de teste: marca inofensiva"
+        author = "teste"
+    strings:
+        $marca = "GUARDIAO_TESTE_WEBSHELL_MARCA"
+    condition:
+        $marca
+}
+
+rule Guardiao_Teste_Eval_Base64
+{
+    strings:
+        $re = /eval\s*\(\s*base64_decode/ nocase
+    condition:
+        $re
+}

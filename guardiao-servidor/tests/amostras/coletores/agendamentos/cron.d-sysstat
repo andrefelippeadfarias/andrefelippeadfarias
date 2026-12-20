@@ -1,0 +1,4 @@
+# Activity reports every 10 minutes everyday
+5-55/10 * * * * root command -v debian-sa1 > /dev/null && debian-sa1 1 1
+MAILTO=root
+59 23 * * * root command -v debian-sa1 > /dev/null && debian-sa1 60 2

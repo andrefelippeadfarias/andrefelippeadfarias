@@ -1,0 +1,2 @@
+IDX BOOT ID                          FIRST ENTRY                 LAST ENTRY
+  0 59171c6ecd8e4ff79e0afb6ad0d04917 Wed 2026-12-09 00:58:50 UTC Wed 2026-12-09 01:11:10 UTC

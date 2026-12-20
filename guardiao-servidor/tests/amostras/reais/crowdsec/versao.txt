@@ -1,0 +1,9 @@
+2026/12/09 02:26:50 version: v1.4.6-6ubuntu0.24.04.2-debian
+2026/12/09 02:26:50 Codename: alphaga
+2026/12/09 02:26:50 BuildDate: 2025-06-20_04:45:28
+2026/12/09 02:26:50 GoVersion: 1.22.2
+2026/12/09 02:26:50 Platform: linux
+2026/12/09 02:26:50 Constraint_parser: >= 1.0, <= 2.0
+2026/12/09 02:26:50 Constraint_scenario: >= 1.0, < 3.0
+2026/12/09 02:26:50 Constraint_api: v1
+2026/12/09 02:26:50 Constraint_acquis: >= 1.0, < 2.0

@@ -1,0 +1,42 @@
+## Regras do auditd do Guardião do Servidor.
+## Instaladas em /etc/audit/rules.d/guardiao.rules e carregadas com: sudo augenrules --load
+## O guardião confere cada grupo pela chave (-k), nunca pelo texto da regra:
+## o "auditctl -l" mostra "exe!=" como "exe=" e reescreve regras de arquivo na forma -w.
+## Todas as regras usam "-a always,exit ... -F ..." porque só essa forma aceita exclusão (-F exe!=).
+
+## ---------------------------------------------------------------------------
+## 1. ISCAS (chave guardiao_isca)
+## Arquivos falsos que ninguém legítimo lê (iscas.arquivos do config).
+## Qualquer LEITURA (perm=r) gera evento crítico: o guardião congela o processo e avisa.
+## O instalador escreve uma linha por isca logo abaixo da marca "# ISCAS".
+## O programa de backup pode ser excluído com -F exe!=<caminho do backup>.
+## Exemplo:
+## -a always,exit -F path=/root/.aws/credentials -F perm=r -F exe!=/usr/bin/restic -k guardiao_isca
+## ---------------------------------------------------------------------------
+# ISCAS
+
+## ---------------------------------------------------------------------------
+## 2. ARQUIVOS SENSÍVEIS (chave guardiao_sensivel)
+## Escrita ou mudança de atributo (perm=wa) em contas, sudo, SSH, cron e serviços.
+## Pasta (dir=) vale para tudo o que estiver dentro dela.
+## ---------------------------------------------------------------------------
+-a always,exit -F path=/etc/passwd -F perm=wa -k guardiao_sensivel
+-a always,exit -F path=/etc/shadow -F perm=wa -k guardiao_sensivel
+-a always,exit -F path=/etc/sudoers -F perm=wa -k guardiao_sensivel
+-a always,exit -F dir=/etc/sudoers.d -F perm=wa -k guardiao_sensivel
+-a always,exit -F path=/etc/ssh/sshd_config -F perm=wa -k guardiao_sensivel
+-a always,exit -F dir=/root/.ssh -F perm=wa -k guardiao_sensivel
+-a always,exit -F path=/etc/crontab -F perm=wa -k guardiao_sensivel
+-a always,exit -F dir=/etc/cron.d -F perm=wa -k guardiao_sensivel
+-a always,exit -F dir=/etc/systemd/system -F perm=wa -k guardiao_sensivel
+
+## ---------------------------------------------------------------------------
+## 3. PROGRAMA EXECUTADO POR USUÁRIO WEB (chave guardiao_exec_web)
+## Todo execve dos usuários do servidor web: pega shell e ferramenta de rede
+## de vida curta que a sondagem de processos perde. Só para esses uids, por causa do volume.
+## Duas linhas por usuário (64 e 32 bits). O instalador escreve as linhas abaixo da
+## marca "# USUARIOS_WEB". Exemplo para www-data (uid 33):
+## -a always,exit -F arch=b64 -S execve -F uid=33 -k guardiao_exec_web
+## -a always,exit -F arch=b32 -S execve -F uid=33 -k guardiao_exec_web
+## ---------------------------------------------------------------------------
+# USUARIOS_WEB

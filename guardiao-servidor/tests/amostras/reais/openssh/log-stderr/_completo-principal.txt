@@ -1,0 +1,103 @@
+Server listening on 127.0.0.1 port 2222.
+Failed password for teste_guardiao from 127.0.0.1 port 50886 ssh2
+Connection closed by authenticating user teste_guardiao 127.0.0.1 port 50886 [preauth]
+Failed password for teste_guardiao from 127.0.0.1 port 50900 ssh2
+Failed password for teste_guardiao from 127.0.0.1 port 50900 ssh2
+Failed password for teste_guardiao from 127.0.0.1 port 50900 ssh2
+Connection closed by authenticating user teste_guardiao 127.0.0.1 port 50900 [preauth]
+Invalid user naoexiste_guardiao from 127.0.0.1 port 42446
+Failed password for invalid user naoexiste_guardiao from 127.0.0.1 port 42446 ssh2
+Connection closed by invalid user naoexiste_guardiao 127.0.0.1 port 42446 [preauth]
+Invalid user naoexiste_guardiao from 127.0.0.1 port 42462
+Failed password for invalid user naoexiste_guardiao from 127.0.0.1 port 42462 ssh2
+Failed password for invalid user naoexiste_guardiao from 127.0.0.1 port 42462 ssh2
+Failed password for invalid user naoexiste_guardiao from 127.0.0.1 port 42462 ssh2
+Connection closed by invalid user naoexiste_guardiao 127.0.0.1 port 42462 [preauth]
+Invalid user usuario com espaco from 127.0.0.1 port 60876
+Failed password for invalid user usuario com espaco from 127.0.0.1 port 60876 ssh2
+Connection closed by invalid user usuario com espaco 127.0.0.1 port 60876 [preauth]
+Invalid user root from 203.0.113.50 port 22 from 127.0.0.1 port 60886
+Failed password for invalid user root from 203.0.113.50 port 22 from 127.0.0.1 port 60886 ssh2
+Connection closed by invalid user root from 203.0.113.50 port 22 127.0.0.1 port 60886 [preauth]
+Invalid user admin from 203.0.113.50 port 22 ssh2 from 127.0.0.1 port 42132
+Failed password for invalid user admin from 203.0.113.50 port 22 ssh2 from 127.0.0.1 port 42132 ssh2
+Connection closed by invalid user admin from 203.0.113.50 port 22 ssh2 127.0.0.1 port 42132 [preauth]
+Invalid user a
+Accepted password for root from 203.0.113.51 port 22 ssh2 from 127.0.0.1 port 42134
+Failed password for invalid user a
+Accepted password for root from 203.0.113.51 port 22 ssh2 from 127.0.0.1 port 42134 ssh2
+Connection closed by invalid user a
+Accepted password for root from 203.0.113.51 port 22 ssh2 127.0.0.1 port 42134 [preauth]
+Invalid user a
+Failed password for root from 203.0.113.52 port 22 ssh2 from 127.0.0.1 port 42146
+Failed password for invalid user a
+Failed password for root from 203.0.113.52 port 22 ssh2 from 127.0.0.1 port 42146 ssh2
+Connection closed by invalid user a
+Failed password for root from 203.0.113.52 port 22 ssh2 127.0.0.1 port 42146 [preauth]
+Invalid user x\033[31mverm\033[0m	tabsino\177del from 127.0.0.1 port 50026
+Failed password for invalid user x\033[31mverm\033[0m	tabsino\177del from 127.0.0.1 port 50026 ssh2
+Connection closed by invalid user x\\033[31mverm\\033[0m	tabsino\\177del 127.0.0.1 port 50026 [preauth]
+Invalid user usu\303\241rio_\303\247\346\227\245\346\234\254 from 127.0.0.1 port 50030
+Failed password for invalid user usu\303\241rio_\303\247\346\227\245\346\234\254 from 127.0.0.1 port 50030 ssh2
+Connection closed by invalid user usu\\303\\241rio_\\303\\247\\346\\227\\245\\346\\234\\254 127.0.0.1 port 50030 [preauth]
+Invalid user a\\b"c'd%s%n from 127.0.0.1 port 55580
+Failed password for invalid user a\\b"c'd%s%n from 127.0.0.1 port 55580 ssh2
+Connection closed by invalid user a\\\\b"c'd%s%n 127.0.0.1 port 55580 [preauth]
+ssh_dispatch_run_fatal: Connection from 127.0.0.1 port 55596: invalid format [preauth]
+Invalid user  from 127.0.0.1 port 55598
+Failed password for invalid user  from 127.0.0.1 port 55598 ssh2
+Connection closed by invalid user  127.0.0.1 port 55598 [preauth]
+Invalid user LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL from 127.0.0.1 port 55610
+Failed password for invalid user LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL from 127.0.0.1 port 55610 ssh2
+Connection closed by invalid user LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL 127.0.0.1 port 55610 [preauth]
+Invalid user     from 127.0.0.1 port 41772
+Failed password for invalid user     from 127.0.0.1 port 41772 ssh2
+Connection closed by invalid user     127.0.0.1 port 41772 [preauth]
+maximum authentication attempts exceeded for teste_guardiao from 127.0.0.1 port 41776 ssh2 [preauth]
+Disconnecting authenticating user teste_guardiao 127.0.0.1 port 41776: Too many authentication failures [preauth]
+Failed password for teste_guardiao from 127.0.0.1 port 41784 ssh2
+Failed password for teste_guardiao from 127.0.0.1 port 41784 ssh2
+Failed password for teste_guardiao from 127.0.0.1 port 41784 ssh2
+Failed password for teste_guardiao from 127.0.0.1 port 41784 ssh2
+Failed password for teste_guardiao from 127.0.0.1 port 41784 ssh2
+Failed password for teste_guardiao from 127.0.0.1 port 41784 ssh2
+maximum authentication attempts exceeded for teste_guardiao from 127.0.0.1 port 41784 ssh2 [preauth]
+Disconnecting authenticating user teste_guardiao 127.0.0.1 port 41784: Too many authentication failures [preauth]
+Invalid user naoexiste_guardiao from 127.0.0.1 port 54368
+maximum authentication attempts exceeded for invalid user naoexiste_guardiao from 127.0.0.1 port 54368 ssh2 [preauth]
+Disconnecting invalid user naoexiste_guardiao 127.0.0.1 port 54368: Too many authentication failures [preauth]
+Connection closed by authenticating user teste_guardiao 127.0.0.1 port 54372 [preauth]
+Accepted publickey for teste_guardiao from 127.0.0.1 port 54384 ssh2: ED25519 SHA256:0DQpn1sSnp5dz4Qsf7V+2JO9H4P2d3jhyhh4MsP775s
+Received disconnect from 127.0.0.1 port 54384:11: disconnected by user
+Disconnected from user teste_guardiao 127.0.0.1 port 54384
+Accepted publickey for teste_guardiao from 127.0.0.1 port 54400 ssh2: RSA SHA256:hsF11Kkx1EsUeEDB9WADg8MY7pb37ofZrKEz3WiCjQI
+Received disconnect from 127.0.0.1 port 54400:11: disconnected by user
+Disconnected from user teste_guardiao 127.0.0.1 port 54400
+Accepted publickey for teste_guardiao from 127.0.0.1 port 54408 ssh2: ECDSA SHA256:bnqRNUyCKdcRXC47lP+oimySuu0R7U1XtRbYw4PRhUI
+Received disconnect from 127.0.0.1 port 54408:11: disconnected by user
+Disconnected from user teste_guardiao 127.0.0.1 port 54408
+Accepted publickey for teste_guardiao from 127.0.0.1 port 54416 ssh2: ED25519 SHA256:0DQpn1sSnp5dz4Qsf7V+2JO9H4P2d3jhyhh4MsP775s
+Received disconnect from 127.0.0.1 port 54416:11: disconnected by user
+Disconnected from user teste_guardiao 127.0.0.1 port 54416
+Accepted password for teste_guardiao from 127.0.0.1 port 54428 ssh2
+Received disconnect from 127.0.0.1 port 54428:11: disconnected by user
+Disconnected from user teste_guardiao 127.0.0.1 port 54428
+Failed password for teste_guardiao from 127.0.0.1 port 55004 ssh2
+Accepted password for teste_guardiao from 127.0.0.1 port 55004 ssh2
+Failed password for root from 127.0.0.1 port 55010 ssh2
+Connection closed by authenticating user root 127.0.0.1 port 55010 [preauth]
+Connection closed by authenticating user root 127.0.0.1 port 55026 [preauth]
+Connection closed by 127.0.0.1 port 55042
+Connection closed by 127.0.0.1 port 55046
+Connection reset by 127.0.0.1 port 55048 [preauth]
+Connection reset by 127.0.0.1 port 40126 [preauth]
+Connection closed by authenticating user teste_guardiao 127.0.0.1 port 40142 [preauth]
+banner exchange: Connection from 127.0.0.1 port 40158: invalid format
+banner exchange: Connection from 127.0.0.1 port 40162: invalid format
+banner exchange: Connection from 127.0.0.1 port 40166: invalid format
+banner exchange: Connection from 127.0.0.1 port 40178: invalid format
+Protocol major versions differ: 2 vs. 1
+banner exchange: Connection from 127.0.0.1 port 40190: could not read protocol version
+banner exchange: Connection from 127.0.0.1 port 40196: invalid format
+Unable to negotiate with 127.0.0.1 port 40202: no matching key exchange method found. Their offer: diffie-hellman-group1-sha1,ext-info-c,kex-strict-c-v00@openssh.com [preauth]
+Unable to negotiate with 127.0.0.1 port 59702: no matching host key type found. Their offer: ssh-dss [preauth]

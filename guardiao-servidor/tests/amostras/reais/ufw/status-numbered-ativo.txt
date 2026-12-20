@@ -1,0 +1,13 @@
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    Anywhere                  
+[ 2] 2222/tcp                   LIMIT IN    Anywhere                  
+[ 3] 80,443/tcp                 ALLOW IN    Anywhere                  
+[ 4] Anywhere                   DENY IN     203.0.113.0/24            
+[ 5] 5432/tcp                   ALLOW IN    192.0.2.10                
+[ 6] 6379/tcp on lo             ALLOW IN    Anywhere                   # redis local
+[ 7] 25/tcp                     REJECT OUT  Anywhere                   (out)
+[ 8] 60000:61000/udp            ALLOW IN    Anywhere                  
+

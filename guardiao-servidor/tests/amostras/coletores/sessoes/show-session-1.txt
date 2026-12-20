@@ -1,0 +1,13 @@
+Id=1
+Name=andre
+User=1000
+Type=tty
+Class=user
+State=online
+Active=no
+Remote=no
+RemoteHost=
+Service=login
+TTY=tty1
+Leader=900
+Timestamp=Tue 2026-12-08 07:00:00 -03

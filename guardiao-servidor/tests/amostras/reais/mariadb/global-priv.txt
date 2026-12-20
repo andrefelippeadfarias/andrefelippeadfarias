@@ -1,0 +1,8 @@
+mariadb.sys	localhost	mysql_native_password	1
+root	localhost	mysql_native_password	0
+mysql	localhost	mysql_native_password	0
+sem_senha	%	mysql_native_password	1
+com_senha	localhost	mysql_native_password	0
+via_socket	localhost	unix_socket	1
+app loja	192.0.2.%	mysql_native_password	0
+	localhost	mysql_native_password	1

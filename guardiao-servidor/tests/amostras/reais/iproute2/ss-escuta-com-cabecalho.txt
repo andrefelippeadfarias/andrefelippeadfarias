@@ -1,0 +1,11 @@
+Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                   
+udp   UNCONN 0      0          127.0.0.1:15353      0.0.0.0:*    users:(("servico de test",pid=3448,fd=3))
+udp   UNCONN 0      0            0.0.0.0:15354      0.0.0.0:*    users:(("servico de test",pid=3448,fd=4))
+udp   UNCONN 0      0            0.0.0.0:15355      0.0.0.0:*    users:(("a (b",pid=3493,fd=3))           
+tcp   LISTEN 0      4096       127.0.0.1:33895      0.0.0.0:*    users:(("environment-man",pid=358,fd=19))
+tcp   LISTEN 0      5          127.0.0.1:18080      0.0.0.0:*    users:(("python3",pid=3442,fd=3))        
+tcp   LISTEN 1      5          127.0.0.1:18084      0.0.0.0:*    users:(("servico de test",pid=3448,fd=5))
+tcp   LISTEN 0      512        127.0.0.1:35161      0.0.0.0:*    users:(("claude",pid=366,fd=11))         
+tcp   LISTEN 0      5            0.0.0.0:18081      0.0.0.0:*    users:(("python3",pid=3443,fd=3))        
+tcp   LISTEN 1      5            0.0.0.0:18085      0.0.0.0:*    users:(("a (b",pid=3493,fd=4))           
+tcp   LISTEN 0      128          0.0.0.0:2024       0.0.0.0:*                                             

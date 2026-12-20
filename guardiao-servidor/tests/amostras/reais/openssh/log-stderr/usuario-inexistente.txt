@@ -1,0 +1,3 @@
+Invalid user naoexiste_guardiao from 127.0.0.1 port 42446
+Failed password for invalid user naoexiste_guardiao from 127.0.0.1 port 42446 ssh2
+Connection closed by invalid user naoexiste_guardiao 127.0.0.1 port 42446 [preauth]

@@ -1,0 +1,15 @@
+# Dispara a rotina noturna do guardião todo dia por volta das 03:30 (hora do servidor).
+
+[Unit]
+Description=Guardiao do Servidor: agenda da rotina noturna
+
+[Timer]
+OnCalendar=*-*-* 03:30:00
+# Espalha o início em até 20 minutos.
+RandomizedDelaySec=20min
+# Se o servidor estava desligado na hora, roda assim que ligar.
+Persistent=true
+Unit=guardiao-noturno.service
+
+[Install]
+WantedBy=timers.target

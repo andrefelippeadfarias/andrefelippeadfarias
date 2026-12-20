@@ -1,0 +1,58 @@
+# Painel do Guardião no navegador (docs/painel.md, seções 2 e 6).
+# Instalado em /etc/systemd/system/guardiao-painel.service pelo instalar.sh.
+# Outro processo, sem poderes: só lê o que o vigia publica e deixa pedidos numa fila.
+# Escuta só em 127.0.0.1 (fixo no código); o acesso de fora é por túnel SSH ou proxy.
+
+[Unit]
+Description=Painel do Guardiao do Servidor (so em 127.0.0.1)
+Requires=guardiao-painel-pastas.service
+After=guardiao-painel-pastas.service guardiao.service
+
+[Service]
+Type=simple
+User=guardiao-painel
+Group=guardiao-painel
+ExecStart=/usr/bin/python3 -E -s -B -m guardiao.painel --troca /run/guardiao-painel --senha /var/lib/guardiao-painel/senha.json
+WorkingDirectory=/opt/guardiao
+Environment=PYTHONUNBUFFERED=1
+Restart=on-failure
+RestartSec=5
+
+# Endurecimento
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+# Reforço da regra "só 127.0.0.1": nada entra nem sai fora do próprio servidor.
+IPAddressDeny=any
+IPAddressAllow=localhost
+SystemCallFilter=@system-service
+SystemCallArchitectures=native
+UMask=0077
+MemoryMax=150M
+CPUQuota=20%
+TasksMax=64
+# Só grava na fila de pedidos; lê a saída do vigia e o arquivo da senha.
+ReadWritePaths=/run/guardiao-painel/pedidos
+ReadOnlyPaths=/run/guardiao-painel/saida /var/lib/guardiao-painel
+# ProcSubset=pid, ProtectProc=invisible e PrivateNetwork=yes ficam de fora de propósito:
+# os sinais vitais leem /proc/stat, /proc/meminfo, /proc/net/dev e companhia (esconderiam tudo),
+# e com rede particular o painel não escutaria no 127.0.0.1 do servidor.
+
+[Install]
+WantedBy=multi-user.target

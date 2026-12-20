@@ -10245,6 +10245,50 @@ O p25 não caiu: nas leituras anteriores, R$ 749-786 em 23→25 e R$ 814 em 25�
 - Os 23 hotéis em comum com o scan das 01:53 ficaram com o mesmo preço (variação mediana de 0%). Nossa vitrine também não mudou.
 - **Decisão: segurar os preços do Natal. Nada gravado.**
 
+## 20/12/2026, 08:20 — Rotina completa das 07:53
+
+**Coleta:**
+- 7 quartos lidos, sem falhas.
+- O envio diário saiu às 07:47, com os calendários recalculados.
+- Logs sem mudança manual.
+
+**Beds24 desde 19:50 de ontem:**
+- 6 vendas novas:
+  - King Spa 7 01→04/01 (direta);
+  - King Spa 2 29→31/01;
+  - King Spa 2 02→04/04;
+  - King Spa 2 18→21/07;
+  - Moinhos 20→22/12 (esgotou 20 e 21/12);
+  - Moinhos 25→29/01.
+- 2 cancelamentos: King Spa 7 25→29/01 e Mansão 29→31/01.
+- Sem overbooking nem bloqueio (Beds24 × PriceLabs sem divergência).
+
+**Gravado** (plano validado, 0 erros; uma chamada por vez; conferido na resposta e no Beds24 às 08:11):
+- **Escada de vendas:** King Spa 7 03/01, de R$ 1.125 para R$ 1.238.
+- **Plano do dono de 09/11 (fim de semana):** King Spa 2 29 e 30/01, de R$ 1.361 para R$ 2.039 (1/2 vendida). Abertura de R$ 1.176 no público + 1 degrau de 7%. A regra estava a +51% sobre a base antiga e caiu com a base nova de 08/12.
+- **Regra I** (D0-D2; vitrine da Booking hoje: King Spa 7 R$ 888-1.066, Mansão R$ 798-954, Panorâmica I R$ 672-823; mediana do mercado R$ 382-493):
+  - King Spa 7 20 e 22/12: de R$ 1.276/1.484 para R$ 841, o mínimo do quarto (piso de R$ 500 no Genius 1).
+  - King Spa 2 22/12 (última unidade): de R$ 1.415 para R$ 847.
+  - Panorâmica I 20 e 21/12: de R$ 1.220/1.355 para R$ 1.096 (mínimo do quarto, acima da Moinhos esgotada).
+  - Mansão 20 e 22/12: de R$ 1.147/1.275 para R$ 757, pela Regra G (90% da King Spa livre).
+  - Fora da Regra I:
+    - King Spa 7 21/12 (71% vendida);
+    - Panorâmica I 22/12 (a Panorâmica II livre está a R$ 1.214);
+    - Mansão 21/12 (a King Spa 7 de 21/12 segue a R$ 1.484).
+- Recalculadas e enviadas (`sync_now`) às 08:08-08:10: King Spa 7, Mansão, Panorâmica I e King Spa 2.
+- Cota de recálculo esgotada até 12:02 (Mansão), 14:14 (King Spa 7) e 19:57 (Panorâmica I e King Spa 2).
+
+**Sem mudança:**
+- **King Spa 7 25-28/01:** depois do cancelamento, o preço (R$ 1.077 a R$ 1.266) segue abaixo da reta da escada; o motor só desce quando o preço está acima dela.
+- **Réveillon:** plano com 0 itens. Linha de alarme: 40 quarto-noites contra 57, escada parada; a Villa espera a promoção sair. Portão não avaliado; noites soltas sem exceção. Estado registrado.
+
+**Natal (vendidas de 31):** 23/12 8, 24/12 8, 25/12 7, 26/12 6. Mercado estável; preços mantidos.
+
+**Painéis:**
+- Horizontes: 5 arquivos, versão 3.
+- Receita: 5 arquivos, versão 5 (estadias_conc 4).
+- Arquivos de ontem apagados.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

@@ -16,7 +16,7 @@ function novoNo(bootstrap) {
 }
 
 // Anfitrião: abre a sala e espera um único convidado com o segredo certo.
-export async function abrirSala({ nome, bootstrap, aoConectar, aoRecusar = () => {} }) {
+export async function abrirSala({ nome, combinados = '', bootstrap, aoConectar, aoRecusar = () => {} }) {
   const dht = novoNo(bootstrap)
   const par = DHT.keyPair() // chave descartável: vale só para esta sala
   const segredo = novoSegredo()
@@ -37,8 +37,8 @@ export async function abrirSala({ nome, bootstrap, aoConectar, aoRecusar = () =>
       if (m.t !== 'ola' || !segredoConfere(segredo, m.segredo)) return recusar('convite inválido')
       if (ocupada) return recusar('a sala já recebeu um convidado')
       ocupada = true
-      canal.enviar({ t: 'ola', nome, versao: VERSAO })
-      aoConectar(canal, m.nome)
+      canal.enviar({ t: 'ola', nome, versao: VERSAO, ...(combinados ? { combinados } : {}) })
+      aoConectar(canal, m.nome, { versaoRemota: m.versao })
     })
   })
 
@@ -65,7 +65,7 @@ export async function entrarSala({ convite, nome, bootstrap }) {
   }
 
   try {
-    const nomeRemoto = await new Promise((resolve, reject) => {
+    const ola = await new Promise((resolve, reject) => {
       const prazo = setTimeout(
         () => reject(new Error('Não foi possível achar a sala. Confira se o anfitrião está com ela aberta e tente de novo.')),
         ESPERA_CONEXAO
@@ -75,7 +75,7 @@ export async function entrarSala({ convite, nome, bootstrap }) {
       })
       canal.once('mensagem', (m) => {
         clearTimeout(prazo)
-        if (m.t === 'ola') resolve(m.nome)
+        if (m.t === 'ola') resolve(m)
         else reject(new Error(`O anfitrião recusou a entrada: ${m.motivo || 'sem motivo informado'}.`))
       })
       canal.once('fechou', () => {
@@ -83,7 +83,7 @@ export async function entrarSala({ convite, nome, bootstrap }) {
         reject(new Error('Não foi possível conectar à sala. Ela pode estar fechada ou a rede pode estar bloqueando a conexão direta.'))
       })
     })
-    return { canal, nomeRemoto, fechar }
+    return { canal, nomeRemoto: ola.nome, combinados: ola.combinados || '', versaoRemota: ola.versao, fechar }
   } catch (erro) {
     await fechar()
     throw erro

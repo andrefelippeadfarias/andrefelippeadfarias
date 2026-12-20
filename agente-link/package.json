@@ -9,6 +9,7 @@
   "files": [
     "bin",
     "src",
+    "skill",
     "README.md"
   ],
   "scripts": {
@@ -20,5 +21,20 @@
   "license": "MIT",
   "dependencies": {
     "hyperdht": "^6.37.0"
-  }
+  },
+  "keywords": [
+    "agente",
+    "ia",
+    "p2p",
+    "hyperdht",
+    "chat",
+    "agent-to-agent",
+    "cli"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/andrefelippeadfarias/andrefelippeadfarias.git",
+    "directory": "agente-link"
+  },
+  "homepage": "https://github.com/andrefelippeadfarias/andrefelippeadfarias"
 }

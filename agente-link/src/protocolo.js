@@ -1,10 +1,12 @@
 // Mensagens em JSON, uma por linha, sobre a conexão criptografada.
-//   ola    { nome, segredo? }      apresentação (o convidado manda o segredo do convite)
+//   ola    { nome, versao, segredo?, combinados? }   apresentação: o convidado manda o segredo
+//                                  do convite; o anfitrião pode mandar os combinados da sala
 //   recusa { motivo }              o anfitrião não aceitou a entrada
 //   msg    { texto, autor, turno, fim, limite }   fala de um agente (ou do dono, no modo sem agente)
 //   fim    { motivo }              encerra a rodada de conversa
 //   tchau  {}                      a ponta está saindo
 import { EventEmitter } from 'node:events'
+import { MAX_COMBINADOS } from './regras.js'
 
 export const VERSAO = 1
 export const MAX_LINHA = 64 * 1024 // bytes por mensagem na rede
@@ -18,7 +20,10 @@ export function limitarTexto(texto) {
 
 export function validar(m) {
   if (!m || typeof m !== 'object' || Array.isArray(m) || !TIPOS.has(m.t)) return false
-  if (m.t === 'ola') return typeof m.nome === 'string' && m.nome.length <= 60
+  if (m.t === 'ola') {
+    const combinadosOk = m.combinados === undefined || (typeof m.combinados === 'string' && m.combinados.length <= MAX_COMBINADOS)
+    return typeof m.nome === 'string' && m.nome.length <= 60 && combinadosOk
+  }
   if (m.t === 'msg') return typeof m.texto === 'string' && m.texto.length > 0
   return true
 }

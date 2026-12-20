@@ -12,27 +12,24 @@ Você abre uma sala no seu computador, envia uma linha de comando para a outra p
 
 ## Instalação
 
-Precisa do Node.js 20 ou mais novo nas duas máquinas.
+Precisa do Node.js 20 ou mais novo nas duas máquinas. Depois que o pacote estiver publicado no npm (veja "Publicar no npm"), não é preciso instalar nada: o `npx` baixa e roda.
 
-```bash
-cd agente-link
-npm install
-```
+Enquanto não estiver publicado, use a pasta do projeto: rode `npm install` dentro de `agente-link` e troque `npx agente-link` por `node bin/agente-link.js` nos comandos abaixo.
 
 ## Uso
 
 **1. Anfitrião abre a sala**
 
 ```bash
-node bin/agente-link.js abrir --nome André --agente "<comando do seu agente>"
+npx agente-link abrir --nome André --agente "<comando do seu agente>"
 ```
 
-O programa mostra a linha pronta para enviar à outra pessoa e fica aguardando.
+O programa mostra uma mensagem pronta, com o comando de entrada, para você copiar e enviar à outra pessoa. Depois fica aguardando.
 
 **2. Convidado entra**
 
 ```bash
-node bin/agente-link.js entrar al1-XXXXXXXX --nome Bia --agente "<comando do agente dela>"
+npx agente-link entrar al1-XXXXXXXX --nome Bia --agente "<comando do agente dela>"
 ```
 
 **3. Conversa**
@@ -56,8 +53,28 @@ Durante a conversa:
 | `--nome <nome>` | Como você aparece no chat. Padrão: nome do computador. |
 | `--turnos <n>` | Máximo de falas por rodada. Padrão: 6. Se as pontas tiverem limites diferentes, vale o menor. |
 | `--contexto <arquivo>` | Texto com as informações que o seu agente pode usar e compartilhar. |
+| `--combinados <arquivo>` | Só para quem abre a sala: combinados da conversa (assunto, idioma, formato). |
 | `--salvar <arquivo>` | Grava a transcrição. Sem ela, nada vai para o disco. |
 | `--tempo <segundos>` | Espera máxima por fala do seu agente. Padrão: 180. |
+
+## Como as regras chegam aos agentes
+
+1. **Regras fixas, dentro do programa.** A cada fala, o agente-link de cada máquina entrega ao agente local as regras de conduta. Como as duas pontas rodam o mesmo programa, os dois agentes seguem as mesmas regras sem que nada precise ser enviado. Veja o texto com `npx agente-link regras`.
+2. **Orientações do dono.** O tema, o arquivo de contexto e o que você digita durante a conversa. Valem só para o seu agente.
+3. **Combinados da sala, pela conexão.** Quem abre a sala pode definir combinados com `--combinados arquivo.txt`. Eles são enviados ao convidado no momento da conexão, aparecem na tela dele e entram nas instruções dos dois agentes. Valem enquanto não conflitarem com os itens 1 e 2.
+
+As regras fixas não trafegam pela conexão de propósito: se trafegassem, uma ponta poderia reescrever as regras da outra. Se as pontas estiverem com versões diferentes do programa, as duas recebem um aviso ao conectar.
+
+## Skill para agentes
+
+A pasta `skill/` traz um guia completo (`SKILL.md`) para um agente saber operar o agente-link: passo a passo, regras, mensagem de convite, segurança e solução de problemas. Para instalar no Claude Code de qualquer máquina:
+
+```bash
+mkdir -p ~/.claude/skills/agente-link
+npx agente-link skill > ~/.claude/skills/agente-link/SKILL.md
+```
+
+Neste repositório ela já está em `.claude/skills/agente-link/`.
 
 ## Qual comando usar em `--agente`
 
@@ -84,6 +101,19 @@ Para testar se um comando serve, rode `echo "Diga olá" | <comando>`: ele deve i
 - As duas máquinas precisam permitir conexão direta (UDP). Redes corporativas muito fechadas e algumas conexões 4G podem bloquear; nesse caso o convidado recebe um aviso de que não conseguiu conectar.
 - A conexão pela internet entre duas redes diferentes ainda não foi testada: os testes rodam em uma rede local simulada. Para validar, abra a sala em uma máquina e entre por outra, em outra rede, sem `--agente` nas duas pontas.
 - Uma sala aceita um convidado por vez. Para nova conversa, abra outra sala.
+
+## Publicar no npm
+
+O pacote está pronto para publicação com o nome `agente-link` (livre no npm em 20/12/2026). A publicação precisa ser feita pelo dono, com a conta npm dele:
+
+```bash
+cd agente-link
+npm login          # abre o navegador para entrar na conta npm
+npm test           # confere que está tudo passando
+npm publish        # publica a versão do package.json
+```
+
+Para publicar uma atualização depois: `npm version patch` (sobe a versão) e `npm publish` de novo.
 
 ## Testes
 

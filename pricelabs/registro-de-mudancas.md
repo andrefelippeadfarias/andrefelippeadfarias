@@ -10375,6 +10375,25 @@ O p25 não caiu: nas leituras anteriores, R$ 749-786 em 23→25 e R$ 814 em 25�
 
 **Natal (vendidas de 31):** 23/12 8, 24/12 10, 25/12 9, 26/12 7.
 
+## 20/12/2026, 18:55 — Pedido do dono: Villa no topo do mercado só hoje (sem roupa de cama)
+
+**Pedido (literal):** "Então vamos subir o valor da Vila Doce Amor hoje para o top de mercado, para a gente conseguir organizar os quartos aqui, pois a gente está sem roupa de cama, então eu preciso que você aumente o valor no topo de mercado de todas as suítes. Só na data de hoje para amanhã, só na diária de domingo."
+
+**Encontrado antes de gravar:**
+- Às 18:02 BRT, outra gravação pela API (fora desta sessão) pôs preço fixo de R$ 1.082 nas 3 suítes da Villa em 20/12, com o motivo "Topo de mercado (P90) - sem roupa de cama, domingo 20/12".
+- R$ 1.082 é o valor enviado. Na Booking isso dá uns R$ 750 (fator de hoje 0,696), abaixo do topo.
+- No Beds24 às 18:51, King Spa 2 e Mansão estavam a R$ 1.082; a King Spa 7 seguia a R$ 841.
+
+**Gravado** (ordem `dono-2026-12-20-villa-topo-domingo`; validado, 0 erros; uma por vez; conferido na resposta):
+- King Spa 7, King Spa 2 e Mansão em 20/12: ~R$ 1.550 enviados (preço fixo + piso = teto).
+- Equivale ao topo do mercado de domingo na Booking: R$ 1.080 por noite (chalé com hidro mais caro da busca; Vila Grega R$ 1.054).
+
+**Envio aos canais:**
+- Mansão: recalculada (R$ 1.548). O `sync_now` foi recusado (limite diário de envios do quarto).
+- King Spa 2: sem cota de recálculo até 19:57.
+- As duas vão às 21:03, quando o limite de envios zera (tarefa agendada).
+- King Spa 7: sem recálculo até 08:08 de amanhã. Continua a R$ 841 nos canais hoje, com 1 suíte livre. Se for preciso fechar, só a recepção pelo Beds24 ou pela extranet (a skill não tem acesso de escrita no Beds24).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

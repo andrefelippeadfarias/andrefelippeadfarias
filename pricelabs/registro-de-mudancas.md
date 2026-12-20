@@ -10191,6 +10191,32 @@ O p25 não caiu: nas leituras anteriores, R$ 749-786 em 23→25 e R$ 814 em 25�
 - Janeiro: 13,5% vendido, R$ 95 mil.
 - A lista de reservas do PriceLabs ainda não trazia as vendas da noite (612 linhas): elas entram na atualização das 07:53.
 
+## 19/12/2026, 23:05 — Avaliação noturna do Natal (22:53)
+
+**Beds24 desde 19:50:**
+- Nada mudou no Natal.
+- Fora do Natal, 3 vendas novas:
+  - King Spa 7 01→04/01 (direta);
+  - King Spa 2 29→31/01 (Booking);
+  - Moinhos 20→22/12 (Booking), que esgotou 20 e 21/12.
+- Cancelada: Mansão 29→31/01 (Booking). A suíte de entrada de 29-30/01 continua como está.
+- As noites do Réveillon não pedem ação urgente.
+- Os ajustes de pace e do Réveillon ficam para a rotina das 07:53, que roda antes do envio diário. À noite não se recalcula.
+
+**Natal (vendidas de 31):** 23/12 8, 24/12 8, 25/12 7, 26/12 6 (sem mudança).
+
+**Scan da Booking (leitor barato, 0 erros):**
+- p25 das suítes com hidro:
+  - 23→25/12: de R$ 786 para R$ 611 por noite;
+  - 25→27/12: de R$ 852 para R$ 767.
+- Os mesmos hotéis dos dois scans (17 e 13 em comum) tiveram variação mediana de 0%. A queda veio de pousadas mais simples que entraram na lista de 10 resultados (Impera, Velinn, Nossa Casinha, AlpenRose), não de corte de preço.
+- **Decisão: segurar todos os preços do Natal.** Moinhos e Panorâmica II já estão no limite do dono (R$ 500/555 líquidos) e abaixo do p25. Afrodite fica acima da Panorâmica I pela ordem do Recanto. As King Spa e a Panorâmica I estão na escada de vendas. A Mansão 23-24/12 está na base da venda cancelada, e a Mansão 25-26/12 fica em R$ 920 (público ~R$ 650, perto da mediana de R$ 697).
+- **Vitrine** (público ÷ enviado):
+  - Villa: 0,706.
+  - Panorâmicas e Afrodite: 0,575.
+  - Moinhos: 0,486, cerca de 15% abaixo das outras suítes do Recanto, igual ao scan das 01:53 (provável tarifa mais barata só desse quarto na Booking). Dentro da faixa de segurança (0,42 a 0,72).
+- **Nada gravado.**
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

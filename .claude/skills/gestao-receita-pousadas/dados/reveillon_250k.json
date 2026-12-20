@@ -209,18 +209,18 @@
  },
  "pacotes": {
   "Recanto": {
-   "reveillon": 0,
+   "reveillon": -1,
    "fds": 0
   },
   "Villa": {
-   "reveillon": 3,
-   "fds": 0
+   "reveillon": 1,
+   "fds": 1
   },
   "total": {
-   "reveillon": 3,
-   "fds": 0
+   "reveillon": 0,
+   "fds": 1
   },
-  "contados_em": "2026-12-12"
+  "contados_em": "2026-12-20"
  },
  "gravado_fds": {
   "Recanto": "2026-12-10T02:30:59Z",
@@ -236,7 +236,7 @@
    "em": null
   }
  },
- "atualizado_em": "2026-12-12",
+ "atualizado_em": "2026-12-20",
  "bonus_marco": {
   "ativo": false,
   "em": null

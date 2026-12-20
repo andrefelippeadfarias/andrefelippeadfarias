@@ -16783,7 +16783,7 @@
      "Q7": 763.2
     },
     "2026-12-20": {
-     "Q7": 1087.56
+     "Q7": 887.22
     },
     "2026-12-21": {
      "Q7": 1087.56
@@ -16868,10 +16868,21 @@
      "para": 829.98,
      "prova": "Venda nova Booking (Moinhos 22→23/12): 3 de 7 vendidas no Beds24 às 10:53 BRT",
      "nota": "Recalculada e enviada às 10:57."
+    },
+    {
+     "em": "2026-12-20T16:55Z",
+     "noites": [
+      "2026-12-20"
+     ],
+     "quarto": "Q7",
+     "de": 1087.56,
+     "para": 887.22,
+     "prova": "Cancelamento Booking (Moinhos 20→22/12): 5 de 7 vendidas hoje no Beds24 às 13:53 BRT",
+     "nota": "Recalculada e enviada às 13:55."
     }
    ],
    "degrau_atual": {
-    "2026-12-20": "ultima unidade",
+    "2026-12-20": "5-6",
     "2026-12-21": "ultima unidade",
     "2026-12-22": "3-4"
    }
@@ -17368,7 +17379,7 @@
    },
    "precos_enviados": {
     "2026-12-23": {
-     "VK7": 1247.4,
+     "VK7": 1426.95,
      "VK2": 1036.15,
      "Balcony": 762.42,
      "Q7": 1202.04,
@@ -17377,7 +17388,7 @@
      "Afrodite": 1377.6
     },
     "2026-12-24": {
-     "VK7": 1247.4,
+     "VK7": 1426.95,
      "VK2": 1189.32,
      "Balcony": 762.42,
      "Q7": 1202.04,
@@ -17408,7 +17419,8 @@
     "2026-12-25": {
      "Double": 1819.84,
      "VK2": 1108.23,
-     "VK7": 1105.65
+     "VK7": 1105.65,
+     "Afrodite": 1831.2
     },
     "2026-12-26": {
      "Double": 1819.84,
@@ -17425,7 +17437,8 @@
      "VK7": 1086.75,
      "Balcony": 762.42,
      "Double": 1220.12,
-     "VK2": 1036.15
+     "VK2": 1036.15,
+     "Afrodite": 1377.6
     }
    },
    "passos": [
@@ -17879,6 +17892,23 @@
       }
      },
      "nota": "Cancelamento de reserva direta (20→24/12) deixou a King Spa 2 com 1/2 em 23/12 (era 2/2). Desce o degrau de R$ 1.189,32 à base de R$ 1.036,15. 24/12 segue a R$ 1.189 (1/2, a venda 23→25 continua). Validado; sem recálculo até 19:57 (cota): vai na rotina das 19:53."
+    },
+    {
+     "em": "2026-12-20T16:54Z",
+     "passo": "escada: 2º degrau da King Spa 7 em 23-24/12; Afrodite 24-25/12 esgotada",
+     "quartos": [
+      "VK7",
+      "Afrodite"
+     ],
+     "precos": {
+      "2026-12-23": {
+       "VK7": 1426.95
+      },
+      "2026-12-24": {
+       "VK7": 1426.95
+      }
+     },
+     "nota": "King Spa 7: venda nova 23→25 (Booking, 20/12 ~13h) sobe mais um degrau, de R$ 1.247,40 a R$ 1.426,95 (+14,4%; base R$ 1.086,75); 23/12 5/7, 24/12 4/7. Afrodite: venda 24→26 (Booking) a R$ 1.377,60 / R$ 1.831,20 vira a base; a suíte (1 unidade) esgotou nas duas noites, sem preço a mexer. Regra G atendida. Cota da King Spa 7 até 14:14: conferência às 14:20."
     }
    ],
    "como_desfazer": "Voltar cada noite ao preço de precos_antes (Villa) e retirar a ordem.",

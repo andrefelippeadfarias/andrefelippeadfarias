@@ -10324,6 +10324,24 @@ O p25 não caiu: nas leituras anteriores, R$ 749-786 em 23→25 e R$ 814 em 25�
   - King Spa 2: R$ 847 em 20 e 21/12 e R$ 1.036 em 23/12. Já chegou sem recálculo nosso (o PriceLabs enviou sozinho entre 10:57 e 12:08); não precisa esperar as 19:57.
   - Vendas novas no inventário, para a rotina das 13:53: King Spa 2 22/12 (2 → 1 livre) e King Spa 7 23/12 (Natal, 3 → 2 livres).
 
+## 20/12/2026, 14:00 — Rotina das 13:53
+
+**Beds24 desde 10:48:**
+- Natal:
+  - King Spa 7 23→25/12 (Booking): 23/12 5/7, 24/12 4/7.
+  - Afrodite 24→26/12 (Booking): esgotou 24 e 25/12.
+- Moinhos: 21→23/12 nova e 20→22/12 cancelada. Hoje 5/7, 21/12 6/7, 22/12 4/7.
+- Panorâmica I hoje: 1 direta (mais 1 consulta do Airbnb, que não é reserva). Fica 4/6.
+- Mais 2 vendas em 22/12: King Spa 7 (5/7) e King Spa 2 (1/2). Na King Spa 7, o corte da Regra I já está no mínimo do quarto (R$ 841): nada a mudar.
+- Nova: King Spa 7 09/05.
+- Logs: só gravações da skill.
+
+**Gravado** (validado, 0 erros; uma por vez; conferido na resposta):
+- **King Spa 7 23 e 24/12** (Natal): 2º degrau da escada, de R$ 1.247 a R$ 1.427 (+14,4%). Cota do quarto até 14:14; conferência no canal às 14:20 (tarefa agendada).
+- **Moinhos 20/12** (ordem `dono-2026-12-14-moinhos-763`): o cancelamento deixou 5/7; desce da última unidade (R$ 1.088) ao degrau de 5-6 (R$ 887). Recalculada e enviada às 13:55.
+
+**Natal (vendidas de 31):** 23/12 8, 24/12 10, 25/12 8, 26/12 6.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

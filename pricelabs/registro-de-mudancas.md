@@ -10348,6 +10348,33 @@ O p25 não caiu: nas leituras anteriores, R$ 749-786 em 23→25 e R$ 814 em 25�
 - King Spa 7 recalculada (cota reaberta às 14:14; 3/3 até 16:53) e enviada (`sync_now`).
 - Conferido no Beds24 às 14:22: R$ 1.427 em 23 e 24/12.
 
+## 20/12/2026, 17:00 — Rotina das 16:53
+
+**Beds24 desde 13:48:**
+- Troca de quarto pela recepção: a reserva 20→23/12 passou da Panorâmica II para a Panorâmica I.
+  - Panorâmica I: esgotou hoje; 21/12 4/6; 22/12 3/6.
+  - Panorâmica II: reabriu 1 em 20 e 21/12 e 2 em 22/12.
+- Vendas novas:
+  - Panorâmica I 21/12;
+  - King Spa 2 hoje (1 livre);
+  - King Spa 7 hoje (2 livres);
+  - Panorâmica II 28→30/12;
+  - Natal: King Spa 7 25→27/12.
+- Moinhos 25→29/01: uma reserva cancelada e outra nova nas mesmas noites (sem efeito).
+- Cancelada: Panorâmica II 29/06.
+- Logs: só gravações da skill.
+
+**Gravado** (validado, 0 erros; uma por vez; conferido na resposta e no Beds24 às 16:58):
+- **King Spa 7 25 e 26/12** (Natal): 2º degrau, de R$ 1.266 a R$ 1.455 (+14,9%).
+- **Panorâmica II 21/12** (ordem do Recanto): reaberta a R$ 1.353, acima da Panorâmica I (R$ 1.096); vai a R$ 1.094, entre a Moinhos (R$ 1.088) e a Panorâmica I.
+- Os dois quartos recalculados e enviados às 16:56. A King Spa 7 fica sem recálculo até 08:08 de amanhã.
+
+**Sem mudança:**
+- Panorâmica II hoje: R$ 1.214, acima da Moinhos (R$ 887); a Panorâmica I está esgotada.
+- Panorâmica II 28-29/12: D8-D9, fora do motor.
+
+**Natal (vendidas de 31):** 23/12 8, 24/12 10, 25/12 9, 26/12 7.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

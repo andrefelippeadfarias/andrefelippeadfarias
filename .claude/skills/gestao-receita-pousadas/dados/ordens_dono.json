@@ -17397,7 +17397,7 @@
      "Afrodite": 1377.6
     },
     "2026-12-25": {
-     "VK7": 1266.3,
+     "VK7": 1455.3,
      "VK2": 1270.41,
      "Balcony": 919.56,
      "Q7": 1326.06,
@@ -17406,7 +17406,7 @@
      "Afrodite": 1831.2
     },
     "2026-12-26": {
-     "VK7": 1266.3,
+     "VK7": 1455.3,
      "VK2": 1270.41,
      "Balcony": 919.56,
      "Q7": 1326.06,
@@ -17909,6 +17909,22 @@
       }
      },
      "nota": "King Spa 7: venda nova 23→25 (Booking, 20/12 ~13h) sobe mais um degrau, de R$ 1.247,40 a R$ 1.426,95 (+14,4%; base R$ 1.086,75); 23/12 5/7, 24/12 4/7. Afrodite: venda 24→26 (Booking) a R$ 1.377,60 / R$ 1.831,20 vira a base; a suíte (1 unidade) esgotou nas duas noites, sem preço a mexer. Regra G atendida. Cota da King Spa 7 até 14:14: conferência às 14:20."
+    },
+    {
+     "em": "2026-12-20T19:55Z",
+     "passo": "escada: 2º degrau da King Spa 7 em 25-26/12",
+     "quartos": [
+      "VK7"
+     ],
+     "precos": {
+      "2026-12-25": {
+       "VK7": 1455.3
+      },
+      "2026-12-26": {
+       "VK7": 1455.3
+      }
+     },
+     "nota": "Venda nova 25→27 (Booking, 20/12 ~16h): de R$ 1.266,30 a R$ 1.455,30 (+14,9%; base R$ 1.105,65); 25/12 3/7, 26/12 2/7. Regra G atendida (Mansão R$ 920 abaixo de 90% da King Spa 2 livre, R$ 1.270). Recalculada e enviada às 16:56."
     }
    ],
    "como_desfazer": "Voltar cada noite ao preço de precos_antes (Villa) e retirar a ordem.",

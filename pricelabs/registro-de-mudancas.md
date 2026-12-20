@@ -10217,6 +10217,23 @@ O p25 não caiu: nas leituras anteriores, R$ 749-786 em 23→25 e R$ 814 em 25�
   - Moinhos: 0,486, cerca de 15% abaixo das outras suítes do Recanto, igual ao scan das 01:53 (provável tarifa mais barata só desse quarto na Booking). Dentro da faixa de segurança (0,42 a 0,72).
 - **Nada gravado.**
 
+## 20/12/2026, 02:05 — Avaliação noturna do Natal (01:53)
+
+**Beds24 desde 22:48:**
+- Nada mudou no Natal.
+- Fora dele:
+  - nova: Moinhos 25→29/01 (Booking);
+  - nova: King Spa 2 02→04/04 (Booking);
+  - cancelada: King Spa 7 25→29/01 (Booking). É a venda que levou aos degraus das 16:53; a descida fica para a rotina das 07:53, sem recálculo à noite.
+
+**Natal (vendidas de 31):** 23/12 8, 24/12 8, 25/12 7, 26/12 6.
+
+**Scan da Booking (0 erros):**
+- p25 com hidro: R$ 786 (23→25) e R$ 801 (25→27); a mediana voltou a ~R$ 1.450-1.530.
+- Os mesmos hotéis das 22:53 (19 e 18 em comum) tiveram variação mediana de 0%. Isso confirma que a queda das 22:53 era a composição da lista.
+- Nossa vitrine não mudou.
+- **Decisão: segurar todos os preços do Natal. Nada gravado.**
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

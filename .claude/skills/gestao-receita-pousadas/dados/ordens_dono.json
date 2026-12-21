@@ -17413,7 +17413,7 @@
      "Balcony": 919.56,
      "Q7": 1516.86,
      "Q2": 1333.3,
-     "Double": 1819.84,
+     "Double": 2005.96,
      "Afrodite": 1831.2
     },
     "2026-12-26": {
@@ -17973,6 +17973,19 @@
       }
      },
      "nota": "Vendas novas Booking 23→25 e 25→27 (20/12 ~20-22h). 23-24: base R$ 1.202,04; degrau limitado pela ordem do Recanto (Moinhos ≤ Panorâmica II R$ 1.213,90, 2 livres) → R$ 1.211,58. 25-26: base R$ 1.326,06; Panorâmica II esgotada; 1º degrau +14,4% → R$ 1.516,86 (abaixo da Panorâmica I R$ 1.819,84). Gravado à noite sem recálculo: vai no envio automático."
+    },
+    {
+     "em": "2026-12-21T13:57Z",
+     "passo": "escada: Panorâmica I 25/12 no ticket ideal depois da venda nova 25→27",
+     "quartos": [
+      "Double"
+     ],
+     "precos": {
+      "2026-12-25": {
+       "Double": 2005.96
+      }
+     },
+     "nota": "Venda nova 25→27 (Booking, 21/12 manhã): Panorâmica I 3/6 em 25 e 26/12. 25/12 sobe um degrau limitado ao ticket ideal (precos_antes R$ 2.005,96; +10,2%; base R$ 1.819,84); Afrodite esgotada em 25/12. 26/12 fica em R$ 1.819,84: a Afrodite livre a R$ 1.831,20 limita (Panorâmica I < Afrodite). Validado (0 erros), recalculada e enviada às 10:58 BRT."
     }
    ],
    "como_desfazer": "Voltar cada noite ao preço de precos_antes (Villa) e retirar a ordem.",

@@ -10479,6 +10479,26 @@ O p25 não caiu: nas leituras anteriores, R$ 749-786 em 23→25 e R$ 814 em 25�
 
 **Natal (vendidas de 31):** 23/12 9, 24/12 11, 25/12 14, 26/12 12. Mercado estável: p50 com hidro R$ 1.444 (23→25) e R$ 1.399 (25→27). Preços mantidos; o 2º degrau da Moinhos 25-26/12 segue aguardando o dono.
 
+## 21/12/2026, 11:05 — Rotina leve (10:53)
+
+**Beds24 desde as 07:53:**
+- Panorâmica I 25→27/12 (Booking): nova, 3/6 nas duas noites.
+- King Spa 2 21/12 (Booking, D0): nova, 1/2; noite de hoje não sobe.
+- Panorâmica II 20/12: alterada (direta), noite passada.
+- Vigia: só o aviso conhecido de "reserva sem valor" (token do Beds24).
+
+**Natal (ordem `dono-2026-12-16-natal-decrescente`):**
+- Panorâmica I 25/12: de R$ 1.819,84 (base) para R$ 2.005,96, o ticket ideal (+10,2%; Afrodite esgotada na noite).
+- Panorâmica I 26/12: fica em R$ 1.819,84; a Afrodite livre a R$ 1.831,20 limita.
+- Validado (0 erros), recalculado e enviado (sync) às 10:58. A estadia de 2 noites foi mantida.
+
+**Conferências:**
+- Logs: só gravações da API.
+- Envio automático do dia às 08:37 nos 7 quartos.
+- Booking 22/12: Recanto 7562933 a R$ 510,11 (0,58 do enviado da Moinhos) e Villa 14824789 a R$ 526,72 (0,70 da Mansão); id, nome e endereço conferem.
+
+**Natal (vendidas de 31):** 23/12 9, 24/12 11, 25/12 15, 26/12 13.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

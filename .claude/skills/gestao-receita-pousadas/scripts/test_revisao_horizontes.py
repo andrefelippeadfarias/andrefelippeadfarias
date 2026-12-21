@@ -64,9 +64,16 @@ class TestLimites(unittest.TestCase):
 
     def test_teto_nunca_abaixo_do_piso_do_plano(self):
         # alvo de mercado abaixo do piso do plano (presa no piso): o teto para no piso
-        pn, tn, _ = rh.limites_novos(1088, 1085, 1660, 926, True, None, None)
+        pn, tn, _ = rh.limites_novos(1200, 1085, 1660, 926, True, None, None)
         self.assertGreaterEqual(tn, 1085)
         self.assertGreaterEqual(pn, 1085)
+
+    def test_passo_fundo_menor_que_2_por_cento_nao_prende_a_noite_no_piso(self):
+        # 21/12: noite a R$ 1.088 com o piso do plano em 1.087,56 e o alvo em 926 virava piso = teto = 1.087,56
+        self.assertIsNone(rh.limites_novos(1088, 1087.56, 1660, 926, True, None, None))
+        self.assertIsNone(rh.limites_novos(1644, 1085, 2000, 1476, True, None, None))   # teto 1.615,95: -1,7%
+        # a correção diária (fora da faixa) continua valendo mesmo pequena
+        self.assertIsNotNone(rh.limites_novos(1080, 1087.56, 1660, 926, False, None, None))
 
     def test_noite_fixa_anda_um_passo_de_preco_fixo(self):
         pn, tn, _ = rh.limites_novos(1500, 1085, 1660, 1100, True, 1500, 1500)

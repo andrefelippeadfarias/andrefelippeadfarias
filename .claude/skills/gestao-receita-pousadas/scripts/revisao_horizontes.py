@@ -388,14 +388,17 @@ def limites_novos(atual: float, lo: float, hi: float, alvo: float | None, fundo:
         return v, v, ("volta à faixa do plano" if (atual < lo - 0.5 or atual > hi + 0.5)
                       else "um passo de até 10% em direção ao alvo do plano")
     piso_n, teto_n = piso_v, teto_v
+    passo_fundo = False
     if atual > hi + 0.5:
         teto_n, como = hi, f"teto na faixa do plano (R$ {hi:.0f})"
     elif atual < lo - 0.5:
         piso_n, como = lo, f"piso na faixa do plano (R$ {lo:.0f})"
     elif fundo and alvo and atual > alvo * (1 + PASSO_MAX) + 0.5:
         teto_n, como = max(alvo * (1 + PASSO_MAX), atual * (1 - PASSO_MAX)), f"teto puxa até 10% rumo ao alvo do plano (R$ {alvo:.0f})"
+        passo_fundo = True
     elif fundo and alvo and atual < alvo * (1 - PASSO_MAX) - 0.5:
         piso_n, como = min(alvo * (1 - PASSO_MAX), atual * (1 + PASSO_MAX)), f"piso puxa até 10% rumo ao alvo do plano (R$ {alvo:.0f})"
+        passo_fundo = True
     else:
         return None
     # o piso do plano já traz os pisos do dono (vitrine de semana e de fds, padrão de qualidade): nenhum limite abaixo
@@ -404,6 +407,11 @@ def limites_novos(atual: float, lo: float, hi: float, alvo: float | None, fundo:
         teto_n = max(teto_n, lo)
         if teto_n < piso_n:
             piso_n = teto_n
+    # passo da revisão funda que quase não mexe no preço (< 2%, como no passo da noite fixa) não grava: com o alvo
+    # abaixo do piso do plano, o teto colava no piso e prendia a noite (21/12: 44 noites de março a R$ 1.087,56 fixos,
+    # sem a subida do PriceLabs até D60)
+    if passo_fundo and abs(efetivo(atual, piso_n, teto_n) - atual) < DESVIO_MIN * atual:
+        return None
     return piso_n, teto_n, como
 
 

@@ -10579,6 +10579,27 @@ O p25 não caiu: nas leituras anteriores, R$ 749-786 em 23→25 e R$ 814 em 25�
 - **Réveillon:** a medição de mercado que a ordem de 12/12 pede a partir de 21/12 não entrou na rotina das 07:53; feita às 20:10. A mediana com hidro não subiu, então nenhuma alta foi aplicada.
 - **Conferido:** as Panorâmicas a R$ 1.612 e R$ 1.654 em 20, 26 e 27/02 respeitam a regra vigente (decisão 2 do plano de 09/11: piso de fds de R$ 1.000 enviados até 28/02/2027).
 
+## 21/12/2026, 20:22 — "Aplicar plano todo": preços do plano de faturamento gravados
+
+**Pedido do dono (~20:15):** "Aplicar plano todo" (`pricelabs/plano-faturamento-2026-12-21.md`; ordens `dono-2026-12-21-plano-faturamento`, `dono-2026-12-21-reveillon-recanto` e `dono-2026-12-21-recanto-fds-jan-fev`). 58 noites em 6 quartos, 2 planos validados com 0 erros, uma chamada por vez, estadias mantidas.
+
+| Noites | Moinhos | Panorâmica II | Panorâmica I | Afrodite |
+|---|---|---|---|---|
+| 30 e 31/12 | 4.970 → 3.129 | 4.975 → 3.134 | 4.984 → 3.143 | 6.703 → 4.217 |
+| 01 e 02/01 | 3.253 → 1.908 | 3.333 → 1.910 | 3.412 → 1.913 | 3.931 → 2.302 |
+| Fds de 08-09, 15-16 e 29-30/01 | 1.250 (já estava) | 1.781 → 1.403 | 1.778 → 1.499 | — |
+| Fds de 12-13, 19-20 e 26-27/02 | 1.565 → 1.250 | 1.781/1.612 → 1.403 | 1.778/1.654 → 1.499 | — |
+| 25 e 26/12 | 1.517 → 1.736 | esgotada | — | — |
+
+- **King Spa 7, +7%:** 04/01 R$ 1.493; 07/01 R$ 1.569; 12/01 R$ 1.285; 13 e 14/01 R$ 1.210; 27/01 R$ 1.285; 28/01 R$ 1.351.
+- **Mansão, pela Regra G:** 04/01 R$ 1.257; 07/01 R$ 1.344; 14/01 R$ 1.036.
+- **Já nos canais (enviado às 20:20, price1 conferido às 20:22):** Moinhos, Panorâmica II, Afrodite e Mansão, 35 de 35 noites.
+- **Falta chegar aos canais:** Panorâmica I (16 noites) e King Spa 7 (7 noites). As duas estão sem cota de recálculo até 22/12 08:26; vão no envio automático da manhã e são conferidas na rotina das 07:53 ou das 10:53. Até lá, a Panorâmica I fica mais cara que a Moinhos no Réveillon.
+- **Ordem antiga trocada:** o piso próprio de Réveillon da `dono-2026-11-16-reveillon-250k` deixou de valer nas 4 noites do Recanto (`noites_fora`). O plano novo não cabia dentro dele.
+- **Villa no Réveillon:** sem mudança até a revisão de 26/12.
+- **Cota:** a Moinhos usou o 3º recálculo do dia; a próxima vaga abre em 22/12 às 14:02.
+- **King Spa 2 em 22/12:** −1 livre no Beds24 às 20:22, ainda.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

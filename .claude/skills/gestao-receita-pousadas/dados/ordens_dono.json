@@ -17545,7 +17545,7 @@
      "VK7": 1455.3,
      "VK2": 1270.41,
      "Balcony": 919.56,
-     "Q7": 1516.86,
+     "Q7": 1736.28,
      "Q2": 1333.3,
      "Double": 2005.96,
      "Afrodite": 1831.2
@@ -17554,7 +17554,7 @@
      "VK7": 1455.3,
      "VK2": 1270.41,
      "Balcony": 919.56,
-     "Q7": 1516.86,
+     "Q7": 1736.28,
      "Q2": 1333.3,
      "Double": 1819.84,
      "Afrodite": 1831.2
@@ -18136,6 +18136,22 @@
       }
      },
      "nota": "Cancelamento 23→25 (Booking, 21/12): 1/6 vendida nas duas noites. Desce o degrau de R$ 1.375,22 à base de R$ 1.220,12; ordem do Recanto mantida (Moinhos 1.211,58 ≤ Panorâmica II 1.213,90 ≤ Panorâmica I 1.220,12 < Afrodite 1.377,60). Recalculada e enviada às 20:00 BRT."
+    },
+    {
+     "em": "2026-12-21T23:20Z",
+     "passo": "escada: 2º degrau da Moinhos em 25-26/12 (plano de faturamento, dono 21/12)",
+     "quartos": [
+      "Q7"
+     ],
+     "precos": {
+      "2026-12-25": {
+       "Q7": 1736.28
+      },
+      "2026-12-26": {
+       "Q7": 1736.28
+      }
+     },
+     "nota": "5/7 vendidas e Panorâmica II esgotada; antes R$ 1.516,86. Recalculada e enviada às 20:20 BRT; price1 conferido."
     }
    ],
    "como_desfazer": "Voltar cada noite ao preço de precos_antes (Villa) e retirar a ordem.",
@@ -19205,10 +19221,55 @@
      "2027-01-14",
      "2027-01-27",
      "2027-01-28"
-    ]
+    ],
+    "precos_enviados": {
+     "2027-01-04": {
+      "VK7": 1493.1
+     },
+     "2027-01-07": {
+      "VK7": 1568.7
+     },
+     "2027-01-12": {
+      "VK7": 1285.2
+     },
+     "2027-01-13": {
+      "VK7": 1209.6
+     },
+     "2027-01-14": {
+      "VK7": 1209.6
+     },
+     "2027-01-27": {
+      "VK7": 1285.2
+     },
+     "2027-01-28": {
+      "VK7": 1351.35
+     }
+    },
+    "regra_g_mansao": {
+     "2027-01-04": {
+      "Balcony": 1257.12
+     },
+     "2027-01-07": {
+      "Balcony": 1344.42
+     },
+     "2027-01-14": {
+      "Balcony": 1035.96
+     }
+    }
    },
    "moinhos_semana_janeiro": "Teste da ordem dono-2026-12-18-suite-entrada-janeiro mantido; decidir em 10/01 contra R$ 110 por suíte e noite.",
-   "nota": "Não altera pisos nem limites de segurança do dono."
+   "nota": "Não altera pisos nem limites de segurança do dono.",
+   "passos": [
+    {
+     "em": "2026-12-21T23:19Z",
+     "passo": "King Spa 7 +7% em 7 noites de janeiro; Mansão acompanha em 04, 07 e 14/01 (Regra G)",
+     "quartos": [
+      "VK7",
+      "Balcony"
+     ],
+     "nota": "King Spa 7 sem cota até 22/12 08:26: vai no envio automático da manhã. Mansão recalculada e enviada às 20:20."
+    }
+   ]
   },
   {
    "id": "dono-2026-12-21-reveillon-recanto",
@@ -19257,7 +19318,52 @@
     "vendidas_31_12": 8
    },
    "revisao": "2026-12-26: com menos de metade dos 8 pacotes vendidos, levar ao dono a proposta de novo degrau; nada desce sozinho.",
-   "como_desfazer": "Voltar 30-31/12 a +421/+400/+382/+299% e 01-02/01 a +241/+235/+230/+134% (Moinhos, Panorâmica II, Panorâmica I, Afrodite)."
+   "como_desfazer": "Voltar 30-31/12 a +421/+400/+382/+299% e 01-02/01 a +241/+235/+230/+134% (Moinhos, Panorâmica II, Panorâmica I, Afrodite).",
+   "precos_enviados": {
+    "2026-12-30": {
+     "Q7": 3129.12,
+     "Q2": 3134.25,
+     "Double": 3143.36,
+     "Afrodite": 4216.8
+    },
+    "2026-12-31": {
+     "Q7": 3129.12,
+     "Q2": 3134.25,
+     "Double": 3143.36,
+     "Afrodite": 4216.8
+    },
+    "2027-01-01": {
+     "Q7": 1908.0,
+     "Q2": 1910.4,
+     "Double": 1912.9,
+     "Afrodite": 2301.6
+    },
+    "2027-01-02": {
+     "Q7": 1908.0,
+     "Q2": 1910.4,
+     "Double": 1912.9,
+     "Afrodite": 2301.6
+    }
+   },
+   "degrau_atual": {
+    "2026-12-30": 0,
+    "2026-12-31": 0,
+    "2027-01-01": 0,
+    "2027-01-02": 0
+   },
+   "passos": [
+    {
+     "em": "2026-12-21T23:20Z",
+     "passo": "preços de partida",
+     "quartos": [
+      "Afrodite",
+      "Double",
+      "Q2",
+      "Q7"
+     ],
+     "nota": "Gravado 20:15-20:19 BRT e conferido na resposta. Moinhos, Panorâmica II e Afrodite recalculadas e enviadas às 20:20; price1 conferido no Beds24 às 20:22. Panorâmica I sem cota de recálculo até 22/12 08:26: vai no envio automático da manhã."
+    }
+   ]
   },
   {
    "id": "dono-2026-12-21-recanto-fds-jan-fev",
@@ -19320,7 +19426,89 @@
     }
    ],
    "como_aplicar": "Conta as vendidas do Recanto (16) na noite pelo Beds24 em toda rotina e grava o degrau; um degrau por noite por rotina; venda sobe, cancelamento desce. Ordem do Recanto sempre (Moinhos <= Panorâmica II <= Panorâmica I < Afrodite). Afrodite não desce por esta ordem. Moinhos em janeiro segue também a troca de entrada (5 vendidas) da ordem dono-2026-12-18-suite-entrada-janeiro: vale o maior dos dois preços. Moinhos em fevereiro vai a R$ 1.250 para não passar da Panorâmica II. Fora: 22-24/01 e Carnaval.",
-   "como_desfazer": "Panorâmica II +79% e Panorâmica I +72% (62% e 60% em 20, 26 e 27/02); Moinhos de fevereiro +64%."
+   "como_desfazer": "Panorâmica II +79% e Panorâmica I +72% (62% e 60% em 20, 26 e 27/02); Moinhos de fevereiro +64%.",
+   "precos_enviados": {
+    "2027-01-08": {
+     "Q2": 1402.95,
+     "Double": 1499.3
+    },
+    "2027-01-09": {
+     "Q2": 1402.95,
+     "Double": 1499.3
+    },
+    "2027-01-15": {
+     "Q2": 1402.95,
+     "Double": 1499.3
+    },
+    "2027-01-16": {
+     "Q2": 1402.95,
+     "Double": 1499.3
+    },
+    "2027-01-29": {
+     "Q2": 1402.95,
+     "Double": 1499.3
+    },
+    "2027-01-30": {
+     "Q2": 1402.95,
+     "Double": 1499.3
+    },
+    "2027-02-12": {
+     "Q7": 1249.74,
+     "Q2": 1402.95,
+     "Double": 1499.3
+    },
+    "2027-02-13": {
+     "Q7": 1249.74,
+     "Q2": 1402.95,
+     "Double": 1499.3
+    },
+    "2027-02-19": {
+     "Q7": 1249.74,
+     "Q2": 1402.95,
+     "Double": 1499.3
+    },
+    "2027-02-20": {
+     "Q7": 1249.74,
+     "Q2": 1402.95,
+     "Double": 1499.3
+    },
+    "2027-02-26": {
+     "Q7": 1249.74,
+     "Q2": 1402.95,
+     "Double": 1499.3
+    },
+    "2027-02-27": {
+     "Q7": 1249.74,
+     "Q2": 1402.95,
+     "Double": 1499.3
+    }
+   },
+   "degrau_atual": {
+    "2027-01-08": 0,
+    "2027-01-09": 0,
+    "2027-01-15": 0,
+    "2027-01-16": 0,
+    "2027-01-29": 0,
+    "2027-01-30": 0,
+    "2027-02-12": 0,
+    "2027-02-13": 0,
+    "2027-02-19": 0,
+    "2027-02-20": 0,
+    "2027-02-26": 0,
+    "2027-02-27": 0
+   },
+   "passos": [
+    {
+     "em": "2026-12-21T23:20Z",
+     "passo": "preços de partida",
+     "quartos": [
+      "Double",
+      "Q2",
+      "Q7"
+     ],
+     "nota": "Gravado 20:15-20:19 BRT e conferido na resposta. Moinhos, Panorâmica II e Afrodite recalculadas e enviadas às 20:20; price1 conferido no Beds24 às 20:22. Panorâmica I sem cota de recálculo até 22/12 08:26: vai no envio automático da manhã."
+    }
+   ]
   }
  ]
 }

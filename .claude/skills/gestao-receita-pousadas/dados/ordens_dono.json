@@ -10954,7 +10954,41 @@
       "max_degraus": 4
      }
     }
-   ]
+   ],
+   "substituida_em_parte": [
+    {
+     "em": "2026-12-21",
+     "por": "dono-2026-12-21-reveillon-recanto",
+     "texto": "Aplicar plano todo",
+     "parte": "Recanto, noites 30/12 a 02/01: preço e escada pela ordem nova. A Villa segue como estava."
+    }
+   ],
+   "noites_fora": {
+    "Q7": [
+     "2026-12-30",
+     "2026-12-31",
+     "2027-01-01",
+     "2027-01-02"
+    ],
+    "Q2": [
+     "2026-12-30",
+     "2026-12-31",
+     "2027-01-01",
+     "2027-01-02"
+    ],
+    "Double": [
+     "2026-12-30",
+     "2026-12-31",
+     "2027-01-01",
+     "2027-01-02"
+    ],
+    "Afrodite": [
+     "2026-12-30",
+     "2026-12-31",
+     "2027-01-01",
+     "2027-01-02"
+    ]
+   }
   },
   {
    "id": "dono-2026-11-16-lotar-19-23",
@@ -16083,7 +16117,15 @@
      "Afrodite": 1
     }
    },
-   "nota_estadia": "10/12: mapa da decisão 6(b) (estadia 1 na segunda e na quarta do Recanto em janeiro). O calendario_12m.estadia_da_ordem passou a aceitar ordem do tipo 'regra' com mapa de estadia, para a rotina não subir essas noites a 2."
+   "nota_estadia": "10/12: mapa da decisão 6(b) (estadia 1 na segunda e na quarta do Recanto em janeiro). O calendario_12m.estadia_da_ordem passou a aceitar ordem do tipo 'regra' com mapa de estadia, para a rotina não subir essas noites a 2.",
+   "substituida_em_parte": [
+    {
+     "em": "2026-12-21",
+     "por": "dono-2026-12-21-reveillon-recanto",
+     "texto": "Aplicar plano todo",
+     "parte": "Recanto, noites 30/12 a 02/01: preço e escada pela ordem nova. A Villa segue como estava."
+    }
+   ]
   },
   {
    "id": "dono-2026-12-10-recanto-fds-janeiro",
@@ -16177,6 +16219,14 @@
       }
      },
      "nota": "B3: gatilho de 7 para 14 dias antes da sexta"
+    }
+   ],
+   "substituida_em_parte": [
+    {
+     "em": "2026-12-21",
+     "por": "dono-2026-12-21-recanto-fds-jan-fev",
+     "texto": "Aplicar plano todo",
+     "parte": "gatilho de D7: a tabela vale desde já, com a contagem da ordem nova."
     }
    ]
   },
@@ -16573,7 +16623,15 @@
     },
     "venda": "Nada fica fechado: quem reservar antes de 21/12 paga o preço cheio de hoje."
    },
-   "como_desfazer": "Voltar descida.max_degraus da ordem dono-2026-11-16-reveillon-250k a 4 e apagar a ordem dono-2026-12-12-reveillon-29-12-sem-descida."
+   "como_desfazer": "Voltar descida.max_degraus da ordem dono-2026-11-16-reveillon-250k a 4 e apagar a ordem dono-2026-12-12-reveillon-29-12-sem-descida.",
+   "substituida_em_parte": [
+    {
+     "em": "2026-12-21",
+     "por": "dono-2026-12-21-reveillon-recanto",
+     "texto": "Aplicar plano todo",
+     "parte": "Recanto, noites 30/12 a 02/01: preço e escada pela ordem nova. A Villa segue como estava."
+    }
+   ]
   },
   {
    "id": "dono-2026-12-12-reveillon-29-12-sem-descida",
@@ -19109,6 +19167,160 @@
      "nota": "Às 19:53 o Beds24 já mostrava King Spa 7 R$ 1.550, King Spa 2 R$ 1.550 e Mansão R$ 1.548 em 20/12: o PriceLabs enviou sozinho (inclusive a King Spa 7, sem recálculo nosso). A tarefa das 21:03 foi cancelada."
     }
    ]
+  },
+  {
+   "id": "dono-2026-12-21-plano-faturamento",
+   "data": "2026-12-21",
+   "criada_em": "2026-12-21T23:15:00Z",
+   "texto": "Aplicar plano todo",
+   "contexto": "Dono, 21/12 ~20:15 BRT: \"Aplicar plano todo\", resposta a \"Aplico os preços propostos, com o Réveillon do Recanto a R$ 3.600 as 2 noites na Booking?\" e à página https://claude.ai/artifact/1KDTSAC6TWjLkPSqkfuiEE (pricelabs/plano-faturamento-2026-12-21.md). Pedido de origem (21/12 ~20h): \"Revise todo nosso plano e faça termos uma lotação ideal com um faturamento máximo . Para que tenhamos sempre uma boa performance de precificação e lotação priorizando faturamento do padrão do nosso hotel.\"",
+   "quartos": [
+    "Q7",
+    "Double",
+    "Afrodite",
+    "Q2",
+    "VK7",
+    "VK2",
+    "Balcony"
+   ],
+   "de": "2026-12-21",
+   "ate": "2027-12-31",
+   "tipo": "regra",
+   "libera": [],
+   "regras": {
+    "1": "Receita por suíte vem primeiro; desconto precisa se pagar (10% pede 11% mais noites, 20% pede 25%, 30% pede 43%).",
+    "2": "Abrir perto do mercado, com prêmio de 10% a 45% conforme a suíte, e subir um degrau a cada venda.",
+    "3": "Sexta e sábado no ritmo da curva própria não recebem corte nos últimos 7 dias (Regra I inclusive).",
+    "4": "Moinhos e Mansão fazem volume na semana; Panorâmicas, King Spa e Afrodite seguram o padrão.",
+    "5": "O termômetro é a curva própria (dados/curva_propria.json), no lugar das metas de 70/50/35/25/15%.",
+    "6": "Mercado medido toda segunda para os próximos fins de semana; âncora com mais de 10 dias não decide preço."
+   },
+   "king_spa_7_semana_janeiro": {
+    "subida": "5% a 8% só nas noites em que a Villa está à frente da curva própria",
+    "noites": [
+     "2027-01-04",
+     "2027-01-07",
+     "2027-01-12",
+     "2027-01-13",
+     "2027-01-14",
+     "2027-01-27",
+     "2027-01-28"
+    ]
+   },
+   "moinhos_semana_janeiro": "Teste da ordem dono-2026-12-18-suite-entrada-janeiro mantido; decidir em 10/01 contra R$ 110 por suíte e noite.",
+   "nota": "Não altera pisos nem limites de segurança do dono."
+  },
+  {
+   "id": "dono-2026-12-21-reveillon-recanto",
+   "data": "2026-12-21",
+   "criada_em": "2026-12-21T23:16:00Z",
+   "texto": "Aplicar plano todo",
+   "contexto": "Dono, 21/12 ~20:15 BRT: \"Aplicar plano todo\", resposta a \"Aplico os preços propostos, com o Réveillon do Recanto a R$ 3.600 as 2 noites na Booking?\" e à página https://claude.ai/artifact/1KDTSAC6TWjLkPSqkfuiEE (pricelabs/plano-faturamento-2026-12-21.md). Muda a ordem dono-2026-12-12-reveillon-ultimos-10-dias (que proibia descida) só no Recanto; avisado ao dono antes do sim.",
+   "quartos": [
+    "Q7",
+    "Q2",
+    "Double",
+    "Afrodite"
+   ],
+   "de": "2026-12-30",
+   "ate": "2027-01-02",
+   "noites": [
+    "2026-12-30",
+    "2026-12-31",
+    "2027-01-01",
+    "2027-01-02"
+   ],
+   "tipo": "preco_por_data",
+   "libera": [
+    "data",
+    "fixo",
+    "acima_15"
+   ],
+   "precos_base": {
+    "30-31/12": {
+     "Q7": 3129.12,
+     "Q2": 3134.25,
+     "Double": 3143.36,
+     "Afrodite": 4216.8
+    },
+    "01-02/01": {
+     "Q7": 1908.0,
+     "Q2": 1910.4,
+     "Double": 1912.9,
+     "Afrodite": 2301.6
+    }
+   },
+   "escada": "30-31/12: +5% nos 4 quartos a cada pacote novo vendido no Recanto que cubra 30 e 31/12, um degrau por rotina; cancelamento desce pela mesma escada, nunca abaixo da base. 01-02/01: fica no piso de feriado do dono (R$ 800 líquidos = R$ 1.905 enviados).",
+   "linha_base": {
+    "livres_31_12": 8,
+    "livres_30_12": 13,
+    "vendidas_31_12": 8
+   },
+   "revisao": "2026-12-26: com menos de metade dos 8 pacotes vendidos, levar ao dono a proposta de novo degrau; nada desce sozinho.",
+   "como_desfazer": "Voltar 30-31/12 a +421/+400/+382/+299% e 01-02/01 a +241/+235/+230/+134% (Moinhos, Panorâmica II, Panorâmica I, Afrodite)."
+  },
+  {
+   "id": "dono-2026-12-21-recanto-fds-jan-fev",
+   "data": "2026-12-21",
+   "criada_em": "2026-12-21T23:17:00Z",
+   "texto": "Aplicar plano todo",
+   "contexto": "Dono, 21/12 ~20:15 BRT: \"Aplicar plano todo\", resposta a \"Aplico os preços propostos, com o Réveillon do Recanto a R$ 3.600 as 2 noites na Booking?\" e à página https://claude.ai/artifact/1KDTSAC6TWjLkPSqkfuiEE (pricelabs/plano-faturamento-2026-12-21.md). Antecipa a tabela aprovada em 10/12 (dono-2026-12-10-recanto-fds-janeiro), que só valia nos últimos 7 dias, e a estende aos fins de semana de fevereiro fora do Carnaval.",
+   "quartos": [
+    "Q7",
+    "Q2",
+    "Double",
+    "Afrodite"
+   ],
+   "de": "2027-01-08",
+   "ate": "2027-02-27",
+   "noites": [
+    "2027-01-08",
+    "2027-01-09",
+    "2027-01-15",
+    "2027-01-16",
+    "2027-01-29",
+    "2027-01-30",
+    "2027-02-12",
+    "2027-02-13",
+    "2027-02-19",
+    "2027-02-20",
+    "2027-02-26",
+    "2027-02-27"
+   ],
+   "tipo": "preco_por_data",
+   "libera": [
+    "data",
+    "fixo",
+    "acima_15"
+   ],
+   "degraus": [
+    {
+     "recanto_vendidas_min": 0,
+     "Q7": 1250,
+     "Q2": 1400,
+     "Double": 1500
+    },
+    {
+     "recanto_vendidas_min": 8,
+     "Q7": 1350,
+     "Q2": 1510,
+     "Double": 1620
+    },
+    {
+     "recanto_vendidas_min": 10,
+     "Q7": 1450,
+     "Q2": 1625,
+     "Double": 1740
+    },
+    {
+     "recanto_vendidas_min": 12,
+     "Q7": 1603,
+     "Q2": 1778,
+     "Double": 1778
+    }
+   ],
+   "como_aplicar": "Conta as vendidas do Recanto (16) na noite pelo Beds24 em toda rotina e grava o degrau; um degrau por noite por rotina; venda sobe, cancelamento desce. Ordem do Recanto sempre (Moinhos <= Panorâmica II <= Panorâmica I < Afrodite). Afrodite não desce por esta ordem. Moinhos em janeiro segue também a troca de entrada (5 vendidas) da ordem dono-2026-12-18-suite-entrada-janeiro: vale o maior dos dois preços. Moinhos em fevereiro vai a R$ 1.250 para não passar da Panorâmica II. Fora: 22-24/01 e Carnaval.",
+   "como_desfazer": "Panorâmica II +79% e Panorâmica I +72% (62% e 60% em 20, 26 e 27/02); Moinhos de fevereiro +64%."
   }
  ]
 }

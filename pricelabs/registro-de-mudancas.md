@@ -10458,6 +10458,27 @@ O p25 não caiu: nas leituras anteriores, R$ 749-786 em 23→25 e R$ 814 em 25�
 
 **Natal (vendidas de 31):** 23/12 9, 24/12 11, 25/12 14, 26/12 12.
 
+## 21/12/2026, 08:40 — Rotina completa de segunda (07:53) e primeira revisão funda por horizonte
+
+**Coleta:** 7 quartos recalculados às 06:39 BRT (541 noites, até 13/06/2028); logs só com gravações da API; Beds24 sem reservas novas, canceladas ou alteradas desde 04:53.
+
+**Última hora (Regra I), gravado, recalculado e enviado (sync) às 08:26:**
+- King Spa 7 21/12 (D0, última unidade, 6/7): R$ 1.484 → R$ 841 (−11% da base), mínimo do quarto.
+- Panorâmica I 22/12 (D1, 3/6): R$ 1.220 → R$ 1.096 (+6%), mínimo do quarto.
+- Panorâmica II 22/12 (0/2): R$ 1.214 → R$ 1.094,50 (+10%), pela ordem do Recanto.
+
+**Revisão funda de 61 a 120 dias (ordem `dono-2026-12-18-revisao-horizontes`), gravada uma chamada por vez, 40 noites:**
+- 20 a 28/02/2027: Panorâmicas e King Spa um passo de até 10% rumo ao alvo do plano. Semana: Panorâmica II R$ 1.204 → 1.094,50; Panorâmica I R$ 1.210 → 1.096; King Spa 7 R$ 917 → 850,50; King Spa 2 R$ 1.018 → 919. Fim de semana: Panorâmica II R$ 1.781 → 1.612; Panorâmica I R$ 1.778 → 1.654; King Spa 7 R$ 1.323 → 1.380; King Spa 2 R$ 1.342 → 1.379.
+- Moinhos 21-24/03 (R$ 1.127 → 1.087,56) e 18-19/04 (R$ 1.368 → 1.087,56, abaixo da Panorâmica II).
+- King Spa 7 18-19/04: teto em R$ 945.
+- 720 dias: Panorâmica I 02-03/06/2028 com piso em R$ 1.778 (faixa do plano).
+- Retirados à mão: 2 itens da Panorâmica II de 06/2028, que só fixavam R$ 1.781 → 1.781,05 sem resolver a ordem.
+- Correção no `revisao_horizontes.py`: o passo da revisão funda abaixo de 2% não grava. Com o alvo abaixo do piso do plano, o teto colava no piso e prendia 44 noites de março (Moinhos e Panorâmica I a R$ 1.087,56 fixos), sem a subida do PriceLabs até D60. O plano caiu de 90 para 42 itens; teste novo, suíte com 645 testes ok.
+
+**Painéis:** receita e horizontes atualizados às 08:35. Dezembro a partir de 21/12: 37% de ocupação e 71% da meta de receita proporcional. Janeiro: 14%. Fevereiro: 6%; na semana, estamos 66% acima da mediana dos concorrentes no Recanto e 34% na Villa.
+
+**Natal (vendidas de 31):** 23/12 9, 24/12 11, 25/12 14, 26/12 12. Mercado estável: p50 com hidro R$ 1.444 (23→25) e R$ 1.399 (25→27). Preços mantidos; o 2º degrau da Moinhos 25-26/12 segue aguardando o dono.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

@@ -10626,7 +10626,7 @@ Booking, 2 adultos, impostos incluídos, sem login (sem Genius). Total da estadi
 - **Mercado (mesma busca, 9 hotéis com hidro):** R$ 1.690 a R$ 6.054, mediana R$ 2.744.
 - **Já vendido na Villa, 30→01:** 5 pacotes de R$ 2.977 a R$ 3.583.
 
-## 21/12/2026, 20:47 — Meta da alta temporada (dono) e preços da Panorâmica I e da King Spa 7 no Beds24
+## 21/12/2026, 20:44 — Meta da alta temporada (dono) e preços da Panorâmica I e da King Spa 7 no Beds24
 
 - **Dono:** "E nos meses de alta temporada nossos objetivos tem que ser ao menos 250 na villa e 300 na recanto . Esse é o histórico que tenho aqui nas pousadas até agora ." Ordem `dono-2026-12-21-meta-alta`: R$ 300 mil (Recanto) e R$ 250 mil (Villa) por mês em dez, jan, jun, jul e ago. Substitui os mínimos de 14/10. Nenhum preço mudou.
 - **O que falta por suíte-noite (valor da reserva, com a lotação da meta) contra o que o preço de hoje rende:**
@@ -10642,8 +10642,8 @@ Booking, 2 adultos, impostos incluídos, sem login (sem Genius). Total da estadi
 - **Dezembro:** R$ 291 mil no livro (Recanto R$ 158 mil, Villa R$ 133 mil). Os 211 quartos-noite livres renderiam ~R$ 181 mil se todos vendessem ao preço de hoje.
 - **Histórico que a skill tem:** Recanto 2024 em junho R$ 303 mil, julho R$ 540 mil, agosto R$ 372 mil, dezembro R$ 253 mil, janeiro R$ 257 mil; Villa, melhor mês R$ 199 mil (julho/2024, aberta em maio). Faltam 2025 e abril a agosto de 2026.
 - **Agenda:** revisão funda do inverno em 04/01, por esta meta.
-- **Preços do plano:** a Panorâmica I (16 noites, mais 27-28/12) e a King Spa 7 (7 noites) já estão no Beds24 às 20:43. As 58 noites estão nos canais do Beds24. Na Booking, às 20:46, a Panorâmica I do Réveillon ainda aparecia a R$ 5.733.
-- **Painel atualizado às 20:47** com a meta da alta e o indicador "falta render por noite".
+- **Preços do plano:** a Panorâmica I (16 noites, mais 27-28/12) e a King Spa 7 (7 noites) já estão no Beds24 às 20:43. As 58 noites estão nos canais do Beds24. Na Booking, às 20:44, a Panorâmica I do Réveillon ainda aparecia a R$ 5.733.
+- **Painel atualizado às 20:44** com a meta da alta e o indicador "falta render por noite".
 
 ## O que só pode ser feito na tela (passo a passo para você)
 

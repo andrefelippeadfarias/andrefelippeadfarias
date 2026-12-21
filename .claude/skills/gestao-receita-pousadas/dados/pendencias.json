@@ -2180,7 +2180,7 @@
       "responsavel": "skill",
       "desde": "2026-12-21",
       "urgencia": "1",
-      "texto": "Plano de faturamento aprovado (\"Aplicar plano todo\") e gravado em 21/12. As 58 noites estão no Beds24 desde 20:43 de 21/12; falta ver a Panorâmica I do Réveillon na Booking (às 20:46 ainda R$ 5.733); datas seguintes na agenda das ordens (scripts/plano_vigor.py): 26/12 Réveillon, 04/01 curva própria, 10/01 teste da Moinhos.",
+      "texto": "Plano de faturamento aprovado (\"Aplicar plano todo\") e gravado em 21/12. As 58 noites estão no Beds24 desde 20:43 de 21/12; falta ver a Panorâmica I do Réveillon na Booking (às 20:44 ainda R$ 5.733); datas seguintes na agenda das ordens (scripts/plano_vigor.py): 26/12 Réveillon, 04/01 curva própria, 10/01 teste da Moinhos.",
       "atualizado_em": "2026-12-21"
     },
     {

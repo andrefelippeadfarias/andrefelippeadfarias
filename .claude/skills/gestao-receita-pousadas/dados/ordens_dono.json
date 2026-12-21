@@ -16738,6 +16738,60 @@
      "prova": "King Spa 7 20/12 Booking (06:43 UTC), lida no Beds24 16/12 13:54 UTC; Villa 5/15",
      "de": 1181.25,
      "para": 1275.75
+    },
+    {
+     "em": "2026-12-21",
+     "gatilho": "27-28/12",
+     "noite": "2026-12-27",
+     "quarto": "Q7",
+     "prova": "Recanto 1/16 no Beds24 em 21/12 ~20h; um degrau de -10%",
+     "de": 1259,
+     "para": 1135.26
+    },
+    {
+     "em": "2026-12-21",
+     "gatilho": "27-28/12",
+     "noite": "2026-12-27",
+     "quarto": "Q2",
+     "prova": "Recanto 1/16 no Beds24 em 21/12 ~20h; um degrau de -10%",
+     "de": 1264,
+     "para": 1144.25
+    },
+    {
+     "em": "2026-12-21",
+     "gatilho": "27-28/12",
+     "noite": "2026-12-27",
+     "quarto": "Double",
+     "prova": "Recanto 1/16 no Beds24 em 21/12 ~20h; um degrau de -10%",
+     "de": 1272,
+     "para": 1147.74
+    },
+    {
+     "em": "2026-12-21",
+     "gatilho": "27-28/12",
+     "noite": "2026-12-28",
+     "quarto": "Q7",
+     "prova": "Recanto 3/16 no Beds24 em 21/12 ~20h; um degrau de -10%",
+     "de": 1259,
+     "para": 1135.26
+    },
+    {
+     "em": "2026-12-21",
+     "gatilho": "27-28/12",
+     "noite": "2026-12-28",
+     "quarto": "Q2",
+     "prova": "Recanto 3/16 no Beds24 em 21/12 ~20h; um degrau de -10%",
+     "de": 1264,
+     "para": 1144.25
+    },
+    {
+     "em": "2026-12-21",
+     "gatilho": "27-28/12",
+     "noite": "2026-12-28",
+     "quarto": "Double",
+     "prova": "Recanto 3/16 no Beds24 em 21/12 ~20h; um degrau de -10%",
+     "de": 1272,
+     "para": 1147.74
     }
    ]
   },

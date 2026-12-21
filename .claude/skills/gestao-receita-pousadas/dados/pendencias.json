@@ -2165,6 +2165,22 @@
       "urgencia": 3,
       "atualizado_em": "2026-12-18",
       "texto": "Vitrine da Villa na Booking no sábado 19/12 (sem login, Flexible + Breakfast): King Spa 2 R$ 709-723 e Mansão R$ 609-621 para R$ 1.315 e R$ 1.129 enviados = 0,54, abaixo do alerta de 0,55 (fator público 0,65). Conferir na extranet se há promoção de última hora ou tarifa nova ativa."
+    },
+    {
+      "id": "reserva-97759999-valor-20261221",
+      "responsavel": "dono",
+      "desde": "2026-12-21",
+      "urgencia": "1",
+      "texto": "Reserva direta 97759999 (King Spa 7, 16/12, 1 noite) está com R$ 35.030 no Beds24/PriceLabs; provável R$ 350,30. Infla a receita de dezembro da Villa. A recepção corrige.",
+      "atualizado_em": "2026-12-21"
+    },
+    {
+      "id": "plano-faturamento-20261221",
+      "responsavel": "dono",
+      "desde": "2026-12-21",
+      "urgencia": "1",
+      "texto": "Revisão geral pedida pelo dono em 21/12 (pricelabs/plano-faturamento-2026-12-21.md). Esperando aprovação dos preços: Réveillon do Recanto 30-31/12 a R$ 3.130 e 01-02/01 a R$ 1.908 (muda a ordem dono-2026-12-12-reveillon-ultimos-10-dias, que proíbe descida); Panorâmicas nos fins de semana de jan/fev a R$ 1.400/1.500 desde já (antecipa o gatilho de D7 da ordem dono-2026-12-10-recanto-fds-janeiro e estende a fevereiro); Natal da Moinhos 25-26/12 a R$ 1.736. Depois: termômetro pela curva própria, ordens juntadas e aviso automático de gatilho.",
+      "atualizado_em": "2026-12-21"
     }
   ],
   "versao": "2026-11-12T13"

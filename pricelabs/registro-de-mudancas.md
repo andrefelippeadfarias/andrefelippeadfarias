@@ -10568,6 +10568,17 @@ O p25 não caiu: nas leituras anteriores, R$ 749-786 em 23→25 e R$ 814 em 25�
 - Beds24 lido às 20:02: a reserva Airbnb 92201392 (20→24/12) ainda está na King Spa 2, "unidade 7", sem alteração desde as 13:17, e 22/12 segue com −1 livre. Falta trocar o quarto no sistema (recepção).
 - Enquanto não trocar, a King Spa 7 aparece com 1 livre a mais do que tem em 21, 22 e 23/12, se o hóspede estiver nela. Nenhum preço mudou.
 
+## 21/12/2026, 20:15 — Revisão geral do plano (pedido do dono) e gatilho de 27-28/12
+
+- **Plano:** `pricelabs/plano-faturamento-2026-12-21.md` e https://claude.ai/artifact/1KDTSAC6TWjLkPSqkfuiEE. Só proposta; preços esperam o sim do dono.
+- **Gatilho atrasado, aplicado agora** (ordem `dono-2026-12-12-lotar`: a 7 dias, com 3 ou menos de 16 no Recanto, um degrau de até −10%; era 20/12 para a noite 27 e 21/12 para a 28). Recanto com 1/16 e 3/16:
+  - Moinhos 27-28/12: R$ 1.259 → R$ 1.135,26 (+19%).
+  - Panorâmica II: R$ 1.264 → R$ 1.144,25 (+15%).
+  - Panorâmica I: R$ 1.272 → R$ 1.147,74 (+11%).
+  - Validado (0 erros), conferido na resposta. Vai no envio automático da manhã de 22/12.
+- **Réveillon:** a medição de mercado que a ordem de 12/12 pede a partir de 21/12 não entrou na rotina das 07:53; feita às 20:10. A mediana com hidro não subiu, então nenhuma alta foi aplicada.
+- **Conferido:** as Panorâmicas a R$ 1.612 e R$ 1.654 em 20, 26 e 27/02 respeitam a regra vigente (decisão 2 do plano de 09/11: piso de fds de R$ 1.000 enviados até 28/02/2027).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

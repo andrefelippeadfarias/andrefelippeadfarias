@@ -1,5 +1,7 @@
 # Estratégia de receita (versão 2.0, 30/10/2026: motor de pace ancorado no mercado com hidro)
 
+> **21/12/2026: plano de faturamento aprovado pelo dono** ("Aplicar plano todo"; `regras.md` 3 e 4i). Onde este documento divergir, vale o plano: a métrica mestra passa a ser a **receita por suíte** (ocupação × diária); o ritmo é medido pela **curva própria** (`dados/curva_propria.json`); sexta e sábado no ritmo não recebem corte nos últimos 7 dias; "noite atrás da curva sempre desce" segue valendo só para as noites do motor, sem ordem do dono. O motor de pace, a âncora e os pisos continuam iguais.
+
 > **31/10/2026: motor LIGADO pelo dono** ("Pode ligar o motor de pace. Pode fazer tudo também conforme planejado. Tudo que você verificou está correto. Vamos vender."). A escada por reserva e a Regra J encerraram em 30/10; as noites esgotadas recebem o piso de proteção do motor. Ajustes feitos ao ligar em `regras.md` 4d. D1 segue com o dono (seção 13); a D2 foi decidida pelo dono em 02/11 (sábados fechados) e em 04/11 (estadia pelo dia de chegada). Esta versão substitui a 1.3 (14/10). Regras detalhadas em `regras.md` (seção 4d para o motor); parâmetros em `dados/quartos.json` → `parametros.pace`, `parametros.motor`, `parametros.fator_publico`; ordens do dono em `dados/ordens_dono.json`. Onde este texto divergir de `regras.md`, vale `regras.md`.
 
 Documento único da estratégia das duas pousadas, escrito para o dono e para a rotina autônoma. Diz **o que queremos, com que régua medimos, em que ordem decidimos e o que só o dono resolve**.

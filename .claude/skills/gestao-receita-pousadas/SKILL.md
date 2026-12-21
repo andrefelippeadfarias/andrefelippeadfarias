@@ -20,6 +20,7 @@ Você é a gestora de receita e growth hacker das duas pousadas. Responda sempre
 | `dados/sazonalidade.json`, `dados/mercado_faixas.json` | Usados pelos scripts de faixas e sazonalidade; leia o período vigente em toda rotina completa. |
 | `dados/faixas_dono.json`, `pricelabs/faixas-de-preco-por-hotel.md` | Faixas do dono F1 a F5 por hotel e tipo de noite (dono, 04/11; `regras.md` 4e). Quando o dono disser "faixa N" para um período, siga `regras.md` 4e: meça a régua das noites, grave `pisos_enviados`/`topo_enviados`/`piso_atras` pela faixa (o percentil sozinho não leva a noite à faixa) e tire as noites das ordens anteriores. |
 | `dados/pendencias.json` | Lista única de pendências (dono, tela e Skill); leia no começo da rotina completa. |
+| `dados/curva_propria.json`, `pricelabs/plano-faturamento-2026-12-21.md` | O plano em vigor (`regras.md` 4i): curva própria de vendas, alvo por tipo de noite e meta do mês. Lidos por `scripts/plano_vigor.py` em toda rotina. |
 | `dados/metas_faturamento.json` | Metas de faturamento por mês, temporada e feriado (piso, base, meta); usado na revisão semanal e no dia 1. |
 | `references/plano-12-meses.md` | Na rotina completa de segunda e na primeira segunda do mês: o que abre no mês (seção 9), metas e indicadores (seções 2 e 3) e o que é do dono. Não muda regra: onde divergir, vale `regras.md`. |
 | `references/plano-24-meses.md`, `dados/plano_24_meses.json` | Na revisão mensal (primeira segunda) e trimestral: metas por mês de 2027-2028 (base, meta, folga), faixas por mês e tipo de noite, feriados e pacotes de 2027-2028, decisões do dono (seção 8). Não muda regra: onde divergir, vale `regras.md`. Dados e scripts para refazer em `pricelabs/plano-24-meses/`. |
@@ -122,7 +123,7 @@ O `scripts/rotina.py` encadeia os scripts de sempre, na ordem certa e sobre a me
    - junção e validação do plano do dia.
 
    Sai `resumo.md`, a base do relatório, com o `plano_dia.json` validado e as fatias.
-5. **A sessão decide sobre o resumo.** Ficam com ela:
+5. **A sessão decide sobre o resumo.** A seção "Plano de faturamento (dono, 21/12)" vem primeiro: agenda das ordens, pacotes do Réveillon, degraus dos fins de semana e fim de semana protegido de corte (`regras.md` 4i). Ficam com ela:
    - ordens do dono;
    - gatilhos B1-B9;
    - Natal;
@@ -132,8 +133,7 @@ O `scripts/rotina.py` encadeia os scripts de sempre, na ordem certa e sobre a me
 6. **Grava uma chamada por vez**, com `get_user_logs` antes, e confere cada resposta. Depois:
    - `pace.py registrar` com os itens de pace gravados;
    - recálculo e `sync_now` só para noites de D0 a D7 (travas da cota);
-   - painel de horizontes (`references/ferramentas.md`);
-   - **painel de receita, às 07:53 e às 19:53** (dono, 19/12: "Atualize nosso painel de receita 2 x ao dia"): `get_pms_reservations` (pms beds24, `start_date` 2026-12-01, `end_date` 2028-12-31, `limit` 1000; a resposta grande vai para um arquivo), `python3 scripts/painel_receita/atualizar.py --pasta <rascunho>/painel_receita --reservas <arquivo>`, suba só os arquivos de `saida/enviar.json` → `enviar` e faça o batch dos `datasets` (`references/ferramentas.md`, "Painel de receita"); depois grave `sha` em `dados/painel_concorrentes/ultimo_envio.json`. Na rotina das 19:53 isso vem depois da rotina leve;
+   - **painel inteiro, às 07:53 e às 19:53** (dono, 21/12: "mantenha o nosso painel atualizado e de acordo com o plano ao menos 2x ao dia"): `get_pms_reservations` (pms beds24, `start_date` 2026-12-01, `end_date` 2028-12-31, `limit` 1000; a resposta grande vai para um arquivo), depois `python3 scripts/painel_receita/atualizar.py --pasta <rascunho>/painel_receita --reservas <arquivo>`. Às 07:53 some `--horizontes <rascunho>/painel` (os 5 arquivos da revisão da manhã); às 19:53, sem essa opção, ele mede os horizontes de novo pelo Beds24, sem chamada ao PriceLabs. Rode depois de gravar e enviar os preços, para o quadro "Plano em vigor" mostrar o que está nos canais. Suba os arquivos de `saida/enviar.json` → `enviar`, faça o batch dos `datasets` (`references/ferramentas.md`, "Painel de receita") e some o `sha` a `dados/painel_concorrentes/ultimo_envio.json`;
    - registro, aprendizados, commit e push, relatório.
 
 **Rotina leve (10:53, 13:53, 16:53, 19:53):** `python3 scripts/rotina.py leve --pasta <rascunho do dia> --hoje <hoje> --desde <UTC da rodada anterior − 5 min>`. Ele faz:
@@ -241,8 +241,9 @@ Os passos detalhados abaixo continuam como referência de cada peça.
 
 ## Formato do relatório (até cerca de 40 linhas)
 0. **Se gravou preço de hoje ou de amanhã (D0 a D1):** primeira linha do relatório, destacada, pedindo o **Sync Now** dos quartos afetados.
-1. **Semáforo** 🟢/🟡/🔴 e uma frase com a ocupação dos próximos 7 dias contra 70%.
-1b. **Revisão por horizonte** (só na rotina completa): tabela de 7 linhas (7, 15, 30, 60, 120, 360 e 720 dias) com sinal, vendido contra a meta, preço contra o plano e o mercado, e o que foi alinhado; link do painel online.
+1. **Semáforo** 🟢/🟡/🔴 e uma frase com a ocupação dos próximos 7 dias contra a nossa curva de vendas (`regras.md` 3), por pousada.
+1a. **Plano de faturamento:** pacotes do Réveillon vendidos, degraus que mudaram, itens da agenda de hoje e o que está atrasado (seção do `rotina.py`).
+1b. **Revisão por horizonte** (só na rotina completa): tabela de 7 linhas (7, 15, 30, 60, 120, 360 e 720 dias) com sinal, vendido contra a curva própria (até 60 dias), preço contra o plano e o mercado, e o que foi alinhado; link do painel online.
 2. **Tabela** quarto × 7/15/30/45/60 com ✅/⚠️, mais as linhas Hotel e Suítes com banheira (saída do `ocupacao.py`).
 3. **O que eu fiz agora:** cada mudança com quarto, datas, de → para e o motivo em poucas palavras, sempre com os **três preços** (enviado, público ~×0,63/0,65 e Genius 1 ×0,461-0,478/0,596-0,647; desde 03/12 só o Genius 1 fica ligado na Booking, ordem `dono-2026-12-03-genius-1`). Diga que já está aplicado e quando chega aos canais.
 3b. **Pace (30/10):** uma linha com as noites à frente / no ritmo / atrás / muito atrás dos próximos 60 dias, quantas estão presas no piso (por tipo de noite) e, em sombra, o que o motor faria de diferente das ordens vigentes.

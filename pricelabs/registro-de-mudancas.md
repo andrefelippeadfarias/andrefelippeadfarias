@@ -10600,6 +10600,14 @@ O p25 não caiu: nas leituras anteriores, R$ 749-786 em 23→25 e R$ 814 em 25�
 - **Cota:** a Moinhos usou o 3º recálculo do dia; a próxima vaga abre em 22/12 às 14:02.
 - **King Spa 2 em 22/12:** −1 livre no Beds24 às 20:22, ainda.
 
+## 21/12/2026, 20:35 — Skill e painel de acordo com o plano (pedidos do dono)
+
+- **Painel** (https://claude.ai/artifact/5kWRQQnQy7zKAAYgyXK8Vj), atualizado às 20:31: quadro "Plano em vigor" no topo, a nossa curva de vendas no lugar das metas de 70/50/35/15%, metas do plano e a aba Horizontes também às 19:53. Verificação automática da página: aprovada.
+- **Metas do painel:** cada mês usa a maior entre o alvo por tipo de noite (~R$ 370 mil num mês comum) e o plano de 24 meses. Fevereiro e março sobem de R$ 248 mil e R$ 232 mil para R$ 370 mil e R$ 375 mil.
+- **Rotinas:** toda rodada mostra a agenda das ordens, os pacotes do Réveillon, os degraus dos fins de semana e o fim de semana protegido de corte (`scripts/plano_vigor.py`). O texto da tarefa agendada foi atualizado.
+- **Preço normal da Moinhos nas sextas e sábados de 08-09, 15-16 e 29-30/01:** de R$ 1.603-1.660 para R$ 1.402,38 quando a pousada chegar a 5 vendidas, porque a Panorâmica II está a R$ 1.402,95 e a Moinhos não pode passar dela.
+- **Testes:** suíte inteira verde (667).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

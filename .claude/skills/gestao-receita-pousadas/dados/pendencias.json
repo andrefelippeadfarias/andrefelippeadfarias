@@ -2176,10 +2176,10 @@
     },
     {
       "id": "plano-faturamento-20261221",
-      "responsavel": "dono",
+      "responsavel": "skill",
       "desde": "2026-12-21",
       "urgencia": "1",
-      "texto": "Revisão geral pedida pelo dono em 21/12 (pricelabs/plano-faturamento-2026-12-21.md). Esperando aprovação dos preços: Réveillon do Recanto 30-31/12 a R$ 3.130 e 01-02/01 a R$ 1.908 (muda a ordem dono-2026-12-12-reveillon-ultimos-10-dias, que proíbe descida); Panorâmicas nos fins de semana de jan/fev a R$ 1.400/1.500 desde já (antecipa o gatilho de D7 da ordem dono-2026-12-10-recanto-fds-janeiro e estende a fevereiro); Natal da Moinhos 25-26/12 a R$ 1.736. Depois: termômetro pela curva própria, ordens juntadas e aviso automático de gatilho.",
+      "texto": "Plano de faturamento aprovado (\"Aplicar plano todo\") e gravado em 21/12. Falta: conferir nos canais a Panorâmica I (16 noites do Réveillon e fins de semana) e a King Spa 7 (7 noites de janeiro) depois do envio automático de 22/12; datas seguintes na agenda das ordens (scripts/plano_vigor.py): 26/12 Réveillon, 04/01 curva própria, 10/01 teste da Moinhos.",
       "atualizado_em": "2026-12-21"
     }
   ],

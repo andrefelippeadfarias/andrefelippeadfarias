@@ -132,6 +132,34 @@ class TestPlanoAlinhamento(unittest.TestCase):
         self.assertEqual(itens[0]["horizonte"], "720")
 
 
+class TestPlanoDeFaturamento(unittest.TestCase):
+    """Dono, 21/12 ("Aplicar plano todo"): curva própria como termômetro e preço aprovado como alvo da noite."""
+
+    def test_meta_da_janela_sai_da_curva_propria_com_a_mansao(self):
+        import plano_vigor
+        c = plano_vigor.carregar_curva()
+        d = HOJE + dt.timedelta(days=3)                     # segunda, 21/12
+        ns = [noite("VK7", 3, 900), noite("Balcony", 3, 700, unid=6)]
+        self.assertAlmostEqual(rh.esperado_da_janela(c, ns), c["curvas"]["Villa"]["sem"][3], places=3)
+        self.assertEqual(d.weekday(), 0)
+        self.assertIsNone(rh.esperado_da_janela(c, [noite("VK7", 80, 900)]))
+        med = rh.medir(CFG, ns, c)
+        self.assertEqual(med["7"]["Villa"]["ocupacao"], 0.0)
+        self.assertIsNone(med["120"]["Villa"]["meta"])
+
+    def test_preco_da_ordem_mais_nova(self):
+        velha = {"id": "a", "criada_em": "2026-12-10T00:00Z", "precos_enviados": {"2027-01-08": {"Q2": 1781}}}
+        nova = {"id": "b", "criada_em": "2026-12-21T00:00Z", "precos_enviados": {"2027-01-08": {"Q2": 1402.95}}}
+        self.assertEqual(rh.preco_da_ordem([velha, nova], "Q2", "2027-01-08"), 1402.95)
+        self.assertEqual(rh.preco_da_ordem([velha, {"id": "c", "criada_em": "2026-12-22"}], "Q2", "2027-01-08"), 1781)
+        self.assertIsNone(rh.preco_da_ordem([nova], "Q7", "2027-01-08"))
+
+    def test_fim_de_semana_no_ritmo(self):
+        ns = [noite("Q7", 0, 1250, vend=7, tipo="fds"), noite("Double", 0, 1500, vend=6, unid=6, tipo="fds"),
+              noite("VK7", 0, 1300, vend=1, tipo="fds")]
+        self.assertEqual(rh.fds_no_ritmo(ns), {(HOJE.isoformat(), "Recanto")})
+
+
 class TestSinal(unittest.TestCase):
     def test_sinal_pela_meta_da_janela(self):
         m = {"noites": 7, "ocupacao": 0.34, "meta": 0.70, "status": {}, "preco": {}}

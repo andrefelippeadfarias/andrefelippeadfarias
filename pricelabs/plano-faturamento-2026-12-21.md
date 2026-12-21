@@ -4,7 +4,7 @@ Pedido do dono (21/12, ~20h, literal): "Revise todo nosso plano e faça termos u
 
 Página: https://claude.ai/artifact/1KDTSAC6TWjLkPSqkfuiEE
 
-**Situação:** proposta. Nenhum preço da tabela foi gravado; espera o sim do dono.
+**Situação:** aprovado pelo dono em 21/12 ~20:15 ("Aplicar plano todo") e gravado no mesmo dia (`registro-de-mudancas.md`, 21/12 20:22). Regras em `regras.md` 3 e 4i; acompanhamento no painel de receita.
 
 ## Base
 - Reservas do PriceLabs com estadia de 01/09/2026 em diante (2.507; 1.452 com estadia de 01/10 a 20/12, sem as 247 importadas em 28/08 e 09/09).

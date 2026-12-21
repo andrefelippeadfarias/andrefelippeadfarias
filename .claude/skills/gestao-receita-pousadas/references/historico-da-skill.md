@@ -791,3 +791,12 @@ Dono, 18/12: "faça uma integração de tudo que já fizemos até agora para que
 - A pesquisa de concorrentes da Booking passou do rascunho para `dados/painel_concorrentes/`, para sobreviver ao reinício do contêiner.
 - Primeira atualização às 15:56 de 19/12.
 
+## 21/12/2026 — Plano de faturamento em vigor e painel inteiro duas vezes por dia (pedidos do dono)
+- Dono: "Revise todo nosso plano e faça termos uma lotação ideal com um faturamento máximo ...", "Aplicar plano todo" e "mantenha o nosso painel atualizado e de acordo com o plano ao menos 2x ao dia .".
+- `dados/curva_propria.json` (novo): curva própria de vendas por pousada e tipo de noite (0 a 74 dias), alvo por tipo e meta do mês. Substitui as metas de 70/50/35/25/15% no `ocupacao.py`, no `revisao_horizontes.py` e nas análises do painel. As curvas do motor (`parametros.pace.curvas`) não mudaram.
+- `scripts/plano_vigor.py` (novo): escada por pacote, degraus por lotação, agenda das ordens e fim de semana protegido. O `rotina.py` mostra a seção nas rotinas completa e leve, e o `preparar` tira do plano do dia os cortes de sexta e sábado no ritmo.
+- Motivo da agenda: em 21/12 dois gatilhos com data (noites 27 e 28/12 e a medição do Réveillon) passaram sem aviso.
+- `revisao_horizontes.py`: até 60 dias mede a pousada inteira, com a Mansão; o alvo da noite com ordem do dono é o preço aprovado nela.
+- Painel: `plano_painel.py` (quadro "Plano em vigor"), metas do plano, coluna e linha da curva própria, aba Horizontes também às 19:53 pelo Beds24 (`atualizar.py`). O prompt da tarefa agendada foi atualizado.
+- Testes: o commit das ordens (ba04c69) tinha deixado 48 testes do Réveillon vermelhos, porque liam a ordem real sem as `noites_fora`; a cópia dos testes agora as tira.
+

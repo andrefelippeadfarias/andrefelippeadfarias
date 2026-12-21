@@ -159,6 +159,29 @@ class TestFimDeSemanaProtegido(unittest.TestCase):
         self.assertEqual(P.fds_protegido(CURVA, inv_livre(ns), self.H, feriados=set(ns)), [])
 
 
+class TestPainel(unittest.TestCase):
+    def setUp(self):
+        import os, sys
+        sys.path.insert(0, os.path.join(P.AQUI, "painel_receita"))
+        import plano_painel
+        self.pp = plano_painel
+
+    def test_receita_do_mes_so_confirmadas_sem_valor_errado(self):
+        def r(ci, n, v, st="booked"):
+            return {"booking_status": st, "listing_id": "350362___722805", "check_in": ci, "no_of_days": n, "rental_revenue": v}
+        res = [r("2026-12-10", 2, 1000), r("2026-12-31", 2, 800), r("2026-12-12", 1, 500, "cancelled"),
+               r("2026-12-20", 1, 35030)]
+        tot, dias = self.pp.receita_do_mes(res, HOJE)
+        self.assertEqual((tot, dias), (1400.0, 31))          # 1.000 + metade de 800; cancelada e erro de digitação fora
+
+    def test_faixa_de_preco_e_noite_esgotada(self):
+        self.assertEqual(self.pp.faixa([1250.0, 1250.4]), "R$ 1.250")
+        self.assertEqual(self.pp.faixa([1654, 1778]), "R$ 1.654 a 1.778")
+        self.assertEqual(self.pp.faixa([]), "—")
+        inv = {"Q7": {"a": {"numAvail": 0, "price1": 9999}, "b": {"numAvail": 2, "price1": 1250}}}
+        self.assertEqual(self.pp.precos_quartos(inv, ["Q7"], ["a", "b"]), "Moinhos R$ 1.250")
+
+
 class TestTexto(unittest.TestCase):
     def test_markdown_mostra_troca_e_como_gravar(self):
         o = TestEscadaPacotes()

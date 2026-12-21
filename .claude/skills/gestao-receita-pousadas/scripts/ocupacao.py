@@ -13,11 +13,12 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from datetime import date
+from datetime import date, timedelta
 
 from comum import (DIAS_SEMANA, carregar_quartos, data, dias, ler_json, periodo_feriado,
                    reais, resultado_workflow)
 from pacing.metricas import ler_calendario, ocupacao
+import plano_vigor
 
 JANELAS = [7, 15, 30, 45, 60]
 
@@ -39,6 +40,22 @@ def entradas_brutas(pares: list[str]) -> dict:
         if isinstance(itens, dict):
             itens = itens.get("data") or []
         out[curto] = itens[0] if itens else {"id": curto, "data": []}
+    return out
+
+
+def ritmo_da_curva(hoje: date, cfg: dict, curva: dict | None = None) -> dict:
+    """{pousada ou "Hotel": {janela: % que a curva própria espera vendido hoje}} (plano de 21/12; regras.md 3)."""
+    curva = curva or plano_vigor.carregar_curva()
+    fer = plano_vigor.noites_feriado(cfg)
+    out = {}
+    for w in JANELAS:
+        soma = tot = 0.0
+        for pz in ("Recanto", "Villa"):
+            ds = [hoje + timedelta(days=i) for i in range(w)]
+            m = sum(plano_vigor.esperado(curva, pz, d, i, d.isoformat() in fer) for i, d in enumerate(ds)) / w
+            out.setdefault(pz, {})[str(w)] = round(100 * m, 1)
+            soma, tot = soma + m * plano_vigor.capacidade(pz), tot + plano_vigor.capacidade(pz)
+        out.setdefault("Hotel", {})[str(w)] = round(100 * soma / tot, 1)
     return out
 
 
@@ -90,24 +107,26 @@ def calcular(entradas: dict, cfg: dict, hoje: date, n_noites: int) -> dict:
                                        "min_stay": b.get("min_stay"), "demanda": b.get("demand_desc")}
         linha["livres_total"] = livres_total
         noites.append(linha)
-    return {"hoje": hoje.isoformat(), "metas": cfg["metas"], "janelas": janelas, "noites": noites,
+    return {"hoje": hoje.isoformat(), "metas": cfg["metas"], "ritmo": ritmo_da_curva(hoje, cfg),
+            "pousada": {k: listagens[k][0]["pousada"] for k in listagens}, "janelas": janelas, "noites": noites,
             "avisos": avisos}
 
 
 def imprimir(r: dict) -> None:
-    metas = r["metas"]
-    print(f"Ocupação a partir de {r['hoje']} (meta: " +
-          ", ".join(f"{w}d {metas[str(w)]}%" for w in JANELAS) + ")\n")
+    ritmo = r["ritmo"]
+    print(f"Ocupação a partir de {r['hoje']} (nossa curva para hoje, Recanto / Villa: " +
+          ", ".join(f"{w}d {ritmo['Recanto'][str(w)]:.0f}% / {ritmo['Villa'][str(w)]:.0f}%" for w in JANELAS) + ")\n")
     print("| Quarto | " + " | ".join(f"{w}d" for w in JANELAS) + " |")
     print("|---|" + "---|" * len(JANELAS))
     for nome, js in r["janelas"].items():
+        alvo = ritmo.get(nome) or ritmo.get((r.get("pousada") or {}).get(nome)) or ritmo["Hotel"]
         cel = []
         for w in JANELAS:
             j = js[str(w)]
             if j["pct"] is None:
                 cel.append("—")
             else:
-                marca = "✅" if j["pct"] >= metas[str(w)] else "⚠️"
+                marca = "✅" if j["pct"] >= plano_vigor.RITMO_OK * alvo[str(w)] else "⚠️"
                 cel.append(f"{j['pct']:.0f}% {marca} ({j['vendidas']}/{j['total']})")
         rotulo = f"**{nome}**" if nome in ("Hotel", "Suítes com banheira", "Recanto", "Villa") else nome
         print(f"| {rotulo} | " + " | ".join(cel) + " |")

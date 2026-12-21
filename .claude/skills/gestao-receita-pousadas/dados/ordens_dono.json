@@ -17393,7 +17393,7 @@
      "VK7": 1426.95,
      "VK2": 1036.15,
      "Balcony": 762.42,
-     "Q7": 1202.04,
+     "Q7": 1211.58,
      "Q2": 1213.9,
      "Double": 1375.22,
      "Afrodite": 1377.6
@@ -17402,7 +17402,7 @@
      "VK7": 1426.95,
      "VK2": 1189.32,
      "Balcony": 762.42,
-     "Q7": 1202.04,
+     "Q7": 1211.58,
      "Q2": 1213.9,
      "Double": 1375.22,
      "Afrodite": 1377.6
@@ -17411,7 +17411,7 @@
      "VK7": 1455.3,
      "VK2": 1270.41,
      "Balcony": 919.56,
-     "Q7": 1326.06,
+     "Q7": 1516.86,
      "Q2": 1333.3,
      "Double": 1819.84,
      "Afrodite": 1831.2
@@ -17420,7 +17420,7 @@
      "VK7": 1455.3,
      "VK2": 1270.41,
      "Balcony": 919.56,
-     "Q7": 1326.06,
+     "Q7": 1516.86,
      "Q2": 1333.3,
      "Double": 1819.84,
      "Afrodite": 1831.2
@@ -17432,26 +17432,30 @@
      "VK2": 1108.23,
      "VK7": 1105.65,
      "Afrodite": 1831.2,
-     "Q2": 1333.3
+     "Q2": 1333.3,
+     "Q7": 1326.06
     },
     "2026-12-26": {
      "Double": 1819.84,
      "VK2": 1108.23,
      "VK7": 1105.65,
-     "Q2": 1333.3
+     "Q2": 1333.3,
+     "Q7": 1326.06
     },
     "2026-12-23": {
      "VK7": 1086.75,
      "Balcony": 762.42,
      "Double": 1220.12,
-     "VK2": 1036.15
+     "VK2": 1036.15,
+     "Q7": 1202.04
     },
     "2026-12-24": {
      "VK7": 1086.75,
      "Balcony": 762.42,
      "Double": 1220.12,
      "VK2": 1036.15,
-     "Afrodite": 1377.6
+     "Afrodite": 1377.6,
+     "Q7": 1202.04
     }
    },
    "passos": [
@@ -17947,6 +17951,28 @@
      ],
      "precos": {},
      "nota": "Venda nova 25→27 (Booking, 20/12 ~17-19h) a R$ 1.333,30 vira a base; a Panorâmica II (2 unidades) esgotou nas duas noites, sem preço a mexer."
+    },
+    {
+     "em": "2026-12-21T02:08Z",
+     "passo": "Moinhos: 1ª venda de Natal em 23-24 e 25-26/12",
+     "quartos": [
+      "Q7"
+     ],
+     "precos": {
+      "2026-12-23": {
+       "Q7": 1211.58
+      },
+      "2026-12-24": {
+       "Q7": 1211.58
+      },
+      "2026-12-25": {
+       "Q7": 1516.86
+      },
+      "2026-12-26": {
+       "Q7": 1516.86
+      }
+     },
+     "nota": "Vendas novas Booking 23→25 e 25→27 (20/12 ~20-22h). 23-24: base R$ 1.202,04; degrau limitado pela ordem do Recanto (Moinhos ≤ Panorâmica II R$ 1.213,90, 2 livres) → R$ 1.211,58. 25-26: base R$ 1.326,06; Panorâmica II esgotada; 1º degrau +14,4% → R$ 1.516,86 (abaixo da Panorâmica I R$ 1.819,84). Gravado à noite sem recálculo: vai no envio automático."
     }
    ],
    "como_desfazer": "Voltar cada noite ao preço de precos_antes (Villa) e retirar a ordem.",
@@ -18400,7 +18426,8 @@
      "2027-01-04",
      "2027-01-07",
      "2027-01-08",
-     "2027-01-09"
+     "2027-01-09",
+     "2027-01-14"
     ]
    },
    "libera": [
@@ -18680,7 +18707,10 @@
     },
     "2027-01-14": {
      "Q7": 696.42,
-     "Balcony": 523.8
+     "Balcony": [
+      971.94,
+      1018.5
+     ]
     },
     "2027-01-15": {
      "Q7": 1249.74,
@@ -18789,7 +18819,7 @@
     },
     "2027-01-14": {
      "Q7": "entrada",
-     "Balcony": "entrada"
+     "Balcony": "normal"
     },
     "2027-01-15": {
      "Q7": "entrada",
@@ -18861,6 +18891,22 @@
       }
      },
      "nota": "Cancelamento da King Spa 7 04→08/01 (direta) deixou a Villa com 4 de 15 em 05/01 (limiar 5). Saiu de noites_fora; preço de R$ 1.099,98 para R$ 523,80 (−10% da base). Sem recálculo (D17): vai no envio automático."
+    },
+    {
+     "em": "2026-12-21T02:08Z",
+     "passo": "Mansão 14/01 volta ao normal",
+     "quartos": [
+      "Balcony"
+     ],
+     "precos": {
+      "2027-01-14": {
+       "Balcony": [
+        971.94,
+        1018.5
+       ]
+      }
+     },
+     "nota": "Venda nova da Mansão 13→15/01 levou a Villa a 5 de 15 em 14/01 (limiar 5). Noite em noites_fora; faixa da Regra G (85,5-90% da King Spa 7 livre, R$ 1.134). 13/01 segue em entrada (Villa abaixo de 5)."
     }
    ]
   },

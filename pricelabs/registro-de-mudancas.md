@@ -10523,6 +10523,11 @@ O p25 não caiu: nas leituras anteriores, R$ 749-786 em 23→25 e R$ 814 em 25�
 
 **Pendente:** passo de pace da King Spa 7 no Carnaval (06-08/02). A cota de recálculo do quarto abre às 14:20; ficou agendado para as 14:25.
 
+## 21/12/2026, 14:26 — Volta agendada: pace da King Spa 7 no Carnaval
+
+- O recálculo da King Spa 7 voltou com 429 ("too many requests"). A tentativa conta na cota (3 de 3; próxima vaga às 16:55) e não foi repetida.
+- O passo de pace das noites 06-08/02 (3 vendas novas) fica para a rotina das 16:53, depois das 16:55: "não conferido (limite de recálculo)". É D47 a D49: o envio automático leva o preço.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

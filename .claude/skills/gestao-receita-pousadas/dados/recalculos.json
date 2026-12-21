@@ -3444,6 +3444,18 @@
    "em": "2026-12-21T19:56:29Z",
    "resultado": "ok",
    "registrado_em": "2026-12-21T19:56:29Z"
+  },
+  {
+   "quarto": "Q7",
+   "em": "2026-12-21T23:00:21Z",
+   "resultado": "ok",
+   "registrado_em": "2026-12-21T23:00:21Z"
+  },
+  {
+   "quarto": "Double",
+   "em": "2026-12-21T23:00:33Z",
+   "resultado": "ok",
+   "registrado_em": "2026-12-21T23:00:33Z"
   }
  ]
 }

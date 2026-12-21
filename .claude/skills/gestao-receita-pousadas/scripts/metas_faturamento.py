@@ -55,7 +55,7 @@ INSUMOS = {
 # 14/10: "Sim janeiro é alta"; no inverno, junho a agosto) e baixa nos outros meses (outubro, novembro, fevereiro, março
 # e abril). A temporada do dono define a meta do mês; o nível de demanda de cada noite continua vindo do calendário
 # de demanda (sazonalidade.json), que para janeiro mostra semanas de vale e fins de semana médios.
-DONO = {"baixa": {"recanto": 220000, "villa": 150000}, "alta": {"recanto": 300000 + 50000, "villa": 300000},
+DONO = {"baixa": {"recanto": 220000, "villa": 150000}, "alta": {"recanto": 300000, "villa": 250000},
         "meses_alta": ["2026-12", "2027-01"], "indice_maximo": {"recanto": 2.00, "villa": 1.80}}
 CEN = ("piso", "base", "meta")
 MESES = list(INSUMOS["mercado_ano_passado"])

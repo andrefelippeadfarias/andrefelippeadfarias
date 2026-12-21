@@ -1,7 +1,7 @@
 """Quadro "Plano em vigor" do painel (dono, 21/12: "mantenha o nosso painel atualizado e de acordo com o plano").
 
 Uso: python3 plano_painel.py <pasta das entradas> --hoje AAAA-MM-DD [--hora HH:MM]
-Lê inv24.json (Beds24 com preço), res24.json (reservas do PriceLabs), saida/meses_painel.json e as ordens do dono;
+Lê inv24.json (Beds24 com preço), res24.json (reservas do PriceLabs), saida/meses_painel.json (metas) e as ordens do dono;
 grava <pasta>/saida/plano.json: uma linha por frente do plano, com o preço que está nos canais e a situação de hoje.
 Sem dados de hóspedes. As regras vêm de ../plano_vigor.py.
 """
@@ -58,7 +58,7 @@ def precos_quartos(inv, quartos, noites):
                       for q in quartos)
 
 
-def quadro(ordens, inv, res, hoje, curva, cfg, fp):
+def quadro(ordens, inv, res, hoje, curva, cfg, fp, meses=()):
     L = []
 
     def linha(chave, frente, precos, situacao, regra, sinal):
@@ -66,11 +66,26 @@ def quadro(ordens, inv, res, hoje, curva, cfg, fp):
                   "sinal": sinal})
 
     rec, nd = receita_do_mes(res, hoje)
-    linha("meta", "Meta do mês", pv.reais(curva["meta_mes"]),
+    mn = curva["minimo_alta"]
+    alta = hoje.month in mn["meses"]
+    meta = mn["Recanto"] + mn["Villa"] if alta else curva["meta_mes"]
+    linha("meta", "Meta do mês" + (", alta temporada" if alta else ""), pv.reais(meta),
           f"{MES[hoje.month - 1].capitalize()} tem {pv.reais(rec)} em reservas confirmadas, no mês inteiro. De 01/11 a 20/12 a média foi "
           f"{pv.reais(curva['atingido_30_dias']['receita'])} a cada 30 dias.",
-          "Lotação alvo de 66%: semana 50% a 60%, domingo 72% a 75%, fim de semana 82% a 90%.",
-          "bom" if rec >= 0.95 * curva["meta_mes"] * nd / 30 else "atencao")
+          f"Alta (dezembro, janeiro, junho, julho e agosto): no mínimo {pv.reais(mn['Recanto'])} no Recanto e {pv.reais(mn['Villa'])} na "
+          f"Villa. Mês comum: {pv.reais(curva['meta_mes'])} nas duas.",
+          "bom" if rec >= 0.95 * meta else "atencao" if rec >= 0.7 * meta else "ruim")
+    prox = [m for m in meses if m["mes"] > hoje.isoformat()[:7] and m.get("minimo_alta") and m["pousada"] != "Ambas"]
+    if prox:
+        ms = [m for m in prox if m["mes"] == prox[0]["mes"]]
+        nome = MES[int(prox[0]["mes"][5:]) - 1]
+        linha("alta-proxima", f"{nome.capitalize()}, alta temporada",
+              " · ".join(f"{m['pousada']} {pv.reais(m['meta_receita_mes'])}" for m in ms),
+              " ".join(f"{m['pousada']}: {pv.reais(m['receita_livro'])} no livro; cada noite que falta precisa render "
+                       f"{pv.reais(m['diaria_necessaria'])} e hoje rende {pv.reais(m['diaria_de_hoje'])}." for m in ms
+                       if m.get("diaria_necessaria") and m.get("diaria_de_hoje")),
+              "Valor da reserva por noite, já com os descontos da Booking e antes da comissão, se a lotação chegar à meta (67% a 70%).",
+              "ruim" if any((m.get("diaria_necessaria") or 0) > 1.25 * (m.get("diaria_de_hoje") or 1e9) for m in ms) else "atencao")
     r = pv.resumo(ordens, inv, hoje, curva, pv.noites_feriado(cfg))
     for e in r["escadas"]:
         o = ordens[e["ordem"]]
@@ -136,7 +151,7 @@ def main():
             return json.load(f)
     cfg = carregar_quartos()
     L = quadro(carregar_ordens(), ler("inv24.json"), ler("res24.json")["data"]["data"], hoje, pv.carregar_curva(), cfg,
-               cfg["parametros"]["fator_publico"])
+               cfg["parametros"]["fator_publico"], ler(os.path.join("saida", "meses_painel.json")))
     hora = a.hora or (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=3)).strftime("%H:%M")
     for x in L:
         x.update(hoje=a.hoje, hora=hora)

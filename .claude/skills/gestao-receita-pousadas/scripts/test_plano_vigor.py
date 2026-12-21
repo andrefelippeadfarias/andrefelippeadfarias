@@ -182,6 +182,30 @@ class TestPainel(unittest.TestCase):
         self.assertEqual(self.pp.precos_quartos(inv, ["Q7"], ["a", "b"]), "Moinhos R$ 1.250")
 
 
+class TestMinimoDaAlta(unittest.TestCase):
+    """Dono, 21/12: "nos meses de alta temporada nossos objetivos tem que ser ao menos 250 na villa e 300 na recanto"."""
+
+    def test_valores_e_meses(self):
+        m = CURVA["minimo_alta"]
+        self.assertEqual((m["Recanto"], m["Villa"], m["meses"]), (300000, 250000, [1, 6, 7, 8, 12]))
+
+    def test_meta_do_mes_no_quadro(self):
+        import os, sys
+        sys.path.insert(0, os.path.join(P.AQUI, "painel_receita"))
+        import plano_painel as pp
+        from comum import carregar_quartos
+        cfg = carregar_quartos()
+        def meta(hoje, meses=()):
+            return pp.quadro({}, {}, [], hoje, CURVA, cfg, {"Recanto": .63, "Villa": .65}, meses)
+        self.assertEqual(meta(dt.date(2027, 1, 5))[0]["preco"], "R$ 550.000")
+        self.assertEqual(meta(dt.date(2027, 2, 5))[0]["preco"], "R$ 370.000")
+        jan = [{"mes": "2027-01", "pousada": "Villa", "minimo_alta": 250000, "meta_receita_mes": 250000, "receita_livro": 55550,
+                "diaria_necessaria": 819, "diaria_de_hoje": 556}]
+        lin = meta(HOJE, jan)[1]
+        self.assertEqual((lin["frente"], lin["sinal"]), ("Janeiro, alta temporada", "ruim"))
+        self.assertIn("precisa render R$ 819 e hoje rende R$ 556", lin["situacao"])
+
+
 class TestTexto(unittest.TestCase):
     def test_markdown_mostra_troca_e_como_gravar(self):
         o = TestEscadaPacotes()

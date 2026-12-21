@@ -75,6 +75,10 @@ for r in meses:
             pontos.append(f"Ocupação típica do mercado neste mês (último ano medido): {pct(tip)}; diária média do mercado {brl(r.get('mercado_adr_tipico'))}.")
         if r.get("meta_receita"):
             pontos.append(f"Receita já no livro: {brl(r['receita_livro'])}, {pct(r.get('atingimento_receita'))} da meta de {brl(r['meta_receita'])}.")
+        if r.get("diaria_necessaria") and r.get("diaria_de_hoje"):
+            alta = f"Alta temporada: o mínimo do mês é {brl(r['minimo_alta'])}. " if r.get("minimo_alta") else ""
+            pontos.append(f"{alta}Para fechar a meta, cada noite que falta vender precisa render {brl(r['diaria_necessaria'])}; "
+                          f"ao preço enviado hoje, rende cerca de {brl(r['diaria_de_hoje'])}.")
 
     ns, nf = r.get("nosso_semana"), r.get("nosso_fds")
     cs, cf = r.get("conc_semana_mediana"), r.get("conc_fds_mediana")
@@ -104,6 +108,9 @@ for r in meses:
         acoes.append(f"Fim de semana {idx(i_f)}× a mediana: rever o degrau inicial do fim de semana nas suítes de entrada; a escada sobe a cada venda.")
     if i_f and i_f < 0.9 and dem in ("alta", "muito alta"):
         acoes.append("Fim de semana abaixo da mediana num mês de demanda alta: há espaço para subir o alvo das suítes de cima.")
+    if r.get("minimo_alta") and r.get("diaria_necessaria") and r.get("diaria_de_hoje") and r["diaria_necessaria"] > 1.1 * r["diaria_de_hoje"]:
+        acoes.append(f"Meta da alta temporada: faltam {brl(r['diaria_necessaria'] - r['diaria_de_hoje'])} por noite. Cada venda sobe um degrau, "
+                     "e as suítes de cima (Panorâmicas, Afrodite, King Spa) não recebem desconto para encher.")
     for e in fortes[:3]:
         acoes.append(f"{e['nome'].split(' – ')[0]}: pacote com estadia mínima e preço no alvo do plano; descida só a partir de 14 dias antes, se a venda não vier.")
     if oc is not None and r.get("atingimento_receita") is not None and r["atingimento_receita"] < 0.25 and lead <= 45:

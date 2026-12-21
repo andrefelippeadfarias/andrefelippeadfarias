@@ -54,6 +54,7 @@
    }
   }
  },
+ "minimo_alta": {"_doc": "Mínimo de receita por mês na alta temporada (dono, 21/12; ordem dono-2026-12-21-meta-alta). Alta = dezembro, janeiro, junho, julho e agosto.", "meses": [1, 6, 7, 8, 12], "Recanto": 300000, "Villa": 250000},
  "meta_mes": 370000,
  "base_mes": 330000,
  "atingido_30_dias": {

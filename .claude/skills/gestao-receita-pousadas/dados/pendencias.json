@@ -320,8 +320,9 @@
       "id": "historico-beds24-2025",
       "responsavel": "dono",
       "desde": "2026-10-14",
-      "urgencia": 3,
-      "texto": "O PriceLabs só tem nossas reservas desde 27/08/2026. Se você exportar do Beds24 o faturamento mensal de out/2025 a jul/2026 (por quarto), as metas passam a usar o nosso histórico e não só o do mercado. Beds24 › Relatórios › Reservas (exportar CSV) e colocar em pricelabs/historico-beds24.csv."
+      "urgencia": "1",
+      "texto": "O PriceLabs só tem nossas reservas desde 27/08/2026. Se você exportar do Beds24 o faturamento mensal de out/2025 a jul/2026 (por quarto), as metas passam a usar o nosso histórico e não só o do mercado. Beds24 › Relatórios › Reservas (exportar CSV) e colocar em pricelabs/historico-beds24.csv. | 21/12: o dono citou o histórico das pousadas ao fixar a meta da alta (Villa R$ 250 mil, Recanto R$ 300 mil), mas nenhum arquivo ou número chegou. Falta 2025 inteiro e abril a agosto de 2026; serve à revisão do inverno em 04/01.",
+      "atualizado_em": "2026-12-21"
     },
     {
       "id": "villa-5-7-11-bloqueio",
@@ -2179,7 +2180,7 @@
       "responsavel": "skill",
       "desde": "2026-12-21",
       "urgencia": "1",
-      "texto": "Plano de faturamento aprovado (\"Aplicar plano todo\") e gravado em 21/12. Falta: conferir nos canais a Panorâmica I (16 noites do Réveillon e fins de semana) e a King Spa 7 (7 noites de janeiro) depois do envio automático de 22/12; datas seguintes na agenda das ordens (scripts/plano_vigor.py): 26/12 Réveillon, 04/01 curva própria, 10/01 teste da Moinhos.",
+      "texto": "Plano de faturamento aprovado (\"Aplicar plano todo\") e gravado em 21/12. As 58 noites estão no Beds24 desde 20:43 de 21/12; falta ver a Panorâmica I do Réveillon na Booking (às 20:46 ainda R$ 5.733); datas seguintes na agenda das ordens (scripts/plano_vigor.py): 26/12 Réveillon, 04/01 curva própria, 10/01 teste da Moinhos.",
       "atualizado_em": "2026-12-21"
     },
     {

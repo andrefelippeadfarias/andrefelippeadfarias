@@ -800,3 +800,7 @@ Dono, 18/12: "faça uma integração de tudo que já fizemos até agora para que
 - Painel: `plano_painel.py` (quadro "Plano em vigor"), metas do plano, coluna e linha da curva própria, aba Horizontes também às 19:53 pelo Beds24 (`atualizar.py`). O prompt da tarefa agendada foi atualizado.
 - Testes: o commit das ordens (ba04c69) tinha deixado 48 testes do Réveillon vermelhos, porque liam a ordem real sem as `noites_fora`; a cópia dos testes agora as tira.
 
+## 21/12/2026 — Mínimo da alta temporada (dono: "ao menos 250 na villa e 300 na recanto")
+- `dados/curva_propria.json` → `minimo_alta`; `metas_faturamento.json` e `metas_faturamento.py` com os valores novos (as tabelas de 14/10 em `por_pousada` ficam como estavam na época).
+- Painel: a meta do mês de alta é a maior entre o mínimo do dono, o alvo por tipo de noite e o plano de 24 meses; novo indicador "falta render por noite" contra "hoje rende"; linha da próxima alta no quadro "Plano em vigor".
+

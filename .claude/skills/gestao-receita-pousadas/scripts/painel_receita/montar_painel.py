@@ -180,6 +180,27 @@ def alvo_mes(m, pz):
     return sum(x["ocupacao"] * x["diaria"] * u for x in a), sum(x["ocupacao"] for x in a) / len(a)
 
 
+def livre_valor(ds, pz):
+    """Valor que as suítes livres renderiam ao preço enviado de hoje (price1 × fator do canal Booking: com os descontos, antes da comissão)."""
+    tot = 0.0
+    for r in ds:
+        d = dt.date.fromisoformat(r["data"])
+        for q in UNI:
+            x = (inv.get(q) or {}).get(r["data"]) or {}
+            if POU[q] == pz and d <= FIM_PRECO and x.get("price1") and x.get("numAvail"):
+                tot += max(0, int(x["numAvail"])) * float(x["price1"]) * quartos["parametros"]["fator_canal"][pz]["booking"]
+    return round(tot)
+
+
+def diarias(b):
+    """Quanto cada noite que falta vender precisa render para fechar a meta com a lotação da meta, e quanto rende hoje."""
+    faltam = (b["alvo_noites"] or 0) - (b["vendidas"] or 0)
+    b["diaria_necessaria"] = (round((b["meta_receita"] - b["receita_livro"]) / faltam)
+                              if b.get("oferta") and faltam >= 1 and b["meta_receita"] > b["receita_livro"] else None)
+    b["diaria_de_hoje"] = round(b["livre_valor"] / b["livre_noites"]) if b.get("livre_noites") and b["livre_valor"] else None
+    b["alvo_noites"] = round(b["alvo_noites"] or 0)
+
+
 def ritmo(ds, pz):
     """Quanto a nossa curva espera vendido hoje nas noites do mês; None quando a maior parte do mês passa do alcance."""
     c = curva["curvas"][pz]
@@ -354,7 +375,10 @@ for m in meses:
         receita = rec_mes.get((m, pz), 0.0)
         rec_alvo, occ_alvo = alvo_mes(m, pz)
         # meta em vigor: a maior entre o plano de 21/12 (por tipo de noite) e o plano de 24 meses (altas temporadas)
-        rec_mes_meta = round(max(rec_alvo, mt.get("receita_alvo") or 0))
+        # e, na alta temporada, o mínimo que o dono fixou (21/12: Recanto R$ 300 mil, Villa R$ 250 mil)
+        alta = int(m[5:]) in curva["minimo_alta"]["meses"]
+        minimo = curva["minimo_alta"][pz] if alta else None
+        rec_mes_meta = round(max(rec_alvo, mt.get("receita_alvo") or 0, minimo or 0))
         rec_mes_base = round(max(rec_alvo * curva["base_mes"] / curva["meta_mes"], base.get("receita") or 0))
         pub_sem = media([r[f"{k}_publico_hidro"] for r in ds if r["tipo"] == "semana"])
         pub_fds = media([r[f"{k}_publico_hidro"] for r in ds if r["tipo"] == "fim de semana"])
@@ -366,6 +390,7 @@ for m in meses:
             "ritmo_ocupacao": ritmo([dt.date.fromisoformat(r["data"]) for r in ds], pz), "gap_ritmo": None,
             "receita_livro": round(receita), "noites_livro": nts_mes.get((m, pz), 0),
             "meta_receita": None,
+            "alta": alta, "minimo_alta": minimo, "livre_valor": livre_valor(ds, pz), "livre_noites": ofer - vend,
             "meta_receita_mes": rec_mes_meta, "base_receita_mes": rec_mes_base,
             "adr_meta_enviada": mt.get("adr_enviada_alvo"), "adr_meta_recebida": mt.get("adr_recebida_alvo"),
             "temporada": mt.get("temporada_do_dono"),
@@ -397,11 +422,14 @@ for m in meses:
         if b["ritmo_ocupacao"] is not None and b["ocupacao"] is not None:
             b["gap_ritmo"] = round(b["ocupacao"] - b["ritmo_ocupacao"], 4)
         b["atingimento_receita"] = round(b["receita_livro"] / b["meta_receita"], 4) if b["meta_receita"] else None
+        b["alvo_noites"] = b["meta_ocupacao"] * b["oferta"]
+        diarias(b)
         b["gap_ocupacao"] = round(b["ocupacao"] - b["meta_ocupacao"], 4) if b["ocupacao"] is not None and b["meta_ocupacao"] is not None else None
         linhas_mes.append(b)
     r_, v_ = blocos["Recanto"], blocos["Villa"]
     tot = {"mes": m, "rotulo": rotulo_mes(m), "pousada": "Ambas", "chave": f"{m}|Ambas", "dias": r_["dias"]}
-    for k in ("oferta", "vendidas", "receita_livro", "noites_livro", "meta_receita", "meta_receita_mes", "base_receita_mes"):
+    for k in ("oferta", "vendidas", "receita_livro", "noites_livro", "meta_receita", "meta_receita_mes", "base_receita_mes",
+              "alvo_noites", "livre_valor", "livre_noites"):
         tot[k] = (r_[k] or 0) + (v_[k] or 0) if (r_[k] is not None or v_[k] is not None) else None
     tot["ocupacao"] = round(tot["vendidas"] / tot["oferta"], 4) if tot["oferta"] else None
     mo = [(b["meta_ocupacao"], 16 if b["pousada"] == "Recanto" else 15) for b in (r_, v_) if b["meta_ocupacao"] is not None]
@@ -410,6 +438,9 @@ for m in meses:
     tot["ritmo_ocupacao"] = round(sum(a * o for a, o in rt) / sum(o for a, o in rt), 4) if rt else None
     tot["gap_ritmo"] = round(tot["ocupacao"] - tot["ritmo_ocupacao"], 4) if tot["ocupacao"] is not None and rt else None
     tot["gap_ocupacao"] = round(tot["ocupacao"] - tot["meta_ocupacao"], 4) if tot["ocupacao"] is not None and tot["meta_ocupacao"] is not None else None
+    tot["alta"] = r_["alta"]
+    tot["minimo_alta"] = r_["minimo_alta"] + v_["minimo_alta"] if r_["alta"] else None
+    diarias(tot)
     tot["atingimento_receita"] = round(tot["receita_livro"] / tot["meta_receita"], 4) if tot.get("meta_receita") else None
     for k in ("preco_hidro", "publico_hidro", "publico_semana", "publico_fds", "preco_entrada", "adr_meta_enviada"):
         vals = [b[k] for b in (r_, v_) if b[k] is not None]

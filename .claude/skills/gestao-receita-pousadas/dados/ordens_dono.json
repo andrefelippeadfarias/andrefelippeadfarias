@@ -19325,6 +19325,11 @@
       "Balcony"
      ],
      "nota": "King Spa 7 sem cota até 22/12 08:26: vai no envio automático da manhã. Mansão recalculada e enviada às 20:20."
+    },
+    {
+     "em": "2026-12-21T23:43Z",
+     "passo": "Panorâmica I e King Spa 7 chegaram ao Beds24",
+     "nota": "price1 conferido às 20:43 BRT, sem recálculo nem sync da skill (envio do próprio PriceLabs)."
     }
    ],
    "agenda": [
@@ -19436,6 +19441,11 @@
       "Q7"
      ],
      "nota": "Gravado 20:15-20:19 BRT e conferido na resposta. Moinhos, Panorâmica II e Afrodite recalculadas e enviadas às 20:20; price1 conferido no Beds24 às 20:22. Panorâmica I sem cota de recálculo até 22/12 08:26: vai no envio automático da manhã."
+    },
+    {
+     "em": "2026-12-21T23:43Z",
+     "passo": "Panorâmica I e King Spa 7 chegaram ao Beds24",
+     "nota": "price1 conferido às 20:43 BRT, sem recálculo nem sync da skill (envio do próprio PriceLabs)."
     }
    ],
    "escada_pacotes": {
@@ -19604,12 +19614,55 @@
       "Q7"
      ],
      "nota": "Gravado 20:15-20:19 BRT e conferido na resposta. Moinhos, Panorâmica II e Afrodite recalculadas e enviadas às 20:20; price1 conferido no Beds24 às 20:22. Panorâmica I sem cota de recálculo até 22/12 08:26: vai no envio automático da manhã."
+    },
+    {
+     "em": "2026-12-21T23:43Z",
+     "passo": "Panorâmica I e King Spa 7 chegaram ao Beds24",
+     "nota": "price1 conferido às 20:43 BRT, sem recálculo nem sync da skill (envio do próprio PriceLabs)."
     }
    ],
    "degraus_por_lotacao": {
     "pousada": "Recanto",
     "entrada_ordem": "dono-2026-12-18-suite-entrada-janeiro"
    }
+  },
+  {
+   "id": "dono-2026-12-21-meta-alta",
+   "data": "2026-12-21",
+   "criada_em": "2026-12-21T23:41:00Z",
+   "texto": "E nos meses de alta temporada nossos objetivos tem que ser ao menos 250 na villa e 300 na recanto . Esse é o histórico que tenho aqui nas pousadas até agora .",
+   "contexto": "Lido como R$ mil por mês e por pousada. Alta temporada = dezembro, janeiro, junho, julho e agosto (dono, 14/10). Substitui o mínimo de 14/10 na alta (Recanto R$ 350 mil, Villa R$ 300 mil). Mês comum segue em ~R$ 370 mil nas duas (plano de 21/12; igual à soma da baixa de 14/10, 220 + 150). O dono cita um histórico que não veio na mensagem: a skill tem 2024 e o 1º trimestre de 2026.",
+   "quartos": [
+    "Q7",
+    "Double",
+    "Afrodite",
+    "Q2",
+    "VK7",
+    "VK2",
+    "Balcony"
+   ],
+   "de": "2026-12-21",
+   "ate": "2028-12-31",
+   "tipo": "regra",
+   "libera": [],
+   "minimo_mes": {
+    "Recanto": 300000,
+    "Villa": 250000
+   },
+   "meses_alta": [
+    1,
+    6,
+    7,
+    8,
+    12
+   ],
+   "nota": "É meta de receita: não muda preço, piso nem limite de segurança sozinha.",
+   "agenda": [
+    {
+     "em": "2027-01-04",
+     "acao": "Revisão funda de junho, julho e agosto de 2027 pela meta da alta (Recanto R$ 300 mil, Villa R$ 250 mil por mês): diária que falta por suíte, Panorâmicas abaixo da Moinhos no inverno e Mansão a R$ 751. Usar o histórico do dono, se ele tiver mandado."
+    }
+   ]
   }
  ]
 }

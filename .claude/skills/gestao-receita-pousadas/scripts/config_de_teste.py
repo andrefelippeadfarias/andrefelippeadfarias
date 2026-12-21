@@ -209,7 +209,9 @@ ORDEM_REVEILLON = "dono-2026-11-16-reveillon-250k"
 
 def _reveillon_antes_da_p1(o: dict) -> None:
     """Desfaz em `o` (cópia) as alterações registradas em `alteracoes` pela ordem do plano de janeiro (P1) e, desde
-    12/12, pela do Réveillon só nos últimos 10 dias (descida desligada: `max_degraus` volta ao de antes). Muda `o`."""
+    12/12, pela do Réveillon só nos últimos 10 dias (descida desligada: `max_degraus` volta ao de antes). Desde 21/12,
+    as `noites_fora` (as 4 noites do Recanto passaram à ordem dono-2026-12-21-reveillon-recanto) também saem. Muda `o`."""
+    o.pop("noites_fora", None)
     for alt in reversed(o.get("alteracoes") or []):
         if alt.get("ordem") == "dono-2026-12-12-reveillon-ultimos-10-dias":
             if "max_degraus" in (alt.get("antes") or {}):

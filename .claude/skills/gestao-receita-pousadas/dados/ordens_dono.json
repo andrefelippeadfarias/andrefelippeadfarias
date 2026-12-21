@@ -987,7 +987,13 @@
     "condicao": "noites 22, 23 e 24/01 com menos de 20% vendido na pousada (Beds24, suítes)",
     "acao": "o domingo 24/01 sai do feriado do Aniversário de SP naquela pousada: preço de domingo comum (pisos de semana do dono, sem o piso de feriado de R$ 800 reais) e estadia mínima 1"
    },
-   "nota": "Rotina completa de 01/01/2027 (07:53): conferir a condição por pousada; se valer, tirar o domingo 24/01 do feriado (quartos.json feriados[Aniversário de SP] fim 2027-01-23 para aquela pousada, ou piso_real_por_quarto) e gravar min_stay 1 e o piso de domingo no PriceLabs; se não valer, nada muda. Relatar no relatório do dia."
+   "nota": "Rotina completa de 01/01/2027 (07:53): conferir a condição por pousada; se valer, tirar o domingo 24/01 do feriado (quartos.json feriados[Aniversário de SP] fim 2027-01-23 para aquela pousada, ou piso_real_por_quarto) e gravar min_stay 1 e o piso de domingo no PriceLabs; se não valer, nada muda. Relatar no relatório do dia.",
+   "agenda": [
+    {
+     "em": "2027-01-01",
+     "acao": "22 a 24/01: pousada com menos de 20% vendido tira o domingo 24/01 do feriado (preço de domingo comum, estadia 1)."
+    }
+   ]
   },
   {
    "id": "dono-2026-11-02-villa-fds-hidro-1106",
@@ -16631,6 +16637,17 @@
      "texto": "Aplicar plano todo",
      "parte": "Recanto, noites 30/12 a 02/01: preço e escada pela ordem nova. A Villa segue como estava."
     }
+   ],
+   "agenda": [
+    {
+     "todo_dia": true,
+     "de": "2026-12-21",
+     "ate": "2026-12-29",
+     "acao": "Rotina completa: medir o Réveillon com hidro na Booking (30→01 e 30→03). Se a mediana subiu contra R$ 2.541, a Villa sobe na mesma proporção (até 15% por dia); nunca desce.",
+     "feito": [
+      "2026-12-21"
+     ]
+    }
    ]
   },
   {
@@ -17030,7 +17047,19 @@
     "2026-12-20": "5-6",
     "2026-12-21": "3-4",
     "2026-12-22": "ultima unidade"
-   }
+   },
+   "agenda": [
+    {
+     "em": "2026-12-24",
+     "ate": "2026-12-27",
+     "acao": "Moinhos em 27/12: com 4 ou mais de 7 livres, vai a R$ 763,20."
+    },
+    {
+     "em": "2026-12-25",
+     "ate": "2026-12-28",
+     "acao": "Moinhos em 28/12: com 4 ou mais de 7 livres, vai a R$ 763,20."
+    }
+   ]
   },
   {
    "id": "dono-2026-12-14-faca-tudo",
@@ -18215,7 +18244,13 @@
      "Balcony"
     ]
    },
-   "scan": "references/natal-scan.md"
+   "scan": "references/natal-scan.md",
+   "agenda": [
+    {
+     "em": "2026-12-26",
+     "acao": "Apagar a avaliação noturna do Natal (tarefa agendada das 22:53, 01:53 e 04:53) e fechar o balanço do Natal."
+    }
+   ]
   },
   {
    "id": "dono-2026-12-18-revisao-horizontes",
@@ -18759,11 +18794,11 @@
      "Balcony": 1268.76
     },
     "2027-01-08": {
-     "Q7": 1660.0,
+     "Q7": 1402.38,
      "Balcony": 1502.0
     },
     "2027-01-09": {
-     "Q7": 1660.0,
+     "Q7": 1402.38,
      "Balcony": 1502.0
     },
     "2027-01-10": {
@@ -18787,11 +18822,11 @@
      "Balcony": 989.0
     },
     "2027-01-15": {
-     "Q7": 1603.0,
+     "Q7": 1402.38,
      "Balcony": 1187.0
     },
     "2027-01-16": {
-     "Q7": 1603.0,
+     "Q7": 1402.38,
      "Balcony": 1187.0
     },
     "2027-01-17": {
@@ -18831,11 +18866,11 @@
      "Balcony": 989.0
     },
     "2027-01-29": {
-     "Q7": 1603.0,
+     "Q7": 1402.38,
      "Balcony": 1187.0
     },
     "2027-01-30": {
-     "Q7": 1603.0,
+     "Q7": 1402.38,
      "Balcony": 1187.0
     },
     "2027-01-31": {
@@ -19087,6 +19122,28 @@
      },
      "nota": "Venda nova da Mansão 13→15/01 levou a Villa a 5 de 15 em 14/01 (limiar 5). Noite em noites_fora; faixa da Regra G (85,5-90% da King Spa 7 livre, R$ 1.134). 13/01 segue em entrada (Villa abaixo de 5)."
     }
+   ],
+   "substituida_em_parte": [
+    {
+     "em": "2026-12-21",
+     "por": "dono-2026-12-21-recanto-fds-jan-fev",
+     "texto": "Aplicar plano todo",
+     "parte": "Preço normal da Moinhos nas sextas e sábados de 08-09, 15-16 e 29-30/01: era R$ 1.603 a 1.660, acima da Panorâmica II de hoje (R$ 1.403). Passa ao degrau da ordem nova, sem passar da Panorâmica II."
+    }
+   ],
+   "precos_normais_antes_21_12": {
+    "2027-01-08": 1660.0,
+    "2027-01-09": 1660.0,
+    "2027-01-15": 1603.0,
+    "2027-01-16": 1603.0,
+    "2027-01-29": 1603.0,
+    "2027-01-30": 1603.0
+   },
+   "agenda": [
+    {
+     "em": "2027-02-01",
+     "acao": "Medir a suíte de entrada de janeiro: noites que chegaram a 30%, receita por suíte contra dezembro e canibalização; decidir a regra do ano."
+    }
    ]
   },
   {
@@ -19269,6 +19326,23 @@
      ],
      "nota": "King Spa 7 sem cota até 22/12 08:26: vai no envio automático da manhã. Mansão recalculada e enviada às 20:20."
     }
+   ],
+   "agenda": [
+    {
+     "em": "2027-01-10",
+     "acao": "Decidir o teste da Moinhos em dia de semana (R$ 696): segue só se render mais que R$ 110 por suíte e noite."
+    },
+    {
+     "toda": 0,
+     "acao": "Medir na Booking as suítes com hidro dos próximos 4 fins de semana e atualizar a âncora de mercado (mais de 10 dias não decide preço).",
+     "feito": [
+      "2026-12-21"
+     ]
+    },
+    {
+     "em": "2027-01-04",
+     "acao": "Refazer a curva própria com as noites até 03/01 (dados/curva_propria.json)."
+    }
    ]
   },
   {
@@ -19363,6 +19437,29 @@
      ],
      "nota": "Gravado 20:15-20:19 BRT e conferido na resposta. Moinhos, Panorâmica II e Afrodite recalculadas e enviadas às 20:20; price1 conferido no Beds24 às 20:22. Panorâmica I sem cota de recálculo até 22/12 08:26: vai no envio automático da manhã."
     }
+   ],
+   "escada_pacotes": {
+    "pousada": "Recanto",
+    "livres_base": {
+     "2026-12-30": 13,
+     "2026-12-31": 8
+    },
+    "passo": 0.05,
+    "degrau_atual": 0,
+    "precos_base": {
+     "Q7": 3129.12,
+     "Q2": 3134.25,
+     "Double": 3143.36,
+     "Afrodite": 4216.8
+    },
+    "fator_booking": 0.575,
+    "fator_nota": "Medido em 21/12: 30→01 a R$ 5.716 na Booking com 2 × R$ 4.970 enviados."
+   },
+   "agenda": [
+    {
+     "em": "2026-12-26",
+     "acao": "Revisar o Réveillon do Recanto e da Villa: com menos de 4 dos 8 pacotes vendidos no Recanto, levar ao dono a proposta de novo degrau; nada desce sozinho."
+    }
    ]
   },
   {
@@ -19425,7 +19522,7 @@
      "Double": 1778
     }
    ],
-   "como_aplicar": "Conta as vendidas do Recanto (16) na noite pelo Beds24 em toda rotina e grava o degrau; um degrau por noite por rotina; venda sobe, cancelamento desce. Ordem do Recanto sempre (Moinhos <= Panorâmica II <= Panorâmica I < Afrodite). Afrodite não desce por esta ordem. Moinhos em janeiro segue também a troca de entrada (5 vendidas) da ordem dono-2026-12-18-suite-entrada-janeiro: vale o maior dos dois preços. Moinhos em fevereiro vai a R$ 1.250 para não passar da Panorâmica II. Fora: 22-24/01 e Carnaval.",
+   "como_aplicar": "Conta as vendidas do Recanto (16) na noite pelo Beds24 em toda rotina e grava o degrau; um degrau por noite por rotina; venda sobe, cancelamento desce. Ordem do Recanto sempre (Moinhos <= Panorâmica II <= Panorâmica I < Afrodite). Afrodite não desce por esta ordem. Moinhos em janeiro segue também a troca de entrada (5 vendidas) da ordem dono-2026-12-18-suite-entrada-janeiro: vale o maior dos dois preços, sem passar da Panorâmica II da noite. Moinhos em fevereiro vai a R$ 1.250 para não passar da Panorâmica II. Fora: 22-24/01 e Carnaval.",
    "como_desfazer": "Panorâmica II +79% e Panorâmica I +72% (62% e 60% em 20, 26 e 27/02); Moinhos de fevereiro +64%.",
    "precos_enviados": {
     "2027-01-08": {
@@ -19508,7 +19605,11 @@
      ],
      "nota": "Gravado 20:15-20:19 BRT e conferido na resposta. Moinhos, Panorâmica II e Afrodite recalculadas e enviadas às 20:20; price1 conferido no Beds24 às 20:22. Panorâmica I sem cota de recálculo até 22/12 08:26: vai no envio automático da manhã."
     }
-   ]
+   ],
+   "degraus_por_lotacao": {
+    "pousada": "Recanto",
+    "entrada_ordem": "dono-2026-12-18-suite-entrada-janeiro"
+   }
   }
  ]
 }

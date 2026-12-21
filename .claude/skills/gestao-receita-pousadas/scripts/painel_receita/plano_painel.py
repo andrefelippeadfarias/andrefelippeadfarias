@@ -1,0 +1,149 @@
+"""Quadro "Plano em vigor" do painel (dono, 21/12: "mantenha o nosso painel atualizado e de acordo com o plano").
+
+Uso: python3 plano_painel.py <pasta das entradas> --hoje AAAA-MM-DD [--hora HH:MM]
+Lê inv24.json (Beds24 com preço), res24.json (reservas do PriceLabs), saida/meses_painel.json e as ordens do dono;
+grava <pasta>/saida/plano.json: uma linha por frente do plano, com o preço que está nos canais e a situação de hoje.
+Sem dados de hóspedes. As regras vêm de ../plano_vigor.py.
+"""
+import argparse
+import datetime as dt
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import plano_vigor as pv  # noqa: E402
+from comum import carregar_quartos  # noqa: E402
+from ordens import carregar_ordens  # noqa: E402
+
+LID = {"722805": "Q7", "722806": "Double", "722807": "Afrodite", "722808": "Q2", "722813": "VK7", "722814": "Balcony",
+       "722815": "VK2"}
+MES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
+
+
+def receita_do_mes(res, hoje):
+    """Valor das reservas confirmadas nas noites do mês corrente inteiro (as já dormidas e as que faltam)."""
+    ini = hoje.replace(day=1)
+    fim = (ini + dt.timedelta(days=32)).replace(day=1)
+    tot = 0.0
+    for r in res:
+        if r.get("booking_status") != "booked" or r["listing_id"].split("___")[1] not in LID:
+            continue
+        n = int(r.get("no_of_days") or 0)
+        if n <= 0:
+            continue
+        v = float(r.get("rental_revenue") or 0) or float(r.get("total_cost") or 0)
+        if v > 20000 * n:      # lançamento claramente errado: fica de fora
+            continue
+        ci = dt.date.fromisoformat(r["check_in"][:10])
+        tot += v / n * sum(1 for i in range(n) if ini <= ci + dt.timedelta(days=i) < fim)
+    return tot, (fim - ini).days
+
+
+def preco(inv, q, s):
+    p = ((inv.get(q) or {}).get(s) or {}).get("price1")
+    return float(p) if p else None
+
+
+def faixa(v):
+    v = [x for x in v if x]
+    if not v:
+        return "—"
+    a, b = min(v), max(v)
+    return pv.reais(a) if b - a < 1 else f"{pv.reais(a)} a {pv.reais(b).replace('R$ ', '')}"
+
+
+def precos_quartos(inv, quartos, noites):
+    return " · ".join(f"{pv.NOMES[q]} {faixa([preco(inv, q, s) for s in noites if ((inv.get(q) or {}).get(s) or {}).get('numAvail', 0) > 0])}"
+                      for q in quartos)
+
+
+def quadro(ordens, inv, res, hoje, curva, cfg, fp):
+    L = []
+
+    def linha(chave, frente, precos, situacao, regra, sinal):
+        L.append({"chave": chave, "ordem": len(L) + 1, "frente": frente, "preco": precos, "situacao": situacao, "regra": regra,
+                  "sinal": sinal})
+
+    rec, nd = receita_do_mes(res, hoje)
+    linha("meta", "Meta do mês", pv.reais(curva["meta_mes"]),
+          f"{MES[hoje.month - 1].capitalize()} tem {pv.reais(rec)} em reservas confirmadas, no mês inteiro. De 01/11 a 20/12 a média foi "
+          f"{pv.reais(curva['atingido_30_dias']['receita'])} a cada 30 dias.",
+          "Lotação alvo de 66%: semana 50% a 60%, domingo 72% a 75%, fim de semana 82% a 90%.",
+          "bom" if rec >= 0.95 * curva["meta_mes"] * nd / 30 else "atencao")
+    r = pv.resumo(ordens, inv, hoje, curva, pv.noites_feriado(cfg))
+    for e in r["escadas"]:
+        o = ordens[e["ordem"]]
+        qs = [q for q in ("Q7", "Q2", "Double", "Afrodite") if q in o["quartos"]]
+        n = max(0, e["pacotes_novos"])
+        linha("reveillon-recanto", "Réveillon do Recanto, 30 e 31/12", precos_quartos(inv, qs, e["noites"]),
+              f"{n} de {e['pacotes_meta']} pacotes vendidos desde 21/12. As duas noites da Moinhos saem por cerca de "
+              f"{pv.reais(sum(preco(inv, 'Q7', s) or 0 for s in e['noites']) * o['escada_pacotes'].get('fator_booking', fp['Recanto']))} na Booking.",
+              "Sobe 5% a cada pacote vendido. Revisão em 26/12; nada desce sozinho.", "bom" if n >= 4 else "atencao")
+    villa = ["2026-12-30", "2026-12-31"]
+    if hoje.isoformat() <= villa[-1]:
+        v31 = pv.vendidas(inv, "Villa", villa[-1])
+        linha("reveillon-villa", "Réveillon da Villa, 30 e 31/12", precos_quartos(inv, ["VK7", "VK2", "Balcony"], villa),
+              f"{v31} de 15 suítes vendidas em 31/12.", "Segura o preço até a revisão de 26/12; só sobe se o mercado subir.",
+              "bom" if (v31 or 0) >= 10 else "atencao")
+    if r["degraus"]:
+        ds = r["degraus"]
+        ns = [d["data"] for d in ds]
+        esp = sum((pv.esperado(curva, "Recanto", dt.date.fromisoformat(s), (dt.date.fromisoformat(s) - hoje).days) or 0) * 16 for s in ns)
+        vend = sum(d["vendidas"] for d in ds)
+        subiu = sum(1 for d in ds if d["degrau_atual"] > 0)
+        linha("fds-recanto", "Fins de semana do Recanto, janeiro e fevereiro", precos_quartos(inv, ["Q7", "Q2", "Double"], ns),
+              f"{vend} suítes-noite vendidas em {len(ns)} noites; pela nossa curva caberiam {round(esp)}. "
+              + ("Nenhuma noite subiu de degrau ainda." if not subiu else f"{subiu} noite(s) já subiram de degrau."),
+              "Abre perto do mercado e sobe com 8, 10 e 12 das 16 suítes vendidas na noite. Fora: 22 a 24/01 e Carnaval.",
+              "bom" if vend >= 0.9 * esp else "atencao" if vend >= 0.7 * esp else "ruim")
+    ent = next((o for o in ordens.values() if isinstance(o.get("entrada"), dict) and (o.get("ate") or "") >= hoje.isoformat()), None)
+    if ent:
+        sem = [s for s in ent["noites"] if s >= hoje.isoformat() and dt.date.fromisoformat(s).weekday() not in (4, 5)]
+        lot = {pz: sum(1 for s in sem if (pv.vendidas(inv, pz, s) or 0) >= 5) for pz in ("Recanto", "Villa")}
+        linha("entrada-janeiro", "Dias de semana de janeiro, preço de entrada",
+              f"Moinhos {pv.reais(ent['entrada']['Q7']['sem'])} · Mansão {pv.reais(ent['entrada']['Balcony']['sem'])}",
+              f"{lot['Recanto']} de {len(sem)} noites do Recanto e {lot['Villa']} da Villa já têm 5 suítes vendidas e voltaram ao preço normal.",
+              "Sobe quando a pousada chega a 30% na noite. Em 10/01 decide se o teste continua.", "atencao")
+    ks = (ordens.get("dono-2026-12-21-plano-faturamento") or {}).get("king_spa_7_semana_janeiro") or {}
+    ns = [s for s in ks.get("noites") or [] if s >= hoje.isoformat()]
+    if ns:
+        linha("king-spa", "King Spa 7, dias de semana de janeiro", precos_quartos(inv, ["VK7"], ns),
+              f"{len(ns)} noites com a venda à frente da nossa curva; +7% aprovado em 21/12.",
+              "Segura o padrão; sobe um degrau a cada venda.", "bom")
+    pr = r["protegidas"]
+    if pr:
+        linha("fds-proximo", "Próximo fim de semana", precos_quartos(inv, ["Q7", "VK7"], sorted({p["data"] for p in pr})),
+              "; ".join(f"{p['pousada']} {pv.dia(p['data'])}: {p['vendidas']} de {p['capacidade']} (curva: {round(p['esperado'])})" for p in pr) + ".",
+              "No ritmo da curva, sexta e sábado não recebem corte nos últimos 7 dias.",
+              "bom" if all(p["protegido"] for p in pr) else "atencao")
+    ag = [a for a in pv.agenda(ordens, hoje, avisar_dias=21) if not a["acao"].startswith(("Rotina completa", "Apagar"))]
+    for i, a in enumerate(ag[:4]):
+        linha(f"agenda-{i}", f"Próxima data: {pv.dia(a['em'])}", None, a["acao"], None, "ruim" if a["quando"] == "atrasado" else "neutro")
+    return L
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("pasta")
+    ap.add_argument("--hoje", required=True)
+    ap.add_argument("--hora")
+    a = ap.parse_args()
+    hoje = dt.date.fromisoformat(a.hoje)
+
+    def ler(n):
+        with open(os.path.join(a.pasta, n), encoding="utf-8") as f:
+            return json.load(f)
+    cfg = carregar_quartos()
+    L = quadro(carregar_ordens(), ler("inv24.json"), ler("res24.json")["data"]["data"], hoje, pv.carregar_curva(), cfg,
+               cfg["parametros"]["fator_publico"])
+    hora = a.hora or (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=3)).strftime("%H:%M")
+    for x in L:
+        x.update(hoje=a.hoje, hora=hora)
+    with open(os.path.join(a.pasta, "saida", "plano.json"), "w", encoding="utf-8") as f:
+        json.dump(L, f, ensure_ascii=False, separators=(",", ":"))
+    print(len(L), "linhas do plano em vigor")
+
+
+if __name__ == "__main__":
+    main()

@@ -275,6 +275,30 @@ def suite_entrada_md(trocas: list[dict]) -> list[str]:
     return L
 
 
+def plano_vigor_md(inv: dict, hoje: dt.date) -> list[str]:
+    """Plano de faturamento (dono, 21/12): agenda das ordens, pacotes do Réveillon, degraus dos fins de semana e fim de
+    semana protegido de corte. A checagem nunca derruba a rotina; o erro vai ao resumo."""
+    try:
+        import plano_vigor
+        from comum import carregar_quartos
+        from ordens import carregar_ordens
+        return plano_vigor.markdown(plano_vigor.resumo(carregar_ordens(), inv, hoje, plano_vigor.carregar_curva(),
+                                                       plano_vigor.noites_feriado(carregar_quartos())))
+    except Exception as e:
+        return ["## Plano de faturamento (dono, 21/12)", "", f"- não conferido: {e}", ""]
+
+
+def proteger_fds(itens: list[dict], inv: dict | None, hoje: dt.date) -> tuple[list[dict], list[dict]]:
+    """Tira do plano do dia os cortes em sexta e sábado de D0 a D7 no ritmo da curva própria (dono, 21/12, regra 3)."""
+    if not inv or not itens:
+        return itens, []
+    import plano_vigor
+    from comum import carregar_quartos
+    prot = plano_vigor.fds_protegido(plano_vigor.carregar_curva(), inv, hoje,
+                                     plano_vigor.noites_feriado(carregar_quartos()))
+    return plano_vigor.tirar_cortes_protegidos(itens, prot)
+
+
 def eventos_md(mov: list[dict]) -> list[str]:
     L = []
     for e in mov or []:
@@ -346,6 +370,9 @@ def preparar(a) -> int:
     itens_planos = [ler_json(x) for x in planos]
     junto = reveillon_250k.juntar_planos(itens_planos) if itens_planos else {"hoje": a.hoje, "itens": []}
     junto["hoje"] = a.hoje
+    junto["itens"], protegidos = proteger_fds(junto.get("itens") or [], inv, hoje)
+    if protegidos:
+        gravar_json(f"{P}/fds_protegidos.json", protegidos)
     gravar_json(f"{P}/plano_dia.json", junto)
     rodar(passos, "mescla do calendário para o validador",
           ["mesclar_recalculo.py", f"{P}/coleta.json", f"{P}/mesclado.json", *rc], f"{P}/mesclar.log")
@@ -356,7 +383,7 @@ def preparar(a) -> int:
                            "--fatias", f"{P}/fatias"], f"{P}/validar.txt")
     gravar_json(f"{P}/passos.json", passos)
     open(f"{P}/resumo.md", "w", encoding="utf-8").write(
-        resumo_completo(P, hoje, passos, rodada, noites, junto, validacao, inv, a))
+        resumo_completo(P, hoje, passos, rodada, noites, junto, validacao, inv, a, protegidos))
     print(open(f"{P}/resumo.md", encoding="utf-8").read())
     return 0 if all(x["ok"] for x in passos) else 1
 
@@ -370,7 +397,7 @@ def ler_texto(caminho: str, ultimas: int | None = None) -> str:
     return t
 
 
-def resumo_completo(P, hoje, passos, rodada, noites, junto, validacao, inv, a) -> str:
+def resumo_completo(P, hoje, passos, rodada, noites, junto, validacao, inv, a, protegidos=()) -> str:
     L = [f"# Rotina completa — {hoje.isoformat()} (rotina.py preparar)", ""]
     L += ["## Passos", ""] + [f"- {'✅' if x['ok'] else '❌'} {x['passo']}" + ("" if x["ok"] else f" — {x['fim']}")
                               for x in passos] + [""]
@@ -425,6 +452,10 @@ def resumo_completo(P, hoje, passos, rodada, noites, junto, validacao, inv, a) -
             L += suite_entrada_md(suite_entrada(carregar_ordens(), inv, hoje))
         except Exception as e:  # a checagem nunca derruba a rotina; o erro vai ao resumo
             L += ["## Suíte de entrada (30% da pousada)", "", f"- não conferida: {e}", ""]
+        L += plano_vigor_md(inv, hoje)
+    if protegidos:
+        L += ["Cortes retirados do plano do dia (fim de semana no ritmo da curva própria): "
+              + ", ".join(f"{NOMES.get(i['quarto'], i['quarto'])} {i['data']}" for i in protegidos) + ".", ""]
     n = len(junto.get("itens") or [])
     L += ["## Plano do dia", "", f"{n} item(ns) (pace nas noites com movimento + alinhamento de 61 a 720 dias)."]
     if validacao is not None:
@@ -470,6 +501,7 @@ def leve(a) -> int:
             L += suite_entrada_md(suite_entrada(carregar_ordens(), inv, hoje))
         except Exception as e:  # a checagem nunca derruba a rotina; o erro vai ao resumo
             L += ["## Suíte de entrada (30% da pousada)", "", f"- não conferida: {e}", ""]
+        L += plano_vigor_md(inv, hoje)
     if a.hoje <= FIM_NATAL and inv:
         L += ["## Natal", "", "| Noite | Recanto (de 16) | Villa (de 15) | Total (de 31) |", "|---|---|---|---|"]
         L += [f"| {x['noite'][8:10]}/{x['noite'][5:7]} | {x['recanto']} | {x['villa']} | {x['total']} |"

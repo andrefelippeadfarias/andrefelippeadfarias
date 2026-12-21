@@ -8,8 +8,12 @@ Roda nas rotinas das 07:53 e das 19:53. Uso:
 2. Lê o inventário do Beds24 de hoje a hoje + 730 com preço (beds24.py inventario --precos).
 3. Copia as reservas do PriceLabs (get_pms_reservations, estadias de 01/12/2026 a 31/12/2028, limit 1000: a resposta
    inteira, com success e data.data) como res24.json.
-4. Roda montar_painel.py e analises_ia.py.
-5. Escreve <pasta>/saida/enviar.json: os arquivos que mudaram desde a última atualização (sha256 guardado em
+4. Roda montar_painel.py, analises_ia.py e plano_painel.py (quadro "Plano em vigor").
+5. Aba Horizontes (dono, 21/12: "mantenha o nosso painel atualizado e de acordo com o plano ao menos 2x ao dia"):
+   às 07:53, com --horizontes <pasta>, copia os 5 arquivos que a revisão do dia gerou (rotina.py preparar → painel/); sem a
+   opção (19:53), mede de novo com a venda e o preço do Beds24 deste momento, sem chamada ao PriceLabs, e deixa o quadro
+   "alinhamento de hoje" (acoes.json) como a revisão da manhã o publicou.
+6. Escreve <pasta>/saida/enviar.json: os arquivos que mudaram desde a última atualização (sha256 guardado em
    dados/painel_concorrentes/ultimo_envio.json), para subir ao painel só o que mudou.
 Não grava nada no PriceLabs nem no Beds24.
 """
@@ -27,7 +31,10 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS = os.path.dirname(AQUI)
 SKILL = os.path.dirname(SCRIPTS)
 CONC = os.path.join(SKILL, "dados", "painel_concorrentes")
-ARQUIVOS = ["dias.json", "meses_painel.json", "eventos.json", "concorrentes.json", "estadias_conc.json", "analises_ia.json"]
+ARQUIVOS = ["dias.json", "meses_painel.json", "eventos.json", "concorrentes.json", "estadias_conc.json", "analises_ia.json",
+            "plano.json"]
+HORIZONTES = ["horizontes.json", "recomendacoes.json", "meses.json", "noites.json"]
+FIM_CALENDARIO = "2028-06-10"    # depois daqui o PriceLabs não abre calendário e o Beds24 não tem preço
 
 
 def sha(p):
@@ -35,8 +42,28 @@ def sha(p):
         return hashlib.sha256(f.read()).hexdigest()
 
 
+def medir_horizontes(pasta, inv, hoje, saida):
+    """Revisão por horizonte com o preço e a venda do Beds24 (mesmo cálculo da manhã, sem plano de alinhamento)."""
+    cals = []
+    for q, noites in inv.items():
+        if not isinstance(noites, dict):     # aviso do inventário, não é quarto
+            continue
+        dias = [{"date": s, "user_price": x["price1"]} for s, x in sorted(noites.items())
+                if s <= FIM_CALENDARIO and isinstance(x, dict) and x.get("price1")]
+        p = os.path.join(pasta, f"cal24_{q}.json")
+        with open(p, "w") as f:
+            json.dump({"data": {"pricing_array": dias}}, f)
+        cals.append(f"{q}={p}")
+    r = subprocess.run([sys.executable, os.path.join(SCRIPTS, "revisao_horizontes.py"), "--hoje", hoje.isoformat(), *cals,
+                        "--inventario", os.path.join(pasta, "inv24.json"), "--fundo", "nenhum", "--painel", saida],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        sys.exit("revisão por horizonte falhou: " + r.stderr[-800:])
+
+
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--horizontes", help="pasta com os 5 arquivos da revisão da manhã (rotina.py preparar)")
     ap.add_argument("--pasta", required=True)
     ap.add_argument("--reservas", required=True)
     ap.add_argument("--hoje")
@@ -67,10 +94,25 @@ def main():
             sys.exit(f"{s} falhou: " + r.stderr[-800:])
 
     saida = os.path.join(a.pasta, "saida")
+    r = subprocess.run([sys.executable, os.path.join(AQUI, "plano_painel.py"), a.pasta, "--hoje", hoje.isoformat()],
+                       capture_output=True, text=True)
+    print(r.stdout.strip())
+    if r.returncode != 0:
+        sys.exit("plano_painel.py falhou: " + r.stderr[-800:])
+    if a.horizontes:
+        for f in HORIZONTES + ["acoes.json"]:
+            shutil.copy(os.path.join(a.horizontes, f), saida)
+        arquivos = ARQUIVOS + HORIZONTES + ["acoes.json"]
+    else:
+        with open(os.path.join(a.pasta, "inv24.json")) as f:
+            medir_horizontes(a.pasta, json.load(f), hoje, saida)
+        os.remove(os.path.join(saida, "acoes.json"))
+        arquivos = ARQUIVOS + HORIZONTES
+
     ult_p = os.path.join(CONC, "ultimo_envio.json")
     ult = json.load(open(ult_p)) if os.path.exists(ult_p) else {}
-    enviar = [f for f in ARQUIVOS if ult.get(f) != sha(os.path.join(saida, f))]
-    json.dump({"hoje": hoje.isoformat(), "enviar": enviar, "sha": {f: sha(os.path.join(saida, f)) for f in ARQUIVOS}},
+    enviar = [f for f in arquivos if ult.get(f) != sha(os.path.join(saida, f))]
+    json.dump({"hoje": hoje.isoformat(), "enviar": enviar, "sha": {f: sha(os.path.join(saida, f)) for f in arquivos}},
               open(os.path.join(saida, "enviar.json"), "w"), indent=1)
     print("mudaram:", ", ".join(enviar) or "nenhum")
 

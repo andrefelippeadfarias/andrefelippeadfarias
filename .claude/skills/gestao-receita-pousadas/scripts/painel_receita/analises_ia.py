@@ -2,7 +2,7 @@
 
 Cada texto sai dos números do painel (nada é digitado à mão): ocupação vendida contra a meta e contra a curva de venda,
 ritmo contra o mercado, receita no livro contra a meta, preço do menor quarto contra a mediana dos concorrentes da Booking,
-demanda esperada e datas especiais. Grava saida/analises_ia.json (uma linha por mês e pousada, mais os destaques gerais).
+demanda esperada e datas especiais. O ritmo é o da curva própria de vendas (dados/curva_propria.json; plano de 21/12). Grava saida/analises_ia.json (uma linha por mês e pousada, mais os destaques gerais).
 """
 import datetime as dt
 import json
@@ -39,19 +39,6 @@ def idx(x):
     return "—" if x is None else f"{x:.2f}".replace(".", ",")
 
 
-def curva(lead):
-    """Parte da meta que já devia estar vendida a esta antecedência (janelas da skill: 70/50/35/15%)."""
-    if lead <= 7:
-        return 0.70
-    if lead <= 15:
-        return 0.50
-    if lead <= 30:
-        return 0.35
-    if lead <= 60:
-        return 0.15
-    return None
-
-
 linhas = []
 for r in meses:
     m, pz = r["mes"], r["pousada"]
@@ -67,19 +54,20 @@ for r in meses:
         acoes.append("Base de mercado: manter as faixas do plano de 24 meses; o preço deste mês entra na revisão trimestral de 720 dias.")
         sinal = "sem_venda"
     else:
-        alvo_hoje = (meta or 0) * (curva(lead) / 0.70) if curva(lead) is not None and meta else None
-        pontos.append(f"Vendido {pct(oc)} das suítes-noite ({r['vendidas']} de {r['oferta']}), contra a meta de {pct(meta)} do plano para o mês.")
+        alvo_hoje = r.get("ritmo_ocupacao")
+        pontos.append(f"Vendido {pct(oc)} das suítes-noite ({r['vendidas']} de {r['oferta']}); a meta do mês é {pct(meta)}.")
         if alvo_hoje is not None:
-            if oc >= alvo_hoje:
-                pontos.append(f"A {lead} dias do começo do mês, a curva de venda pede cerca de {pct(alvo_hoje)}: estamos no ritmo ou à frente.")
+            antes = f"Pela nossa curva de vendas, hoje caberia cerca de {pct(alvo_hoje)}"
+            if oc >= 0.9 * alvo_hoje:
+                pontos.append(antes + (": estamos à frente." if oc > 1.1 * alvo_hoje else ": estamos no ritmo."))
                 sinal = "bom"
-            elif oc >= 0.6 * alvo_hoje:
-                pontos.append(f"A {lead} dias, a curva pede cerca de {pct(alvo_hoje)}: um pouco atrás.")
+            elif oc >= 0.7 * alvo_hoje:
+                pontos.append(antes + ": um pouco atrás.")
                 sinal = "atencao"
             else:
-                pontos.append(f"A {lead} dias, a curva pede cerca de {pct(alvo_hoje)}: bem atrás.")
+                pontos.append(antes + ": bem atrás.")
                 sinal = "ruim"
-        if alvo_hoje is None and lead > 60:
+        else:
             pontos.append(f"Faltam {lead} dias: longe da data, a venda ainda é pequena em qualquer pousada; o que conta agora é o preço estar na faixa do plano.")
             sinal = "longe"
         tip = r.get("mercado_ocupacao_tipica")
@@ -106,8 +94,10 @@ for r in meses:
 
     # --- recomendações
     i_s, i_f = r.get("indice_semana"), r.get("indice_fds")
-    if oc is not None and sinal in ("ruim", "atencao") and lead <= 60:
-        acoes.append("Acelerar a venda: tarifa de entrada na Moinhos e na Mansão até a pousada chegar a 30% na noite, gatilhos de última hora (D-14 a D0) e conferência da vitrine na Booking.")
+    if oc is not None and sinal in ("ruim", "atencao"):
+        acoes.append("Vender mais sem baixar o padrão: Moinhos e Mansão com preço de entrada nos dias de semana até a pousada chegar a 30% na noite; fim de semana aberto perto do mercado, subindo um degrau a cada venda; vitrine da Booking conferida.")
+    if oc is not None and sinal == "bom" and lead <= 60:
+        acoes.append("No ritmo: segurar os preços. Sexta e sábado não recebem corte nos últimos 7 dias enquanto a venda seguir a nossa curva.")
     if i_s and i_s > 1.4 and dem in ("muito baixa", "baixa", "média"):
         acoes.append(f"Dias de semana com o menor quarto {idx(i_s)}× a mediana num mês de demanda {dem}: a tarifa de entrada (ou oferta direta) é o que mais aproxima do mercado sem baixar as suítes de cima.")
     if i_f and i_f > 1.4 and dem in ("muito baixa", "baixa", "média"):
@@ -115,7 +105,7 @@ for r in meses:
     if i_f and i_f < 0.9 and dem in ("alta", "muito alta"):
         acoes.append("Fim de semana abaixo da mediana num mês de demanda alta: há espaço para subir o alvo das suítes de cima.")
     for e in fortes[:3]:
-        acoes.append(f"{e['nome'].split(' – ')[0]}: pacote com estadia mínima e preço no alvo do plano; descida só a partir de D-14 se a venda não vier.")
+        acoes.append(f"{e['nome'].split(' – ')[0]}: pacote com estadia mínima e preço no alvo do plano; descida só a partir de 14 dias antes, se a venda não vier.")
     if oc is not None and r.get("atingimento_receita") is not None and r["atingimento_receita"] < 0.25 and lead <= 45:
         riscos.append(f"Receita no livro em {pct(r['atingimento_receita'])} da meta a {lead} dias do mês.")
     if pz in ("Villa", "Ambas") and (cs or cf):
@@ -124,7 +114,7 @@ for r in meses:
         acoes.append("Seguir o plano: o motor de pace e a escada de vendas cuidam das noites; nenhuma ação extra agora.")
 
     rot = r["rotulo"]
-    titulo = {"bom": f"{rot} · {pz}: no ritmo", "atencao": f"{rot} · {pz}: um pouco atrás", "ruim": f"{rot} · {pz}: atrás da meta",
+    titulo = {"bom": f"{rot} · {pz}: no ritmo", "atencao": f"{rot} · {pz}: um pouco atrás", "ruim": f"{rot} · {pz}: atrás do ritmo",
               "sem_venda": f"{rot} · {pz}: calendário ainda fechado", "longe": f"{rot} · {pz}: longe da data", "neutro": f"{rot} · {pz}"}[sinal]
     linhas.append({"chave": f"{m}|{pz}", "mes": m, "pousada": pz, "escopo": "mês", "sinal": sinal, "titulo": titulo,
                    "analise": " ".join(pontos), "acoes": " | ".join(acoes), "riscos": " | ".join(riscos) or None,
@@ -145,9 +135,10 @@ destaques = [
      "ruim" if villa_aparece == 0 else "atencao"),
     ("Recanto no topo nos feriados distantes" if caros_fer else "Recanto no topo das buscas",
      f"Em {len(caros)} das estadias em que o Recanto aparece ele é o mais caro ou quase (percentil 90 ou mais){txt_fer}. "
-     "Longe da data isso protege a receita; a descida começa em D-14 se a venda não vier." if caros else "", "atencao"),
-    ("Janeiro atrás da meta",
-     f"Janeiro está com {pct(jan['ocupacao'])} vendido contra a meta de {pct(jan['meta_ocupacao'])}. A tarifa de entrada da Moinhos e da Mansão (aplicada em 18/12) e o −10% das Panorâmicas e da Afrodite são o teste do mês." if jan and jan["ocupacao"] < jan["meta_ocupacao"] else "",
+     "Longe da data isso protege a receita; a descida começa 14 dias antes, se a venda não vier." if caros else "", "atencao"),
+    ("Janeiro atrás do ritmo",
+     f"Janeiro está com {pct(jan['ocupacao'])} vendido; pela nossa curva caberia {pct(jan['ritmo_ocupacao'])} hoje, e a meta é {pct(jan['meta_ocupacao'])}. O plano de 21/12 abriu os fins de semana do Recanto perto do mercado e manteve a tarifa de entrada da Moinhos e da Mansão nos dias de semana; a decisão sobre esse teste é em 10/01."
+     if jan and jan.get("ritmo_ocupacao") and jan["ocupacao"] < 0.9 * jan["ritmo_ocupacao"] else "",
      "ruim"),
     ("Valores das reservas",
      "O Beds24 não está mandando o valor das reservas; a receita do painel vem do PriceLabs, que pode demorar a mostrar reservas novas e diretas.", "atencao"),

@@ -38,6 +38,7 @@ from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ordens as ordmod  # noqa: E402
 import pace  # noqa: E402
+import plano_vigor  # noqa: E402
 import sazonalidade  # noqa: E402
 from comum import carregar_quartos, vendidas_total  # noqa: E402
 
@@ -54,8 +55,9 @@ HORIZONTES = [
     ("360", 121, 360, "Precificar pela nossa realidade atual"),
     ("720", 361, 720, "Valores de base de mercado da categoria"),
 ]
-# metas das janelas rolantes (quartos.json → metas; plano_24_meses.gatilhos.janelas_rolantes), cumulativas de D0
-JANELA_META = {"7": 0.70, "15": 0.50, "30": 0.35, "60": 0.15}
+# Até 60 dias, janela cumulativa de D0 contra a curva própria (dono, 21/12: "Aplicar plano todo"; plano_vigor.py), no
+# lugar das metas fixas de 70/50/35/15%. A curva mede a pousada inteira: aqui a Mansão também conta.
+JANELAS = ("7", "15", "30", "60")
 POUSADAS = {"Recanto": ["Q7", "Double", "Afrodite", "Q2"], "Villa": ["VK7", "Balcony", "VK2"]}
 HIDRO = {"Q7", "Double", "Afrodite", "Q2", "VK7", "VK2"}
 PASSO_MAX = 0.10
@@ -145,6 +147,15 @@ def tipo_curva(tipo: str) -> str:
 
 
 # ---------------------------------------------------------------- noites
+def preco_da_ordem(ordem: list[dict], quarto: str, s: str) -> float | None:
+    """Preço enviado que a ordem do dono mais nova fixou para o quarto na noite: é o alvo em vigor da noite."""
+    for o in sorted(ordem, key=lambda o: o.get("criada_em") or o.get("data") or "", reverse=True):
+        v = ((o.get("precos_enviados") or {}).get(s) or {}).get(quarto)
+        if v is not None:
+            return float(v[1] if isinstance(v, list) else v)
+    return None
+
+
 def montar_noites(cfg, saz, plano, ancora, ordens, cals, inv, hoje, ate):
     idx = indexar_faixas(plano)
     pac = noites_pacote(plano)
@@ -168,6 +179,10 @@ def montar_noites(cfg, saz, plano, ancora, ordens, cals, inv, hoje, ate):
             fx = faixa_da_noite(idx, s[:7], tp, q)
             anc = (ancora.get("noites") or {}).get(s) or {}
             ordem = ordmod.ordens_por_data(ordens, q, d)
+            aprovado = preco_da_ordem(ordem, q, s)
+            if fx and aprovado:
+                fx = dict(fx, alvo=aprovado, piso=min(fx.get("piso") or aprovado, aprovado),
+                          teto=max(fx.get("teto") or aprovado, aprovado))
             out.append({
                 "quarto": q, "pousada": pousada_de.get(q), "data": s, "d": lead, "tipo": tp,
                 "vendidas": v, "unidades": t, "preco": preco(r),
@@ -200,15 +215,28 @@ def posicao_preco(n: dict) -> str | None:
     return "faixa"
 
 
-def medir(cfg: dict, noites: list[dict]) -> dict:
+def esperado_da_janela(curva: dict, noites: list[dict]) -> float | None:
+    """Ocupação que a curva própria espera hoje no conjunto de noites (peso = unidades); None além do alcance dela."""
+    num = den = 0.0
+    for n in noites:
+        e = plano_vigor.esperado(curva, n["pousada"], dt.date.fromisoformat(n["data"]), n["d"], n["tipo"] in ("fer", "pac"))
+        if e is None:
+            return None
+        num += e * n["unidades"]
+        den += n["unidades"]
+    return round(num / den, 3) if den else None
+
+
+def medir(cfg: dict, noites: list[dict], curva: dict | None = None) -> dict:
     """{h: {pousada: medida}} — ocupação, curva, preço contra plano e mercado."""
+    curva = curva or plano_vigor.carregar_curva()
     res = {}
     for h, a, b, rot in HORIZONTES:
         res[h] = {}
         for pz, qs in POUSADAS.items():
             seg = [n for n in noites if n["pousada"] == pz and a <= n["d"] <= b]
-            cum = [n for n in noites if n["pousada"] == pz and 0 <= n["d"] <= b] if h in JANELA_META else seg
-            hid = [n for n in cum if n["quarto"] in HIDRO]
+            cum = [n for n in noites if n["pousada"] == pz and 0 <= n["d"] <= b] if h in JANELAS else seg
+            hid = cum if h in JANELAS else [n for n in cum if n["quarto"] in HIDRO]
             cap = sum(n["unidades"] for n in hid)
             vend = sum(n["vendidas"] for n in hid)
             status = defaultdict(int)
@@ -235,7 +263,7 @@ def medir(cfg: dict, noites: list[dict]) -> dict:
                     desv_merc.append(n["preco"] * fp / ref - 1)
             res[h][pz] = {
                 "noites": len({n["data"] for n in seg}), "ocupacao": round(vend / cap, 3) if cap else None,
-                "meta": JANELA_META.get(h), "status": dict(status), "preco": dict(pos),
+                "meta": esperado_da_janela(curva, cum) if h in JANELAS else None, "status": dict(status), "preco": dict(pos),
                 "desvio_plano": round(st.median(desv_plano), 3) if desv_plano else None,
                 "desvio_mercado": round(st.median(desv_merc), 3) if desv_merc else None,
             }
@@ -250,7 +278,7 @@ def sinal(h: str, m: dict) -> str:
     if m["meta"] is not None and m["ocupacao"] is not None:
         if m["ocupacao"] < 0.7 * m["meta"]:
             s = "🔴"
-        elif m["ocupacao"] < m["meta"]:
+        elif m["ocupacao"] < plano_vigor.RITMO_OK * m["meta"]:
             s = "🟡"
     else:
         livres = sum(v for k, v in m["status"].items() if k != "esgotada") or 0
@@ -540,24 +568,45 @@ def plano_alinhamento(cfg: dict, noites: list[dict], hoje: dt.date, fundo: set,
 
 
 # ---------------------------------------------------------------- recomendações
+def fds_no_ritmo(noites: list[dict], curva: dict | None = None) -> set:
+    """{(data, pousada)}: sextas e sábados comuns com a venda no ritmo da curva própria; não recebem corte (dono, 21/12)."""
+    curva = curva or plano_vigor.carregar_curva()
+    soma = defaultdict(lambda: [0, 0, 0])
+    for n in noites:
+        if n["tipo"] in ("fds", "fds_pico"):
+            x = soma[(n["data"], n["pousada"])]
+            x[0], x[1], x[2] = x[0] + n["vendidas"], x[1] + n["unidades"], n["d"]
+    out = set()
+    for (s, pz), (v, u, lead) in soma.items():
+        e = plano_vigor.esperado(curva, pz, dt.date.fromisoformat(s), lead)
+        if u and e is not None and v >= plano_vigor.RITMO_OK * e * u:
+            out.add((s, pz))
+    return out
+
+
 def recomendacoes(cfg: dict, h: str, noites: list[dict], med: dict, itens: list[dict], saz: dict, hoje: dt.date) -> list[str]:
     a, b = next((x[1], x[2]) for x in HORIZONTES if x[0] == h)
     seg = [n for n in noites if a <= n["d"] <= b]
     rec = []
     if h == "7":
+        prot = fds_no_ritmo(seg)
+        if prot:
+            rec.append("Fim de semana no ritmo da nossa curva, sem corte de última hora: "
+                       + "; ".join(f"{pz} {s[8:10]}/{s[5:7]}" for s, pz in sorted(prot)))
         caras = [n for n in seg if n["vendidas"] < n["unidades"] and n["p50_mercado"] and n["preco"]
+                 and (n["data"], n["pousada"]) not in prot and not n["ordem"]
                  and n["preco"] * pace.fator_publico(cfg, n["pousada"]) > 1.10 * n["p50_mercado"]]
         caras.sort(key=lambda n: -(n["preco"] * pace.fator_publico(cfg, n["pousada"]) / n["p50_mercado"]))
         for n in caras[:3]:
-            rec.append(f"{n['quarto']} {n['data'][8:10]}/{n['data'][5:7]}: {n['unidades'] - n['vendidas']} livre(s), "
-                       f"público ~R$ {n['preco'] * pace.fator_publico(cfg, n['pousada']):.0f} contra p50 R$ {n['p50_mercado']:.0f}: "
-                       "conferir a vitrine e cortar pela Regra I dentro dos pisos")
+            rec.append(f"{plano_vigor.NOMES[n['quarto']]} {n['data'][8:10]}/{n['data'][5:7]}: {n['unidades'] - n['vendidas']} livre(s) a "
+                       f"R$ {n['preco'] * pace.fator_publico(cfg, n['pousada']):.0f} na Booking, contra R$ {n['p50_mercado']:.0f} do "
+                       "mercado com hidro: conferir a vitrine e usar o corte de última hora, dentro dos pisos")
     elif h in ("15", "30"):
         for pz in POUSADAS:
             m = med[h][pz]
             at = m["status"].get("atras", 0) + m["status"].get("muito_atras", 0)
             if at:
-                rec.append(f"{pz}: {at} suíte-noite(s) atrás da curva: o motor de pace desce um passo por dia; "
+                rec.append(f"{pz}: {at} suítes-noite atrás do ritmo: o preço desce um passo por dia até vender; "
                            "conferir a vitrine das mais vazias")
     elif h == "60":
         vistos = set()
@@ -668,7 +717,7 @@ def fmt_pct(x):
 
 def markdown(p: dict) -> str:
     L = [f"# Revisão por horizonte — {p['hoje']}", "",
-         "| Horizonte | Papel | Sinal | Recanto: vendido (meta) | Villa: vendido (meta) | Preço × plano (Recanto / Villa) | Preço × mercado (Recanto / Villa) | Alinhamento |",
+         "| Horizonte | Papel | Sinal | Recanto: vendido (curva própria) | Villa: vendido (curva própria) | Preço × plano (Recanto / Villa) | Preço × mercado (Recanto / Villa) | Alinhamento |",
          "|---|---|---|---|---|---|---|---|"]
     for h in p["horizontes"]:
         r, v = h["pousadas"]["Recanto"], h["pousadas"]["Villa"]
@@ -678,8 +727,8 @@ def markdown(p: dict) -> str:
         L.append(f"| {h['horizonte']} dias (D{h['de']}-D{h['ate']}) | {h['rotulo']} | {h['sinal']} | {meta(r)} | {meta(v)} | "
                  f"{dp(r)} / {dp(v)} | {dm(r)} / {dm(v)} | {h['alinhamento'] or '—'}{' (funda hoje)' if h['fundo_hoje'] else ''} |")
     L += ["", "Preço × plano: mediana do enviado contra o alvo do plano de 24 meses. Preço × mercado: público contra o p50 "
-          "(âncora até onde ela vai; depois o p50 público do plano). Vendido: suítes com banheira; até 60 dias, janela "
-          "cumulativa contra a meta.", "", "## Recomendações", ""]
+          "(âncora até onde ela vai; depois o p50 público do plano). Vendido: até 60 dias, janela cumulativa "
+          "da pousada inteira contra a curva própria de vendas; depois, suítes com banheira.", "", "## Recomendações", ""]
     for h in p["horizontes"]:
         if h["recomendacoes"]:
             L.append(f"**{h['horizonte']} dias — {h['rotulo']}**")

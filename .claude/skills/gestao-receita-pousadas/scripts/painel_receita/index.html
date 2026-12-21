@@ -55,6 +55,13 @@
 .pb-chip{display:inline-block;font-size:var(--cds-font-size-caption);border:1px solid var(--color-border-line);border-radius:999px;padding:1px 8px;color:var(--color-fg-muted)}
 .pb details{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
 .pb details p{max-width:80ch;line-height:1.5}
+.pb-plano{display:grid}
+.pb-plano article{display:grid;grid-template-columns:12px minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,2fr);gap:4px var(--cds-gap-md);padding:var(--cds-pad-md) 0;border-top:1px solid var(--color-border-line);line-height:1.45}
+.pb-plano i{width:10px;height:10px;border-radius:50%;margin-top:.45em;background:var(--color-border-line)}
+.pb-plano h3{margin:0}
+.pb-plano p{margin:0;font-variant-numeric:tabular-nums}
+.pb-plano p+p{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin-top:2px}
+@media (max-width:760px){.pb-plano article{grid-template-columns:12px minmax(0,1fr)}.pb-plano article>div{grid-column:2}}
 .pb-toggle{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);display:inline-flex;gap:6px;align-items:center}
 /* horizontes (aba diária) */
 .rh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:var(--cds-gap-md)}
@@ -77,8 +84,8 @@
 <div class="pb">
   <header id="topo">
     <h1>Painel de receita · Recanto dos Moinhos e Villa Dolce Amore</h1>
-    <p class="pb-lead" data-read lang="pt-BR">Em <b data-draw="mesnome">—</b>, <b data-draw="pznome">—</b>: <b data-draw="kpi" data-source="meses_painel" data-field="ocupacao" data-fmt="pct">—</b> das suítes-noite vendidas, contra a meta de <b data-draw="kpi" data-source="meses_painel" data-field="meta_ocupacao" data-fmt="pct">—</b>, e <b data-draw="kpi" data-source="meses_painel" data-field="receita_livro" data-fmt="brl">—</b> já no livro (<b data-draw="kpi" data-source="meses_painel" data-field="atingimento_receita" data-fmt="pct">—</b> da meta do mês).</p>
-    <p class="pb-date">Ocupação e preço: Beds24 de 18/12/2026, de hoje a 17/12/2028 (calendário aberto até 10/06/2028). Receita: reservas no PriceLabs. Concorrentes: 35 buscas na Booking em <span data-draw="cell" data-source="estadias_conc" data-field="capturado_em" data-row="0" data-fmt="dataiso">—</span>. Análises escritas pela IA em <span data-draw="cell" data-source="analises_ia" data-field="gerado_em" data-row="0" data-fmt="dataiso">—</span>.</p>
+    <p class="pb-lead" data-read lang="pt-BR">Em <b data-draw="mesnome">—</b>, <b data-draw="pznome">—</b>: <b data-draw="kpi" data-source="meses_painel" data-field="ocupacao" data-fmt="pct">—</b> das suítes-noite vendidas; pela nossa curva de vendas caberiam <b data-draw="kpi" data-source="meses_painel" data-field="ritmo_ocupacao" data-fmt="pct">—</b> hoje. Já no livro: <b data-draw="kpi" data-source="meses_painel" data-field="receita_livro" data-fmt="brl">—</b> (<b data-draw="kpi" data-source="meses_painel" data-field="atingimento_receita" data-fmt="pct">—</b> da meta do mês).</p>
+    <p class="pb-date">Atualizado em <span data-draw="cell" data-source="plano" data-field="hoje" data-row="0" data-fmt="dataiso">—</span> às <span data-draw="cell" data-source="plano" data-field="hora" data-row="0">—</span>, duas vezes por dia (07:53 e 19:53). Ocupação e preço: Beds24, calendário aberto até 10/06/2028. Receita: reservas no PriceLabs. Concorrentes: 35 buscas na Booking em <span data-draw="cell" data-source="estadias_conc" data-field="capturado_em" data-row="0" data-fmt="dataiso">—</span>. Análises escritas pela IA em <span data-draw="cell" data-source="analises_ia" data-field="gerado_em" data-row="0" data-fmt="dataiso">—</span>.</p>
   </header>
 
   <div class="pb-bar" role="group" aria-label="Filtros">
@@ -100,16 +107,22 @@
     <button type="button" role="tab" data-tab="mercado" aria-selected="false">Mercado e concorrentes</button>
     <button type="button" role="tab" data-tab="datas" aria-selected="false">Datas especiais</button>
     <button type="button" role="tab" data-tab="ia" aria-selected="false">Análises da IA</button>
-    <button type="button" role="tab" data-tab="horizontes" aria-selected="false">Horizontes (diário)</button>
+    <button type="button" role="tab" data-tab="horizontes" aria-selected="false">Horizontes</button>
   </nav>
 
   <!-- ===================================================== VISÃO GERAL -->
   <section id="visao" class="pb-sec" role="tabpanel" aria-label="Visão geral">
+    <section class="pb-panel" id="plano-vigor" data-embeddable>
+      <h2>Plano em vigor</h2>
+      <p class="pb-note">Aprovado em 21/12/2026. O preço é o enviado aos canais neste momento, lido do Beds24.</p>
+      <div class="pb-plano" data-draw="plano" data-source="plano"></div>
+    </section>
     <div class="pb-kpis">
       <article class="pb-card" id="kpi-ocupacao" data-embeddable>
         <p class="pb-k">Ocupação vendida no mês</p>
         <span class="pb-n" data-draw="kpi" data-source="meses_painel" data-field="ocupacao" data-fmt="pct">—</span>
-        <p class="pb-s">Meta do plano <span data-draw="kpi" data-source="meses_painel" data-field="meta_ocupacao" data-fmt="pct">—</span> · <span data-draw="kpi" data-source="meses_painel" data-field="gap_ocupacao" data-fmt="pp" data-cor="maior">—</span></p>
+        <p class="pb-s">Nossa curva hoje: <span data-draw="kpi" data-source="meses_painel" data-field="ritmo_ocupacao" data-fmt="pct">—</span> · <span data-draw="kpi" data-source="meses_painel" data-field="gap_ritmo" data-fmt="ppc" data-cor="maior">—</span></p>
+        <p class="pb-s">Meta do mês <span data-draw="kpi" data-source="meses_painel" data-field="meta_ocupacao" data-fmt="pct">—</span></p>
         <p class="pb-s"><span data-draw="kpi" data-source="meses_painel" data-field="vendidas" data-fmt="int">—</span> de <span data-draw="kpi" data-source="meses_painel" data-field="oferta" data-fmt="int">—</span> suítes-noite</p>
       </article>
       <article class="pb-card" id="kpi-receita" data-embeddable>
@@ -151,13 +164,13 @@
     <div class="pb-two">
       <section class="pb-panel" id="graf-ocupacao" data-embeddable>
         <h2>Ocupação vendida, meta e mercado, mês a mês</h2>
-        <p class="pb-legend"><span><i style="background:var(--pb-c0)"></i>Vendido</span><span><i style="background:var(--cds-chart-reference);height:3px"></i>Meta do plano</span><span><i style="background:var(--pb-c1);height:3px"></i>Mercado típico</span></p>
+        <p class="pb-legend"><span><i style="background:var(--pb-c0)"></i>Vendido</span><span><i style="background:var(--cds-chart-reference);height:3px"></i>Meta do mês</span><span><i style="background:var(--pb-c1);height:3px"></i>Mercado típico</span></p>
         <div class="pb-chart" data-draw="g-ocup" data-source="meses_painel"></div>
         <p class="pb-note">Toque numa barra para escolher o mês. Depois de 10/06/2028 o calendário ainda não está aberto para venda.</p>
       </section>
       <section class="pb-panel" id="graf-receita" data-embeddable>
         <h2>Receita no livro contra a meta, mês a mês</h2>
-        <p class="pb-legend"><span><i style="background:var(--pb-c0)"></i>No livro</span><span><i style="background:transparent;border:1.5px solid var(--cds-chart-reference)"></i>Meta do plano</span></p>
+        <p class="pb-legend"><span><i style="background:var(--pb-c0)"></i>No livro</span><span><i style="background:transparent;border:1.5px solid var(--cds-chart-reference)"></i>Meta do mês</span></p>
         <div class="pb-chart" data-draw="g-receita" data-source="meses_painel"></div>
       </section>
     </div>
@@ -178,7 +191,7 @@
       <div class="pb-scroll">
         <table data-source="meses_painel" data-row-key="chave">
           <thead><tr>
-            <th class="pb-l" data-field="rotulo">Mês</th><th data-field="ocupacao">Vendido</th><th data-field="meta_ocupacao">Meta</th><th data-field="gap_ocupacao">Δ meta</th>
+            <th class="pb-l" data-field="rotulo">Mês</th><th data-field="ocupacao">Vendido</th><th data-field="meta_ocupacao">Meta</th><th data-field="ritmo_ocupacao">Curva hoje</th><th data-field="gap_ritmo">Δ curva</th>
             <th data-field="receita_livro">No livro</th><th data-field="meta_receita">Meta R$</th><th data-field="atingimento_receita">% meta</th>
             <th data-field="nosso_semana">Nosso semana</th><th data-field="conc_semana_mediana">Conc. semana</th><th data-field="indice_semana">Índice</th>
             <th data-field="nosso_fds">Nosso fds</th><th data-field="conc_fds_mediana">Conc. fds</th><th data-field="indice_fds">Índice</th>
@@ -267,20 +280,20 @@
     </section>
     <details>
       <summary>Como a IA escreve estas análises</summary>
-      <p>Cada texto é montado pela IA (Claude) a partir dos números deste painel, sem digitação à mão: ocupação vendida contra a meta do plano de 24 meses e contra a curva de venda da skill (70% a 7 dias, 50% a 15, 35% a 30, 15% a 60, proporcional à meta do mês), receita no livro contra a meta, preço do menor quarto contra a mediana dos concorrentes da Booking, demanda esperada e datas especiais. As recomendações seguem as regras da operação (tarifa de entrada, gatilhos de última hora, pacotes de feriado, escada de vendas). As análises são refeitas a cada atualização do painel.</p>
+      <p>Cada texto é montado pela IA (Claude) a partir dos números deste painel, sem digitação à mão: ocupação vendida contra a nossa curva de vendas (quanto costuma estar vendido com a mesma antecedência, medido de 15/10 a 20/12/2026) e contra a meta do mês, receita no livro contra a meta, preço do menor quarto contra a mediana dos concorrentes da Booking, demanda esperada e datas especiais. As recomendações seguem as regras da operação (tarifa de entrada, gatilhos de última hora, pacotes de feriado, escada de vendas). As análises são refeitas a cada atualização do painel.</p>
     </details>
   </section>
 
   <!-- ===================================================== HORIZONTES (diário) -->
   <section id="horizontes" class="pb-sec" role="tabpanel" aria-label="Horizontes" hidden>
-    <p class="pb-note"><b data-draw="nverm" data-source="horizontes">—</b> dos 7 horizontes estão no vermelho. Dados de <span data-draw="v" data-source="horizontes" data-field="hoje" data-row="0" data-fmt="data">—</span>, revisão das 07:53. Suítes com banheira; preço enviado ao PriceLabs; mercado com hidro. Em cada cartão, Recanto / Villa.</p>
+    <p class="pb-note"><b data-draw="nverm" data-source="horizontes">—</b> dos 7 horizontes estão no vermelho. Dados de <span data-draw="v" data-source="horizontes" data-field="hoje" data-row="0" data-fmt="data">—</span>, refeitos às 07:53 e às 19:53. Até 60 dias, a venda da pousada inteira é comparada com a nossa curva: quanto costuma estar vendido com a mesma antecedência. Preço × plano usa o preço aprovado na noite; mercado são os hotéis com hidromassagem. Em cada cartão, Recanto / Villa.</p>
     <div class="rh-grid" aria-label="Os 7 horizontes">
       <article class="rh-card" id="h7" data-embeddable>
         <div class="rh-top"><span class="rh-n">7 dias</span><span class="rh-sig" data-draw="v" data-source="horizontes" data-field="sinal_horizonte" data-where="chave=7-Recanto">—</span></div>
         <p class="rh-role">Urgente · D0 a D7</p>
         <dl>
-          <dt>Recanto</dt><dd><span class="rh-big" data-draw="v" data-source="horizontes" data-field="ocupacao" data-where="chave=7-Recanto" data-fmt="pct">—</span> <span class="rh-sub">de 70%</span></dd>
-          <dt>Villa</dt><dd><span class="rh-big" data-draw="v" data-source="horizontes" data-field="ocupacao" data-where="chave=7-Villa" data-fmt="pct">—</span> <span class="rh-sub">de 70%</span></dd>
+          <dt>Recanto</dt><dd><span class="rh-big" data-draw="v" data-source="horizontes" data-field="ocupacao" data-where="chave=7-Recanto" data-fmt="pct">—</span> <span class="rh-sub">curva <span data-draw="v" data-source="horizontes" data-field="meta" data-where="chave=7-Recanto" data-fmt="pct">—</span></span></dd>
+          <dt>Villa</dt><dd><span class="rh-big" data-draw="v" data-source="horizontes" data-field="ocupacao" data-where="chave=7-Villa" data-fmt="pct">—</span> <span class="rh-sub">curva <span data-draw="v" data-source="horizontes" data-field="meta" data-where="chave=7-Villa" data-fmt="pct">—</span></span></dd>
           <dt>Preço × plano</dt><dd><span data-draw="v" data-source="horizontes" data-field="desvio_plano" data-where="chave=7-Recanto" data-fmt="sgn">—</span> / <span data-draw="v" data-source="horizontes" data-field="desvio_plano" data-where="chave=7-Villa" data-fmt="sgn">—</span></dd>
           <dt>Preço × mercado</dt><dd><span data-draw="v" data-source="horizontes" data-field="desvio_mercado" data-where="chave=7-Recanto" data-fmt="sgn">—</span> / <span data-draw="v" data-source="horizontes" data-field="desvio_mercado" data-where="chave=7-Villa" data-fmt="sgn">—</span></dd>
         </dl>
@@ -289,8 +302,8 @@
         <div class="rh-top"><span class="rh-n">15 dias</span><span class="rh-sig" data-draw="v" data-source="horizontes" data-field="sinal_horizonte" data-where="chave=15-Recanto">—</span></div>
         <p class="rh-role">Atenção · D8 a D15</p>
         <dl>
-          <dt>Recanto</dt><dd><span class="rh-big" data-draw="v" data-source="horizontes" data-field="ocupacao" data-where="chave=15-Recanto" data-fmt="pct">—</span> <span class="rh-sub">de 50%</span></dd>
-          <dt>Villa</dt><dd><span class="rh-big" data-draw="v" data-source="horizontes" data-field="ocupacao" data-where="chave=15-Villa" data-fmt="pct">—</span> <span class="rh-sub">de 50%</span></dd>
+          <dt>Recanto</dt><dd><span class="rh-big" data-draw="v" data-source="horizontes" data-field="ocupacao" data-where="chave=15-Recanto" data-fmt="pct">—</span> <span class="rh-sub">curva <span data-draw="v" data-source="horizontes" data-field="meta" data-where="chave=15-Recanto" data-fmt="pct">—</span></span></dd>
+          <dt>Villa</dt><dd><span class="rh-big" data-draw="v" data-source="horizontes" data-field="ocupacao" data-where="chave=15-Villa" data-fmt="pct">—</span> <span class="rh-sub">curva <span data-draw="v" data-source="horizontes" data-field="meta" data-where="chave=15-Villa" data-fmt="pct">—</span></span></dd>
           <dt>Preço × plano</dt><dd><span data-draw="v" data-source="horizontes" data-field="desvio_plano" data-where="chave=15-Recanto" data-fmt="sgn">—</span> / <span data-draw="v" data-source="horizontes" data-field="desvio_plano" data-where="chave=15-Villa" data-fmt="sgn">—</span></dd>
           <dt>Preço × mercado</dt><dd><span data-draw="v" data-source="horizontes" data-field="desvio_mercado" data-where="chave=15-Recanto" data-fmt="sgn">—</span> / <span data-draw="v" data-source="horizontes" data-field="desvio_mercado" data-where="chave=15-Villa" data-fmt="sgn">—</span></dd>
         </dl>
@@ -299,8 +312,8 @@
         <div class="rh-top"><span class="rh-n">30 dias</span><span class="rh-sig" data-draw="v" data-source="horizontes" data-field="sinal_horizonte" data-where="chave=30-Recanto">—</span></div>
         <p class="rh-role">Observação · D16 a D30</p>
         <dl>
-          <dt>Recanto</dt><dd><span class="rh-big" data-draw="v" data-source="horizontes" data-field="ocupacao" data-where="chave=30-Recanto" data-fmt="pct">—</span> <span class="rh-sub">de 35%</span></dd>
-          <dt>Villa</dt><dd><span class="rh-big" data-draw="v" data-source="horizontes" data-field="ocupacao" data-where="chave=30-Villa" data-fmt="pct">—</span> <span class="rh-sub">de 35%</span></dd>
+          <dt>Recanto</dt><dd><span class="rh-big" data-draw="v" data-source="horizontes" data-field="ocupacao" data-where="chave=30-Recanto" data-fmt="pct">—</span> <span class="rh-sub">curva <span data-draw="v" data-source="horizontes" data-field="meta" data-where="chave=30-Recanto" data-fmt="pct">—</span></span></dd>
+          <dt>Villa</dt><dd><span class="rh-big" data-draw="v" data-source="horizontes" data-field="ocupacao" data-where="chave=30-Villa" data-fmt="pct">—</span> <span class="rh-sub">curva <span data-draw="v" data-source="horizontes" data-field="meta" data-where="chave=30-Villa" data-fmt="pct">—</span></span></dd>
           <dt>Preço × plano</dt><dd><span data-draw="v" data-source="horizontes" data-field="desvio_plano" data-where="chave=30-Recanto" data-fmt="sgn">—</span> / <span data-draw="v" data-source="horizontes" data-field="desvio_plano" data-where="chave=30-Villa" data-fmt="sgn">—</span></dd>
           <dt>Preço × mercado</dt><dd><span data-draw="v" data-source="horizontes" data-field="desvio_mercado" data-where="chave=30-Recanto" data-fmt="sgn">—</span> / <span data-draw="v" data-source="horizontes" data-field="desvio_mercado" data-where="chave=30-Villa" data-fmt="sgn">—</span></dd>
         </dl>
@@ -309,8 +322,8 @@
         <div class="rh-top"><span class="rh-n">60 dias</span><span class="rh-sig" data-draw="v" data-source="horizontes" data-field="sinal_horizonte" data-where="chave=60-Recanto">—</span></div>
         <p class="rh-role">Analisar e estudar · D31 a D60</p>
         <dl>
-          <dt>Recanto</dt><dd><span class="rh-big" data-draw="v" data-source="horizontes" data-field="ocupacao" data-where="chave=60-Recanto" data-fmt="pct">—</span> <span class="rh-sub">de 15%</span></dd>
-          <dt>Villa</dt><dd><span class="rh-big" data-draw="v" data-source="horizontes" data-field="ocupacao" data-where="chave=60-Villa" data-fmt="pct">—</span> <span class="rh-sub">de 15%</span></dd>
+          <dt>Recanto</dt><dd><span class="rh-big" data-draw="v" data-source="horizontes" data-field="ocupacao" data-where="chave=60-Recanto" data-fmt="pct">—</span> <span class="rh-sub">curva <span data-draw="v" data-source="horizontes" data-field="meta" data-where="chave=60-Recanto" data-fmt="pct">—</span></span></dd>
+          <dt>Villa</dt><dd><span class="rh-big" data-draw="v" data-source="horizontes" data-field="ocupacao" data-where="chave=60-Villa" data-fmt="pct">—</span> <span class="rh-sub">curva <span data-draw="v" data-source="horizontes" data-field="meta" data-where="chave=60-Villa" data-fmt="pct">—</span></span></dd>
           <dt>Preço × plano</dt><dd><span data-draw="v" data-source="horizontes" data-field="desvio_plano" data-where="chave=60-Recanto" data-fmt="sgn">—</span> / <span data-draw="v" data-source="horizontes" data-field="desvio_plano" data-where="chave=60-Villa" data-fmt="sgn">—</span></dd>
           <dt>Preço × mercado</dt><dd><span data-draw="v" data-source="horizontes" data-field="desvio_mercado" data-where="chave=60-Recanto" data-fmt="sgn">—</span> / <span data-draw="v" data-source="horizontes" data-field="desvio_mercado" data-where="chave=60-Villa" data-fmt="sgn">—</span></dd>
         </dl>
@@ -356,8 +369,8 @@
       <div class="pb-chart" data-draw="ocup" data-source="ocup_noite"></div>
     </section>
     <section id="acoes" class="pb-panel" data-embeddable>
-      <h2>Alinhamento ao plano de hoje (61 a 720 dias)</h2>
-      <p class="pb-note">Noites fora da faixa do plano ganham piso ou teto todo dia; na revisão funda (segundas), um passo de até 10% rumo ao alvo. Noites com ordem do dono, feriados, pacotes e esgotadas ficam fora.</p>
+      <h2>Alinhamento da manhã, 61 a 720 dias à frente</h2>
+      <p class="pb-note">Feito na revisão das 07:53. Noites fora da faixa do plano ganham piso ou teto todo dia; na revisão funda (segundas), um passo de até 10% rumo ao alvo. Noites com ordem do dono, feriados, pacotes e esgotadas ficam fora.</p>
       <div class="pb-scroll">
         <table data-source="acoes" data-row-key="chave">
           <thead><tr><th class="pb-l" data-field="quarto">Suíte</th><th class="pb-l" data-field="data">Noite</th><th class="pb-l" data-field="horizonte">Horizonte</th><th data-field="preco_antes">Hoje</th><th data-field="min_price">Piso</th><th data-field="max_price">Teto</th><th data-field="preco_estimado">Estimado</th></tr></thead>
@@ -369,7 +382,7 @@
 
   <details>
     <summary>Definições e fontes</summary>
-    <p><b>Ocupação vendida:</b> suítes-noite vendidas ou bloqueadas ÷ suítes-noite à venda no Beds24 (Recanto 16 suítes, Villa 15, com a Mansão). <b>Meta:</b> ocupação e receita alvo do plano de 24 meses (cenário meta), proporcional aos dias do mês dentro do painel. <b>Receita no livro:</b> valor das reservas confirmadas no PriceLabs, por noite de estadia (o Beds24 não está mandando valores; reservas diretas e muito recentes podem faltar). <b>Mercado típico:</b> ocupação final do mercado no mesmo mês do último ano medido, e diária média do mercado (PriceLabs). <b>Concorrentes:</b> busca oficial da Booking, 3 km do Capivari, hidromassagem, café incluído, 2 adultos; as 10 primeiras propriedades de cada busca. <b>Demanda:</b> pesquisa de sazonalidade de Campos do Jordão (feriados, eventos, estações e mercado). <b>Análises:</b> escritas pela IA (Claude) a partir destes números.</p>
+    <p><b>Ocupação vendida:</b> suítes-noite vendidas ou bloqueadas ÷ suítes-noite à venda no Beds24 (Recanto 16 suítes, Villa 15, com a Mansão). <b>Meta:</b> plano aprovado em 21/12/2026: cerca de R$ 370 mil num mês comum, com lotação e diária alvo por tipo de noite; nas altas temporadas vale a meta do plano de 24 meses, que é maior. Proporcional aos dias do mês dentro do painel. <b>Nossa curva:</b> quanto a pousada costuma ter vendido com a mesma antecedência, medido de 15/10 a 20/12/2026, sem feriados. <b>Receita no livro:</b> valor das reservas confirmadas no PriceLabs, por noite de estadia (o Beds24 não está mandando valores; reservas diretas e muito recentes podem faltar). <b>Mercado típico:</b> ocupação final do mercado no mesmo mês do último ano medido, e diária média do mercado (PriceLabs). <b>Concorrentes:</b> busca oficial da Booking, 3 km do Capivari, hidromassagem, café incluído, 2 adultos; as 10 primeiras propriedades de cada busca. <b>Demanda:</b> pesquisa de sazonalidade de Campos do Jordão (feriados, eventos, estações e mercado). <b>Análises:</b> escritas pela IA (Claude) a partir destes números.</p>
   </details>
 </div>
 
@@ -385,13 +398,14 @@
   const brlk = (v) => { const n = num(v); if (n == null) return '—'; return Math.abs(n) >= 1e6 ? 'R$ ' + (n / 1e6).toFixed(2).replace('.', ',') + ' mi' : Math.abs(n) >= 1e4 ? 'R$ ' + nf0.format(Math.round(n / 1000)) + ' mil' : brl(n); };
   const pct = (v) => num(v) == null ? '—' : Math.round(+v * 100) + '%';
   const pp = (v) => num(v) == null ? '—' : (+v >= 0 ? '+' : '−') + Math.abs(Math.round(+v * 100)) + ' p.p. da meta';
+  const ppc = (v) => num(v) == null ? '—' : (+v >= 0 ? '+' : '−') + Math.abs(Math.round(+v * 100)) + ' p.p. da curva';
   const idx = (v) => num(v) == null ? '—' : (+v).toFixed(2).replace('.', ',');
   const int = (v) => num(v) == null ? '—' : nf0.format(+v);
   const sgn = (v) => num(v) == null ? '—' : (+v > 0 ? '+' : '') + Math.round(+v * 100) + '%';
   const dataBR = (s) => s ? d3.utcFormat('%d/%m/%y')(new Date(s.slice(0, 10) + 'T00:00:00Z')) : '—';
   const dataISO = (s) => s ? d3.utcFormat('%d/%m/%Y')(new Date(String(s).slice(0, 10) + 'T00:00:00Z')) : '—';
   const txt = (v) => v == null || v === '' ? '—' : String(v);
-  const FMT = {pct, pp, brl, brlk, idx, int, sgn, data: dataBR, dataiso: dataISO, txt};
+  const FMT = {pct, pp, ppc, brl, brlk, idx, int, sgn, data: dataBR, dataiso: dataISO, txt};
   const nomeMes = (m) => { if (!m) return '—'; const [y, mm] = m.split('-'); return MESES[+mm - 1] + ' de ' + y; };
 
   const root = document.getElementById('dash-root');
@@ -531,7 +545,7 @@
           .attr('d', d3.line().x((d) => x(d.mes) + x.bandwidth() / 2).y((d) => y(+d.mercado_ocupacao_tipica)));
         svg.append('g').selectAll('circle').data(pts).join('circle').attr('r', 3).attr('cx', (d) => x(d.mes) + x.bandwidth() / 2).attr('cy', (d) => y(+d.mercado_ocupacao_tipica)).style('fill', 'var(--pb-c1)');
       },
-      dica: (d) => [d.rotulo, `Vendido: ${pct(d.ocupacao)} (${int(d.vendidas)} de ${int(d.oferta)})`, `Meta: ${pct(d.meta_ocupacao)}`, `Mercado típico: ${pct(d.mercado_ocupacao_tipica)}`],
+      dica: (d) => [d.rotulo, `Vendido: ${pct(d.ocupacao)} (${int(d.vendidas)} de ${int(d.oferta)})`, `Nossa curva hoje: ${pct(d.ritmo_ocupacao)}`, `Meta: ${pct(d.meta_ocupacao)}`, `Mercado típico: ${pct(d.mercado_ocupacao_tipica)}`],
     });
   });
 
@@ -695,7 +709,7 @@
       const tr = document.createElement('tr'); tr.dataset.key = encodeURIComponent(d.chave);
       if (d.mes === mes) tr.className = 'pb-sel';
       tr.addEventListener('click', () => dash.setParams({mes: d.mes}));
-      const cel = [[d.rotulo, 'pb-l'], [pct(d.ocupacao)], [pct(d.meta_ocupacao)], [num(d.gap_ocupacao) == null ? '—' : (d.gap_ocupacao >= 0 ? '+' : '−') + Math.abs(Math.round(d.gap_ocupacao * 100)) + ' p.p.', corClasse('maior', d.gap_ocupacao, d.chave)],
+      const cel = [[d.rotulo, 'pb-l'], [pct(d.ocupacao)], [pct(d.meta_ocupacao)], [pct(d.ritmo_ocupacao)], [num(d.gap_ritmo) == null ? '—' : (d.gap_ritmo >= 0 ? '+' : '−') + Math.abs(Math.round(d.gap_ritmo * 100)) + ' p.p.', corClasse('maior', d.gap_ritmo, d.chave)],
         [brl(d.receita_livro)], [brl(d.meta_receita)], [pct(d.atingimento_receita), corClasse('meta', d.atingimento_receita, d.chave)],
         [brl(d.nosso_semana)], [brl(d.conc_semana_mediana)], [idx(d.indice_semana), corClasse('indice', d.indice_semana)],
         [brl(d.nosso_fds)], [brl(d.conc_fds_mediana)], [idx(d.indice_fds), corClasse('indice', d.indice_fds)],
@@ -827,6 +841,22 @@
     const f = document.createElement('p'); f.className = 'pb-k'; f.textContent = `${a.autor} · ${dataISO(a.gerado_em)}`; art.append(f);
     return art;
   }
+  const NOME_SINAL = {bom: 'No plano', atencao: 'Atenção', ruim: 'Atrás do plano', neutro: 'Data marcada'};
+  dash.draw('plano', (el) => {
+    const r = dash.data('plano');
+    if (r.status === 'error') { el.textContent = 'Não foi possível carregar o plano.'; return; }
+    if (r.status !== 'ok') { el.replaceChildren(); return; }
+    el.replaceChildren(...[...r.data].sort((a, b) => a.ordem - b.ordem).map((x) => {
+      const art = document.createElement('article'); art.setAttribute('data-source', 'plano'); art.setAttribute('data-where', 'chave=' + x.chave);
+      const i = document.createElement('i'); i.style.background = COR_SINAL[x.sinal] || 'var(--color-border-line)';
+      i.setAttribute('role', 'img'); i.setAttribute('aria-label', NOME_SINAL[x.sinal] || ''); i.title = NOME_SINAL[x.sinal] || '';
+      const h = document.createElement('h3'); h.setAttribute('data-field', 'frente'); h.textContent = x.frente;
+      const caixa = (campos) => { const d = document.createElement('div'); for (const c of campos) if (x[c]) { const p = document.createElement('p'); p.setAttribute('data-field', c); p.textContent = x[c]; d.append(p); } return d; };
+      art.append(i, h, caixa(['preco']), caixa(['situacao', 'regra']));
+      return art;
+    }));
+  });
+
   dash.draw('ia-mes', (el) => {
     const r = dash.data('analises_ia');
     if (r.status === 'error') { el.textContent = 'Não foi possível carregar as análises.'; return; }
@@ -900,7 +930,7 @@
   });
   dash.calc('ocup_noite', {
     title: 'Ocupação vendida por noite e pousada',
-    description: 'Unidades vendidas ÷ unidades das suítes com banheira (Moinhos, Panorâmicas, Afrodite, King Spa), por noite, de D0 a D120.',
+    description: 'Unidades vendidas ÷ unidades das suítes com banheira (Moinhos, Panorâmicas, Afrodite, King Spa), por noite, nos próximos 120 dias.',
     inputs: ['noites'],
     fn: (noites) => {
       const hidro = new Set(['Q7', 'Q2', 'Double', 'Afrodite', 'VK7', 'VK2']);

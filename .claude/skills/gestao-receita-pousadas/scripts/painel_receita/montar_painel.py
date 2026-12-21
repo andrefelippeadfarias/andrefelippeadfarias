@@ -81,6 +81,7 @@ saz = ler(os.path.join(DADOS, "sazonalidade.json"))
 quartos = ler(os.path.join(DADOS, "quartos.json"))
 ancora = ler(os.path.join(DADOS, "ancora_mercado.json"))
 cadastro = ler(os.path.join(DADOS, "concorrentes_hidro_vista.json"))
+curva = ler(os.path.join(DADOS, "curva_propria.json"))   # curva própria e alvo por tipo de noite (dono, 21/12)
 fpub = quartos["parametros"]["fator_publico"]
 
 # ---------------------------------------------------------------- feriados de 2028 (calendário oficial; Páscoa 16/04/2028)
@@ -160,6 +161,38 @@ def tipo_noite(d):
         if t == "feriado" and a <= s <= b:
             return "feriado"
     return "fim de semana" if d.weekday() in (4, 5) else "semana"
+
+
+def tipo_plano(d):
+    """Tipo da noite no plano de 21/12: feriado conta como fim de semana."""
+    if tipo_noite(d) != "semana":
+        return "fds"
+    return "dom" if d.weekday() == 6 else "sem"
+
+
+def alvo_mes(m, pz):
+    """Receita e ocupação do mês cheio pela lotação e diária alvo de cada tipo de noite (plano de 21/12)."""
+    y, mm = map(int, m.split("-"))
+    fim = dt.date(y + (mm == 12), mm % 12 + 1, 1) - dt.timedelta(days=1)
+    ds = list(dias(dt.date(y, mm, 1), fim))
+    a = [curva["alvo_por_tipo"][pz][tipo_plano(d)] for d in ds]
+    u = curva["unidades"][pz]
+    return sum(x["ocupacao"] * x["diaria"] * u for x in a), sum(x["ocupacao"] for x in a) / len(a)
+
+
+def ritmo(ds, pz):
+    """Quanto a nossa curva espera vendido hoje nas noites do mês; None quando a maior parte do mês passa do alcance."""
+    c = curva["curvas"][pz]
+    v = []
+    for d in ds:
+        t = c[tipo_plano(d)]
+        lead = (d - HOJE).days
+        if lead < len(t):
+            v.append(t[lead])
+    if len(v) < 0.5 * len(ds):
+        return None
+    v += [0.0] * (len(ds) - len(v))   # noites além do alcance: a curva ali já é quase zero
+    return round(sum(v) / len(v), 4)
 
 
 anc = ancora.get("noites") or {}
@@ -319,16 +352,21 @@ for m in meses:
         base = mt.get("base") or {}
         mk = merc.get((m, pz)) or {}
         receita = rec_mes.get((m, pz), 0.0)
+        rec_alvo, occ_alvo = alvo_mes(m, pz)
+        # meta em vigor: a maior entre o plano de 21/12 (por tipo de noite) e o plano de 24 meses (altas temporadas)
+        rec_mes_meta = round(max(rec_alvo, mt.get("receita_alvo") or 0))
+        rec_mes_base = round(max(rec_alvo * curva["base_mes"] / curva["meta_mes"], base.get("receita") or 0))
         pub_sem = media([r[f"{k}_publico_hidro"] for r in ds if r["tipo"] == "semana"])
         pub_fds = media([r[f"{k}_publico_hidro"] for r in ds if r["tipo"] == "fim de semana"])
         ofer_mes_cheio = sum(UNI[q] for q in UNI if POU[q] == pz) * len(ds)
         blocos[pz] = {
             "mes": m, "rotulo": rotulo_mes(m), "pousada": pz, "chave": f"{m}|{pz}", "dias": len(ds),
             "oferta": ofer, "vendidas": vend, "ocupacao": round(vend / ofer, 4) if ofer else None,
-            "meta_ocupacao": mt.get("ocupacao_alvo"), "base_ocupacao": base.get("ocupacao"),
+            "meta_ocupacao": round(max(occ_alvo, mt.get("ocupacao_alvo") or 0), 4), "base_ocupacao": base.get("ocupacao"),
+            "ritmo_ocupacao": ritmo([dt.date.fromisoformat(r["data"]) for r in ds], pz), "gap_ritmo": None,
             "receita_livro": round(receita), "noites_livro": nts_mes.get((m, pz), 0),
             "meta_receita": None,
-            "meta_receita_mes": mt.get("receita_alvo"), "base_receita_mes": base.get("receita"),
+            "meta_receita_mes": rec_mes_meta, "base_receita_mes": rec_mes_base,
             "adr_meta_enviada": mt.get("adr_enviada_alvo"), "adr_meta_recebida": mt.get("adr_recebida_alvo"),
             "temporada": mt.get("temporada_do_dono"),
             "preco_hidro": media([r[f"{k}_preco_hidro"] for r in ds]),
@@ -353,10 +391,11 @@ for m in meses:
     for pz, b in blocos.items():
         b["indice_semana"] = round(b["nosso_semana"] / b["conc_semana_mediana"], 3) if b["nosso_semana"] and b["conc_semana_mediana"] else None
         b["indice_fds"] = round(b["nosso_fds"] / b["conc_fds_mediana"], 3) if b["nosso_fds"] and b["conc_fds_mediana"] else None
-        mt = metas.get((m, pz)) or {}
         y, mm = map(int, m.split("-"))
         dias_mes = (dt.date(y + (mm == 12), mm % 12 + 1, 1) - dt.date(y, mm, 1)).days
-        b["meta_receita"] = round(mt["receita_alvo"] * b["dias"] / dias_mes) if mt.get("receita_alvo") else None
+        b["meta_receita"] = round(b["meta_receita_mes"] * b["dias"] / dias_mes)
+        if b["ritmo_ocupacao"] is not None and b["ocupacao"] is not None:
+            b["gap_ritmo"] = round(b["ocupacao"] - b["ritmo_ocupacao"], 4)
         b["atingimento_receita"] = round(b["receita_livro"] / b["meta_receita"], 4) if b["meta_receita"] else None
         b["gap_ocupacao"] = round(b["ocupacao"] - b["meta_ocupacao"], 4) if b["ocupacao"] is not None and b["meta_ocupacao"] is not None else None
         linhas_mes.append(b)
@@ -367,6 +406,9 @@ for m in meses:
     tot["ocupacao"] = round(tot["vendidas"] / tot["oferta"], 4) if tot["oferta"] else None
     mo = [(b["meta_ocupacao"], 16 if b["pousada"] == "Recanto" else 15) for b in (r_, v_) if b["meta_ocupacao"] is not None]
     tot["meta_ocupacao"] = round(sum(a * o for a, o in mo) / sum(o for a, o in mo), 4) if mo else None
+    rt = [(b["ritmo_ocupacao"], 16 if b["pousada"] == "Recanto" else 15) for b in (r_, v_) if b["ritmo_ocupacao"] is not None]
+    tot["ritmo_ocupacao"] = round(sum(a * o for a, o in rt) / sum(o for a, o in rt), 4) if rt else None
+    tot["gap_ritmo"] = round(tot["ocupacao"] - tot["ritmo_ocupacao"], 4) if tot["ocupacao"] is not None and rt else None
     tot["gap_ocupacao"] = round(tot["ocupacao"] - tot["meta_ocupacao"], 4) if tot["ocupacao"] is not None and tot["meta_ocupacao"] is not None else None
     tot["atingimento_receita"] = round(tot["receita_livro"] / tot["meta_receita"], 4) if tot.get("meta_receita") else None
     for k in ("preco_hidro", "publico_hidro", "publico_semana", "publico_fds", "preco_entrada", "adr_meta_enviada"):

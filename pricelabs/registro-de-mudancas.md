@@ -10421,6 +10421,28 @@ O p25 não caiu: nas leituras anteriores, R$ 749-786 em 23→25 e R$ 814 em 25�
 - Dezembro (20 a 31/12): 35,8% vendido, R$ 92 mil nos livros.
 - Janeiro: 13,8% vendido, R$ 93 mil.
 
+## 20/12/2026, 23:15 — Avaliação noturna do Natal (22:53)
+
+**Beds24 desde 19:48:**
+- Natal: Moinhos 23→25 e 25→27/12 (Booking), as primeiras vendas de Natal da Moinhos.
+- Fora do Natal:
+  - King Spa 2 27/12 (nova);
+  - Mansão 13→15/01 (nova);
+  - Mansão 17/01 (cancelada).
+- Logs: só gravações da skill.
+
+**Gravado** (validado, 0 erros; uma por vez; conferido na resposta; à noite, sem recálculo: vai no envio automático):
+- **Moinhos 23 e 24/12:** a venda a R$ 1.202 vira a base. O degrau fica limitado pela ordem do Recanto (Moinhos ≤ Panorâmica II, R$ 1.214, com 2 livres): R$ 1.212.
+- **Moinhos 25 e 26/12:** a venda a R$ 1.326 vira a base. Com a Panorâmica II esgotada, entra o 1º degrau inteiro: R$ 1.517 (+14,4%; abaixo da Panorâmica I, R$ 1.820).
+- **Mansão 14/01** (ordem `dono-2026-12-18-suite-entrada-janeiro`): a Villa chegou a 5 de 15. Sai da entrada (R$ 524) e vai para a faixa da Regra G (R$ 972 a R$ 1.018; 85,5-90% da King Spa 7 livre). O 13/01 segue em entrada.
+
+**Natal (vendidas de 31):** 23/12 9, 24/12 11, 25/12 11, 26/12 9.
+
+**Scan da Booking (0 erros):**
+- p25 com hidro R$ 786 (23→25) e R$ 801 (25→27); mediana R$ 1.444 e R$ 1.437.
+- Os 19 e 21 hotéis em comum com o scan das 07:53 ficaram com o mesmo preço (variação mediana de 0%).
+- Preços do Natal mantidos.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

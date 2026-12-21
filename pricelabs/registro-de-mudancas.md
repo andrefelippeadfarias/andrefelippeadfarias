@@ -10443,6 +10443,21 @@ O p25 não caiu: nas leituras anteriores, R$ 749-786 em 23→25 e R$ 814 em 25�
 - Os 19 e 21 hotéis em comum com o scan das 07:53 ficaram com o mesmo preço (variação mediana de 0%).
 - Preços do Natal mantidos.
 
+## 21/12/2026, 05:00 — Avaliações noturnas do Natal (01:53 e 04:53)
+
+**01:53:**
+- Beds24: 3 vendas novas da Moinhos 25→27/12 (Booking); 25 e 26/12 ficaram com 5/7.
+- King Spa 2 22/12 esgotou (Booking, 1 noite).
+- O 2º degrau de Natal da Moinhos 25-26/12 (de R$ 1.517 a R$ 1.736, +14,5%) foi validado (0 erros), mas a gravação foi interrompida no reinício da sessão.
+- Conferido às 04:53: não entrou; segue o 1º degrau (R$ 1.517). Não refeito sem confirmação do dono.
+
+**04:53:**
+- Beds24 sem movimento.
+- Scan da Booking das 01:53 (0 erros): p25 com hidro R$ 786 (23→25) e R$ 733 (25→27); os 22 hotéis em comum com o scan das 22:53 ficaram com o mesmo preço.
+- Preços do Natal mantidos.
+
+**Natal (vendidas de 31):** 23/12 9, 24/12 11, 25/12 14, 26/12 12.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

@@ -16789,7 +16789,7 @@
      "Q7": 1087.56
     },
     "2026-12-22": {
-     "Q7": 887.22
+     "Q7": 1087.56
     }
    },
    "condicionais": {
@@ -16890,12 +16890,23 @@
      "para": 887.22,
      "prova": "Venda nova Booking (Moinhos 22→23/12): 5 de 7 vendidas no Beds24 às 19:53 BRT",
      "nota": "Recalculada e enviada às 19:55."
+    },
+    {
+     "em": "2026-12-21T17:01Z",
+     "noites": [
+      "2026-12-22"
+     ],
+     "quarto": "Q7",
+     "de": 887.22,
+     "para": 1087.56,
+     "prova": "2 vendas novas Booking (Moinhos 22→23/12, 21/12 14:11 UTC): 7 de 7 vendidas no Beds24 às 13:53 BRT; degrau da última unidade como proteção",
+     "nota": "Recalculada e enviada às 14:02 BRT."
     }
    ],
    "degrau_atual": {
     "2026-12-20": "5-6",
     "2026-12-21": "ultima unidade",
-    "2026-12-22": "5-6"
+    "2026-12-22": "ultima unidade"
    }
   },
   {

@@ -10499,6 +10499,30 @@ O p25 não caiu: nas leituras anteriores, R$ 749-786 em 23→25 e R$ 814 em 25�
 
 **Natal (vendidas de 31):** 23/12 9, 24/12 11, 25/12 15, 26/12 13.
 
+## 21/12/2026, 14:05 — Rotina leve (13:53)
+
+**⚠️ Overbooking na King Spa 2 em 22/12 (3 reservas para 2 unidades):**
+- 97927239 (Booking, 22→23, unidade 1).
+- 97948312 (Booking, 22→23, unidade 2).
+- 92201392 (Airbnb, 20→24), alterada às 13:17 BRT para a King Spa 2, mas ficou na "unidade 7".
+- A King Spa 7 tem a unidade 7 livre de 21 a 23/12. A reserva parece ter sido trocada de quarto por engano; a recepção decide.
+- A Skill não altera reservas. Os preços da King Spa 7 de 23/12 (de 5/7 para 4/7 pela troca) ficaram como estavam, até a recepção confirmar.
+
+**Beds24 desde as 10:53 (vendas novas, Booking):**
+- Moinhos 22/12: 2 vendas no mesmo minuto; esgotou (7/7).
+- Panorâmica II 22/12: 1/2.
+- King Spa 7: 21→23/12; Carnaval 06→08/02 e 07→09/02; 07/03.
+- King Spa 2: 21/12 (esgotou) e 14→17/11/2027.
+- As 3 criadas às 15:59:36Z (lote) contam como venda válida (ordem `dono-2026-12-04-reservas-validas`).
+- Vigia: só os avisos conhecidos de "reserva sem valor" e de reservas de 18-21/12 alteradas (saídas do dia).
+
+**Gravado:**
+- Moinhos 22/12: de R$ 887,22 para R$ 1.087,56, o degrau da "última unidade" (ordem `dono-2026-12-14-moinhos-763`). É proteção para reabrir nesse preço se houver cancelamento. Validado, recalculado e enviado às 14:02.
+- Panorâmica II 22/12: sem mudança (fica abaixo da Panorâmica I, R$ 1.096).
+- King Spa 7 de 21-22/12: sem mudança (hoje não sobe; 22/12 já está no mínimo).
+
+**Pendente:** passo de pace da King Spa 7 no Carnaval (06-08/02). A cota de recálculo do quarto abre às 14:20; ficou agendado para as 14:25.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

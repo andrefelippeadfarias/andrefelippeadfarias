@@ -10608,6 +10608,24 @@ O p25 não caiu: nas leituras anteriores, R$ 749-786 em 23→25 e R$ 814 em 25�
 - **Preço normal da Moinhos nas sextas e sábados de 08-09, 15-16 e 29-30/01:** de R$ 1.603-1.660 para R$ 1.402,38 quando a pousada chegar a 5 vendidas, porque a Panorâmica II está a R$ 1.402,95 e a Moinhos não pode passar dela.
 - **Testes:** suíte inteira verde (667).
 
+## 21/12/2026, 20:40 — Pedido do dono: valor final do Réveillon para o hóspede (só conferência, nenhum preço mudou)
+
+Booking, 2 adultos, impostos incluídos, sem login (sem Genius). Total da estadia, tarifa mais barata:
+
+| Suíte | 30→01 (2 noites) | 30→01 com café e cancelamento grátis | 30→03 (4 noites) | Livres |
+|---|---|---|---|---|
+| Moinhos | R$ 3.599 | R$ 3.919 | R$ 5.794 | 3 |
+| Panorâmica II | R$ 3.605 | R$ 3.925 | R$ 5.802 | 1 |
+| Panorâmica I (preço velho até o envio de 22/12) | R$ 5.733 | R$ 6.242 | R$ 9.657 | 3 |
+| Afrodite | R$ 4.850 | R$ 5.282 | R$ 7.498 | 1 |
+| King Spa 7 | R$ 4.187 | o mesmo | R$ 8.045 | 2 |
+| King Spa 2 | R$ 4.113 | o mesmo | R$ 7.608 | 1 |
+
+- **Recanto:** os preços das 20:20 já estão na vitrine; razão Booking ÷ enviado = 0,575 em todas as suítes.
+- **Villa:** a tarifa mais barata (432138662) não segue o enviado nas King Spa de 29/12 a 02/01 (0,42 e 0,41 em 30-31/12; o normal dela é 0,72). A tarifa que segue (445484962, razão 0,7056) mostra R$ 7.042. O calendário do Beds24 só tem o price1 (4.990 e 4.992), então o preço dessa tarifa vem de outro lugar.
+- **Mercado (mesma busca, 9 hotéis com hidro):** R$ 1.690 a R$ 6.054, mediana R$ 2.744.
+- **Já vendido na Villa, 30→01:** 5 pacotes de R$ 2.977 a R$ 3.583.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

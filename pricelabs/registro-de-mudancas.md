@@ -10562,6 +10562,12 @@ O p25 não caiu: nas leituras anteriores, R$ 749-786 em 23→25 e R$ 814 em 25�
 
 **Natal (vendidas de 31):** 23/12 8, 24/12 10, 25/12 15, 26/12 13.
 
+## 21/12/2026, 20:10 — Overbooking da King Spa 2 em 22/12: dono avisou que foi resolvido
+
+- Dono: "Overbooking resolvido".
+- Beds24 lido às 20:02: a reserva Airbnb 92201392 (20→24/12) ainda está na King Spa 2, "unidade 7", sem alteração desde as 13:17, e 22/12 segue com −1 livre. Falta trocar o quarto no sistema (recepção).
+- Enquanto não trocar, a King Spa 7 aparece com 1 livre a mais do que tem em 21, 22 e 23/12, se o hóspede estiver nela. Nenhum preço mudou.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

@@ -10779,7 +10779,7 @@ A leitura e o scan são das 04:53. A sessão parou no meio e as gravações saí
 - **Nenhum preço nem estadia mudou.** A revisão independente mostrou que o preço de 30/12 a 02/01 já está bem colocado e que a trava do Natal é do Beds24, sem credencial de escrita aqui.
 - **Achado:** em 23-24/12 só cabe o 23→25. A flexibilização aprovada em 30/11 nunca entrou no Beds24. 26/12 foi fechado à mão em 15/12, e 3 Mansões de 31/12 em 20/12.
 - **Réveillon:** ~R$ 53 mil reservados; casa cheia R$ 156 mil, ou R$ 166 mil com as 3 Mansões; estimativa central R$ 90 mil.
-- **Skill:** `escopo_lotacao.py` (índice contra o mercado, noites travadas, mediana), na rotina completa e na leve; `coleta-pricelabs` guarda a ocupação diária do mercado; `regras.md` 4j. Suíte com 679 testes ok.
+- **Skill:** `escopo_lotacao.py` (índice contra o mercado, noites travadas, mediana), na rotina completa e na leve; `coleta-pricelabs` guarda a ocupação diária do mercado; `regras.md` 4j. Suíte com 681 testes ok.
 - **Com o dono:** cliques do Beds24 (pendência `natal-travas-2212`), motivo da Mansão fechada (`mansao-3112-fechada-2212`) e o sim para 1 diária em 23 e 24/12.
 
 ## O que só pode ser feito na tela (passo a passo para você)

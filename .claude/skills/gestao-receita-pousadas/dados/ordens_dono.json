@@ -16963,7 +16963,7 @@
      "Q7": 829.98
     },
     "2026-12-22": {
-     "Q7": 1087.56
+     "Q7": 829.98
     }
    },
    "condicionais": {
@@ -17086,6 +17086,17 @@
      "para": 829.98,
      "prova": "Trocas de quarto da Moinhos para a Panorâmica I: 3 de 7 livres no Beds24 às 19:53 BRT (4/7 vendidas)",
      "nota": "D0; recalculada e enviada às 20:00 BRT."
+    },
+    {
+     "em": "2026-12-22T23:09Z",
+     "noites": [
+      "2026-12-22"
+     ],
+     "quarto": "Q7",
+     "de": 1087.56,
+     "para": 829.98,
+     "prova": "2 cancelamentos Booking (Moinhos 22→23/12): 4 de 7 vendidas no Beds24 às 19:53 BRT",
+     "nota": "D0; recalculada e enviada às 20:10 BRT."
     }
    ],
    "degrau_atual": {
@@ -17616,18 +17627,18 @@
      "Afrodite": 1377.6
     },
     "2026-12-25": {
-     "VK7": 1455.3,
+     "VK7": 1672.65,
      "VK2": 1270.41,
-     "Balcony": 919.56,
+     "Balcony": 1053.42,
      "Q7": 1736.28,
      "Q2": 1333.3,
      "Double": 2005.96,
      "Afrodite": 1831.2
     },
     "2026-12-26": {
-     "VK7": 1455.3,
+     "VK7": 1672.65,
      "VK2": 1270.41,
-     "Balcony": 919.56,
+     "Balcony": 1053.42,
      "Q7": 1736.28,
      "Q2": 1333.3,
      "Double": 1819.84,
@@ -17641,14 +17652,16 @@
      "VK7": 1105.65,
      "Afrodite": 1831.2,
      "Q2": 1333.3,
-     "Q7": 1326.06
+     "Q7": 1326.06,
+     "Balcony": 919.56
     },
     "2026-12-26": {
      "Double": 1819.84,
      "VK2": 1108.23,
      "VK7": 1105.65,
      "Q2": 1333.3,
-     "Q7": 1326.06
+     "Q7": 1326.06,
+     "Balcony": 919.56
     },
     "2026-12-23": {
      "VK7": 1086.75,
@@ -18242,6 +18255,25 @@
       }
      },
      "nota": "Venda nova 23→25 (Booking, 22/12 entre 01:48 e 04:53 BRT) a R$ 762,42, que já era a base. Degrau de +14,5% (+50% sobre a base do anúncio), igual ao de 19/12. Regra G atendida (90% da King Spa 2 livre em 24/12 = R$ 1.070). Sem recálculo: vai no envio automático da manhã."
+    },
+    {
+     "em": "2026-12-22T23:09Z",
+     "passo": "degrau por venda nova",
+     "quartos": [
+      "VK7",
+      "Balcony"
+     ],
+     "precos": {
+      "2026-12-25": {
+       "VK7": 1672.65,
+       "Balcony": 1053.42
+      },
+      "2026-12-26": {
+       "VK7": 1672.65,
+       "Balcony": 1053.42
+      }
+     },
+     "nota": "King Spa 7: 2 vendas 25→27 (Booking) a R$ 1.455, um degrau. Mansão: 1ª venda 25→27 (Booking) a R$ 920, que vira a base. O degrau das 16:53 não foi gravado (sessão reiniciou) e entrou aqui."
     }
    ],
    "como_desfazer": "Voltar cada noite ao preço de precos_antes (Villa) e retirar a ordem.",

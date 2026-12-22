@@ -10808,6 +10808,30 @@ A leitura e o scan são das 04:53. A sessão parou no meio e as gravações saí
 
 **Natal (de 31):** 10, 12, 15 e 13. **Réveillon:** pacotes do Recanto 0 de 8.
 
+## 22/12/2026, 20:15 — Rotina leve das 19:53 (com a das 16:53, que parou no meio)
+
+A rotina das 16:53 leu o movimento (King Spa 7 25→27/12, Booking), mas a sessão reiniciou antes da gravação. O degrau entrou agora.
+
+**Beds24 desde as 13:50:**
+- King Spa 7 25→27/12 (Booking): 2 novas, 5/7 em 25/12 e 4/7 em 26/12.
+- Mansão 25→27/12 (Booking): nova, 1/6 nas duas noites.
+- Moinhos 04/01 (Booking): nova. Moinhos 03/01 (Airbnb): só consulta, não ocupa.
+- Moinhos 22/12 (Booking): 2 cancelamentos, 3 livres hoje.
+- Cerca de 20 reservas alteradas em sequência, sem mudar noites (entradas e saídas do dia).
+
+**Gravado (uma chamada por vez, 0 erros no validador), recalculado e enviado às 20:09-20:10:**
+- Moinhos 22/12 (ordem `dono-2026-12-14-moinhos-763`, 4 de 7 vendidas): R$ 1.088 → R$ 830.
+- King Spa 7 25 e 26/12 (ordem do Natal): R$ 1.455 → R$ 1.673 (+14,9%).
+- Mansão 25 e 26/12 (ordem do Natal, 1ª venda vira a base): R$ 920 → R$ 1.053 (+14,6%), 83% da King Spa 2 livre.
+
+**Sem mudança:** Natal de 23 e 24/12 (nenhuma venda nova) e Moinhos 04/01 (pousada abaixo de 5 vendidas).
+
+**Painel:** duas linhas novas no "Plano em vigor": Natal de 23 e 24/12 e meta do Réveillon (R$ 53.291 confirmados de R$ 150 mil).
+
+**Travas:** 24/12 segue fechado em 6 quartos; o código de escrita do Beds24 não está no ambiente. King Spa 7 de hoje ainda com 1 à venda e a Villa com 9 reservas para 9 suítes com hidro; sem resposta do dono.
+
+**Natal (de 31):** 10, 12, 18 e 16.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

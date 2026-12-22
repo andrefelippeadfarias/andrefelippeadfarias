@@ -40,6 +40,21 @@ def receita_do_mes(res, hoje):
     return tot, (fim - ini).days
 
 
+def receita_das_noites(res, noites):
+    """Valor das reservas confirmadas nas `noites` (datas ISO), antes da comissão: rental_revenue ou, zerado, total_cost."""
+    ns, tot = {dt.date.fromisoformat(s) for s in noites}, 0.0
+    for r in res:
+        n = int(r.get("no_of_days") or 0)
+        if r.get("booking_status") != "booked" or r["listing_id"].split("___")[1] not in LID or n <= 0:
+            continue
+        v = float(r.get("rental_revenue") or 0) or float(r.get("total_cost") or 0)
+        if v > 20000 * n:
+            continue
+        ci = dt.date.fromisoformat(r["check_in"][:10])
+        tot += v / n * sum(1 for i in range(n) if ci + dt.timedelta(days=i) in ns)
+    return tot
+
+
 def preco(inv, q, s):
     p = ((inv.get(q) or {}).get(s) or {}).get("price1")
     return float(p) if p else None
@@ -86,6 +101,23 @@ def quadro(ordens, inv, res, hoje, curva, cfg, fp, meses=()):
                        if m.get("diaria_necessaria") and m.get("diaria_de_hoje")),
               "Valor da reserva por noite, já com os descontos da Booking e antes da comissão, se a lotação chegar à meta (67% a 70%).",
               "ruim" if any((m.get("diaria_necessaria") or 0) > 1.25 * (m.get("diaria_de_hoje") or 1e9) for m in ms) else "atencao")
+    natal = [s for s in ("2026-12-23", "2026-12-24") if s >= hoje.isoformat()]
+    if natal:
+        v = {s: [pv.vendidas(inv, pz, s) or 0 for pz in ("Recanto", "Villa")] for s in natal}
+        abertos = [q for q in pv.NOMES if ((inv.get(q) or {}).get("2026-12-24") or {}).get("override") == "none"]
+        linha("natal", "Natal, 23 e 24/12", precos_quartos(inv, ["Q7", "VK7", "Balcony"], natal),
+              " ".join(f"{pv.dia(s)}: {sum(x)} de 31 suítes ({x[0]} no Recanto, {x[1]} na Villa)." for s, x in v.items())
+              + ("" if len(abertos) >= 7 else f" A entrada e a saída em 24/12 estão fechadas em {7 - len(abertos)} quartos."),
+              "1 diária liberada em 22/12. O preço do Recanto fica na base até a lotação chegar perto do mercado.",
+              "ruim" if len(abertos) < 7 else "atencao")
+    mr = (ordens.get("dono-2026-12-22-escopo-lotacao") or {}).get("meta_reveillon")
+    if mr and hoje.isoformat() <= mr["noites"][-1]:
+        rv = receita_das_noites(res, mr["noites"])
+        prox_m = next(((k, m) for k, m in sorted(mr["marcos"].items()) if k >= hoje.isoformat()), None)
+        linha("reveillon-meta", "Réveillon, 30/12 a 03/01, as duas pousadas", pv.reais(mr["valor"]),
+              f"{pv.reais(rv)} em reservas confirmadas, antes da comissão. Casa cheia aos preços de hoje: cerca de {pv.reais(mr['vendavel_cheio'])}.",
+              f"Preço mantido. Próximo ponto de controle: {pv.reais(prox_m[1])} em {pv.dia(prox_m[0])}." if prox_m else "Preço mantido.",
+              "bom" if prox_m and rv >= prox_m[1] else "atencao" if prox_m and rv >= 0.8 * prox_m[1] else "ruim")
     r = pv.resumo(ordens, inv, hoje, curva, pv.noites_feriado(cfg))
     for e in r["escadas"]:
         o = ordens[e["ordem"]]

@@ -19795,7 +19795,16 @@
      "texto": "Pode liberar 1 diária em 23 e 24/12",
      "ordem": "dono-2026-12-22-natal-uma-diaria"
     }
-   ]
+   ],
+   "natal_escada": {
+    "em": "2026-12-22",
+    "noites": [
+     "2026-12-23",
+     "2026-12-24"
+    ],
+    "pousada": "Recanto",
+    "leitura": "Interpretação da skill: com o pedido de aumentar as reservas em 23 e 24/12 e o Recanto abaixo de 80% da ocupação do mercado, a venda nova não sobe degrau nessas duas noites; o preço fica na base. Volta a subir quando o índice chegar a 0,8. Avisado ao dono no relatório das 13:53."
+   }
   },
   {
    "id": "dono-2026-12-22-natal-uma-diaria",

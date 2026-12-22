@@ -10790,6 +10790,24 @@ A leitura e o scan são das 04:53. A sessão parou no meio e as gravações saí
 - **Falta na tela do Beds24 (dono):** 24/12 Override None nos 6 quartos (menos a Afrodite) e Max Stay 3 em 23 e 24/12. Sem isso, 23→24 e 24→25 não aparecem nesses 6 quartos.
 - **Como desfazer:** min_stay 2 nas duas noites, Afrodite 24/12 check_out 1110111, e reverter a config.
 
+## 22/12/2026, 14:00 — Rotina leve (13:53)
+
+**Beds24 desde as 11:10:**
+- Panorâmica I 23→25/12 (Booking): nova, 2/6 nas duas noites.
+- Moinhos 01→04/01 (Booking): nova, 5/7 em 01/01 e 3/7 em 02/01.
+- Panorâmica II 22/12 e 28/12 (Booking, lidas às 11:19): novas; 28/12 esgotou no quarto.
+- 3 reservas alteradas (Moinhos 20/12, Panorâmica I 21/12, Panorâmica II 18/12), sem mudar as noites.
+
+**Preços: nenhuma mudança e nenhuma gravação no PriceLabs.**
+- Panorâmica I 23-24/12 fica em R$ 1.220. A escada do Natal levaria a R$ 1.375, mas o pedido de hoje é aumentar as reservas dessas noites, e o Recanto está em 22% contra 53% do mercado. Leitura registrada na ordem `dono-2026-12-22-escopo-lotacao`.
+- Moinhos 01-02/01 não tem escada; em 03/01 a pousada tem 3 de 16, abaixo dos 5 que tiram o preço de entrada.
+
+**Travas:** 24/12 segue sem entrada nem saída em 6 quartos. O código de escrita do Beds24 ainda não está no ambiente.
+
+**Overbooking hoje na Villa:** continuam 9 reservas para 9 suítes com hidro e 1 King Spa 7 à venda. Testei tirar da venda com estadia mínima 7; o validador recusou (a terça aceita 1 diária por ordem do dono). Não gravado; perguntado ao dono.
+
+**Natal (de 31):** 10, 12, 15 e 13. **Réveillon:** pacotes do Recanto 0 de 8.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

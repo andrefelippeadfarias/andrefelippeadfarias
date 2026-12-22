@@ -10673,6 +10673,33 @@ Booking, 2 adultos, impostos incluídos, sem login (sem Genius). Total da estadi
 - **Preços do Natal mantidos.** Nada gravado.
 - **Réveillon:** a Panorâmica I já aparece a R$ 3.615 nas 2 noites (era R$ 5.733 às 20:44). As 4 suítes do Recanto estão na ordem certa: R$ 3.599, R$ 3.605, R$ 3.615 e R$ 4.850.
 
+## 22/12/2026, 01:58 — Avaliação noturna do Natal (01:53)
+
+**⚠️ King Spa 2 hoje (22/12) segue com −1 livre no Beds24.**
+
+**Beds24 desde as 22:48:**
+- Natal: nenhuma venda nem cancelamento.
+- Moinhos 01→03/01: nova (Booking, 2 noites), a primeira venda do Recanto depois da mudança de 21/12 nessas noites (R$ 1.908 enviados). Ficam 3 livres em 01/01 e 5 em 02/01. A ordem `dono-2026-12-21-reveillon-recanto` deixa 01-02/01 sem escada: preço mantido. Não conta como pacote de 30-31/12.
+- King Spa 7 22/12: cancelada (Booking), a mesma noite vendida ontem à noite. O inventário segue em 2 livres.
+
+**Natal (vendidas de 31):** 23/12 8, 24/12 10, 25/12 15, 26/12 13.
+
+**Vitrine da Booking (por noite) contra o mercado (0 erros no scan):**
+
+| | 23→25/12 | 25→27/12 |
+|---|---|---|
+| Hotéis com hidro: p25 / mediana | R$ 780 / R$ 1.570 | R$ 616 / R$ 1.212 |
+| Moinhos | R$ 589 | R$ 844 |
+| Panorâmica II | R$ 698 | esgotada |
+| Panorâmica I | R$ 702 | R$ 1.100 |
+| King Spa 7 | R$ 993 | R$ 1.027 |
+| King Spa 2 | esgotada em 23/12 | R$ 896 |
+| Hotéis sem hidro: p25 / mediana | R$ 496 / R$ 537 | R$ 438 / R$ 507 |
+| Mansão | R$ 530 | R$ 649 |
+
+- O p25 de 25→27/12 saiu de R$ 774 para R$ 616 porque a busca trouxe outros hotéis. Os 27 hotéis em comum com o scan das 22:53 têm variação mediana de 0%: o mercado não caiu.
+- **Preços do Natal mantidos.** Nada gravado.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

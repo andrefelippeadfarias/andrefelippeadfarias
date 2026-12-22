@@ -2205,7 +2205,7 @@
       "urgencia": "1",
       "atualizado_em": "2026-12-22",
       "id": "natal-travas-2212",
-      "texto": "URGENTE, tela do Beds24 (Inventory → Calendar), já aprovado em 30/11: 23 e 24/12 Max Stay 3 (7 quartos); 24/12 Override No Check-out (6 quartos, menos a Afrodite); 26/12 Override None (6 quartos; estava aberto e foi fechado à mão em 15/12: confirmar o motivo); 29/12 Max Stay 3 (7 quartos). Com o sim para 1 diária em 23 e 24/12, 24/12 vai a None e a skill grava min_stay 1. Hoje só cabe o 23→25, e nenhuma das duas pousadas aparece na Booking em 23→24, 24→25 e 24→26."
+      "texto": "URGENTE, tela do Beds24 (Inventory → Calendar): 24/12 Override None (6 quartos, menos a Afrodite, que vai pelo PriceLabs); 23 e 24/12 Max Stay 3 (7 quartos); 26/12 Override None (6 quartos; estava aberto e foi fechado à mão em 15/12: confirmar o motivo); 29/12 Max Stay 3 (7 quartos). O dono liberou 1 diária em 23 e 24/12 (22/12 ~11:18, ordem dono-2026-12-22-natal-uma-diaria): a estadia mínima 1 já foi gravada e enviada pelo PriceLabs. Sem o None em 24/12, 23→24 e 24→25 continuam fora da Booking nos outros 6 quartos."
     },
     {
       "responsavel": "dono",

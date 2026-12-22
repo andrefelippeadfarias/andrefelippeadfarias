@@ -27,8 +27,9 @@ Reservado ~R$ 53 mil. Vendável aos preços de hoje: R$ 103 mil (R$ 113 mil com 
 
 ## Decisões
 - **Mantidos:** todos os preços de Natal e Réveillon. Nada foi gravado por este plano.
-- **Tela do Beds24, já aprovado em 30/11 e 02/11:** máxima 3 em 23, 24 e 29/12; 24/12 No Check-out; 26/12 None.
-- **Pergunta ao dono:** 1 diária em 23 e 24/12; motivo dos fechamentos de 26/12 e da Mansão em 31/12.
+- **Tela do Beds24, já aprovado em 30/11 e 02/11:** máxima 3 em 23, 24 e 29/12; 24/12 aberto; 26/12 None.
+- **1 diária em 23 e 24/12:** liberada pelo dono às 11:18 ("Pode liberar 1 diária em 23 e 24/12") e gravada às 11:20-11:24. No Beds24, 24/12 passa a pedir None no lugar de No Check-out.
+- **Pergunta ao dono:** motivo dos fechamentos de 26/12 e da Mansão em 31/12.
 - **Descartado:** baixar 01-02/01 no Recanto (já na mediana) e na Villa (ganho de ~R$ 0,7 mil, incerto, contra a ordem de não descer); abrir a chegada em 31/12 agora (não cria suíte; rever em 28/12).
 
 ## Regra permanente

@@ -83,6 +83,24 @@ def feriados_fixos(feriados: list) -> list:
     return out
 
 
+# 22/12: o dono liberou 1 diária em 23 e 24/12/2026 (ordem dono-2026-12-22-natal-uma-diaria). Os testes conferem a lógica
+# do pacote de Natal com a regra de 30/11: mínima 2 e 24/12 com entrada aberta e saída fechada.
+NATAL_30_11 = {"chegadas": ["2026-12-23", "2026-12-24", "2026-12-25"], "saidas": ["2026-12-25", "2026-12-26", "2026-12-27"],
+               "estadias": [["2026-12-23", "2026-12-25"], ["2026-12-23", "2026-12-26"], ["2026-12-24", "2026-12-26"],
+                            ["2026-12-25", "2026-12-27"], ["2026-12-22", "2026-12-25"], ["2026-12-24", "2026-12-27"]]}
+
+
+def _natal_com_minimo_2(cfg: dict, rh: dict) -> None:
+    """Volta 23 e 24/12/2026 à regra de 30/11 na cópia dos testes. Muda `cfg` e `rh`."""
+    if "2026-12-24" in (rh.get("estadia_minima_por_data") or {}):
+        rh["estadia_minima_por_data"].update({"2026-12-23": 2, "2026-12-24": 2})
+        rh["override_por_data"]["2026-12-24"] = "noCheckOut"
+    for f in cfg.get("feriados") or []:
+        if f.get("inicio") == "2026-12-23" and f.get("pacote"):
+            f["estadia_minima"] = 2
+            f["pacote"] = copy.deepcopy(NATAL_30_11)
+
+
 def neutra(cfg: dict) -> dict:
     """A config sem o que a operação do Réveillon muda: sem os `*_por_quarto` do portão e das exceções e com o `max`
     dos quartos da lista do máximo do anúncio no teto de fora (R$ 5.000, o de antes do `registrar`); com os feriados
@@ -98,6 +116,7 @@ def neutra(cfg: dict) -> dict:
             if q.get("curto") in (lim.get("quartos") or []):
                 q["max"] = int(lim["teto_fora"])
     cfg["feriados"] = feriados_fixos(cfg.get("feriados"))
+    _natal_com_minimo_2(cfg, rh)
     # 18/12: exceções ao limite de segurança da operação (as que citam `ordem_id`, como a da suíte de entrada de
     # janeiro) não entram nos testes, que conferem a lógica com o limite normal; as antigas, sem ordem_id, ficam
     ls = cfg.get("limites_seguranca") or {}

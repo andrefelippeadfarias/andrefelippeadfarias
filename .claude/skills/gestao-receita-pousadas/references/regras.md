@@ -388,6 +388,7 @@ Pedido: "Revise todo nosso plano e faça termos uma lotação ideal com um fatur
 |---|---|---|
 | 21, 22, 27 e 28/12, Moinhos | `dono-2026-12-14-moinhos-763` | degraus por venda; 27 e 28/12 entram em D-3 |
 | 23 a 26/12 | `dono-2026-12-16-natal-decrescente` | venda sobe, cancelamento desce |
+| 23 e 24/12, estadia | `dono-2026-12-22-natal-uma-diaria` | mínima 1, máxima 3, 24/12 aberto para entrada e saída ("Pode liberar 1 diária em 23 e 24/12"); preço pela linha de cima |
 | 30 e 31/12, Recanto | `dono-2026-12-21-reveillon-recanto` | +5% por pacote novo (`escada_pacotes`); revisão em 26/12 |
 | 01 e 02/01, Recanto | a mesma | piso de feriado, sem escada |
 | 29/12 a 02/01, Villa (e 29/12 nas duas) | `dono-2026-12-12-reveillon-ultimos-10-dias` | só sobe com o mercado; nunca desce |

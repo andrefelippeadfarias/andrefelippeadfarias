@@ -10782,6 +10782,14 @@ A leitura e o scan são das 04:53. A sessão parou no meio e as gravações saí
 - **Skill:** `escopo_lotacao.py` (índice contra o mercado, noites travadas, mediana), na rotina completa e na leve; `coleta-pricelabs` guarda a ocupação diária do mercado; `regras.md` 4j. Suíte com 681 testes ok.
 - **Com o dono:** cliques do Beds24 (pendência `natal-travas-2212`), motivo da Mansão fechada (`mansao-3112-fechada-2212`) e o sim para 1 diária em 23 e 24/12.
 
+## 22/12/2026, 11:30 — 1 diária liberada em 23 e 24/12 (dono: "Pode liberar 1 diária em 23 e 24/12")
+
+- **PriceLabs, 7 quartos, 23 e 24/12:** estadia mínima de 2 para 1 noite. Afrodite em 24/12 também com a saída aberta (check_out 1110111 → 1111111). 14 gravações, uma por vez, 0 erros no validador, preços iguais nas respostas. `sync_now` nos 7 quartos.
+- **Config:** `quartos.json` com mínima 1 em 23 e 24/12 e 24/12 aberto; a auditoria passa a pedir as aberturas, não o fechamento.
+- **Conferido no Beds24 às 11:25:** mínima 1 nos 7 quartos, preços iguais; na Afrodite o 23→24 já cabe. Nos outros 6 quartos só o 23→25 cabe até o dono abrir 24/12.
+- **Falta na tela do Beds24 (dono):** 24/12 Override None nos 6 quartos (menos a Afrodite) e Max Stay 3 em 23 e 24/12. Sem isso, 23→24 e 24→25 não aparecem nesses 6 quartos.
+- **Como desfazer:** min_stay 2 nas duas noites, Afrodite 24/12 check_out 1110111, e reverter a config.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

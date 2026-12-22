@@ -15498,7 +15498,15 @@
    "nota": "Preço não muda. Execução: Beds24 (stayThrough: máxima de 23-24/12 de 2 para 3; chegada aberta em 24/12 e 25/12) e PriceLabs (estadia mínima por data nos 7 quartos e chegada/saída da Afrodite). Só grava depois de o validador listar os efeitos colaterais e o dono aprovar ou existir a trava. Beds24 voltou a responder em 30/11 (GET 200).",
    "como_desfazer": "Voltar às restrições da ordem dono-2026-11-03-festas-pacotes (Natal só 23→25: máxima 2 em 23-24/12; 24/12 sem chegada nem saída).",
    "aguardando_dono_resolvido": "Dono 30/11 ~22:05 BRT ('Aplique tudo'; ordem dono-2026-11-30-aplique-tudo, item decisoes_1_2_colaterais): aprovados os colaterais 22→25, 24→27 e 27→30. Era: Estadias que passam a caber sem terem sido pedidas (22→25 pela máxima de 3 em 23-24/12; 24→27 se 25-26/12 aceitarem 3 noites; outras que o validador listar): precisam do ok explícito do dono, uma a uma, ou de uma trava que as barre. Sem isso não grava.",
-   "execucao": "30/11 22:20 BRT: quartos.json (regra_h_beds24) atualizado; auditor gerou 28 itens do Beds24 (7 quartos: máxima 3 em 23, 24 e 29/12; 24/12 noCheckOut) e o item da Afrodite no PriceLabs (24/12 entrada aberta, saída fechada), gravado e conferido. Beds24 SEM credencial de escrita neste contêiner: os 28 itens aguardam o dono (tela do Beds24 ou novo invite code)."
+   "execucao": "30/11 22:20 BRT: quartos.json (regra_h_beds24) atualizado; auditor gerou 28 itens do Beds24 (7 quartos: máxima 3 em 23, 24 e 29/12; 24/12 noCheckOut) e o item da Afrodite no PriceLabs (24/12 entrada aberta, saída fechada), gravado e conferido. Beds24 SEM credencial de escrita neste contêiner: os 28 itens aguardam o dono (tela do Beds24 ou novo invite code).",
+   "substituida_em_parte": [
+    {
+     "em": "2026-12-22",
+     "por": "dono-2026-12-22-natal-uma-diaria",
+     "texto": "Pode liberar 1 diária em 23 e 24/12",
+     "parte": "mínimo de 2 noites em 23 e 24/12 e saída fechada em 24/12"
+    }
+   ]
   },
   {
    "id": "dono-2026-11-30-reveillon-29-01",
@@ -19762,7 +19770,6 @@
    },
    "decisao_de_preco": "30/12 a 02/01 mantidos nas duas pousadas: a receita esperada é quase plana entre R$ 1.300 e R$ 2.100 por noite ao hóspede, e o Recanto em 01-02/01 está na mediana. Escadas vigentes continuam (Recanto +5% por pacote).",
    "aguarda_dono": [
-    "1 diária em 23 e 24/12 (hoje a ordem dono-2026-11-30-natal-flexivel fixa 2 noites): com o sim, ordem nova tipo restricao com libera estadia e chegada_saida_por_data, min_stay 1 nos 7 quartos no PriceLabs, Afrodite 24/12 check_in/check_out 1111111, quartos.json (estadia_minima_por_data, override_por_data) no mesmo commit",
     "motivo do fechamento manual de 26/12 (15/12) e das 3 Mansões de 31/12 (20/12, ~10:39 BRT)",
     "chegada em 31/12 (31→03): propor só em 28/12, se sobrarem suítes"
    ],
@@ -19781,7 +19788,64 @@
      "acao": "Réveillon: livro contra R$ 115 mil. Abaixo disso, rever 01 e 02/01 (com 7 ou mais dos 10 pacotes do Recanto livres) e pedir o sim para abrir a chegada em 31/12."
     }
    ],
-   "como_desfazer": "Apagar esta ordem: some a meta do Réveillon da agenda; nenhum preço muda."
+   "como_desfazer": "Apagar esta ordem: some a meta do Réveillon da agenda; nenhum preço muda.",
+   "respondido": [
+    {
+     "em": "2026-12-22T14:18:00Z",
+     "texto": "Pode liberar 1 diária em 23 e 24/12",
+     "ordem": "dono-2026-12-22-natal-uma-diaria"
+    }
+   ]
+  },
+  {
+   "id": "dono-2026-12-22-natal-uma-diaria",
+   "data": "2026-12-22",
+   "criada_em": "2026-12-22T14:18:00Z",
+   "texto": "Pode liberar 1 diária em 23 e 24/12",
+   "contexto": "Resposta do dono no chat (22/12, ~11:18 BRT) à pergunta 'Posso vender 1 diária em 23 e 24/12? Isso abre 23→24 e a noite da ceia. Com o seu sim, em 24/12 use None no lugar de No Check-out, e eu ajusto a estadia mínima.'",
+   "tipo": "restricao",
+   "quartos": [
+    "Q7",
+    "Double",
+    "Afrodite",
+    "Q2",
+    "VK7",
+    "Balcony",
+    "VK2"
+   ],
+   "de": "2026-12-23",
+   "ate": "2026-12-24",
+   "noites": [
+    "2026-12-23",
+    "2026-12-24"
+   ],
+   "libera": [
+    "estadia",
+    "chegada_saida_por_data",
+    "estadia_por_data"
+   ],
+   "pacotes": {
+    "natal": {
+     "estadias_novas": [
+      [
+       "2026-12-23",
+       "2026-12-24"
+      ],
+      [
+       "2026-12-24",
+       "2026-12-25"
+      ],
+      [
+       "2026-12-22",
+       "2026-12-24"
+      ]
+     ],
+     "minimo_noites": 1
+    }
+   },
+   "substitui": "dono-2026-11-30-natal-flexivel só no mínimo de 2 noites de 23 e 24/12 e na saída fechada de 24/12; a máxima de 3 noites continua",
+   "nota": "Preço não muda: segue a ordem dono-2026-12-16-natal-decrescente. PriceLabs: min_stay 1 em 23 e 24/12 nos 7 quartos; Afrodite 24/12 com entrada e saída abertas. Beds24 (tela do dono): 24/12 Override None nos 6 quartos; 23 e 24/12 Max Stay 3. 25/12 segue com mínimo 2 (25→26 não vende).",
+   "como_desfazer": "Voltar min_stay 2 em 23 e 24/12 no PriceLabs, Afrodite 24/12 check_out 1110111, Beds24 24/12 No Check-out e quartos.json (estadia_minima_por_data 2, override_por_data noCheckOut)."
   }
  ]
 }

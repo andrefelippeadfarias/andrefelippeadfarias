@@ -10830,6 +10830,8 @@ A rotina das 16:53 leu o movimento (King Spa 7 25→27/12, Booking), mas a sess�
 
 **Travas:** 24/12 segue fechado em 6 quartos; o código de escrita do Beds24 não está no ambiente. King Spa 7 de hoje ainda com 1 à venda e a Villa com 9 reservas para 9 suítes com hidro; sem resposta do dono.
 
+**Conferido no Beds24 às 20:12:** Moinhos 22/12 R$ 830, King Spa 7 25-26/12 R$ 1.673, Mansão 25-26/12 R$ 1.053. Painel atualizado (10 arquivos). 681 testes OK.
+
 **Natal (de 31):** 10, 12, 18 e 16.
 
 ## O que só pode ser feito na tela (passo a passo para você)

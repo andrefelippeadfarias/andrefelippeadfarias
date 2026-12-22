@@ -10731,6 +10731,29 @@ A leitura e o scan são das 04:53. A sessão parou no meio e as gravações saí
 | Hotéis sem hidro: p25 / mediana | R$ 496 / R$ 537 | R$ 438 / R$ 507 |
 | Mansão (antes do degrau) | R$ 530 | R$ 649 |
 
+## 22/12/2026, 08:10 — Rotina completa (07:53)
+
+**Coleta:** 7 quartos recalculados e enviados pelo PriceLabs às 07:37-07:39; logs só com gravações da API; Beds24 sem reservas novas, canceladas ou alteradas desde as 07:11.
+
+**Envio da manhã conferido no Beds24:** Mansão 23-24/12 a R$ 873 (na Booking, 23→25 passou a R$ 1.215); Moinhos 27-28/12 a R$ 1.135, Panorâmica II a R$ 1.144 e Panorâmica I a R$ 1.148; Réveillon do Recanto a R$ 3.129, 3.134, 3.143 e 4.217.
+
+**Gravado (uma chamada por vez, 0 erros no validador):**
+- Mansão 22/12 (D0, 0/6): R$ 757 → R$ 722 (+24% da base), 86% da King Spa 7 livre (Regra G). Recalculada às 08:03, `sync_now` em seguida, R$ 722 no Beds24 às 08:03.
+- King Spa 7 26 a 28/12/2027: teto de R$ 1.418 → R$ 1.408 (faixa do plano, alinhamento de 720 dias). Vai no envio automático.
+- As suítes com banheira de hoje já estão no piso do dono: nada a cortar.
+
+**Réveillon, medição do dia (ordem `dono-2026-12-12-reveillon-ultimos-10-dias`):** mediana com hidro 30→01 de R$ 2.892 no total (R$ 1.446 por noite), contra R$ 2.744 ontem. Os 5 hotéis das duas listas estão com o mesmo preço; a mediana mudou porque a lista mudou. Nenhuma alta na Villa. Correção: a referência de R$ 2.541 é por noite e ontem foi comparada com o total de 2 noites; a decisão não muda, e a agenda agora compara por noite e hotel a hotel (`medicoes`).
+
+**Plano de faturamento:** pacotes 30-31/12 no Recanto 0 de 8; 12 noites de fim de semana de janeiro e fevereiro no degrau certo; próximas datas 24/12 (Moinhos 27/12) e 25/12 (Moinhos 28/12).
+
+**Natal (vendidas de 31):** 23/12 9, 24/12 11, 25/12 15, 26/12 13. Mercado com hidro por noite: p50 R$ 1.475 (23→25) e R$ 1.169 (25→27). Sem venda nova: preços mantidos.
+
+**Ocupação (nossa curva):** 7 dias Recanto 35% (61%) e Villa 33% (60%); 15 dias 29% (51%) e 34% (48%); 30 dias 20% (37%) e 27% (35%); 60 dias 13% (24%) e 19% (21%).
+
+**Alerta:** King Spa 2 segue com −1 em 22/12 no Beds24 (uma reserva a mais que as suítes). Com 2 King Spa 7 livres hoje, na prática só 1 está à venda.
+
+**Painel de receita:** 11 conjuntos de dados atualizados às 08:03.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

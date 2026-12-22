@@ -10773,6 +10773,15 @@ A leitura e o scan são das 04:53. A sessão parou no meio e as gravações saí
 
 **Plano:** pacotes do Réveillon no Recanto 0 de 8; fins de semana de janeiro e fevereiro no degrau certo. **Natal** sem movimento: 9, 11, 15 e 13 de 31.
 
+## 22/12/2026, 11:50 — Plano de lotação (pedido do dono): Natal, Réveillon de R$ 150 mil e regra contra o mercado
+
+- **Pedido:** melhorar a lotação dentro do escopo, atenção a 23 e 24/12 e Réveillon (30/12 a 03/01) de pelo menos R$ 150 mil nas duas pousadas. Ordem `dono-2026-12-22-escopo-lotacao`; plano em `pricelabs/plano-lotacao-2026-12-22.md` e https://claude.ai/artifact/9TrC1PTCHeoZB4DVCifHrF.
+- **Nenhum preço nem estadia mudou.** A revisão independente mostrou que o preço de 30/12 a 02/01 já está bem colocado e que a trava do Natal é do Beds24, sem credencial de escrita aqui.
+- **Achado:** em 23-24/12 só cabe o 23→25. A flexibilização aprovada em 30/11 nunca entrou no Beds24. 26/12 foi fechado à mão em 15/12, e 3 Mansões de 31/12 em 20/12.
+- **Réveillon:** ~R$ 53 mil reservados; casa cheia R$ 156 mil, ou R$ 166 mil com as 3 Mansões; estimativa central R$ 90 mil.
+- **Skill:** `escopo_lotacao.py` (índice contra o mercado, noites travadas, mediana), na rotina completa e na leve; `coleta-pricelabs` guarda a ocupação diária do mercado; `regras.md` 4j. Suíte com 679 testes ok.
+- **Com o dono:** cliques do Beds24 (pendência `natal-travas-2212`), motivo da Mansão fechada (`mansao-3112-fechada-2212`) e o sim para 1 diária em 23 e 24/12.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

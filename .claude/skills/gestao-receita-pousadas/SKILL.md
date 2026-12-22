@@ -124,6 +124,7 @@ O `scripts/rotina.py` encadeia os scripts de sempre, na ordem certa e sobre a me
 
    Sai `resumo.md`, a base do relatório, com o `plano_dia.json` validado e as fatias.
 5. **A sessão decide sobre o resumo.** A seção "Plano de faturamento (dono, 21/12)" vem primeiro: agenda das ordens, pacotes do Réveillon, degraus dos fins de semana e fim de semana protegido de corte (`regras.md` 4i). Ficam com ela:
+   - escopo de lotação (`regras.md` 4j): noite travada se abre antes de qualquer corte;
    - ordens do dono;
    - gatilhos B1-B9;
    - Natal;
@@ -243,6 +244,7 @@ Os passos detalhados abaixo continuam como referência de cada peça.
 0. **Se gravou preço de hoje ou de amanhã (D0 a D1):** primeira linha do relatório, destacada, pedindo o **Sync Now** dos quartos afetados.
 1. **Semáforo** 🟢/🟡/🔴 e uma frase com a ocupação dos próximos 7 dias contra a nossa curva de vendas (`regras.md` 3), por pousada.
 1a. **Plano de faturamento:** pacotes do Réveillon vendidos, degraus que mudaram, itens da agenda de hoje e o que está atrasado (seção do `rotina.py`).
+1a2. **Escopo de lotação** (`regras.md` 4j): nós contra o mercado em cada prazo, noites travadas (vêm primeiro, com o clique que abre) e noites caras.
 1b. **Revisão por horizonte** (só na rotina completa): tabela de 7 linhas (7, 15, 30, 60, 120, 360 e 720 dias) com sinal, vendido contra a curva própria (até 60 dias), preço contra o plano e o mercado, e o que foi alinhado; link do painel online.
 2. **Tabela** quarto × 7/15/30/45/60 com ✅/⚠️, mais as linhas Hotel e Suítes com banheira (saída do `ocupacao.py`).
 3. **O que eu fiz agora:** cada mudança com quarto, datas, de → para e o motivo em poucas palavras, sempre com os **três preços** (enviado, público ~×0,63/0,65 e Genius 1 ×0,461-0,478/0,596-0,647; desde 03/12 só o Genius 1 fica ligado na Booking, ordem `dono-2026-12-03-genius-1`). Diga que já está aplicado e quando chega aos canais.

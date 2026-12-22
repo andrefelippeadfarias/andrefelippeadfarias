@@ -288,6 +288,20 @@ def plano_vigor_md(inv: dict, hoje: dt.date) -> list[str]:
         return ["## Plano de faturamento (dono, 21/12)", "", f"- não conferido: {e}", ""]
 
 
+def escopo_md(inv: dict, hoje: dt.date, saida: str | None = None) -> list[str]:
+    """Escopo de lotação (dono, 22/12): nós contra o mercado, noites travadas e caras. Nunca derruba a rotina."""
+    try:
+        import escopo_lotacao
+        r = escopo_lotacao.tudo(inv, hoje)
+        if r is None:
+            return ["## Escopo de lotação (dono, 22/12)", "", "- sem mercado medido: rode `escopo_lotacao.py mercado`", ""]
+        if saida:
+            gravar_json(saida, r)
+        return r["markdown"]
+    except Exception as e:
+        return ["## Escopo de lotação (dono, 22/12)", "", f"- não conferido: {e}", ""]
+
+
 def proteger_fds(itens: list[dict], inv: dict | None, hoje: dt.date) -> tuple[list[dict], list[dict]]:
     """Tira do plano do dia os cortes em sexta e sábado de D0 a D7 no ritmo da curva própria (dono, 21/12, regra 3)."""
     if not inv or not itens:
@@ -323,6 +337,9 @@ def preparar(a) -> int:
         rodar(passos, "Beds24: rodada (movimento, vigia, abaixo)",
               ["beds24.py", "rodada", "--desde", a.desde, "--json", rod_p, "--inventario", inv_p], f"{P}/rodada.txt")
     inv = ler_json(inv_p) if os.path.exists(inv_p) else None
+    if os.path.exists(f"{P}/mercado_bairro.json"):
+        rodar(passos, "ocupação do mercado (PriceLabs, dados do bairro)",
+              ["escopo_lotacao.py", "mercado", "--bruto", f"{P}/mercado_bairro.json", "--em", a.hoje], f"{P}/mercado.log")
     # a coleta montada de novo com o inventário (Afrodite pelo Beds24)
     if os.path.exists(f"{P}/coleta.json"):
         montar(P, ler_json(f"{P}/coleta.json"), inv)
@@ -453,6 +470,7 @@ def resumo_completo(P, hoje, passos, rodada, noites, junto, validacao, inv, a, p
         except Exception as e:  # a checagem nunca derruba a rotina; o erro vai ao resumo
             L += ["## Suíte de entrada (30% da pousada)", "", f"- não conferida: {e}", ""]
         L += plano_vigor_md(inv, hoje)
+        L += escopo_md(inv, hoje, f"{P}/escopo.json")
     if protegidos:
         L += ["Cortes retirados do plano do dia (fim de semana no ritmo da curva própria): "
               + ", ".join(f"{NOMES.get(i['quarto'], i['quarto'])} {i['data']}" for i in protegidos) + ".", ""]
@@ -502,6 +520,7 @@ def leve(a) -> int:
         except Exception as e:  # a checagem nunca derruba a rotina; o erro vai ao resumo
             L += ["## Suíte de entrada (30% da pousada)", "", f"- não conferida: {e}", ""]
         L += plano_vigor_md(inv, hoje)
+        L += escopo_md(inv, hoje, f"{P}/escopo.json")
     if a.hoje <= FIM_NATAL and inv:
         L += ["## Natal", "", "| Noite | Recanto (de 16) | Villa (de 15) | Total (de 31) |", "|---|---|---|---|"]
         L += [f"| {x['noite'][8:10]}/{x['noite'][5:7]} | {x['recanto']} | {x['villa']} | {x['total']} |"

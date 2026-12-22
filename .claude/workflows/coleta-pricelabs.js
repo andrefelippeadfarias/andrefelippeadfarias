@@ -209,7 +209,7 @@ if (completo) {
   tarefas.push(() => agent(
     `${READONLY}
 
-Tarefa: ocupacao do mercado no PriceLabs. Chame mcp__PriceLabs__get_neighbourhood_data com listing_id="350362___722805" e pms="beds24" (leia o schema; peca ocupacao futura se houver opcao). Os dados podem vir aninhados (data.data...). Extraia, para cada data de ${HOJE} ate 30 dias depois, market_occupancy (0 a 100) e, se houver, market_occupancy_stly (mesmo periodo do ano passado). Em notes, de onde saiu cada numero.`,
+Tarefa: ocupacao do mercado no PriceLabs. Chame mcp__PriceLabs__get_neighbourhood_data com listing_id="350362___722805" e pms="beds24" (leia o schema; peca ocupacao futura se houver opcao). Os dados podem vir aninhados (data.data...). A resposta passa do limite e a ferramenta a salva num arquivo .txt em tool-results: ${PASTA ? `copie esse arquivo inteiro, sem mudar nada, com Bash "cp <arquivo> ${PASTA}/mercado_bairro.json" (a rotina le a ocupacao diaria dele)` : 'anote o caminho dele em notes'}. Os numeros por data ficam em occupancy.daily (listas paralelas: period, market_occupancy, market_occupancy_stly); com jq ou python, extraia para cada data de ${HOJE} ate 30 dias depois market_occupancy (0 a 100) e market_occupancy_stly. Em notes, o caminho do arquivo copiado.`,
     { label: 'mercado', phase: 'Coleta', schema: MARKET_SCHEMA, model: 'haiku', effort: 'low' }
   ))
   const buscas = (A.buscas || []).map(b => `- "${b.label}": checkin ${b.checkin}, checkout ${b.checkout}`).join('\n')

@@ -804,3 +804,7 @@ Dono, 18/12: "faça uma integração de tudo que já fizemos até agora para que
 - `dados/curva_propria.json` → `minimo_alta`; `metas_faturamento.json` e `metas_faturamento.py` com os valores novos (as tabelas de 14/10 em `por_pousada` ficam como estavam na época).
 - Painel: a meta do mês de alta é a maior entre o mínimo do dono, o alvo por tipo de noite e o plano de 24 meses; novo indicador "falta render por noite" contra "hoje rende"; linha da próxima alta no quadro "Plano em vigor".
 
+## 22/12/2026 — Escopo de lotação contra o mercado (dono: "manter sempre nossos hotéis dentro desse escopo planejado")
+- `scripts/escopo_lotacao.py` (novo, 12 testes) e `dados/mercado_ocupacao.json`: índice contra o mercado, noites travadas pelas estadias do Beds24, preço contra a mediana e a ação da noite. O `rotina.py` mostra a seção nas rotinas completa e leve e lê `mercado_bairro.json`, que a `coleta-pricelabs` passa a copiar da resposta do PriceLabs.
+- Motivo: o Natal ficou desde 03/11 com uma só estadia à venda (23→25). A flexibilização aprovada em 30/11 nunca chegou ao Beds24, e nenhum relatório mostrava isso como causa da baixa lotação.
+- A primeira versão da regra cortava por preço acima da mediana sem olhar a curva, as ordens nem o fim de semana protegido; a revisão independente corrigiu antes de valer.

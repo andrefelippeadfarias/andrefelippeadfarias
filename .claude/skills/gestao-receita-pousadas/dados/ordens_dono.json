@@ -19716,6 +19716,72 @@
      "acao": "Revisão funda de junho, julho e agosto de 2027 pela meta da alta (Recanto R$ 300 mil, Villa R$ 250 mil por mês): diária que falta por suíte, Panorâmicas abaixo da Moinhos no inverno e Mansão a R$ 751. Usar o histórico do dono, se ele tiver mandado."
     }
    ]
+  },
+  {
+   "id": "dono-2026-12-22-escopo-lotacao",
+   "data": "2026-12-22",
+   "criada_em": "2026-12-22T14:05:00Z",
+   "texto": "Entendi. Então vamos dar uma melhorada para a gente conseguir performar melhor nossa lotação, para ficar dentro do escopo. Faz uma análise de todo o mercado e cria um plano para a gente poder manter sempre nossos hotéis dentro desse escopo planejado, baseado na nossa lotação. E vamos dar uma atenção especial aqui para o dia 23, 24, para que a gente consiga aumentar o índice de reservas nessas datas agora de dezembro. E vamos deixar o nosso preço do Réveillon para tentarmos vender nas duas pousadas ao menos R$150 mil juntas, apenas no período do Réveillon, do dia 30 ao dia 3.",
+   "contexto": "Mensagem do dono no chat em 22/12, ~11:00 BRT, depois do relatório das 07:53. Estudo, revisão por 3 revisores independentes e plano em pricelabs/plano-lotacao-2026-12-22.md.",
+   "tipo": "acompanhamento",
+   "quartos": [
+    "Q7",
+    "Double",
+    "Afrodite",
+    "Q2",
+    "VK7",
+    "Balcony",
+    "VK2"
+   ],
+   "de": "2026-12-22",
+   "ate": "2027-01-02",
+   "libera": [],
+   "meta_reveillon": {
+    "valor": 150000,
+    "noites": [
+     "2026-12-30",
+     "2026-12-31",
+     "2027-01-01",
+     "2027-01-02"
+    ],
+    "medida": "valor da reserva antes da comissão (rental_revenue; total_cost quando vem 0), as duas pousadas",
+    "livro_22_12": 53000,
+    "vendavel_cheio": 156000,
+    "vendavel_cheio_com_mansoes_31_12": 166000,
+    "estimativa": [
+     75000,
+     90000,
+     106000
+    ],
+    "marcos": {
+     "2026-12-24": 65000,
+     "2026-12-26": 85000,
+     "2026-12-28": 115000,
+     "2026-12-30": 150000
+    }
+   },
+   "decisao_de_preco": "30/12 a 02/01 mantidos nas duas pousadas: a receita esperada é quase plana entre R$ 1.300 e R$ 2.100 por noite ao hóspede, e o Recanto em 01-02/01 está na mediana. Escadas vigentes continuam (Recanto +5% por pacote).",
+   "aguarda_dono": [
+    "1 diária em 23 e 24/12 (hoje a ordem dono-2026-11-30-natal-flexivel fixa 2 noites): com o sim, ordem nova tipo restricao com libera estadia e chegada_saida_por_data, min_stay 1 nos 7 quartos no PriceLabs, Afrodite 24/12 check_in/check_out 1111111, quartos.json (estadia_minima_por_data, override_por_data) no mesmo commit",
+    "motivo do fechamento manual de 26/12 (15/12) e das 3 Mansões de 31/12 (20/12, ~10:39 BRT)",
+    "chegada em 31/12 (31→03): propor só em 28/12, se sobrarem suítes"
+   ],
+   "nota": "Não libera preço, estadia nem limite por si só. A regra diária de lotação está em regras.md 4j e escopo_lotacao.py.",
+   "agenda": [
+    {
+     "em": "2026-12-24",
+     "acao": "Réveillon: conferir o livro de 30/12 a 02/01 contra R$ 65 mil e se as travas do Beds24 foram abertas (24/12, 26/12, 29/12, Mansão 31/12)."
+    },
+    {
+     "em": "2026-12-26",
+     "acao": "Réveillon: livro de 30/12 a 02/01 contra R$ 85 mil. Abaixo disso, levar ao dono um degrau para cerca de R$ 1.500 por noite ao hóspede em 30 e 31/12."
+    },
+    {
+     "em": "2026-12-28",
+     "acao": "Réveillon: livro contra R$ 115 mil. Abaixo disso, rever 01 e 02/01 (com 7 ou mais dos 10 pacotes do Recanto livres) e pedir o sim para abrir a chegada em 31/12."
+    }
+   ],
+   "como_desfazer": "Apagar esta ordem: some a meta do Réveillon da agenda; nenhum preço muda."
   }
  ]
 }

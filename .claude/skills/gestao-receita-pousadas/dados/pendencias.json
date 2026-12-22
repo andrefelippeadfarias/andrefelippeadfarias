@@ -2198,6 +2198,22 @@
       "atualizado_em": "2026-12-22",
       "id": "visibilidade-repositorio-2212",
       "texto": "Decidir a visibilidade do repositório do GitHub (recomendado: privado). Caminho: Settings → General → Danger Zone → Change repository visibility. Depois da mudança, conferir na rotina seguinte se o push desta branch continua funcionando."
+    },
+    {
+      "responsavel": "dono",
+      "desde": "2026-12-22",
+      "urgencia": "1",
+      "atualizado_em": "2026-12-22",
+      "id": "natal-travas-2212",
+      "texto": "URGENTE, tela do Beds24 (Inventory → Calendar), já aprovado em 30/11: 23 e 24/12 Max Stay 3 (7 quartos); 24/12 Override No Check-out (6 quartos, menos a Afrodite); 26/12 Override None (6 quartos; estava aberto e foi fechado à mão em 15/12: confirmar o motivo); 29/12 Max Stay 3 (7 quartos). Com o sim para 1 diária em 23 e 24/12, 24/12 vai a None e a skill grava min_stay 1. Hoje só cabe o 23→25, e nenhuma das duas pousadas aparece na Booking em 23→24, 24→25 e 24→26."
+    },
+    {
+      "responsavel": "dono",
+      "desde": "2026-12-22",
+      "urgencia": "1",
+      "atualizado_em": "2026-12-22",
+      "id": "mansao-3112-fechada-2212",
+      "texto": "Mansão em 31/12 com 3 suítes fechadas à mão desde 20/12 ~10:39 BRT, sem reserva (3 reservas para 6 suítes; 30/12 com 1 fechada). Perguntar o motivo antes de reabrir (venda direta fora do sistema, manutenção?). Se reabrir: 31/12 = 3 livres e 30/12 = 5; medir a Booking logo depois. Se ficar fechada: abrir a saída em 31/12 na Mansão (Override No Check-in), aprovada em 16/11, para vender 29→31."
     }
   ],
   "versao": "2026-11-12T13"

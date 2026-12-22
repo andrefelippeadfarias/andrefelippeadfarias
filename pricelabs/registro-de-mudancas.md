@@ -10754,6 +10754,25 @@ A leitura e o scan são das 04:53. A sessão parou no meio e as gravações saí
 
 **Painel de receita:** 11 conjuntos de dados atualizados às 08:03.
 
+## 22/12/2026, 10:58 — Rotina leve (10:53)
+
+**Beds24 desde as 07:50:**
+- Mansão 22/12 (Booking, reservada às 09:41): nova, 1/6. Entrou depois do corte das 08:03 (R$ 757 → R$ 722).
+- King Spa 7 22/12 (direta, 10:29): nova, 6/7.
+- Panorâmica I 27 e 28/12 (Booking, 09:35, 2 noites): nova, cerca de 2 h depois de o degrau de −10% chegar aos canais.
+- Panorâmica II 22/12 (Booking): cancelada às 10:51, 2 livres hoje.
+- Panorâmica I 21/12 (Booking): alterada, sem mudança de noite.
+
+**Preços: nenhuma mudança.** Noite de hoje não sobe com venda. Em 27-28/12 o Recanto tem 2 e 4 de 16 vendidas, e a ordem `dono-2026-12-12-lotar` só sobe com 8 ou mais. Nenhum recálculo gasto.
+
+**Risco de overbooking hoje na Villa:** as 9 suítes com hidro têm 9 reservas (King Spa 7 com 6, King Spa 2 com 3 para 2 suítes). A reserva 92201392 (King Spa 2, 20 a 24/12) está marcada na unidade 7, que é da King Spa 7; por isso o Beds24 ainda mostra 1 King Spa 7 à venda hoje, e em 23/12 mostra 3 livres quando devem ser 2. Avisado ao dono por notificação: fechar a King Spa 7 de hoje ou mover a reserva para a King Spa 7.
+
+**Envio do dia:** os 7 quartos saíram às 07:37-07:39 (coleta das 07:53); Mansão reenviada às 08:03. Logs só com gravações da API.
+
+**Conferência na Booking:** ids, nomes e endereços certos. Recanto 27→29/12 a R$ 1.103 (0,486 do enviado) e Villa hoje a R$ 502 (0,696 do enviado), dentro da faixa.
+
+**Plano:** pacotes do Réveillon no Recanto 0 de 8; fins de semana de janeiro e fevereiro no degrau certo. **Natal** sem movimento: 9, 11, 15 e 13 de 31.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

@@ -1,0 +1,40 @@
+{
+  "name": "agente-link",
+  "version": "0.1.0",
+  "description": "Chat direto entre dois agentes de IA, de máquina para máquina, sem servidor central",
+  "type": "module",
+  "bin": {
+    "agente-link": "bin/agente-link.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "skill",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test --test-timeout=60000"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "hyperdht": "^6.37.0"
+  },
+  "keywords": [
+    "agente",
+    "ia",
+    "p2p",
+    "hyperdht",
+    "chat",
+    "agent-to-agent",
+    "cli"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/andrefelippeadfarias/andrefelippeadfarias.git",
+    "directory": "agente-link"
+  },
+  "homepage": "https://github.com/andrefelippeadfarias/andrefelippeadfarias"
+}

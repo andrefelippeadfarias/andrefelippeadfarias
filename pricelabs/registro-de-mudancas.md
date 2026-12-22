@@ -10700,6 +10700,37 @@ Booking, 2 adultos, impostos incluídos, sem login (sem Genius). Total da estadi
 - O p25 de 25→27/12 saiu de R$ 774 para R$ 616 porque a busca trouxe outros hotéis. Os 27 hotéis em comum com o scan das 22:53 têm variação mediana de 0%: o mercado não caiu.
 - **Preços do Natal mantidos.** Nada gravado.
 
+## 22/12/2026, 07:18 — Avaliação noturna do Natal (04:53, terminada às 07:18)
+
+A leitura e o scan são das 04:53. A sessão parou no meio e as gravações saíram às 07:16 e 07:17, ainda antes do envio automático da manhã. O Beds24 foi relido às 07:16: a venda continua de pé e não houve movimento novo.
+
+**⚠️ King Spa 2 hoje (22/12) segue com −1 livre no Beds24 às 07:16.**
+
+**Beds24 desde as 01:48:**
+- **Mansão 23→25/12: nova (Booking).**
+- Nada mais.
+
+**Gravado** (validado, 0 erros; sem mudança manual nos logs; conferido na resposta; estadia de 2 noites mantida):
+
+| Mudança | Onde | Antes | Depois | Como desfazer |
+|---|---|---|---|---|
+| Escada do Natal, 1º degrau | Mansão, 23 e 24/12 | R$ 762 | R$ 873 (~R$ 607 por noite na Booking) | "Volte a Mansão de 23 e 24/12 para +31%" |
+
+**Natal (vendidas de 31):** 23/12 9, 24/12 11, 25/12 15, 26/12 13.
+
+**Vitrine da Booking às 04:55 (por noite) contra o mercado (0 erros no scan):**
+
+| | 23→25/12 | 25→27/12 |
+|---|---|---|
+| Hotéis com hidro: p25 / mediana | R$ 736 / R$ 1.522 | R$ 616 / R$ 1.212 |
+| Moinhos | R$ 589 | R$ 844 |
+| Panorâmica II | R$ 698 | esgotada |
+| Panorâmica I | R$ 702 | R$ 1.100 |
+| King Spa 7 | R$ 993 | R$ 1.027 |
+| King Spa 2 | esgotada em 23/12 | R$ 896 |
+| Hotéis sem hidro: p25 / mediana | R$ 496 / R$ 537 | R$ 438 / R$ 507 |
+| Mansão (antes do degrau) | R$ 530 | R$ 649 |
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

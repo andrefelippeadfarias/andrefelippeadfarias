@@ -99,10 +99,30 @@ class TestListaDono(unittest.TestCase):
         self.assertLess(L.posicao(self.par, "VK7", 7, 0.0, 2, "semana"), a)
 
     def test_so_as_noites_pedidas_e_noite_mantida(self):
-        p = self.plano(inv(3000), SEG, SEX, so={"2027-03-19"})
-        self.assertEqual({d for _, d in p}, {"2027-03-19"})
+        i = inv(3000)
+        i["Balcony"]["2027-03-19"]["price1"] = 700  # já abaixo de 90% da King Spa: a Regra G não a move
+        p = self.plano(i, SEG, SEX, so=L.ler_faixas(["VK7=2027-03-19..2027-03-20", "VK2=2027-03-19"]))
+        self.assertEqual(set(p), {("VK7", "2027-03-19"), ("VK2", "2027-03-19")})
         self.par["mantidas"] = [{"de": "2027-03-19", "ate": "2027-03-19", "quartos": ["VK7"]}]
         self.assertNotIn(("VK7", "2027-03-19"), self.plano(inv(3000), SEX, SEX))
+
+    def test_leve_quem_vendeu_sobe_so_ate_a_suite_de_cima(self):
+        i = inv(1100)
+        i["Q2"]["2027-03-19"]["price1"] = 1200
+        i["Balcony"]["2027-03-19"]["price1"] = 700
+        self.par["posicao"]["Q7"] = 90
+        p = self.plano(i, SEX, SEX, so={"Q7": {"2027-03-19"}})
+        self.assertEqual({q for q, _ in p}, {"Q7"})
+        self.assertLessEqual(p[("Q7", "2027-03-19")]["min_price"], 1200 + 10)
+
+    def test_movimento_anterior_a_gravacao_nao_conta_de_novo(self):
+        import json, tempfile
+        import rotina
+        with tempfile.NamedTemporaryFile("w", suffix=".json") as f:
+            json.dump({"gravado_em": "2026-12-23T21:28:08Z"}, f); f.flush()
+            m = [{"reservada_em": "2026-12-23T21:15:25Z"}, {"reservada_em": "2026-12-23T21:46:04Z"},
+                 {"reservada_em": "2026-12-01T00:00:00Z", "cancelada_em": "2026-12-23T22:00:00Z"}]
+            self.assertEqual(rotina.depois_da_lista(m, f.name), m[1:])
 
     def test_ancora_da_lista_nao_sai_para_outra_busca_enquanto_fresca(self):
         a = L.ancora(self.cfg, LISTA, precos(), {"noites": {}, "por_tipo": {}}, SEG, SEX)

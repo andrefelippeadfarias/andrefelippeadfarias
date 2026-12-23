@@ -17691,7 +17691,7 @@
      "Afrodite": 1377.6
     },
     "2026-12-24": {
-     "VK7": 1436.4,
+     "VK7": 1653.75,
      "VK2": 1198.33,
      "Balcony": 1006.86,
      "Q7": 1383.3,
@@ -17700,7 +17700,7 @@
      "Afrodite": 1377.6
     },
     "2026-12-25": {
-     "VK7": 1927.8,
+     "VK7": 2220.75,
      "VK2": 1468.63,
      "Balcony": 1216.38,
      "Q7": 2003.4,
@@ -17709,7 +17709,7 @@
      "Afrodite": 1831.2
     },
     "2026-12-26": {
-     "VK7": 1927.8,
+     "VK7": 2220.75,
      "VK2": 1468.63,
      "Balcony": 1216.38,
      "Q7": 2003.4,
@@ -18405,6 +18405,40 @@
       }
      },
      "nota": "A reserva 23→25 (Booking) foi remarcada para 30/04/2027 e a 25→27 foi cancelada 2 h depois de feita. Recalculada às 17:53 BRT; enviada às 17:55 e conferida no Beds24 às 17:56."
+    },
+    {
+     "em": "2026-12-23T21:28Z",
+     "passo": "reajuste pela lista do dono: +15% em 24 a 26/12",
+     "quartos": [
+      "Q7",
+      "Q2",
+      "Double",
+      "Afrodite",
+      "VK7",
+      "VK2",
+      "Balcony"
+     ],
+     "precos": {},
+     "nota": "Ordem dono-2026-12-23-lista-concorrentes; preços em precos_enviados."
+    },
+    {
+     "em": "2026-12-23T22:56Z",
+     "passo": "escada: King Spa 7 sobe um degrau em 24 a 26/12",
+     "quartos": [
+      "VK7"
+     ],
+     "precos": {
+      "2026-12-24": {
+       "VK7": 1653.75
+      },
+      "2026-12-25": {
+       "VK7": 2220.75
+      },
+      "2026-12-26": {
+       "VK7": 2220.75
+      }
+     },
+     "nota": "Venda 24→27 (Booking, 18:55). Moinhos 24/12 também vendeu (1 de 7, Booking 18:46), mas já está encostada na Panorâmica II (R$ 1.403, sem venda) e não muda."
     }
    ],
    "como_desfazer": "Voltar cada noite ao preço de precos_antes (Villa) e retirar a ordem.",

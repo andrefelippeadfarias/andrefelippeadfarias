@@ -2228,6 +2228,13 @@
       "desde": "2026-12-23",
       "urgencia": 2,
       "texto": "O código de convite do Beds24 de 23/12 deu acesso total (reservas, dados pessoais dos hóspedes, financeiro, propriedades, contas e canais, leitura e escrita). A skill só precisa de Inventory (leitura e escrita) e usa só isso: nunca altera reservas, hóspedes, contas nem canais. Recomendado: o dono gerar outro código só com Inventory, para guardar como segredo do ambiente, e depois apagar este acesso no Beds24 (Settings, Marketplace, API)."
+    },
+    {
+      "id": "villa-promo-feriado-panoramica-2",
+      "responsavel": "dono",
+      "desde": "2026-12-23",
+      "urgencia": 3,
+      "texto": "Promoção da Booking 'Feriado panorâmica 2 - 21/19' ligada na Villa: 14 reservas da King Spa 7 e da King Spa 2 desde 17/12 (10 ativas), para noites de 18 a 26/12. King Spa 7 24→27/12 entrou a R$ 1.559 (R$ 520 por noite), contra R$ 2.434 esperados pelo preço enviado; o valor não acompanha o que o PriceLabs envia. Na tela da Booking (23/12 18:35), a King Spa 2 saía a R$ 558, contra ~R$ 731 esperados. Só o dono desliga, na extranet da Villa (Promoções). Conferir se ela alcança 30/12 a 02/01."
     }
   ],
   "versao": "2026-11-12T13"

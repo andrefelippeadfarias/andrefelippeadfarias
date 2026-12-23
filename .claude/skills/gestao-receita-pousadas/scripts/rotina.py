@@ -275,10 +275,18 @@ def suite_entrada_md(trocas: list[dict]) -> list[str]:
     return L
 
 
+def depois_da_lista(mov: list[dict], arq: str | None = None) -> list[dict]:
+    """Movimento posterior à última gravação da lista: a venda que o plano gravado já contou não sobe o preço de novo."""
+    arq = arq or os.path.join(AQUI, "..", "dados", "lista_dono_plano_gravado.json")
+    em = (ler_json(arq).get("gravado_em") or "") if os.path.exists(arq) else ""
+    return [m for m in mov if max(m.get("reservada_em") or "", m.get("cancelada_em") or "", m.get("alterada_em") or "") > em]
+
+
 def lista_dono_md(passos: list, P: str, hoje: dt.date, inv_p: str, noites: dict | None = None) -> list[str]:
     """Preço pela lista de concorrentes do dono (23/12, regras.md 4k). Na completa, a janela de 30 dias inteira; na leve,
-    só as noites com venda ou cancelamento. Deixa `plano_lista.json` e as fatias prontos; quem grava é a sessão."""
-    so = sorted({d for v in (noites or {}).values() for d in v if hoje.isoformat() < d <= (hoje + dt.timedelta(29)).isoformat()})
+    só o quarto e a noite com venda ou cancelamento depois da última gravação da lista. Deixa `plano_lista.json` e as fatias prontos; quem grava é a sessão."""
+    so = faixas_de_noites({q: v for q, v in ((q, [d for d in v if hoje.isoformat() < d <= (hoje + dt.timedelta(29)).isoformat()])
+                                             for q, v in (noites or {}).items()) if v})
     if noites is not None and not so:
         return []
     pl = f"{P}/plano_lista.json"
@@ -545,7 +553,7 @@ def leve(a) -> int:
         except Exception as e:  # a checagem nunca derruba a rotina; o erro vai ao resumo
             L += ["## Suíte de entrada (30% da pousada)", "", f"- não conferida: {e}", ""]
         L += plano_vigor_md(inv, hoje)
-        L += lista_dono_md(passos, P, hoje, inv_p, noites)
+        L += lista_dono_md(passos, P, hoje, inv_p, noites_com_movimento(depois_da_lista(mov or []), hoje, 29))
         L += escopo_md(inv, hoje, f"{P}/escopo.json")
     if a.hoje <= FIM_NATAL and inv:
         L += ["## Natal", "", "| Noite | Recanto (de 16) | Villa (de 15) | Total (de 31) |", "|---|---|---|---|"]

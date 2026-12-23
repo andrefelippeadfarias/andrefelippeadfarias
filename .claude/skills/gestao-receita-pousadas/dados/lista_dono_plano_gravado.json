@@ -1,19 +1,19 @@
 {
- "gravado_em": "2026-12-23T21:28:08Z",
+ "gravado_em": "2026-12-23T22:56:25Z",
  "nota": "Último plano da lista gravado no PriceLabs (142 noites). Q7 13 e 14/01 foram a +1% (0% não foi usado, para não ser lido como campo vazio).",
  "precos": {
   "2026-12-24": {
    "Q7": 1383.3,
    "Q2": 1402.95,
    "Double": 1406.24,
-   "VK7": 1436.4,
+   "VK7": 1653.75,
    "VK2": 1198.33,
    "Balcony": 1006.86
   },
   "2026-12-25": {
    "Q7": 2003.4,
    "Double": 2316.16,
-   "VK7": 1927.8,
+   "VK7": 2220.75,
    "VK2": 1468.63,
    "Balcony": 1216.38
   },
@@ -21,7 +21,7 @@
    "Q7": 2003.4,
    "Double": 2099.02,
    "Afrodite": 2200.8,
-   "VK7": 1927.8,
+   "VK7": 2220.75,
    "VK2": 1468.63,
    "Balcony": 1216.38
   },

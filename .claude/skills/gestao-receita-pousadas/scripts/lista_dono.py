@@ -8,7 +8,7 @@ noite é estimado por hotel: "a partir de" da noite × (com hidro ÷ "a partir d
 Uso:
   python3 lista_dono.py regua  --de AAAA-MM-DD --ate AAAA-MM-DD            # percentis por noite, com e sem hidro
   python3 lista_dono.py plano  --hoje AAAA-MM-DD --de ... --ate ... --inventario inv.json --saida plano.json
-                               [--noites AAAA-MM-DD ...]                   # rotina leve: só as noites com venda ou cancelamento
+                               [--noites VK7=2026-12-24..2026-12-26 ...]   # rotina leve: só o quarto e a noite com venda ou cancelamento
   python3 lista_dono.py ancora --de ... --ate ...                          # leva a régua a dados/ancora_mercado.json
 O plano inteiro roda 1 vez por dia (rotina completa): o limite de subida e de descida é por rodada. O inventário precisa do
 price1 (`beds24.py inventario --precos`). Não grava nada no PriceLabs: o plano passa pelo validar_plano.py.
@@ -115,8 +115,9 @@ def fator(par: dict, q: str, ds: str) -> float:
     return par["fator_publico"]["Recanto" if q in RECANTO else "Villa"]
 
 
-def alvo_do_dia(par: dict, cfg: dict, r: dict, inv: dict, d: date, hoje: date) -> dict:
-    """{quarto: {"de", "para", "pct", "pub", "obs"}} da noite. Só suíte livre; nunca a noite de hoje."""
+def alvo_do_dia(par: dict, cfg: dict, r: dict, inv: dict, d: date, hoje: date, mover: set | None = None) -> dict:
+    """{quarto: {"de", "para", "pct", "pub", "obs"}} da noite. Só suíte livre; nunca a noite de hoje. Com `mover` (rotina
+    leve), só esses quartos mudam: os outros ficam no preço atual e seguram a ordem do Recanto."""
     ds, dias, tipo = d.isoformat(), (d - hoje).days, tipo_noite(cfg, d)
     dia = {q: (inv.get(q) or {}).get(ds) or {} for q in UNIDADES}
     livres = {q: max(0, int(x.get("numAvail") or 0)) for q, x in dia.items()}
@@ -143,10 +144,22 @@ def alvo_do_dia(par: dict, cfg: dict, r: dict, inv: dict, d: date, hoje: date) -
             novo = atual * (1 - par["descida_max_perto"]); obs.append(f"limite de -{round(par['descida_max_perto'] * 100)}%")
         ent = tipo == "semana" and q in par["entrada"]["suites"] and ocup[q] < par["entrada"]["ate_ocupacao"]
         out[q] = {"de": atual, "para": novo, "pct": pct, "obs": obs, "entrada": ent}
+    if mover is not None:
+        for q in set(out) - mover:
+            out[q].update(para=out[q]["de"], obs=["sem movimento"])
+        acima = None
+        for q in reversed(RECANTO):  # quem vendeu sobe só até a suíte de cima, que não vendeu
+            if q in out:
+                if acima and q in mover and out[q]["para"] > out[acima]["para"] / (1.05 if acima == "Afrodite" else 1.0):
+                    out[q]["para"] = out[acima]["para"] / (1.05 if acima == "Afrodite" else 1.0)
+                    out[q]["obs"].append("até a suíte de cima")
+                acima = q
     # ordem do Recanto (dono, 21 e 22/10): Moinhos <= Panorâmica II <= Panorâmica I < Afrodite, entre as livres
     ant = 0.0
     for q in RECANTO:
         if q in out:
+            if mover is not None and q not in mover:
+                ant = out[q]["para"]; continue
             m = ant * (1.05 if q == "Afrodite" else 1.0)
             if out[q]["para"] < m:
                 out[q]["para"] = m; out[q]["obs"].append("ordem do Recanto")
@@ -181,23 +194,24 @@ def piso_da_noite(cfg: dict, par: dict, q: str, d: date, oid: str, entrada: bool
 
 
 def plano(cfg: dict, lista: dict, precos: dict, inv: dict, hoje: date, de: date, ate: date,
-          so: set | None = None) -> tuple[list, list]:
+          so: dict | None = None) -> tuple[list, list]:
     par = cfg["parametros"]["lista_dono"]
     itens, quadro = [], []
     for d in noites(max(de, hoje + timedelta(days=1)), ate):
         ds = d.isoformat()
-        if so and ds not in so:
+        mover = {q for q, v in so.items() if ds in v} if so is not None else None
+        if mover is not None and not mover:
             continue
         r = regua(precos, lista, cfg, d)
         if not r:
             quadro.append((ds, None, "sem leitura da lista")); continue
         man = {q for m in par.get("mantidas") or [] if m["de"] <= ds <= m["ate"] for q in m.get("quartos") or UNIDADES}
-        alv = alvo_do_dia(par, cfg, r, inv, d, hoje)
+        alv = alvo_do_dia(par, cfg, r, inv, d, hoje, mover)
         for q in man & set(alv):
             alv[q].update(para=alv[q]["de"], obs=["mantida"])
         oid = next((x["ordem_id"] for x in par.get("ordem_por_data") or [] if x["de"] <= ds <= x["ate"]), par["ordem_id"])
         for q, a in alv.items():
-            if q in man:
+            if q in man or (mover is not None and a["para"] == a["de"]):
                 continue
             piso, ordem, nome = piso_da_noite(cfg, par, q, d, oid, a["entrada"])
             if a["para"] < piso:
@@ -242,6 +256,16 @@ def ancora(cfg: dict, lista: dict, precos: dict, atual: dict, de: date, ate: dat
     return atual
 
 
+def ler_faixas(itens: list[str]) -> dict:
+    """["VK7=2026-12-24..2026-12-26", "Q7=2026-12-24"] -> {quarto: {noites}} (o formato do rotina.faixas_de_noites)."""
+    out: dict = {}
+    for x in itens:
+        q, f = x.split("=")
+        a, _, b = f.partition("..")
+        out.setdefault(q, set()).update(d.isoformat() for d in noites(date.fromisoformat(a), date.fromisoformat(b or a)))
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = ap.add_subparsers(dest="cmd", required=True)
@@ -255,7 +279,7 @@ def main() -> None:
     cfg, lista, precos = carregar_quartos(), json.loads(ARQ_LISTA.read_text()), json.loads(ARQ_PRECOS.read_text())
     if a.cmd == "plano":
         inv = json.loads(Path(a.inventario).read_text())
-        itens, quadro = plano(cfg, lista, precos, inv, *(date.fromisoformat(z) for z in (a.hoje, a.de, a.ate)), set(a.noites or []) or None)
+        itens, quadro = plano(cfg, lista, precos, inv, *(date.fromisoformat(z) for z in (a.hoje, a.de, a.ate)), ler_faixas(a.noites) if a.noites else None)
         Path(a.saida).write_text(json.dumps({"hoje": a.hoje, "itens": itens}, ensure_ascii=False, indent=1))
         par = cfg["parametros"]["lista_dono"]
         for ds, alv, obs in quadro:

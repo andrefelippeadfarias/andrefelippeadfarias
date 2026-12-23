@@ -18351,7 +18351,7 @@
        "VK2": 1270.41
       }
      },
-     "nota": "A reserva 23→25 (Booking) foi remarcada para 30/04/2027 e a 25→27 foi cancelada 2 h depois de feita. Recalculada às 17:53 BRT; o envio imediato não foi feito, vai no automático."
+     "nota": "A reserva 23→25 (Booking) foi remarcada para 30/04/2027 e a 25→27 foi cancelada 2 h depois de feita. Recalculada às 17:53 BRT; enviada às 17:55 e conferida no Beds24 às 17:56."
     }
    ],
    "como_desfazer": "Voltar cada noite ao preço de precos_antes (Villa) e retirar a ordem.",

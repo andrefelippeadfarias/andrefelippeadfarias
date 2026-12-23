@@ -10996,7 +10996,7 @@ A rotina das 13:53 leu e validou, mas a sessão reiniciou antes de gravar. As gr
 | Cancelamento: volta ao preço de antes da venda | Mansão, 28/12 | R$ 1.868 | R$ 1.793 |
 | Reabriu a 4 dias: um degrau de -10% (ordem de 12/12) | Afrodite, 27 e 28/12 | R$ 1.848 | R$ 1.663 |
 
-**Envio:** King Spa 2 recalculada às 17:53 e conferida. O envio imediato (`sync_now`) não foi autorizado nesta sessão; às 17:53 o Beds24 ainda tinha os preços antigos. Vai no envio automático do PriceLabs; conferir na próxima rotina.
+**Envio:** King Spa 2 recalculada às 17:53 e conferida. Enviada às 17:55 com autorização do dono para esta chamada; às 17:56 o Beds24 já mostrava R$ 1.036 (24/12) e R$ 1.270 (25 e 26/12) ✅. Afrodite e Mansão vão no envio automático do PriceLabs; conferir na próxima rotina.
 
 **Sem mudança:** Moinhos e Panorâmica I de 27 e 28/12 (4 e 6 de 16 vendidas no Recanto; o degrau é com 8). A Moinhos de 27/12 vai a R$ 763 em 24/12, pela ordem de 14/12.
 

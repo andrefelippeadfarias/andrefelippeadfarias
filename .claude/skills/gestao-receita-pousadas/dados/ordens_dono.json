@@ -20239,6 +20239,14 @@
      "em": "2027-01-04",
      "acao": "Medir as vendas do Recanto em janeiro desde 23/12: se a Moinhos não vendeu nos dias de semana, propor ao dono descer a posição de entrada (10% da lista)."
     }
+   ],
+   "substituida_em_parte": [
+    {
+     "em": "2026-12-23",
+     "por": "dono-2026-12-23-mesmo-patamar",
+     "texto": "Temos que estar no mesmo valor que nossos concorrentes",
+     "parte": "a posição na lista: de base (10% a 45%) para a mediana"
+    }
    ]
   },
   {
@@ -20259,6 +20267,58 @@
    "libera": [],
    "texto": "Mantenha fechado dia 26",
    "contexto": "Resposta a 'Posso abrir a entrada e a saída de 26/12 no Beds24 nesses 6 tipos de suíte?' (23/12, ~20:15 BRT). Entrada e saída seguem fechadas em 26/12 nos 6 tipos; a Afrodite não estava na pergunta e fica aberta, como estava. Estadias que passam pela noite de 26/12 (24→27, 25→27) continuam à venda. Substitui a abertura do sábado 26/12 dada em 02/11."
+  },
+  {
+   "id": "dono-2026-12-23-mesmo-patamar",
+   "data": "2026-12-23",
+   "criada_em": "2026-12-23T23:25:00Z",
+   "tipo": "preco_por_data",
+   "quartos": [
+    "Q7",
+    "Q2",
+    "Double",
+    "Afrodite",
+    "VK7",
+    "VK2",
+    "Balcony"
+   ],
+   "de": "2026-12-24",
+   "ate": "2027-12-31",
+   "noites": [
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-26",
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-29",
+    "2027-01-03",
+    "2027-01-04",
+    "2027-01-05",
+    "2027-01-06",
+    "2027-01-07",
+    "2027-01-08",
+    "2027-01-09",
+    "2027-01-10",
+    "2027-01-11",
+    "2027-01-12",
+    "2027-01-13",
+    "2027-01-14",
+    "2027-01-15",
+    "2027-01-16",
+    "2027-01-17",
+    "2027-01-18",
+    "2027-01-19",
+    "2027-01-20",
+    "2027-01-21"
+   ],
+   "libera": [
+    "data",
+    "fixo",
+    "acima_15",
+    "regra_g"
+   ],
+   "texto": "Verifique os valores pois estamos muito abaixo do mercado . Temos que estar no mesmo valor que nossos concorrentes. Verifique o valor deles das suítes com banheira para trabalharmos no mesmo patamar . Faça uma tabela comparativa antes e depois da sincronização .",
+   "contexto": "Dono, 23/12 ~20:23 BRT, depois do reajuste das 18:30, que entrava na base da lista. Mesmo valor = mediana das suítes com banheira dos 19 hotéis (Mansão: mediana dos quartos sem banheira). Substitui a posição na base da lista, a entrada barata de janeiro (18/12) e a descida do Natal (16/12) nas noites dela. Réveillon (30/12 a 02/01) fora até o sim do dono."
   }
  ]
 }

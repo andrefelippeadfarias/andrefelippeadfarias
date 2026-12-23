@@ -1,6 +1,6 @@
 {
- "_doc": "Preços públicos da lista do dono lidos na Booking (2 adultos, sem login). 'a_partir_de': menor preço do hotel por estadia; 'hidro': suíte com hidro e quarto sem hidro mais baratos em 4 estadias de amostra (feriado, Réveillon, semana, fim de semana). Usado por scripts/lista_dono.py.",
- "lido_em": "2026-12-23T21:20:00Z",
+ "_doc": "Preços públicos da lista do dono lidos na Booking (2 adultos, sem login). 'a_partir_de': menor preço do hotel por estadia; 'hidro': suíte com hidro e quarto sem hidro mais baratos em 11 estadias (24→25, 25→27, 27→29, 29→30/12, 30/12→01/01, 01→03, 05→06, 08→10, 12→13, 15→17 e 19→20/01). Usado por scripts/lista_dono.py.",
+ "lido_em": "2026-12-23T23:28:00Z",
  "a_partir_de": [
   {
    "checkin": "2026-12-24",
@@ -4540,6 +4540,4227 @@
     {
      "quarto": "quarto sem hidro",
      "total": 1579.5
+    }
+   ]
+  },
+  {
+   "id": 461243,
+   "checkin": "2026-12-24",
+   "checkout": "2026-12-25",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Deluxe com Banheira de Hidromassagem",
+     "total": 2515.5,
+     "m2": 22,
+     "livres": 7,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Presidencial",
+     "total": 2808,
+     "m2": 30,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Presidencial",
+     "total": 2808,
+     "m2": 24,
+     "livres": 2,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Quádruplo Deluxe",
+     "total": 2164.5,
+     "m2": 22,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte de Luxo em Estilo Alpino",
+     "total": 2164.5,
+     "m2": 18,
+     "livres": 5,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 461243,
+   "checkin": "2026-12-27",
+   "checkout": "2026-12-29",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Deluxe com Banheira de Hidromassagem",
+     "total": 4095,
+     "m2": 22,
+     "livres": 6,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Presidencial",
+     "total": 5241.6,
+     "m2": 30,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Presidencial",
+     "total": 5241.6,
+     "m2": 24,
+     "livres": 2,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Suíte de Luxo em Estilo Alpino",
+     "total": 3112.2,
+     "m2": 18,
+     "livres": 5,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Triplo Deluxe com Varanda",
+     "total": 3276,
+     "m2": 22,
+     "livres": 3,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 461243,
+   "checkin": "2026-12-29",
+   "checkout": "2026-12-30",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Deluxe com Banheira de Hidromassagem",
+     "total": 2047.5,
+     "m2": 22,
+     "livres": 6,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Presidencial",
+     "total": 2620.8,
+     "m2": 30,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Presidencial",
+     "total": 2620.8,
+     "m2": 24,
+     "livres": 2,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Quádruplo Deluxe",
+     "total": 1556.1,
+     "m2": 22,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte de Luxo em Estilo Alpino",
+     "total": 1556.1,
+     "m2": 18,
+     "livres": 4,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 461243,
+   "checkin": "2027-01-01",
+   "checkout": "2027-01-03",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Deluxe com Banheira de Hidromassagem",
+     "total": 6786,
+     "m2": 22,
+     "livres": 7,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Presidencial",
+     "total": 8190,
+     "m2": 30,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Quádruplo Deluxe",
+     "total": 5850,
+     "m2": 22,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte de Luxo em Estilo Alpino",
+     "total": 6318,
+     "m2": 18,
+     "livres": 5,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 461243,
+   "checkin": "2027-01-05",
+   "checkout": "2027-01-06",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Deluxe com Banheira de Hidromassagem",
+     "total": 1706.25,
+     "m2": 22,
+     "livres": 7,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Presidencial",
+     "total": 2184,
+     "m2": 30,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Presidencial",
+     "total": 2184,
+     "m2": 24,
+     "livres": 2,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Quádruplo Deluxe",
+     "total": 1296.75,
+     "m2": 22,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte de Luxo em Estilo Alpino",
+     "total": 1296.75,
+     "m2": 18,
+     "livres": 4,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 461243,
+   "checkin": "2027-01-08",
+   "checkout": "2027-01-10",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Deluxe com Banheira de Hidromassagem",
+     "total": 5187,
+     "m2": 22,
+     "livres": 7,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Presidencial",
+     "total": 6552,
+     "m2": 30,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Presidencial",
+     "total": 6552,
+     "m2": 24,
+     "livres": 2,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Quádruplo Deluxe",
+     "total": 3958.5,
+     "m2": 22,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte de Luxo em Estilo Alpino",
+     "total": 3958.5,
+     "m2": 18,
+     "livres": 5,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 461243,
+   "checkin": "2027-01-19",
+   "checkout": "2027-01-20",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Deluxe com Banheira de Hidromassagem",
+     "total": 1706.25,
+     "m2": 22,
+     "livres": 7,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Presidencial",
+     "total": 2184,
+     "m2": 30,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Presidencial",
+     "total": 2184,
+     "m2": 24,
+     "livres": 2,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Quádruplo Deluxe",
+     "total": 1296.75,
+     "m2": 22,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte de Luxo em Estilo Alpino",
+     "total": 1296.75,
+     "m2": 18,
+     "livres": 5,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 266611,
+   "checkin": "2026-12-24",
+   "checkout": "2026-12-25",
+   "disponivel": false,
+   "erro": "Sem quartos retornados pela Booking (rooms vazio)",
+   "hidro": [],
+   "sem_hidro": []
+  },
+  {
+   "id": 266611,
+   "checkin": "2026-12-27",
+   "checkout": "2026-12-29",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte com Banheira de Hidromassagem",
+     "total": 3000.4,
+     "m2": 65,
+     "livres": 2,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte com Cama King-size e Banheira de Hidromassagem",
+     "total": 3662.71,
+     "m2": 80,
+     "livres": 3,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Deluxe",
+     "total": 2249.79,
+     "m2": 22,
+     "livres": 3,
+     "cafe": true
+    },
+    {
+     "quarto": "Chalé",
+     "total": 9115.72,
+     "m2": 300,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 266611,
+   "checkin": "2026-12-29",
+   "checkout": "2026-12-30",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte com Banheira de Hidromassagem",
+     "total": 1500.2,
+     "m2": 65,
+     "livres": 2,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte com Cama King-size e Banheira de Hidromassagem",
+     "total": 1831.36,
+     "m2": 80,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Deluxe",
+     "total": 1124.89,
+     "m2": 22,
+     "livres": 3,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 266611,
+   "checkin": "2027-01-01",
+   "checkout": "2027-01-03",
+   "disponivel": false,
+   "erro": "Sem quartos retornados pela Booking (rooms vazio)",
+   "hidro": [],
+   "sem_hidro": []
+  },
+  {
+   "id": 266611,
+   "checkin": "2027-01-05",
+   "checkout": "2027-01-06",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte com Banheira de Hidromassagem",
+     "total": 1500.2,
+     "m2": 65,
+     "livres": 4,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte com Cama King-size e Banheira de Hidromassagem",
+     "total": 1831.36,
+     "m2": 80,
+     "livres": 3,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Deluxe",
+     "total": 1124.89,
+     "m2": 22,
+     "livres": 4,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo com Varanda",
+     "total": 1362.21,
+     "m2": 45,
+     "livres": 2,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 266611,
+   "checkin": "2027-01-08",
+   "checkout": "2027-01-10",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte com Banheira de Hidromassagem",
+     "total": 4756.52,
+     "m2": 65,
+     "livres": 6,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte com Cama King-size e Banheira de Hidromassagem",
+     "total": 5719.88,
+     "m2": 80,
+     "livres": 3,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Deluxe",
+     "total": 2834.82,
+     "m2": 22,
+     "livres": 4,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo com Varanda",
+     "total": 3321.52,
+     "m2": 45,
+     "livres": 2,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 266611,
+   "checkin": "2027-01-19",
+   "checkout": "2027-01-20",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte com Banheira de Hidromassagem",
+     "total": 1500.2,
+     "m2": 65,
+     "livres": 6,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte com Cama King-size e Banheira de Hidromassagem",
+     "total": 1831.36,
+     "m2": 80,
+     "livres": 3,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Deluxe",
+     "total": 1124.89,
+     "m2": 22,
+     "livres": 4,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo com Varanda",
+     "total": 1362.21,
+     "m2": 45,
+     "livres": 2,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 9221250,
+   "checkin": "2026-12-24",
+   "checkout": "2026-12-25",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Estúdio com Banheira de Hidromassagem",
+     "total": 3418.14,
+     "m2": 20,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Suíte Superior",
+     "total": 2198.34,
+     "m2": 15,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 9221250,
+   "checkin": "2026-12-27",
+   "checkout": "2026-12-29",
+   "disponivel": false,
+   "erro": "Sem quartos retornados pela Booking (rooms vazio)",
+   "hidro": [],
+   "sem_hidro": []
+  },
+  {
+   "id": 9221250,
+   "checkin": "2026-12-29",
+   "checkout": "2026-12-30",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte com Banheira de Hidromassagem",
+     "total": 490.62,
+     "m2": 15,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Estúdio com Banheira de Hidromassagem",
+     "total": 771.18,
+     "m2": 20,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": []
+  },
+  {
+   "id": 9221250,
+   "checkin": "2027-01-01",
+   "checkout": "2027-01-03",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Estúdio com Banheira de Hidromassagem",
+     "total": 3176.88,
+     "m2": 20,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Triplo",
+     "total": 2396.21,
+     "m2": 15,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 9221250,
+   "checkin": "2027-01-05",
+   "checkout": "2027-01-06",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte com Banheira de Hidromassagem",
+     "total": 429.63,
+     "m2": 15,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Estúdio com Banheira de Hidromassagem",
+     "total": 490.62,
+     "m2": 20,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Suíte Superior",
+     "total": 344.25,
+     "m2": 15,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Família Superior",
+     "total": 454.03,
+     "m2": 25,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 9221250,
+   "checkin": "2027-01-08",
+   "checkout": "2027-01-10",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Queen com Banheira de Hidromassagem",
+     "total": 1359.38,
+     "m2": 15,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Estúdio com Banheira de Hidromassagem",
+     "total": 1371.58,
+     "m2": 20,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte com Banheira de Hidromassagem",
+     "total": 1395.98,
+     "m2": 15,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Deluxe com Banheira de Hidromassagem",
+     "total": 1420.37,
+     "m2": 20,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Triplo",
+     "total": 1042.23,
+     "m2": 15,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Superior",
+     "total": 1139.82,
+     "m2": 15,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 9221250,
+   "checkin": "2027-01-19",
+   "checkout": "2027-01-20",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Queen com Banheira de Hidromassagem",
+     "total": 405.24,
+     "m2": 15,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte com Banheira de Hidromassagem",
+     "total": 429.63,
+     "m2": 15,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Deluxe com Banheira de Hidromassagem",
+     "total": 466.23,
+     "m2": 20,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Estúdio com Banheira de Hidromassagem",
+     "total": 490.62,
+     "m2": 20,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Triplo",
+     "total": 332.05,
+     "m2": 15,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Superior",
+     "total": 344.25,
+     "m2": 15,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 1074675,
+   "checkin": "2026-12-24",
+   "checkout": "2026-12-25",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Romântica",
+     "total": 3342.96,
+     "m2": 25,
+     "livres": 2,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Alpine",
+     "total": 3342.96,
+     "m2": 25,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Standard com Cama de Casal ou 2 de Solteiro e Vista do Jardim",
+     "total": 1932.21,
+     "m2": 16,
+     "livres": 2,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Superior",
+     "total": 2193.46,
+     "m2": 19,
+     "livres": 2,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 1074675,
+   "checkin": "2026-12-27",
+   "checkout": "2026-12-29",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Romântica",
+     "total": 4491.41,
+     "m2": 25,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Alpine",
+     "total": 4491.41,
+     "m2": 25,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Standard com Cama de Casal ou 2 de Solteiro e Vista do Jardim",
+     "total": 2923.91,
+     "m2": 16,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Superior",
+     "total": 3446.41,
+     "m2": 19,
+     "livres": 2,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 1074675,
+   "checkin": "2026-12-29",
+   "checkout": "2026-12-30",
+   "disponivel": false,
+   "erro": "Sem quartos retornados pela Booking (rooms vazio)",
+   "hidro": [],
+   "sem_hidro": []
+  },
+  {
+   "id": 1074675,
+   "checkin": "2027-01-01",
+   "checkout": "2027-01-03",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Romântica",
+     "total": 7680.75,
+     "m2": 25,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Alpine",
+     "total": 7680.75,
+     "m2": 25,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Standard com Cama de Casal ou 2 de Solteiro e Vista do Jardim",
+     "total": 5118.41,
+     "m2": 16,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Superior",
+     "total": 5745.41,
+     "m2": 19,
+     "livres": 2,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 1074675,
+   "checkin": "2027-01-05",
+   "checkout": "2027-01-06",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Romântica",
+     "total": 1651.18,
+     "m2": 25,
+     "livres": 3,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Alpine",
+     "total": 1651.18,
+     "m2": 25,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Standard com Cama de Casal ou 2 de Solteiro e Vista do Jardim",
+     "total": 970.88,
+     "m2": 16,
+     "livres": 3,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Superior",
+     "total": 1165.25,
+     "m2": 19,
+     "livres": 3,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 1074675,
+   "checkin": "2027-01-08",
+   "checkout": "2027-01-10",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Romântica",
+     "total": 4079.82,
+     "m2": 25,
+     "livres": 3,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Alpine",
+     "total": 4079.82,
+     "m2": 25,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Standard com Cama de Casal ou 2 de Solteiro e Vista do Jardim",
+     "total": 2680.36,
+     "m2": 16,
+     "livres": 3,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Superior",
+     "total": 3302.34,
+     "m2": 19,
+     "livres": 4,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 1074675,
+   "checkin": "2027-01-19",
+   "checkout": "2027-01-20",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Romântica",
+     "total": 1651.18,
+     "m2": 25,
+     "livres": 3,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Alpine",
+     "total": 1651.18,
+     "m2": 25,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Standard com Cama de Casal ou 2 de Solteiro e Vista do Jardim",
+     "total": 970.88,
+     "m2": 16,
+     "livres": 3,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Superior",
+     "total": 1165.25,
+     "m2": 19,
+     "livres": 4,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 568623,
+   "checkin": "2026-12-24",
+   "checkout": "2026-12-25",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo com Banheira de Hidromassagem",
+     "total": 990,
+     "m2": 15,
+     "livres": 2,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": []
+  },
+  {
+   "id": 568623,
+   "checkin": "2026-12-27",
+   "checkout": "2026-12-29",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo com Banheira de Hidromassagem",
+     "total": 1498,
+     "m2": 15,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo Júnior",
+     "total": 798,
+     "m2": 15,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Deluxe com Banheira",
+     "total": 1100,
+     "m2": 13,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 568623,
+   "checkin": "2026-12-29",
+   "checkout": "2026-12-30",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo com Banheira de Hidromassagem",
+     "total": 799,
+     "m2": 15,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo Júnior",
+     "total": 399,
+     "m2": 15,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Deluxe com Banheira",
+     "total": 550,
+     "m2": 13,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 568623,
+   "checkin": "2027-01-01",
+   "checkout": "2027-01-03",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo com Banheira de Hidromassagem",
+     "total": 2598,
+     "m2": 15,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo Júnior",
+     "total": 1700,
+     "m2": 15,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Deluxe com Banheira",
+     "total": 1798,
+     "m2": 13,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 568623,
+   "checkin": "2027-01-05",
+   "checkout": "2027-01-06",
+   "disponivel": true,
+   "hidro": [],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo Júnior",
+     "total": 250,
+     "m2": 15,
+     "livres": 2,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Triplo",
+     "total": 450,
+     "m2": 15,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 568623,
+   "checkin": "2027-01-08",
+   "checkout": "2027-01-10",
+   "disponivel": true,
+   "hidro": [],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo Júnior",
+     "total": 949,
+     "m2": 15,
+     "livres": 2,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Triplo",
+     "total": 1449,
+     "m2": 15,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 568623,
+   "checkin": "2027-01-19",
+   "checkout": "2027-01-20",
+   "disponivel": true,
+   "hidro": [],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo Júnior",
+     "total": 250,
+     "m2": 15,
+     "livres": 2,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Triplo",
+     "total": 450,
+     "m2": 15,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 9797293,
+   "checkin": "2026-12-24",
+   "checkout": "2026-12-25",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte com Banheira de Hidromassagem",
+     "total": 1809.86,
+     "m2": 25,
+     "livres": 2,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo",
+     "total": 942.3,
+     "m2": 18,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Clássica",
+     "total": 989.42,
+     "m2": 18,
+     "livres": 2,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 9797293,
+   "checkin": "2026-12-27",
+   "checkout": "2026-12-29",
+   "disponivel": true,
+   "hidro": [],
+   "sem_hidro": [
+    {
+     "quarto": "Suíte com Varanda",
+     "total": 1764.34,
+     "m2": 0,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Premium",
+     "total": 1945.19,
+     "m2": 20,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 9797293,
+   "checkin": "2026-12-29",
+   "checkout": "2026-12-30",
+   "disponivel": true,
+   "hidro": [],
+   "sem_hidro": [
+    {
+     "quarto": "Suíte Clássica",
+     "total": 725.76,
+     "m2": 18,
+     "livres": 2,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Deluxe",
+     "total": 840.16,
+     "m2": 18,
+     "livres": 2,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 9797293,
+   "checkin": "2027-01-01",
+   "checkout": "2027-01-03",
+   "disponivel": false,
+   "erro": "Sem quartos retornados pela Booking (rooms vazio)",
+   "hidro": [],
+   "sem_hidro": []
+  },
+  {
+   "id": 9797293,
+   "checkin": "2027-01-05",
+   "checkout": "2027-01-06",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte com Banheira de Hidromassagem",
+     "total": 754.1,
+     "m2": 25,
+     "livres": 2,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo",
+     "total": 392.63,
+     "m2": 18,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Clássica",
+     "total": 412.25,
+     "m2": 18,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 9797293,
+   "checkin": "2027-01-08",
+   "checkout": "2027-01-10",
+   "disponivel": true,
+   "hidro": [],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo",
+     "total": 1517.85,
+     "m2": 18,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Clássica",
+     "total": 1593.75,
+     "m2": 18,
+     "livres": 4,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 9797293,
+   "checkin": "2027-01-19",
+   "checkout": "2027-01-20",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte com Banheira de Hidromassagem",
+     "total": 754.1,
+     "m2": 25,
+     "livres": 2,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo",
+     "total": 392.63,
+     "m2": 18,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Clássica",
+     "total": 412.25,
+     "m2": 18,
+     "livres": 5,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 319979,
+   "checkin": "2026-12-24",
+   "checkout": "2026-12-25",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo com Banheira de Hidromassagem",
+     "total": 1998,
+     "m2": 22,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Master",
+     "total": 2107,
+     "m2": 30,
+     "livres": 3,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Superior",
+     "total": 2328,
+     "m2": 35,
+     "livres": 3,
+     "cafe": true
+    },
+    {
+     "quarto": "Chalé de 3 Quartos",
+     "total": 4900,
+     "m2": 70,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo Deluxe",
+     "total": 1811,
+     "m2": 25,
+     "livres": 4,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Triplo Standard",
+     "total": 2366,
+     "m2": 25,
+     "livres": 7,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 319979,
+   "checkin": "2026-12-27",
+   "checkout": "2026-12-29",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo com Banheira de Hidromassagem",
+     "total": 1998,
+     "m2": 22,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Master",
+     "total": 2176,
+     "m2": 30,
+     "livres": 3,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Superior",
+     "total": 2412,
+     "m2": 35,
+     "livres": 3,
+     "cafe": true
+    },
+    {
+     "quarto": "Chalé de 3 Quartos",
+     "total": 5226,
+     "m2": 70,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo Standard",
+     "total": 1758,
+     "m2": 25,
+     "livres": 6,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Deluxe",
+     "total": 1996,
+     "m2": 25,
+     "livres": 6,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 319979,
+   "checkin": "2026-12-29",
+   "checkout": "2026-12-30",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo com Banheira de Hidromassagem",
+     "total": 999,
+     "m2": 22,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Master",
+     "total": 1088,
+     "m2": 30,
+     "livres": 3,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Superior",
+     "total": 1206,
+     "m2": 35,
+     "livres": 4,
+     "cafe": true
+    },
+    {
+     "quarto": "Chalé de 3 Quartos",
+     "total": 2613,
+     "m2": 70,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo Standard",
+     "total": 879,
+     "m2": 25,
+     "livres": 7,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Deluxe",
+     "total": 998,
+     "m2": 25,
+     "livres": 7,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 319979,
+   "checkin": "2027-01-01",
+   "checkout": "2027-01-03",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo com Banheira de Hidromassagem",
+     "total": 5072,
+     "m2": 22,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Master",
+     "total": 5598,
+     "m2": 30,
+     "livres": 3,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Superior",
+     "total": 6180,
+     "m2": 35,
+     "livres": 4,
+     "cafe": true
+    },
+    {
+     "quarto": "Chalé de 3 Quartos",
+     "total": 10580,
+     "m2": 70,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo Standard",
+     "total": 4580,
+     "m2": 25,
+     "livres": 2,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Deluxe",
+     "total": 4820,
+     "m2": 25,
+     "livres": 4,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 319979,
+   "checkin": "2027-01-05",
+   "checkout": "2027-01-06",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo com Banheira de Hidromassagem",
+     "total": 999,
+     "m2": 22,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Master",
+     "total": 1088,
+     "m2": 30,
+     "livres": 4,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Superior",
+     "total": 1206,
+     "m2": 35,
+     "livres": 4,
+     "cafe": true
+    },
+    {
+     "quarto": "Chalé de 3 Quartos",
+     "total": 2615,
+     "m2": 70,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo Standard",
+     "total": 879,
+     "m2": 25,
+     "livres": 7,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Deluxe",
+     "total": 998,
+     "m2": 25,
+     "livres": 8,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 319979,
+   "checkin": "2027-01-08",
+   "checkout": "2027-01-10",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo com Banheira de Hidromassagem",
+     "total": 2580,
+     "m2": 22,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Master",
+     "total": 2856,
+     "m2": 30,
+     "livres": 4,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Superior",
+     "total": 3160,
+     "m2": 35,
+     "livres": 4,
+     "cafe": true
+    },
+    {
+     "quarto": "Chalé de 3 Quartos",
+     "total": 7718,
+     "m2": 70,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo Standard",
+     "total": 2320,
+     "m2": 25,
+     "livres": 8,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Deluxe",
+     "total": 2446,
+     "m2": 25,
+     "livres": 8,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 319979,
+   "checkin": "2027-01-19",
+   "checkout": "2027-01-20",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo com Banheira de Hidromassagem",
+     "total": 999,
+     "m2": 22,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Master",
+     "total": 1088,
+     "m2": 30,
+     "livres": 4,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Superior",
+     "total": 1206,
+     "m2": 35,
+     "livres": 4,
+     "cafe": true
+    },
+    {
+     "quarto": "Chalé de 3 Quartos",
+     "total": 2615,
+     "m2": 70,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo Standard",
+     "total": 879,
+     "m2": 25,
+     "livres": 8,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Deluxe",
+     "total": 998,
+     "m2": 25,
+     "livres": 8,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 348210,
+   "checkin": "2026-12-24",
+   "checkout": "2026-12-25",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo com Banheira de Hidromassagem",
+     "total": 1590,
+     "m2": 35,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Superior",
+     "total": 2300,
+     "m2": 45,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": []
+  },
+  {
+   "id": 348210,
+   "checkin": "2026-12-27",
+   "checkout": "2026-12-29",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo com Banheira de Hidromassagem",
+     "total": 2800,
+     "m2": 35,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Superior",
+     "total": 3600,
+     "m2": 45,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": []
+  },
+  {
+   "id": 348210,
+   "checkin": "2026-12-29",
+   "checkout": "2026-12-30",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo com Banheira de Hidromassagem",
+     "total": 1400,
+     "m2": 35,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Superior",
+     "total": 3000,
+     "m2": 45,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": []
+  },
+  {
+   "id": 348210,
+   "checkin": "2027-01-01",
+   "checkout": "2027-01-03",
+   "disponivel": false,
+   "hidro": [],
+   "sem_hidro": [],
+   "erro": "Resposta da Booking sem quartos (rooms vazio) para L.A.H. Hostellerie; sem mensagem de erro"
+  },
+  {
+   "id": 348210,
+   "checkin": "2027-01-05",
+   "checkout": "2027-01-06",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo com Banheira de Hidromassagem",
+     "total": 1460,
+     "m2": 35,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Superior",
+     "total": 1770,
+     "m2": 45,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Deluxe",
+     "total": 2245,
+     "m2": 65,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo com Varanda",
+     "total": 1150,
+     "m2": 35,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 348210,
+   "checkin": "2027-01-08",
+   "checkout": "2027-01-10",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo com Banheira de Hidromassagem",
+     "total": 3270,
+     "m2": 35,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Superior",
+     "total": 3960,
+     "m2": 45,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Deluxe",
+     "total": 5030,
+     "m2": 65,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo com Varanda",
+     "total": 2890,
+     "m2": 35,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 348210,
+   "checkin": "2027-01-19",
+   "checkout": "2027-01-20",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo com Banheira de Hidromassagem",
+     "total": 1460,
+     "m2": 35,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Superior",
+     "total": 1770,
+     "m2": 45,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Deluxe",
+     "total": 2245,
+     "m2": 65,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo com Varanda",
+     "total": 1290,
+     "m2": 35,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 7601403,
+   "checkin": "2026-12-24",
+   "checkout": "2026-12-25",
+   "disponivel": false,
+   "hidro": [],
+   "sem_hidro": [],
+   "erro": "Resposta da Booking sem quartos (rooms vazio) para Bela Vista Chalé; sem mensagem de erro"
+  },
+  {
+   "id": 7601403,
+   "checkin": "2026-12-27",
+   "checkout": "2026-12-29",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte com Cama Queen-size",
+     "total": 1518,
+     "m2": 16,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte com Cama King-size e Banheira de Hidromassagem",
+     "total": 2067,
+     "m2": 23,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Superior",
+     "total": 2112,
+     "m2": 21,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Suíte Standard",
+     "total": 1190,
+     "m2": 8,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 7601403,
+   "checkin": "2026-12-29",
+   "checkout": "2026-12-30",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Superior",
+     "total": 1106,
+     "m2": 21,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte com Cama King-size e Banheira de Hidromassagem",
+     "total": 1208,
+     "m2": 23,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": []
+  },
+  {
+   "id": 7601403,
+   "checkin": "2027-01-01",
+   "checkout": "2027-01-03",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte com Cama Queen-size",
+     "total": 1898,
+     "m2": 16,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": []
+  },
+  {
+   "id": 7601403,
+   "checkin": "2027-01-05",
+   "checkout": "2027-01-06",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte com Cama Queen-size",
+     "total": 774,
+     "m2": 16,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Superior",
+     "total": 1074,
+     "m2": 21,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte com Cama King-size e Banheira de Hidromassagem",
+     "total": 1074,
+     "m2": 23,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Suíte Standard",
+     "total": 599,
+     "m2": 8,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte com Cama Queen-size",
+     "total": 699,
+     "m2": 15,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 7601403,
+   "checkin": "2027-01-08",
+   "checkout": "2027-01-10",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte com Cama Queen-size",
+     "total": 1898,
+     "m2": 16,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Superior",
+     "total": 2498,
+     "m2": 21,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte com Cama King-size e Banheira de Hidromassagem",
+     "total": 2698,
+     "m2": 23,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Suíte Standard",
+     "total": 1218,
+     "m2": 8,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte com Cama Queen-size",
+     "total": 1698,
+     "m2": 15,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 7601403,
+   "checkin": "2027-01-19",
+   "checkout": "2027-01-20",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte com Cama Queen-size",
+     "total": 774,
+     "m2": 16,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Superior",
+     "total": 1074,
+     "m2": 21,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte com Cama King-size e Banheira de Hidromassagem",
+     "total": 1074,
+     "m2": 23,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Suíte Standard",
+     "total": 599,
+     "m2": 8,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte com Cama Queen-size",
+     "total": 699,
+     "m2": 15,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 16083652,
+   "checkin": "2026-12-24",
+   "checkout": "2026-12-25",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Chalé de 1 Quarto",
+     "total": 1960.4,
+     "m2": 80,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": []
+  },
+  {
+   "id": 16083652,
+   "checkin": "2026-12-27",
+   "checkout": "2026-12-29",
+   "disponivel": false,
+   "erro": "Sem quartos disponíveis: a busca não devolveu quartos para esta estadia.",
+   "hidro": [],
+   "sem_hidro": []
+  },
+  {
+   "id": 16083652,
+   "checkin": "2026-12-29",
+   "checkout": "2026-12-30",
+   "disponivel": false,
+   "erro": "Sem quartos disponíveis: a busca não devolveu quartos para esta estadia.",
+   "hidro": [],
+   "sem_hidro": []
+  },
+  {
+   "id": 16083652,
+   "checkin": "2027-01-01",
+   "checkout": "2027-01-03",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Chalé de 1 Quarto",
+     "total": 5148.2,
+     "m2": 80,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": []
+  },
+  {
+   "id": 16083652,
+   "checkin": "2027-01-05",
+   "checkout": "2027-01-06",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Chalé de 1 Quarto",
+     "total": 1729.1,
+     "m2": 80,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": []
+  },
+  {
+   "id": 16083652,
+   "checkin": "2027-01-08",
+   "checkout": "2027-01-10",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Chalé de 1 Quarto",
+     "total": 4559.6,
+     "m2": 80,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": []
+  },
+  {
+   "id": 16083652,
+   "checkin": "2027-01-19",
+   "checkout": "2027-01-20",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Chalé de 1 Quarto",
+     "total": 1729.1,
+     "m2": 80,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": []
+  },
+  {
+   "id": 7505893,
+   "checkin": "2026-12-24",
+   "checkout": "2026-12-25",
+   "disponivel": false,
+   "erro": "Sem quartos disponíveis: a busca não devolveu quartos para esta estadia.",
+   "hidro": [],
+   "sem_hidro": []
+  },
+  {
+   "id": 7505893,
+   "checkin": "2026-12-27",
+   "checkout": "2026-12-29",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Deluxe com Cama Queen-size",
+     "total": 3424.85,
+     "m2": 25,
+     "livres": 2,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Triplo com Banheira",
+     "total": 3785.17,
+     "m2": 22,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte com Cama King-size e Varanda",
+     "total": 4312.08,
+     "m2": 60,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo Standard",
+     "total": 3113.95,
+     "m2": 18,
+     "livres": 4,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Standard com Cama de Casal ou 2 de Solteiro e Varanda",
+     "total": 3113.95,
+     "m2": 18,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 7505893,
+   "checkin": "2026-12-29",
+   "checkout": "2026-12-30",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Deluxe com Cama Queen-size",
+     "total": 1712.43,
+     "m2": 25,
+     "livres": 5,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Triplo com Banheira",
+     "total": 1892.59,
+     "m2": 22,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte com Cama King-size e Varanda",
+     "total": 2156.04,
+     "m2": 60,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo Standard",
+     "total": 1556.97,
+     "m2": 18,
+     "livres": 3,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto com Cama de Casal ou 2 de Solteiro e Varanda",
+     "total": 1634.69,
+     "m2": 18,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 7505893,
+   "checkin": "2027-01-01",
+   "checkout": "2027-01-03",
+   "disponivel": false,
+   "erro": "Sem quartos disponíveis: a busca não devolveu quartos para esta estadia.",
+   "hidro": [],
+   "sem_hidro": []
+  },
+  {
+   "id": 7505893,
+   "checkin": "2027-01-05",
+   "checkout": "2027-01-06",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Deluxe com Cama Queen-size",
+     "total": 1279.19,
+     "m2": 25,
+     "livres": 7,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo com Banheira de Hidromassagem",
+     "total": 1342.39,
+     "m2": 22,
+     "livres": 2,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Triplo com Banheira",
+     "total": 1412.78,
+     "m2": 22,
+     "livres": 2,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte com Cama King-size e Vista da Piscina",
+     "total": 1533.12,
+     "m2": 30,
+     "livres": 2,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo Standard",
+     "total": 1107.64,
+     "m2": 18,
+     "livres": 5,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Standard com Cama de Casal ou 2 de Solteiro e Varanda",
+     "total": 1107.64,
+     "m2": 18,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 7505893,
+   "checkin": "2027-01-08",
+   "checkout": "2027-01-10",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Deluxe com Cama Queen-size",
+     "total": 3605.71,
+     "m2": 25,
+     "livres": 7,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo com Banheira de Hidromassagem",
+     "total": 3786.29,
+     "m2": 22,
+     "livres": 3,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Triplo com Banheira",
+     "total": 3985.05,
+     "m2": 22,
+     "livres": 2,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte com Cama King-size e Vista da Piscina",
+     "total": 4323.52,
+     "m2": 30,
+     "livres": 2,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo Standard",
+     "total": 3124.94,
+     "m2": 18,
+     "livres": 4,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Standard com Cama de Casal ou 2 de Solteiro e Varanda",
+     "total": 3124.94,
+     "m2": 18,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 7505893,
+   "checkin": "2027-01-19",
+   "checkout": "2027-01-20",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Triplo Deluxe",
+     "total": 1279.19,
+     "m2": 25,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Deluxe com Cama Queen-size",
+     "total": 1279.19,
+     "m2": 25,
+     "livres": 7,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo com Banheira de Hidromassagem",
+     "total": 1342.39,
+     "m2": 22,
+     "livres": 3,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Triplo com Banheira",
+     "total": 1412.78,
+     "m2": 22,
+     "livres": 2,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo Standard",
+     "total": 1107.64,
+     "m2": 18,
+     "livres": 5,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Standard com Cama de Casal ou 2 de Solteiro e Varanda",
+     "total": 1107.64,
+     "m2": 18,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 390598,
+   "checkin": "2026-12-24",
+   "checkout": "2026-12-25",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo Master com Banheira de Hidromassagem",
+     "total": 1564.52,
+     "m2": 40,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Deluxe com Banheira de Hidromassagem",
+     "total": 1564.52,
+     "m2": 35,
+     "livres": 3,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Superior com Cama King-size",
+     "total": 2554.56,
+     "m2": 40,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": []
+  },
+  {
+   "id": 390598,
+   "checkin": "2026-12-27",
+   "checkout": "2026-12-29",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Júnior Deluxe",
+     "total": 2576.85,
+     "m2": 30,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Deluxe com Banheira de Hidromassagem",
+     "total": 3129.03,
+     "m2": 35,
+     "livres": 2,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte com Cama King-size e Banheira de Hidromassagem",
+     "total": 4442.71,
+     "m2": 40,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Superior com Cama King-size",
+     "total": 4442.71,
+     "m2": 40,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo Luxo",
+     "total": 1551.37,
+     "m2": 20,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 390598,
+   "checkin": "2026-12-29",
+   "checkout": "2026-12-30",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Júnior Deluxe",
+     "total": 1288.43,
+     "m2": 30,
+     "livres": 2,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Deluxe com Banheira de Hidromassagem",
+     "total": 1564.52,
+     "m2": 35,
+     "livres": 4,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto com Cama King-size e Banheira de Hidromassagem",
+     "total": 1564.52,
+     "m2": 30,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Master com Banheira de Hidromassagem",
+     "total": 1564.52,
+     "m2": 40,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo",
+     "total": 775.68,
+     "m2": 25,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Quádruplo",
+     "total": 775.68,
+     "m2": 30,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 390598,
+   "checkin": "2027-01-01",
+   "checkout": "2027-01-03",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Júnior Deluxe",
+     "total": 4974.25,
+     "m2": 30,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto com Cama King-size e Banheira de Hidromassagem",
+     "total": 5245.73,
+     "m2": 30,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Deluxe com Banheira de Hidromassagem",
+     "total": 5245.73,
+     "m2": 35,
+     "livres": 4,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Superior com Cama King-size",
+     "total": 7599.08,
+     "m2": 40,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo Luxo",
+     "total": 2892.38,
+     "m2": 20,
+     "livres": 2,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Deluxe com Varanda",
+     "total": 4316.88,
+     "m2": 25,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 390598,
+   "checkin": "2027-01-05",
+   "checkout": "2027-01-06",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Júnior Deluxe",
+     "total": 1038.89,
+     "m2": 30,
+     "livres": 2,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Deluxe com Banheira de Hidromassagem",
+     "total": 1301.57,
+     "m2": 35,
+     "livres": 4,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Master com Banheira de Hidromassagem",
+     "total": 1301.57,
+     "m2": 40,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte com Cama King-size e Banheira de Hidromassagem",
+     "total": 1826.94,
+     "m2": 40,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Quádruplo",
+     "total": 566.39,
+     "m2": 30,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Luxo",
+     "total": 566.39,
+     "m2": 20,
+     "livres": 5,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 390598,
+   "checkin": "2027-01-08",
+   "checkout": "2027-01-10",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Júnior Deluxe",
+     "total": 2327.32,
+     "m2": 30,
+     "livres": 2,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Deluxe com Banheira de Hidromassagem",
+     "total": 2866.09,
+     "m2": 35,
+     "livres": 4,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Master com Banheira de Hidromassagem",
+     "total": 2866.09,
+     "m2": 40,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Queen com Banheira de Hidromassagem",
+     "total": 2866.09,
+     "m2": 30,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo",
+     "total": 1342.07,
+     "m2": 25,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Quádruplo",
+     "total": 1342.07,
+     "m2": 30,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 390598,
+   "checkin": "2027-01-19",
+   "checkout": "2027-01-20",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Júnior Deluxe",
+     "total": 1038.89,
+     "m2": 30,
+     "livres": 2,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto com Cama King-size e Banheira de Hidromassagem",
+     "total": 1301.57,
+     "m2": 30,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Deluxe com Banheira de Hidromassagem",
+     "total": 1301.57,
+     "m2": 35,
+     "livres": 4,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Master com Banheira de Hidromassagem",
+     "total": 1301.57,
+     "m2": 40,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Quádruplo",
+     "total": 566.39,
+     "m2": 30,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Luxo",
+     "total": 566.39,
+     "m2": 20,
+     "livres": 5,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 282062,
+   "checkin": "2026-12-24",
+   "checkout": "2026-12-25",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Deluxe com Banheira de Hidromassagem",
+     "total": 1872,
+     "m2": 18,
+     "livres": 2,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Deluxe no Térreo",
+     "total": 1696.5,
+     "m2": 18,
+     "livres": 2,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Deluxe em Estilo Alpino",
+     "total": 1696.5,
+     "m2": 18,
+     "livres": 2,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 282062,
+   "checkin": "2026-12-27",
+   "checkout": "2026-12-29",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Deluxe com Banheira de Hidromassagem",
+     "total": 3264.3,
+     "m2": 18,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Deluxe no Térreo",
+     "total": 2720.25,
+     "m2": 18,
+     "livres": 2,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Deluxe em Estilo Alpino",
+     "total": 2720.25,
+     "m2": 18,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 282062,
+   "checkin": "2026-12-29",
+   "checkout": "2026-12-30",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Deluxe com Banheira de Hidromassagem",
+     "total": 1632.15,
+     "m2": 18,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Deluxe em Estilo Alpino",
+     "total": 1360.13,
+     "m2": 18,
+     "livres": 3,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Deluxe no Térreo",
+     "total": 1360.13,
+     "m2": 18,
+     "livres": 2,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 282062,
+   "checkin": "2027-01-01",
+   "checkout": "2027-01-03",
+   "disponivel": false,
+   "erro": "Sem quartos: a resposta da Booking veio com rooms vazio, sem mensagem de erro",
+   "hidro": [],
+   "sem_hidro": []
+  },
+  {
+   "id": 282062,
+   "checkin": "2027-01-05",
+   "checkout": "2027-01-06",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Deluxe com Banheira de Hidromassagem",
+     "total": 1360.13,
+     "m2": 18,
+     "livres": 2,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Deluxe no Térreo",
+     "total": 1133.44,
+     "m2": 18,
+     "livres": 2,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Deluxe em Estilo Alpino",
+     "total": 1133.44,
+     "m2": 18,
+     "livres": 2,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 282062,
+   "checkin": "2027-01-08",
+   "checkout": "2027-01-10",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Deluxe com Banheira de Hidromassagem",
+     "total": 3929.25,
+     "m2": 18,
+     "livres": 2,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Deluxe no Térreo",
+     "total": 3475.88,
+     "m2": 18,
+     "livres": 2,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Deluxe em Estilo Alpino",
+     "total": 3475.88,
+     "m2": 18,
+     "livres": 2,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 282062,
+   "checkin": "2027-01-19",
+   "checkout": "2027-01-20",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Deluxe com Banheira de Hidromassagem",
+     "total": 1360.13,
+     "m2": 18,
+     "livres": 2,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Deluxe no Térreo",
+     "total": 1133.44,
+     "m2": 18,
+     "livres": 2,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Deluxe em Estilo Alpino",
+     "total": 1133.44,
+     "m2": 18,
+     "livres": 2,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 1099879,
+   "checkin": "2026-12-24",
+   "checkout": "2026-12-25",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo Premium com Banheira de Hidromassagem",
+     "total": 961.4,
+     "m2": 50,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Deluxe com Hidromassagem",
+     "total": 961.4,
+     "m2": 5,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto duplo Máster com Hidromassagem",
+     "total": 1153.68,
+     "m2": 5,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo Luxo",
+     "total": 689.43,
+     "m2": 22,
+     "livres": 4,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Superior com Cama de Casal ou 2 de Solteiro",
+     "total": 714.73,
+     "m2": 22,
+     "livres": 4,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 1099879,
+   "checkin": "2026-12-27",
+   "checkout": "2026-12-29",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo Deluxe com Hidromassagem",
+     "total": 1153.68,
+     "m2": 5,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto duplo Máster com Hidromassagem",
+     "total": 1384.42,
+     "m2": 5,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo Luxo",
+     "total": 827.31,
+     "m2": 22,
+     "livres": 2,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Superior com Cama de Casal ou 2 de Solteiro",
+     "total": 857.67,
+     "m2": 22,
+     "livres": 10,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 1099879,
+   "checkin": "2026-12-29",
+   "checkout": "2026-12-30",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo Deluxe com Hidromassagem",
+     "total": 576.84,
+     "m2": 5,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto duplo Máster com Hidromassagem",
+     "total": 692.21,
+     "m2": 5,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo Luxo",
+     "total": 413.65,
+     "m2": 22,
+     "livres": 3,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Superior com Cama de Casal ou 2 de Solteiro",
+     "total": 428.83,
+     "m2": 22,
+     "livres": 10,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 1099879,
+   "checkin": "2027-01-01",
+   "checkout": "2027-01-03",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo Deluxe com Hidromassagem",
+     "total": 1643.12,
+     "m2": 5,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto duplo Máster com Hidromassagem",
+     "total": 1971.74,
+     "m2": 5,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Superior com Cama de Casal ou 2 de Solteiro",
+     "total": 1429.45,
+     "m2": 22,
+     "livres": 8,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Triplo Superior",
+     "total": 2011.35,
+     "m2": 25,
+     "livres": 3,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 1099879,
+   "checkin": "2027-01-05",
+   "checkout": "2027-01-06",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo Premium com Banheira de Hidromassagem",
+     "total": 576.84,
+     "m2": 50,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Deluxe com Hidromassagem",
+     "total": 576.84,
+     "m2": 5,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto duplo Máster com Hidromassagem",
+     "total": 692.21,
+     "m2": 5,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo Luxo",
+     "total": 413.65,
+     "m2": 22,
+     "livres": 4,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Superior com Cama de Casal ou 2 de Solteiro",
+     "total": 428.83,
+     "m2": 22,
+     "livres": 10,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 1099879,
+   "checkin": "2027-01-08",
+   "checkout": "2027-01-10",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo Premium com Banheira de Hidromassagem",
+     "total": 1748,
+     "m2": 50,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Deluxe com Hidromassagem",
+     "total": 1748,
+     "m2": 5,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto duplo Máster com Hidromassagem",
+     "total": 2097.6,
+     "m2": 5,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo Luxo",
+     "total": 1378.85,
+     "m2": 22,
+     "livres": 4,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Superior com Cama de Casal ou 2 de Solteiro",
+     "total": 1429.45,
+     "m2": 22,
+     "livres": 10,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 1099879,
+   "checkin": "2027-01-19",
+   "checkout": "2027-01-20",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo Premium com Banheira de Hidromassagem",
+     "total": 576.84,
+     "m2": 50,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Deluxe com Hidromassagem",
+     "total": 576.84,
+     "m2": 5,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto duplo Máster com Hidromassagem",
+     "total": 692.21,
+     "m2": 5,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo Luxo",
+     "total": 413.65,
+     "m2": 22,
+     "livres": 4,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Superior com Cama de Casal ou 2 de Solteiro",
+     "total": 428.83,
+     "m2": 22,
+     "livres": 10,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 7646879,
+   "checkin": "2026-12-24",
+   "checkout": "2026-12-25",
+   "disponivel": false,
+   "erro": "Sem quartos: a resposta da Booking veio com rooms vazio, sem mensagem de erro",
+   "hidro": [],
+   "sem_hidro": []
+  },
+  {
+   "id": 7646879,
+   "checkin": "2026-12-27",
+   "checkout": "2026-12-29",
+   "disponivel": false,
+   "erro": "Sem quartos: a resposta da Booking veio com rooms vazio, sem mensagem de erro",
+   "hidro": [],
+   "sem_hidro": []
+  },
+  {
+   "id": 7646879,
+   "checkin": "2026-12-29",
+   "checkout": "2026-12-30",
+   "disponivel": false,
+   "erro": "Sem quartos: a resposta da Booking veio com rooms vazio, sem mensagem de erro",
+   "hidro": [],
+   "sem_hidro": []
+  },
+  {
+   "id": 7646879,
+   "checkin": "2027-01-01",
+   "checkout": "2027-01-03",
+   "disponivel": false,
+   "erro": "Sem quartos: a resposta da Booking veio com rooms vazio, sem mensagem de erro",
+   "hidro": [],
+   "sem_hidro": []
+  },
+  {
+   "id": 7646879,
+   "checkin": "2027-01-05",
+   "checkout": "2027-01-06",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Deluxe com Banheira de Hidromassagem",
+     "total": 656.37,
+     "m2": 28,
+     "livres": 4,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Deluxe com Cama de Casal ou 2 de Solteiro",
+     "total": 410.67,
+     "m2": 28,
+     "livres": 2,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Deluxe com Cama Queen-size",
+     "total": 437.58,
+     "m2": 28,
+     "livres": 3,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 7646879,
+   "checkin": "2027-01-08",
+   "checkout": "2027-01-10",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Deluxe com Banheira de Hidromassagem",
+     "total": 2585.7,
+     "m2": 28,
+     "livres": 4,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Deluxe com Cama de Casal ou 2 de Solteiro",
+     "total": 1579.5,
+     "m2": 28,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Deluxe com Cama Queen-size",
+     "total": 1591.2,
+     "m2": 28,
+     "livres": 3,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 7646879,
+   "checkin": "2027-01-19",
+   "checkout": "2027-01-20",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Deluxe com Banheira de Hidromassagem",
+     "total": 656.37,
+     "m2": 28,
+     "livres": 4,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Deluxe com Cama de Casal ou 2 de Solteiro",
+     "total": 368.55,
+     "m2": 28,
+     "livres": 3,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Deluxe com Cama Queen-size",
+     "total": 417.69,
+     "m2": 28,
+     "livres": 3,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 586142,
+   "checkin": "2026-12-24",
+   "checkout": "2026-12-25",
+   "disponivel": false,
+   "erro": "Sem quartos na resposta da busca (rooms vazio)"
+  },
+  {
+   "id": 586142,
+   "checkin": "2026-12-27",
+   "checkout": "2026-12-29",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Presidencial",
+     "total": 3238.2,
+     "m2": 50,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Deluxe com Cama de Casal ou 2 de Solteiro",
+     "total": 2428.38,
+     "m2": 25,
+     "livres": 4,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Superior com Cama de Casal ou 2 de Solteiro",
+     "total": 2518.2,
+     "m2": 25,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 586142,
+   "checkin": "2026-12-29",
+   "checkout": "2026-12-30",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Premium com Cama de Casal ou 2 de Solteiro",
+     "total": 3239.1,
+     "m2": 40,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte com Cama King-size e Banheira de Hidromassagem",
+     "total": 3321,
+     "m2": 40,
+     "livres": 2,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Presidencial",
+     "total": 3780,
+     "m2": 50,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Deluxe com Cama de Casal ou 2 de Solteiro",
+     "total": 1700.19,
+     "m2": 25,
+     "livres": 5,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Superior com Cama de Casal ou 2 de Solteiro",
+     "total": 1799.1,
+     "m2": 25,
+     "livres": 9,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 586142,
+   "checkin": "2027-01-01",
+   "checkout": "2027-01-03",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte com Cama King-size e Banheira de Hidromassagem",
+     "total": 6650.1,
+     "m2": 40,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Deluxe com Cama de Casal ou 2 de Solteiro",
+     "total": 4868.1,
+     "m2": 25,
+     "livres": 5,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 586142,
+   "checkin": "2027-01-05",
+   "checkout": "2027-01-06",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte com Cama King-size e Banheira de Hidromassagem",
+     "total": 1169.1,
+     "m2": 40,
+     "livres": 2,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Premium com Cama de Casal ou 2 de Solteiro",
+     "total": 1304.1,
+     "m2": 40,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Deluxe com Cama de Casal ou 2 de Solteiro",
+     "total": 971.19,
+     "m2": 25,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 586142,
+   "checkin": "2027-01-08",
+   "checkout": "2027-01-10",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte com Cama King-size e Banheira de Hidromassagem",
+     "total": 3238.2,
+     "m2": 40,
+     "livres": 3,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Premium com Cama de Casal ou 2 de Solteiro",
+     "total": 3418.2,
+     "m2": 40,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Presidencial",
+     "total": 3778.2,
+     "m2": 50,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Deluxe com Cama de Casal ou 2 de Solteiro",
+     "total": 2671.38,
+     "m2": 25,
+     "livres": 4,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Superior com Cama de Casal ou 2 de Solteiro",
+     "total": 2878.2,
+     "m2": 25,
+     "livres": 5,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 586142,
+   "checkin": "2027-01-19",
+   "checkout": "2027-01-20",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte com Cama King-size e Banheira de Hidromassagem",
+     "total": 1169.1,
+     "m2": 40,
+     "livres": 3,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte Presidencial",
+     "total": 1304.1,
+     "m2": 50,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Superior com Cama de Casal ou 2 de Solteiro",
+     "total": 809.1,
+     "m2": 25,
+     "livres": 10,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Deluxe com Cama de Casal ou 2 de Solteiro",
+     "total": 809.19,
+     "m2": 25,
+     "livres": 3,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 379227,
+   "checkin": "2026-12-24",
+   "checkout": "2026-12-25",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Luxo com Banheira de Hidromassagem",
+     "total": 1827.99,
+     "m2": 32,
+     "livres": 2,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto com Cama de Casal ou 2 de Solteiro",
+     "total": 1218.66,
+     "m2": 16,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 379227,
+   "checkin": "2026-12-27",
+   "checkout": "2026-12-29",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Luxo com Banheira de Hidromassagem",
+     "total": 2041.74,
+     "m2": 32,
+     "livres": 2,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto com Cama de Casal ou 2 de Solteiro",
+     "total": 1361.16,
+     "m2": 16,
+     "livres": 4,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Superior",
+     "total": 1497.28,
+     "m2": 16,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 379227,
+   "checkin": "2026-12-29",
+   "checkout": "2026-12-30",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Luxo com Banheira de Hidromassagem",
+     "total": 1123.47,
+     "m2": 32,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto com Cama de Casal ou 2 de Solteiro",
+     "total": 748.98,
+     "m2": 16,
+     "livres": 3,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Superior",
+     "total": 823.88,
+     "m2": 16,
+     "livres": 2,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 379227,
+   "checkin": "2027-01-01",
+   "checkout": "2027-01-03",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Luxo com Banheira de Hidromassagem",
+     "total": 3417.15,
+     "m2": 32,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto com Cama de Casal ou 2 de Solteiro",
+     "total": 2278.1,
+     "m2": 16,
+     "livres": 2,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Superior",
+     "total": 2505.91,
+     "m2": 16,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 379227,
+   "checkin": "2027-01-05",
+   "checkout": "2027-01-06",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Luxo com Banheira de Hidromassagem",
+     "total": 418.95,
+     "m2": 32,
+     "livres": 3,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto com Cama de Casal ou 2 de Solteiro",
+     "total": 279.3,
+     "m2": 16,
+     "livres": 3,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Superior",
+     "total": 307.23,
+     "m2": 16,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 379227,
+   "checkin": "2027-01-08",
+   "checkout": "2027-01-10",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Luxo com Banheira de Hidromassagem",
+     "total": 1251.15,
+     "m2": 32,
+     "livres": 2,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto com Cama de Casal ou 2 de Solteiro",
+     "total": 834.1,
+     "m2": 16,
+     "livres": 7,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Superior",
+     "total": 917.51,
+     "m2": 16,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 379227,
+   "checkin": "2027-01-19",
+   "checkout": "2027-01-20",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Luxo com Banheira de Hidromassagem",
+     "total": 346.28,
+     "m2": 32,
+     "livres": 2,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto com Cama de Casal ou 2 de Solteiro",
+     "total": 230.85,
+     "m2": 16,
+     "livres": 7,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Superior",
+     "total": 253.94,
+     "m2": 16,
+     "livres": 2,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 13952548,
+   "checkin": "2026-12-24",
+   "checkout": "2026-12-25",
+   "disponivel": false,
+   "erro": "Sem quartos retornados pela busca (resposta sem quartos).",
+   "hidro": [],
+   "sem_hidro": []
+  },
+  {
+   "id": 13952548,
+   "checkin": "2026-12-27",
+   "checkout": "2026-12-29",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo com Banheira de Hidromassagem",
+     "m2": 31,
+     "total": 4306.5,
+     "livres": 4,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": []
+  },
+  {
+   "id": 13952548,
+   "checkin": "2026-12-29",
+   "checkout": "2026-12-30",
+   "disponivel": false,
+   "erro": "Sem quartos retornados pela busca (resposta sem quartos).",
+   "hidro": [],
+   "sem_hidro": []
+  },
+  {
+   "id": 13952548,
+   "checkin": "2027-01-01",
+   "checkout": "2027-01-03",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo com Banheira de Hidromassagem",
+     "m2": 31,
+     "total": 4682.49,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo Superior",
+     "m2": 21,
+     "total": 4007.45,
+     "livres": 2,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 13952548,
+   "checkin": "2027-01-05",
+   "checkout": "2027-01-06",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo com Banheira de Hidromassagem",
+     "m2": 31,
+     "total": 1578.29,
+     "livres": 9,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Deluxe com Cama King-size",
+     "m2": 21,
+     "total": 1092.29,
+     "livres": 7,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Superior",
+     "m2": 21,
+     "total": 1335.29,
+     "livres": 2,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 13952548,
+   "checkin": "2027-01-08",
+   "checkout": "2027-01-10",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo com Banheira de Hidromassagem",
+     "m2": 31,
+     "total": 3724.42,
+     "livres": 9,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Deluxe com Cama King-size",
+     "m2": 21,
+     "total": 2689.29,
+     "livres": 7,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Superior",
+     "m2": 21,
+     "total": 3103.33,
+     "livres": 2,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 13952548,
+   "checkin": "2027-01-19",
+   "checkout": "2027-01-20",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo com Banheira de Hidromassagem",
+     "m2": 31,
+     "total": 1578.29,
+     "livres": 9,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Deluxe com Cama King-size",
+     "m2": 21,
+     "total": 1092.29,
+     "livres": 7,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Superior",
+     "m2": 21,
+     "total": 1335.29,
+     "livres": 2,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 330727,
+   "checkin": "2026-12-24",
+   "checkout": "2026-12-25",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo Deluxe com Banheira",
+     "m2": 25,
+     "total": 977.5,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte com Banheira de Hidromassagem",
+     "m2": 20,
+     "total": 1023.5,
+     "livres": 1,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo com Lareira",
+     "m2": 18,
+     "total": 708,
+     "livres": 1,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 330727,
+   "checkin": "2026-12-27",
+   "checkout": "2026-12-29",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo Deluxe com Banheira",
+     "m2": 25,
+     "total": 1920.5,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte com Banheira de Hidromassagem",
+     "m2": 20,
+     "total": 2047,
+     "livres": 2,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo Standard",
+     "m2": 18,
+     "total": 1127,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Superior com Lareira",
+     "m2": 18,
+     "total": 1132.75,
+     "livres": 2,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 330727,
+   "checkin": "2026-12-29",
+   "checkout": "2026-12-30",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo Deluxe com Banheira",
+     "m2": 25,
+     "total": 943,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte com Banheira de Hidromassagem",
+     "m2": 20,
+     "total": 1023.5,
+     "livres": 2,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo com Lareira",
+     "m2": 18,
+     "total": 588,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Deluxe com Cama King-size",
+     "m2": 28,
+     "total": 856.75,
+     "livres": 2,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 330727,
+   "checkin": "2027-01-01",
+   "checkout": "2027-01-03",
+   "disponivel": false,
+   "erro": "Sem quartos retornados pela busca (resposta sem quartos).",
+   "hidro": [],
+   "sem_hidro": []
+  },
+  {
+   "id": 330727,
+   "checkin": "2027-01-05",
+   "checkout": "2027-01-06",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo Deluxe com Banheira",
+     "m2": 25,
+     "total": 862.5,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte com Banheira de Hidromassagem",
+     "m2": 20,
+     "total": 914.25,
+     "livres": 2,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo com Lareira",
+     "m2": 18,
+     "total": 360,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Standard",
+     "m2": 18,
+     "total": 379.5,
+     "livres": 3,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 330727,
+   "checkin": "2027-01-08",
+   "checkout": "2027-01-10",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo Deluxe com Banheira",
+     "m2": 25,
+     "total": 1886,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte com Banheira de Hidromassagem",
+     "m2": 20,
+     "total": 1955,
+     "livres": 2,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo Superior com Lareira",
+     "m2": 18,
+     "total": 1262.7,
+     "livres": 3,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo com Lareira",
+     "m2": 18,
+     "total": 1308,
+     "livres": 2,
+     "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 330727,
+   "checkin": "2027-01-19",
+   "checkout": "2027-01-20",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo Deluxe com Banheira",
+     "m2": 25,
+     "total": 747.5,
+     "livres": 1,
+     "cafe": true
+    },
+    {
+     "quarto": "Suíte com Banheira de Hidromassagem",
+     "m2": 20,
+     "total": 799.25,
+     "livres": 2,
+     "cafe": true
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo Standard",
+     "m2": 18,
+     "total": 327.75,
+     "livres": 2,
+     "cafe": true
+    },
+    {
+     "quarto": "Quarto Duplo Superior com Lareira",
+     "m2": 18,
+     "total": 327.75,
+     "livres": 3,
+     "cafe": true
     }
    ]
   }

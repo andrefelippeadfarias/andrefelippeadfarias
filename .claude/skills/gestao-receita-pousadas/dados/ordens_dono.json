@@ -17612,7 +17612,7 @@
      "VK7": 1426.95,
      "VK2": 1036.15,
      "Balcony": 873.0,
-     "Q7": 1211.58,
+     "Q7": 1202.04,
      "Q2": 1213.9,
      "Double": 1220.12,
      "Afrodite": 1377.6
@@ -17621,7 +17621,7 @@
      "VK7": 1426.95,
      "VK2": 1189.32,
      "Balcony": 873.0,
-     "Q7": 1211.58,
+     "Q7": 1202.04,
      "Q2": 1213.9,
      "Double": 1220.12,
      "Afrodite": 1377.6
@@ -18274,6 +18274,22 @@
       }
      },
      "nota": "King Spa 7: 2 vendas 25→27 (Booking) a R$ 1.455, um degrau. Mansão: 1ª venda 25→27 (Booking) a R$ 920, que vira a base. O degrau das 16:53 não foi gravado (sessão reiniciou) e entrou aqui."
+    },
+    {
+     "em": "2026-12-23T02:02Z",
+     "passo": "escada: Moinhos 23-24/12 desce à base depois de cancelamento",
+     "quartos": [
+      "Q7"
+     ],
+     "precos": {
+      "2026-12-23": {
+       "Q7": 1202.04
+      },
+      "2026-12-24": {
+       "Q7": 1202.04
+      }
+     },
+     "nota": "Cancelamento 23→25 (Booking, 22/12 à noite): 0/7 vendida. Desce de R$ 1.211,58 à base. Gravado à noite sem recálculo: vai no envio automático da manhã."
     }
    ],
    "como_desfazer": "Voltar cada noite ao preço de precos_antes (Villa) e retirar a ordem.",

@@ -10834,6 +10834,42 @@ A rotina das 16:53 leu o movimento (King Spa 7 25→27/12, Booking), mas a sess�
 
 **Natal (de 31):** 10, 12, 18 e 16.
 
+## 22/12/2026, 23:05 — Avaliação noturna do Natal (22:53)
+
+**Beds24 desde as 19:48:**
+- Moinhos 23→25/12 (Booking): cancelada; 0/7 em 23 e 24/12.
+- Panorâmica I 27→29/12 (Booking): nova, 2/6 em 27/12 e 3/6 em 28/12.
+- Panorâmica II 28→30/12 (Booking): cancelada; 1 livre em 28/12 e 2 em 29/12.
+- 3 alterações em estadias de hoje, sem mudar noites. Alertas de segurança: só o conhecido "reserva sem valor" (o token do Beds24 não traz valores).
+
+**Gravado** (0 erros no validador; sem mudança manual nos logs; conferido na resposta; estadia de 1 noite mantida):
+
+| Mudança | Onde | Antes | Depois |
+|---|---|---|---|
+| Cancelamento: volta à base da ordem do Natal | Moinhos, 23 e 24/12 | R$ 1.212 | R$ 1.202 |
+
+Sem recálculo à noite: vai no envio automático da manhã.
+
+**Natal (vendidas de 31):** 23/12 9, 24/12 11, 25/12 18, 26/12 16.
+
+**Vitrine da Booking às 22:55 (por noite) contra o mercado (0 erros no scan):**
+
+| | 23→25/12 | 25→27/12 |
+|---|---|---|
+| Hotéis com hidro: p25 / mediana (scan de sempre) | R$ 723 / R$ 1.579 | R$ 693 / R$ 1.433 |
+| Hotéis com hidro: p25 / mediana (lista de 50) | R$ 716 / R$ 972 | R$ 650 / R$ 997 |
+| Moinhos | R$ 589 | R$ 844 |
+| Panorâmica II | R$ 669 | esgotada |
+| Panorâmica I | R$ 672 | R$ 1.100 |
+| King Spa 7 | R$ 993 | R$ 1.180 |
+| King Spa 2 | esgotada em 23/12 | R$ 896 |
+| Hotéis sem hidro: p25 / mediana | R$ 533 / R$ 632 | R$ 431 / R$ 528 |
+| Mansão | R$ 607 | R$ 743 |
+
+- 23→24/12 (1 noite), hotéis com hidro na lista de 50: p25 R$ 481, mediana R$ 800. Nossa única suíte à venda é a Afrodite, a R$ 759: as outras dependem de abrir 24/12 no Beds24.
+- **Decisão:** segurar. O p25 com hidro de 23→25 caiu de R$ 780 (07:55) para R$ 723, mas o Recanto já está abaixo dele. O que trava 23 e 24/12 é a saída fechada, não o preço.
+- **Para a rotina das 07:53:** ler o Beds24 desde 22:48 UTC de 22/12 e tratar a venda da Panorâmica I (27-28/12) e o cancelamento da Panorâmica II (28-29/12).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

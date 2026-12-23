@@ -31101,6 +31101,32 @@
    "total": 2,
    "gravado_em": "2026-12-20T11:08:16+00:00",
    "chegou_ao_canal": false
+  },
+  {
+   "quarto": "VK7",
+   "noite": "2027-01-31",
+   "de": 1040.0,
+   "para": 1092,
+   "direcao": "sobe",
+   "status": "frente",
+   "vendidas": 3,
+   "base": "quarto",
+   "total": 7,
+   "gravado_em": "2026-12-23T11:42:09+00:00",
+   "chegou_ao_canal": false
+  },
+  {
+   "quarto": "VK7",
+   "noite": "2027-02-01",
+   "de": 917.0,
+   "para": 997,
+   "direcao": "sobe",
+   "status": "frente",
+   "vendidas": 2,
+   "base": "quarto",
+   "total": 7,
+   "gravado_em": "2026-12-23T11:42:09+00:00",
+   "chegou_ao_canal": false
   }
  ]
 }

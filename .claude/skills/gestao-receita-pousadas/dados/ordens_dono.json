@@ -16654,7 +16654,8 @@
      "acao": "Rotina completa: medir o Réveillon com hidro na Booking (30→01 e 30→03), por noite e hotel a hotel contra a medição anterior (campo `medicoes`). Se os mesmos hotéis subiram, a Villa sobe na mesma proporção (até 15% por dia); nunca desce.",
      "feito": [
       "2026-12-21",
-      "2026-12-22"
+      "2026-12-22",
+      "2026-12-23"
      ]
     }
    ],
@@ -16691,6 +16692,25 @@
      },
      "mediana": 2892.4,
      "leitura": "Os 5 hotéis das duas listas estão com o mesmo preço; a mediana só mudou porque a lista mudou. Por noite, R$ 1.446. A Villa não sobe."
+    },
+    {
+     "em": "2026-12-23T11:03Z",
+     "estadia": "30/12→01/01, total de 2 noites, com hidro (lista de 50)",
+     "hoteis": {
+      "Hotel Ascona": 1600.88,
+      "Recanto Feliz": 2119.68,
+      "Geada de Campos": 2744.06,
+      "LAUF Blue Village": 2017.06,
+      "Casa Redonda": 3145,
+      "Estoril": 6054.48,
+      "Nacional Inn": 3587.85,
+      "Impera": 1632.67,
+      "Villa Belle Chalés": 2892.4,
+      "vila grega": 5149.06,
+      "Carballo": 4653.1
+     },
+     "mediana": 3060,
+     "leitura": "Mesmos 11 hotéis contra a última medição de cada um: 6 iguais, 2 subiram (Recanto Feliz +15%, Nacional Inn +8%) e 3 baixaram (Ascona -5%, Impera -10%, Carballo -11%); média -0,2%. Mediana de 48 hotéis: R$ 1.530 por noite em 30→01 e R$ 1.500 em 30→03. A Villa não sobe."
     }
    ],
    "nota_medicao": "22/12: a referência de R$ 2.541 (âncora de 04/12) é por noite, e a leitura de 21/12 a comparou com o total de 2 noites. A decisão não muda (nada subiu), mas a comparação certa é por noite e com os mesmos hotéis."

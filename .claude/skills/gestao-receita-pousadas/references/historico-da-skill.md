@@ -2,6 +2,11 @@
 
 Cada mudança feita na própria Skill (regras, parâmetros, scripts, fluxo) entra aqui: data, o que mudou, por quê (evidência) e como desfazer. A entrada mais nova fica em cima.
 
+## 23/12/2026 (~20:45 BRT): mesmo patamar dos concorrentes (ordem `dono-2026-12-23-mesmo-patamar`)
+- Pedido: "Verifique os valores pois estamos muito abaixo do mercado. Temos que estar no mesmo valor que nossos concorrentes. Verifique o valor deles das suítes com banheira".
+- `lista_dono.py`: alvo = mediana × `nivel` × escada de vendas (sai o percentil por suíte, a entrada e o recuo); preço medido vence a estimativa (`medidos`); `--sem-limite`, `--so-subir`; esgotada entra como proteção. 16 testes.
+- `lista_dono_precos.json`: 209 leituras de quarto em 11 estadias. Nenhum limite de segurança mudou.
+
 ## 23/12/2026 (~18:45 BRT): preço pela lista de concorrentes do dono (ordem `dono-2026-12-23-lista-concorrentes`)
 - Pedido: "Vamos sempre trabalhar nessa lista de concorrentes. Salve em nossa Skill [...] Refaça toda a precifocacao para os próximos 30 dias".
 - Novos: `dados/concorrentes_dono.json` (19 hotéis), `dados/lista_dono_precos.json` (leituras), `dados/lista_dono_plano_gravado.json`, `scripts/lista_dono.py`, `scripts/test_lista_dono.py` (11 testes), `references/lista-dono.md`; `regras.md` 4k; `quartos.json` → `parametros.lista_dono`.

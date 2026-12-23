@@ -2235,6 +2235,13 @@
       "desde": "2026-12-23",
       "urgencia": 3,
       "texto": "Promoção da Booking 'Feriado panorâmica 2 - 21/19' ligada na Villa: 14 reservas da King Spa 7 e da King Spa 2 desde 17/12 (10 ativas), para noites de 18 a 26/12. King Spa 7 24→27/12 entrou a R$ 1.559 (R$ 520 por noite), contra R$ 2.434 esperados pelo preço enviado; o valor não acompanha o que o PriceLabs envia. Na tela da Booking (23/12 18:35), a King Spa 2 saía a R$ 558, contra ~R$ 731 esperados. Só o dono desliga, na extranet da Villa (Promoções). Conferir se ela alcança 30/12 a 02/01."
+    },
+    {
+      "id": "villa-tarifas-fixas-2312",
+      "responsavel": "dono",
+      "desde": "2026-12-23",
+      "urgencia": 3,
+      "texto": "Villa na Booking: as tarifas antigas 432138662 e 419782010 têm valor FIXO e ficam abaixo da tarifa certa (445484962, que segue o PriceLabs). Medido em 23/12 20:28: de 03 a 21/01, dias de semana, King Spa 7 a R$ 805-878 e King Spa 2 a R$ 691-753 em toda noite, qualquer que seja o enviado (mediana dos concorrentes ~R$ 1.064-1.159); Mansão a R$ 415. Ordem do dono de 30/11 ('4 sim') já era retirar as duas. ATENÇÃO: são elas que seguram o Réveillon da Villa em ~R$ 4.187 (30→01); sem elas aparece ~R$ 7.042. No mesmo dia em que o dono tirar, a skill baixa o enviado de 30-31/12 e 01-02/01 para o patamar da lista. Ver villa-reveillon-tarifa-432138662."
     }
   ],
   "versao": "2026-11-12T13"

@@ -19,23 +19,12 @@ Confira os ids contra o arquivo antes de juntar (em 23/12 um leitor devolveu ids
 ## Conta
 `scripts/lista_dono.py`:
 1. **Régua da noite.** Muitos "a partir de" são de quarto sem hidro. O preço da suíte com hidro de cada hotel = "a partir de" ÷ noites × (com hidro ÷ "a partir de") medido na amostra do mesmo tipo de noite. É estimativa fora das 4 estadias da amostra.
-2. **Posição** (`quartos.json` → `parametros.lista_dono`): a suíte entra num percentil da lista. Suítes com hidro contra hidro; Mansão contra quarto sem hidro.
-
-   | Suíte | Posição | Com a pousada abaixo de 30%, em dia de semana |
-   |---|---|---|
-   | Moinhos | 15% | 10% |
-   | Panorâmica II | 20% | |
-   | Panorâmica I | 25% | |
-   | Afrodite | 45% | |
-   | King Spa 2 | 32% | |
-   | King Spa 7 | 35% | |
-   | Mansão | 40% | 25% |
-
-   Entramos na base da lista porque 17 dos 19 têm nota 9,1 ou mais; a Villa tem 8,4 e o Recanto ainda não tem nota. Reveja quando a nota mudar.
-3. **Vendas sobem a posição** até +20 pontos (metade pela suíte, metade pela pousada). Pousada abaixo de 30% a 7 dias: −5 pontos; a 3 dias: −10.
-4. **Limites por rodada:** D1 a D3 +15%, D4 a D7 +20%, queda de até 25%; de D8 em diante, +60%. Noite de hoje nunca muda. Diferença abaixo de 3% não grava.
-5. **Limites do dono valem acima da lista:** mínimo do anúncio, R$ 800 líquidos no feriado, valores do Natal (só com a ordem do Natal), ordem do Recanto, Mansão até 90% da King Spa livre mais barata. Moinhos e Mansão só ficam abaixo do mínimo onde a ordem da suíte de entrada (18/12) deixa.
-6. **Mantidas:** 30 e 31/12 (ordens do Réveillon) e 01-02/01 da Villa. Recanto em 01-02/01: +15% e o próximo degrau com a primeira venda do pacote.
+2. **Mesmo patamar (dono, 23/12 ~20:23, ordem `dono-2026-12-23-mesmo-patamar`: "Temos que estar no mesmo valor que nossos concorrentes").** O alvo de cada suíte é a **mediana** da lista × o nível dela (`quartos.json` → `parametros.lista_dono.nivel`): Moinhos 0,95; Panorâmica II 0,98; Panorâmica I 1,00; Afrodite 1,12; King Spa 2 1,00; King Spa 7 1,02. Suíte com banheira contra suíte com banheira. Mansão 1,00 da mediana dos quartos sem banheira. A posição na base da lista (10% a 45%), a entrada barata de janeiro e o recuo por data parada acabaram.
+3. **Vendas sobem o preço** até +20% (`escada`: metade pela suíte, metade pela pousada). Suíte esgotada leva o alvo como proteção, só para cima.
+4. **Limites por rodada:** D1 a D3 +15%, D4 a D7 +20%, queda de até 25%; de D8 em diante, +60%. Noite de hoje nunca muda. Diferença abaixo de 3% não grava. `--sem-limite` só em reajuste pedido pelo dono; `--so-subir` não baixa quem já está no patamar.
+5. **Limites do dono valem acima da lista:** mínimo do anúncio, R$ 800 líquidos no feriado, valores do Natal (só com a ordem do Natal), ordem do Recanto, Mansão até 90% da King Spa livre mais barata. 
+6. **Mantidas:** Réveillon (30/12 a 02/01), até o dono dizer se sobe ao patamar.
+7. **Fator público:** o que o hóspede vê ÷ o enviado, medido na Booking (`fator_publico`, `fator_por_data`). Meça de novo a cada releitura. **Villa:** as tarifas antigas 432138662 e 419782010 têm valor fixo e aparecem abaixo da certa (445484962, que segue o PriceLabs). Enquanto existirem, subir o preço no PriceLabs não muda a tela da Booking nessas noites. Só o dono tira.
 
 ## Rotina
 - **Completa:** leia a lista, rode `lista_dono.py ancora --de <amanhã> --ate <última noite lida>`, inclua em `noites` da ordem as noites novas lidas, e o `rotina.py preparar` traz "Preço pela lista do dono" com `plano_lista.json` validado. Grave uma chamada por vez, recalcule e envie D1 a D7.

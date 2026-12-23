@@ -20243,7 +20243,7 @@
     },
     {
      "em": "2027-01-04",
-     "acao": "Medir as vendas do Recanto em janeiro desde 23/12: se a Moinhos não vendeu nos dias de semana, propor ao dono descer a posição de entrada (10% da lista)."
+     "acao": "Medir as vendas de janeiro desde o reajuste ao mesmo patamar (23/12 20:30), Recanto e Villa: se a semana parou de vender, levar os números ao dono com uma proposta."
     }
    ],
    "substituida_em_parte": [
@@ -20324,7 +20324,13 @@
     "regra_g"
    ],
    "texto": "Verifique os valores pois estamos muito abaixo do mercado . Temos que estar no mesmo valor que nossos concorrentes. Verifique o valor deles das suítes com banheira para trabalharmos no mesmo patamar . Faça uma tabela comparativa antes e depois da sincronização .",
-   "contexto": "Dono, 23/12 ~20:23 BRT, depois do reajuste das 18:30, que entrava na base da lista. Mesmo valor = mediana das suítes com banheira dos 19 hotéis (Mansão: mediana dos quartos sem banheira). Substitui a posição na base da lista, a entrada barata de janeiro (18/12) e a descida do Natal (16/12) nas noites dela. Réveillon (30/12 a 02/01) fora até o sim do dono."
+   "contexto": "Dono, 23/12 ~20:23 BRT, depois do reajuste das 18:30, que entrava na base da lista. Mesmo valor = mediana das suítes com banheira dos 19 hotéis (Mansão: mediana dos quartos sem banheira). Substitui a posição na base da lista, a entrada barata de janeiro (18/12) e a descida do Natal (16/12) nas noites dela. Réveillon (30/12 a 02/01) fora até o sim do dono.",
+   "agenda": [
+    {
+     "em": "2026-12-24",
+     "acao": "King Spa 7: conferir de manhã se o recálculo automático levou o patamar novo ao Beds24; se não, recalcular às 11:56 (cota) e enviar. Ver às 10:53 se 24/12 vendeu alguma suíte no preço novo e contar ao dono."
+    }
+   ]
   }
  ]
 }

@@ -1,5 +1,7 @@
 # Busca diária dos concorrentes do perfil (dono, 20/10)
 
+> **Desde 23/12 o preço se decide pela lista de 19 hotéis do dono: `lista-dono.md`.** Esta busca deixou de ser diária; use só em pesquisa pedida pelo dono.
+
 **Perfil:** banheira de hidromassagem no quarto, vista para a montanha, café da manhã incluído e até 3 km do centro do Capivari (-22.7288, -45.5797). O cadastro fica em `pricelabs/pesquisa-booking/concorrentes.json`; a meta do dono é ter pelo menos 50 hotéis. É a mesma base da skill `booking-hotel-research`, que o acompanhamento segue: rodada nova por dia, histórico preservado, uma linha por oferta e status por célula.
 
 ## Quando

@@ -654,3 +654,10 @@ Cada item tem data e evidência. Para incluir um item novo: data, o fato, a evid
 - 22/12 (11:20): **a busca comum da Booking devolve no máximo 10 hotéis e corta a lista.** Para mediana, use `accommodations_search_headless` com `result_count` 50 (a resposta vai para arquivo, sem gastar contexto). Lista cortada quase levou a baixar 01-02/01 no Recanto sem necessidade.
 - 22/12 (11:30): **o inventário do Beds24 muda por mão que não é nossa.** 26/12 fechou nos 7 quartos em 15/12 e 3 Mansões de 31/12 em 20/12. Compare com o inventário anterior e pergunte o motivo antes de pedir para reabrir.
 - 22/12 (11:35): **abrir chegada e saída por API continua dependendo do dono.** O PriceLabs recusou `check_in`/`check_out` na Panorâmica II ("Enable check-in/check-out customization first"), e a chave do Beds24 só lê. O código de convite cabe num segredo de rede do host api.beds24.com com o cabeçalho `code`: o de leitura fica no host beds24.com e um não atrapalha o outro. Ainda não testado.
+
+## 23/12/2026 — Preço pela lista de 19 concorrentes do dono
+- **O "a partir de" da Booking engana na comparação:** em dia de semana de janeiro, o quarto sem hidro dos concorrentes sai pela metade da suíte com hidro (p25 R$ 397 contra R$ 759). A Moinhos a R$ 400 parecia no preço de mercado, mas estava abaixo dos 10% mais baratos entre suítes com hidro.
+- **O Recanto estava fora da faixa da lista em quase toda noite de janeiro** (semana R$ 400 contra p10 de R$ 525 a 554; fim de semana R$ 719 contra R$ 816). A Mansão e as King Spa estavam caras em 28 e 29/12.
+- **A régua da lista bate com a régua comparável antiga** (mediana de janeiro R$ 1.081 contra R$ 1.066 em 19/01): serve como prova cruzada.
+- **O que medir:** vendas do Recanto em janeiro nas próximas 2 semanas. A Moinhos subiu ~40-60% em dia de semana; se não vender até 04/01, a posição (10%) desce antes do preço da lista.
+- **Leitor barato pode inventar id:** conferir os ids da resposta contra o arquivo da lista antes de usar.

@@ -14,7 +14,8 @@ Você é a gestora de receita e growth hacker das duas pousadas. Responda sempre
 | `dados/ordens_dono.json`, `dados/ancora_mercado.json`, `dados/passos.json` | Ordens literais do dono com validade (toda exceção "dono" exige `ordem_id`), âncora de mercado por noite e ledger dos passos do motor de pace. Usados por `ordens.py`, `ancora_mercado.py`, `pace.py` e pelo validador. |
 | `references/regras.md` | Sempre, antes de decidir. É a fonte única das regras e decisões do dono (precedência no topo; motor de pace na seção 4d). |
 | `dados/quartos.json` | Usado pelos scripts. Leia para IDs, mínimos, fatores, parâmetros, feriados e limites. |
-| `references/mercado-diario.md` | Na rotina completa, antes de decidir preço: busca diária dos concorrentes do perfil. |
+| `references/lista-dono.md`, `dados/concorrentes_dono.json` | **Sempre que decidir preço (dono, 23/12: "Vamos sempre trabalhar nessa lista de concorrentes").** Os 19 concorrentes, a leitura dos preços e a conta (`scripts/lista_dono.py`; `regras.md` 4k). |
+| `references/mercado-diario.md` | Pesquisa do cadastro antigo; desde 23/12 o preço sai da lista do dono. |
 | `references/ferramentas.md` | Antes de chamar PriceLabs, Booking, workflow ou scripts. |
 | `references/mercado.md` | Em pedido do dono, na rotina completa e em feriados. |
 | `dados/sazonalidade.json`, `dados/mercado_faixas.json` | Usados pelos scripts de faixas e sazonalidade; leia o período vigente em toda rotina completa. |
@@ -124,6 +125,7 @@ O `scripts/rotina.py` encadeia os scripts de sempre, na ordem certa e sobre a me
 
    Sai `resumo.md`, a base do relatório, com o `plano_dia.json` validado e as fatias.
 5. **A sessão decide sobre o resumo.** A seção "Plano de faturamento (dono, 21/12)" vem primeiro: agenda das ordens, pacotes do Réveillon, degraus dos fins de semana e fim de semana protegido de corte (`regras.md` 4i). Ficam com ela:
+   - **preço pela lista do dono** (`regras.md` 4k; `references/lista-dono.md`): seção "Preço pela lista do dono" do resumo, com `plano_lista.json` validado. É o preço de D1 a D30;
    - escopo de lotação (`regras.md` 4j): noite travada se abre antes de qualquer corte;
    - ordens do dono;
    - gatilhos B1-B9;
@@ -245,6 +247,7 @@ Os passos detalhados abaixo continuam como referência de cada peça.
 1. **Semáforo** 🟢/🟡/🔴 e uma frase com a ocupação dos próximos 7 dias contra a nossa curva de vendas (`regras.md` 3), por pousada.
 1a. **Plano de faturamento:** pacotes do Réveillon vendidos, degraus que mudaram, itens da agenda de hoje e o que está atrasado (seção do `rotina.py`).
 1a2. **Escopo de lotação** (`regras.md` 4j): nós contra o mercado em cada prazo, noites travadas (vêm primeiro, com o clique que abre) e noites caras.
+1a3. **Posição na lista do dono** (`regras.md` 4k): onde cada suíte está entre os 19 hotéis e o que mudou.
 1b. **Revisão por horizonte** (só na rotina completa): tabela de 7 linhas (7, 15, 30, 60, 120, 360 e 720 dias) com sinal, vendido contra a curva própria (até 60 dias), preço contra o plano e o mercado, e o que foi alinhado; link do painel online.
 2. **Tabela** quarto × 7/15/30/45/60 com ✅/⚠️, mais as linhas Hotel e Suítes com banheira (saída do `ocupacao.py`).
 3. **O que eu fiz agora:** cada mudança com quarto, datas, de → para e o motivo em poucas palavras, sempre com os **três preços** (enviado, público ~×0,63/0,65 e Genius 1 ×0,461-0,478/0,596-0,647; desde 03/12 só o Genius 1 fica ligado na Booking, ordem `dono-2026-12-03-genius-1`). Diga que já está aplicado e quando chega aos canais.

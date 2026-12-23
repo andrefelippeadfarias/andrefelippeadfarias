@@ -2,6 +2,14 @@
 
 Cada mudança feita na própria Skill (regras, parâmetros, scripts, fluxo) entra aqui: data, o que mudou, por quê (evidência) e como desfazer. A entrada mais nova fica em cima.
 
+## 23/12/2026 (~18:45 BRT): preço pela lista de concorrentes do dono (ordem `dono-2026-12-23-lista-concorrentes`)
+- Pedido: "Vamos sempre trabalhar nessa lista de concorrentes. Salve em nossa Skill [...] Refaça toda a precifocacao para os próximos 30 dias".
+- Novos: `dados/concorrentes_dono.json` (19 hotéis), `dados/lista_dono_precos.json` (leituras), `dados/lista_dono_plano_gravado.json`, `scripts/lista_dono.py`, `scripts/test_lista_dono.py` (11 testes), `references/lista-dono.md`; `regras.md` 4k; `quartos.json` → `parametros.lista_dono`.
+- `rotina.py`: seção "Preço pela lista do dono" na completa (D1 a D30) e na leve (só noites com movimento). `suite_entrada` ignora as noites em `pela_lista`.
+- `ancora_mercado.substitui`: noite lida na lista do dono não sai para outra busca enquanto a leitura estiver no prazo.
+- Ordens antigas cederam as noites da lista (`noites_fora`, `noites`, `substituida_em_parte`): lotar, Moinhos 763, 29/12 sem descida, Réveillon do Recanto (01-02/01), semana e fins de semana de janeiro, suíte de entrada.
+- Nenhum limite de segurança mudou.
+
 ## 16/11/2026 (~18:00 BRT): Réveillon 2026/27 — quarta verificação (as correções da terceira)
 
 Correções no código, nos testes, na documentação e nos textos da ordem `dono-2026-11-16-reveillon-250k` (só ela; nenhum parâmetro aprovado mudou). Nenhuma API chamada. O plano de hoje refeito com os mesmos insumos dá os mesmos 16 itens, os mesmos percentuais e os mesmos pedidos byte a byte; `pace.py` não mudou.

@@ -20191,7 +20191,21 @@
    },
    "nota": "'Sempre': a lista é a referência de preço permanente. `noites` cresce a cada leitura da lista (janela de 30 dias). 30 e 31/12 seguem as ordens do Réveillon; 01 e 02/01 da Villa, a dono-2026-11-16-reveillon-250k. A lista de hotéis (dados/concorrentes_dono.json) só o dono muda.",
    "como_aplicar": "references/regras.md 4k",
-   "gravado": "2026-12-23T21:26Z a 21:28Z, 142 noites; recálculo 18:28 e envio 18:30 BRT"
+   "gravado": "2026-12-23T21:26Z a 21:28Z, 142 noites; recálculo 18:28 e envio 18:30 BRT",
+   "agenda": [
+    {
+     "toda": 0,
+     "acao": "Reler a lista do dono nos próximos 30 dias (references/lista-dono.md) e refazer a âncora e o plano."
+    },
+    {
+     "toda": 3,
+     "acao": "Reler a lista do dono nos próximos 30 dias (references/lista-dono.md) e refazer a âncora e o plano."
+    },
+    {
+     "em": "2027-01-04",
+     "acao": "Medir as vendas do Recanto em janeiro desde 23/12: se a Moinhos não vendeu nos dias de semana, propor ao dono descer a posição de entrada (10% da lista)."
+    }
+   ]
   }
  ]
 }

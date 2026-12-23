@@ -10947,6 +10947,35 @@ Sem recálculo à noite: vai no envio automático da manhã.
 
 **Lote do Beds24 (dono):** 36 itens, 33 urgentes (24/12 e 26/12 abertos, estadia máxima 3 em 23, 24 e 29/12).
 
+## 23/12/2026, 12:00 — Rotina leve (10:53)
+
+**⚠️ Alerta de segurança:** 3 cancelamentos da Booking em 3 h (09:00 a 11:21 BRT): 98041807 e 98041806 (King Spa 7 31/01→02/02, feitas nesta madrugada) e 97928293 (King Spa 7 23→25/12). Confirmar com a recepção ou com os hóspedes.
+
+**Beds24 desde as 07:48:**
+- Panorâmica I 27→29/12 (Booking): nova, 3/6 em 27/12 e 4/6 em 28/12.
+- Mansão 28→30/12 (Booking): nova, 1/6 nas duas noites.
+- King Spa 2 25→27/12 (Booking, entre 11:00 e 11:24): nova, esgotou.
+- King Spa 7 31/01→02/02 (Booking): 2 canceladas, 1/7 e 0/7.
+- King Spa 7 23→25/12 (Booking, 11:21): cancelada, 3 e 4 livres.
+- 12 alterações em estadias em curso, sem mudar noites; uma direta da King Spa 7 (22/12) ficou com 2 noites.
+
+**Envio do dia:** saiu às 07:42-07:44 e de novo às 09:35-09:37 nos 7 quartos (automático).
+
+**Gravado** (0 erros no validador; sem mudança manual nos logs; conferido na resposta e no recálculo da Mansão e da King Spa 7):
+
+| Mudança | Onde | Antes | Depois | Envio |
+|---|---|---|---|---|
+| Cancelamento: desce um degrau (ordem do Natal) | King Spa 7, 23 e 24/12 | R$ 1.427 | R$ 1.247 | recalculada e enviada às 11:56; Beds24 ✅ |
+| Venda que esgota: sobe um degrau (ordem do Natal) | King Spa 2, 25 e 26/12 | R$ 1.270 | R$ 1.460 | automático (esgotada) |
+| 1ª venda: um passo do motor, no teto da Regra G | Mansão, 28/12 | R$ 1.793 | R$ 1.868 | recalculada e enviada às 11:24; Beds24 ✅ |
+| Cancelamento: volta ao preço de antes da venda | King Spa 7, 31/01 e 01/02 | R$ 1.096 e R$ 1.002 | R$ 1.040 e R$ 917 | junto com a King Spa 7 |
+
+**Sem mudança:** Panorâmica I de 27 e 28/12 (a ordem de 12/12 sobe com 8 de 16 vendidas no Recanto; hoje 4 e 6) e Mansão de 27/12 (0/6, a Regra G pediria subir).
+
+**Booking:** as duas propriedades com id, nome e endereço certos. A King Spa 2 de 25→27/12 vendeu ainda com o desconto que só apareceu na Booking (R$ 685 por noite, contra R$ 896 antes).
+
+**Natal (de 31):** 23/12 9, 24/12 10, 25/12 19, 26/12 17. **24/12 segue fechado para entrada e saída em 6 quartos.**
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

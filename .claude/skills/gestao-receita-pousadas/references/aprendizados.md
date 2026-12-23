@@ -126,6 +126,7 @@ Cada item tem data e evidência. Para incluir um item novo: data, o fato, a evid
 ## Efeito das mudanças nas vendas (preencher a cada rodada)
 | Mudança (data) | Antes → depois | Vendas nos 3 dias seguintes | Leitura |
 |---|---|---|---|
+| Panorâmica I de 27 e 28/12, degrau de −10% da ordem de lotar (gravado em 21/12 à noite, nos canais em 22/12 de manhã) | R$ 1.272 → R$ 1.148 | 3 reservas de 2 noites pela Booking entre 22/12 09:35 e 23/12 de manhã; a Moinhos, R$ 13 mais barata e com o mesmo corte, não vendeu nenhuma | perto da data, o degrau de −10% destravou a suíte de cama maior; a Moinhos não respondeu e desce a R$ 763 em 24/12 (ordem de 14/12) |
 | Regra I da Queen 7 em 14/10 (R$ 640 nos canais desde 13/10 09:52) | R$ 800 → R$ 640 | da noite de 13/10 às 11:25 de 14/10: nenhuma venda nova em 14/10 (4 → 3 de 7 por um cancelamento) | o corte vende no dia (13/10: 3 unidades em 7 h), não na véspera à noite; medir de novo às 13:53 e 16:53 de 14/10 |
 | Balcony a R$ 842 (Regra G, 14 e 15/10; nos canais desde 09:10 de 14/10) | R$ 630 → R$ 842 | 15/10: 1 de 6 (vendida em 13/10 a R$ 842); 14/10: 0 de 6 até 11:25 | medir até 16/10 |
 | VK7 a R$ 935 em 14/10 (6 de 7) e 20/10 (5 de 7) | R$ 850 → R$ 935 | 14/10 segue 6 de 7; 20/10 segue 5 de 7 | medir até 16/10 |

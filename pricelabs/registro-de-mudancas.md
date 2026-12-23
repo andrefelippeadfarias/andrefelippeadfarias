@@ -10976,6 +10976,32 @@ Sem recálculo à noite: vai no envio automático da manhã.
 
 **Natal (de 31):** 23/12 9, 24/12 10, 25/12 19, 26/12 17. **24/12 segue fechado para entrada e saída em 6 quartos.**
 
+## 23/12/2026, 17:55 — Rotinas leves das 13:53 e 16:53
+
+A rotina das 13:53 leu e validou, mas a sessão reiniciou antes de gravar. As gravações entraram na das 16:53, refeitas com o Beds24 das 16:53.
+
+**⚠️ Cancelamentos do dia na Booking:** 6 até as 13:19, 5 deles de reservas feitas hoje. Três caíram cerca de 2 h depois de feitas (98058967, 98059679, 98061881). Das reservas da Booking feitas de 01/12 a 23/12, as sem cartão cancelaram 32% (47 de 148) e as com cartão do hóspede ou outra garantia 9% (4 de 45). Pendência `booking-reserva-sem-cartao-2312`.
+
+**Beds24 desde as 11:51:**
+- Canceladas: King Spa 2 25→27/12, Mansão 28→30/12, Panorâmica I 27→29/12 (Booking) e Afrodite 27→30/12 (Airbnb).
+- Remarcada: King Spa 2 23→25/12 (97902423, R$ 1.125) para 30/04/2027, 1 noite (Booking).
+- Novas (Booking): Moinhos 27→29/12, Panorâmica I 27→29/12, Panorâmica II 15→17/01 e Mansão 15→20/07/2027. As duas de 27/12 passaram de 2 h sem cancelar.
+
+**Gravado** (0 erros no validador; sem mudança manual nos logs; conferido na resposta):
+
+| Mudança | Onde | Antes | Depois |
+|---|---|---|---|
+| Remarcação: volta à base (ordem do Natal) | King Spa 2, 24/12 | R$ 1.189 | R$ 1.036 |
+| Cancelamento: desce um degrau (ordem do Natal) | King Spa 2, 25 e 26/12 | R$ 1.460 | R$ 1.270 |
+| Cancelamento: volta ao preço de antes da venda | Mansão, 28/12 | R$ 1.868 | R$ 1.793 |
+| Reabriu a 4 dias: um degrau de -10% (ordem de 12/12) | Afrodite, 27 e 28/12 | R$ 1.848 | R$ 1.663 |
+
+**Envio:** King Spa 2 recalculada às 17:53 e conferida. O envio imediato (`sync_now`) não foi autorizado nesta sessão; às 17:53 o Beds24 ainda tinha os preços antigos. Vai no envio automático do PriceLabs; conferir na próxima rotina.
+
+**Sem mudança:** Moinhos e Panorâmica I de 27 e 28/12 (4 e 6 de 16 vendidas no Recanto; o degrau é com 8). A Moinhos de 27/12 vai a R$ 763 em 24/12, pela ordem de 14/12.
+
+**Natal (de 31):** 23/12 8, 24/12 9, 25/12 18, 26/12 16. 24/12 segue fechado em 6 quartos.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

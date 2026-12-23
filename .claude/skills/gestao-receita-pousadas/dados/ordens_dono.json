@@ -17639,7 +17639,7 @@
     },
     "2026-12-24": {
      "VK7": 1247.4,
-     "VK2": 1189.32,
+     "VK2": 1036.15,
      "Balcony": 873.0,
      "Q7": 1202.04,
      "Q2": 1213.9,
@@ -17648,7 +17648,7 @@
     },
     "2026-12-25": {
      "VK7": 1672.65,
-     "VK2": 1459.62,
+     "VK2": 1270.41,
      "Balcony": 1053.42,
      "Q7": 1736.28,
      "Q2": 1333.3,
@@ -17657,7 +17657,7 @@
     },
     "2026-12-26": {
      "VK7": 1672.65,
-     "VK2": 1459.62,
+     "VK2": 1270.41,
      "Balcony": 1053.42,
      "Q7": 1736.28,
      "Q2": 1333.3,
@@ -18333,6 +18333,25 @@
       }
      },
      "nota": "Cancelamento Booking 23→25 no próprio dia (3 e 4 livres). Venda King Spa 2 25→27 (Booking), com o desconto que apareceu só na Booking às 01:57 (R$ 685 por noite ao hóspede). King Spa 7 recalculada e enviada às 11:56 BRT; King Spa 2 esgotada, vai no envio automático."
+    },
+    {
+     "em": "2026-12-23T20:52Z",
+     "passo": "escada: King Spa 2 desce em 24/12 (à base) e em 25-26/12 (um degrau)",
+     "quartos": [
+      "VK2"
+     ],
+     "precos": {
+      "2026-12-24": {
+       "VK2": 1036.15
+      },
+      "2026-12-25": {
+       "VK2": 1270.41
+      },
+      "2026-12-26": {
+       "VK2": 1270.41
+      }
+     },
+     "nota": "A reserva 23→25 (Booking) foi remarcada para 30/04/2027 e a 25→27 foi cancelada 2 h depois de feita. Recalculada às 17:53 BRT; o envio imediato não foi feito, vai no automático."
     }
    ],
    "como_desfazer": "Voltar cada noite ao preço de precos_antes (Villa) e retirar a ordem.",

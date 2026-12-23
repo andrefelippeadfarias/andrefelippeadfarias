@@ -25,6 +25,7 @@ Cada item tem data e evidência. Para incluir um item novo: data, o fato, a evid
 ## Valor real pago e vitrine
 | Data | Fato | Evidência |
 |---|---|---|
+| 23/12 | Reserva da Booking sem cartão cancela 3,5 vezes mais: **32%** (47 de 148), contra **9%** (4 de 45) com cartão do hóspede ou outra garantia; com cartão virtual da Booking, 30% (17 de 56). Venda de poucas horas não é venda firme: 3 das reservas de 23/12 caíram cerca de 2 h depois de feitas. | Beds24, reservas da Booking feitas de 01/12 a 23/12, marca "no cc reservation" nos infoItems. |
 | 14/10 | Vitrine ÷ enviado em dia de semana: Recanto **0,63** (R$ 403 na Booking com a Queen 7 a R$ 640) e **0,63** em 15/10 (R$ 504 com R$ 800); Villa **0,53** (R$ 446 com a Balcony a R$ 842). O Recanto está acima dos 0,59 de 08/10 em dia útil: candidato a 0,61–0,63 na revisão de 19/10. | Busca da Booking de 14/10 11:30 BRT (nossos hotéis, 14→15 e 15→16/10). |
 | 08/10 | Vitrine da Booking ÷ preço enviado: Recanto 0,59 em dia útil, 0,57 no feriado e 0,61 no fim de semana; Villa 0,53 em dia útil e no feriado e 0,66 no fim de semana. | Coleta da Booking de 08/10, 5 períodos, contra os preços enviados às 17:01 de 07/10. |
 | 28/09 a 05/10 | Valor real ÷ preço enviado, na Booking: Queen (2) 33–39%; Balcony 39–47%; Queen (7) 42–54%; Double 53%; Villa King Spa (7) 38–41%; Villa King Spa (2) 39%. Airbnb na mesma faixa (39–54%). Expedia bem acima. | Reservas do Beds24 (campo total_cost) contra o user_price. Registro: L123–125, L494–501, L593 e L688. |

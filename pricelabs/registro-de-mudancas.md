@@ -11050,6 +11050,9 @@ Enviado antes → depois (público estimado na Booking):
 | 20/01 | 696 → 1011 (~581) | 1224 → 1264 (~727) | — | — | 1021 → 1096 (~773) | 1135 → 1081 (~763) | — |
 | 21/01 | 696 → 983 (~565) | — | — | 1579 → 1798 (~1034) | 1021 → 1096 (~773) | 1135 → 1081 (~763) | — |
 
+- **Booking às 18:35 (5 min depois do envio):** 23→24, 24→25 e 24→27/12 à venda nas duas pousadas. Preço novo já no ar na Moinhos (24/12 R$ 762; 12/01 R$ 573), Panorâmica II (24/12 R$ 773) e King Spa 7 (24/12 R$ 999; 08→10/01 R$ 1.449). Panorâmica I, Afrodite e Mansão ainda com o antigo; o Beds24 já está certo. Reconferir às 19:53.
+- **King Spa 2 na Booking abaixo do esperado:** 23→24 e 24→25/12 a R$ 558, contra ~R$ 731 pelo enviado da hora (R$ 1.036). Há um desconto só nesse quarto dentro da Booking; quem pode ver e tirar é o dono, na extranet.
+
 - **Como desfazer:** regravar o "antes" de cada noite como % da base e devolver as noites às ordens antigas (`substituida_em_parte`).
 
 ## O que só pode ser feito na tela (passo a passo para você)

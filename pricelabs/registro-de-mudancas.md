@@ -11066,6 +11066,31 @@ Enviado antes → depois (público estimado na Booking):
 ## 23/12/2026, 20:20 — 26/12 continua fechado (dono: "Mantenha fechado dia 26")
 - Nada mudou no Beds24 nem no PriceLabs. A decisão virou a ordem `dono-2026-12-23-26-12-fechado` e a auditoria deixou de pedir a abertura de 26/12.
 
+## 23/12/2026, 21:00 — Mesmo patamar dos concorrentes (dono: "Temos que estar no mesmo valor que nossos concorrentes")
+- **Pedido (20:23):** ver o valor das suítes com banheira dos concorrentes, ficar no mesmo patamar e mostrar antes e depois da sincronização. Ordem `dono-2026-12-23-mesmo-patamar`.
+- **Medição:** suíte com banheira dos 19 hotéis em 11 estadias (209 leituras no total) e as nossas em 11 estadias, antes (20:28) e depois (20:56).
+- **Gravado (20:29 a 20:32):** 157 noites de 24/12 a 21/01, alvo na mediana da lista. Validador com 0 erros. Beds24 conferido às 20:57: 7 quartos certos.
+- **Fora:** noite de hoje, Réveillon (30/12 a 02/01), suítes que já estavam no patamar em 29/12.
+- **Villa travada:** a tarifa antiga 432138662 segura as King Spa abaixo do preço enviado (pendência `villa-tarifas-fixas-2312`). A King Spa 2 do Natal também sofre o desconto da promoção "Feriado panorâmica 2".
+
+Preço por noite na Booking, antes → depois:
+
+| Chegada | Mediana c/ banheira | Mediana s/ banheira | Moinhos | Panorâmica II | Panorâmica I | Afrodite | King Spa 7 | King Spa 2 | Mansão |
+|---|---|---|---|---|---|---|---|---|---|
+| 24/12 | 1828 | 1696 | 762 → 1808 | 773 → 1836 | 774 → 1937 | — → — | 1151 → 2045 | 646 → 1544 | 701 → 1794 |
+| 25/12 | 1998 | 1352 | 973 → 2161 | — → — | 1270 → 2557 | — → — | 1567 → 1701 | 792 → 1260 | 858 → 1343 |
+| 27/12 | 1400 | 881 | 663 → 1400 | 790 → 1657 | 797 → 1659 | 1150 → 1739 | 1360 → 1386 | 1179 → 1355 | 809 → 930 |
+| 29/12 | 1206 | 827 | 1103 → 1158 | 1104 → 1190 | 1100 → 1237 | 1188 → 1362 | 1454 → 1454 | 1449 → 1449 | 1068 → 1068 |
+| 30/12 | 2754 | 2290 | 1799 → 1799 | 1802 → 1802 | 1808 → 1808 | 2425 → 2425 | 2094 → 2094 | 2056 → 2056 | — → — |
+| 01/01 | 2414 | 1725 | 1262 → 1262 | 1265 → 1265 | 1266 → 1266 | 1526 → 1526 | 1929 → 1929 | 1748 → 1748 | 1556 → 1556 |
+| 05/01 | 1104 | 739 | 565 → 1065 | 749 → 1098 | 773 → 1142 | — → — | 820 → 820 | 704 → 704 | 406 → 760 |
+| 08/01 | 1619 | 975 | 957 → 1575 | 1085 → 1601 | 1242 → 1634 | 1480 → 1832 | 1449 → 1449 | — → — | 774 → 1013 |
+| 12/01 | 1081 | 704 | 573 → 1046 | 755 → 1131 | 760 → 1128 | — → — | 805 → 805 | — → — | 386 → 727 |
+| 15/01 | 1493 | 975 | 929 → 1457 | 1126 → 1561 | 1128 → 1556 | 1480 → 1695 | 1353 → 1567 | 1367 → 1369 | 764 → 990 |
+| 19/01 | 1104 | 704 | 607 → 1085 | 731 → 1108 | 772 → 1146 | — → — | 864 → 878 | 753 → 753 | 370 → 711 |
+
+- **Como desfazer:** regravar os preços da entrada de 18:45 (lista, base) e marcar a ordem como encerrada.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

@@ -661,3 +661,5 @@ Cada item tem data e evidência. Para incluir um item novo: data, o fato, a evid
 - **A régua da lista bate com a régua comparável antiga** (mediana de janeiro R$ 1.081 contra R$ 1.066 em 19/01): serve como prova cruzada.
 - **O que medir:** vendas do Recanto em janeiro nas próximas 2 semanas. A Moinhos subiu ~40-60% em dia de semana; se não vender até 04/01, a posição (10%) desce antes do preço da lista.
 - **Leitor barato pode inventar id:** conferir os ids da resposta contra o arquivo da lista antes de usar.
+- **O preço da Villa na Booking não é o que o PriceLabs envia quando há tarifa antiga ligada.** Medir antes e depois do envio mostrou a trava: a King Spa 7 ficou em R$ 820 com o enviado indo de R$ 1.427 a R$ 1.710. Fator público se mede pela tarifa certa (bloco 445484962), não pela mais barata.
+- **O PriceLabs recalcula e envia sozinho minutos depois de mudar a regra por data** (King Spa 7, 23/12, sem recálculo nem sync da skill). Quarto sem cota pode chegar mesmo assim: confira antes de dar como pendente.

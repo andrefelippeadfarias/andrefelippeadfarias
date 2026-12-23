@@ -189,6 +189,17 @@ class TestMinimoDaAlta(unittest.TestCase):
         m = CURVA["minimo_alta"]
         self.assertEqual((m["Recanto"], m["Villa"], m["meses"]), (300000, 250000, [1, 6, 7, 8, 12]))
 
+    def test_reservadas_nao_conta_suite_fechada_a_mao(self):
+        import plano_painel as pp
+
+        def r(lid, ci, n, st="booked"):
+            return {"booking_status": st, "listing_id": lid, "check_in": ci, "no_of_days": n}
+        res = [r("350364___722814", "2026-12-30", 2), r("350364___722813", "2026-12-31", 1),
+               r("350364___722813", "2026-12-29", 2), r("350364___722815", "2026-12-31", 1, "cancelled"),
+               r("350362___722805", "2026-12-31", 1)]
+        self.assertEqual(pp.reservadas(res, "Villa", "2026-12-31"), 2)
+        self.assertEqual(pp.reservadas(res, "Recanto", "2026-12-31"), 1)
+
     def test_meta_do_mes_no_quadro(self):
         import os, sys
         sys.path.insert(0, os.path.join(P.AQUI, "painel_receita"))

@@ -10924,6 +10924,29 @@ Sem recálculo à noite: vai no envio automático da manhã.
 - A King Spa 2 de 25→27/12 segue a R$ 685 só na Booking, com o enviado em R$ 1.270.
 - **Leitor do scan:** passa a ser o `leitor-dados`, com só ferramentas de leitura. O leitor geral chamou `archive_session` por engano, com um id inválido; a chamada falhou e nada foi arquivado.
 
+## 23/12/2026, 08:50 — Rotina completa (07:53)
+
+**Coleta:** 7 quartos recalculados e enviados pelo PriceLabs às 07:42-07:44 (a Moinhos de 23 e 24/12 a R$ 1.202 foi junto); logs só com gravações da API; Beds24 sem movimento novo desde as 04:48, relido às 08:42. A ocupação do mercado do PriceLabs (`get_neighbourhood_data`) devolveu erro 404 em 5 tentativas, com dois anúncios: vale a de 22/12.
+
+**Gravado** (0 erros no validador; conferido na resposta às 08:42; não é D0-D7, vai no envio automático):
+
+| Mudança | Onde | Antes | Depois | Como desfazer |
+|---|---|---|---|---|
+| Escada: 2 vendas novas 31/01→02/02 (Booking), 3/7 vendidas | King Spa 7, 31/01 | R$ 1.040 | R$ 1.096 (+5%) | "Volte a King Spa 7 de 31/01 para +10%" |
+| Idem, 2/7 vendidas | King Spa 7, 01/02 | R$ 917 | R$ 1.002 (+9%) | "Volte a King Spa 7 de 01/02 para -3%" |
+
+**Não gravado:** Mansão 27/12 de R$ 1.199 para R$ 1.280 (Regra G). Motivo: 0/6 vendida a 4 dias, muito atrás da curva, e a Villa com índice 0,71 contra o mercado em D3-D7; já está a 81% da King Spa livre mais barata.
+
+**Natal (de 31):** 23/12 9, 24/12 11, 25/12 18, 26/12 16. Preços mantidos: o p25 com hidro de 23→25 voltou a R$ 695 (R$ 656 às 04:57) e a mediana segue em R$ 972. King Spa 2 de 25→27/12 ainda a R$ 685 só na Booking.
+
+**Réveillon 30/12→01/01 (medição diária da ordem de 12/12):** 11 hotéis contra a última medição de cada um: 6 iguais, 2 subiram e 3 baixaram, média -0,2%. A Villa não sobe. Por noite: p25 R$ 931, mediana R$ 1.530, p75 R$ 2.025 (48 hotéis com hidro); 30→03 mediana R$ 1.500. Nós: Moinhos R$ 1.799, Panorâmicas R$ 1.802-1.808, Afrodite R$ 2.425, King Spa R$ 2.056-2.094. Confirmados R$ 53.291; controle de amanhã é R$ 65 mil.
+
+**Painel:** 11 arquivos. A linha do Réveillon da Villa contava as 3 Mansões fechadas à mão como vendidas (12 de 15); agora conta só reserva confirmada (9 de 15). A lista do PriceLabs ainda não trazia as reservas de ontem à tarde em diante, então a receita do painel está um pouco abaixo do real.
+
+**Testes:** 682 OK.
+
+**Lote do Beds24 (dono):** 36 itens, 33 urgentes (24/12 e 26/12 abertos, estadia máxima 3 em 23, 24 e 29/12).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

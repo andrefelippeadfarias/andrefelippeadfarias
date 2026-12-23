@@ -2203,9 +2203,9 @@
       "responsavel": "dono",
       "desde": "2026-12-22",
       "urgencia": "1",
-      "atualizado_em": "2026-12-22",
+      "atualizado_em": "2026-12-23",
       "id": "natal-travas-2212",
-      "texto": "URGENTE, tela do Beds24 (Inventory → Calendar): 24/12 Override None (6 quartos, menos a Afrodite, que vai pelo PriceLabs); 23 e 24/12 Max Stay 3 (7 quartos); 26/12 Override None (6 quartos; estava aberto e foi fechado à mão em 15/12: confirmar o motivo); 29/12 Max Stay 3 (7 quartos). O dono liberou 1 diária em 23 e 24/12 (22/12 ~11:18, ordem dono-2026-12-22-natal-uma-diaria): a estadia mínima 1 já foi gravada e enviada pelo PriceLabs. Sem o None em 24/12, 23→24 e 24→25 continuam fora da Booking nos outros 6 quartos. | 22/12 ~11:30, dono: \"Pode abrir vc mesmo por api .\" Autorizado, mas sem permissão: a chave do Beds24 só tem read:bookings, read:inventory e read:properties, e o PriceLabs recusa chegada e saída por data sem a personalização ligada na tela (erro 400, testado na Panorâmica II). Caminho: o dono gera um invite code no Beds24 (inventory, read e write) e salva como segredo de rede do ambiente PriceLabs, host api.beds24.com, cabeçalho code, sem prefixo. Depois: `BEDS24_INVITE_CODE=segredo-de-rede python3 scripts/beds24.py editar-lote --plano <lote> --aplicar` (33 itens simulados: 24/12 e 26/12 None, máxima 3 em 23, 24 e 29/12) e a King Spa 7 de hoje com numAvail 0, se ainda estiver à venda e a Villa seguir cheia."
+      "texto": "URGENTE, tela do Beds24 (Inventory → Calendar): 24/12 Override None (6 quartos, menos a Afrodite, que vai pelo PriceLabs); 23 e 24/12 Max Stay 3 (7 quartos); 26/12 Override None (6 quartos; estava aberto e foi fechado à mão em 15/12: confirmar o motivo); 29/12 Max Stay 3 (7 quartos). O dono liberou 1 diária em 23 e 24/12 (22/12 ~11:18, ordem dono-2026-12-22-natal-uma-diaria): a estadia mínima 1 já foi gravada e enviada pelo PriceLabs. Sem o None em 24/12, 23→24 e 24→25 continuam fora da Booking nos outros 6 quartos. | 22/12 ~11:30, dono: \"Pode abrir vc mesmo por api .\" Autorizado, mas sem permissão: a chave do Beds24 só tem read:bookings, read:inventory e read:properties, e o PriceLabs recusa chegada e saída por data sem a personalização ligada na tela (erro 400, testado na Panorâmica II). Caminho: o dono gera um invite code no Beds24 (inventory, read e write) e salva como segredo de rede do ambiente PriceLabs, host api.beds24.com, cabeçalho code, sem prefixo. Depois: `BEDS24_INVITE_CODE=segredo-de-rede python3 scripts/beds24.py editar-lote --plano <lote> --aplicar` (33 itens simulados: 24/12 e 26/12 None, máxima 3 em 23, 24 e 29/12) e a King Spa 7 de hoje com numAvail 0, se ainda estiver à venda e a Villa seguir cheia. | 23/12 17:58: 24/12 aberto pelo dono na tela (7 quartos em none). 17:59: escrita por API liberada (código de convite do dono) e estadia máxima 3 gravada e conferida em 23 e 24/12 nos 7 quartos. FALTA: resposta do dono sobre 26/12 (fechado à mão em 15/12) e estadia máxima 3 em 29/12, que não estava na lista autorizada."
     },
     {
       "responsavel": "dono",
@@ -2221,6 +2221,13 @@
       "desde": "2026-12-23",
       "urgencia": 1,
       "texto": "Booking: de 01/12 a 23/12, 148 de 249 reservas entraram com a marca 'no cc reservation' (sem cartão) e 47 foram canceladas (32%); com cartão virtual da Booking, 17 de 56 (30%); com cartão do hóspede ou outra garantia, 4 de 45 (9%). Em 23/12, 5 das 6 primeiras reservas do dia caíram no mesmo dia, 3 delas cerca de 2 h depois de feitas. Decisão do dono na extranet: exigir cartão (ou tarifa não reembolsável) nas datas de festa. A skill não entra na extranet."
+    },
+    {
+      "id": "beds24-acesso-amplo-2312",
+      "responsavel": "dono",
+      "desde": "2026-12-23",
+      "urgencia": 2,
+      "texto": "O código de convite do Beds24 de 23/12 deu acesso total (reservas, dados pessoais dos hóspedes, financeiro, propriedades, contas e canais, leitura e escrita). A skill só precisa de Inventory (leitura e escrita) e usa só isso: nunca altera reservas, hóspedes, contas nem canais. Recomendado: o dono gerar outro código só com Inventory, para guardar como segredo do ambiente, e depois apagar este acesso no Beds24 (Settings, Marketplace, API)."
     }
   ],
   "versao": "2026-11-12T13"

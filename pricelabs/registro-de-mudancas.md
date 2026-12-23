@@ -11002,6 +11002,14 @@ A rotina das 13:53 leu e validou, mas a sessão reiniciou antes de gravar. As gr
 
 **Natal (de 31):** 23/12 8, 24/12 9, 25/12 18, 26/12 16. 24/12 segue fechado em 6 quartos.
 
+## 23/12/2026, 18:00 — Beds24: 24/12 aberto pelo dono e estadia máxima 3 em 23 e 24/12
+
+- **24/12:** o dono abriu na tela. Entre 17:53 e 17:58 o override passou de noCheckInOrCheckOut para none nos 6 quartos; os 7 estão abertos para entrada e saída.
+- **Escrita por API liberada:** o dono gerou o código de convite do Beds24 e mandou no chat ("Gerei a token invite para o Beds24"). Trocado pelo acesso de escrita, guardado fora do repositório, no contêiner da sessão. Se o contêiner for trocado, é preciso um código novo. O acesso veio com permissão total (reservas, hóspedes, financeiro, contas e canais); a skill usa só o calendário. Pendência `beds24-acesso-amplo-2312`.
+- **1ª gravação pela API do Beds24** (dono, 22/12: "Pode abrir vc mesmo por api", item 2 da lista daquele dia): estadia máxima de 2 para 3 noites em 23 e 24/12, nos 7 quartos. Simulada, aplicada e relida às 17:59: 7 de 7 conferidos. Abre as estadias de 3 noites, como 24→27.
+- **Não mexido:** 26/12 segue fechado para entrada e saída em 6 quartos. Foi fechado à mão em 15/12, e o dono ainda não disse se foi de propósito. Fechado, ele impede 24→26, 23→26 e entrada em 26/12.
+- **Como desfazer:** "Volte a estadia máxima de 23 e 24/12 para 2".
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

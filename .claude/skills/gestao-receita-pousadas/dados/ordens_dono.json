@@ -17691,31 +17691,31 @@
      "Afrodite": 1377.6
     },
     "2026-12-24": {
-     "VK7": 1653.75,
-     "VK2": 1198.33,
-     "Balcony": 1006.86,
-     "Q7": 1383.3,
-     "Q2": 1402.95,
-     "Double": 1406.24,
-     "Afrodite": 1377.6
+     "VK7": 2938.95,
+     "VK2": 2865.18,
+     "Balcony": 2578.26,
+     "Q7": 3281.76,
+     "Q2": 3333.25,
+     "Double": 3515.6,
+     "Afrodite": 4183.2
     },
     "2026-12-25": {
-     "VK7": 2220.75,
-     "VK2": 1468.63,
-     "Balcony": 1216.38,
-     "Q7": 2003.4,
-     "Q2": 1333.3,
-     "Double": 2316.16,
-     "Afrodite": 1831.2
+     "VK7": 3298.05,
+     "VK2": 3126.47,
+     "Balcony": 2054.46,
+     "Q7": 4455.18,
+     "Q2": 4457.6,
+     "Double": 4456.54,
+     "Afrodite": 4687.2
     },
     "2026-12-26": {
-     "VK7": 2220.75,
-     "VK2": 1468.63,
-     "Balcony": 1216.38,
-     "Q7": 2003.4,
-     "Q2": 1333.3,
-     "Double": 2099.02,
-     "Afrodite": 2200.8
+     "VK7": 3231.9,
+     "VK2": 3108.45,
+     "Balcony": 2042.82,
+     "Q7": 4436.1,
+     "Q2": 4437.7,
+     "Double": 4435.86,
+     "Afrodite": 4653.6
     }
    },
    "base_apos_reserva": {
@@ -18515,6 +18515,12 @@
      "por": "dono-2026-12-23-lista-concorrentes",
      "texto": "Vamos sempre trabalhar nessa lista de concorrentes [...] Refaça toda a precifocacao para os próximos 30 dias",
      "parte": "24 a 26/12: um degrau de +15% pela lista. A escada continua: venda sobe um degrau, cancelamento desce um degrau, nunca abaixo da base. Limites do Natal inalterados."
+    },
+    {
+     "em": "2026-12-23",
+     "por": "dono-2026-12-23-mesmo-patamar",
+     "texto": "Temos que estar no mesmo valor que nossos concorrentes",
+     "parte": "24 a 26/12: preço na mediana da lista; a descida do Natal acabou"
     }
    ]
   },

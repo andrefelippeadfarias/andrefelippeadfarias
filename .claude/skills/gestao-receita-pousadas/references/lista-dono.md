@@ -39,6 +39,6 @@ Confira os ids contra o arquivo antes de juntar (em 23/12 um leitor devolveu ids
 
 ## Rotina
 - **Completa:** leia a lista, rode `lista_dono.py ancora --de <amanhã> --ate <última noite lida>`, inclua em `noites` da ordem as noites novas lidas, e o `rotina.py preparar` traz "Preço pela lista do dono" com `plano_lista.json` validado. Grave uma chamada por vez, recalcule e envie D1 a D7.
-- **Leve:** o `rotina.py leve` calcula só as noites com venda ou cancelamento. Não rode o plano inteiro duas vezes no dia: o limite de subida é por rodada.
+- **Leve:** o `rotina.py leve` muda só o quarto e a noite com venda ou cancelamento depois da última gravação (`gravado_em`); quem vendeu sobe até o preço da suíte de cima do Recanto, sem empurrar as que não venderam. Não rode o plano inteiro duas vezes no dia: o limite de subida é por rodada.
 - **Depois de gravar:** atualize `dados/lista_dono_plano_gravado.json` e, nas noites de Natal, `precos_enviados` da ordem do Natal.
 - O motor de pace não mexe nas noites da ordem. Nas outras, ele usa a âncora, que vem desta lista enquanto a leitura tiver até 10 dias.

@@ -11055,6 +11055,14 @@ Enviado antes → depois (público estimado na Booking):
 
 - **Como desfazer:** regravar o "antes" de cada noite como % da base e devolver as noites às ordens antigas (`substituida_em_parte`).
 
+## 23/12/2026, 20:15 — Rotina leve das 19:53
+- **Vendas depois do reajuste pela lista:** Moinhos 24→25/12 (Booking, 18:46, R$ 587) e King Spa 7 24→27/12 (Booking, 18:55, R$ 1.559). Sem cancelamento e sem mudança manual.
+- **Gravado (20h):** King Spa 7 sobe um degrau: 24/12 R$ 1.436 → R$ 1.654 (público ~R$ 1.167); 25 e 26/12 R$ 1.928 → R$ 2.221 (~R$ 1.567). Validado (0 erros), recalculada e enviada às 20:11, conferida no Beds24 às 20:12. A Moinhos não sobe: já está encostada na Panorâmica II, que não vendeu.
+- **Booking às 20:00:** preço novo no ar em todas as suítes conferidas (24→25/12 e 08→10/01). A King Spa 2 segue abaixo do esperado: 24/12 a R$ 646, contra ~R$ 846.
+- **Promoção da Booking na Villa:** "Feriado panorâmica 2 - 21/19" aparece em 14 reservas da King Spa 7 e da King Spa 2 desde 17/12 (10 ativas), para noites de 18 a 26/12. A King Spa 7 24→27/12 entrou por ela a R$ 520 por noite; o esperado era ~R$ 811. Só o dono desliga (`pendencias.json`, `villa-promo-feriado-panoramica-2`).
+- **Natal (de 31):** 23/12 8, 24/12 12, 25/12 19, 26/12 17. **Réveillon:** R$ 54.668 de R$ 150 mil; ponto de controle de 24/12 é R$ 65 mil.
+- **Skill:** na rotina leve, a lista só muda o quarto que vendeu, e venda anterior à última gravação não conta de novo. Quadro "Plano em vigor" do painel passou a citar a lista. Painel atualizado (10 conjuntos).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

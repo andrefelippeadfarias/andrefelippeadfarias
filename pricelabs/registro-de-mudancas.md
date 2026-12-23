@@ -10895,6 +10895,35 @@ Sem recálculo à noite: vai no envio automático da manhã.
 - **King Spa 2, 25→27/12: caiu 23,6% só na Booking,** nas duas tarifas (432138662: R$ 1.829 → R$ 1.397; 445484962: R$ 1.792 → R$ 1.369), confirmado em duas leituras. O enviado não mudou (price1 R$ 1.270 no Beds24, sem gravação nos logs do PriceLabs) e em 27/12 a mesma suíte segue na razão normal (0,72). A razão nova é 0,54, dentro de `booking_razao_alerta` (0,42 a 0,72). Causa não identificada: desconto da Booking ou promoção na extranet, onde a skill não entra. Efeito: a Mansão (R$ 743) aparece mais cara que a King Spa 2.
 - **Decisão:** segurar os preços; reler a King Spa 2 às 04:53 e às 07:53.
 
+## 23/12/2026, 05:00 — Avaliação noturna do Natal (04:53)
+
+**Beds24 desde as 01:48:**
+- Natal: nada novo.
+- King Spa 7 31/01→02/02 (Booking): 2 novas; 3/7 em 31/01 e 2/7 em 01/02. O passo de pace fica para as 07:53.
+- Alertas de segurança: só o conhecido "reserva sem valor".
+
+**Nenhum preço mudou.**
+
+**Natal (vendidas de 31):** 23/12 9, 24/12 11, 25/12 18, 26/12 16.
+
+**Vitrine da Booking às 04:57 (por noite) contra o mercado (lista de 50 hotéis com hidro; 0 erros):**
+
+| | 23→25/12 | 25→27/12 |
+|---|---|---|
+| Hotéis com hidro: p25 / mediana | R$ 656 / R$ 972 | R$ 625 / R$ 984 |
+| Moinhos | R$ 584 | R$ 844 |
+| Panorâmica II | R$ 669 | esgotada |
+| Panorâmica I | R$ 672 | R$ 1.100 |
+| King Spa 7 | R$ 993 | R$ 1.180 |
+| King Spa 2 | esgotada em 23/12 | R$ 685 (R$ 896 até as 22:55) |
+| Hotéis sem hidro: p25 / mediana | R$ 533 / R$ 632 | R$ 461 / R$ 507 |
+| Mansão | R$ 607 | R$ 743 |
+
+- 23→24/12 (1 noite): p25 R$ 480, mediana R$ 748; só a Afrodite à venda (R$ 759), nenhum quarto da Villa.
+- O p25 de 23→25 caiu de R$ 716 para R$ 656 na lista de 50 e ficou igual (R$ 723) no scan de sempre; a mediana não mudou. Uma leitura só: conferir às 07:53 antes de mexer.
+- A King Spa 2 de 25→27/12 segue a R$ 685 só na Booking, com o enviado em R$ 1.270.
+- **Leitor do scan:** passa a ser o `leitor-dados`, com só ferramentas de leitura. O leitor geral chamou `archive_session` por engano, com um id inválido; a chamada falhou e nada foi arquivado.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

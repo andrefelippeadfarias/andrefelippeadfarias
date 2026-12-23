@@ -1,6 +1,6 @@
 # Scan de Natal na Booking (dono, 16/12; até 26/12/2026)
 
-Ordem `dono-2026-12-16-natal-decrescente` (com a alteração "dentro das categorias" de 16/12): em **toda rotina (5 por dia)** até 26/12, um scan dos concorrentes nas noites de Natal, pelo leitor barato (`Agent`, `subagent_type: "general-purpose"`, `model: "haiku"`), com o prompt abaixo. Guarde a resposta em `<rascunho>/natal_scan.json` e rode:
+Ordem `dono-2026-12-16-natal-decrescente` (com a alteração "dentro das categorias" de 16/12): em **toda rotina (5 por dia)** até 26/12, um scan dos concorrentes nas noites de Natal, pelo leitor barato (`Agent`, `subagent_type: "leitor-dados"`; desde 23/12, para o leitor só ter ferramentas de leitura: às 04:53 o "general-purpose" tentou arquivar uma sessão por engano, sem efeito), com o prompt abaixo. Guarde a resposta em `<rascunho>/natal_scan.json` e rode:
 
     python3 scripts/natal_categoria.py faixas --scan <rascunho>/natal_scan.json
     python3 scripts/natal_categoria.py avaliar --scan <rascunho>/natal_scan.json --precos <precos.json> --fator Recanto=<x> Villa=<y>

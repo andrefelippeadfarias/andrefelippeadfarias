@@ -87,6 +87,9 @@ def precos_quartos(inv, quartos, noites):
                       for q in quartos)
 
 
+LISTA = "dono-2026-12-23-lista-concorrentes"
+
+
 def quadro(ordens, inv, res, hoje, curva, cfg, fp, meses=()):
     L = []
 
@@ -115,6 +118,15 @@ def quadro(ordens, inv, res, hoje, curva, cfg, fp, meses=()):
                        if m.get("diaria_necessaria") and m.get("diaria_de_hoje")),
               "Valor da reserva por noite, já com os descontos da Booking e antes da comissão, se a lotação chegar à meta (67% a 70%).",
               "ruim" if any((m.get("diaria_necessaria") or 0) > 1.25 * (m.get("diaria_de_hoje") or 1e9) for m in ms) else "atencao")
+    lista = ordens.get(LISTA) or {}
+    na_lista = [s for s in lista.get("noites") or [] if hoje.isoformat() < s <= (hoje + dt.timedelta(30)).isoformat()]
+    if na_lista:
+        fds = [s for s in na_lista if dt.date.fromisoformat(s).weekday() in (4, 5) and s >= "2027-01-03"]
+        sem = [s for s in na_lista if s not in fds and s >= "2027-01-03"]
+        linha("lista-dono", f"Preço de {pv.dia(na_lista[0])} a {pv.dia(na_lista[-1])}, pela sua lista de concorrentes",
+              " · ".join(f"{n} {precos_quartos(inv, ['Q7'], ns)}" for n, ns in (("Semana:", sem), ("Fim de semana:", fds)) if ns) or None,
+              "19 hotéis escolhidos em 23/12. Entramos na parte de baixo da lista: 17 deles têm nota 9,1 ou mais.",
+              "Sobe conforme as suítes vendem. A lista é relida às segundas e quintas; nada passa dos seus limites.", "bom")
     natal = [s for s in ("2026-12-23", "2026-12-24") if s >= hoje.isoformat()]
     if natal:
         v = {s: [pv.vendidas(inv, pz, s) or 0 for pz in ("Recanto", "Villa")] for s in natal}
@@ -122,7 +134,7 @@ def quadro(ordens, inv, res, hoje, curva, cfg, fp, meses=()):
         linha("natal", "Natal, 23 e 24/12", precos_quartos(inv, ["Q7", "VK7", "Balcony"], natal),
               " ".join(f"{pv.dia(s)}: {sum(x)} de 31 suítes ({x[0]} no Recanto, {x[1]} na Villa)." for s, x in v.items())
               + ("" if len(abertos) >= 7 else f" A entrada e a saída em 24/12 estão fechadas em {7 - len(abertos)} quartos."),
-              "1 diária liberada em 22/12. O preço do Recanto fica na base até a lotação chegar perto do mercado.",
+              "1 diária liberada em 22/12. O preço segue a lista de concorrentes e sobe um degrau no quarto que vende.",
               "ruim" if len(abertos) < 7 else "atencao")
     mr = (ordens.get("dono-2026-12-22-escopo-lotacao") or {}).get("meta_reveillon")
     if mr and hoje.isoformat() <= mr["noites"][-1]:
@@ -154,21 +166,22 @@ def quadro(ordens, inv, res, hoje, curva, cfg, fp, meses=()):
         esp = sum((pv.esperado(curva, "Recanto", dt.date.fromisoformat(s), (dt.date.fromisoformat(s) - hoje).days) or 0) * 16 for s in ns)
         vend = sum(d["vendidas"] for d in ds)
         subiu = sum(1 for d in ds if d["degrau_atual"] > 0)
-        linha("fds-recanto", "Fins de semana do Recanto, janeiro e fevereiro", precos_quartos(inv, ["Q7", "Q2", "Double"], ns),
+        linha("fds-recanto", f"Fins de semana do Recanto, {pv.dia(min(ns))} a {pv.dia(max(ns))}", precos_quartos(inv, ["Q7", "Q2", "Double"], ns),
               f"{vend} suítes-noite vendidas em {len(ns)} noites; pela nossa curva caberiam {round(esp)}. "
               + ("Nenhuma noite subiu de degrau ainda." if not subiu else f"{subiu} noite(s) já subiram de degrau."),
               "Abre perto do mercado e sobe com 8, 10 e 12 das 16 suítes vendidas na noite. Fora: 22 a 24/01 e Carnaval.",
               "bom" if vend >= 0.9 * esp else "atencao" if vend >= 0.7 * esp else "ruim")
     ent = next((o for o in ordens.values() if isinstance(o.get("entrada"), dict) and (o.get("ate") or "") >= hoje.isoformat()), None)
     if ent:
-        sem = [s for s in ent["noites"] if s >= hoje.isoformat() and dt.date.fromisoformat(s).weekday() not in (4, 5)]
+        sem = [s for s in ent["noites"] if s >= hoje.isoformat() and s not in (ent.get("pela_lista") or []) and dt.date.fromisoformat(s).weekday() not in (4, 5)]
+    if ent and sem:
         lot = {pz: sum(1 for s in sem if (pv.vendidas(inv, pz, s) or 0) >= 5) for pz in ("Recanto", "Villa")}
-        linha("entrada-janeiro", "Dias de semana de janeiro, preço de entrada",
+        linha("entrada-janeiro", f"Dias de semana de {pv.dia(min(sem))} a {pv.dia(max(sem))}, preço de entrada",
               f"Moinhos {pv.reais(ent['entrada']['Q7']['sem'])} · Mansão {pv.reais(ent['entrada']['Balcony']['sem'])}",
               f"{lot['Recanto']} de {len(sem)} noites do Recanto e {lot['Villa']} da Villa já têm 5 suítes vendidas e voltaram ao preço normal.",
               "Sobe quando a pousada chega a 30% na noite. Em 10/01 decide se o teste continua.", "atencao")
     ks = (ordens.get("dono-2026-12-21-plano-faturamento") or {}).get("king_spa_7_semana_janeiro") or {}
-    ns = [s for s in ks.get("noites") or [] if s >= hoje.isoformat()]
+    ns = [s for s in ks.get("noites") or [] if s >= hoje.isoformat() and s not in na_lista]
     if ns:
         linha("king-spa", "King Spa 7, dias de semana de janeiro", precos_quartos(inv, ["VK7"], ns),
               f"{len(ns)} noites com a venda à frente da nossa curva; +7% aprovado em 21/12.",

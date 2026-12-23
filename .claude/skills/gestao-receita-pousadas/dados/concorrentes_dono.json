@@ -1,0 +1,140 @@
+{
+ "_doc": "Lista de concorrentes do dono (23/12/2026, 20 telas da Booking, 19 hotéis; a Dom Alfredo José veio duas vezes). É a régua de preço da skill: a âncora de mercado sai SÓ destes hotéis (ordem dono-2026-12-23-lista-concorrentes). Só o dono inclui ou tira hotel.",
+ "ordem_id": "dono-2026-12-23-lista-concorrentes",
+ "atualizado_em": "2026-12-23",
+ "hoteis": [
+  {
+   "id": 461243,
+   "nome": "Pousada D'Biagy Premium",
+   "nota": 9.2,
+   "estrelas": 5,
+   "bairro": "Capivari"
+  },
+  {
+   "id": 1074675,
+   "nome": "Carballo Hotel & Spa",
+   "nota": 9.7,
+   "estrelas": 4,
+   "bairro": null
+  },
+  {
+   "id": 319979,
+   "nome": "Pousada Annecy",
+   "nota": 8.5,
+   "estrelas": null,
+   "bairro": "Capivari"
+  },
+  {
+   "id": 16083652,
+   "nome": "06- Chale com piscina privativa Monte Lorobell",
+   "nota": 9.8,
+   "estrelas": null,
+   "bairro": null
+  },
+  {
+   "id": 282062,
+   "nome": "Pousada D'Biagy Raízes",
+   "nota": 9.6,
+   "estrelas": 5,
+   "bairro": "Capivari"
+  },
+  {
+   "id": 586142,
+   "nome": "Pousada Luis XV",
+   "nota": 9.4,
+   "estrelas": 5,
+   "bairro": "Capivari"
+  },
+  {
+   "id": 13952548,
+   "nome": "Pousada Murano",
+   "nota": 9.7,
+   "estrelas": 5,
+   "bairro": "Capivari"
+  },
+  {
+   "id": 266611,
+   "nome": "Chateau La Villette",
+   "nota": 9.5,
+   "estrelas": 4,
+   "bairro": null
+  },
+  {
+   "id": 568623,
+   "nome": "Pousada La Sierra",
+   "nota": 9.2,
+   "estrelas": null,
+   "bairro": "Capivari"
+  },
+  {
+   "id": 348210,
+   "nome": "L.A.H. Hostellerie",
+   "nota": 9.8,
+   "estrelas": 5,
+   "bairro": null
+  },
+  {
+   "id": 7505893,
+   "nome": "Pousada Boutique Figueira da Serra",
+   "nota": 9.3,
+   "estrelas": 5,
+   "bairro": "Jardim do Embaixador"
+  },
+  {
+   "id": 1099879,
+   "nome": "Pousada Itália Moderna",
+   "nota": 9.2,
+   "estrelas": 4,
+   "bairro": "Capivari"
+  },
+  {
+   "id": 379227,
+   "nome": "Pousada Jardon (só adultos)",
+   "nota": 9.2,
+   "estrelas": null,
+   "bairro": null
+  },
+  {
+   "id": 330727,
+   "nome": "Pousada Dom Alfredo José",
+   "nota": 9.5,
+   "estrelas": null,
+   "bairro": null
+  },
+  {
+   "id": 9221250,
+   "nome": "Pousada Bliss House",
+   "nota": 8.3,
+   "estrelas": 4,
+   "bairro": null
+  },
+  {
+   "id": 9797293,
+   "nome": "Pousada Ville Le Mont",
+   "nota": 9.6,
+   "estrelas": null,
+   "bairro": null
+  },
+  {
+   "id": 7601403,
+   "nome": "Bela Vista Chalé",
+   "nota": 9.6,
+   "estrelas": null,
+   "bairro": null
+  },
+  {
+   "id": 390598,
+   "nome": "Caminho das Pedras Pousada de Charme",
+   "nota": 9.1,
+   "estrelas": 4,
+   "bairro": null
+  },
+  {
+   "id": 7646879,
+   "nome": "DOM Hotel",
+   "nota": 9.3,
+   "estrelas": 4,
+   "bairro": null
+  }
+ ]
+}

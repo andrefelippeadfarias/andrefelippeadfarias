@@ -687,6 +687,117 @@
    "sabado_saida": "noCheckIn",
    "noites_fora": {},
    "nota": "Dono 16/11 ~20:05 BRT ('Na verdade só venda onde tem uma janela. A preocupação é onde temos janelas, temos que vender as janelas.'; ordem dono-2026-11-16-vender-janelas). Janela = unidade livre que nenhuma estadia válida vende com a regra normal (Beds24 stayThrough: estadia mínima e máxima em cada noite, chegada/saída), estadias de até estadia_maxima_simulada noites, de hoje a hoje + horizonte_dias. Abre o mínimo, sem preço: domingo a sexta 1 diária; sábado entrada no sábado (sabado_entrada), com estadia 2 se o domingo tem livres, senão 1; sexta com o sábado com menos livres, saída no sábado (sabado_saida) e 1 diária na sexta. Só com presas >= livres da vizinha de risco (sexta: o sábado; sábado: a sexta; trava_fragmentacao), senão 'a observar'. Nunca em pacote (Natal e Ano Novo), nas noites da ordem do Réveillon, no sábado de festa, em blackout ou noite esgotada, em noite congelada, nem nas noites_fora ({quarto: [datas]}); feriado pode. Afrodite só estadia (quartos_so_estadia: o envio do PriceLabs dela leva chegada/saída ao Beds24; sábado e sexta dela ficam 'a observar'). Volta à regra sozinha quando a janela some. Aplicada por vender_janelas.py, calendario_12m.py (plano, --so-estadia, auditar, lotes do Beds24, --janelas-json), validar_plano.py (janela_prova), beds24.py editar-lote (override_antes, num_avail_antes) e pace.py plano --janelas. ativa false volta tudo ao comportamento de antes (a regra fecha o que estiver aberto)."
+  },
+  "lista_dono": {
+   "nota": "Dono, 23/12: 'Vamos sempre trabalhar nessa lista de concorrentes [...] trabalhar encima dessas lista para fazer nossa precipitação'. Percentil da lista em que cada suíte entra (hidro contra hidro; Mansão contra quarto sem hidro). Entramos na base da lista porque a Villa tem nota 8,4 e o Recanto ainda não tem nota na Booking, e a lista tem 9,1 ou mais em 17 de 19 hotéis. Rever quando a nota mudar.",
+   "ordem_id": "dono-2026-12-23-lista-concorrentes",
+   "posicao": {
+    "Q7": 15,
+    "Q2": 20,
+    "Double": 25,
+    "Afrodite": 45,
+    "VK7": 35,
+    "VK2": 32,
+    "Balcony": 40
+   },
+   "entrada": {
+    "suites": [
+     "Q7",
+     "Balcony"
+    ],
+    "ate_ocupacao": 0.3,
+    "posicao": {
+     "Q7": 10,
+     "Balcony": 25
+    }
+   },
+   "escada_pontos": 20,
+   "recuo": {
+    "ocupacao": 0.3,
+    "faixas": [
+     {
+      "dias": 3,
+      "pontos": 10
+     },
+     {
+      "dias": 7,
+      "pontos": 5
+     }
+    ]
+   },
+   "subida_max": {
+    "3": 0.15,
+    "7": 0.2
+   },
+   "descida_max_perto": 0.25,
+   "fator_publico": {
+    "Recanto": 0.575,
+    "Villa": 0.7056
+   },
+   "fator_por_data": [
+    {
+     "quarto": "Q7",
+     "de": "2026-12-24",
+     "ate": "2026-12-24",
+     "fator": 0.551
+    },
+    {
+     "quarto": "Q7",
+     "de": "2026-12-25",
+     "ate": "2026-12-26",
+     "fator": 0.486
+    }
+   ],
+   "mantidas": [
+    {
+     "de": "2026-12-30",
+     "ate": "2026-12-31",
+     "motivo": "Réveillon: já entre os 25% mais baratos da lista e sem venda de pacote; sobe com venda (dono-2026-12-21-reveillon-recanto e dono-2026-12-12-reveillon-ultimos-10-dias)"
+    },
+    {
+     "de": "2027-01-01",
+     "ate": "2027-01-02",
+     "quartos": [
+      "VK7",
+      "VK2",
+      "Balcony"
+     ],
+     "motivo": "A tarifa antiga da Booking (432138662) não segue o enviado da Villa em 01 e 02/01; ao hóspede já sai perto de 30% da lista; Mansão segue a ordem do Réveillon (dono-2026-11-16-reveillon-250k)"
+    }
+   ],
+   "ordem_por_data": [
+    {
+     "de": "2026-12-24",
+     "ate": "2026-12-26",
+     "ordem_id": "dono-2026-12-16-natal-decrescente"
+    }
+   ],
+   "subida_max_geral": 0.6,
+   "tolerancia": 0.03,
+   "ordem_abaixo_do_minimo": [
+    {
+     "quarto": "Q7",
+     "de": "2027-01-03",
+     "ate": "2027-01-31",
+     "tipo": "semana",
+     "ordem_id": "dono-2026-12-18-suite-entrada-janeiro"
+    },
+    {
+     "quarto": "Balcony",
+     "de": "2027-01-03",
+     "ate": "2027-01-31",
+     "tipo": "semana",
+     "ordem_id": "dono-2026-12-18-suite-entrada-janeiro"
+    }
+   ],
+   "subida_max_por_data": [
+    {
+     "de": "2027-01-01",
+     "ate": "2027-01-02",
+     "max": 0.15,
+     "motivo": "Só vendem dentro do pacote 30→03, ainda sem venda no Recanto: um degrau, e o próximo com a primeira venda"
+    }
+   ]
   }
  },
  "feriados": [

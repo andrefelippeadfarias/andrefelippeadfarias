@@ -7,9 +7,11 @@ noite é estimado por hotel: "a partir de" da noite × (com hidro ÷ "a partir d
 
 Uso:
   python3 lista_dono.py regua  --de AAAA-MM-DD --ate AAAA-MM-DD            # percentis por noite, com e sem hidro
-  python3 lista_dono.py plano  --hoje AAAA-MM-DD --inventario inv.json --saida plano.json [--de ...] [--ate ...]
+  python3 lista_dono.py plano  --hoje AAAA-MM-DD --de ... --ate ... --inventario inv.json --saida plano.json
+                               [--noites AAAA-MM-DD ...]                   # rotina leve: só as noites com venda ou cancelamento
   python3 lista_dono.py ancora --de ... --ate ...                          # leva a régua a dados/ancora_mercado.json
-Não grava nada no PriceLabs: o plano passa pelo validar_plano.py.
+O plano inteiro roda 1 vez por dia (rotina completa): o limite de subida e de descida é por rodada. O inventário precisa do
+price1 (`beds24.py inventario --precos`). Não grava nada no PriceLabs: o plano passa pelo validar_plano.py.
 """
 from __future__ import annotations
 
@@ -178,11 +180,14 @@ def piso_da_noite(cfg: dict, par: dict, q: str, d: date, oid: str, entrada: bool
     return (float(quarto["min"]), oid, "mínimo do anúncio") if quarto["min"] > duro else (duro, oid, origem)
 
 
-def plano(cfg: dict, lista: dict, precos: dict, inv: dict, hoje: date, de: date, ate: date) -> tuple[list, list]:
+def plano(cfg: dict, lista: dict, precos: dict, inv: dict, hoje: date, de: date, ate: date,
+          so: set | None = None) -> tuple[list, list]:
     par = cfg["parametros"]["lista_dono"]
     itens, quadro = [], []
     for d in noites(max(de, hoje + timedelta(days=1)), ate):
         ds = d.isoformat()
+        if so and ds not in so:
+            continue
         r = regua(precos, lista, cfg, d)
         if not r:
             quadro.append((ds, None, "sem leitura da lista")); continue
@@ -213,6 +218,30 @@ def plano(cfg: dict, lista: dict, precos: dict, inv: dict, hoje: date, de: date,
     return itens, quadro
 
 
+def ancora(cfg: dict, lista: dict, precos: dict, atual: dict, de: date, ate: date) -> dict:
+    """Âncora do motor de pace com os percentis da lista (suíte com hidro) nas noites lidas, e a mediana delas em
+    `por_tipo` do mês, para as noites do mesmo tipo e mês ainda sem leitura."""
+    em, grupos = precos["lido_em"][:10], {}
+    for d in noites(de, ate):
+        r = regua(precos, lista, cfg, d)
+        v = sorted((r or {}).get("hidro", {}).values())
+        if len(v) < 6:
+            continue
+        t = tipo_noite(cfg, d)
+        p = {f"p{k}": round(quantil(v, k / 100)) for k in (25, 50, 75, 90)}
+        atual["noites"][d.isoformat()] = {**p, "max": round(v[-1]), "n": len(v), "n_comparaveis": len(v), "p50_medido": True,
+                                          "tipo": t, "fonte": "lista do dono (dono-2026-12-23-lista-concorrentes)",
+                                          "busca_em": em, "comparaveis": True, "lista_dono": True}
+        grupos.setdefault((t, d.isoformat()[:7]), []).append({**p, "max": round(v[-1])})
+    for (t, mes), g in grupos.items():
+        if t == "feriado":  # cada feriado tem o seu preço: 01-02/01 não serve de régua para 22-24/01
+            continue
+        med = {k: round(sorted(x[k] for x in g)[len(g) // 2]) for k in g[0]}
+        atual["por_tipo"].setdefault(t, {})[mes] = {**med, "n_noites": len(g), "busca_em": em, "comparaveis": True}
+    atual["atualizado_em"] = em
+    return atual
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = ap.add_subparsers(dest="cmd", required=True)
@@ -221,11 +250,12 @@ def main() -> None:
     x = s.add_parser("plano")
     for c in ("--hoje", "--de", "--ate", "--inventario", "--saida"):
         x.add_argument(c, required=True)
+    x.add_argument("--noites", nargs="+")
     a = ap.parse_args()
     cfg, lista, precos = carregar_quartos(), json.loads(ARQ_LISTA.read_text()), json.loads(ARQ_PRECOS.read_text())
     if a.cmd == "plano":
         inv = json.loads(Path(a.inventario).read_text())
-        itens, quadro = plano(cfg, lista, precos, inv, *(date.fromisoformat(z) for z in (a.hoje, a.de, a.ate)))
+        itens, quadro = plano(cfg, lista, precos, inv, *(date.fromisoformat(z) for z in (a.hoje, a.de, a.ate)), set(a.noites or []) or None)
         Path(a.saida).write_text(json.dumps({"hoje": a.hoje, "itens": itens}, ensure_ascii=False, indent=1))
         par = cfg["parametros"]["lista_dono"]
         for ds, alv, obs in quadro:
@@ -233,6 +263,10 @@ def main() -> None:
                 f"{q} {round(v['de'] * fator(par, q, ds))}→{round(v['para'] * fator(par, q, ds))} p{round(v['pct'])}" for q, v in (alv or {}).items()))
         print(len(itens), "itens")
         return
+    if a.cmd == "ancora":
+        novo = ancora(cfg, lista, precos, json.loads(ARQ_ANCORA.read_text()), date.fromisoformat(a.de), date.fromisoformat(a.ate))
+        ARQ_ANCORA.write_text(json.dumps(novo, ensure_ascii=False, indent=1))
+        print("âncora atualizada pela lista do dono"); return
     for d in noites(date.fromisoformat(a.de), date.fromisoformat(a.ate)):
         r = regua(precos, lista, cfg, d)
         if not r:

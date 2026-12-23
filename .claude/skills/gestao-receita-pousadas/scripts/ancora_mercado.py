@@ -116,6 +116,10 @@ def substitui(novo: dict, velho: dict, hoje: date, idade_max: int) -> bool:
         except (ValueError, TypeError):
             return False
 
+    # dono 23/12 ("Vamos sempre trabalhar nessa lista de concorrentes"): noite lida na lista dele não sai para outra busca
+    # enquanto a leitura estiver no prazo
+    if velho.get("lista_dono") and not novo.get("lista_dono") and fresca(velho):
+        return False
     # dono 18/11 ("Ignore todos os outros valores de suítes sem banheira e café da manhã", ordem
     # dono-2026-11-18-suites-comparaveis): a régua de suítes comparáveis (banheira + café, preço medido) vence a busca
     # geral, inclusive a régua de lista fixada pela ordem de 02/11 (menor quarto de cada hotel); a geral só volta se a

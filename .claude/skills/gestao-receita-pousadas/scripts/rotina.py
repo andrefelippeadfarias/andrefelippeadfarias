@@ -275,6 +275,30 @@ def suite_entrada_md(trocas: list[dict]) -> list[str]:
     return L
 
 
+def lista_dono_md(passos: list, P: str, hoje: dt.date, inv_p: str, noites: dict | None = None) -> list[str]:
+    """Preço pela lista de concorrentes do dono (23/12, regras.md 4k). Na completa, a janela de 30 dias inteira; na leve,
+    só as noites com venda ou cancelamento. Deixa `plano_lista.json` e as fatias prontos; quem grava é a sessão."""
+    so = sorted({d for v in (noites or {}).values() for d in v if hoje.isoformat() < d <= (hoje + dt.timedelta(29)).isoformat()})
+    if noites is not None and not so:
+        return []
+    pl = f"{P}/plano_lista.json"
+    rodar(passos, "lista do dono: plano", ["lista_dono.py", "plano", "--hoje", hoje.isoformat(), "--de",
+          (hoje + dt.timedelta(1)).isoformat(), "--ate", (hoje + dt.timedelta(29)).isoformat(), "--inventario", inv_p,
+          "--saida", pl] + (["--noites"] + so if so else []), f"{P}/plano_lista.txt")
+    L = ["## Preço pela lista do dono (23/12, regras.md 4k)", ""]
+    if not passos[-1]["ok"]:
+        return L + [f"- não calculado: {passos[-1]['fim']}", ""]
+    if ler_json(pl).get("itens"):
+        ms = f"{P}/mesclado.json"
+        rodar(passos, "lista do dono: validação", ["validar_plano.py", pl, "--hoje", hoje.isoformat(), "--fatias",
+              f"{P}/fatias_lista"] + (["--precos", ms, "--horas", "14", "--aceitar-velho"] if os.path.exists(ms) else []),
+              f"{P}/validacao_lista.txt")
+        L.append(f"Validação: {'OK para gravar' if passos[-1]['ok'] else 'NÃO GRAVE'} (`plano_lista.json`, `fatias_lista/`).")
+    else:
+        L.append("Nenhum preço a mudar.")
+    return L + ["", "```", ler_texto(f"{P}/plano_lista.txt"), "```", ""]
+
+
 def plano_vigor_md(inv: dict, hoje: dt.date) -> list[str]:
     """Plano de faturamento (dono, 21/12): agenda das ordens, pacotes do Réveillon, degraus dos fins de semana e fim de
     semana protegido de corte. A checagem nunca derruba a rotina; o erro vai ao resumo."""
@@ -470,6 +494,7 @@ def resumo_completo(P, hoje, passos, rodada, noites, junto, validacao, inv, a, p
         except Exception as e:  # a checagem nunca derruba a rotina; o erro vai ao resumo
             L += ["## Suíte de entrada (30% da pousada)", "", f"- não conferida: {e}", ""]
         L += plano_vigor_md(inv, hoje)
+        L += lista_dono_md(passos, P, hoje, f"{P}/inv_precos.json")
         L += escopo_md(inv, hoje, f"{P}/escopo.json")
     if protegidos:
         L += ["Cortes retirados do plano do dia (fim de semana no ritmo da curva própria): "
@@ -520,6 +545,7 @@ def leve(a) -> int:
         except Exception as e:  # a checagem nunca derruba a rotina; o erro vai ao resumo
             L += ["## Suíte de entrada (30% da pousada)", "", f"- não conferida: {e}", ""]
         L += plano_vigor_md(inv, hoje)
+        L += lista_dono_md(passos, P, hoje, inv_p, noites)
         L += escopo_md(inv, hoje, f"{P}/escopo.json")
     if a.hoje <= FIM_NATAL and inv:
         L += ["## Natal", "", "| Noite | Recanto (de 16) | Villa (de 15) | Total (de 31) |", "|---|---|---|---|"]

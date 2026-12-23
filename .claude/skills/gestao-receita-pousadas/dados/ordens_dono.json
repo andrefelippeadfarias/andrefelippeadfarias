@@ -16156,10 +16156,6 @@
    "de": "2027-01-08",
    "ate": "2027-01-30",
    "noites": [
-    "2027-01-08",
-    "2027-01-09",
-    "2027-01-15",
-    "2027-01-16",
     "2027-01-29",
     "2027-01-30"
    ],
@@ -16170,10 +16166,6 @@
     "abaixo_piso"
    ],
    "gatilhos": {
-    "2027-01-08": "2026-12-25",
-    "2027-01-09": "2026-12-25",
-    "2027-01-15": "2027-01-01",
-    "2027-01-16": "2027-01-01",
     "2027-01-29": "2027-01-15",
     "2027-01-30": "2027-01-15"
    },
@@ -16241,6 +16233,12 @@
      "por": "dono-2026-12-21-recanto-fds-jan-fev",
      "texto": "Aplicar plano todo",
      "parte": "gatilho de D7: a tabela vale desde já, com a contagem da ordem nova."
+    },
+    {
+     "em": "2026-12-23",
+     "por": "dono-2026-12-23-lista-concorrentes",
+     "texto": "Vamos sempre trabalhar nessa lista de concorrentes [...] Refaça toda a precifocacao para os próximos 30 dias",
+     "parte": "08-09 e 15-16/01: preço pela lista"
     }
    ]
   },
@@ -16738,7 +16736,18 @@
    ],
    "libera": [],
    "nota": "Só tira a véspera do Réveillon (29/12, também vendida no pacote 29→01) das descidas diárias do motor de pace; o preço de 12/12 fica. A subida com o mercado de 21 a 29/12 segue a ordem dono-2026-12-12-reveillon-ultimos-10-dias.",
-   "como_desfazer": "Apagar esta ordem (o motor volta a mexer em 29/12)."
+   "como_desfazer": "Apagar esta ordem (o motor volta a mexer em 29/12).",
+   "noites_fora": [
+    "2026-12-29"
+   ],
+   "substituida_em_parte": [
+    {
+     "em": "2026-12-23",
+     "por": "dono-2026-12-23-lista-concorrentes",
+     "texto": "Vamos sempre trabalhar nessa lista de concorrentes [...] Refaça toda a precifocacao para os próximos 30 dias",
+     "parte": "29/12: preço pela lista, nunca abaixo de R$ 800 líquidos (limite do dono)"
+    }
+   ]
   },
   {
    "id": "dono-2026-12-12-lotar",
@@ -16933,6 +16942,36 @@
      "de": 1272,
      "para": 1147.74
     }
+   ],
+   "noites_fora": {
+    "Q7": [
+     "2026-12-27",
+     "2026-12-28"
+    ],
+    "Double": [
+     "2026-12-27",
+     "2026-12-28"
+    ],
+    "Afrodite": [
+     "2026-12-27",
+     "2026-12-28"
+    ],
+    "Q2": [
+     "2026-12-27",
+     "2026-12-28"
+    ],
+    "VK7": [
+     "2026-12-27",
+     "2026-12-28"
+    ]
+   },
+   "substituida_em_parte": [
+    {
+     "em": "2026-12-23",
+     "por": "dono-2026-12-23-lista-concorrentes",
+     "texto": "Vamos sempre trabalhar nessa lista de concorrentes [...] Refaça toda a precifocacao para os próximos 30 dias",
+     "parte": "27 e 28/12: preço pela lista"
+    }
    ]
   },
   {
@@ -16959,9 +16998,7 @@
     "2026-12-17",
     "2026-12-20",
     "2026-12-21",
-    "2026-12-22",
-    "2026-12-27",
-    "2026-12-28"
+    "2026-12-22"
    ],
    "precos_enviados": {
     "2026-12-14": {
@@ -17128,12 +17165,28 @@
     {
      "em": "2026-12-24",
      "ate": "2026-12-27",
-     "acao": "Moinhos em 27/12: com 4 ou mais de 7 livres, vai a R$ 763,20."
+     "acao": "Moinhos em 27/12: com 4 ou mais de 7 livres, vai a R$ 763,20.",
+     "feito": [
+      "2026-12-24"
+     ],
+     "nota": "não se aplica: dono-2026-12-23-lista-concorrentes"
     },
     {
      "em": "2026-12-25",
      "ate": "2026-12-28",
-     "acao": "Moinhos em 28/12: com 4 ou mais de 7 livres, vai a R$ 763,20."
+     "acao": "Moinhos em 28/12: com 4 ou mais de 7 livres, vai a R$ 763,20.",
+     "feito": [
+      "2026-12-25"
+     ],
+     "nota": "não se aplica: dono-2026-12-23-lista-concorrentes"
+    }
+   ],
+   "substituida_em_parte": [
+    {
+     "em": "2026-12-23",
+     "por": "dono-2026-12-23-lista-concorrentes",
+     "texto": "Vamos sempre trabalhar nessa lista de concorrentes [...] Refaça toda a precifocacao para os próximos 30 dias",
+     "parte": "27 e 28/12: a Moinhos sai de R$ 763 e segue a lista (R$ 1.364 enviados)"
     }
    ]
   },
@@ -17638,31 +17691,31 @@
      "Afrodite": 1377.6
     },
     "2026-12-24": {
-     "VK7": 1247.4,
-     "VK2": 1036.15,
-     "Balcony": 873.0,
-     "Q7": 1202.04,
-     "Q2": 1213.9,
-     "Double": 1220.12,
+     "VK7": 1436.4,
+     "VK2": 1198.33,
+     "Balcony": 1006.86,
+     "Q7": 1383.3,
+     "Q2": 1402.95,
+     "Double": 1406.24,
      "Afrodite": 1377.6
     },
     "2026-12-25": {
-     "VK7": 1672.65,
-     "VK2": 1270.41,
-     "Balcony": 1053.42,
-     "Q7": 1736.28,
+     "VK7": 1927.8,
+     "VK2": 1468.63,
+     "Balcony": 1216.38,
+     "Q7": 2003.4,
      "Q2": 1333.3,
-     "Double": 2005.96,
+     "Double": 2316.16,
      "Afrodite": 1831.2
     },
     "2026-12-26": {
-     "VK7": 1672.65,
-     "VK2": 1270.41,
-     "Balcony": 1053.42,
-     "Q7": 1736.28,
+     "VK7": 1927.8,
+     "VK2": 1468.63,
+     "Balcony": 1216.38,
+     "Q7": 2003.4,
      "Q2": 1333.3,
-     "Double": 1819.84,
-     "Afrodite": 1831.2
+     "Double": 2099.02,
+     "Afrodite": 2200.8
     }
    },
    "base_apos_reserva": {
@@ -18421,6 +18474,14 @@
      "em": "2026-12-26",
      "acao": "Apagar a avaliação noturna do Natal (tarefa agendada das 22:53, 01:53 e 04:53) e fechar o balanço do Natal."
     }
+   ],
+   "substituida_em_parte": [
+    {
+     "em": "2026-12-23",
+     "por": "dono-2026-12-23-lista-concorrentes",
+     "texto": "Vamos sempre trabalhar nessa lista de concorrentes [...] Refaça toda a precifocacao para os próximos 30 dias",
+     "parte": "24 a 26/12: um degrau de +15% pela lista. A escada continua: venda sobe um degrau, cancelamento desce um degrau, nunca abaixo da base. Limites do Natal inalterados."
+    }
    ]
   },
   {
@@ -18726,12 +18787,18 @@
      "2027-01-03",
      "2027-01-04",
      "2027-01-05",
+     "2027-01-06",
+     "2027-01-07",
+     "2027-01-10",
+     "2027-01-11",
      "2027-01-12",
      "2027-01-13",
      "2027-01-14",
+     "2027-01-17",
      "2027-01-18",
      "2027-01-19",
-     "2027-01-20"
+     "2027-01-20",
+     "2027-01-21"
     ],
     "Q7": [
      "2027-01-03",
@@ -18754,6 +18821,40 @@
      "2027-01-27",
      "2027-01-28",
      "2027-01-31"
+    ],
+    "Q2": [
+     "2027-01-03",
+     "2027-01-04",
+     "2027-01-05",
+     "2027-01-06",
+     "2027-01-07",
+     "2027-01-10",
+     "2027-01-11",
+     "2027-01-12",
+     "2027-01-13",
+     "2027-01-14",
+     "2027-01-17",
+     "2027-01-18",
+     "2027-01-19",
+     "2027-01-20",
+     "2027-01-21"
+    ],
+    "Double": [
+     "2027-01-03",
+     "2027-01-04",
+     "2027-01-05",
+     "2027-01-06",
+     "2027-01-07",
+     "2027-01-10",
+     "2027-01-11",
+     "2027-01-12",
+     "2027-01-13",
+     "2027-01-14",
+     "2027-01-17",
+     "2027-01-18",
+     "2027-01-19",
+     "2027-01-20",
+     "2027-01-21"
     ]
    },
    "nota": "noites_fora: noites esgotadas no dia da ordem (Afrodite 03-05, 12-14 e 18-20/01) seguem com o motor (proteção da esgotada e reabertura por cancelamento).",
@@ -18762,6 +18863,14 @@
      "em": "2026-12-18T18:45:00Z",
      "ordem": "dono-2026-12-18-suite-entrada-janeiro",
      "nota": "Moinhos sai desta ordem (noites_fora): passa à tarifa de entrada; o preço desta ordem vira o valor normal da Moinhos (precos_normais da ordem nova)."
+    }
+   ],
+   "substituida_em_parte": [
+    {
+     "em": "2026-12-23",
+     "por": "dono-2026-12-23-lista-concorrentes",
+     "texto": "Vamos sempre trabalhar nessa lista de concorrentes [...] Refaça toda a precifocacao para os próximos 30 dias",
+     "parte": "03 a 21/01: preço pela lista"
     }
    ]
   },
@@ -18812,7 +18921,15 @@
      "2027-01-07",
      "2027-01-08",
      "2027-01-09",
-     "2027-01-14"
+     "2027-01-14",
+     "2027-01-15",
+     "2027-01-16"
+    ],
+    "Q7": [
+     "2027-01-08",
+     "2027-01-09",
+     "2027-01-15",
+     "2027-01-16"
     ]
    },
    "libera": [
@@ -19300,6 +19417,12 @@
      "por": "dono-2026-12-21-recanto-fds-jan-fev",
      "texto": "Aplicar plano todo",
      "parte": "Preço normal da Moinhos nas sextas e sábados de 08-09, 15-16 e 29-30/01: era R$ 1.603 a 1.660, acima da Panorâmica II de hoje (R$ 1.403). Passa ao degrau da ordem nova, sem passar da Panorâmica II."
+    },
+    {
+     "em": "2026-12-23",
+     "por": "dono-2026-12-23-lista-concorrentes",
+     "texto": "Vamos sempre trabalhar nessa lista de concorrentes [...] Refaça toda a precifocacao para os próximos 30 dias",
+     "parte": "03 a 21/01: o preço de entrada e a volta ao normal com 30% da pousada saem da lista (lista_dono.py); esta ordem segue citada só onde a Moinhos e a Mansão ficam abaixo do mínimo em dia de semana"
     }
    ],
    "precos_normais_antes_21_12": {
@@ -19315,6 +19438,27 @@
      "em": "2027-02-01",
      "acao": "Medir a suíte de entrada de janeiro: noites que chegaram a 30%, receita por suíte contra dezembro e canibalização; decidir a regra do ano."
     }
+   ],
+   "pela_lista": [
+    "2027-01-03",
+    "2027-01-04",
+    "2027-01-05",
+    "2027-01-06",
+    "2027-01-07",
+    "2027-01-08",
+    "2027-01-09",
+    "2027-01-10",
+    "2027-01-11",
+    "2027-01-12",
+    "2027-01-13",
+    "2027-01-14",
+    "2027-01-15",
+    "2027-01-16",
+    "2027-01-17",
+    "2027-01-18",
+    "2027-01-19",
+    "2027-01-20",
+    "2027-01-21"
    ]
   },
   {
@@ -19641,6 +19785,18 @@
      "em": "2026-12-26",
      "acao": "Revisar o Réveillon do Recanto e da Villa: com menos de 4 dos 8 pacotes vendidos no Recanto, levar ao dono a proposta de novo degrau; nada desce sozinho."
     }
+   ],
+   "noites_fora": [
+    "2027-01-01",
+    "2027-01-02"
+   ],
+   "substituida_em_parte": [
+    {
+     "em": "2026-12-23",
+     "por": "dono-2026-12-23-lista-concorrentes",
+     "texto": "Vamos sempre trabalhar nessa lista de concorrentes [...] Refaça toda a precifocacao para os próximos 30 dias",
+     "parte": "01 e 02/01: preço pela lista (um degrau de +15%); 30 e 31/12 seguem nesta ordem"
+    }
    ]
   },
   {
@@ -19658,10 +19814,6 @@
    "de": "2027-01-08",
    "ate": "2027-02-27",
    "noites": [
-    "2027-01-08",
-    "2027-01-09",
-    "2027-01-15",
-    "2027-01-16",
     "2027-01-29",
     "2027-01-30",
     "2027-02-12",
@@ -19762,10 +19914,6 @@
     }
    },
    "degrau_atual": {
-    "2027-01-08": 0,
-    "2027-01-09": 0,
-    "2027-01-15": 0,
-    "2027-01-16": 0,
     "2027-01-29": 0,
     "2027-01-30": 0,
     "2027-02-12": 0,
@@ -19795,7 +19943,15 @@
    "degraus_por_lotacao": {
     "pousada": "Recanto",
     "entrada_ordem": "dono-2026-12-18-suite-entrada-janeiro"
-   }
+   },
+   "substituida_em_parte": [
+    {
+     "em": "2026-12-23",
+     "por": "dono-2026-12-23-lista-concorrentes",
+     "texto": "Vamos sempre trabalhar nessa lista de concorrentes [...] Refaça toda a precifocacao para os próximos 30 dias",
+     "parte": "08-09 e 15-16/01: preço pela lista"
+    }
+   ]
   },
   {
    "id": "dono-2026-12-21-meta-alta",
@@ -19981,7 +20137,7 @@
     "Balcony"
    ],
    "de": "2026-12-24",
-   "ate": "2027-01-21",
+   "ate": "2027-12-31",
    "noites": [
     "2026-12-24",
     "2026-12-25",
@@ -19989,8 +20145,6 @@
     "2026-12-27",
     "2026-12-28",
     "2026-12-29",
-    "2026-12-30",
-    "2026-12-31",
     "2027-01-01",
     "2027-01-02",
     "2027-01-03",
@@ -20020,7 +20174,24 @@
     "regra_g"
    ],
    "texto": "Vamos reajustar nosso posicionamento entre os hoteis de Campos do Jordão. Vamos sempre trabalhar nessa lista de concorrentes. Salve em nossa Skill essa lista de concorrentes e vamos trabalhar encima dessas lista para fazer nossa precipitação. Refaça toda a precifocacao para os próximos 30 dias",
-   "contexto": "Dono, 23/12 ~18:08 BRT, com 20 telas da Booking (19 hotéis; Dom Alfredo José repetida). Lista em dados/concorrentes_dono.json; preços em dados/lista_dono_precos.json; cálculo em scripts/lista_dono.py; parâmetros em quartos.json → parametros.lista_dono."
+   "contexto": "Dono, 23/12 ~18:08 BRT, com 20 telas da Booking (19 hotéis; Dom Alfredo José repetida). Lista em dados/concorrentes_dono.json; preços em dados/lista_dono_precos.json; cálculo em scripts/lista_dono.py; parâmetros em quartos.json → parametros.lista_dono.",
+   "noites_fora": {
+    "VK7": [
+     "2027-01-01",
+     "2027-01-02"
+    ],
+    "VK2": [
+     "2027-01-01",
+     "2027-01-02"
+    ],
+    "Balcony": [
+     "2027-01-01",
+     "2027-01-02"
+    ]
+   },
+   "nota": "'Sempre': a lista é a referência de preço permanente. `noites` cresce a cada leitura da lista (janela de 30 dias). 30 e 31/12 seguem as ordens do Réveillon; 01 e 02/01 da Villa, a dono-2026-11-16-reveillon-250k. A lista de hotéis (dados/concorrentes_dono.json) só o dono muda.",
+   "como_aplicar": "references/regras.md 4k",
+   "gravado": "2026-12-23T21:26Z a 21:28Z, 142 noites; recálculo 18:28 e envio 18:30 BRT"
   }
  ]
 }

@@ -244,7 +244,7 @@ def suite_entrada(ordens: dict, inv: dict, hoje: dt.date) -> list[dict]:
                 continue
             irmaos = [x for x in QUARTOS if POUSADA[x] == pous]
             for s in o.get("noites") or []:
-                if s < hoje.isoformat():
+                if s < hoje.isoformat() or s in (o.get("pela_lista") or []):  # preço pela lista do dono (4k)
                     continue
                 leit = [(inv.get(x) or {}).get(s) for x in irmaos]
                 if not all(isinstance(v, dict) and v.get("numAvail") is not None for v in leit):

@@ -11063,6 +11063,9 @@ Enviado antes → depois (público estimado na Booking):
 - **Natal (de 31):** 23/12 8, 24/12 12, 25/12 19, 26/12 17. **Réveillon:** R$ 54.668 de R$ 150 mil; ponto de controle de 24/12 é R$ 65 mil.
 - **Skill:** na rotina leve, a lista só muda o quarto que vendeu, e venda anterior à última gravação não conta de novo. Quadro "Plano em vigor" do painel passou a citar a lista. Painel atualizado (10 conjuntos).
 
+## 23/12/2026, 20:20 — 26/12 continua fechado (dono: "Mantenha fechado dia 26")
+- Nada mudou no Beds24 nem no PriceLabs. A decisão virou a ordem `dono-2026-12-23-26-12-fechado` e a auditoria deixou de pedir a abertura de 26/12.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

@@ -735,7 +735,9 @@ def classificar_beds24(cfg: dict, inv: dict, de: dt.date, ate: dt.date, hoje: dt
                 elif alvo_sab:
                     alvo, por_que = alvo_sab, None
                     if ds in excecoes:
-                        alvo, por_que = excecoes[ds], "sábado de festa aberto (dono 02/11)"
+                        alvo = ((rh.get("sabados_excecao_por_quarto") or {}).get(ds) or {}).get(q, excecoes[ds])
+                        por_que = ("sábado de festa aberto (dono 02/11)" if alvo == "none"
+                                   else "sábado de festa fechado por ordem do dono")
                     elif orfas.get("ativa"):
                         sx = inv[q].get((d - dt.timedelta(days=1)).isoformat())
                         sab_av, sex_av = (v or {}).get("numAvail"), (sx or {}).get("numAvail")

@@ -439,9 +439,9 @@
    "nota": "Dono 02/11/2026: 'Preciso que mantenha todos os sábados fechados sempre, tanto para a entrada quanto para a saída.' Todo sábado fica noCheckInOrCheckOut no Beds24 nos 7 quartos, em todo o horizonte, inclusive em feriado (a Afrodite também no PriceLabs por data, porque o envio dela leva chegada/saída). O fim de semana vende de sexta a domingo ou mais. Substitui a Regra H de 01/11 (chegada no sábado liberada) e as exceções de 01/11 (Natal 26/12 no Recanto e 02/01 na Afrodite). Exceção só com nova ordem do dono. Auditoria: calendario_12m.py (--plano-beds24).",
    "sabado_override": "noCheckInOrCheckOut",
    "sabados_excecao": {
-    "2026-12-26": "none"
+    "2026-12-26": "noCheckInOrCheckOut"
    },
-   "sabados_excecao_nota": "Dono 02/11 ('Pode fazer', proposta 2; ordem dono-2026-11-02-festas-sabado-aberto): nos sábados de festa 26/12 e 02/01, entrada e saída abertas nos 7 quartos (Afrodite também no PriceLabs, check_in/check_out 1111111). 03/11: o sábado 02/01 saiu da exceção e fica fechado (pacote fechado do Ano Novo, dono 03/11).",
+   "sabados_excecao_nota": "Dono 02/11 ('Pode fazer', proposta 2; ordem dono-2026-11-02-festas-sabado-aberto): nos sábados de festa 26/12 e 02/01, entrada e saída abertas nos 7 quartos (Afrodite também no PriceLabs, check_in/check_out 1111111). 03/11: o sábado 02/01 saiu da exceção e fica fechado (pacote fechado do Ano Novo, dono 03/11). Dono 23/12 ('Mantenha fechado dia 26', ordem dono-2026-12-23-26-12-fechado): 26/12 volta a ficar sem entrada e sem saída nos 6 tipos já fechados; a Afrodite segue aberta, como estava. A data continua na lista para que noite órfã e janela não a reabram.",
    "orfas": {
     "ativa": true,
     "sabado_esgotado": "noCheckIn",
@@ -509,7 +509,12 @@
      "Afrodite": 2
     }
    },
-   "override_por_data_por_quarto_motivo": "Dono 16/11 ('Pode fazer', ordem dono-2026-11-16-reveillon-250k): 01→03 aberto por pousada depois do portão; exceções das noites soltas por quarto"
+   "override_por_data_por_quarto_motivo": "Dono 16/11 ('Pode fazer', ordem dono-2026-11-16-reveillon-250k): 01→03 aberto por pousada depois do portão; exceções das noites soltas por quarto",
+   "sabados_excecao_por_quarto": {
+    "2026-12-26": {
+     "Afrodite": "none"
+    }
+   }
   },
   "escada": {
    "passo": 0.07,

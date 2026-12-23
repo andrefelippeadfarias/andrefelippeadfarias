@@ -110,6 +110,11 @@ def neutra(cfg: dict) -> dict:
     rh = (cfg.get("parametros") or {}).get("regra_h_beds24") or {}
     for k in CHAVES_OPERACAO:
         rh.pop(k, None)
+    # 23/12: o dono mandou manter 26/12 fechado (dono-2026-12-23-26-12-fechado); os testes do mecanismo de sábado de
+    # festa aberto partem do estado de 02/11. O fechado tem teste próprio (test_calendario_sabado.TestFestaFechada)
+    if "2026-12-26" in (rh.get("sabados_excecao") or {}):
+        rh["sabados_excecao"]["2026-12-26"] = "none"
+        rh.pop("sabados_excecao_por_quarto", None)
     lim = (cfg.get("parametros") or {}).get("maximo_anuncio_por_noite") or {}
     if lim.get("teto_fora") is not None:
         for q in cfg.get("quartos") or []:

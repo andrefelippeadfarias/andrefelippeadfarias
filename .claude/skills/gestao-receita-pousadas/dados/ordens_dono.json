@@ -20077,7 +20077,7 @@
    "agenda": [
     {
      "em": "2026-12-24",
-     "acao": "Réveillon: conferir o livro de 30/12 a 02/01 contra R$ 65 mil e se as travas do Beds24 foram abertas (24/12, 26/12, 29/12, Mansão 31/12)."
+     "acao": "Réveillon: conferir o livro de 30/12 a 02/01 contra R$ 65 mil e se as travas do Beds24 foram abertas (29/12 e Mansão 31/12; 24/12 já aberto; 26/12 fica fechado por ordem do dono de 23/12)."
     },
     {
      "em": "2026-12-26",
@@ -20240,6 +20240,25 @@
      "acao": "Medir as vendas do Recanto em janeiro desde 23/12: se a Moinhos não vendeu nos dias de semana, propor ao dono descer a posição de entrada (10% da lista)."
     }
    ]
+  },
+  {
+   "id": "dono-2026-12-23-26-12-fechado",
+   "data": "2026-12-23",
+   "criada_em": "2026-12-23T23:20:00Z",
+   "tipo": "regra",
+   "quartos": [
+    "Q7",
+    "Q2",
+    "Double",
+    "VK7",
+    "VK2",
+    "Balcony"
+   ],
+   "de": "2026-12-26",
+   "ate": "2026-12-26",
+   "libera": [],
+   "texto": "Mantenha fechado dia 26",
+   "contexto": "Resposta a 'Posso abrir a entrada e a saída de 26/12 no Beds24 nesses 6 tipos de suíte?' (23/12, ~20:15 BRT). Entrada e saída seguem fechadas em 26/12 nos 6 tipos; a Afrodite não estava na pergunta e fica aberta, como estava. Estadias que passam pela noite de 26/12 (24→27, 25→27) continuam à venda. Substitui a abertura do sábado 26/12 dada em 02/11."
   }
  ]
 }

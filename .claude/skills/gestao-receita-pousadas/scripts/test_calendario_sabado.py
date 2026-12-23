@@ -435,5 +435,21 @@ class TestPaceSabadoDeHoje(unittest.TestCase):
         self.assertEqual((f["min_stay"], f.get("orfa")), (2, None))
 
 
+class TestFestaFechada(unittest.TestCase):
+    """Dono, 23/12: "Mantenha fechado dia 26". Config real: os 6 tipos fechados não pedem abertura (nem com a sexta
+    25/12 esgotada, a noite órfã) e a Afrodite, aberta, fica como está."""
+
+    def test_2612_fechado_nos_6_tipos_e_afrodite_aberta(self):
+        c = carregar_quartos()
+        de, ate = D(2026, 12, 25), D(2026, 12, 26)
+        inv = {q: {"2026-12-25": av(0, 2, "none"), "2026-12-26": av(1, 2, "none" if q == "Afrodite" else F)}
+               for q in ("Q7", "Q2", "Double", "Afrodite", "VK7", "VK2", "Balcony")}
+        for cl in c12.classificar_beds24(c, inv, de, ate, hoje=D(2026, 12, 23)):
+            self.assertEqual(cl["sabados_fora_da_regra"], [], cl.get("quarto"))
+        inv["Q7"]["2026-12-26"] = av(1, 2, "none")
+        cl = c12.classificar_beds24(c, {"Q7": inv["Q7"]}, de, ate, hoje=D(2026, 12, 23))[0]
+        self.assertEqual([(s["data"], s["troca"]) for s in cl["sabados_fora_da_regra"]], [("2026-12-26", F)])
+
+
 if __name__ == "__main__":
     unittest.main()

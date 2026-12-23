@@ -10870,6 +10870,31 @@ Sem recálculo à noite: vai no envio automático da manhã.
 - **Decisão:** segurar. O p25 com hidro de 23→25 caiu de R$ 780 (07:55) para R$ 723, mas o Recanto já está abaixo dele. O que trava 23 e 24/12 é a saída fechada, não o preço.
 - **Para a rotina das 07:53:** ler o Beds24 desde 22:48 UTC de 22/12 e tratar a venda da Panorâmica I (27-28/12) e o cancelamento da Panorâmica II (28-29/12).
 
+## 23/12/2026, 02:05 — Avaliação noturna do Natal (01:53)
+
+**Beds24 desde as 22:48:** nada novo (a Panorâmica I 27→29/12 já estava na avaliação das 22:53). Sem cancelamento e sem alerta de segurança novo.
+
+**Nenhum preço mudou.** A Moinhos de 23 e 24/12 já está a R$ 1.202 no Beds24 (gravada às 23:02) e a Booking mostra R$ 584 por noite.
+
+**Natal (vendidas de 31):** 23/12 9, 24/12 11, 25/12 18, 26/12 16.
+
+**Vitrine da Booking às 01:57 (por noite) contra o mercado (lista de 50 hotéis com hidro; 0 erros):**
+
+| | 23→25/12 | 25→27/12 |
+|---|---|---|
+| Hotéis com hidro: p25 / mediana | R$ 716 / R$ 972 | R$ 650 / R$ 984 |
+| Moinhos | R$ 584 | R$ 844 |
+| Panorâmica II | R$ 669 | esgotada |
+| Panorâmica I | R$ 672 | R$ 1.100 |
+| King Spa 7 | R$ 993 | R$ 1.180 |
+| King Spa 2 | esgotada em 23/12 | **R$ 685** (R$ 896 às 22:55) |
+| Hotéis sem hidro: p25 / mediana | R$ 533 / R$ 632 | R$ 461 / R$ 507 |
+| Mansão | R$ 607 | R$ 743 |
+
+- 23→24/12 (1 noite): p25 R$ 481, mediana R$ 786. Só a Afrodite aparece (R$ 759); a Villa não mostra nenhum quarto (24/12 fechado para saída).
+- **King Spa 2, 25→27/12: caiu 23,6% só na Booking,** nas duas tarifas (432138662: R$ 1.829 → R$ 1.397; 445484962: R$ 1.792 → R$ 1.369), confirmado em duas leituras. O enviado não mudou (price1 R$ 1.270 no Beds24, sem gravação nos logs do PriceLabs) e em 27/12 a mesma suíte segue na razão normal (0,72). A razão nova é 0,54, dentro de `booking_razao_alerta` (0,42 a 0,72). Causa não identificada: desconto da Booking ou promoção na extranet, onde a skill não entra. Efeito: a Mansão (R$ 743) aparece mais cara que a King Spa 2.
+- **Decisão:** segurar os preços; reler a King Spa 2 às 04:53 e às 07:53.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

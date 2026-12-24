@@ -16680,7 +16680,8 @@
      "feito": [
       "2026-12-21",
       "2026-12-22",
-      "2026-12-23"
+      "2026-12-23",
+      "2026-12-24"
      ]
     }
    ],
@@ -16736,6 +16737,24 @@
      },
      "mediana": 3060,
      "leitura": "Mesmos 11 hotéis contra a última medição de cada um: 6 iguais, 2 subiram (Recanto Feliz +15%, Nacional Inn +8%) e 3 baixaram (Ascona -5%, Impera -10%, Carballo -11%); média -0,2%. Mediana de 48 hotéis: R$ 1.530 por noite em 30→01 e R$ 1.500 em 30→03. A Villa não sobe."
+    },
+    {
+     "em": "2026-12-24T11:58Z",
+     "estadia": "30/12→01/01, total de 2 noites, com hidro (lista de 50)",
+     "hoteis": {
+      "Hotel Ascona": 1600.88,
+      "Recanto Feliz": 2649.62,
+      "Geada de Campos": 2744.06,
+      "LAUF Blue Village": 2017.06,
+      "Casa Redonda": 1716,
+      "Estoril": 6357.2,
+      "Nacional Inn": 3329.28,
+      "Impera": 1632.67,
+      "vila grega": 5149.06,
+      "Carballo": 5223.1
+     },
+     "mediana": 2870,
+     "leitura": "Mesmos 10 hotéis contra a última medição de cada um: 5 iguais, 3 subiram (Recanto Feliz +25%, Carballo +12%, Estoril +5%) e 2 baixaram (Casa Redonda -45%, Nacional Inn -7%); média -1%. Mediana de 50 hotéis: R$ 1.435 por noite (R$ 1.530 em 23/12). A Villa não sobe."
     }
    ],
    "nota_medicao": "22/12: a referência de R$ 2.541 (âncora de 04/12) é por noite, e a leitura de 21/12 a comparou com o total de 2 noites. A decisão não muda (nada subiu), mas a comparação certa é por noite e com os mesmos hotéis."
@@ -20153,7 +20172,10 @@
    "agenda": [
     {
      "em": "2026-12-24",
-     "acao": "Réveillon: conferir o livro de 30/12 a 02/01 contra R$ 65 mil e se as travas do Beds24 foram abertas (29/12 e Mansão 31/12; 24/12 já aberto; 26/12 fica fechado por ordem do dono de 23/12)."
+     "acao": "Réveillon: conferir o livro de 30/12 a 02/01 contra R$ 65 mil e se as travas do Beds24 foram abertas (29/12 e Mansão 31/12; 24/12 já aberto; 26/12 fica fechado por ordem do dono de 23/12).",
+     "feito": [
+      "2026-12-24"
+     ]
     },
     {
      "em": "2026-12-26",
@@ -20309,7 +20331,10 @@
     },
     {
      "toda": 3,
-     "acao": "Reler a lista do dono nos próximos 30 dias (references/lista-dono.md) e refazer a âncora e o plano."
+     "acao": "Reler a lista do dono nos próximos 30 dias (references/lista-dono.md) e refazer a âncora e o plano.",
+     "feito": [
+      "2026-12-24"
+     ]
     },
     {
      "em": "2027-01-04",

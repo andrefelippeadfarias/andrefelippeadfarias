@@ -11167,6 +11167,15 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **Gravado no PriceLabs às 07:26 (base da lista com o fator certo do Recanto a partir de 27/12):** 27/12 Moinhos 1.507 → 1.278, Panorâmica II 1.512 → 1.313, Panorâmica I 1.520 → 1.355; 28/12 Moinhos 1.507 → 1.278; 29/12 Afrodite 1.915 → 2.016. Vai aos canais no envio automático da manhã.
 - **Escopo de 2 anos:** a gravação parou às 01:57 no último lote da Panorâmica I (o computador da nuvem hiberna quando a conversa fica parada) e foi retomada às 07:27.
 
+## 24/12/2026, 10:10 — Rotina da manhã: escopo de 2 anos gravado, releitura da lista e 29/12 liberado para 3 noites
+- **Escopo de 2 anos (pedido das 00:44):** 2.462 noites gravadas até 09:23 e relidas uma a uma no PriceLabs: 2.462 certas, estadia mínima e outras noites sem mudança. No Beds24 às 10:06: Moinhos, Panorâmica II e Panorâmica I completas; Afrodite pela metade; King Spa e Mansão ainda com o preço antigo de 22/01 em diante (sai no próximo envio; o recálculo da Mansão libera às 11:23 e o da King Spa 7 às 11:56).
+- **Por que demorou:** o computador da nuvem hiberna e, depois de reiniciar, os agentes de gravação ficaram esperando autorização na tela. As gravações passaram a ser feitas direto na conversa, em lotes de 200 a 277 noites (a resposta grande vai para um arquivo).
+- **Vendas desde 01:55:** King Spa 2 24→27/12 (3 noites), King Spa 7 24→25/12 (1 noite), Mansão 05→06/01 (1 noite), todas pela Booking. **Natal:** 24/12 12, 25/12 18, 26/12 17 de 31.
+- **Lista do dono relida (19 estadias até 24/01):** a Pousada Jardon baixou 26% em quase todas as datas; Bliss House 24/12 de R$ 1.790 para R$ 820; L.A.H. 24/12 subiu de R$ 1.590 para R$ 2.300; Carballo 30→01 subiu 12%. A base não muda. Só 05/01 andou: King Spa 7 1.030 → 1.077, King Spa 2 1.000 → 1.063.
+- **Beds24 (ordens de 30/11, 22/12, 02/11 e 16/11):** estadia máxima de 29/12 de 2 para 3 noites nos 7 quartos (abre 29→01); King Spa 2: entrada aberta em 09/01, e em 19-20/02 estadia de 1 noite com saída no sábado. 10 de 10 conferidos.
+- **Réveillon:** R$ 54.668 de R$ 150 mil, abaixo do ponto de controle de R$ 65 mil; 0 de 8 pacotes no Recanto. Mercado 30→01 com hidro: mediana de R$ 1.435 por noite (R$ 1.530 ontem); mesmos 10 hotéis, média -1%. A Villa não sobe.
+- **Painel:** 10 conjuntos de dados atualizados.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

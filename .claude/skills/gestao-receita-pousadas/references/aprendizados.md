@@ -666,3 +666,8 @@ Cada item tem data e evidência. Para incluir um item novo: data, o fato, a evid
 
 ## 24/12/2026 — Mediana contra base da lista
 - **Na antevéspera, a mediana dos concorrentes não vendeu.** De 20:33 a 00:25, com 24/12 a R$ 1.808-2.045 (mediana da lista R$ 1.828), nenhuma reserva nova de Natal; nas 2,5 h anteriores, a R$ 762-1.151, foram 3. Amostra de uma noite: medir em 24/12 às 10:53 e em 27/12 antes de virar regra. Mediana é preço de quem já vendeu parte da casa, por isso virou o ponto de chegada, e a entrada é a base.
+- **Longe da data, percentil direto da lista engana:** só os hotéis que já abriram o calendário aparecem (18 até março, 11 em abril, 5 em dezembro). Compare cada hotel com ele mesmo num mês em que todos estão abertos e aplique o índice à lista inteira. Mesmo assim, 5 hotéis podem ser os que menos variam: novembro e dezembro deram fim de semana igual ao de março.
+- **A lista cobra o mesmo em toda semana comum de 22/01 a 21/03**: 18 hotéis, índice 1,00. Baixa temporada tem preço de tabela; a sazonalidade deles começa em abril (1,2 a 1,4) e chega a 1,7 a 2,0 em julho.
+- **A suíte com banheira sobe menos que o "a partir de"** na alta (julho 1,60 contra 1,74 na semana). Usar o índice cheio na suíte erra ~10% para cima.
+- **Revisão independente antes de gravar paga o custo:** pegou o Réveillon de 01/01/2028 tratado como sábado comum, 412 noites que dobrariam de preço sem volta automática e ordens antigas que desfariam o plano.
+- **Vendemos longe:** de 08 a 23/12, 24 reservas (56 noites, 23% do valor) foram feitas a mais de 60 dias, a R$ 627 por noite em média. Preço distante importa.

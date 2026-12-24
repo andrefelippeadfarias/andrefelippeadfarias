@@ -126,7 +126,7 @@ def quadro(ordens, inv, res, hoje, curva, cfg, fp, meses=()):
         linha("lista-dono", f"Preço de {pv.dia(na_lista[0])} a {pv.dia(na_lista[-1])}, pela sua lista de concorrentes",
               " · ".join(f"{n} {precos_quartos(inv, ['Q7'], ns)}" for n, ns in (("Semana:", sem), ("Fim de semana:", fds)) if ns) or None,
               "19 hotéis escolhidos em 23/12. Desde 24/12 entramos na base da lista (os 10% mais baratos com banheira), para vender todas as suítes.",
-              "Fica na base até 30% vendido e chega à mediana em 70%. A lista é relida às segundas e quintas; nada passa dos seus limites.", "bom")
+              "Fica na base até 30% vendido e chega à mediana em 70%. Depois de 60 dias, anda até 10% por revisão rumo ao alvo do seu escopo. A lista é relida às segundas e quintas; nada passa dos seus limites.", "bom")
     natal = [s for s in ("2026-12-23", "2026-12-24") if s >= hoje.isoformat()]
     if natal:
         v = {s: [pv.vendidas(inv, pz, s) or 0 for pz in ("Recanto", "Villa")] for s in natal}

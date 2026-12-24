@@ -11121,6 +11121,37 @@ Preço ao hóspede por noite (enviado × fator da Booking), antes → depois:
 
 - **Como desfazer:** `parametros.lista_dono.base.percentil` 50 com `base.nivel` = `nivel`, e regravar o plano.
 
+## 24/12/2026, 01:20 — Escopo de 2 anos sobre a lista de concorrentes (dono: "faça os ajustes com o escopo que te ensinei para os próximos 2 anos")
+- **Ordem:** `dono-2026-12-24-escopo-2-anos` ("Tudo conforme o planejado"). Horizontes de 18/12: até 60 dias na base da lista; até 120 rumo à mediana; até 360 na nossa realidade; até 720 na base da categoria.
+- **Gravado:** 2.462 noites-suíte de 22/01/2027 a 13/06/2028 (fim do calendário), sem recálculo: vai no envio automático. Validador com 0 erros.
+- **Como anda:** abaixo da base da lista, sobe até ela na hora; dali em diante, passo de até 10% (o próximo em 28/12 até 120 dias e em 04/01 nos outros). Feriado e alta só sobem.
+- **Não mudou:** 20/12/2027 a 02/01/2028, preço base do anúncio, limites de segurança, estadias.
+
+Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
+
+| Período | Base | Mediana | Moinhos | Panorâmica II | Panorâmica I | Afrodite | King Spa 7 | King Spa 2 | Mansão |
+|---|---|---|---|---|---|---|---|---|---|
+| Fev/27 semana | 545 | 1169 | 400 → 532 | 671 → 629 | 680 → 630 | 876 → 872 | 652 → 692 | 718 → 626 | 370 |
+| Fev/27 fim de semana | 887 | 1396 | 719 → 861 | 807 → 887 | 862 → 916 | 1082 → 1159 | 954 → 1114 | 956 → 992 | 801 → 489 |
+| Carnaval | 1204 | 1896 | 1103 | 1162 → 1104 | 1177 → 1106 | 1362 → 1345 | 1454 → 1480 | 1466 | 1310 → 1068 |
+| Mar/27 semana | 545 | 1169 | 643 → 707 | 647 → 710 | 642 → 714 | 1101 → 1117 | 563 → 620 | 567 → 627 | 479 → 517 |
+| Mar/27 fim de semana | 887 | 1396 | 1054 → 1122 | 1058 → 1129 | 1051 → 1146 | 1489 | 949 → 1049 | 904 → 1001 | 584 → 642 |
+| Semana Santa | 1263 | 1988 | 1410 → 1550 | 1419 → 1564 | 1412 → 1566 | 1489 → 1651 | 1726 → 1903 | 1718 → 1893 | 1546 → 1698 |
+| Abr/27 fim de semana | 1149 | 1809 | 1054 → 1161 | 1058 → 1164 | 1099 → 1214 | 1399 → 1551 | 1109 → 1221 | 1057 → 1180 | 584 → 642 |
+| Mai/27 semana | 637 | 1365 | 755 → 772 | 647 → 776 | 689 → 804 | 1342 → 1212 | 695 → 762 | 662 → 723 | 502 |
+| Mai/27 fim de semana | 1163 | 1832 | 1054 → 1161 | 1058 → 1164 | 1153 → 1271 | 1427 → 1577 | 1171 → 1292 | 1117 → 1235 | 584 → 642 |
+| Jun/27 semana | 741 | 1590 | 864 → 896 | 664 → 901 | 797 → 982 | 1434 | 846 → 934 | 807 → 890 | 502 → 553 |
+| Jun/27 fim de semana | 1376 | 2167 | 1164 → 1351 | 1055 → 1378 | 1508 → 1589 | 1665 → 1837 | 1626 → 1783 | 1550 → 1668 | 825 → 910 |
+| Jul/27 semana | 868 | 1861 | 1176 → 1179 | 1075 → 1181 | 982 → 1188 | 1501 → 1504 | 1004 → 1108 | 958 → 1056 | 502 → 553 |
+| Jul/27 fim de semana | 1582 | 2490 | 1235 → 1539 | 1464 → 1673 | 1367 → 1681 | 1864 → 2055 | 1368 → 1587 | 1305 → 1585 | 822 → 931 |
+| Ago/27 semana | 671 | 1440 | 872 → 876 | 647 → 882 | 685 → 885 | 1336 | 702 → 775 | 669 → 740 | 502 → 549 |
+| Set-nov/27 semana | 582 | 1249 | 748 → 736 | 649 → 744 | 691 → 758 | 1301 → 1175 | 668 → 726 | 641 → 694 | 491 → 476 |
+| Set-nov/27 fim de semana | 1083 | 1705 | 1054 → 1150 | 1058 → 1164 | 1055 → 1171 | 1408 → 1505 | 963 → 1097 | 918 → 1085 | 587 → 646 |
+| Jan-mar/28 semana | 572 | 1227 | 655 | 650 → 655 | 657 → 659 | 1113 → 1041 | 620 → 672 | 602 → 647 | 470 |
+| Jan-mar/28 fim de semana | 931 | 1466 | 1054 | 1058 | 1051 → 1063 | 1489 | 949 → 1049 | 904 → 1001 | 584 → 544 |
+| Abr-jun/28 semana | 683 | 1465 | 720 → 691 | 713 → 704 | 690 → 722 | 1216 → 1122 | 708 → 781 | 675 → 734 | 502 → 489 |
+| Abr-jun/28 fim de semana | 1252 | 1972 | 1054 → 1219 | 1058 → 1255 | 1052 → 1259 | 1489 → 1592 | 972 → 1256 | 927 → 1255 | 584 → 673 |
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

@@ -2,6 +2,14 @@
 
 Cada mudança feita na própria Skill (regras, parâmetros, scripts, fluxo) entra aqui: data, o que mudou, por quê (evidência) e como desfazer. A entrada mais nova fica em cima.
 
+## 24/12/2026 (~01:20 BRT): escopo de 2 anos sobre a lista (ordem `dono-2026-12-24-escopo-2-anos`)
+- Pedido: "Agora faça os ajustes com o escopo que te ensinei para os próximos 2 anos" e "Tudo conforme o planejado".
+- Leitura: 18 dos 19 hotéis em 47 estadias de 22/01 a 26/12/2027 (Booking não tem preço deles para o Réveillon 2027/28 nem para 2028) e a suíte com banheira em 5 estadias. Novo `dados/lista_dono_sazonal.json`.
+- `lista_dono.py`: `horizonte`, `regua_sazonal`, `fundo_do_dia`, `premio_afrodite`, passo de 10% depois de 60 dias, `--fundo`, comando `registrar`; pisos de R$ 500 e R$ 850 da vitrine; ordem do Recanto vale mesmo dentro da tolerância; teto de +20% depois de 120 dias sem inverter suítes. 25 testes.
+- `rotina.py`: a lista roda D1 a D60 todo dia, até D720 às segundas e, na leve, em qualquer noite com venda. `ordens.py`: `precos_enviados_em` lê os preços do arquivo gravado. `plano_vigor.py` respeita `pela_lista`.
+- Quatro revisões independentes antes de gravar. Mudaram o plano: fevereiro inteiro na base; em vez de dobrar o preço de março e abril de uma vez, passo de 10% e rampa; Natal e Réveillon 2027/28 mantidos; Afrodite com o prêmio dela; Mansão flutuando; as trocas de horizonte passaram a acontecer na rotina.
+- Nenhum limite de segurança mudou. Desfazer: `preco_antes` de cada item no plano (commit deste dia) e tirar `horizontes` de `parametros.lista_dono`.
+
 ## 24/12/2026 (~00:45 BRT): base dos concorrentes, agressivo (ordem `dono-2026-12-24-base-agressiva`)
 - Pedido: "mude nossa base de preço para a base da nossa concorrência, planejada pelo dono" e "vamos ser agressivos para poder vender todas as suítes". Evidência: nenhuma venda de Natal nas ~4 h com o preço na mediana, contra 3 de 24/12 nas 2,5 h anteriores.
 - `lista_dono.py`: `nivel()` deu lugar a `alvo_publico()` (base de 10% → mediana entre 30% e 70% vendido; D0 a D3 na base); a noite de hoje entra, só para baixo; `abaixo_do_minimo` usa a ordem de entrada de 18/12; a ordem do Recanto vale depois do piso; na leve, quem não vendeu não muda. 18 testes.

@@ -132,7 +132,8 @@ class TestListaDono(unittest.TestCase):
     def _horizontes(self):
         self.par.update(horizontes=[{"nome": "base", "ate": 60, "caminho": 0.0}, {"nome": "mediana", "ate": 120, "caminho": 1.0},
                                     {"nome": "nossa realidade", "ate": 360, "caminho": 0.25},
-                                    {"nome": "base da categoria", "ate": 720, "caminho": 0.0}], feriado_so_sobe_depois_de=60, teto_distante=0.2)
+                                    {"nome": "base da categoria", "ate": 720, "caminho": 0.0}], teto_distante=0.2,
+                        passo_depois_de=60, passo_distante=0.1, alta_so_sobe=[], horizonte_por_data=[])
 
     def test_horizontes_do_dono(self):
         # dono, 18/12: "120 dias (mediana) 360 dias (nossa realidade atual) 720 dias (valores de base de mercado)"
@@ -181,6 +182,44 @@ class TestListaDono(unittest.TestCase):
         self.assertGreaterEqual(L.piso_da_noite(cfg, par, "VK7", dt.date(2027, 5, 11), "x", 138)[0],
                                 lim["piso_vitrine_semana_suites"] / fv["fator_vitrine_semana"]["Villa"] - 1)
         self.assertGreater(L.piso_da_noite(cfg, par, "Afrodite", dt.date(2027, 5, 14), "x", 141)[0], 2500)
+
+    def test_passo_depois_de_60_dias(self):
+        self._horizontes()
+        self.par.update(passo_depois_de=60, passo_distante=0.1, alta_so_sobe=[7], horizonte_por_data=[])
+        self.par["base"]["nivel"]["VK7"] = 1.2
+        d, jul = dt.date(2027, 9, 14), dt.date(2027, 7, 13)
+        def vk7(preco, dia=d, **k):
+            i = {q: {dia.isoformat(): {"numAvail": u, "price1": preco if q == "VK7" else 1}} for q, u in L.UNIDADES.items()}
+            p = self.plano(i, dia, dia, hoje=HOJE, saz=self.SAZ, so={"VK7": {dia.isoformat()}} if k.pop("so", 0) else None, **k)
+            return (p.get(("VK7", dia.isoformat())) or {}).get("min_price")
+        # alvo = 456 + 0,25 × (1122 − 456) = R$ 622 ao hóspede = 1.245 enviados; base da lista = R$ 380 = 760
+        self.par["abaixo_do_minimo"] = []
+        self.cfg["por_curto"]["VK7"]["min"] = 1
+        self.cfg["por_curto"]["VK7"]["min_referencia"] = 1
+        self.assertAlmostEqual(vk7(500), 760, delta=10)     # abaixo da base: vai à base na hora
+        self.assertAlmostEqual(vk7(1000), 1100, delta=10)   # acima dela: um passo de 10%
+        self.assertAlmostEqual(vk7(2000), 1800, delta=10)   # desce também em passo
+        self.assertIsNone(vk7(2000, jul))                   # na alta não desce
+        self.assertIsNone(vk7(1000, fundo={120}))           # fora da revisão funda não mexe
+        self.assertAlmostEqual(vk7(1000, fundo=set(), so=1), 1100, delta=10)  # com venda, mexe
+        self.assertEqual(L.fundo_do_dia(dt.date(2027, 1, 4)), {120, 360, 720})
+        self.assertEqual(L.fundo_do_dia(dt.date(2026, 12, 28)), {120})
+        self.assertEqual(L.fundo_do_dia(dt.date(2026, 12, 24)), set())
+
+    def test_rampa_da_mediana_ate_a_base(self):
+        self.par["horizontes"] = [{"nome": "mediana", "ate": 120, "caminho": 1.0, "rampa": [60, 90]}]
+        self.assertEqual([round(L.horizonte(self.par, x)["caminho"], 2) for x in (60, 75, 90, 120)], [0.0, 0.5, 1.0, 1.0])
+
+    def test_registrar_e_ordem_com_precos_em_arquivo(self):
+        import json, pathlib, tempfile
+        from ordens import carregar_ordens
+        g = L.registrar({"precos": {"2027-02-01": {"Q7": 1.0}}}, [{"data": "2027-01-25", "quarto": "VK7", "min_price": 900}], "x")
+        self.assertEqual(list(g["precos"]), ["2027-01-25", "2027-02-01"])
+        with tempfile.TemporaryDirectory() as t:
+            (pathlib.Path(t) / "g.json").write_text(json.dumps(g))
+            o = {"id": "a", "de": "2027-01-30", "ate": "2027-12-31", "precos_enviados_em": "g.json"}
+            (pathlib.Path(t) / "ordens.json").write_text(json.dumps({"ordens": [o]}))
+            self.assertEqual(carregar_ordens(pathlib.Path(t) / "ordens.json")["a"]["precos_enviados"], {"2027-02-01": {"Q7": 1.0}})
 
     def test_preco_de_entrada_do_dono_abaixo_do_minimo_so_na_semana(self):
         self.par["abaixo_do_minimo"] = [{"quarto": "Q7", "de": "2027-03-15", "ate": "2027-03-19", "tipo": "semana", "piso": 700,

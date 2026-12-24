@@ -184,12 +184,16 @@
     "n": 4
    },
    "11": {
-    "indice": 1.0,
-    "n": 5
+    "indice": 1.19,
+    "n": 5,
+    "lido": 1.0,
+    "nota": "5 hotéis abertos, os que menos sobem no fim de semana: de abril a agosto a lista inteira dá 1,19 vez a mediana deles"
    },
    "12": {
-    "indice": 1.0,
-    "n": 5
+    "indice": 1.19,
+    "n": 5,
+    "lido": 1.0,
+    "nota": "5 hotéis abertos, os que menos sobem no fim de semana: de abril a agosto a lista inteira dá 1,19 vez a mediana deles"
    }
   }
  },
@@ -276,5 +280,7 @@
   "2027": 1.0,
   "2028": 1.05,
   "2029": 1.1025
- }
+ },
+ "peso_hidro": 0.8,
+ "peso_hidro_nota": "A suíte com banheira medida sobe menos que o 'a partir de': julho 1,60 contra 1,74 na semana e 1,79 contra 1,98 no fim de semana (81%); Carnaval 57%."
 }

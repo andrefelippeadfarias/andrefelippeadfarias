@@ -808,6 +808,11 @@
      "de": "2026-12-30",
      "ate": "2027-01-02",
      "motivo": "Réveillon: o Recanto já está na base da lista (em 30→01 só 2 dos 9 hotéis com vaga são mais baratos) e a Villa é segurada pela tarifa antiga; ordens de 16/11, 21/12 e meta de R$ 150 mil"
+    },
+    {
+     "de": "2027-12-20",
+     "ate": "2028-01-02",
+     "motivo": "Natal e Réveillon 2027/28: a lista só tem 3 hotéis abertos; preço de hoje até a releitura de 04/01 e de abril"
     }
    ],
    "ordem_por_data": [
@@ -905,7 +910,11 @@
     {
      "nome": "mediana",
      "ate": 120,
-     "caminho": 1.0
+     "caminho": 1.0,
+     "rampa": [
+      60,
+      90
+     ]
     },
     {
      "nome": "nossa realidade",
@@ -918,10 +927,26 @@
      "caminho": 0.0
     }
    ],
-   "horizontes_nota": "Dono, 18/12 (7, 15, 30, 60, 120, 360 e 720 dias) e 24/12 ~00:44 ('faça os ajustes com o escopo que te ensinei para os próximos 2 anos', 'tudo conforme o planejado'). Caminho = de onde a suíte sai entre a base da lista (0) e a mediana (1); venda acima de 30% continua levando para cima. 0,25 em 121 a 360 dias é onde os preços do plano de 24 meses já estavam na Moinhos (±10%) e paga a meta do mês da alta.",
-   "feriado_so_sobe_depois_de": 60,
+   "horizontes_nota": "Dono, 18/12 (7, 15, 30, 60, 120, 360 e 720 dias, com passo de até 10% por revisão: segunda, primeira segunda do mês e do trimestre) e 24/12 ~00:44 ('faça os ajustes com o escopo que te ensinei para os próximos 2 anos', 'tudo conforme o planejado'). Caminho = aonde a suíte vai entre a base da lista (0) e a mediana (1); venda acima de 30% continua levando para cima. 0,25 em 121 a 360 dias é onde a Moinhos do plano de 24 meses já estava (±10%).",
    "leitura_min_hoteis": 15,
-   "teto_distante": 0.2
+   "teto_distante": 0.2,
+   "passo_depois_de": 60,
+   "passo_distante": 0.1,
+   "alta_so_sobe": [
+    1,
+    6,
+    7,
+    8,
+    12
+   ],
+   "horizonte_por_data": [
+    {
+     "de": "2027-02-23",
+     "ate": "2027-02-28",
+     "dias": 60,
+     "motivo": "Fevereiro inteiro na base: as ordens do dono de 11/12 (Moinhos e Mansão cheias na semana) e de 21/12 (fins de semana) valem até 28/02"
+    }
+   ]
   }
  },
  "feriados": [

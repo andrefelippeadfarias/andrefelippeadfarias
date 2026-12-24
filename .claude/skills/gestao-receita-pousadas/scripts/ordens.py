@@ -34,7 +34,14 @@ def carregar_ordens(caminho: Path | str | None = None) -> dict:
         return {}
     with open(p, encoding="utf-8") as f:
         d = json.load(f)
-    return {o["id"]: o for o in d.get("ordens", [])}
+    ordens = {o["id"]: o for o in d.get("ordens", [])}
+    for o in ordens.values():  # ordem da lista de concorrentes: os preços gravados moram no arquivo do plano (24/12)
+        arq = p.parent / str(o.get("precos_enviados_em") or "")
+        if o.get("precos_enviados_em") and arq.is_file():
+            with open(arq, encoding="utf-8") as f:
+                g = json.load(f).get("precos") or {}
+            o["precos_enviados"] = {**{n: v for n, v in g.items() if o["de"] <= n <= o["ate"]}, **(o.get("precos_enviados") or {})}
+    return ordens
 
 
 def cobre(ordem: dict, quarto: str, d: date) -> bool:

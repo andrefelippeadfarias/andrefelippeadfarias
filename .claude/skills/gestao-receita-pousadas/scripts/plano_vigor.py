@@ -105,7 +105,7 @@ def degraus_lotacao(o: dict, inv: dict, hoje: dt.date, ordens: dict | None = Non
     fora = ((ent.get("noites_fora") or {}).get("Q7") or []) if isinstance(ent.get("noites_fora"), dict) else []
     out = []
     for s in o.get("noites") or []:
-        if s < hoje.isoformat():
+        if s < hoje.isoformat() or s in (o.get("pela_lista") or []):  # preço pela lista do dono (regras.md 4k)
             continue
         v = vendidas(inv, c["pousada"], s)
         if v is None:

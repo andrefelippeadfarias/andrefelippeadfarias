@@ -20486,7 +20486,10 @@
    "agenda": [
     {
      "em": "2026-12-24",
-     "acao": "10:53: ver se 24/12 vendeu na base da lista e contar ao dono (prometido em 23/12). Livres às 00:27: Moinhos 6, Panorâmica II 2, Panorâmica I 4, King Spa 7 4, King Spa 2 1, Mansão 3."
+     "acao": "10:53: ver se 24/12 vendeu na base da lista e contar ao dono (prometido em 23/12). Livres às 00:27: Moinhos 6, Panorâmica II 2, Panorâmica I 4, King Spa 7 4, King Spa 2 1, Mansão 3.",
+     "feito": [
+      "2026-12-24"
+     ]
     },
     {
      "em": "2026-12-27",
@@ -20523,9 +20526,13 @@
    "agenda": [
     {
      "em": "2026-12-24",
-     "acao": "13:53: ver no Beds24 se a Villa e a Afrodite já têm os preços do escopo de 2 anos (de 22/01 em diante). Se não, recalcular Mansão (cota livre às 11:23), King Spa 7 (11:56), King Spa 2 (17:53) e Afrodite (18:28) e enviar."
+     "acao": "13:53: ver no Beds24 se a Villa e a Afrodite já têm os preços do escopo de 2 anos (de 22/01 em diante). Se não, recalcular Mansão (cota livre às 11:23), King Spa 7 (11:56), King Spa 2 (17:53) e Afrodite (18:28) e enviar.",
+     "feito": [
+      "2026-12-24"
+     ]
     }
-   ]
+   ],
+   "enviado": "Envio do PriceLabs às 10:41 a 10:43 BRT de 24/12; Beds24 conferido às 10:54: 2.469 de 2.469 noites (com a correção do Natal e 05/01)"
   }
  ]
 }

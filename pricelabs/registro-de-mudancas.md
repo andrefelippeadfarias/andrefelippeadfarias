@@ -11195,6 +11195,13 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **Natal (de 31):** 24/12 14, 25/12 20, 26/12 19. Villa hoje com 10 de 15; Recanto com 4 de 16. King Spa 7 com 1 livre em 25 e 26/12.
 - **Preços:** nada a mudar (base da lista de D0 a D3); nenhuma chamada ao PriceLabs. Recálculo do Recanto só depois das 18:28.
 
+## 24/12/2026, 19:57 — Rotina leve e painel da noite
+- **Reservas desde 16:55:** Panorâmica I 23→25/12 direta, lançada às 18:07 (conta em 24/12); Mansão 07→08/01 (Booking, 18:07). **Cancelada:** Mansão 05→06/01 (Booking, 17:35, feita hoje de manhã; sem nome conferido, pode ser troca de data).
+- **24/12:** 15 vendidas de 31 (Recanto 5, Villa 10). A Villa saiu da venda hoje: 3 King Spa 7 e 2 Mansões estão com 0 vaga no Beds24 sem reserva (fechadas à mão). Livres no Recanto: Moinhos 6, Panorâmica I 3, Panorâmica II 2. **25/12:** 20. **26/12:** 19.
+- **Preços:** nada a mudar. 05/01 fica no preço de hoje: a venda que o subiu foi cancelada, e a diferença cabe na tolerância.
+- **Painel:** 9 conjuntos atualizados. Corrigido: o quadro do Natal contava suíte fechada como vendida; agora separa as duas (as reservas dele vêm do PriceLabs, com atraso).
+- **Painel público:** quem tiver o link abre o painel, com receita e plano de preços. Só o dono muda isso, no menu Share.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

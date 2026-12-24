@@ -129,10 +129,13 @@ def quadro(ordens, inv, res, hoje, curva, cfg, fp, meses=()):
               "Fica na base até 30% vendido e chega à mediana em 70%. Depois de 60 dias, anda até 10% por revisão rumo ao alvo do seu escopo. A lista é relida às segundas e quintas; nada passa dos seus limites.", "bom")
     natal = [s for s in ("2026-12-23", "2026-12-24") if s >= hoje.isoformat()]
     if natal:
-        v = {s: [pv.vendidas(inv, pz, s) or 0 for pz in ("Recanto", "Villa")] for s in natal}
+        v = {s: [reservadas(res, pz, s) or 0 for pz in ("Recanto", "Villa")] for s in natal}
+        fora = {s: max(0, sum(pv.vendidas(inv, pz, s) or 0 for pz in ("Recanto", "Villa")) - sum(x)) for s, x in v.items()}
         abertos = [q for q in pv.NOMES if ((inv.get(q) or {}).get("2026-12-24") or {}).get("override") == "none"]
         linha("natal", "Natal, 23 e 24/12", precos_quartos(inv, ["Q7", "VK7", "Balcony"], natal),
-              " ".join(f"{pv.dia(s)}: {sum(x)} de 31 suítes ({x[0]} no Recanto, {x[1]} na Villa)." for s, x in v.items())
+              " ".join(f"{pv.dia(s)}: {sum(x)} de 31 suítes vendidas ({x[0]} no Recanto, {x[1]} na Villa)."
+                       + (f" Outras {fora[s]} estão sem vaga no Beds24 (fechadas à mão ou reserva nova ainda não importada)." if fora[s] else "")
+                       for s, x in v.items())
               + ("" if len(abertos) >= 7 else f" A entrada e a saída em 24/12 estão fechadas em {7 - len(abertos)} quartos."),
               "1 diária liberada em 22/12. O preço segue a lista de concorrentes e sobe um degrau no quarto que vende.",
               "ruim" if len(abertos) < 7 else "atencao")

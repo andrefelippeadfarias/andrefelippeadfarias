@@ -694,8 +694,8 @@
    "nota": "Dono 16/11 ~20:05 BRT ('Na verdade só venda onde tem uma janela. A preocupação é onde temos janelas, temos que vender as janelas.'; ordem dono-2026-11-16-vender-janelas). Janela = unidade livre que nenhuma estadia válida vende com a regra normal (Beds24 stayThrough: estadia mínima e máxima em cada noite, chegada/saída), estadias de até estadia_maxima_simulada noites, de hoje a hoje + horizonte_dias. Abre o mínimo, sem preço: domingo a sexta 1 diária; sábado entrada no sábado (sabado_entrada), com estadia 2 se o domingo tem livres, senão 1; sexta com o sábado com menos livres, saída no sábado (sabado_saida) e 1 diária na sexta. Só com presas >= livres da vizinha de risco (sexta: o sábado; sábado: a sexta; trava_fragmentacao), senão 'a observar'. Nunca em pacote (Natal e Ano Novo), nas noites da ordem do Réveillon, no sábado de festa, em blackout ou noite esgotada, em noite congelada, nem nas noites_fora ({quarto: [datas]}); feriado pode. Afrodite só estadia (quartos_so_estadia: o envio do PriceLabs dela leva chegada/saída ao Beds24; sábado e sexta dela ficam 'a observar'). Volta à regra sozinha quando a janela some. Aplicada por vender_janelas.py, calendario_12m.py (plano, --so-estadia, auditar, lotes do Beds24, --janelas-json), validar_plano.py (janela_prova), beds24.py editar-lote (override_antes, num_avail_antes) e pace.py plano --janelas. ativa false volta tudo ao comportamento de antes (a regra fecha o que estiver aberto)."
   },
   "lista_dono": {
-   "nota": "Dono, 23/12: 'Vamos sempre trabalhar nessa lista de concorrentes' (18:08) e 'estamos muito abaixo do mercado. Temos que estar no mesmo valor que nossos concorrentes [...] suítes com banheira para trabalharmos no mesmo patamar' (20:23; ordem dono-2026-12-23-mesmo-patamar). Alvo = mediana da lista × nivel (suíte com banheira contra suíte com banheira; Mansão contra quarto sem banheira). A diferença entre as nossas suítes mantém a ordem do Recanto. Vendas somam até +20%.",
-   "ordem_id": "dono-2026-12-23-mesmo-patamar",
+   "nota": "Dono, 24/12 ~00:15: 'mude nossa base de preço para a base da nossa concorrência, planejada pelo dono' e 'vamos ser agressivos para poder vender todas as suítes' (ordem dono-2026-12-24-base-agressiva). Entra na base da lista (10% mais baratos, suíte com banheira contra suíte com banheira; Mansão contra quarto sem banheira) e anda até a mediana (ordem de 23/12, mesmo patamar) entre 30% e 70% vendidos. De D0 a D3 fica na base.",
+   "ordem_id": "dono-2026-12-24-base-agressiva",
    "subida_max": {
     "3": 0.15,
     "7": 0.2
@@ -765,10 +765,16 @@
     {
      "de": "2026-12-30",
      "ate": "2027-01-02",
-     "motivo": "Réveillon: preço das ordens de 16/11 e 21/12 e meta de R$ 150 mil (22/12: 'vamos deixar o nosso preço do Réveillon'); subir ao patamar da lista depende do sim do dono (perguntado em 23/12 à noite)"
+     "motivo": "Réveillon: o Recanto já está na base da lista (em 30→01 só 2 dos 9 hotéis com vaga são mais baratos) e a Villa é segurada pela tarifa antiga; ordens de 16/11, 21/12 e meta de R$ 150 mil"
     }
    ],
-   "ordem_por_data": [],
+   "ordem_por_data": [
+    {
+     "de": "2026-12-24",
+     "ate": "2026-12-26",
+     "ordem_id": "dono-2026-12-16-natal-decrescente"
+    }
+   ],
    "subida_max_geral": 0.6,
    "tolerancia": 0.03,
    "subida_max_por_data": [],
@@ -782,7 +788,51 @@
     "Balcony": 1.0
    },
    "escada": 0.2,
-   "fator_nota": "Preço público na Booking ÷ enviado, medido em 23/12 ~20:28 nas nossas 2 pousadas em 11 estadias. A King Spa 2 em 24 a 26/12 aparece a 0,539 por causa de uma promoção da Booking que o dono vai desligar (pendência villa-promo-feriado-panoramica-2): não compensamos no preço enviado. Villa: a tarifa antiga 432138662 trava as King Spa num teto abaixo da certa (445484962, fator 0,7056). O fator usado é o da tarifa certa; só o dono tira a antiga."
+   "fator_nota": "Preço público na Booking ÷ enviado, medido em 23/12 ~20:28 nas nossas 2 pousadas em 11 estadias. A King Spa 2 em 24 a 26/12 aparece a 0,539 por causa de uma promoção da Booking que o dono vai desligar (pendência villa-promo-feriado-panoramica-2): não compensamos no preço enviado. Villa: a tarifa antiga 432138662 trava as King Spa num teto abaixo da certa (445484962, fator 0,7056). O fator usado é o da tarifa certa; só o dono tira a antiga.",
+   "base": {
+    "percentil": 10,
+    "nivel": {
+     "Q7": 0.97,
+     "Q2": 1.0,
+     "Double": 1.03,
+     "Afrodite": 1.3,
+     "VK2": 1.12,
+     "VK7": 1.25,
+     "Balcony": 1.0
+    },
+    "sobe_em": 0.3,
+    "patamar_em": 0.7,
+    "ultima_hora_dias": 3,
+    "nivel_ultima_hora": {
+     "VK7": 1.1,
+     "VK2": 1.03,
+     "Afrodite": 1.25
+    },
+    "nota": "King Spa entra um pouco acima da base: em 23/12 a Villa vendia janeiro 1,5x o ritmo do mercado com a King Spa 7 a R$ 805-878 na tela."
+   },
+   "abaixo_do_minimo": [
+    {
+     "quarto": "Q7",
+     "de": "2027-01-03",
+     "ate": "2027-01-31",
+     "tipo": "semana",
+     "piso": 696.42,
+     "ordem_id": "dono-2026-12-18-suite-entrada-janeiro"
+    },
+    {
+     "quarto": "Balcony",
+     "de": "2027-01-03",
+     "ate": "2027-01-31",
+     "tipo": "semana",
+     "piso": 523.8,
+     "ordem_id": "dono-2026-12-18-suite-entrada-janeiro",
+     "fora": [
+      "2027-01-04",
+      "2027-01-07",
+      "2027-01-14"
+     ]
+    }
+   ]
   }
  },
  "feriados": [

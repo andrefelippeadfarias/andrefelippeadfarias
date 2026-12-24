@@ -20325,13 +20325,68 @@
    ],
    "texto": "Verifique os valores pois estamos muito abaixo do mercado . Temos que estar no mesmo valor que nossos concorrentes. Verifique o valor deles das suítes com banheira para trabalharmos no mesmo patamar . Faça uma tabela comparativa antes e depois da sincronização .",
    "contexto": "Dono, 23/12 ~20:23 BRT, depois do reajuste das 18:30, que entrava na base da lista. Mesmo valor = mediana das suítes com banheira dos 19 hotéis (Mansão: mediana dos quartos sem banheira). Substitui a posição na base da lista, a entrada barata de janeiro (18/12) e a descida do Natal (16/12) nas noites dela. Réveillon (30/12 a 02/01) fora até o sim do dono.",
-   "agenda": [
+   "agenda": [],
+   "gravado": "2026-12-23T23:29Z a 23:32Z, 157 noites; recálculo 20:32-20:33 BRT, envio 20:33; King Spa 7 enviada pelo próprio PriceLabs; Beds24 169 de 169 às 20:57",
+   "substituida_em_parte": [
     {
      "em": "2026-12-24",
-     "acao": "Ver às 10:53 se 24/12 vendeu alguma suíte no preço novo (patamar da lista) e contar ao dono, com proposta se não vendeu."
+     "por": "dono-2026-12-24-base-agressiva",
+     "texto": "mude nossa base de preço para a base da nossa concorrência",
+     "parte": "o preço de entrada: da mediana para a base da lista; a mediana fica como chegada com 70% vendidos"
     }
+   ]
+  },
+  {
+   "id": "dono-2026-12-24-base-agressiva",
+   "data": "2026-12-24",
+   "criada_em": "2026-12-24T03:20:00Z",
+   "tipo": "preco_por_data",
+   "quartos": [
+    "Q7",
+    "Q2",
+    "Double",
+    "Afrodite",
+    "VK7",
+    "VK2",
+    "Balcony"
    ],
-   "gravado": "2026-12-23T23:29Z a 23:32Z, 157 noites; recálculo 20:32-20:33 BRT, envio 20:33; King Spa 7 enviada pelo próprio PriceLabs; Beds24 169 de 169 às 20:57"
+   "de": "2026-12-24",
+   "ate": "2027-12-31",
+   "noites": [
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-26",
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-29",
+    "2027-01-03",
+    "2027-01-04",
+    "2027-01-05",
+    "2027-01-06",
+    "2027-01-07",
+    "2027-01-08",
+    "2027-01-09",
+    "2027-01-10",
+    "2027-01-11",
+    "2027-01-12",
+    "2027-01-13",
+    "2027-01-14",
+    "2027-01-15",
+    "2027-01-16",
+    "2027-01-17",
+    "2027-01-18",
+    "2027-01-19",
+    "2027-01-20",
+    "2027-01-21"
+   ],
+   "libera": [
+    "data",
+    "fixo",
+    "acima_15",
+    "regra_g"
+   ],
+   "texto": "Claude, mude nossa base de preço para a base da nossa concorrência, planejada pelo dono. | vamos ser agressivos para poder vender todas as suítes.",
+   "contexto": "Dono, 24/12 ~00:15 e ~00:20 BRT, em duas mensagens, depois da avaliação das 22:53 (nenhuma venda de Natal no patamar da mediana). 'Base da concorrência' = os 10% mais baratos da lista do dono. Substitui o alvo na mediana de 23/12 20:23, que vira o ponto de chegada quando a casa enche. Limites de segurança inalterados."
   }
  ]
 }

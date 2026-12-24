@@ -11159,6 +11159,14 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **Mercado 24→25/12:** 12 hotéis da lista com vaga, nenhum preço mudou desde a leitura anterior (base R$ 980, mediana R$ 1.828).
 - **Correção:** a Moinhos aparecia a R$ 867 em 27/12, contra R$ 733 previstos: o fator 0,486 só vale até 26/12. 27/12 (Moinhos e Panorâmicas) e 28/12 (Moinhos) voltam à base.
 
+## 24/12/2026, 07:30 — Avaliação noturna do Natal (04:53) e correção de 27 a 29/12
+- **Venda nova:** King Spa 2, 24→27/12, 3 noites, pela Booking (05:38). R$ 1.743,85, comissão de R$ 401,09: R$ 448 líquidos por noite. Saiu pela tarifa "Feriado panorâmica 2 - 21/19" com Genius; sem a promoção a noite estaria perto de R$ 1.011 na vitrine. A King Spa 2 está lotada em 24, 25 e 26/12.
+- **Natal (de 31):** 24/12 11, 25/12 18, 26/12 17.
+- **Vitrine 24→25/12 (04:54):** Moinhos R$ 951, Panorâmica II R$ 981, Panorâmica I R$ 1.014, King Spa 7 R$ 1.065, Mansão R$ 696. Sem mudança.
+- **Mercado 24→25/12:** 13 hotéis da lista com vaga. A Pousada Jardon baixou de R$ 1.219 para R$ 898; os outros 12 estão iguais. A busca por nome acha a Jardon como "Pousada Jardon Campos do Jordão - Exclusiva para Adultos" (campo `nome_busca`).
+- **Gravado no PriceLabs às 07:26 (base da lista com o fator certo do Recanto a partir de 27/12):** 27/12 Moinhos 1.507 → 1.278, Panorâmica II 1.512 → 1.313, Panorâmica I 1.520 → 1.355; 28/12 Moinhos 1.507 → 1.278; 29/12 Afrodite 1.915 → 2.016. Vai aos canais no envio automático da manhã.
+- **Escopo de 2 anos:** a gravação parou às 01:57 no último lote da Panorâmica I (o computador da nuvem hiberna quando a conversa fica parada) e foi retomada às 07:27.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

@@ -1,5 +1,5 @@
 {
- "gravado_em": "2026-12-24T03:25:07Z",
+ "gravado_em": "2026-12-24T10:26:13Z",
  "nota": "Preços da lista no PriceLabs. 24/12 00:23-00:25 BRT: base dos concorrentes (10% mais baratos), 153 noites, ordem dono-2026-12-24-base-agressiva; esgotadas e 29/12 da Villa seguem do patamar de 23/12.",
  "precos": {
   "2026-12-24": {
@@ -30,16 +30,16 @@
    "Q2": 4437.7
   },
   "2026-12-27": {
-   "Q7": 1507.32,
-   "Q2": 1512.4,
-   "Double": 1519.98,
+   "Q7": 1278.36,
+   "Q2": 1313.4,
+   "Double": 1354.54,
    "Afrodite": 1646.4,
    "VK7": 1181.25,
    "VK2": 1099.22,
    "Balcony": 692.58
   },
   "2026-12-28": {
-   "Q7": 1507.32,
+   "Q7": 1278.36,
    "Q2": 1771.1,
    "Double": 2264.46,
    "Afrodite": 2385.6,
@@ -48,7 +48,7 @@
    "VK7": 1540.35
   },
   "2026-12-29": {
-   "Afrodite": 1915.2,
+   "Afrodite": 2016.0,
    "VK7": 2060.1,
    "VK2": 2054.28,
    "Balcony": 1513.2,

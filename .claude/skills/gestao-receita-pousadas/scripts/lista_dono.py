@@ -11,6 +11,12 @@ suítes com banheira para trabalharmos no mesmo patamar". Dono, 24/12 ~00:15 (or
 nossa base de preço para a base da nossa concorrência" e "vamos ser agressivos para poder vender todas as suítes". A suíte
 ENTRA na base da lista (os 10% mais baratos) e só anda até a mediana conforme vende; de D0 a D3 fica na base.
 
+Dono, 24/12 ~00:44 (ordem dono-2026-12-24-escopo-2-anos): "faça os ajustes com o escopo que te ensinei para os próximos 2
+anos" e "tudo conforme o planejado". Os horizontes dele (18/12) dizem de onde a suíte sai (`parametros.lista_dono.horizontes`):
+até 60 dias, da base; até 120, da mediana; até 360, da nossa realidade (um quarto do caminho entre a base e a mediana, o que
+paga a meta do mês); até 720, da base da categoria com o crescimento do ano. Fora das noites lidas, a régua é a suíte de cada
+hotel medida em março × o índice do mês ou do evento (dados/lista_dono_sazonal.json).
+
 Uso:
   python3 lista_dono.py regua  --de AAAA-MM-DD --ate AAAA-MM-DD            # percentis por noite, com e sem hidro
   python3 lista_dono.py plano  --hoje AAAA-MM-DD --de ... --ate ... --inventario inv.json --saida plano.json
@@ -31,10 +37,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from comum import PASTA_SKILL, carregar_quartos  # noqa: E402
 from ancora_mercado import quantil, tipo_noite  # noqa: E402
+import plano_dono as PD  # noqa: E402
 from pace import piso_duro_do_plano  # noqa: E402
 
 ARQ_LISTA = PASTA_SKILL / "dados" / "concorrentes_dono.json"
 ARQ_PRECOS = PASTA_SKILL / "dados" / "lista_dono_precos.json"
+ARQ_SAZONAL = PASTA_SKILL / "dados" / "lista_dono_sazonal.json"
 ARQ_ANCORA = PASTA_SKILL / "dados" / "ancora_mercado.json"
 UNIDADES = {"Q7": 7, "Q2": 2, "Double": 6, "Afrodite": 1, "VK7": 7, "VK2": 2, "Balcony": 6}
 RECANTO, VILLA = ("Q7", "Q2", "Double", "Afrodite"), ("VK7", "VK2", "Balcony")
@@ -118,18 +126,39 @@ def regua(precos: dict, lista: dict, cfg: dict, d: date) -> dict | None:
     return out
 
 
+def regua_sazonal(saz: dict, cfg: dict, d: date) -> dict | None:
+    """Régua de uma noite que ninguém leu: suíte de cada hotel medida na baixa temporada × índice do mês (ou do evento, sempre
+    pela referência de fim de semana) × crescimento do ano."""
+    t = "semana" if tipo_noite(cfg, d) == "semana" else "fds"
+    ind = saz["indice"][t][str(d.month)]["indice"]
+    if tipo_noite(cfg, d) == "feriado":
+        ev = next((x["indice"] for x in saz["eventos"] if x["de"] <= d.isoformat() <= x["ate"]), None)
+        # sexta e sábado de feriado nunca abaixo do fim de semana comum; de domingo a quinta vale só o que o evento mede
+        ind = (max(ind, ev) if d.weekday() in (4, 5) else ev) if ev else ind
+    k = ind * float(saz["crescimento"].get(str(d.year), 1.0))
+    ref = saz["ref"][t]
+    return {**{x: {int(i): v * k for i, v in ref[x].items()} for x in ("hidro", "sem_hidro")}, "estadia": tuple(ref["estadia"]),
+            "medido": [], "indice": round(k, 3)}
+
+
+def horizonte(par: dict, dias: int) -> dict:
+    """Horizonte do dono (18/12) em que a noite está: {"nome", "ate", "caminho"}; caminho = de onde ela sai entre a base (0) e
+    a mediana (1)."""
+    return next((h for h in par.get("horizontes") or [] if dias <= h["ate"]), {"nome": "base", "ate": 9999, "caminho": 0.0})
+
+
 def alvo_publico(par: dict, q: str, v: list, livres: int, ocup: float, dias: int) -> tuple[float, float]:
     """(preço ao hóspede, quanto já andou da base à mediana: 0 a 1). Entra na base da lista (`base.percentil`) × nível da
     suíte e fica nela até `base.sobe_em` da casa vendida (metade suíte, metade pousada; dono 18/12: "nos dias que atingirmos
     30% da capacidade do hotel subimos"); chega à mediana em `base.patamar_em` e passa dela só com a casa quase cheia. De D0
-    a `base.ultima_hora_dias` o que sobrou fica na base, para vender."""
+    a `base.ultima_hora_dias` o que sobrou fica na base, para vender. Depois de 60 dias, sai do ponto do horizonte."""
     b, venda = par["base"], ((1 - livres / UNIDADES[q]) + ocup) / 2
     perto = dias <= b["ultima_hora_dias"]
     ini = quantil(v, b["percentil"] / 100) * ((perto and (b.get("nivel_ultima_hora") or {}).get(q)) or b["nivel"][q])
     topo = max(ini, quantil(v, 0.5) * par["nivel"][q])
     if perto:
         return ini, 0.0
-    anda = max(0.0, min(1.0, (venda - b["sobe_em"]) / (b["patamar_em"] - b["sobe_em"])))
+    anda = max(horizonte(par, dias)["caminho"], min(1.0, (venda - b["sobe_em"]) / (b["patamar_em"] - b["sobe_em"])))
     extra = max(0.0, (venda - b["patamar_em"]) / (1 - b["patamar_em"]))
     return (ini + anda * (topo - ini)) * (1 + par["escada"] * extra), anda
 
@@ -163,12 +192,15 @@ def alvo_do_dia(par: dict, cfg: dict, r: dict, inv: dict, d: date, hoje: date, m
         v = list(r["sem_hidro" if q == "Balcony" else "hidro"].values())
         if len(v) < 6:
             continue
+        distante = dias > par.get("feriado_so_sobe_depois_de", 9999) and tipo == "feriado"
         pub, anda = alvo_publico(par, q, v, livres[q], ocup[q], dias)
         novo, obs = pub / fator(par, q, ds), []
         if not sem_limite and novo > atual * (1 + sub):
             novo = atual * (1 + sub); obs.append(f"limite de +{round(sub * 100)}%")
         if perto and not sem_limite and novo < atual * (1 - par["descida_max_perto"]):
             novo = atual * (1 - par["descida_max_perto"]); obs.append(f"limite de -{round(par['descida_max_perto'] * 100)}%")
+        if distante and novo < atual:  # feriado distante sai do alto e só baixa perto da data (dono, 04/11)
+            novo = atual; obs.append("feriado distante não desce")
         if not livres[q]:  # esgotada: só sobe, para não reabrir com o preço velho se uma reserva cair
             if novo <= atual:
                 continue
@@ -207,9 +239,11 @@ def pct_base(cfg: dict, q: str, v: float) -> tuple[int, float]:
     return k, b * (1 + k / 100)
 
 
-def piso_da_noite(cfg: dict, par: dict, q: str, d: date, oid: str) -> tuple[float, str, str]:
-    """(piso enviado, ordem a citar, nome do piso). Os limites do dono valem acima da lista: mínimo do anúncio, R$ 800
-    líquidos no feriado (ou o valor que o dono deu ao Natal, só com a ordem dele). """
+def piso_da_noite(cfg: dict, par: dict, q: str, d: date, oid: str, dias: int = 0) -> tuple[float, str, str]:
+    """(piso enviado, ordem a citar, nome do piso). Os limites do dono valem acima da lista: mínimo do anúncio, R$ 500 na
+    semana e R$ 850 no fim de semana na vitrine (este só fora do plano de 09/11, que vai até 28/02/2027), R$ 800 líquidos no
+    feriado (ou o valor que o dono deu ao Natal, só com a ordem dele) e, depois de 60 dias, os R$ 1.600 da Afrodite no fim de
+    semana (dono, 27/10)."""
     ds, quarto = d.isoformat(), cfg["por_curto"][q]
     for e in cfg["limites_seguranca"].get("excecoes_feriado_dono") or []:
         if q in e["quartos"] and e["de"] <= ds <= e["ate"] and e["ordem_id"] == oid:
@@ -219,11 +253,25 @@ def piso_da_noite(cfg: dict, par: dict, q: str, d: date, oid: str) -> tuple[floa
     for x in par.get("abaixo_do_minimo") or []:
         if x["quarto"] == q and x["de"] <= ds <= x["ate"] and ds not in (x.get("fora") or []) and tipo_noite(cfg, d) == x["tipo"]:
             return max(duro, float(x["piso"])), x["ordem_id"], "preço de entrada do dono"
-    return (float(quarto["min"]), oid, "mínimo do anúncio") if quarto["min"] > duro else (duro, oid, origem)
+    pisos = [(duro, origem), (float(quarto["min"]), "mínimo do anúncio")]
+    t, par_g, lim = tipo_noite(cfg, d), cfg["parametros"], cfg["limites_seguranca"]
+    if quarto.get("banheira") and t != "feriado":
+        fds = t == "fds"
+        if fds:
+            pisos.append((float(lim["padrao_qualidade_diaria"]), "padrão de qualidade"))
+        if not fds or not PD.ativo(ds, None, q):
+            pisos.append((float(lim["piso_vitrine_fds_suites" if fds else "piso_vitrine_semana_suites"])
+                          / float(par_g["fator_vitrine_fds" if fds else "fator_vitrine_semana"][quarto["pousada"]]),
+                          "R$ 850 no fim de semana" if fds else "R$ 500 na semana"))
+        if fds and q == "Afrodite" and dias > 60:
+            pisos.append((float(par_g["afrodite_fds_publico"][0]) / float(par_g["fator_publico"]["Recanto"]), "Afrodite no fim de semana"))
+    v, nome = max(pisos, key=lambda x: x[0])
+    return v, oid, nome
 
 
 def plano(cfg: dict, lista: dict, precos: dict, inv: dict, hoje: date, de: date, ate: date,
-          so: dict | None = None, sem_limite: bool = False, so_subir: bool = False) -> tuple[list, list]:
+          so: dict | None = None, sem_limite: bool = False, so_subir: bool = False, saz: dict | None = None) -> tuple[list, list]:
+    """Com `saz`, a noite sem leitura (ou lida em menos de `leitura_min_hoteis` hotéis depois de 30 dias) usa a régua sazonal."""
     par = cfg["parametros"]["lista_dono"]
     itens, quadro = [], []
     for d in noites(max(de, hoje), ate):
@@ -231,7 +279,9 @@ def plano(cfg: dict, lista: dict, precos: dict, inv: dict, hoje: date, de: date,
         mover = {q for q, v in so.items() if ds in v} if so is not None else None
         if mover is not None and not mover:
             continue
-        r = regua(precos, lista, cfg, d)
+        dias, r = (d - hoje).days, regua(precos, lista, cfg, d)
+        if saz and dias > 30 and (not r or dias > 60 or len(r["hidro"]) < par.get("leitura_min_hoteis", 15)):
+            r = regua_sazonal(saz, cfg, d)
         if not r:
             quadro.append((ds, None, "sem leitura da lista")); continue
         man = {q for m in par.get("mantidas") or [] if m["de"] <= ds <= m["ate"] for q in m.get("quartos") or UNIDADES}
@@ -247,7 +297,7 @@ def plano(cfg: dict, lista: dict, precos: dict, inv: dict, hoje: date, de: date,
                 a["para"], ant = max(a["para"], ant), max(a["para"], ant)
             if q in man or (mover is not None and a["para"] == a["de"]):
                 continue
-            piso, ordem, nome = piso_da_noite(cfg, par, q, d, oid)
+            piso, ordem, nome = piso_da_noite(cfg, par, q, d, oid, dias)
             if a["para"] < piso:
                 a["para"] = piso; a["obs"].append(nome)
             if a["para"] >= cfg["por_curto"][q]["min"] and ordem != oid:
@@ -261,11 +311,12 @@ def plano(cfg: dict, lista: dict, precos: dict, inv: dict, hoje: date, de: date,
             a["para"] = v
             if abs(v / a["de"] - 1) < par["tolerancia"]:
                 a["obs"].append("igual"); a["para"] = a["de"]; continue
-            f = fator(par, q, ds)
-            itens.append({"tipo": "data", "quarto": q, "data": ds, "min_price": round(v, 2), "max_price": round(v, 2),
+            # depois de 120 dias o PriceLabs pode subir até +20% sozinho; a Mansão fica fixa, por causa da Regra G
+            f, folga = fator(par, q, ds), par.get("teto_distante", 0) if dias > 120 and q != "Balcony" else 0
+            itens.append({"tipo": "data", "quarto": q, "data": ds, "min_price": round(v, 2), "max_price": round(v * (1 + folga), 2),
                           "preco_antes": a["de"], "excecao": "dono", "ordem_id": ordem,
                           "motivo": f"Base da lista do dono: R$ {round(a['base'])} (10% mais baratos de {a['n']} hotéis; mediana R$ {round(a['med'])}); "
-                                    f"andou {round(a['pct'])}%"
+                                    f"{horizonte(par, dias)['nome']}, andou {round(a['pct'])}%"
                                     f"{' (quarto sem banheira)' if q == 'Balcony' else ' (suíte com banheira)'}; público ~R$ {round(v * f)}; "
                                     f"antes R$ {round(a['de'])}{'; ' + ', '.join(a['obs']) if a['obs'] else ''}"})
         quadro.append((ds, alv, ""))
@@ -321,7 +372,9 @@ def main() -> None:
     cfg, lista, precos = carregar_quartos(), json.loads(ARQ_LISTA.read_text()), json.loads(ARQ_PRECOS.read_text())
     if a.cmd == "plano":
         inv = json.loads(Path(a.inventario).read_text())
-        itens, quadro = plano(cfg, lista, precos, inv, *(date.fromisoformat(z) for z in (a.hoje, a.de, a.ate)), ler_faixas(a.noites) if a.noites else None, a.sem_limite, a.so_subir)
+        saz = json.loads(ARQ_SAZONAL.read_text()) if ARQ_SAZONAL.exists() else None
+        itens, quadro = plano(cfg, lista, precos, inv, *(date.fromisoformat(z) for z in (a.hoje, a.de, a.ate)),
+                              ler_faixas(a.noites) if a.noites else None, a.sem_limite, a.so_subir, saz)
         Path(a.saida).write_text(json.dumps({"hoje": a.hoje, "itens": itens}, ensure_ascii=False, indent=1))
         par = cfg["parametros"]["lista_dono"]
         for ds, alv, obs in quadro:

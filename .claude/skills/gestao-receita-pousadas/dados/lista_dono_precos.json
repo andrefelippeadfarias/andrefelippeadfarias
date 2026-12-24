@@ -1,6 +1,6 @@
 {
  "_doc": "Preços públicos da lista do dono lidos na Booking (2 adultos, sem login). 'a_partir_de': menor preço do hotel por estadia; 'hidro': suíte com hidro e quarto sem hidro mais baratos em 11 estadias (24→25, 25→27, 27→29, 29→30/12, 30/12→01/01, 01→03, 05→06, 08→10, 12→13, 15→17 e 19→20/01). Usado por scripts/lista_dono.py.",
- "lido_em": "2026-12-23T23:28:00Z",
+ "lido_em": "2026-12-24T03:50Z",
  "a_partir_de": [
   {
    "checkin": "2026-12-24",
@@ -2267,6 +2267,688 @@
      "taxas_fora": 0,
      "nota": 9.8,
      "avaliacoes": 316
+    }
+   ]
+  },
+  {
+   "checkin": "2027-01-24",
+   "checkout": "2027-01-25",
+   "hoteis": [
+    {
+     "id": 9797293,
+     "total": 392.63
+    },
+    {
+     "id": 9221250,
+     "total": 289
+    },
+    {
+     "id": 7601403,
+     "total": 499
+    },
+    {
+     "id": 7505893,
+     "total": 1693.05
+    },
+    {
+     "id": 390598,
+     "total": 566.39
+    },
+    {
+     "id": 330727,
+     "total": 327.75
+    },
+    {
+     "id": 16083652,
+     "total": 1529.1
+    },
+    {
+     "id": 13952548,
+     "total": 1092.29
+    },
+    {
+     "id": 1074675,
+     "total": 1218.35
+    },
+    {
+     "id": 586142,
+     "total": 809.1
+    },
+    {
+     "id": 568623,
+     "total": 250
+    },
+    {
+     "id": 461243,
+     "total": 1296.75
+    },
+    {
+     "id": 348210,
+     "total": 1445
+    },
+    {
+     "id": 319979,
+     "total": 979
+    },
+    {
+     "id": 282062,
+     "total": 1133.44
+    },
+    {
+     "id": 266611,
+     "total": 1114.89
+    }
+   ]
+  },
+  {
+   "checkin": "2027-02-12",
+   "checkout": "2027-02-14",
+   "hoteis": [
+    {
+     "id": 9797293,
+     "total": 1377
+    },
+    {
+     "id": 9221250,
+     "total": 799
+    },
+    {
+     "id": 7646879,
+     "total": 884.52
+    },
+    {
+     "id": 7601403,
+     "total": 1478
+    },
+    {
+     "id": 7505893,
+     "total": 2004.8
+    },
+    {
+     "id": 1099879,
+     "total": 1378.85
+    },
+    {
+     "id": 390598,
+     "total": 1342.07
+    },
+    {
+     "id": 330727,
+     "total": 869.4
+    },
+    {
+     "id": 16083652,
+     "total": 5400
+    },
+    {
+     "id": 13952548,
+     "total": 2524.77
+    },
+    {
+     "id": 1074675,
+     "total": 2252.92
+    },
+    {
+     "id": 586142,
+     "total": 2347.38
+    },
+    {
+     "id": 568623,
+     "total": 898
+    },
+    {
+     "id": 461243,
+     "total": 3958.5
+    },
+    {
+     "id": 348210,
+     "total": 2890
+    },
+    {
+     "id": 319979,
+     "total": 2520
+    },
+    {
+     "id": 282062,
+     "total": 3475.88
+    },
+    {
+     "id": 266611,
+     "total": 2814.82
+    }
+   ]
+  },
+  {
+   "checkin": "2027-02-02",
+   "checkout": "2027-02-03",
+   "hoteis": [
+    {
+     "id": 16083652,
+     "total": 2700
+    },
+    {
+     "id": 13952548,
+     "total": 1080.14
+    },
+    {
+     "id": 1074675,
+     "total": 750.09
+    },
+    {
+     "id": 586142,
+     "total": 809.1
+    },
+    {
+     "id": 568623,
+     "total": 250
+    },
+    {
+     "id": 461243,
+     "total": 1296.75
+    },
+    {
+     "id": 348210,
+     "total": 1290.01
+    },
+    {
+     "id": 319979,
+     "total": 979
+    },
+    {
+     "id": 282062,
+     "total": 1133.44
+    },
+    {
+     "id": 266611,
+     "total": 1114.89
+    },
+    {
+     "id": 9797293,
+     "total": 354.38
+    },
+    {
+     "id": 9221250,
+     "total": 221
+    },
+    {
+     "id": 7646879,
+     "total": 315.9
+    },
+    {
+     "id": 7601403,
+     "total": 554
+    },
+    {
+     "id": 7505893,
+     "total": 1002.4
+    },
+    {
+     "id": 1099879,
+     "total": 413.65
+    },
+    {
+     "id": 390598,
+     "total": 566.39
+    },
+    {
+     "id": 330727,
+     "total": 327.75
+    }
+   ]
+  },
+  {
+   "checkin": "2027-02-19",
+   "checkout": "2027-02-21",
+   "hoteis": [
+    {
+     "id": 9797293,
+     "total": 1377
+    },
+    {
+     "id": 9221250,
+     "total": 799
+    },
+    {
+     "id": 7646879,
+     "total": 1790.1
+    },
+    {
+     "id": 7601403,
+     "total": 1478
+    },
+    {
+     "id": 7505893,
+     "total": 2004.8
+    },
+    {
+     "id": 1099879,
+     "total": 1378.85
+    },
+    {
+     "id": 390598,
+     "total": 1342.07
+    },
+    {
+     "id": 330727,
+     "total": 869.4
+    },
+    {
+     "id": 16083652,
+     "total": 5400
+    },
+    {
+     "id": 13952548,
+     "total": 2524.77
+    },
+    {
+     "id": 1074675,
+     "total": 2252.92
+    },
+    {
+     "id": 586142,
+     "total": 2347.38
+    },
+    {
+     "id": 568623,
+     "total": 898
+    },
+    {
+     "id": 461243,
+     "total": 3958.5
+    },
+    {
+     "id": 348210,
+     "total": 2890
+    },
+    {
+     "id": 319979,
+     "total": 2520
+    },
+    {
+     "id": 282062,
+     "total": 3475.88
+    },
+    {
+     "id": 266611,
+     "total": 2814.82
+    }
+   ]
+  },
+  {
+   "checkin": "2027-01-29",
+   "checkout": "2027-01-31",
+   "hoteis": [
+    {
+     "id": 9797293,
+     "total": 1517.85
+    },
+    {
+     "id": 9221250,
+     "total": 705.5
+    },
+    {
+     "id": 7646879,
+     "total": 1579.5
+    },
+    {
+     "id": 7601403,
+     "total": 1118
+    },
+    {
+     "id": 7505893,
+     "total": 2004.8
+    },
+    {
+     "id": 1099879,
+     "total": 1378.85
+    },
+    {
+     "id": 390598,
+     "total": 1342.07
+    },
+    {
+     "id": 330727,
+     "total": 977.5
+    },
+    {
+     "id": 16083652,
+     "total": 4359.6
+    },
+    {
+     "id": 13952548,
+     "total": 2689.29
+    },
+    {
+     "id": 1074675,
+     "total": 2436.69
+    },
+    {
+     "id": 586142,
+     "total": 2347.38
+    },
+    {
+     "id": 568623,
+     "total": 949
+    },
+    {
+     "id": 461243,
+     "total": 3958.5
+    },
+    {
+     "id": 348210,
+     "total": 2890
+    },
+    {
+     "id": 319979,
+     "total": 2520
+    },
+    {
+     "id": 282062,
+     "total": 3475.88
+    },
+    {
+     "id": 266611,
+     "total": 16547.72
+    }
+   ]
+  },
+  {
+   "checkin": "2027-01-22",
+   "checkout": "2027-01-24",
+   "hoteis": [
+    {
+     "id": 16083652,
+     "total": 4359.6
+    },
+    {
+     "id": 13952548,
+     "total": 2689.29
+    },
+    {
+     "id": 1074675,
+     "total": 2436.69
+    },
+    {
+     "id": 586142,
+     "total": 2347.38
+    },
+    {
+     "id": 568623,
+     "total": 949
+    },
+    {
+     "id": 461243,
+     "total": 3958.5
+    },
+    {
+     "id": 348210,
+     "total": 2890
+    },
+    {
+     "id": 319979,
+     "total": 2520
+    },
+    {
+     "id": 282062,
+     "total": 3475.88
+    },
+    {
+     "id": 266611,
+     "total": 2814.82
+    },
+    {
+     "id": 9797293,
+     "total": 1517.85
+    },
+    {
+     "id": 9221250,
+     "total": 910
+    },
+    {
+     "id": 7646879,
+     "total": 1579.5
+    },
+    {
+     "id": 7601403,
+     "total": 1118
+    },
+    {
+     "id": 7505893,
+     "total": 3719.46
+    },
+    {
+     "id": 1099879,
+     "total": 1378.85
+    },
+    {
+     "id": 390598,
+     "total": 1342.07
+    },
+    {
+     "id": 330727,
+     "total": 977.5
+    }
+   ]
+  },
+  {
+   "checkin": "2027-02-05",
+   "checkout": "2027-02-09",
+   "hoteis": [
+    {
+     "id": 13952548,
+     "total": 5924.34
+    },
+    {
+     "id": 1074675,
+     "total": 7691.58
+    },
+    {
+     "id": 586142,
+     "total": 6636.33
+    },
+    {
+     "id": 568623,
+     "total": 2796
+    },
+    {
+     "id": 461243,
+     "total": 11700
+    },
+    {
+     "id": 348210,
+     "total": 9660
+    },
+    {
+     "id": 282062,
+     "total": 9823.32
+    },
+    {
+     "id": 266611,
+     "total": 6733.48
+    },
+    {
+     "id": 9797293,
+     "total": 4860
+    },
+    {
+     "id": 9221250,
+     "total": 2635
+    },
+    {
+     "id": 7646879,
+     "total": 3706.56
+    },
+    {
+     "id": 7601403,
+     "total": 2956
+    },
+    {
+     "id": 7505893,
+     "total": 9941.94
+    },
+    {
+     "id": 390598,
+     "total": 4101.93
+    },
+    {
+     "id": 330727,
+     "total": 3266
+    }
+   ]
+  },
+  {
+   "checkin": "2027-02-16",
+   "checkout": "2027-02-17",
+   "hoteis": [
+    {
+     "id": 9797293,
+     "total": 354.38
+    },
+    {
+     "id": 9221250,
+     "total": 221
+    },
+    {
+     "id": 7646879,
+     "total": 315.9
+    },
+    {
+     "id": 7601403,
+     "total": 554
+    },
+    {
+     "id": 7505893,
+     "total": 1002.4
+    },
+    {
+     "id": 1099879,
+     "total": 413.65
+    },
+    {
+     "id": 390598,
+     "total": 566.39
+    },
+    {
+     "id": 330727,
+     "total": 294.98
+    },
+    {
+     "id": 16083652,
+     "total": 2700
+    },
+    {
+     "id": 13952548,
+     "total": 1080.14
+    },
+    {
+     "id": 1074675,
+     "total": 750.09
+    },
+    {
+     "id": 586142,
+     "total": 809.1
+    },
+    {
+     "id": 568623,
+     "total": 250
+    },
+    {
+     "id": 461243,
+     "total": 1296.75
+    },
+    {
+     "id": 348210,
+     "total": 1290
+    },
+    {
+     "id": 319979,
+     "total": 979
+    },
+    {
+     "id": 282062,
+     "total": 1133.44
+    },
+    {
+     "id": 266611,
+     "total": 1114.89
+    }
+   ]
+  },
+  {
+   "checkin": "2027-01-26",
+   "checkout": "2027-01-27",
+   "hoteis": [
+    {
+     "id": 16083652,
+     "total": 1529.1
+    },
+    {
+     "id": 13952548,
+     "total": 1092.29
+    },
+    {
+     "id": 1074675,
+     "total": 882.62
+    },
+    {
+     "id": 586142,
+     "total": 809.1
+    },
+    {
+     "id": 568623,
+     "total": 250
+    },
+    {
+     "id": 461243,
+     "total": 1296.75
+    },
+    {
+     "id": 348210,
+     "total": 1290
+    },
+    {
+     "id": 319979,
+     "total": 979
+    },
+    {
+     "id": 282062,
+     "total": 1133.44
+    },
+    {
+     "id": 266611,
+     "total": 1114.89
+    },
+    {
+     "id": 9797293,
+     "total": 392.63
+    },
+    {
+     "id": 9221250,
+     "total": 289
+    },
+    {
+     "id": 7646879,
+     "total": 368.55
+    },
+    {
+     "id": 7601403,
+     "total": 499
+    },
+    {
+     "id": 7505893,
+     "total": 1002.4
+    },
+    {
+     "id": 1099879,
+     "total": 413.65
+    },
+    {
+     "id": 390598,
+     "total": 566.39
+    },
+    {
+     "id": 330727,
+     "total": 327.75
     }
    ]
   }
@@ -8761,6 +9443,645 @@
      "total": 327.75,
      "livres": 3,
      "cafe": true
+    }
+   ]
+  },
+  {
+   "id": 568623,
+   "checkin": "2027-02-05",
+   "checkout": "2027-02-09",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo com Banheira de Hidromassagem",
+     "m2": 15,
+     "total": 6000
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo Júnior",
+     "m2": 15,
+     "total": 2796
+    }
+   ]
+  },
+  {
+   "id": 379227,
+   "checkin": "2027-02-05",
+   "checkout": "2027-02-09",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Luxo com Banheira de Hidromassagem",
+     "m2": 32,
+     "total": 3675
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo Superior",
+     "m2": 16,
+     "total": 2695
+    },
+    {
+     "quarto": "Quarto com Cama de Casal ou 2 de Solteiro",
+     "m2": 16,
+     "total": 2450
+    }
+   ]
+  },
+  {
+   "id": 461243,
+   "checkin": "2027-02-05",
+   "checkout": "2027-02-09",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Presidencial",
+     "m2": 30,
+     "total": 16380
+    },
+    {
+     "quarto": "Suíte Presidencial",
+     "m2": 24,
+     "total": 16380
+    },
+    {
+     "quarto": "Suíte Deluxe com Banheira de Hidromassagem",
+     "m2": 22,
+     "total": 13572
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Quádruplo Deluxe",
+     "m2": 22,
+     "total": 11700
+    },
+    {
+     "quarto": "Quarto Triplo Deluxe com Varanda",
+     "m2": 22,
+     "total": 12636
+    },
+    {
+     "quarto": "Suíte de Luxo em Estilo Alpino",
+     "m2": 18,
+     "total": 12636
+    }
+   ]
+  },
+  {
+   "id": 282062,
+   "checkin": "2027-02-05",
+   "checkout": "2027-02-09",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Deluxe com Banheira de Hidromassagem",
+     "m2": 18,
+     "total": 10525.32
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Suíte Deluxe com Varanda",
+     "m2": 18,
+     "total": 9823.32
+    },
+    {
+     "quarto": "Quarto Deluxe no Térreo",
+     "m2": 18,
+     "total": 9823.32
+    },
+    {
+     "quarto": "Suíte Deluxe com Lareira",
+     "m2": 18,
+     "total": 10057.32
+    },
+    {
+     "quarto": "Quarto Deluxe com Varanda",
+     "m2": 18,
+     "total": 9823.32
+    },
+    {
+     "quarto": "Quarto Deluxe com Varanda e Lareira",
+     "m2": 18,
+     "total": 10057.32
+    },
+    {
+     "quarto": " Quarto Deluxe em Estilo Alpino",
+     "m2": 18,
+     "total": 9823.32
+    }
+   ]
+  },
+  {
+   "id": 7601403,
+   "checkin": "2027-02-05",
+   "checkout": "2027-02-09",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Superior",
+     "m2": 21,
+     "total": 6332
+    },
+    {
+     "quarto": "Suíte com Cama Queen-size",
+     "m2": 16,
+     "total": 4772
+    },
+    {
+     "quarto": "Suíte com Cama King-size e Banheira de Hidromassagem",
+     "m2": 23,
+     "total": 6852
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Suíte com Cama Queen-size",
+     "m2": 15,
+     "total": 4252
+    },
+    {
+     "quarto": "Suíte Standard",
+     "m2": 8,
+     "total": 3056
+    }
+   ]
+  },
+  {
+   "id": 586142,
+   "checkin": "2027-02-05",
+   "checkout": "2027-02-09",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Presidencial",
+     "m2": 50,
+     "total": 8591.4
+    },
+    {
+     "quarto": "Suíte com Cama King-size e Banheira de Hidromassagem",
+     "m2": 40,
+     "total": 8186.4
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Deluxe com Cama de Casal ou 2 de Solteiro",
+     "m2": 25,
+     "total": 6636.33
+    },
+    {
+     "quarto": "Quarto Superior com Cama de Casal ou 2 de Solteiro",
+     "m2": 25,
+     "total": 6830.1
+    }
+   ]
+  },
+  {
+   "id": 348210,
+   "checkin": "2027-02-05",
+   "checkout": "2027-02-09",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo Superior",
+     "m2": 45,
+     "total": 12100
+    },
+    {
+     "quarto": "Quarto Duplo com Banheira de Hidromassagem",
+     "m2": 35,
+     "total": 10400
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo com Varanda",
+     "m2": 35,
+     "total": 9660
+    }
+   ]
+  },
+  {
+   "id": 330727,
+   "checkin": "2027-02-05",
+   "checkout": "2027-02-09",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo Deluxe com Banheira",
+     "m2": 25,
+     "total": 4430.95
+    },
+    {
+     "quarto": "Suíte com Banheira de Hidromassagem",
+     "m2": 20,
+     "total": 4430.95
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo com Varanda",
+     "m2": 25,
+     "total": 3755.9
+    },
+    {
+     "quarto": "Quarto Duplo com Lareira",
+     "m2": 18,
+     "total": 3600
+    },
+    {
+     "quarto": "Quarto Duplo Superior com Lareira",
+     "m2": 18,
+     "total": 3510.95
+    },
+    {
+     "quarto": "Quarto Deluxe com Cama King-size",
+     "m2": 28,
+     "total": 4430.95
+    },
+    {
+     "quarto": "Quarto King com Vista para a Montanha",
+     "m2": 25,
+     "total": 3755.9
+    },
+    {
+     "quarto": "Quarto Duplo Standard",
+     "m2": 18,
+     "total": 3266
+    }
+   ]
+  },
+  {
+   "id": 1074675,
+   "checkin": "2027-02-05",
+   "checkout": "2027-02-09",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Romântica",
+     "m2": 25,
+     "total": 12410.84
+    },
+    {
+     "quarto": "Suíte Alpine",
+     "m2": 25,
+     "total": 12410.84
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Suíte Master",
+     "m2": 50,
+     "total": 18806.24
+    },
+    {
+     "quarto": "Quarto Standard com Cama de Casal ou 2 de Solteiro e Vista do Jardim",
+     "m2": 16,
+     "total": 8460.74
+    },
+    {
+     "quarto": "Quarto Duplo Superior",
+     "m2": 19,
+     "total": 9589.34
+    }
+   ]
+  },
+  {
+   "id": 390598,
+   "checkin": "2027-02-05",
+   "checkout": "2027-02-09",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte com Cama King-size e Banheira de Hidromassagem",
+     "m2": 40,
+     "total": 8887.51
+    },
+    {
+     "quarto": "Suíte Deluxe com Banheira de Hidromassagem",
+     "m2": 35,
+     "total": 6310.66
+    },
+    {
+     "quarto": "Suíte Queen com Banheira de Hidromassagem ",
+     "m2": 30,
+     "total": 6310.66
+    },
+    {
+     "quarto": "Suíte Júnior Deluxe",
+     "m2": 30,
+     "total": 4995.94
+    },
+    {
+     "quarto": "Suíte Superior com Cama King-size",
+     "m2": 40,
+     "total": 8887.51
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo",
+     "m2": 25,
+     "total": 4101.93
+    },
+    {
+     "quarto": "Quarto Duplo Deluxe com Varanda",
+     "m2": 25,
+     "total": 4638.33
+    },
+    {
+     "quarto": "Quarto Duplo Luxo",
+     "m2": 20,
+     "total": 4101.93
+    }
+   ]
+  },
+  {
+   "id": 1099879,
+   "checkin": "2027-02-05",
+   "checkout": "2027-02-09",
+   "disponivel": false,
+   "hidro": [],
+   "sem_hidro": []
+  },
+  {
+   "id": 16083652,
+   "checkin": "2027-02-05",
+   "checkout": "2027-02-09",
+   "disponivel": false,
+   "hidro": [],
+   "sem_hidro": []
+  },
+  {
+   "id": 266611,
+   "checkin": "2027-02-05",
+   "checkout": "2027-02-09",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte com Cama King-size e Banheira de Hidromassagem",
+     "m2": 80,
+     "total": 12292.72
+    },
+    {
+     "quarto": "Suíte com Banheira de Hidromassagem",
+     "m2": 65,
+     "total": 11066.24
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo com Varanda",
+     "m2": 45,
+     "total": 8245.28
+    },
+    {
+     "quarto": "Chalé",
+     "m2": 300,
+     "total": 33768.76
+    },
+    {
+     "quarto": "Quarto Deluxe",
+     "m2": 22,
+     "total": 6773.48
+    }
+   ]
+  },
+  {
+   "id": 9797293,
+   "checkin": "2027-02-05",
+   "checkout": "2027-02-09",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte com Banheira de Hidromassagem",
+     "m2": 25,
+     "total": 9334.62
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Suíte Clássica",
+     "m2": 18,
+     "total": 5103
+    },
+    {
+     "quarto": "Suíte Master com Varanda",
+     "m2": 18,
+     "total": 6512.9
+    },
+    {
+     "quarto": "Suíte Premium",
+     "m2": 20,
+     "total": 6838.56
+    },
+    {
+     "quarto": "Quarto Duplo",
+     "m2": 18,
+     "total": 4860
+    },
+    {
+     "quarto": "Suíte com Varanda",
+     "m2": 0,
+     "total": 6202.76
+    },
+    {
+     "quarto": "Suíte Premium com Varanda",
+     "m2": 25,
+     "total": 7180.49
+    },
+    {
+     "quarto": "Suíte Deluxe com Vista",
+     "m2": 18,
+     "total": 5626.08
+    },
+    {
+     "quarto": "Suíte Executiva",
+     "m2": 0,
+     "total": 5358.17
+    },
+    {
+     "quarto": "Quarto Deluxe",
+     "m2": 18,
+     "total": 5907.38
+    }
+   ]
+  },
+  {
+   "id": 319979,
+   "checkin": "2027-02-05",
+   "checkout": "2027-02-09",
+   "disponivel": false,
+   "hidro": [],
+   "sem_hidro": []
+  },
+  {
+   "id": 13952548,
+   "checkin": "2027-02-05",
+   "checkout": "2027-02-09",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Quarto Duplo com Banheira de Hidromassagem",
+     "m2": 31,
+     "total": 8208.54
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Deluxe com Cama King-size",
+     "m2": 21,
+     "total": 5924.34
+    },
+    {
+     "quarto": "Quarto Duplo Superior",
+     "m2": 21,
+     "total": 6944.94
+    }
+   ]
+  },
+  {
+   "id": 9221250,
+   "checkin": "2027-02-05",
+   "checkout": "2027-02-09",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Deluxe com Banheira de Hidromassagem",
+     "m2": 20,
+     "total": 3999.55
+    },
+    {
+     "quarto": "Estúdio com Banheira de Hidromassagem",
+     "m2": 20,
+     "total": 5782.9
+    },
+    {
+     "quarto": "Suíte com Banheira de Hidromassagem",
+     "m2": 15,
+     "total": 3688.51
+    },
+    {
+     "quarto": "Suíte Queen com Banheira de Hidromassagem ",
+     "m2": 15,
+     "total": 3481.14
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Suíte Superior",
+     "m2": 15,
+     "total": 3273.77
+    },
+    {
+     "quarto": "Quarto Família Superior",
+     "m2": 25,
+     "total": 3895.87
+    },
+    {
+     "quarto": "Quarto Triplo",
+     "m2": 15,
+     "total": 4455.76
+    }
+   ]
+  },
+  {
+   "id": 7505893,
+   "checkin": "2027-02-05",
+   "checkout": "2027-02-09",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte com Cama King-size e Varanda",
+     "m2": 60,
+     "total": 15928.87
+    },
+    {
+     "quarto": "Suíte com Cama King-size e Vista da Piscina",
+     "m2": 30,
+     "total": 15169.74
+    },
+    {
+     "quarto": "Suíte Superior com Cama King-size",
+     "m2": 140,
+     "total": 21229.65
+    },
+    {
+     "quarto": "Quarto Duplo com Banheira de Hidromassagem",
+     "m2": 22,
+     "total": 13278.45
+    },
+    {
+     "quarto": "Quarto Triplo Deluxe",
+     "m2": 25,
+     "total": 12648.03
+    },
+    {
+     "quarto": "Quarto Triplo com Banheira",
+     "m2": 22,
+     "total": 13976.27
+    },
+    {
+     "quarto": "Quarto Deluxe com Cama Queen-size",
+     "m2": 25,
+     "total": 12648.03
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo Standard",
+     "m2": 18,
+     "total": 10956.13
+    },
+    {
+     "quarto": "Suíte com Varanda",
+     "m2": 18,
+     "total": 11502.97
+    },
+    {
+     "quarto": "Quarto com Cama de Casal ou 2 de Solteiro e Varanda",
+     "m2": 18,
+     "total": 11502.97
+    },
+    {
+     "quarto": "Quarto Standard com Cama de Casal ou 2 de Solteiro e Varanda",
+     "m2": 18,
+     "total": 10956.13
+    }
+   ]
+  },
+  {
+   "id": 7646879,
+   "checkin": "2027-02-05",
+   "checkout": "2027-02-09",
+   "disponivel": true,
+   "hidro": [
+    {
+     "quarto": "Suíte Deluxe com Banheira de Hidromassagem",
+     "m2": 28,
+     "total": 7001.28
+    }
+   ],
+   "sem_hidro": [
+    {
+     "quarto": "Quarto Duplo Deluxe com Varanda",
+     "m2": 28,
+     "total": 5559.84
+    },
+    {
+     "quarto": "Quarto Deluxe com Cama de Casal ou 2 de Solteiro",
+     "m2": 28,
+     "total": 3706.56
+    },
+    {
+     "quarto": "Quarto Deluxe com Cama Queen-size",
+     "m2": 28,
+     "total": 4375.8
     }
    ]
   }

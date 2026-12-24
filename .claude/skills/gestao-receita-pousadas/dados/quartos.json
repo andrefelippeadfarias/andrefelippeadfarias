@@ -759,6 +759,48 @@
      "de": "2027-01-08",
      "ate": "2027-01-31",
      "fator": 0.583
+    },
+    {
+     "quarto": "Q7",
+     "de": "2027-03-01",
+     "ate": "2028-12-31",
+     "fator": 0.591
+    },
+    {
+     "quarto": "Q2",
+     "de": "2027-03-01",
+     "ate": "2028-12-31",
+     "fator": 0.591
+    },
+    {
+     "quarto": "Double",
+     "de": "2027-03-01",
+     "ate": "2028-12-31",
+     "fator": 0.591
+    },
+    {
+     "quarto": "Afrodite",
+     "de": "2027-03-01",
+     "ate": "2028-12-31",
+     "fator": 0.591
+    },
+    {
+     "quarto": "VK7",
+     "de": "2027-03-01",
+     "ate": "2028-12-31",
+     "fator": 0.669
+    },
+    {
+     "quarto": "VK2",
+     "de": "2027-03-01",
+     "ate": "2028-12-31",
+     "fator": 0.669
+    },
+    {
+     "quarto": "Balcony",
+     "de": "2027-03-01",
+     "ate": "2028-12-31",
+     "fator": 0.669
     }
    ],
    "mantidas": [
@@ -773,6 +815,11 @@
      "de": "2026-12-24",
      "ate": "2026-12-26",
      "ordem_id": "dono-2026-12-16-natal-decrescente"
+    },
+    {
+     "de": "2027-01-22",
+     "ate": "2028-12-31",
+     "ordem_id": "dono-2026-12-24-escopo-2-anos"
     }
    ],
    "subida_max_geral": 0.6,
@@ -788,7 +835,7 @@
     "Balcony": 1.0
    },
    "escada": 0.2,
-   "fator_nota": "Preço público na Booking ÷ enviado, medido em 23/12 ~20:28 nas nossas 2 pousadas em 11 estadias. A King Spa 2 em 24 a 26/12 aparece a 0,539 por causa de uma promoção da Booking que o dono vai desligar (pendência villa-promo-feriado-panoramica-2): não compensamos no preço enviado. Villa: a tarifa antiga 432138662 trava as King Spa num teto abaixo da certa (445484962, fator 0,7056). O fator usado é o da tarifa certa; só o dono tira a antiga.",
+   "fator_nota": "Preço público na Booking ÷ enviado, medido em 23/12 ~20:28 nas nossas 2 pousadas em 11 estadias. A King Spa 2 em 24 a 26/12 aparece a 0,539 por causa de uma promoção da Booking que o dono vai desligar (pendência villa-promo-feriado-panoramica-2): não compensamos no preço enviado. Villa: a tarifa antiga 432138662 trava as King Spa num teto abaixo da certa (445484962, fator 0,7056). O fator usado é o da tarifa certa; só o dono tira a antiga. De 01/03/2027 em diante (medido em 24/12 em 6 estadias de março a novembro): Recanto 0,591 e Villa 0,669; as promoções da Booking que valem até fevereiro saem.",
    "base": {
     "percentil": 10,
     "nivel": {
@@ -831,8 +878,50 @@
       "2027-01-07",
       "2027-01-14"
      ]
+    },
+    {
+     "quarto": "Q7",
+     "de": "2027-02-01",
+     "ate": "2027-02-28",
+     "tipo": "semana",
+     "piso": 696.42,
+     "ordem_id": "dono-2026-12-11-fevereiro-dias-semana"
+    },
+    {
+     "quarto": "Balcony",
+     "de": "2027-02-01",
+     "ate": "2027-02-28",
+     "tipo": "semana",
+     "piso": 523.8,
+     "ordem_id": "dono-2026-12-11-fevereiro-dias-semana"
     }
-   ]
+   ],
+   "horizontes": [
+    {
+     "nome": "base",
+     "ate": 60,
+     "caminho": 0.0
+    },
+    {
+     "nome": "mediana",
+     "ate": 120,
+     "caminho": 1.0
+    },
+    {
+     "nome": "nossa realidade",
+     "ate": 360,
+     "caminho": 0.25
+    },
+    {
+     "nome": "base da categoria",
+     "ate": 720,
+     "caminho": 0.0
+    }
+   ],
+   "horizontes_nota": "Dono, 18/12 (7, 15, 30, 60, 120, 360 e 720 dias) e 24/12 ~00:44 ('faça os ajustes com o escopo que te ensinei para os próximos 2 anos', 'tudo conforme o planejado'). Caminho = de onde a suíte sai entre a base da lista (0) e a mediana (1); venda acima de 30% continua levando para cima. 0,25 em 121 a 360 dias é onde os preços do plano de 24 meses já estavam na Moinhos (±10%) e paga a meta do mês da alta.",
+   "feriado_so_sobe_depois_de": 60,
+   "leitura_min_hoteis": 15,
+   "teto_distante": 0.2
   }
  },
  "feriados": [

@@ -30,6 +30,8 @@ class TestListaDono(unittest.TestCase):
     def setUp(self):
         self.cfg = copy.deepcopy(carregar_quartos())
         self.par = self.cfg["parametros"]["lista_dono"]
+        self.cfg["limites_seguranca"].update(piso_vitrine_fds_suites=1, piso_vitrine_semana_suites=1, padrao_qualidade_diaria=1)
+        self.par.pop("horizontes")
         # base neutra (10% mais baratos × 1,0), sobe de 30% a 70% vendido, fica na base de D0 a D3
         self.par["base"] = {"percentil": 10, "nivel": dict.fromkeys(L.UNIDADES, 1.0), "sobe_em": 0.3, "patamar_em": 0.7,
                             "ultima_hora_dias": 3, "nivel_ultima_hora": {}}
@@ -60,7 +62,7 @@ class TestListaDono(unittest.TestCase):
         # dono, 24/12: "mude nossa base de preço para a base da nossa concorrência"; com banheira: 10% = R$ 380, mediana = R$ 1.100
         p = self.plano(inv(9000), SEX, SEX, sem_limite=True)
         self.assertAlmostEqual(L.quantil([200 * i for i in range(1, 11)], 0.1), 380)
-        self.assertIn("R$ 380 (10% mais baratos de 10 hotéis; mediana R$ 1100); andou 0%", p[("VK7", "2027-03-19")]["motivo"])
+        self.assertIn("R$ 380 (10% mais baratos de 10 hotéis; mediana R$ 1100); base, andou 0%", p[("VK7", "2027-03-19")]["motivo"])
         cheia = {"VK7": 2, "VK2": 1, "Balcony": 1}  # Villa com 73% vendida, King Spa 7 com 71%: a mediana, e um pouco mais
         p = self.plano(inv(1500, cheia), SEX, SEX, sem_limite=True)[("VK7", "2027-03-19")]
         self.assertIn("andou 100%", p["motivo"])
@@ -126,6 +128,59 @@ class TestListaDono(unittest.TestCase):
         self.assertEqual(a(1, 0.9, dias=3), (380, 0.0))  # última hora: vende o que sobrou
         self.par["base"]["nivel_ultima_hora"] = {"VK7": 0.9}
         self.assertAlmostEqual(a(1, 0.9, dias=3)[0], 342)
+
+    def _horizontes(self):
+        self.par.update(horizontes=[{"nome": "base", "ate": 60, "caminho": 0.0}, {"nome": "mediana", "ate": 120, "caminho": 1.0},
+                                    {"nome": "nossa realidade", "ate": 360, "caminho": 0.25},
+                                    {"nome": "base da categoria", "ate": 720, "caminho": 0.0}], feriado_so_sobe_depois_de=60, teto_distante=0.2)
+
+    def test_horizontes_do_dono(self):
+        # dono, 18/12: "120 dias (mediana) 360 dias (nossa realidade atual) 720 dias (valores de base de mercado)"
+        self._horizontes()
+        v = [200 * i for i in range(1, 11)]
+        a = lambda dias, livres=7, ocup=0.0: L.alvo_publico(self.par, "VK7", v, livres, ocup, dias)[0]
+        self.assertAlmostEqual(a(60), 380)
+        self.assertAlmostEqual(a(61), 1122)
+        self.assertAlmostEqual(a(120), 1122)
+        self.assertAlmostEqual(a(121), 380 + 0.25 * (1122 - 380))
+        self.assertAlmostEqual(a(361), 380)
+        self.assertAlmostEqual(a(200, 2.1, 0.7), 1122)  # venda leva à mediana em qualquer horizonte
+        self.assertEqual(L.horizonte(self.par, 900)["caminho"], 0.0)
+
+    SAZ = {"ref": {t: {"estadia": ["2027-03-09", "2027-03-10"], "hidro": {str(i): 200 * i * k for i in range(1, 11)},
+                       "sem_hidro": {str(i): 100 * i * k for i in range(1, 11)}} for t, k in (("semana", 1), ("fds", 1.5))},
+           "indice": {t: {str(m): {"indice": 1.5 if m == 7 else 1.0} for m in range(1, 13)} for t in ("semana", "fds")},
+           "eventos": [{"nome": "9 de Julho", "de": "2027-07-08", "ate": "2027-07-10", "indice": 1.2}], "crescimento": {"2028": 1.05}}
+
+    def test_regua_sazonal_mes_evento_e_ano(self):
+        r = lambda *d: L.regua_sazonal(self.SAZ, self.cfg, dt.date(*d))
+        self.assertAlmostEqual(r(2027, 7, 13)["hidro"][1], 300)
+        self.assertAlmostEqual(r(2028, 7, 18)["hidro"][1], 315)
+        self.assertAlmostEqual(r(2027, 7, 8)["hidro"][1], 300 * 1.2)   # quinta de feriado: o que o evento mede
+        self.assertAlmostEqual(r(2027, 7, 9)["hidro"][1], 300 * 1.5)   # sexta: nunca abaixo do fim de semana do mês
+        self.assertAlmostEqual(r(2027, 7, 13)["sem_hidro"][2], 300)
+
+    def test_plano_de_longe_usa_a_regua_sazonal_e_feriado_nao_desce(self):
+        self._horizontes()
+        d, fer = dt.date(2027, 8, 10), dt.date(2027, 9, 4)
+        i = {q: {x.isoformat(): {"numAvail": u, "price1": 9000} for x in (d, fer)} for q, u in L.UNIDADES.items()}
+        k = dict(hoje=HOJE, sem_limite=True, saz=self.SAZ)
+        p = self.plano(i, d, d, **k)[("VK7", "2027-08-10")]
+        self.assertAlmostEqual(p["min_price"] * 0.5, 380 + 0.25 * (1122 - 380), delta=8)
+        self.assertAlmostEqual(p["max_price"], p["min_price"] * 1.2, delta=1)
+        self.assertIn("nossa realidade", p["motivo"])
+        self.assertFalse({"Q7", "VK7", "VK2"} & {q for q, _ in self.plano(i, fer, fer, **k)})
+        self.assertEqual(self.plano(i, d, d, hoje=HOJE, sem_limite=True), {})  # sem régua sazonal, noite não lida fica fora
+
+    def test_pisos_do_dono_de_semana_e_fim_de_semana(self):
+        cfg = carregar_quartos()
+        par = cfg["parametros"]["lista_dono"]
+        lim, fv = cfg["limites_seguranca"], cfg["parametros"]
+        self.assertAlmostEqual(L.piso_da_noite(cfg, par, "Q7", dt.date(2027, 5, 14), "x", 141)[0],
+                               lim["piso_vitrine_fds_suites"] / fv["fator_vitrine_fds"]["Recanto"])
+        self.assertGreaterEqual(L.piso_da_noite(cfg, par, "VK7", dt.date(2027, 5, 11), "x", 138)[0],
+                                lim["piso_vitrine_semana_suites"] / fv["fator_vitrine_semana"]["Villa"] - 1)
+        self.assertGreater(L.piso_da_noite(cfg, par, "Afrodite", dt.date(2027, 5, 14), "x", 141)[0], 2500)
 
     def test_preco_de_entrada_do_dono_abaixo_do_minimo_so_na_semana(self):
         self.par["abaixo_do_minimo"] = [{"quarto": "Q7", "de": "2027-03-15", "ate": "2027-03-19", "tipo": "semana", "piso": 700,

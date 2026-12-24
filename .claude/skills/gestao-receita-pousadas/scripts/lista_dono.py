@@ -164,9 +164,12 @@ def fundo_do_dia(hoje: date) -> set[int]:
     return {120} | ({360} if hoje.day <= 7 else set()) | ({720} if hoje.day <= 7 and hoje.month in (1, 4, 7, 10) else set())
 
 
-def premio_afrodite(d: date, tipo: str) -> float:
+def premio_afrodite(d: date, tipo: str, dias: int = 99) -> float:
     """Quanto a Afrodite fica acima da Panorâmica I: 20% de domingo a quinta (dono, 27/10); em fim de semana e feriado, 15%
-    até 28/02/2027 (plano de 09/11, decisão 7) e 5% depois."""
+    até 28/02/2027 (plano de 09/11, decisão 7) e 5% depois. Na última semana, 5% em qualquer noite: a suíte que sobrou não
+    sobe para vender (dono, 26/10: 5% acima; 24/12: "agressivos para poder vender todas as suítes")."""
+    if dias <= 7:
+        return 1.05
     return 1.20 if tipo == "semana" else 1.15 if d <= date(2027, 2, 28) else 1.05
 
 
@@ -242,7 +245,7 @@ def alvo_do_dia(par: dict, cfg: dict, r: dict, inv: dict, d: date, hoje: date, m
         acima = None
         for q in reversed(RECANTO):  # quem vendeu sobe só até a suíte de cima, que não vendeu
             if q in out:
-                pa = premio_afrodite(d, tipo) if acima == "Afrodite" else 1.0
+                pa = premio_afrodite(d, tipo, dias) if acima == "Afrodite" else 1.0
                 if acima and q in mover and out[q]["para"] > out[acima]["para"] / pa:
                     out[q]["para"] = out[acima]["para"] / pa
                     out[q]["obs"].append("até a suíte de cima")
@@ -253,7 +256,7 @@ def alvo_do_dia(par: dict, cfg: dict, r: dict, inv: dict, d: date, hoje: date, m
         if q in out:
             if mover is not None and q not in mover:
                 ant = out[q]["para"]; continue
-            m = ant * (premio_afrodite(d, tipo) if q == "Afrodite" else 1.0)
+            m = ant * (premio_afrodite(d, tipo, dias) if q == "Afrodite" else 1.0)
             if out[q]["para"] < m:
                 out[q]["para"] = m; out[q]["obs"].append("ordem do Recanto")
             ant = out[q]["para"]
@@ -332,7 +335,7 @@ def plano(cfg: dict, lista: dict, precos: dict, inv: dict, hoje: date, de: date,
         for q, a in alv.items():
             if mover is not None and q not in mover and a["para"] == a["de"]:  # rotina leve: quem não vendeu não muda
                 continue
-            pa = premio_afrodite(d, tipo_noite(cfg, d)) if q == "Afrodite" else 1.0
+            pa = premio_afrodite(d, tipo_noite(cfg, d), dias) if q == "Afrodite" else 1.0
             if q in man:
                 ant = a["para"] if q in RECANTO else ant
                 continue

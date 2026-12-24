@@ -206,6 +206,11 @@ class TestListaDono(unittest.TestCase):
         self.assertEqual(L.fundo_do_dia(dt.date(2026, 12, 28)), {120})
         self.assertEqual(L.fundo_do_dia(dt.date(2026, 12, 24)), set())
 
+    def test_premio_da_afrodite(self):
+        self.assertEqual([L.premio_afrodite(dt.date(2027, 2, 10), "semana"), L.premio_afrodite(dt.date(2027, 2, 12), "fds"),
+                          L.premio_afrodite(dt.date(2027, 3, 12), "fds"), L.premio_afrodite(dt.date(2027, 2, 10), "semana", 7)],
+                         [1.20, 1.15, 1.05, 1.05])
+
     def test_rampa_da_mediana_ate_a_base(self):
         self.par["horizontes"] = [{"nome": "mediana", "ate": 120, "caminho": 1.0, "rampa": [60, 90]}]
         self.assertEqual([round(L.horizonte(self.par, x)["caminho"], 2) for x in (60, 75, 90, 120)], [0.0, 0.5, 1.0, 1.0])

@@ -733,7 +733,7 @@
     {
      "quarto": "Q7",
      "de": "2026-12-25",
-     "ate": "2026-12-28",
+     "ate": "2026-12-26",
      "fator": 0.486
     },
     {
@@ -840,7 +840,7 @@
     "Balcony": 1.0
    },
    "escada": 0.2,
-   "fator_nota": "Preço público na Booking ÷ enviado, medido em 23/12 ~20:28 nas nossas 2 pousadas em 11 estadias. A King Spa 2 em 24 a 26/12 aparece a 0,539 por causa de uma promoção da Booking que o dono vai desligar (pendência villa-promo-feriado-panoramica-2): não compensamos no preço enviado. Villa: a tarifa antiga 432138662 trava as King Spa num teto abaixo da certa (445484962, fator 0,7056). O fator usado é o da tarifa certa; só o dono tira a antiga. De 01/03/2027 em diante (medido em 24/12 em 6 estadias de março a novembro): Recanto 0,591 e Villa 0,669; as promoções da Booking que valem até fevereiro saem.",
+   "fator_nota": "Preço público na Booking ÷ enviado, medido em 23/12 ~20:28 nas nossas 2 pousadas em 11 estadias. A King Spa 2 em 24 a 26/12 aparece a 0,539 por causa de uma promoção da Booking que o dono vai desligar (pendência villa-promo-feriado-panoramica-2): não compensamos no preço enviado. Villa: a tarifa antiga 432138662 trava as King Spa num teto abaixo da certa (445484962, fator 0,7056). O fator usado é o da tarifa certa; só o dono tira a antiga. De 01/03/2027 em diante (medido em 24/12 em 6 estadias de março a novembro): Recanto 0,591 e Villa 0,669; as promoções da Booking que valem até fevereiro saem. 24/12 01:54: o 0,486 da Moinhos vale só em 25→27/12; 27→28/12 voltou a 0,575 (R$ 867 na tela).",
    "base": {
     "percentil": 10,
     "nivel": {

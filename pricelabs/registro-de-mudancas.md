@@ -11152,6 +11152,13 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 | Abr-jun/28 semana | 683 | 1465 | 720 → 691 | 713 → 704 | 690 → 722 | 1216 → 1122 | 708 → 781 | 675 → 734 | 502 → 489 |
 | Abr-jun/28 fim de semana | 1252 | 1972 | 1054 → 1219 | 1058 → 1255 | 1052 → 1259 | 1489 → 1592 | 972 → 1256 | 927 → 1255 | 584 → 673 |
 
+## 24/12/2026, 01:55 — Avaliação noturna do Natal (01:53)
+- **Movimento desde 22:53:** nenhuma venda nova. King Spa 7 24→27/12 (Booking, feita em 23/12 às 18:55) cancelada à 01:44.
+- **Natal (de 31):** 24/12 10, 25/12 17, 26/12 16.
+- **Vitrine conferida na Booking (01:54), com a base no ar desde 00:27 no Recanto e 00:45 na Villa:** 24→25/12 Moinhos R$ 951, Panorâmica II R$ 981, Panorâmica I R$ 1.014, King Spa 7 R$ 1.065, King Spa 2 R$ 772 (com a promoção), Mansão R$ 696. Bate com o previsto.
+- **Mercado 24→25/12:** 12 hotéis da lista com vaga, nenhum preço mudou desde a leitura anterior (base R$ 980, mediana R$ 1.828).
+- **Correção:** a Moinhos aparecia a R$ 867 em 27/12, contra R$ 733 previstos: o fator 0,486 só vale até 26/12. 27/12 (Moinhos e Panorâmicas) e 28/12 (Moinhos) voltam à base.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

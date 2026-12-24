@@ -282,7 +282,16 @@ def depois_da_lista(mov: list[dict], arq: str | None = None) -> list[dict]:
     return [m for m in mov if max(m.get("reservada_em") or "", m.get("cancelada_em") or "", m.get("alterada_em") or "") > em]
 
 
-def lista_dono_md(passos: list, P: str, hoje: dt.date, inv_p: str, noites: dict | None = None) -> list[str]:
+def so_cancelamento(mov: list[dict], hoje: dt.date, dias: int = 720) -> dict[str, list[str]]:
+    """Noites em que o quarto só teve cancelamento, sem reserva nova: ali o preço da lista não sobe."""
+    saiu = noites_com_movimento([m for m in mov if m.get("tipo") == "cancelada"], hoje, dias)
+    entrou = noites_com_movimento([m for m in mov if m.get("tipo") == "nova"], hoje, dias)
+    out = {q: [d for d in v if d not in entrou.get(q, [])] for q, v in saiu.items()}
+    return {q: v for q, v in out.items() if v}
+
+
+def lista_dono_md(passos: list, P: str, hoje: dt.date, inv_p: str, noites: dict | None = None,
+                  cancelou: dict | None = None) -> list[str]:
     """Preço pela lista de concorrentes do dono (23 e 24/12, regras.md 4k). Na completa, D1 a D60 todo dia e o calendário
     inteiro (até D720) em dia de revisão funda, às segundas; na leve, só o quarto e a noite com venda ou cancelamento depois
     da última gravação da lista, em qualquer distância. Deixa `plano_lista.json` e as fatias prontos; quem grava é a sessão."""
@@ -300,7 +309,8 @@ def lista_dono_md(passos: list, P: str, hoje: dt.date, inv_p: str, noites: dict 
     pl = f"{P}/plano_lista.json"
     rodar(passos, "lista do dono: plano", ["lista_dono.py", "plano", "--hoje", hoje.isoformat(), "--de",
           (hoje + dt.timedelta(1)).isoformat(), "--ate", ate.isoformat(), "--inventario", inv_p,
-          "--saida", pl] + (["--noites"] + so if so else []), f"{P}/plano_lista.txt")
+          "--saida", pl] + (["--noites"] + so if so else [])
+          + (["--cancelou"] + faixas_de_noites(cancelou) if cancelou else []), f"{P}/plano_lista.txt")
     L = ["## Preço pela lista do dono (regras.md 4k)", ""]
     if not passos[-1]["ok"]:
         return L + [f"- não calculado: {passos[-1]['fim']}", ""]
@@ -561,7 +571,8 @@ def leve(a) -> int:
         except Exception as e:  # a checagem nunca derruba a rotina; o erro vai ao resumo
             L += ["## Suíte de entrada (30% da pousada)", "", f"- não conferida: {e}", ""]
         L += plano_vigor_md(inv, hoje)
-        L += lista_dono_md(passos, P, hoje, inv_p, noites_com_movimento(depois_da_lista(mov or []), hoje, 720))
+        novos = depois_da_lista(mov or [])
+        L += lista_dono_md(passos, P, hoje, inv_p, noites_com_movimento(novos, hoje, 720), so_cancelamento(novos, hoje))
         L += escopo_md(inv, hoje, f"{P}/escopo.json")
     if a.hoje <= FIM_NATAL and inv:
         L += ["## Natal", "", "| Noite | Recanto (de 16) | Villa (de 15) | Total (de 31) |", "|---|---|---|---|"]

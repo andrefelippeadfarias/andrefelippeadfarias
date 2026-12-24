@@ -1832,7 +1832,9 @@
       "texto": "Beds24 sem credencial de ESCRITA neste contêiner (o long life token do segredo de rede é só leitura; o refresh token do invite code se perdeu na troca do contêiner). Faltam 28 mudanças das decisões 1 e 2 (Natal flexível e Réveillon 29→01), nos 7 quartos: estadia máxima 3 em 23/12, 24/12 e 29/12 (hoje 2) e, em 24/12, trocar 'sem entrada nem saída' por 'só saída fechada' (noCheckOut). Caminho A (agora, pela tela do Beds24): Inventory → Calendar (ou Daily Prices) → selecionar os 7 quartos → 23/12 a 24/12 e 29/12: Max Stay 3; 24/12: Override = No Check-out. A Afrodite já está certa no PriceLabs (o envio dele leva a chegada/saída dela). Caminho B: gerar um invite code (READ+WRITE em inventory) em Settings → Marketplace → API e cadastrar como BEDS24_INVITE_CODE nas variáveis do ambiente (vale na próxima sessão); a rotina completa aplica o lote sozinha (calendario_12m auditar). Antes de valer no Beds24, 23→26, 24→27, 22→25, 29→01 e 27→30 seguem barrados; 24→26 passa a caber na Afrodite depois do próximo envio do PriceLabs.",
       "executar_em": [
         "2026-12-01"
-      ]
+      ],
+      "resolvido_em": "2026-12-24",
+      "resolucao": "23/12: estadia máxima 3 em 23 e 24/12 e 24/12 aberto; 24/12 09:25: estadia máxima 3 em 29/12, 7 quartos relidos no Beds24. O acesso de escrita se perdeu de novo na troca do contêiner às 13:53; ver beds24-acesso-amplo-2312."
     },
     {
       "id": "estadia-seg-qua-ordem-aplique-20261201",
@@ -2227,7 +2229,7 @@
       "responsavel": "dono",
       "desde": "2026-12-23",
       "urgencia": 2,
-      "texto": "O código de convite do Beds24 de 23/12 deu acesso total (reservas, dados pessoais dos hóspedes, financeiro, propriedades, contas e canais, leitura e escrita). A skill só precisa de Inventory (leitura e escrita) e usa só isso: nunca altera reservas, hóspedes, contas nem canais. Recomendado: o dono gerar outro código só com Inventory, para guardar como segredo do ambiente, e depois apagar este acesso no Beds24 (Settings, Marketplace, API)."
+      "texto": "O código de convite do Beds24 de 23/12 deu acesso total (reservas, dados pessoais dos hóspedes, financeiro, propriedades, contas e canais, leitura e escrita). A skill só precisa de Inventory (leitura e escrita) e usa só isso: nunca altera reservas, hóspedes, contas nem canais. Recomendado: o dono gerar outro código só com Inventory, para guardar como segredo do ambiente, e depois apagar este acesso no Beds24 (Settings, Marketplace, API). Em 24/12 às 13:53 o contêiner foi trocado e o acesso de escrita se perdeu; leitura segue pelo segredo de rede. Para voltar a corrigir o calendário por aqui: código novo só com Inventory, guardado nos Network secrets."
     },
     {
       "id": "villa-promo-feriado-panoramica-2",

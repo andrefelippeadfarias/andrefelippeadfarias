@@ -304,10 +304,11 @@ def piso_da_noite(cfg: dict, par: dict, q: str, d: date, oid: str, dias: int = 0
 
 def plano(cfg: dict, lista: dict, precos: dict, inv: dict, hoje: date, de: date, ate: date,
           so: dict | None = None, sem_limite: bool = False, so_subir: bool = False, saz: dict | None = None,
-          fundo: set[int] | None = None, gravado: dict | None = None) -> tuple[list, list]:
+          fundo: set[int] | None = None, gravado: dict | None = None, cancelou: dict | None = None) -> tuple[list, list]:
     """Com `saz`, a noite a mais de 30 dias usa a régua sazonal, a não ser que a suíte tenha sido medida nela. `fundo`: os
     horizontes em revisão funda; fora dela, a noite a mais de 60 dias só muda com venda. `gravado`: {noite: {quarto: R$}} da
-    última gravação; a noite que o PriceLabs subiu sozinho dentro da folga não é regravada."""
+    última gravação; a noite que o PriceLabs subiu sozinho dentro da folga não é regravada. `cancelou`: {quarto: noites} em
+    que só houve cancelamento na rotina leve; ali o preço pode descer, nunca subir (24/12, Mansão 21-22/05/2027)."""
     par = cfg["parametros"]["lista_dono"]
     itens, quadro = [], []
     for d in noites(max(de, hoje), ate):
@@ -351,6 +352,8 @@ def plano(cfg: dict, lista: dict, precos: dict, inv: dict, hoje: date, de: date,
             k, v = pct_base(cfg, q, a["para"])
             if d == hoje and v > a["de"]:  # a noite de hoje nunca sobe
                 a["obs"].append("hoje não sobe"); a["para"] = a["de"]; continue
+            if v > a["de"] and ds in (cancelou or {}).get(q, ()):
+                a["obs"].append("cancelamento não sobe preço"); a["para"] = a["de"]; continue
             if so_subir and v < a["de"]:
                 a["obs"].append("já no patamar"); a["para"] = a["de"]; continue
             # depois de 120 dias o PriceLabs pode subir até +20% sozinho (dono, 14/10: "flutuação de preço natural")
@@ -436,6 +439,7 @@ def main() -> None:
         x.add_argument(c, required=True)
     x.add_argument("--noites", nargs="+")
     x.add_argument("--fundo", default="auto", help="auto (pela data), nenhum ou lista: 120,360,720")
+    x.add_argument("--cancelou", nargs="+", help="noites só com cancelamento (formato do --noites): o preço delas não sobe")
     x.add_argument("--so-subir", action="store_true", help="não baixa a suíte que já está no patamar da lista ou acima")
     x.add_argument("--sem-limite", action="store_true", help="reajuste único pedido pelo dono: vai direto ao alvo, sem o limite por rodada")
     x = s.add_parser("registrar"); x.add_argument("--plano", required=True)
@@ -455,7 +459,8 @@ def main() -> None:
                               ler_faixas(a.noites) if a.noites else None, a.sem_limite, a.so_subir, saz,
                               fundo_do_dia(date.fromisoformat(a.hoje)) if a.fundo == "auto" else set() if a.fundo == "nenhum" else
                               {int(z) for z in a.fundo.split(",")},
-                              json.loads(ARQ_GRAVADO.read_text()).get("precos") if ARQ_GRAVADO.exists() else None)
+                              json.loads(ARQ_GRAVADO.read_text()).get("precos") if ARQ_GRAVADO.exists() else None,
+                              ler_faixas(a.cancelou) if a.cancelou else None)
         Path(a.saida).write_text(json.dumps({"hoje": a.hoje, "itens": itens}, ensure_ascii=False, indent=1))
         par = cfg["parametros"]["lista_dono"]
         for ds, alv, obs in quadro:

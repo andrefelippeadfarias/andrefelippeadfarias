@@ -202,6 +202,10 @@ class TestListaDono(unittest.TestCase):
         self.assertIsNone(vk7(2000, jul))                   # na alta não desce
         self.assertIsNone(vk7(1000, fundo={120}))           # fora da revisão funda não mexe
         self.assertAlmostEqual(vk7(1000, fundo=set(), so=1), 1100, delta=10)  # com venda, mexe
+        # 24/12: a Mansão de 21-22/05/2027 foi cancelada e o plano subiu mais um passo; cancelamento só desce
+        so_saiu = {"VK7": {d.isoformat()}}
+        self.assertIsNone(vk7(1000, fundo=set(), so=1, cancelou=so_saiu))
+        self.assertAlmostEqual(vk7(2000, fundo=set(), so=1, cancelou=so_saiu), 1800, delta=10)
         self.assertEqual(L.fundo_do_dia(dt.date(2027, 1, 4)), {120, 360, 720})
         self.assertEqual(L.fundo_do_dia(dt.date(2026, 12, 28)), {120})
         self.assertEqual(L.fundo_do_dia(dt.date(2026, 12, 24)), set())

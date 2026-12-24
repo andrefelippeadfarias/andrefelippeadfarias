@@ -11183,6 +11183,13 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **Reservas desde 10:00:** nenhuma nova. Alterada na Booking às 10:07: Panorâmica I 27→29/12, R$ 1.123 (R$ 562 por noite), feita em 22/12 com o preço daquele dia: 63% do que a conta com o preço de hoje espera. Não é erro de tarifa.
 - **24/12 com a base da lista:** 2 suítes vendidas desde 00:27 (King Spa 2 e King Spa 7) e 1 King Spa 7 cancelada; 12 de 31. Livres: Moinhos 6, Panorâmica I 4, King Spa 7 4, Mansão 3, Panorâmica II 2.
 
+## 24/12/2026, 13:55 — Rotina leve
+- **Vendas desde 10:55:** Mansão 24→25/12 (Booking, 11:23), Panorâmica I 27→29/12 (direta, 11:59), King Spa 7 25→27/12 (Booking, 13:13). **Canceladas:** Mansão 21→23/05/2027 (Booking, 11:03); Panorâmica I 30/12→01/01 direta, criada às 12:29 e cancelada às 12:52.
+- **Natal (de 31):** 24/12 13, 25/12 19, 26/12 18. Livres hoje: Moinhos 6, Panorâmica I 4, King Spa 7 4, Mansão 2, Panorâmica II 2.
+- **Preços:** nada gravado; de D0 a D3 as suítes ficam na base da lista. Panorâmica I esgotou em 28/12 e mantém o preço de proteção.
+- **Correção na ferramenta:** o plano subia mais um passo de 10% a Mansão de 21-22/05/2027 (R$ 642 → R$ 709) por causa do cancelamento. Não gravado. Agora noite só com cancelamento pode descer, nunca subir (`lista_dono.py --cancelou`, `rotina.so_cancelamento`). 710 testes.
+- **Beds24:** o computador da nuvem foi trocado e o acesso de escrita se perdeu com ele; a leitura funciona. Não há correção de calendário pendente. O segredo de leitura não mostra valores das reservas.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

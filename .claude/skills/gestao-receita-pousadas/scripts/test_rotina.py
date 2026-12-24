@@ -10,6 +10,13 @@ HOJE = dt.date(2026, 12, 18)
 
 
 class TestNoites(unittest.TestCase):
+    def test_so_cancelamento_tira_a_noite_que_vendeu_de_novo(self):
+        d = lambda n: (HOJE + dt.timedelta(n)).isoformat()
+        mov = [{"tipo": "cancelada", "quarto": "Balcony", "chegada": d(5), "noites": 2},
+               {"tipo": "nova", "quarto": "Balcony", "chegada": d(6), "noites": 1},
+               {"tipo": "alterada", "quarto": "Q7", "chegada": d(5), "noites": 1}]
+        self.assertEqual(R.so_cancelamento(mov, HOJE), {"Balcony": [d(5)]})
+
     def test_noites_com_movimento_sem_a_saida_e_dentro_de_60_dias(self):
         mov = [{"tipo": "nova", "quarto": "Q7", "chegada": "2026-12-20", "noites": 3},
                {"tipo": "cancelada", "quarto": "Double", "chegada": "2026-12-22", "noites": 1},

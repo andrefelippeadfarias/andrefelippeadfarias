@@ -139,6 +139,15 @@ class TestListaDono(unittest.TestCase):
                  {"reservada_em": "2026-12-01T00:00:00Z", "cancelada_em": "2026-12-23T22:00:00Z"}]
             self.assertEqual(rotina.depois_da_lista(m, f.name), m[1:])
 
+    def test_cancelamento_sem_hora_usa_a_hora_da_alteracao(self):
+        import beds24
+        b = {"id": 1, "roomId": 722813, "status": "cancelled", "arrival": "2026-12-23", "departure": "2026-12-26", "price": 0,
+             "bookingTime": "2026-11-02T12:40:00Z", "cancelTime": None, "modifiedTime": "2026-12-24T00:43:00Z"}
+        m = beds24.movimento_de([b], "2026-12-23T23:15:00Z")[0]
+        self.assertEqual((m["tipo"], m["cancelada_em"]), ("cancelada", "2026-12-24T00:43:00Z"))
+        self.assertEqual(beds24.movimento_de([dict(b, cancelTime="2026-12-20T10:00:00Z")], "2026-12-23T23:15:00Z")[0]["tipo"], "alterada")
+        self.assertIsNone(beds24.movimento_de([dict(b, status="new")], "2026-12-23T23:15:00Z")[0]["cancelada_em"])
+
     def test_ancora_da_lista_nao_sai_para_outra_busca_enquanto_fresca(self):
         a = L.ancora(self.cfg, LISTA, precos(), {"noites": {}, "por_tipo": {}}, SEG, SEX)
         x = a["noites"]["2027-03-19"]

@@ -741,7 +741,9 @@ def movimento_de(lista, desde):
     saida = []
     for b in lista:
         st = (b.get("status") or "").lower()
-        if st == "cancelled" and (b.get("cancelTime") or "") >= desde:
+        # 23/12: o Beds24 às vezes cancela sem preencher cancelTime (King Spa 7 23→26/12); vale a hora da alteração
+        cancel = b.get("cancelTime") or (b.get("modifiedTime") if st == "cancelled" else None)
+        if st == "cancelled" and (cancel or "") >= desde:
             tipo = "cancelada"
         elif (b.get("bookingTime") or "") >= desde:
             tipo = "nova"
@@ -751,7 +753,7 @@ def movimento_de(lista, desde):
         saida.append({"tipo": tipo, "id": b.get("id"), "quarto": QUARTOS.get(str(b.get("roomId")), (str(b.get("roomId")),))[0],
                       "status": st, "chegada": b.get("arrival"), "noites": n, "receita": round(total, 2),
                       "canal": b.get("channel") or b.get("referer"), "reservada_em": b.get("bookingTime"),
-                      "cancelada_em": b.get("cancelTime")})
+                      "cancelada_em": cancel})
     return saida
 
 

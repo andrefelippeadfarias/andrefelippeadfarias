@@ -2242,6 +2242,20 @@
       "desde": "2026-12-23",
       "urgencia": 3,
       "texto": "Villa na Booking: a tarifa antiga 432138662 TRAVA o preço das King Spa num teto, abaixo da tarifa certa (445484962, que segue o PriceLabs). Medido em 23/12 antes e depois do envio: King Spa 7 parada em R$ 820 (05/01), R$ 805 (12/01), R$ 878 (19/01), R$ 1.449 (08→10/01) e R$ 1.701 (25→27/12); King Spa 2 em R$ 704, R$ 753 e R$ 1.369 (15→17/01). A tarifa certa já mostra R$ 1.154 a R$ 1.207 na semana e R$ 1.810 no fim de semana. Na Mansão a 432138662 acompanha. A 419782010 também aparece abaixo em dia de semana (R$ 855 a R$ 979). A ordem do dono de 30/11 ('4 sim') já era retirar as duas. ATENÇÃO: é a 432138662 que segura o Réveillon da Villa em ~R$ 4.187 (30→01); sem ela aparece ~R$ 7.042. No mesmo dia em que o dono tirar, a skill baixa o enviado de 30-31/12 e 01-02/01 para o patamar da lista. Ver villa-reveillon-tarifa-432138662."
+    },
+    {
+      "id": "venda-direta-abaixo-patamar-2312",
+      "responsavel": "dono",
+      "desde": "2026-12-23",
+      "urgencia": 2,
+      "texto": "Venda direta abaixo do novo patamar: 2 Panorâmicas I 03→05/01 lançadas em 23/12 às 22:50 (Beds24 98085597 e 98085599, origem 'API') a R$ 900 cada, R$ 450 por noite; na Booking a mesma estadia sai a ~R$ 2.741. Panorâmica I 27→29/12 direta a R$ 510 por noite no mesmo dia. Confirmar com o dono se é tabela combinada e, se não for, passar à recepção a tabela nova."
+    },
+    {
+      "id": "king-spa-7-cancelada-no-dia-2312",
+      "responsavel": "dono",
+      "desde": "2026-12-23",
+      "urgencia": 2,
+      "texto": "King Spa 7 23→26/12 (Beds24 95588805, Booking, R$ 3.724,98) cancelada na noite da chegada (23/12, 21:43), junto com outra King Spa 7 direta 23→25 marcada como no-show (96353612, R$ 1.722). Conferir na extranet da Booking se cabe cobrança pela política de cancelamento e se o no-show da direta já estava pago."
     }
   ],
   "versao": "2026-11-12T13"

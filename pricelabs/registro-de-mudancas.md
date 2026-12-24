@@ -11091,6 +11091,13 @@ Preço por noite na Booking, antes → depois:
 
 - **Como desfazer:** regravar os preços da entrada de 18:45 (lista, base) e marcar a ordem como encerrada.
 
+## 23/12/2026, 23:35 — Avaliação noturna do Natal (22:53)
+- **Movimento desde 20:15:** nenhuma venda nova de Natal. King Spa 7 23→26/12 (Booking, R$ 3.725) cancelada às 21:43 e uma King Spa 7 direta 23→25 marcada como no-show. Duas Panorâmicas I 03→05/01 diretas, a R$ 450 por noite.
+- **Natal (de 31):** 24/12 11, 25/12 18, 26/12 17.
+- **Mercado 24→25/12:** mediana das suítes com banheira da lista R$ 1.828 (13 hotéis), igual à das 20:28. Nossas: Moinhos R$ 1.808, Panorâmica II R$ 1.836, Panorâmica I R$ 1.937, King Spa 7 R$ 2.045, King Spa 2 R$ 1.544, Mansão R$ 1.794.
+- **Preço:** Natal mantido no patamar da lista (ordem de 23/12 20:23). Panorâmica I 04/01 R$ 2.130 → R$ 2.202 (3 de 6 vendidas); sem recálculo à noite, vai no envio automático.
+- **Correção:** o Beds24 cancelou sem preencher a hora, e a rotina leu como "alterada". Agora usa a hora da alteração (`beds24.movimento_de`, com teste).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

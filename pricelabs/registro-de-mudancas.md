@@ -11190,6 +11190,11 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **Correção na ferramenta:** o plano subia mais um passo de 10% a Mansão de 21-22/05/2027 (R$ 642 → R$ 709) por causa do cancelamento. Não gravado. Agora noite só com cancelamento pode descer, nunca subir (`lista_dono.py --cancelou`, `rotina.so_cancelamento`). 710 testes.
 - **Beds24:** o computador da nuvem foi trocado e o acesso de escrita se perdeu com ele; a leitura funciona. Não há correção de calendário pendente. O segredo de leitura não mostra valores das reservas.
 
+## 24/12/2026, 16:55 — Rotina leve
+- **Venda:** King Spa 7 24→27/12, 3 noites, pela Booking (13:55). Nenhum cancelamento.
+- **Natal (de 31):** 24/12 14, 25/12 20, 26/12 19. Villa hoje com 10 de 15; Recanto com 4 de 16. King Spa 7 com 1 livre em 25 e 26/12.
+- **Preços:** nada a mudar (base da lista de D0 a D3); nenhuma chamada ao PriceLabs. Recálculo do Recanto só depois das 18:28.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

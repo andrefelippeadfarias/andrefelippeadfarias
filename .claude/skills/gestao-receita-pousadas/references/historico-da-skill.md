@@ -2,6 +2,12 @@
 
 Cada mudança feita na própria Skill (regras, parâmetros, scripts, fluxo) entra aqui: data, o que mudou, por quê (evidência) e como desfazer. A entrada mais nova fica em cima.
 
+## 24/12/2026 (~00:45 BRT): base dos concorrentes, agressivo (ordem `dono-2026-12-24-base-agressiva`)
+- Pedido: "mude nossa base de preço para a base da nossa concorrência, planejada pelo dono" e "vamos ser agressivos para poder vender todas as suítes". Evidência: nenhuma venda de Natal nas ~4 h com o preço na mediana, contra 3 de 24/12 nas 2,5 h anteriores.
+- `lista_dono.py`: `nivel()` deu lugar a `alvo_publico()` (base de 10% → mediana entre 30% e 70% vendido; D0 a D3 na base); a noite de hoje entra, só para baixo; `abaixo_do_minimo` usa a ordem de entrada de 18/12; a ordem do Recanto vale depois do piso; na leve, quem não vendeu não muda. 18 testes.
+- `quartos.json` → `parametros.lista_dono.base` e `abaixo_do_minimo`. Nenhum limite de segurança mudou.
+- Desfazer: `base.percentil` 50 com `base.nivel` = `nivel`, e regravar o plano.
+
 ## 23/12/2026 (~20:45 BRT): mesmo patamar dos concorrentes (ordem `dono-2026-12-23-mesmo-patamar`)
 - Pedido: "Verifique os valores pois estamos muito abaixo do mercado. Temos que estar no mesmo valor que nossos concorrentes. Verifique o valor deles das suítes com banheira".
 - `lista_dono.py`: alvo = mediana × `nivel` × escada de vendas (sai o percentil por suíte, a entrada e o recuo); preço medido vence a estimativa (`medidos`); `--sem-limite`, `--so-subir`; esgotada entra como proteção. 16 testes.

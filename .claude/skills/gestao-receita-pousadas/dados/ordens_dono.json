@@ -20243,7 +20243,7 @@
     },
     {
      "em": "2027-01-04",
-     "acao": "Medir as vendas de janeiro desde o reajuste ao mesmo patamar (23/12 20:30), Recanto e Villa: se a semana parou de vender, levar os números ao dono com uma proposta."
+     "acao": "Medir as vendas de janeiro desde a base dos concorrentes (24/12 00:25), Recanto e Villa: suíte acima de 30% vendida tem de estar subindo para a mediana; se a semana seguir parada, levar os números ao dono."
     }
    ],
    "substituida_em_parte": [
@@ -20386,7 +20386,18 @@
     "regra_g"
    ],
    "texto": "Claude, mude nossa base de preço para a base da nossa concorrência, planejada pelo dono. | vamos ser agressivos para poder vender todas as suítes.",
-   "contexto": "Dono, 24/12 ~00:15 e ~00:20 BRT, em duas mensagens, depois da avaliação das 22:53 (nenhuma venda de Natal no patamar da mediana). 'Base da concorrência' = os 10% mais baratos da lista do dono. Substitui o alvo na mediana de 23/12 20:23, que vira o ponto de chegada quando a casa enche. Limites de segurança inalterados."
+   "contexto": "Dono, 24/12 ~00:15 e ~00:20 BRT, em duas mensagens, depois da avaliação das 22:53 (nenhuma venda de Natal no patamar da mediana). 'Base da concorrência' = os 10% mais baratos da lista do dono. Substitui o alvo na mediana de 23/12 20:23, que vira o ponto de chegada quando a casa enche. Limites de segurança inalterados.",
+   "gravado": "2026-12-24T03:23Z a 03:25Z, 153 noites; Recanto recalculado, enviado e conferido no Beds24 (99 de 99) às 00:27 BRT; Villa pelo envio do próprio PriceLabs",
+   "agenda": [
+    {
+     "em": "2026-12-24",
+     "acao": "10:53: ver se 24/12 vendeu na base da lista e contar ao dono (prometido em 23/12). Livres às 00:27: Moinhos 6, Panorâmica II 2, Panorâmica I 4, King Spa 7 4, King Spa 2 1, Mansão 3."
+    },
+    {
+     "em": "2026-12-27",
+     "acao": "Medir o efeito da base: reservas novas por dia de 24 a 27/12 contra 21 a 23/12, por pousada e por noite de janeiro, e o valor líquido por reserva."
+    }
+   ]
   }
  ]
 }

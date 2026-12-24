@@ -11098,6 +11098,29 @@ Preço por noite na Booking, antes → depois:
 - **Preço:** Natal mantido no patamar da lista (ordem de 23/12 20:23). Panorâmica I 04/01 R$ 2.130 → R$ 2.202 (3 de 6 vendidas); sem recálculo à noite, vai no envio automático.
 - **Correção:** o Beds24 cancelou sem preencher a hora, e a rotina leu como "alterada". Agora usa a hora da alteração (`beds24.movimento_de`, com teste).
 
+## 24/12/2026, 00:45 — Base dos concorrentes, agressivo (dono: "mude nossa base de preço para a base da nossa concorrência" e "vamos ser agressivos para poder vender todas as suítes")
+- **Ordem:** `dono-2026-12-24-base-agressiva`. A mediana de 23/12 vira o ponto de chegada, com 70% vendido.
+- **Por quê:** no patamar da mediana (desde 20:33) nenhuma venda nova de Natal; nas 2,5 h anteriores, com preço mais baixo, 3 vendas para 24/12.
+- **Gravado (00:23 a 00:25):** 153 noites de 24/12 a 21/01 nas 7 suítes, na base da lista (10% mais baratos). Validador com 0 erros. Recanto recalculado e enviado às 00:26; Beds24 conferido às 00:27, 99 de 99 noites. Villa sem saldo de recálculo: vai pelo envio do próprio PriceLabs.
+- **Não mudou:** Réveillon (30/12 a 02/01), 29/12 na Villa (já no limite de R$ 800 líquidos), 26/12 fechado, suítes esgotadas, preço base do anúncio, limites de segurança.
+
+Preço ao hóspede por noite (enviado × fator da Booking), antes → depois:
+
+| Noite | Base da lista | Mediana | Moinhos | Panorâmica II | Panorâmica I | Afrodite | King Spa 7 | King Spa 2 | Mansão |
+|---|---|---|---|---|---|---|---|---|---|
+| 24/12 | 980 | 1828 | 1808 → 951 | 1837 → 981 | 1937 → 1014 | esgotada | 2074 → 1080 | 2022 → 1011 | 1819 → 706 |
+| 25/12 | 953 | 1998 | 2165 → 927 | esgotada | 2563 → 1100 | esgotada | 2327 → 1054 | 2206 → 985 | 1450 → 641 |
+| 27/12 | 753 | 1400 | 1391 → 733 | 1648 → 870 | 1647 → 874 | 1729 → 947 | 1534 → 833 | 1513 → 776 | 908 → 489 |
+| 28/12 | 753 | 1400 | 1409 → 733 | 1665 → 1018 | 1671 → 1302 | 1748 → 1372 | 1554 → 1087 | 1443 → 846 | 953 → 489 |
+| 29/12 | 643 | 1206 | 1157 → 1097 | 1190 → 1098 | 1237 → 1100 | 1362 → 1101 | 1454 | 1449 | 1068 |
+| 05/01 | 533 | 1104 | 1064 → 521 | 1098 → 629 | 1142 → 630 | esgotada | 1207 → 727 | 1189 → 706 | 760 → 370 |
+| 08/01 | 796 | 1619 | 1574 → 773 | 1601 → 801 | 1634 → 826 | 1832 → 1038 | 1814 → 1300 | esgotada | 1014 → 509 |
+| 12/01 | 525 | 1081 | 1046 → 512 | 1131 → 638 | 1127 → 639 | esgotada | 1167 → 660 | esgotada | 727 → 370 |
+| 15/01 | 816 | 1493 | 1457 → 795 | 1560 → 841 | 1555 → 844 | 1694 → 1068 | 1567 → 1020 | 1589 → 941 | 990 → 489 |
+| 19/01 | 525 | 1104 | 1085 → 512 | 1108 → 638 | 1145 → 639 | esgotada | 1154 → 660 | 1113 → 598 | 710 → 370 |
+
+- **Como desfazer:** `parametros.lista_dono.base.percentil` 50 com `base.nivel` = `nivel`, e regravar o plano.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

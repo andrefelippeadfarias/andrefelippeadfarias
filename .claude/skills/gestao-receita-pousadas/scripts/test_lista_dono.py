@@ -30,8 +30,11 @@ class TestListaDono(unittest.TestCase):
     def setUp(self):
         self.cfg = copy.deepcopy(carregar_quartos())
         self.par = self.cfg["parametros"]["lista_dono"]
+        # base neutra (10% mais baratos × 1,0), sobe de 30% a 70% vendido, fica na base de D0 a D3
+        self.par["base"] = {"percentil": 10, "nivel": dict.fromkeys(L.UNIDADES, 1.0), "sobe_em": 0.3, "patamar_em": 0.7,
+                            "ultima_hora_dias": 3, "nivel_ultima_hora": {}}
         self.par.update(nivel={"Q7": 0.95, "Q2": 0.98, "Double": 1.0, "Afrodite": 1.12, "VK7": 1.02, "VK2": 1.0, "Balcony": 1.0},
-                        escada=0.2, fator_publico={"Recanto": 0.5, "Villa": 0.5}, fator_por_data=[], mantidas=[], ordem_por_data=[],
+                        escada=0.2, abaixo_do_minimo=[], fator_publico={"Recanto": 0.5, "Villa": 0.5}, fator_por_data=[], mantidas=[], ordem_por_data=[],
                         subida_max_por_data=[])
 
     def plano(self, i, de=SEG, ate=SEG, hoje=HOJE, so=None, **k):
@@ -53,12 +56,15 @@ class TestListaDono(unittest.TestCase):
         self.assertIn("quarto sem banheira", p[("Balcony", "2027-03-19")]["motivo"])
         self.assertLess(p[("Balcony", "2027-03-19")]["min_price"], p[("VK7", "2027-03-19")]["min_price"])
 
-    def test_mesmo_patamar_e_a_mediana_da_lista(self):
-        # dono, 23/12: "Temos que estar no mesmo valor que nossos concorrentes"; mediana com banheira = R$ 1.100
-        p = self.plano(inv(), SEX, SEX, sem_limite=True)
-        self.assertAlmostEqual(p[("Double", "2027-03-19")]["min_price"] * 0.5, 1100, delta=8)
-        self.assertAlmostEqual(p[("VK2", "2027-03-19")]["min_price"] * 0.5, 1100, delta=8)
-        self.assertIn("mediana de R$ 1100", p[("Double", "2027-03-19")]["motivo"])
+    def test_entra_na_base_da_lista_e_chega_a_mediana_com_a_casa_enchendo(self):
+        # dono, 24/12: "mude nossa base de preço para a base da nossa concorrência"; com banheira: 10% = R$ 380, mediana = R$ 1.100
+        p = self.plano(inv(9000), SEX, SEX, sem_limite=True)
+        self.assertAlmostEqual(L.quantil([200 * i for i in range(1, 11)], 0.1), 380)
+        self.assertIn("R$ 380 (10% mais baratos de 10 hotéis; mediana R$ 1100); andou 0%", p[("VK7", "2027-03-19")]["motivo"])
+        cheia = {"VK7": 2, "VK2": 1, "Balcony": 1}  # Villa com 73% vendida, King Spa 7 com 71%: a mediana, e um pouco mais
+        p = self.plano(inv(1500, cheia), SEX, SEX, sem_limite=True)[("VK7", "2027-03-19")]
+        self.assertIn("andou 100%", p["motivo"])
+        self.assertAlmostEqual(p["min_price"] * 0.5, 1100 * 1.02 * (1 + 0.2 * ((5 / 7 + 11 / 15) / 2 - 0.7) / 0.3), delta=8)
 
     def test_preco_medido_vence_a_estimativa(self):
         pr = precos()
@@ -72,23 +78,25 @@ class TestListaDono(unittest.TestCase):
         self.assertEqual(self.plano(inv(9000), SEX, SEX, sem_limite=True, so_subir=True), {})
         self.assertTrue(self.plano(inv(9000), SEX, SEX, sem_limite=True))
 
-    def test_esgotada_so_sobe_e_noite_de_hoje_nao_entra(self):
-        p = self.plano(inv(livres={"VK2": 0}), SEX, SEX, sem_limite=True)
+    def test_esgotada_so_sobe_e_noite_de_hoje_so_desce(self):
+        p = self.plano(inv(700, {"VK2": 0, "VK7": 0, "Balcony": 0}), SEX, SEX, sem_limite=True)
         self.assertIn("esgotada, proteção", p[("VK2", "2027-03-19")]["motivo"])
         self.assertNotIn(("VK2", "2027-03-19"), self.plano(inv(9000, {"VK2": 0}), SEX, SEX, sem_limite=True))
-        self.assertEqual(self.plano(inv(), SEG, SEG, hoje=SEG), {})
+        self.assertEqual(self.plano(inv(100), SEG, SEG, hoje=SEG), {})
+        hoje = self.plano(inv(9000), SEG, SEG, hoje=SEG, sem_limite=True)
+        self.assertTrue(hoje and all(x["min_price"] < 9000 for x in hoje.values()))
 
     def test_subida_e_descida_perto_da_data_tem_limite(self):
         h = SEX - dt.timedelta(2)
         i = {q: {"2027-03-19": {"numAvail": u, "price1": 1000 if q == "Q7" else 9000}} for q, u in L.UNIDADES.items()}
         i["Q7"]["2027-03-19"]["price1"] = 1100
-        self.par["nivel"]["Q7"] = 1.9
+        self.par["base"]["nivel"]["Q7"] = 9
         p = self.plano(i, SEX, SEX, hoje=h)
         self.assertLessEqual(p[("Q7", "2027-03-19")]["min_price"], 1100 * 1.15 + 10)
         self.assertGreaterEqual(p[("VK7", "2027-03-19")]["min_price"], 9000 * 0.75)
 
     def test_minimo_do_anuncio_segura(self):
-        self.par["nivel"]["Q7"] = 0.1
+        self.par["base"]["nivel"]["Q7"] = 0.1
         p = self.plano(inv(900))[("Q7", "2027-03-15")]
         self.assertGreaterEqual(p["min_price"], self.cfg["por_curto"]["Q7"]["min"])
         self.assertIn("mínimo do anúncio", p["motivo"])
@@ -107,11 +115,27 @@ class TestListaDono(unittest.TestCase):
         v = [p[(q, "2027-03-19")]["min_price"] for q in ("Q7", "Q2", "Double", "Afrodite")]
         self.assertLessEqual(v[0], v[1] + 10); self.assertLessEqual(v[1], v[2] + 10); self.assertLess(v[2], v[3])
 
-    def test_mais_vendas_sobem_o_nivel(self):
-        a = L.nivel(self.par, "VK7", 7, 0.0)
-        self.assertEqual(a, 1.02)
-        self.assertAlmostEqual(L.nivel(self.par, "VK7", 0, 1.0), 1.02 * 1.2)
-        self.assertGreater(L.nivel(self.par, "VK7", 2, 0.6), a)
+    def test_o_preco_anda_com_as_vendas_e_fica_na_base_na_ultima_hora(self):
+        v = [200 * i for i in range(1, 11)]
+        a = lambda livres, ocup, dias=20: L.alvo_publico(self.par, "VK7", v, livres, ocup, dias)
+        self.assertEqual(a(7, 0.0), (380, 0.0))
+        self.assertEqual(a(5, 0.3), (380, 0.0))  # 29% vendido: ainda na base
+        self.assertAlmostEqual(a(3.5, 0.5)[0], 380 + (1122 - 380) / 2)
+        self.assertAlmostEqual(a(2.1, 0.7)[0], 1100 * 1.02)
+        self.assertAlmostEqual(a(0, 1.0)[0], 1100 * 1.02 * 1.2)
+        self.assertEqual(a(1, 0.9, dias=3), (380, 0.0))  # última hora: vende o que sobrou
+        self.par["base"]["nivel_ultima_hora"] = {"VK7": 0.9}
+        self.assertAlmostEqual(a(1, 0.9, dias=3)[0], 342)
+
+    def test_preco_de_entrada_do_dono_abaixo_do_minimo_so_na_semana(self):
+        self.par["abaixo_do_minimo"] = [{"quarto": "Q7", "de": "2027-03-15", "ate": "2027-03-19", "tipo": "semana", "piso": 700,
+                                         "ordem_id": "dono-entrada", "fora": ["2027-03-16"]}]
+        self.par["base"]["nivel"]["Q7"] = 0.5
+        p = self.plano(inv(1500), sem_limite=True)[("Q7", "2027-03-15")]
+        self.assertEqual(p["ordem_id"], "dono-entrada")
+        self.assertLess(p["min_price"], self.cfg["por_curto"]["Q7"]["min"])
+        for d in (dt.date(2027, 3, 16), SEX):  # noite tirada da ordem e fim de semana: vale o mínimo do anúncio
+            self.assertGreaterEqual(L.piso_da_noite(self.cfg, self.par, "Q7", d, "x")[0], self.cfg["por_curto"]["Q7"]["min"])
 
     def test_so_as_noites_pedidas_e_noite_mantida(self):
         i = inv(3000)
@@ -125,7 +149,7 @@ class TestListaDono(unittest.TestCase):
         i = inv(1100)
         i["Q2"]["2027-03-19"]["price1"] = 1200
         i["Balcony"]["2027-03-19"]["price1"] = 700
-        self.par["nivel"]["Q7"] = 1.9
+        self.par["base"]["nivel"]["Q7"] = 9
         p = self.plano(i, SEX, SEX, so={"Q7": {"2027-03-19"}})
         self.assertEqual({q for q, _ in p}, {"Q7"})
         self.assertLessEqual(p[("Q7", "2027-03-19")]["min_price"], 1200 + 10)

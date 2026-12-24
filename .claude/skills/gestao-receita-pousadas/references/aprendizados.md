@@ -663,3 +663,6 @@ Cada item tem data e evidência. Para incluir um item novo: data, o fato, a evid
 - **Leitor barato pode inventar id:** conferir os ids da resposta contra o arquivo da lista antes de usar.
 - **O preço da Villa na Booking não é o que o PriceLabs envia quando há tarifa antiga ligada.** Medir antes e depois do envio mostrou a trava: a King Spa 7 ficou em R$ 820 com o enviado indo de R$ 1.427 a R$ 1.710. Fator público se mede pela tarifa certa (bloco 445484962), não pela mais barata.
 - **O PriceLabs recalcula e envia sozinho minutos depois de mudar a regra por data** (King Spa 7, 23/12, sem recálculo nem sync da skill). Quarto sem cota pode chegar mesmo assim: confira antes de dar como pendente.
+
+## 24/12/2026 — Mediana contra base da lista
+- **Na antevéspera, a mediana dos concorrentes não vendeu.** De 20:33 a 00:25, com 24/12 a R$ 1.808-2.045 (mediana da lista R$ 1.828), nenhuma reserva nova de Natal; nas 2,5 h anteriores, a R$ 762-1.151, foram 3. Amostra de uma noite: medir em 24/12 às 10:53 e em 27/12 antes de virar regra. Mediana é preço de quem já vendeu parte da casa, por isso virou o ponto de chegada, e a entrada é a base.

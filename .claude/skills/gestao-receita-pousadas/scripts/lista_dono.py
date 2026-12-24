@@ -241,6 +241,8 @@ def plano(cfg: dict, lista: dict, precos: dict, inv: dict, hoje: date, de: date,
         oid = next((x["ordem_id"] for x in par.get("ordem_por_data") or [] if x["de"] <= ds <= x["ate"]), par["ordem_id"])
         ant = 0.0
         for q, a in alv.items():
+            if mover is not None and q not in mover and a["para"] == a["de"]:  # rotina leve: quem não vendeu não muda
+                continue
             if q in RECANTO:  # o piso e o arredondamento não invertem Moinhos <= Panorâmica II <= Panorâmica I < Afrodite
                 a["para"], ant = max(a["para"], ant), max(a["para"], ant)
             if q in man or (mover is not None and a["para"] == a["de"]):

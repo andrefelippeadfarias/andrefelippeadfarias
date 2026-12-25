@@ -11231,6 +11231,13 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **Ferramenta nova:** `scripts/lista_da_leitura.py` tira os preços da lista direto do registro do leitor, sem transcrição.
 - **Painel:** 10 conjuntos atualizados. As reservas dele chegam pelo PriceLabs, que importa a lista por volta das 11h.
 
+## 25/12/2026, 10:58 — Rotina leve
+- **Vendas desde 08:00 (Booking):** Mansão 25→27/12 (10:14) e King Spa 7 27→28/12 (10:13). Nenhum cancelamento.
+- **Vendidas (de 31):** 25/12 21; 26/12 20; 27/12 11.
+- **Preços:** nada a mudar. **Envio do dia:** os 7 quartos recalculados e enviados às 08:05-08:06; envio ligado em todos.
+- **Booking conferida:** Recanto 28→29/12 Moinhos R$ 735, Panorâmica II R$ 767, Afrodite R$ 1.034 (certos). Villa 28→30/12 na tarifa certa: King Spa 7 R$ 2.287, King Spa 2 R$ 2.225, Mansão R$ 1.557 (certos). Recanto 29/12→01/01 já aparece: Moinhos R$ 3.969 as 3 noites. Propriedades, nomes e preços sem sinal de invasão.
+- **Achado:** na Villa, 28→29/12 (1 noite) só aparece pela tarifa antiga 432138662: R$ 1.447, 1.387 e 1.242. Causa: a segunda exige 2 noites (dono, 04/11), e a tarifa certa respeita isso; a antiga não. Levado ao dono (pendência `villa-28-12-uma-diaria-2512`), junto com 29/12.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

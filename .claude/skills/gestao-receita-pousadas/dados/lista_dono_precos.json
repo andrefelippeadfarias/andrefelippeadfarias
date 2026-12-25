@@ -1,6 +1,6 @@
 {
  "_doc": "Preços públicos da lista do dono lidos na Booking (2 adultos, sem login). 'a_partir_de': menor preço do hotel por estadia; 'hidro': suíte com hidro e quarto sem hidro mais baratos em 11 estadias (24→25, 25→27, 27→29, 29→30/12, 30/12→01/01, 01→03, 05→06, 08→10, 12→13, 15→17 e 19→20/01). Usado por scripts/lista_dono.py.",
- "lido_em": "2026-12-24T11:58Z",
+ "lido_em": "2026-12-25T01:54Z",
  "a_partir_de": [
   {
    "checkin": "2026-12-24",
@@ -112,12 +112,6 @@
    "grupo": "G1",
    "hoteis": [
     {
-     "id": 16083652,
-     "total": 4009.5,
-     "taxas_fora": 200,
-     "nota": 9.8
-    },
-    {
      "id": 13952548,
      "total": 3112.43,
      "taxas_fora": 0,
@@ -125,7 +119,7 @@
     },
     {
      "id": 1074675,
-     "total": 3513.1,
+     "total": 2943.1,
      "taxas_fora": 351.31,
      "nota": 9.7
     },
@@ -186,7 +180,7 @@
     },
     {
      "id": 9221250,
-     "total": 1280,
+     "total": 1320,
      "taxas_fora": 311.14,
      "nota": 8.3
     },
@@ -198,19 +192,19 @@
     },
     {
      "id": 7601403,
-     "total": 1198,
+     "total": 1798,
      "taxas_fora": 100,
      "nota": null
     },
     {
      "id": 7505893,
-     "total": 3876.87,
+     "total": 3484.56,
      "taxas_fora": 397.69,
      "nota": 9.3
     },
     {
      "id": 1099879,
-     "total": 1378.85,
+     "total": 1228.43,
      "taxas_fora": 0,
      "nota": 9.2
     },
@@ -222,13 +216,7 @@
     },
     {
      "id": 379227,
-     "total": 1485.12,
-     "taxas_fora": 0,
-     "nota": null
-    },
-    {
-     "id": 330727,
-     "total": 1955,
+     "total": 880.32,
      "taxas_fora": 0,
      "nota": null
     }

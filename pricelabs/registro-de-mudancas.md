@@ -11202,6 +11202,13 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **Painel:** 9 conjuntos atualizados. Corrigido: o quadro do Natal contava suíte fechada como vendida; agora separa as duas (as reservas dele vêm do PriceLabs, com atraso).
 - **Painel público:** quem tiver o link abre o painel, com receita e plano de preços. Só o dono muda isso, no menu Share.
 
+## 24/12/2026, 22:57 — Avaliação noturna do Natal (22:53)
+- **Reservas desde 19:53:** Moinhos 24→27/12 (direta, 20:19) e Panorâmica I 24→25/12 (direta, 21:06). **Canceladas na Booking:** Mansão 24→25/12 (21:06, 5 segundos depois da Panorâmica I direta: parece troca de suíte) e King Spa 7 25→27/12 (21:26). As outras alterações são de reservas que já existiam.
+- **Natal (de 31):** 24/12 fechou com 16 (Recanto 7, Villa 9); 25/12 20 (12 e 8); 26/12 19 (11 e 8). À 01:55 eram 10, 17 e 16.
+- **Vitrine 25→27/12, por noite:** Moinhos R$ 927, Panorâmica I R$ 1.054, King Spa 7 R$ 1.039, Mansão R$ 632.
+- **Mercado 25→27/12:** 17 hotéis da lista com vaga; "a partir de" por noite: mínimo R$ 440 (era R$ 599), mediana R$ 1.472 (era R$ 1.556). Baixaram Jardon (1.485 → 880 as 2 noites), Carballo, Boutique Figueira da Serra e Itália Moderna; subiram Bela Vista (1.198 → 1.798) e Bliss House.
+- **Decisão:** plano da lista refeito com esses preços: nenhum preço muda. Nada gravado.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

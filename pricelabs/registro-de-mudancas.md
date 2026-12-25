@@ -11209,6 +11209,12 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **Mercado 25→27/12:** 17 hotéis da lista com vaga; "a partir de" por noite: mínimo R$ 440 (era R$ 599), mediana R$ 1.472 (era R$ 1.556). Baixaram Jardon (1.485 → 880 as 2 noites), Carballo, Boutique Figueira da Serra e Itália Moderna; subiram Bela Vista (1.198 → 1.798) e Bliss House.
 - **Decisão:** plano da lista refeito com esses preços: nenhum preço muda. Nada gravado.
 
+## 25/12/2026, 01:55 — Avaliação noturna do Natal (01:53)
+- **Movimento desde 22:53:** nenhum no Natal. Cancelada: Moinhos 25→29/01 (Booking, 4 noites); o preço dessas noites já está na base da lista e não muda.
+- **Natal (de 31):** 25/12 20 (Recanto 12, Villa 8); 26/12 19 (11 e 8).
+- **Vitrine 25→27/12:** sem mudança. **Mercado:** os mesmos 17 hotéis com vaga; só a Ville Le Mont mudou (2.135 → 2.354 as 2 noites).
+- **Decisão:** preços mantidos, nada gravado.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

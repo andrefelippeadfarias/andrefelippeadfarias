@@ -11215,6 +11215,11 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **Vitrine 25→27/12:** sem mudança. **Mercado:** os mesmos 17 hotéis com vaga; só a Ville Le Mont mudou (2.135 → 2.354 as 2 noites).
 - **Decisão:** preços mantidos, nada gravado.
 
+## 25/12/2026, 04:55 — Avaliação noturna do Natal (04:53)
+- **Movimento desde 01:53:** nenhum. **Natal (de 31):** 25/12 20 (Recanto 12, Villa 8); 26/12 19 (11 e 8).
+- **Vitrine 25→27/12 e mercado:** iguais às 01:55 (17 hotéis da lista com vaga, nenhum preço mudou).
+- **Decisão:** preços mantidos, nada gravado. Foi a última avaliação noturna com noite de Natal por vender: em 26/12 a tarefa é apagada.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

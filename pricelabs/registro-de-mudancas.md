@@ -11238,6 +11238,12 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **Booking conferida:** Recanto 28→29/12 Moinhos R$ 735, Panorâmica II R$ 767, Afrodite R$ 1.034 (certos). Villa 28→30/12 na tarifa certa: King Spa 7 R$ 2.287, King Spa 2 R$ 2.225, Mansão R$ 1.557 (certos). Recanto 29/12→01/01 já aparece: Moinhos R$ 3.969 as 3 noites. Propriedades, nomes e preços sem sinal de invasão.
 - **Achado:** na Villa, 28→29/12 (1 noite) só aparece pela tarifa antiga 432138662: R$ 1.447, 1.387 e 1.242. Causa: a segunda exige 2 noites (dono, 04/11), e a tarifa certa respeita isso; a antiga não. Levado ao dono (pendência `villa-28-12-uma-diaria-2512`), junto com 29/12.
 
+## 25/12/2026, 14:07 — Rotina leve (13:53)
+- **Cancelada:** Panorâmica I 28→30/12 pelo Airbnb (12:52, feita em 05/12). Nenhuma venda nova; as alterações são em reservas que já existiam (entradas de hoje).
+- **Vendidas (de 31):** 25/12 21; 26/12 20; 27/12 11; 28/12 11; 29/12 2.
+- **Gravado:** Panorâmica I 28/12 reabriu com o preço de proteção de noite esgotada (R$ 2.264) e desce um passo de 25% rumo à base da lista: R$ 1.706 (~R$ 981 ao hóspede). O resto do caminho (~R$ 780) fica para a rotina das 07:53. Recalculado, enviado e conferido no Beds24.
+- **Aguardando o dono:** 29/12 na base da lista e 1 diária na Villa em 28/12.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

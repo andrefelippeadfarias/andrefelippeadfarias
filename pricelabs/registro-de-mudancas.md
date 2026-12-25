@@ -11241,7 +11241,7 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 ## 25/12/2026, 14:07 — Rotina leve (13:53)
 - **Cancelada:** Panorâmica I 28→30/12 pelo Airbnb (12:52, feita em 05/12). Nenhuma venda nova; as alterações são em reservas que já existiam (entradas de hoje).
 - **Vendidas (de 31):** 25/12 21; 26/12 20; 27/12 11; 28/12 11; 29/12 2.
-- **Gravado:** Panorâmica I 28/12 reabriu com o preço de proteção de noite esgotada (R$ 2.264) e desce um passo de 25% rumo à base da lista: R$ 1.706 (~R$ 981 ao hóspede). O resto do caminho (~R$ 780) fica para a rotina das 07:53. Recalculado, enviado e conferido no Beds24.
+- **Gravado:** Panorâmica I 28/12 reabriu com o preço de proteção de noite esgotada (R$ 2.264) e desce um passo de 25% rumo à base da lista: R$ 1.706 (~R$ 981 ao hóspede). O resto do caminho (~R$ 780) fica para a rotina das 07:53. Recalculado e enviado às 14:04; no Beds24 às 14:10 (o envio levou 5 minutos).
 - **Aguardando o dono:** 29/12 na base da lista e 1 diária na Villa em 28/12.
 
 ## O que só pode ser feito na tela (passo a passo para você)

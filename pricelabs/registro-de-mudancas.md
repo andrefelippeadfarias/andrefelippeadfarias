@@ -11220,6 +11220,17 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **Vitrine 25→27/12 e mercado:** iguais às 01:55 (17 hotéis da lista com vaga, nenhum preço mudou).
 - **Decisão:** preços mantidos, nada gravado. Foi a última avaliação noturna com noite de Natal por vender: em 26/12 a tarefa é apagada.
 
+## 25/12/2026, 08:05 — Rotina completa (07:53)
+- **Movimento desde 04:53:** Mansão 05→06/01 nova e 07→08/01 cancelada, as duas na Booking (troca de data). Nenhuma mudança manual no PriceLabs.
+- **Natal (de 31):** 25/12 20; 26/12 19. **Próximas noites:** 27/12 10, 28/12 12, 29/12 3, 30/12 9, 31/12 17, 01/01 10.
+- **Gravado às 07:55 (28/12 entrou em D3 e volta à base da lista, só para baixo):** Panorâmica II 1.771 → 1.333, Afrodite 2.386 → 1.798, King Spa 7 1.540 → 1.181, King Spa 2 1.198 → 1.099. Ao hóspede: R$ 767, 1.034, 833 e 776. Recalculado, enviado e conferido no Beds24 às 07:59.
+- **Canais:** 2.624 de 2.624 noites do plano gravado estão certas no Beds24.
+- **Lista do dono relida (25/12 a 01/01):** Jardon baixou para R$ 377 por noite em 27 a 29/12; Boutique Figueira da Serra subiu 10% em 27/12; Carballo -11% no Réveillon. A base não muda.
+- **Réveillon:** mercado com hidro, mediana R$ 1.493 por noite em 30→01; mesmos 8 hotéis, média -9%. A Villa não sobe. Livro R$ 54.668 de R$ 150 mil; 0 de 8 pacotes no Recanto.
+- **29/12 presa:** 3 de 31 vendidas; o limite de R$ 800 líquidos de feriado segura o preço em R$ 1.068 a 1.454, contra base de R$ 643 e mediana de R$ 1.206 com banheira. Só o dono muda o limite: proposta levada (pendência `piso-feriado-29-12-2512`).
+- **Ferramenta nova:** `scripts/lista_da_leitura.py` tira os preços da lista direto do registro do leitor, sem transcrição.
+- **Painel:** 10 conjuntos atualizados. As reservas dele chegam pelo PriceLabs, que importa a lista por volta das 11h.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

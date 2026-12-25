@@ -2258,6 +2258,13 @@
       "desde": "2026-12-23",
       "urgencia": 2,
       "texto": "King Spa 7 23→26/12 (Beds24 95588805, Booking, R$ 3.724,98) cancelada na noite da chegada (23/12, 21:43), junto com outra King Spa 7 direta 23→25 marcada como no-show (96353612, R$ 1.722). Conferir na extranet da Booking se cabe cobrança pela política de cancelamento e se o no-show da direta já estava pago."
+    },
+    {
+      "id": "piso-feriado-29-12-2512",
+      "responsavel": "dono",
+      "desde": "2026-12-25",
+      "urgencia": 1,
+      "texto": "29/12 tem 3 de 31 suítes vendidas e está presa no limite de R$ 800 líquidos de feriado (só o dono muda): Recanto R$ 1.097 a 1.159, King Spa R$ 1.449 a 1.454, Mansão R$ 1.068 na Booking. Lista do dono com banheira em 25/12: 10% mais baratos R$ 643, mediana R$ 1.206; sem banheira: R$ 431 e R$ 827. Proposta: 29/12 na base da lista, como as outras noites: Moinhos ~R$ 624, Panorâmica II R$ 643, Panorâmica I R$ 663, Afrodite R$ 837, King Spa 2 R$ 721, King Spa 7 R$ 804, Mansão R$ 489 (mínimo do anúncio)."
     }
   ],
   "versao": "2026-11-12T13"

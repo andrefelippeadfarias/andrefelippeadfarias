@@ -14,6 +14,8 @@ Ordem `dono-2026-12-23-lista-concorrentes`: "Vamos sempre trabalhar nessa lista 
 **Quem lê:** agente `leitor-dados` (Haiku), até 4 hotéis por agente na amostra de hidro. Texto:
 > SOMENTE LEITURA. Leia `dados/concorrentes_dono.json`. Para cada estadia da lista abaixo, busque os hotéis na Booking por nome (`accommodations_search_headless`, 2 adultos, Campos do Jordão, em 2 grupos) e case pelo **id numérico da Booking** do arquivo. Nunca invente id: hotel que não veio fica fora. Grave em `<arquivo>`: `{"checkin","checkout","grupo","hoteis":[{"id","total","taxas_fora"}]}`, total da estadia em reais. Amostra de hidro: `accommodations_room_search` por id; grave `{"id","checkin","checkout","disponivel","hidro":[{"quarto","total"}],"sem_hidro":[...]}`; hidro só com banheira de hidromassagem **no quarto**.
 
+**Desde 25/12, sem transcrição:** peça ao leitor só as buscas ("não salve nem transcreva") e rode `python3 scripts/lista_da_leitura.py <agent-*.jsonl do leitor>`; com `--aplicar` ele junta em `dados/lista_dono_precos.json`, e `--reveillon <arquivo>` guarda as buscas sem nome de hotel. A Jardon só vem pelo `nome_busca`.
+
 Confira os ids contra o arquivo antes de juntar (em 23/12 um leitor devolveu ids de 1 a 16 e foi refeito). Junte em `dados/lista_dono_precos.json`: troque as estadias relidas, mantenha as outras e atualize `lido_em`.
 
 ## Conta

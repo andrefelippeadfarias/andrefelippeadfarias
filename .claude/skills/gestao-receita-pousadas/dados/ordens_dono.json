@@ -16681,7 +16681,8 @@
       "2026-12-21",
       "2026-12-22",
       "2026-12-23",
-      "2026-12-24"
+      "2026-12-24",
+      "2026-12-25"
      ]
     }
    ],
@@ -16755,6 +16756,22 @@
      },
      "mediana": 2870,
      "leitura": "Mesmos 10 hotéis contra a última medição de cada um: 5 iguais, 3 subiram (Recanto Feliz +25%, Carballo +12%, Estoril +5%) e 2 baixaram (Casa Redonda -45%, Nacional Inn -7%); média -1%. Mediana de 50 hotéis: R$ 1.435 por noite (R$ 1.530 em 23/12). A Villa não sobe."
+    },
+    {
+     "em": "2026-12-25T10:54Z",
+     "estadia": "30/12→01/01, total de 2 noites, com hidro (lista de 50)",
+     "hoteis": {
+      "Hotel Ascona": 1600.88,
+      "Recanto Feliz": 2119.68,
+      "Geada de Campos": 2744.06,
+      "Estoril": 6054.48,
+      "Nacional Inn": 3284.91,
+      "Impera": 1632.67,
+      "vila grega": 3325,
+      "Carballo": 4653.1
+     },
+     "mediana": 2986,
+     "leitura": "Mesmos 8 hotéis contra a última medição: 3 iguais e 5 baixaram (vila grega -35%, Recanto Feliz -20%, Carballo -11%, Estoril -5%, Nacional Inn -1%); média -9%. Casa Redonda fora: o nome casa com dois anúncios. Mediana de 50 hotéis: R$ 1.493 por noite em 30→01 e R$ 1.395 em 30→02. A Villa não sobe."
     }
    ],
    "nota_medicao": "22/12: a referência de R$ 2.541 (âncora de 04/12) é por noite, e a leitura de 21/12 a comparou com o total de 2 noites. A decisão não muda (nada subiu), mas a comparação certa é por noite e com os mesmos hotéis."

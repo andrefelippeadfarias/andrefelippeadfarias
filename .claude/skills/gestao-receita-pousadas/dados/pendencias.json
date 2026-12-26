@@ -2122,14 +2122,6 @@
       "texto": "Na Booking, a Mansão (Suíte King com Varanda) aparece mais cara que uma King Spa em algumas estadias, embora o enviado (Beds24 price1) esteja abaixo em todas as 106 noites até março. (1) Desconto de última hora maior nas King Spa que na Mansão: em 17/12, D1, King Spa a 0,37-0,38 do enviado e Mansão a 0,45. (2) Preço de 1 noite da Mansão fora do nosso: em 13/01, 0,87-0,93 contra 0,71 da King Spa 7; em 2 noites volta ao normal. (3) A 2ª tarifa 'Flexible + Breakfast' (419782010) tem preços fixos que não vêm do PriceLabs (ex.: R$ 3.078 em 27-28/12 nos 3 quartos). Conferir na extranet as promoções por quarto e, no Beds24, o mapeamento das tarifas da Booking (multiplicador, preço por noites, preço fixo). A Skill compensa só em D0-D1 com corte da Mansão (17/12 feito)."
     },
     {
-      "id": "natal-avaliacao-noturna-1712",
-      "responsavel": "skill",
-      "desde": "2026-12-17",
-      "urgencia": 2,
-      "atualizado_em": "2026-12-17",
-      "texto": "Tarefa agendada 'Natal: avaliação noturna de 3 em 3 horas' (trig_01FFkRiWnT39UpeRZQ7GLCxd, 22:53, 01:53 e 04:53 BRT, nesta sessão), criada a pedido do dono em 17/12 ('Faça uam avaliação nova do natal de 3 em 3 horas .'). Ela mesma se apaga a partir de 26/12. Se ainda existir na rotina das 07:53 de 26/12, apagar com delete_trigger."
-    },
-    {
       "id": "beds24-token-sem-valores-1812",
       "responsavel": "dono",
       "desde": "2026-12-18",

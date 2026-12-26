@@ -11256,7 +11256,7 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **Venda nova (Booking, 22:29):** Mansão 27→30/12, refeita depois de um cancelamento da mesma estadia às 22:26. Ocupadas: 26/12 21; 27/12 14; 28/12 13; 29/12 4.
 - **Réveillon:** o +5% de 30 e 31/12 nas 4 suítes do Recanto já está no Beds24.
 - **Para a rotina das 07:53:** Mansão 08/01 pede +4% pela lista (R$ 722 → R$ 751 enviados), pela venda de 07 a 10/01.
-- **Tarefa agendada:** a avaliação noturna do Natal é apagada no próximo disparo, já em 26/12.
+- **Tarefa agendada:** a avaliação noturna do Natal (22:53, 01:53 e 04:53) foi apagada em 26/12 às 01:54, como previsto. O balanço do Natal fica para a rotina das 07:53.
 
 ## O que só pode ser feito na tela (passo a passo para você)
 

@@ -2,6 +2,13 @@
   "nota": "Lista única de pendências. responsavel: dono | tela | skill. Fechar com resolvido_em e commit. O relatório traz os 3 itens mais urgentes do dono.",
   "itens": [
     {
+      "id": "gravacao-espera-autorizacao-2612",
+      "responsavel": "dono",
+      "desde": "2026-12-26",
+      "urgencia": 1,
+      "texto": "As gravações de preço por data no PriceLabs esperam autorização na tela desde 25/12 à tarde (30 min a 3 h cada; duas fecharam sem resposta: 25/12 à noite e 26/12 13:55). Na fila: degrau 2 do Réveillon do Recanto (4 chamadas) e 9 noites de janeiro (3 chamadas, validadas às 13:55 e iguais às 16:55): King Spa 7 05/01 +9%, 25/01 +15%; King Spa 2 05/01 +11%, 15 e 16/01 +56%, 25/01 +8%, 29/01 +104%, 30/01 +110%; Moinhos 25/01 +7%. Recalcular antes de gravar. O dono precisa escolher o modo Auto ao lado da caixa de mensagem ou autorizar os pedidos na hora."
+    },
+    {
       "id": "natal-recanto-piso-1612",
       "responsavel": "dono",
       "desde": "2026-12-16",
@@ -2263,28 +2270,28 @@
       "responsavel": "dono",
       "desde": "2026-12-26",
       "urgencia": 1,
-      "texto": "Réveillon em 26/12: R$ 54.668 no livro, mais ~R$ 3.600 do pacote de 25/12 (marco do dia: R$ 85 mil); 1 de 8 pacotes do Recanto vendido em 5 dias. Proposta ao dono para 30 e 31/12, por noite ao hóspede em 2 noites: Moinhos R$ 1.595 → 1.450 (enviado 3.282 → 2.986, +213%), Panorâmica II 1.894 → 1.500 (3.293 → 2.607, +162%), Panorâmica I 1.897 → 1.550 (3.298 → 2.699, +161%), Afrodite 2.551 → 1.950 (4.435 → 3.394, +102%). Mercado com hidro: mediana R$ 1.419, p25 R$ 933, p75 R$ 1.890. Nada desce sem o sim. Villa fica como está (tarifa antiga mostra ~R$ 2.075)."
+      "texto": "Réveillon em 26/12 16:58: ~R$ 61 mil (R$ 54.668 no livro, mais os pacotes de 25 e 26/12); 2 de 8 pacotes do Recanto vendidos. O 2º (Moinhos, Booking, 13:54) saiu a ~R$ 1.595 por noite: a proposta da manhã de baixar a Moinhos foi retirada. PROPOSTA NOVA ao dono, por noite ao hóspede em 30 e 31/12: Moinhos sobe 5% pela escada dele (1.595 → 1.674; enviado 3.443,94, +261%); Panorâmica II 1.894 → 1.700 (+197%, 2.955); Panorâmica I 1.897 → 1.750 (+194%, 3.040; o pacote de 25/12 saiu a 1.807); Afrodite 2.551 → 2.100 (+117%, 3.646). Mercado com hidro: mediana R$ 1.419, p75 R$ 1.890. Sem resposta, vale a escada de 21/12: degrau 2 nos 4 quartos (+261/+247/+235/+176%), AINDA NÃO GRAVADO."
     },
     {
       "id": "moinhos-desconto-2-noites-2612",
       "responsavel": "dono",
       "desde": "2026-12-26",
       "urgencia": 2,
-      "texto": "A Moinhos (Suíte com Vista para a Montanha) aparece na Booking ~15% abaixo do normal em estadias de 2 noites ou mais até o Réveillon: 27→29/12 R$ 1.242, 30→01 R$ 3.190, 01→03 R$ 2.133 (0,486 do enviado); em 1 noite (27→28, 29→30) e a partir de 12/01 é o fator normal (0,575 a 0,583). A ferramenta não mostra o nome do desconto. Perguntar ao dono se é uma promoção dele na extranet e se quer manter. A skill não mexe em promoções."
+      "texto": "A Moinhos (Suíte com Vista para a Montanha) aparece na Booking ~15% abaixo do normal em estadias de 2 noites ou mais até o Réveillon: 27→29/12 R$ 1.242, 30→01 R$ 3.190, 01→03 R$ 2.133 (0,486 do enviado); em 1 noite (27→28, 29→30) e a partir de 12/01 é o fator normal (0,575 a 0,583). A ferramenta não mostra o nome do desconto. Perguntar ao dono se é uma promoção dele na extranet e se quer manter. A skill não mexe em promoções. 26/12 16:58: 5 das 5 reservas novas da Moinhos do dia (4 da Booking entre 13:54 e 16:03, para 27, 28 e 30/12, e a de 27/01) são de 2 noites ou mais. Recomendação: manter o desconto."
     },
     {
       "id": "piso-feriado-29-12-2512",
       "responsavel": "dono",
       "desde": "2026-12-25",
       "urgencia": 1,
-      "texto": "29/12 tem 4 de 31 (26/12 10:00) suítes vendidas e está presa no limite de R$ 800 líquidos de feriado (só o dono muda): Recanto R$ 1.097 a 1.159, King Spa R$ 1.449 a 1.454, Mansão R$ 1.068 na Booking. Lista do dono com banheira em 25/12: 10% mais baratos R$ 643, mediana R$ 1.206; sem banheira: R$ 431 e R$ 827. Proposta: 29/12 na base da lista, como as outras noites: Moinhos ~R$ 624, Panorâmica II R$ 643, Panorâmica I R$ 663, Afrodite R$ 837, King Spa 2 R$ 721, King Spa 7 R$ 804, Mansão R$ 489 (mínimo do anúncio). Releitura de 26/12: base R$ 643 e mediana R$ 1.206, iguais."
+      "texto": "29/12 tem 7 de 31 vendidas em 26/12 16:58 (eram 4 às 10:00): três reservas da Moinhos de 27 ou 28 a 30/12 entraram em 3 horas, a ~R$ 774 por noite. No Recanto, manter e rever em 27/12 07:53. PROPOSTA ao dono só para a Villa (11 livres): 29/12 no preço de 28/12, abaixo do limite de R$ 800 líquidos do feriado (só o dono muda): King Spa 7 R$ 1.454 → 833, King Spa 2 R$ 1.449 → 775, Mansão R$ 1.068 → 489. Lista com banheira: base R$ 643, mediana R$ 1.206."
     },
     {
       "id": "villa-28-12-uma-diaria-2512",
       "responsavel": "dono",
       "desde": "2026-12-25",
       "urgencia": 1,
-      "texto": "Villa em 28/12 (segunda) só vende 2 noites (dono, 04/11). Quem busca só 28→29 na Booking vê a tarifa antiga 432138662: King Spa 7 R$ 1.447, King Spa 2 R$ 1.387, Mansão R$ 1.242, contra R$ 833, 776 e 489 do plano. Há 9 suítes livres (26/12). Em 26/12 a King Spa 2 aparece a R$ 1.059 em 1 noite. As duas vendas da Villa de 26/12 cedo, para 27/12, foram de 1 diária, a preço de base. O Recanto já tem 1 diária nessa noite (B4, 14/12). Proposta: 1 diária na Villa em 28/12; vale perguntar também por 04 e 06/01."
+      "texto": "Villa em 28/12 (segunda) só vende 2 noites (dono, 04/11). Quem busca só 28→29 na Booking vê a tarifa antiga 432138662: King Spa 7 R$ 1.447, King Spa 2 R$ 1.387, Mansão R$ 1.242, contra R$ 833, 776 e 489 do plano. Há 9 suítes livres (26/12). Em 26/12 a King Spa 2 aparece a R$ 1.059 em 1 noite. As duas vendas da Villa de 26/12 cedo, para 27/12, foram de 1 diária, a preço de base. O Recanto já tem 1 diária nessa noite (B4, 14/12). Proposta: 1 diária na Villa em 28/12; vale perguntar também por 04 e 06/01. 26/12 16:58: 10 livres; segue sem venda nova. Vai junto com a proposta de 29/12 da Villa."
     }
   ],
   "versao": "2026-11-12T13"

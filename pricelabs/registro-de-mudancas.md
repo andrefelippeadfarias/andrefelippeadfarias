@@ -11279,6 +11279,16 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **Janeiro:** os 10 preços pendentes da manhã seguem para a rotina das 13:53.
 - **Avisos da rotina corrigidos:** o vigia passa a contar cancelamento sem hora do canal (feito na tela), e a rotina leve passa a listar bloqueio de data que mudou no Beds24. As cinco rotinas desde ontem às 19:53 não avisaram a abertura de 26/12. Testes: 715, todos passando.
 
+## 26/12/2026, 16:58 — Rotinas leves das 13:53 e das 16:53
+- **Vendas novas (7):** Moinhos 30/12→01/01 (2º pacote de Réveillon do Recanto), 27→30/12 e duas de 28→30/12, 27→29/01; Panorâmica II 28→29/12 (Airbnb; última unidade da noite); Mansão 15→18/01; e uma direta na Panorâmica I 26→28/12.
+- **Canceladas pelo canal (4, Booking):** King Spa 7 27/12, Mansão 05/01 e 07→10/01 (três em 46 minutos, 12:02 a 12:48) e Panorâmica I 25→27/12 às 15:16, três minutos depois de entrar a direta de 26→28/12.
+- **Na tela do Beds24:** as 4 Mansões livres de 26/12 foram fechadas (0 vaga, sem reserva).
+- **Ocupadas (de 31):** 26/12 19 com reserva; 27/12 18; 28/12 16; 29/12 7 (eram 4 de manhã). Réveillon: 30/12 12; 31/12 19 com reserva.
+- **Nada foi gravado.** A gravação de 25/01 na Moinhos (13:55) esperou autorização na tela por quase 3 horas e fechou sem resposta. Para não prender o relatório, às 16:53 nenhuma nova foi aberta. Na fila: degrau 2 do Réveillon do Recanto (ordem de 21/12) e 9 noites de janeiro (pendência `gravacao-espera-autorizacao-2612`).
+- **Janeiro recalculado:** 5 das 10 altas da manhã caíram com os cancelamentos da Mansão (King Spa 7 07 a 09/01, King Spa 2 09/01 e Mansão 08/01).
+- **Propostas ao dono refeitas:** Moinhos não desce no Réveillon (vendeu a ~R$ 1.595 por noite); 29/12 do Recanto fica como está até a manhã de 27/12; na Villa, 28 e 29/12 no mesmo preço e com 1 diária.
+- **Natal:** 59 de 124 noites (48%), R$ 36.860 em 57 noites com valor.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

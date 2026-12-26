@@ -2252,6 +2252,13 @@
       "texto": "King Spa 7 23→26/12 (Beds24 95588805, Booking, R$ 3.724,98) cancelada na noite da chegada (23/12, 21:43), junto com outra King Spa 7 direta 23→25 marcada como no-show (96353612, R$ 1.722). Conferir na extranet da Booking se cabe cobrança pela política de cancelamento e se o no-show da direta já estava pago."
     },
     {
+      "id": "natal-canceladas-na-tela-2612",
+      "responsavel": "dono",
+      "desde": "2026-12-26",
+      "urgencia": 1,
+      "texto": "Três reservas da Booking com chegada em 24 e 25/12 foram canceladas na tela do Beds24 em 26/12, das 10:32:22 às 10:32:36: Panorâmica I 25→27 (R$ 3.380), King Spa 2 24→27 (R$ 1.743) e Mansão 24→25 (R$ 496). Sem hora de cancelamento do canal, ou seja, não foi o hóspede pela Booking. Se foram hóspedes que não apareceram, a pousada precisa marcar 'não comparecimento' na extranet para tratar a cobrança e a comissão. Perguntar ao dono/recepção. A skill não mexe em reservas."
+    },
+    {
       "id": "reveillon-degrau-1500-2612",
       "responsavel": "dono",
       "desde": "2026-12-26",

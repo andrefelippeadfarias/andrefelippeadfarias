@@ -18606,18 +18606,18 @@
     }
    ],
    "balanco": {
-    "em": "2026-12-26",
+    "em": "2026-12-26T14:05Z",
     "noites": "23 a 26/12",
-    "vendidas": 66,
+    "vendidas": 60,
     "de": 124,
     "por_noite": {
      "2026-12-23": 8,
-     "2026-12-24": 16,
-     "2026-12-25": 21,
-     "2026-12-26": 21
+     "2026-12-24": 14,
+     "2026-12-25": 19,
+     "2026-12-26": 19
     },
-    "receita_antes_da_comissao": 44313,
-    "nota": "R$ 44.313 em 65 noites com valor importado (média R$ 682); falta a King Spa 7 de 26/12, vendida em 25/12. Por data da venda: até 15/12, 13 noites a R$ 956; 16 a 20/12, 14 a R$ 674; 21 a 23/12, 23 a R$ 590; 24 a 26/12, 15 a R$ 593."
+    "receita_antes_da_comissao": 38694,
+    "nota": "Corrigido às 11:05: três reservas da Booking (6 noites, R$ 5.619) foram canceladas na tela do Beds24 às 10:32 de 26/12. Antes eram 66 noites e R$ 44.313. R$ 38.694 em 59 noites com valor importado (média R$ 656); falta a King Spa 7 de 26/12, vendida em 25/12."
    }
   },
   {
@@ -20434,7 +20434,8 @@
    "ate": "2026-12-26",
    "libera": [],
    "texto": "Mantenha fechado dia 26",
-   "contexto": "Resposta a 'Posso abrir a entrada e a saída de 26/12 no Beds24 nesses 6 tipos de suíte?' (23/12, ~20:15 BRT). Entrada e saída seguem fechadas em 26/12 nos 6 tipos; a Afrodite não estava na pergunta e fica aberta, como estava. Estadias que passam pela noite de 26/12 (24→27, 25→27) continuam à venda. Substitui a abertura do sábado 26/12 dada em 02/11."
+   "contexto": "Resposta a 'Posso abrir a entrada e a saída de 26/12 no Beds24 nesses 6 tipos de suíte?' (23/12, ~20:15 BRT). Entrada e saída seguem fechadas em 26/12 nos 6 tipos; a Afrodite não estava na pergunta e fica aberta, como estava. Estadias que passam pela noite de 26/12 (24→27, 25→27) continuam à venda. Substitui a abertura do sábado 26/12 dada em 02/11.",
+   "observacao": "26/12 11:00: o bloqueio de chegada e saída foi tirado dos 6 tipos na tela do Beds24 em 25/12, entre 16:53 e 19:53 BRT (só nessa data). A skill não tem escrita no Beds24 desde 24/12 e não fez isso. Mudança manual: não desfazer."
   },
   {
    "id": "dono-2026-12-23-mesmo-patamar",

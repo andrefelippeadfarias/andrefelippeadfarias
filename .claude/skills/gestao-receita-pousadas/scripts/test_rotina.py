@@ -35,6 +35,15 @@ class TestNoites(unittest.TestCase):
         self.assertEqual(R.diferenca_inventario(a, b),
                          [{"quarto": "Q7", "data": "2026-12-20", "livres_antes": 6, "livres_agora": 5}])
 
+    def test_diferenca_de_bloqueio(self):
+        # 25/12: a chegada e a saída de 26/12 foram abertas na tela e nenhuma rotina avisou
+        a = {"Q7": {"2026-12-26": {"numAvail": 1, "override": "noCheckInOrCheckOut"}, "2026-12-27": {"numAvail": 6}}}
+        b = {"Q7": {"2026-12-26": {"numAvail": 1, "override": "none"}, "2026-12-27": {"numAvail": 5, "override": "none"}}}
+        self.assertEqual(R.diferenca_bloqueio(a, b), [{"quarto": "Q7", "data": "2026-12-26",
+                                                       "antes": "noCheckInOrCheckOut", "agora": "none"}])
+        self.assertEqual(R.diferenca_bloqueio(a, b, "2026-12-27"), [])
+        self.assertEqual(R.diferenca_bloqueio(None, b), [])
+
     def test_ocupacao_do_natal_por_pousada(self):
         inv = {q: {s: {"numAvail": R.UNIDADES[q]} for s in R.NATAL} for q in R.QUARTOS}
         inv["VK7"]["2026-12-23"]["numAvail"] = 3

@@ -72,7 +72,10 @@ def classificar(reservas: list[dict], desde: str, par: dict, quartos: dict | Non
                                 detalhe=f"reserva criada ou alterada por '{origem}', fora das origens conhecidas"))
         st = (b.get("status") or "").lower()
         if st == "cancelled":
-            tc = _t(b.get("cancelTime"))
+            # 26/12: três canceladas em 14 s sem cancelTime (status mudado na tela do Beds24; o canal sempre preenche) não
+            # disparavam a rajada: sem cancelTime vale a hora da mudança
+            tc = _t(b.get("cancelTime")) or mod
+            base["na_tela"] = not b.get("cancelTime")
             if tc and (not t0 or tc >= t0):
                 cancel.setdefault(b.get("channel") or "?", []).append((tc, base))
         elif st in ("confirmed", "new"):
@@ -109,10 +112,12 @@ def classificar(reservas: list[dict], desde: str, par: dict, quartos: dict | Non
         if atual:
             grupos.append(atual)
         for g in grupos:
+            tela = sum(1 for k in g if lst[k][1].get("na_tela"))
             alertas.append({"alerta": "rajada de cancelamentos", "canal": canal,
                             "detalhe": (f"{len(g)} cancelamentos em até {par['rajada_horas']} h entre um e outro "
                                         f"({lst[g[0]][0]:%d/%m %H:%M} a {lst[g[-1]][0]:%d/%m %H:%M} UTC): confirme com "
-                                        f"a recepção e com os hóspedes se foram eles"),
+                                        f"a recepção e com os hóspedes se foram eles"
+                                        + (f"; {tela} mudada(s) na tela do Beds24, não pelo canal" if tela else "")),
                             "reservas": [lst[k][1]["id"] for k in g]})
     return alertas
 

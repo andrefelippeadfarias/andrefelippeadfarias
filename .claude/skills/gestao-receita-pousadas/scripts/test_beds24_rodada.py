@@ -1220,5 +1220,27 @@ class TestEnderecoDoSegredo3011(unittest.TestCase):
         self.assertIn("sem credencial", str(e.exception))
 
 
+class TestCanceladaNaTela2612(unittest.TestCase):
+    """26/12: três reservas canceladas em 14 s direto no Beds24 (sem cancelTime) não disparavam a rajada."""
+
+    @staticmethod
+    def _r(i, seg, cancel=None):
+        return {"id": i, "roomId": 1, "arrival": "2026-12-24", "departure": "2026-12-27", "status": "cancelled",
+                "channel": "booking", "referer": "Booking.com", "bookingTime": "2026-12-20T10:00:00Z",
+                "modifiedTime": f"2026-12-26T13:32:{seg}Z", "cancelTime": cancel}
+
+    def test_sem_hora_do_canal_conta_na_rajada(self):
+        r = [self._r(1, "22"), self._r(2, "33"), self._r(3, "36")]
+        al = vigia_seguranca.classificar(r, "2026-12-26T12:00:00Z", dict(PAR_SEGURANCA))
+        self.assertEqual([(x["alerta"], x["reservas"]) for x in al], [("rajada de cancelamentos", [1, 2, 3])])
+        self.assertIn("3 mudada(s) na tela do Beds24", al[0]["detalhe"])
+
+    def test_com_hora_do_canal_nao_fala_da_tela(self):
+        r = [self._r(i, x, f"2026-12-26T13:32:{x}Z") for i, x in ((1, "22"), (2, "33"), (3, "36"))]
+        al = vigia_seguranca.classificar(r, "2026-12-26T12:00:00Z", dict(PAR_SEGURANCA))
+        self.assertEqual(len(al), 1)
+        self.assertNotIn("tela", al[0]["detalhe"])
+
+
 if __name__ == "__main__":
     unittest.main()

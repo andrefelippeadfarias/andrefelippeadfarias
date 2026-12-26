@@ -215,6 +215,21 @@ def diferenca_inventario(antes: dict | None, agora: dict, de: str | None = None,
     return out
 
 
+def diferenca_bloqueio(antes: dict | None, agora: dict, de: str | None = None, ate: str | None = None) -> list[dict]:
+    """Mudanças de bloqueio (`override`: chegada, saída ou noite fechada) entre duas leituras. A skill está sem escrita no
+    Beds24 desde 24/12: toda mudança destas foi feita na tela (26/12: a abertura de 26/12 passou 5 rotinas sem aviso)."""
+    out = []
+    for q in QUARTOS:
+        a, b = (antes or {}).get(q) or {}, agora.get(q) or {}
+        for s in sorted(set(a) & set(b)):
+            if (de and s < de) or (ate and s > ate) or not isinstance(a[s], dict) or not isinstance(b[s], dict):
+                continue
+            x, y = a[s].get("override") or "none", b[s].get("override") or "none"
+            if x != y:
+                out.append({"quarto": q, "data": s, "antes": x, "agora": y})
+    return out
+
+
 def ocupacao_natal(inv: dict) -> list[dict]:
     lin = []
     for s in NATAL:
@@ -558,6 +573,11 @@ def leve(a) -> int:
     if dif:
         L += ["## Inventário mudou (inclusive troca de quarto ou data sem reserva nova)", ""]
         L += [f"- {NOMES[x['quarto']]} {x['data']}: livres {x['livres_antes']} → {x['livres_agora']}" for x in dif[:30]]
+        L.append("")
+    blo = diferenca_bloqueio(antes, inv, a.hoje, d68) if antes else []
+    if blo:
+        L += ["## 🔓 Bloqueio mudou no Beds24 (feito na tela: avisar o dono, não desfazer)", ""]
+        L += [f"- {NOMES[x['quarto']]} {x['data']}: {x['antes']} → {x['agora']}" for x in blo[:30]]
         L.append("")
     if noites:
         L += ["## Pedem recálculo e passo de pace (cota: `cota_recalculo.py pode`)", "",

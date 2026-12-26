@@ -6,7 +6,7 @@
       "responsavel": "dono",
       "desde": "2026-12-26",
       "urgencia": 1,
-      "texto": "As gravações de preço por data no PriceLabs esperam autorização na tela desde 25/12 à tarde (30 min a 3 h cada; duas fecharam sem resposta: 25/12 à noite e 26/12 13:55). Na fila: degrau 2 do Réveillon do Recanto (4 chamadas) e 9 noites de janeiro (3 chamadas, validadas às 13:55 e iguais às 16:55): King Spa 7 05/01 +9%, 25/01 +15%; King Spa 2 05/01 +11%, 15 e 16/01 +56%, 25/01 +8%, 29/01 +104%, 30/01 +110%; Moinhos 25/01 +7%. Recalcular antes de gravar. O dono precisa escolher o modo Auto ao lado da caixa de mensagem ou autorizar os pedidos na hora."
+      "texto": "As gravações de preço por data no PriceLabs esperam autorização na tela desde 25/12 à tarde (30 min a 3 h cada; duas fecharam sem resposta: 25/12 à noite e 26/12 13:55). Fila validada em 26/12 19:58 (11 datas, 4 chamadas): Moinhos 30 e 31/12 +261% (degrau 2 do Réveillon) e 25/01 +7%; King Spa 2 15 e 16/01 +56%, 25/01 +8%, 29/01 +104%, 30/01 +110%; King Spa 7 25/01 +15%; Mansão 16 e 17/07/2027 (+10%, venda nova). O degrau 2 das Panorâmicas e da Afrodite espera a resposta do dono à proposta de baixá-las (`reveillon-degrau-1500-2612`). Recalcular antes de gravar. O dono precisa escolher o modo Auto ao lado da caixa de mensagem ou autorizar os pedidos na hora."
     },
     {
       "id": "natal-recanto-piso-1612",
@@ -2270,7 +2270,7 @@
       "responsavel": "dono",
       "desde": "2026-12-26",
       "urgencia": 1,
-      "texto": "Réveillon em 26/12 16:58: ~R$ 61 mil (R$ 54.668 no livro, mais os pacotes de 25 e 26/12); 2 de 8 pacotes do Recanto vendidos. O 2º (Moinhos, Booking, 13:54) saiu a ~R$ 1.595 por noite: a proposta da manhã de baixar a Moinhos foi retirada. PROPOSTA NOVA ao dono, por noite ao hóspede em 30 e 31/12: Moinhos sobe 5% pela escada dele (1.595 → 1.674; enviado 3.443,94, +261%); Panorâmica II 1.894 → 1.700 (+197%, 2.955); Panorâmica I 1.897 → 1.750 (+194%, 3.040; o pacote de 25/12 saiu a 1.807); Afrodite 2.551 → 2.100 (+117%, 3.646). Mercado com hidro: mediana R$ 1.419, p75 R$ 1.890. Sem resposta, vale a escada de 21/12: degrau 2 nos 4 quartos (+261/+247/+235/+176%), AINDA NÃO GRAVADO."
+      "texto": "Réveillon em 26/12 19:58: ~R$ 63 mil (R$ 57.742 no livro, mais Moinhos 30/12→01/01 e 01→03/01, vendidas hoje); 2 de 8 pacotes do Recanto vendidos. O 2º (Moinhos, Booking, 13:54) saiu a ~R$ 1.595 por noite: a proposta da manhã de baixar a Moinhos foi retirada. PROPOSTA NOVA ao dono, por noite ao hóspede em 30 e 31/12: Moinhos sobe 5% pela escada dele (1.595 → 1.674; enviado 3.443,94, +261%); Panorâmica II 1.894 → 1.700 (+197%, 2.955); Panorâmica I 1.897 → 1.750 (+194%, 3.040; o pacote de 25/12 saiu a 1.807); Afrodite 2.551 → 2.100 (+117%, 3.646). Mercado com hidro: mediana R$ 1.419, p75 R$ 1.890. Sem resposta, vale a escada de 21/12: degrau 2 nos 4 quartos (+261/+247/+235/+176%), AINDA NÃO GRAVADO."
     },
     {
       "id": "moinhos-desconto-2-noites-2612",

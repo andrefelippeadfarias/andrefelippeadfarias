@@ -11289,6 +11289,13 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **Propostas ao dono refeitas:** Moinhos não desce no Réveillon (vendeu a ~R$ 1.595 por noite); 29/12 do Recanto fica como está até a manhã de 27/12; na Villa, 28 e 29/12 no mesmo preço e com 1 diária.
 - **Natal:** 59 de 124 noites (48%), R$ 36.860 em 57 noites com valor.
 
+## 26/12/2026, 19:58 — Rotina leve (19:53) e painel da noite
+- **Vendas novas (Booking, 4):** Moinhos 01→03/01 (Réveillon), Moinhos 27→28/12, Mansão 05→06/01 e Mansão 16→18/07/2027. Uma reserva da Moinhos de 27/12 foi feita e cancelada em 6 minutos.
+- **Ocupadas (de 31):** 27/12 19; 28/12 16; 29/12 7. Réveillon com reserva: 30/12 12; 31/12 19; 01/01 11; 02/01 9. Livro do Réveillon: R$ 57.742, mais as duas da Moinhos vendidas hoje (~R$ 5 mil), ~R$ 63 mil.
+- **Painel:** 10 conjuntos atualizados às 19:57; o valor da Moinhos no Réveillon foi corrigido (R$ 3.190 pelas 2 noites).
+- **Preços:** nenhum gravado nesta rotina. Fila de 11 datas refeita e validada (sem erros). O relatório saiu antes; a gravação é tentada logo depois, começando pela Moinhos (30 e 31/12 +5% e 25/01).
+- **Natal, balanço final:** 59 de 124 noites (48%), R$ 37.576 em 58 noites com valor (média R$ 648).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

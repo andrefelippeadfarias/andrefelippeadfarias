@@ -19845,16 +19845,16 @@
    "como_desfazer": "Voltar 30-31/12 a +421/+400/+382/+299% e 01-02/01 a +241/+235/+230/+134% (Moinhos, Panorâmica II, Panorâmica I, Afrodite).",
    "precos_enviados": {
     "2026-12-30": {
-     "Q7": 3129.12,
-     "Q2": 3134.25,
-     "Double": 3143.36,
-     "Afrodite": 4216.8
+     "Q7": 3281.76,
+     "Q2": 3293.45,
+     "Double": 3298.46,
+     "Afrodite": 4435.2
     },
     "2026-12-31": {
-     "Q7": 3129.12,
-     "Q2": 3134.25,
-     "Double": 3143.36,
-     "Afrodite": 4216.8
+     "Q7": 3281.76,
+     "Q2": 3293.45,
+     "Double": 3298.46,
+     "Afrodite": 4435.2
     },
     "2027-01-01": {
      "Q7": 1908.0,
@@ -19870,8 +19870,8 @@
     }
    },
    "degrau_atual": {
-    "2026-12-30": 0,
-    "2026-12-31": 0,
+    "2026-12-30": 1,
+    "2026-12-31": 1,
     "2027-01-01": 0,
     "2027-01-02": 0
    },
@@ -19891,6 +19891,17 @@
      "em": "2026-12-21T23:43Z",
      "passo": "Panorâmica I e King Spa 7 chegaram ao Beds24",
      "nota": "price1 conferido às 20:43 BRT, sem recálculo nem sync da skill (envio do próprio PriceLabs)."
+    },
+    {
+     "em": "2026-12-26T00:49Z",
+     "passo": "degrau 1: 1º pacote novo (Panorâmica I 30/12→01/01, Booking, 25/12 14:26), +5% nos 4 quartos",
+     "quartos": [
+      "Q7",
+      "Q2",
+      "Double",
+      "Afrodite"
+     ],
+     "nota": "Moinhos gravada às 18:35 BRT, Panorâmica II 20:10, Panorâmica I 21:45, Afrodite 21:49: cada gravação esperou autorização na tela."
     }
    ],
    "escada_pacotes": {
@@ -19900,7 +19911,7 @@
      "2026-12-31": 8
     },
     "passo": 0.05,
-    "degrau_atual": 0,
+    "degrau_atual": 1,
     "precos_base": {
      "Q7": 3129.12,
      "Q2": 3134.25,

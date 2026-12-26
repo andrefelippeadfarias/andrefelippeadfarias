@@ -11244,6 +11244,13 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **Gravado:** Panorâmica I 28/12 reabriu com o preço de proteção de noite esgotada (R$ 2.264) e desce um passo de 25% rumo à base da lista: R$ 1.706 (~R$ 981 ao hóspede). O resto do caminho (~R$ 780) fica para a rotina das 07:53. Recalculado e enviado às 14:04; no Beds24 às 14:10 (o envio levou 5 minutos).
 - **Aguardando o dono:** 29/12 na base da lista e 1 diária na Villa em 28/12.
 
+## 25/12/2026, 21:55 — Rotinas das 16:53 e das 19:53 (juntas)
+- **1º pacote de Réveillon do Recanto:** Panorâmica I 30/12→01/01, pela Booking, às 14:26.
+- **Outras vendas desde 13:53 (Booking):** Mansão 27→30/12 (19:12), Panorâmica I 14→15/01 (19:44), King Spa 2 29→31/01 (20:08), Mansão 07→10/01 (21:05), King Spa 7 26→28/12 (21:19). **Canceladas:** Panorâmica I 28→30/01/2028 e Mansão 05→06/01, as duas feitas e canceladas hoje.
+- **Vendidas (de 31):** 25/12 21; 26/12 21; 27/12 13; 28/12 12; 29/12 3; 30/12 10; 31/12 18.
+- **Escada do Réveillon (dono, 21/12): degrau 0 → 1, +5% em 30 e 31/12.** Moinhos 3.129 → 3.282, Panorâmica II 3.134 → 3.293, Panorâmica I 3.143 → 3.298, Afrodite 4.217 → 4.435. As 4 gravações esperaram autorização na tela, uma a uma: 18:35, 20:10, 21:45 e 21:49. **Ainda não estão nos canais:** à noite não se recalcula; saem no envio automático da manhã (~08:05), se a revisão de 26/12 não mudar o preço antes.
+- **Painel:** 10 conjuntos atualizados às 21:52.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

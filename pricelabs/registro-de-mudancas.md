@@ -11248,8 +11248,15 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **1º pacote de Réveillon do Recanto:** Panorâmica I 30/12→01/01, pela Booking, às 14:26.
 - **Outras vendas desde 13:53 (Booking):** Mansão 27→30/12 (19:12), Panorâmica I 14→15/01 (19:44), King Spa 2 29→31/01 (20:08), Mansão 07→10/01 (21:05), King Spa 7 26→28/12 (21:19). **Canceladas:** Panorâmica I 28→30/01/2028 e Mansão 05→06/01, as duas feitas e canceladas hoje.
 - **Vendidas (de 31):** 25/12 21; 26/12 21; 27/12 13; 28/12 12; 29/12 3; 30/12 10; 31/12 18.
-- **Escada do Réveillon (dono, 21/12): degrau 0 → 1, +5% em 30 e 31/12.** Moinhos 3.129 → 3.282, Panorâmica II 3.134 → 3.293, Panorâmica I 3.143 → 3.298, Afrodite 4.217 → 4.435. As 4 gravações esperaram autorização na tela, uma a uma: 18:35, 20:10, 21:45 e 21:49. **Ainda não estão nos canais:** à noite não se recalcula; saem no envio automático da manhã (~08:05), se a revisão de 26/12 não mudar o preço antes.
+- **Escada do Réveillon (dono, 21/12): degrau 0 → 1, +5% em 30 e 31/12.** Moinhos 3.129 → 3.282, Panorâmica II 3.134 → 3.293, Panorâmica I 3.143 → 3.298, Afrodite 4.217 → 4.435. As 4 gravações esperaram autorização na tela, uma a uma: 18:35, 20:10, 21:45 e 21:49. Às 21:50 ainda não estavam nos canais; às 22:53 os 4 preços já estavam no Beds24 (envio do próprio PriceLabs, sem recálculo nem sync da Skill).
 - **Painel:** 10 conjuntos atualizados às 21:52.
+
+## 25/12/2026, 22:56 — Última avaliação noturna do Natal
+- **Natal:** nenhuma venda nem cancelamento novo para 25/12. A noite fecha com 21 de 31 (Recanto 12, Villa 9). Sem preço a mudar; a leitura da concorrência na Booking não foi feita, porque não resta noite de Natal à venda.
+- **Venda nova (Booking, 22:29):** Mansão 27→30/12, refeita depois de um cancelamento da mesma estadia às 22:26. Ocupadas: 26/12 21; 27/12 14; 28/12 13; 29/12 4.
+- **Réveillon:** o +5% de 30 e 31/12 nas 4 suítes do Recanto já está no Beds24.
+- **Para a rotina das 07:53:** Mansão 08/01 pede +4% pela lista (R$ 722 → R$ 751 enviados), pela venda de 07 a 10/01.
+- **Tarefa agendada:** a avaliação noturna do Natal é apagada no próximo disparo, já em 26/12.
 
 ## O que só pode ser feito na tela (passo a passo para você)
 

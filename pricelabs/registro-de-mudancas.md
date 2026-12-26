@@ -11258,6 +11258,17 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **Para a rotina das 07:53:** Mansão 08/01 pede +4% pela lista (R$ 722 → R$ 751 enviados), pela venda de 07 a 10/01.
 - **Tarefa agendada:** a avaliação noturna do Natal (22:53, 01:53 e 04:53) foi apagada em 26/12 às 01:54, como previsto. O balanço do Natal fica para a rotina das 07:53.
 
+## 26/12/2026, 10:00 — Rotina completa (07:53)
+- **Vendas novas (Booking):** King Spa 2 em 27/12 (1 noite), King Spa 7 em 27/12 (1 noite, 09:29) e King Spa 2 de 07 a 09/05/2027. Sem cancelamento e sem mudança manual do dono.
+- **Ocupadas (de 31):** 26/12 21; 27/12 16; 28/12 13; 29/12 4. Réveillon com reserva: 30/12 10; 31/12 18.
+- **Gravado em 28/12, à base da lista (D2):** Panorâmica I R$ 1.706 → 1.355 (~R$ 779 ao hóspede) e Afrodite R$ 1.798 → 1.646 (~R$ 947). Recalculadas e enviadas às 09:53; no Beds24 às 09:54.
+- **Não gravado:** 10 noites de janeiro (King Spa 7 07-09 e 25/01, King Spa 2 09, 25, 29 e 30/01, Mansão 08/01, Moinhos 25/01), quase todas altas de 4% a 11%. Cada gravação por data está esperando autorização na tela (a de 28/12 da Afrodite saiu às 09:52, 84 minutos depois do pedido); ficam para a próxima rotina.
+- **Concorrentes relidos (5 estadias):** 29/12 igual (base R$ 643, mediana R$ 1.206). La Sierra baixou (R$ 399 → 350) e o Jardon subiu (R$ 377 → 512) em 27 a 29/12.
+- **Balanço do Natal (23 a 26/12):** 66 de 124 noites (53%): 23/12 8, 24/12 16, 25/12 21, 26/12 21. R$ 44.313 antes da comissão em 65 noites (média R$ 682). Por data da venda: até 15/12, 13 noites a R$ 956; de 16 a 20/12, 14 a R$ 674; de 21/12 em diante, 38 a R$ 591.
+- **Réveillon:** livro de R$ 54.668, sem o pacote de 25/12 (~R$ 3.600), contra o marco de R$ 85 mil. Mercado com hidro em 30→01: mediana R$ 1.419 por noite (R$ 1.493 ontem); mesmos 7 hotéis +2% na média, por causa de um só: a Villa não sobe. Proposta de degrau levada ao dono (pendência `reveillon-degrau-1500-2612`).
+- **Achado:** a Moinhos sai ~15% mais barata na Booking em estadias de 2 noites ou mais até o Réveillon (0,486 do enviado, e não 0,575): 30→01 a R$ 3.190. Fator por data corrigido em `quartos.json` (30/12 a 02/01), sem mudar preço; pendência `moinhos-desconto-2-noites-2612`.
+- **Painel:** 10 conjuntos atualizados às 09:58. O texto do Réveillon da Moinhos ainda mostra R$ 3.774 pelas 2 noites; o certo é R$ 3.190 e sai na atualização das 19:53. Testes: 712, todos passando.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

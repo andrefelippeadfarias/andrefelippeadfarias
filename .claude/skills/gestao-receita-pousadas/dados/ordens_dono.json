@@ -16682,7 +16682,8 @@
       "2026-12-22",
       "2026-12-23",
       "2026-12-24",
-      "2026-12-25"
+      "2026-12-25",
+      "2026-12-26"
      ]
     }
    ],
@@ -16772,6 +16773,21 @@
      },
      "mediana": 2986,
      "leitura": "Mesmos 8 hotéis contra a última medição: 3 iguais e 5 baixaram (vila grega -35%, Recanto Feliz -20%, Carballo -11%, Estoril -5%, Nacional Inn -1%); média -9%. Casa Redonda fora: o nome casa com dois anúncios. Mediana de 50 hotéis: R$ 1.493 por noite em 30→01 e R$ 1.395 em 30→02. A Villa não sobe."
+    },
+    {
+     "em": "2026-12-26T10:59Z",
+     "estadia": "30/12→01/01, total de 2 noites, com hidro (lista de 50)",
+     "hoteis": {
+      "Recanto Feliz": 2649.62,
+      "Geada de Campos": 2469.51,
+      "Estoril": 6054.48,
+      "Nacional Inn": 3151.8,
+      "Impera": 1632.67,
+      "vila grega": 3325,
+      "Carballo": 4653.1
+     },
+     "mediana": 2838,
+     "leitura": "Mesmos 7 hotéis contra 25/12: 4 iguais, 1 subiu (Recanto Feliz +25%, volta ao preço de 24/12) e 2 baixaram (Geada -10%, Nacional Inn -4%); média +2%. Ascona saiu da busca. Mediana de 48 hotéis: R$ 1.419 por noite em 30→01 (p25 R$ 933, p75 R$ 1.890) e R$ 1.331 em 30→02. A alta é de um hotel só: a Villa não sobe."
     }
    ],
    "nota_medicao": "22/12: a referência de R$ 2.541 (âncora de 04/12) é por noite, e a leitura de 21/12 a comparou com o total de 2 noites. A decisão não muda (nada subiu), mas a comparação certa é por noite e com os mesmos hotéis."
@@ -18569,7 +18585,10 @@
    "agenda": [
     {
      "em": "2026-12-26",
-     "acao": "Apagar a avaliação noturna do Natal (tarefa agendada das 22:53, 01:53 e 04:53) e fechar o balanço do Natal."
+     "acao": "Apagar a avaliação noturna do Natal (tarefa agendada das 22:53, 01:53 e 04:53) e fechar o balanço do Natal.",
+     "feito": [
+      "2026-12-26"
+     ]
     }
    ],
    "substituida_em_parte": [
@@ -18585,7 +18604,21 @@
      "texto": "Temos que estar no mesmo valor que nossos concorrentes",
      "parte": "24 a 26/12: preço na mediana da lista; a descida do Natal acabou"
     }
-   ]
+   ],
+   "balanco": {
+    "em": "2026-12-26",
+    "noites": "23 a 26/12",
+    "vendidas": 66,
+    "de": 124,
+    "por_noite": {
+     "2026-12-23": 8,
+     "2026-12-24": 16,
+     "2026-12-25": 21,
+     "2026-12-26": 21
+    },
+    "receita_antes_da_comissao": 44313,
+    "nota": "R$ 44.313 em 65 noites com valor importado (média R$ 682); falta a King Spa 7 de 26/12, vendida em 25/12. Por data da venda: até 15/12, 13 noites a R$ 956; 16 a 20/12, 14 a R$ 674; 21 a 23/12, 23 a R$ 590; 24 a 26/12, 15 a R$ 593."
+   }
   },
   {
    "id": "dono-2026-12-18-revisao-horizontes",
@@ -19918,13 +19951,16 @@
      "Double": 3143.36,
      "Afrodite": 4216.8
     },
-    "fator_booking": 0.575,
-    "fator_nota": "Medido em 21/12: 30→01 a R$ 5.716 na Booking com 2 × R$ 4.970 enviados."
+    "fator_booking": 0.486,
+    "fator_nota": "Só a Moinhos (o painel usa este fator no texto dela): 0,486 em 26/12, 30→01 a R$ 3.190 com 2 × R$ 3.282 enviados, por um desconto de ~15% da Booking em estadias de 2 noites ou mais. Em 21/12 era 0,575. Panorâmicas e Afrodite seguem a 0,575."
    },
    "agenda": [
     {
      "em": "2026-12-26",
-     "acao": "Revisar o Réveillon do Recanto e da Villa: com menos de 4 dos 8 pacotes vendidos no Recanto, levar ao dono a proposta de novo degrau; nada desce sozinho."
+     "acao": "Revisar o Réveillon do Recanto e da Villa: com menos de 4 dos 8 pacotes vendidos no Recanto, levar ao dono a proposta de novo degrau; nada desce sozinho.",
+     "feito": [
+      "2026-12-26"
+     ]
     }
    ],
    "noites_fora": [
@@ -20207,7 +20243,10 @@
     },
     {
      "em": "2026-12-26",
-     "acao": "Réveillon: livro de 30/12 a 02/01 contra R$ 85 mil. Abaixo disso, levar ao dono um degrau para cerca de R$ 1.500 por noite ao hóspede em 30 e 31/12."
+     "acao": "Réveillon: livro de 30/12 a 02/01 contra R$ 85 mil. Abaixo disso, levar ao dono um degrau para cerca de R$ 1.500 por noite ao hóspede em 30 e 31/12.",
+     "feito": [
+      "2026-12-26"
+     ]
     },
     {
      "em": "2026-12-28",

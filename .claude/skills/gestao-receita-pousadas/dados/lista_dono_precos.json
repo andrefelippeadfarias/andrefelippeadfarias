@@ -1,6 +1,6 @@
 {
  "_doc": "Preços públicos da lista do dono lidos na Booking (2 adultos, sem login). 'a_partir_de': menor preço do hotel por estadia; 'hidro': suíte com hidro e quarto sem hidro mais baratos em 11 estadias (24→25, 25→27, 27→29, 29→30/12, 30/12→01/01, 01→03, 05→06, 08→10, 12→13, 15→17 e 19→20/01). Usado por scripts/lista_dono.py.",
- "lido_em": "2026-12-25T10:54Z",
+ "lido_em": "2026-12-26T10:56Z",
  "a_partir_de": [
   {
    "checkin": "2026-12-24",
@@ -229,7 +229,7 @@
    "hoteis": [
     {
      "id": 13952548,
-     "total": 1500.75,
+     "total": 1350.68,
      "taxas_fora": 0,
      "nota": 9.7
     },
@@ -241,7 +241,7 @@
     },
     {
      "id": 568623,
-     "total": 399,
+     "total": 350,
      "taxas_fora": 0,
      "nota": null
     },
@@ -295,12 +295,6 @@
      "nota": 8.4
     },
     {
-     "id": 7646879,
-     "total": 694.98,
-     "taxas_fora": 0,
-     "nota": 9.3
-    },
-    {
      "id": 7601403,
      "total": 545,
      "taxas_fora": 100,
@@ -326,7 +320,7 @@
     },
     {
      "id": 379227,
-     "total": 377.16,
+     "total": 511.86,
      "taxas_fora": 0,
      "nota": null
     },
@@ -357,7 +351,7 @@
     },
     {
      "id": 568623,
-     "total": 399,
+     "total": 350,
      "taxas_fora": 0,
      "nota": null
     },
@@ -436,7 +430,7 @@
     },
     {
      "id": 379227,
-     "total": 377.16,
+     "total": 511.86,
      "taxas_fora": 0,
      "nota": null
     },
@@ -461,7 +455,7 @@
     },
     {
      "id": 568623,
-     "total": 399,
+     "total": 350,
      "taxas_fora": 0,
      "nota": null
     },
@@ -540,7 +534,7 @@
     },
     {
      "id": 379227,
-     "total": 377.16,
+     "total": 511.86,
      "taxas_fora": 0,
      "nota": null
     },
@@ -592,6 +586,12 @@
      "total": 4780,
      "taxas_fora": 0,
      "nota": null
+    },
+    {
+     "id": 282062,
+     "total": 4911.66,
+     "taxas_fora": 0,
+     "nota": 9.6
     }
    ]
   },
@@ -639,8 +639,8 @@
     },
     {
      "id": 1074675,
-     "total": 5223.1,
-     "taxas_fora": 522.31,
+     "total": 4653.1,
+     "taxas_fora": 465.31,
      "nota": 9.7
     },
     {
@@ -651,7 +651,7 @@
     },
     {
      "id": 568623,
-     "total": 1700,
+     "total": 1049,
      "taxas_fora": 0,
      "nota": null
     },
@@ -666,6 +666,12 @@
      "total": 4780,
      "taxas_fora": 0,
      "nota": null
+    },
+    {
+     "id": 282062,
+     "total": 4911.66,
+     "taxas_fora": 0,
+     "nota": 9.6
     }
    ]
   },
@@ -678,7 +684,7 @@
      "id": 9221250,
      "total": 1940,
      "taxas_fora": 456.21,
-     "nota": 8.3
+     "nota": 8.4
     },
     {
      "id": 7601403,
@@ -697,12 +703,6 @@
      "total": 2892.38,
      "taxas_fora": 0,
      "nota": 9.1
-    },
-    {
-     "id": 379227,
-     "total": 1678.6,
-     "taxas_fora": 0,
-     "nota": null
     }
    ]
   },

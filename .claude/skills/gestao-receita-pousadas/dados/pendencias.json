@@ -2260,18 +2260,32 @@
       "texto": "King Spa 7 23→26/12 (Beds24 95588805, Booking, R$ 3.724,98) cancelada na noite da chegada (23/12, 21:43), junto com outra King Spa 7 direta 23→25 marcada como no-show (96353612, R$ 1.722). Conferir na extranet da Booking se cabe cobrança pela política de cancelamento e se o no-show da direta já estava pago."
     },
     {
+      "id": "reveillon-degrau-1500-2612",
+      "responsavel": "dono",
+      "desde": "2026-12-26",
+      "urgencia": 1,
+      "texto": "Réveillon em 26/12: R$ 54.668 no livro, mais ~R$ 3.600 do pacote de 25/12 (marco do dia: R$ 85 mil); 1 de 8 pacotes do Recanto vendido em 5 dias. Proposta ao dono para 30 e 31/12, por noite ao hóspede em 2 noites: Moinhos R$ 1.595 → 1.450 (enviado 3.282 → 2.986, +213%), Panorâmica II 1.894 → 1.500 (3.293 → 2.607, +162%), Panorâmica I 1.897 → 1.550 (3.298 → 2.699, +161%), Afrodite 2.551 → 1.950 (4.435 → 3.394, +102%). Mercado com hidro: mediana R$ 1.419, p25 R$ 933, p75 R$ 1.890. Nada desce sem o sim. Villa fica como está (tarifa antiga mostra ~R$ 2.075)."
+    },
+    {
+      "id": "moinhos-desconto-2-noites-2612",
+      "responsavel": "dono",
+      "desde": "2026-12-26",
+      "urgencia": 2,
+      "texto": "A Moinhos (Suíte com Vista para a Montanha) aparece na Booking ~15% abaixo do normal em estadias de 2 noites ou mais até o Réveillon: 27→29/12 R$ 1.242, 30→01 R$ 3.190, 01→03 R$ 2.133 (0,486 do enviado); em 1 noite (27→28, 29→30) e a partir de 12/01 é o fator normal (0,575 a 0,583). A ferramenta não mostra o nome do desconto. Perguntar ao dono se é uma promoção dele na extranet e se quer manter. A skill não mexe em promoções."
+    },
+    {
       "id": "piso-feriado-29-12-2512",
       "responsavel": "dono",
       "desde": "2026-12-25",
       "urgencia": 1,
-      "texto": "29/12 tem 3 de 31 suítes vendidas e está presa no limite de R$ 800 líquidos de feriado (só o dono muda): Recanto R$ 1.097 a 1.159, King Spa R$ 1.449 a 1.454, Mansão R$ 1.068 na Booking. Lista do dono com banheira em 25/12: 10% mais baratos R$ 643, mediana R$ 1.206; sem banheira: R$ 431 e R$ 827. Proposta: 29/12 na base da lista, como as outras noites: Moinhos ~R$ 624, Panorâmica II R$ 643, Panorâmica I R$ 663, Afrodite R$ 837, King Spa 2 R$ 721, King Spa 7 R$ 804, Mansão R$ 489 (mínimo do anúncio)."
+      "texto": "29/12 tem 4 de 31 (26/12 10:00) suítes vendidas e está presa no limite de R$ 800 líquidos de feriado (só o dono muda): Recanto R$ 1.097 a 1.159, King Spa R$ 1.449 a 1.454, Mansão R$ 1.068 na Booking. Lista do dono com banheira em 25/12: 10% mais baratos R$ 643, mediana R$ 1.206; sem banheira: R$ 431 e R$ 827. Proposta: 29/12 na base da lista, como as outras noites: Moinhos ~R$ 624, Panorâmica II R$ 643, Panorâmica I R$ 663, Afrodite R$ 837, King Spa 2 R$ 721, King Spa 7 R$ 804, Mansão R$ 489 (mínimo do anúncio). Releitura de 26/12: base R$ 643 e mediana R$ 1.206, iguais."
     },
     {
       "id": "villa-28-12-uma-diaria-2512",
       "responsavel": "dono",
       "desde": "2026-12-25",
       "urgencia": 1,
-      "texto": "Villa em 28/12 (segunda) só vende 2 noites (dono, 04/11). Quem busca só 28→29 na Booking vê a tarifa antiga 432138662: King Spa 7 R$ 1.447, King Spa 2 R$ 1.387, Mansão R$ 1.242, contra R$ 833, 776 e 489 do plano. Há 11 suítes livres. O Recanto já tem 1 diária nessa noite (B4, 14/12). Proposta: 1 diária na Villa em 28/12; vale perguntar também por 04 e 06/01."
+      "texto": "Villa em 28/12 (segunda) só vende 2 noites (dono, 04/11). Quem busca só 28→29 na Booking vê a tarifa antiga 432138662: King Spa 7 R$ 1.447, King Spa 2 R$ 1.387, Mansão R$ 1.242, contra R$ 833, 776 e 489 do plano. Há 9 suítes livres (26/12). Em 26/12 a King Spa 2 aparece a R$ 1.059 em 1 noite. As duas vendas da Villa de 26/12 cedo, para 27/12, foram de 1 diária, a preço de base. O Recanto já tem 1 diária nessa noite (B4, 14/12). Proposta: 1 diária na Villa em 28/12; vale perguntar também por 04 e 06/01."
     }
   ],
   "versao": "2026-11-12T13"

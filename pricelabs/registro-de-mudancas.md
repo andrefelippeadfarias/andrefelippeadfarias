@@ -11320,6 +11320,14 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **Ocupadas (de 31):** 27/12 19; 28/12 18; 29/12 8; 30/12 12; 31/12 22 (19 com reserva); 01/01 12; 02/01 10.
 - **Plano pela lista:** 1 ajuste, na fila sem gravar: Mansão 08/01 de R$ 722 para R$ 751 enviados (+29% sobre a base, ~R$ 530 ao hóspede).
 
+## 27/12/2026, 16:53 — Rotina leve, sem gravação
+- **Gravações paradas** desde a recusa das 08:02; o dono ainda não respondeu.
+- **Vendas desde 13:53 (Booking):** Moinhos 30/12→03/01 (4 noites, 3º pacote do Réveillon), Afrodite 27→29/12 e uma Mansão de hoje.
+- **Canceladas (Booking):** Afrodite 29/12 (25 min depois de reservar), King Spa 7 26→28/12 (no-show, 16:49) e Mansão de hoje (16:50). Alerta de 3 cancelamentos em 1h30: as páginas do Recanto (7562933) e da Villa (14824789) conferem em nome, endereço e preço (0,575 e 0,706 do enviado).
+- **Troca de suíte pela equipe:** estadia de 27→30/12 passou da Moinhos para a Panorâmica II e a de 28→29/12 (Airbnb) foi para a Panorâmica I. Sem overbooking.
+- **Ocupadas (de 31):** 27/12 19; 28/12 19; 29/12 8; 30/12 13; 31/12 23 (20 com reserva); 01/01 13; 02/01 11.
+- **Plano pela lista:** nenhum preço a mudar nas noites com movimento.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

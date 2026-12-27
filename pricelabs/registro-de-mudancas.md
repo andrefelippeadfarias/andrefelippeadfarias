@@ -11328,6 +11328,15 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **Ocupadas (de 31):** 27/12 19; 28/12 19; 29/12 8; 30/12 13; 31/12 23 (20 com reserva); 01/01 13; 02/01 11.
 - **Plano pela lista:** nenhum preço a mudar nas noites com movimento.
 
+## 27/12/2026, 19:53 — Rotina leve e painel, sem gravação
+- **Gravações paradas** desde a recusa das 08:02; o dono ainda não respondeu.
+- **Vendas desde 16:53:** Booking: King Spa 7 28→30/12, Moinhos 27→29/12, King Spa 7 19→21/02. Diretas para hoje: 2 Moinhos, King Spa 2 e Mansão. **Cancelada:** Moinhos 01→03/01 (Booking, 19:14, R$ 1.877).
+- **No-show lançado pela recepção da Villa** em 4 diretas antigas da King Spa 7 (17, 21, 22 e 23→25/12): 5 noites, R$ 3.070 a menos em dezembro; Natal passa de 59 para 57 noites. A confirmar com o dono.
+- **Ocupadas (de 31):** 27/12 24; 28/12 21 (King Spa 7 esgotada); 29/12 9; 30/12 13; 31/12 23 (20 com reserva); 01/01 12; 02/01 10.
+- **Réveillon (30/12 a 02/01):** ~R$ 67 mil no livro. Correção: a estimativa de ~R$ 70 mil das 16:53 somava preço de vitrine com valor de livro (o livro recebe ~85%).
+- **Plano pela lista:** nenhum preço a mudar nas noites com movimento.
+- **Painel:** 10 conjuntos de dados atualizados às 19:55 (versões 23 dias, 22 meses_painel, 22 eventos, 19 estadias_conc, 22 analises_ia, 15 plano, 18 horizontes, 16 recomendacoes, 18 meses, 19 noites).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

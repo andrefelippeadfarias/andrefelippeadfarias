@@ -18632,7 +18632,13 @@
      "2026-12-26": 19
     },
     "receita_antes_da_comissao": 37576,
-    "nota": "Final de 26/12: R$ 37.576 em 58 noites com valor importado (média R$ 648); falta 1 noite de 26/12 (direta na Panorâmica I). De manhã eram 66 noites e R$ 44.313, sem a King Spa 7 de 26/12; quatro reservas da Booking (8 noites, R$ 7.453) saíram durante o dia, três delas canceladas na tela do Beds24."
+    "nota": "Final de 26/12: R$ 37.576 em 58 noites com valor importado (média R$ 648); falta 1 noite de 26/12 (direta na Panorâmica I). De manhã eram 66 noites e R$ 44.313, sem a King Spa 7 de 26/12; quatro reservas da Booking (8 noites, R$ 7.453) saíram durante o dia, três delas canceladas na tela do Beds24.",
+    "correcao_27_12": {
+     "em": "2026-12-27T22:55Z",
+     "vendidas": 57,
+     "receita_antes_da_comissao": 35854,
+     "nota": "Em 27/12 às 18:34 a recepção da Villa marcou no-show na King Spa 7 de 23→25/12 (direta, 2 noites, R$ 1.722). Provisório até o dono confirmar que não houve hospedagem."
+    }
    }
   },
   {

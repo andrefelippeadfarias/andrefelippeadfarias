@@ -16683,7 +16683,8 @@
       "2026-12-23",
       "2026-12-24",
       "2026-12-25",
-      "2026-12-26"
+      "2026-12-26",
+      "2026-12-27"
      ]
     }
    ],
@@ -16788,6 +16789,20 @@
      },
      "mediana": 2838,
      "leitura": "Mesmos 7 hotéis contra 25/12: 4 iguais, 1 subiu (Recanto Feliz +25%, volta ao preço de 24/12) e 2 baixaram (Geada -10%, Nacional Inn -4%); média +2%. Ascona saiu da busca. Mediana de 48 hotéis: R$ 1.419 por noite em 30→01 (p25 R$ 933, p75 R$ 1.890) e R$ 1.331 em 30→02. A alta é de um hotel só: a Villa não sobe."
+    },
+    {
+     "em": "2026-12-27T10:55Z",
+     "estadia": "30/12→01/01, total de 2 noites, com hidro (lista de 50)",
+     "hoteis": {
+      "Recanto Feliz": 1843.2,
+      "Geada de Campos": 2469.51,
+      "Estoril": 6054.48,
+      "Nacional Inn": 3151.8,
+      "vila grega": 3325,
+      "Carballo": 5223.1
+     },
+     "mediana": 2942,
+     "leitura": "Mesmos 6 hotéis contra 26/12: 4 iguais, 1 subiu (Carballo +12%) e 1 baixou (Recanto Feliz -30%). Ascona e Impera fora da busca. Mediana de 48 hotéis: R$ 1.471 por noite em 30→01 (p25 R$ 1.040, p75 R$ 1.834) e R$ 1.418 em 30→02. Sem alta geral: a Villa não sobe."
     }
    ],
    "nota_medicao": "22/12: a referência de R$ 2.541 (âncora de 04/12) é por noite, e a leitura de 21/12 a comparou com o total de 2 noites. A decisão não muda (nada subiu), mas a comparação certa é por noite e com os mesmos hotéis."
@@ -20561,9 +20576,41 @@
     },
     {
      "em": "2026-12-27",
-     "acao": "Medir o efeito da base: reservas novas por dia de 24 a 27/12 contra 21 a 23/12, por pousada e por noite de janeiro, e o valor líquido por reserva."
+     "acao": "Medir o efeito da base: reservas novas por dia de 24 a 27/12 contra 21 a 23/12, por pousada e por noite de janeiro, e o valor líquido por reserva.",
+     "feito": [
+      "2026-12-27"
+     ]
+    },
+    {
+     "em": "2026-12-31",
+     "acao": "Medir de novo o efeito da base com 27 a 30/12 (dias sem Natal): noites firmes por dia, noites de janeiro por dia, cancelamentos e valor por noite, contra 21 a 23/12 (20,3; 4,0; 25%; R$ 613)."
     }
-   ]
+   ],
+   "medicao_efeito": {
+    "em": "2026-12-27T10:56Z",
+    "fonte": "Beds24 (reservas por data de criação, BRT) e PriceLabs (valores importados até 26/12 13h BRT)",
+    "21_23": {
+     "feitas": 44,
+     "canceladas": 11,
+     "noites_firmes_dia": 20.3,
+     "noites_jan_dia": 4.0,
+     "valor_noite": {
+      "Recanto": 616,
+      "Villa": 609
+     }
+    },
+    "24_26": {
+     "feitas": 46,
+     "canceladas": 16,
+     "noites_firmes_dia": 20.3,
+     "noites_jan_dia": 3.0,
+     "valor_noite": {
+      "Recanto": 600,
+      "Villa": 639
+     }
+    },
+    "leitura": "Volume igual (20,3 noites firmes por dia) e valor por noite igual (~R$ 615). Janeiro não acelerou. 24 a 26/12 são dias fracos de procura: conclusão só na próxima medição."
+   }
   },
   {
    "id": "dono-2026-12-24-escopo-2-anos",

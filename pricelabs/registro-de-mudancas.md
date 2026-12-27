@@ -11296,6 +11296,16 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **Preços:** nenhum gravado nesta rotina. Fila de 11 datas refeita e validada (sem erros). O relatório saiu antes; a gravação é tentada logo depois, começando pela Moinhos (30 e 31/12 +5% e 25/01).
 - **Natal, balanço final:** 59 de 124 noites (48%), R$ 37.576 em 58 noites com valor (média R$ 648).
 
+## 27/12/2026, 07:53 — Rotina completa
+- **Movimento desde 19:53 (Booking):** novas King Spa 2 05/01, Moinhos 07/01, Mansão 01→04/07 e 16→18/07; canceladas King Spa 7 e Panorâmica II de 27/12 (as duas às 05:27, feitas às 22:47-22:49) e Mansão 05/01. Uma reserva direta da Panorâmica I 26→28/12 foi alterada.
+- **Ocupadas (de 31):** 27/12 19; 28/12 16; 29/12 7; 30/12 12; 31/12 19 com reserva (mais 3 da Mansão fechadas à mão); 01/01 11; 02/01 9.
+- **Efeito da base da lista (ordem dono-2026-12-24-base-agressiva):** 21 a 23/12 contra 24 a 26/12: 20,3 noites firmes por dia nos dois; janeiro 4,0 → 3,0 por dia; valor por noite ~R$ 613 → ~R$ 618; cancelamentos 25% → 35%. Natal atrapalha a leitura: medir de novo em 31/12.
+- **Réveillon na Booking (30→01, com hidro):** mediana de 48 hotéis R$ 1.471 por noite (ontem R$ 1.419); entre os 6 que se repetem, 1 subiu e 1 baixou. A Villa não sobe.
+- **Vitrine:** Recanto e janeiro da Villa em 2 noites batem com o enviado. Na Villa, 1 noite com chegada na segunda ou na quarta mostra só as tarifas antigas (11/01: King Spa 7 R$ 784 e Mansão R$ 834, contra R$ 660 e R$ 370). Proposta de 1 diária levada ao dono.
+- **Mudança manual no PriceLabs:** nenhuma.
+- **A gravação da Moinhos aberta em 26/12 19:59 fechou sem resposta;** nada foi gravado à noite. Fila refeita às 07:56: 18 datas, 4 chamadas, sem erros.
+- **Painel:** 10 conjuntos atualizados às 08:00. Testes: 715, sem falha.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

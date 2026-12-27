@@ -19950,6 +19950,11 @@
       "Afrodite"
      ],
      "nota": "Moinhos gravada às 18:35 BRT, Panorâmica II 20:10, Panorâmica I 21:45, Afrodite 21:49: cada gravação esperou autorização na tela."
+    },
+    {
+     "em": "2026-12-27T11:02Z",
+     "passo": "degrau 2 da Moinhos recusado na tela",
+     "nota": "O dono recusou a gravação de 30-31/12 +5% (junto com 25-26/01). Sem explicação: nenhum degrau é gravado, em nenhuma suíte, até ele responder. O pacote da Panorâmica I de 25/12 entrou por R$ 3.074 (R$ 1.537 por noite), e não ~R$ 1.807."
     }
    ],
    "escada_pacotes": {
@@ -20583,33 +20588,24 @@
     },
     {
      "em": "2026-12-31",
-     "acao": "Medir de novo o efeito da base com 27 a 30/12 (dias sem Natal): noites firmes por dia, noites de janeiro por dia, cancelamentos e valor por noite, contra 21 a 23/12 (20,3; 4,0; 25%; R$ 613)."
+     "acao": "Medir de novo o efeito da base com 27 a 30/12 (dias sem Natal), contra 21 a 23/12: 20,0 noites firmes por dia, 3,7 noites de janeiro por dia, 25% de cancelamento e R$ 595 por noite. Contar por data BRT e deixar de fora o status inquiry."
     }
    ],
    "medicao_efeito": {
-    "em": "2026-12-27T10:56Z",
-    "fonte": "Beds24 (reservas por data de criação, BRT) e PriceLabs (valores importados até 26/12 13h BRT)",
+    "em": "2026-12-27T14:00Z",
+    "fonte": "Beds24 (reservas por data de criação, BRT, sem a consulta 'inquiry' do Airbnb) e PriceLabs (valores importados até 26/12 13h BRT). Recalculado por revisor independente; substitui a conta das 07:53.",
     "21_23": {
-     "feitas": 44,
-     "canceladas": 11,
-     "noites_firmes_dia": 20.3,
-     "noites_jan_dia": 4.0,
-     "valor_noite": {
-      "Recanto": 616,
-      "Villa": 609
-     }
+     "noites_firmes_dia": 20.0,
+     "noites_jan_dia": 3.7,
+     "valor_noite": 595
     },
     "24_26": {
-     "feitas": 46,
-     "canceladas": 16,
-     "noites_firmes_dia": 20.3,
+     "noites_firmes_dia": 20.0,
      "noites_jan_dia": 3.0,
-     "valor_noite": {
-      "Recanto": 600,
-      "Villa": 639
-     }
+     "valor_noite": 636,
+     "nota": "só 38 das 61 noites têm valor importado: provisório"
     },
-    "leitura": "Volume igual (20,3 noites firmes por dia) e valor por noite igual (~R$ 615). Janeiro não acelerou. 24 a 26/12 são dias fracos de procura: conclusão só na próxima medição."
+    "leitura": "Volume igual, janeiro não acelerou, valor por noite provisório. Natal atrapalha a leitura: concluir só em 31/12."
    }
   },
   {

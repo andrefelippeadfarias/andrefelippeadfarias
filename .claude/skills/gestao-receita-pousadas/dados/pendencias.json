@@ -6,7 +6,7 @@
       "responsavel": "dono",
       "desde": "2026-12-26",
       "urgencia": 1,
-      "texto": "Gravações de preço por data no PriceLabs esperam autorização na tela desde 25/12 à tarde. Três fecharam sem resposta: 25/12 à noite, 26/12 13:55 e a da Moinhos de 26/12 19:59 (ficou aberta a noite toda). Fila validada em 27/12 07:56 (18 datas, 4 chamadas): Moinhos 30 e 31/12 +261% (degrau 2 do Réveillon) e 25-26/01 +7%; King Spa 2 05/01 +68%, 15-16/01 +56%, 25/01 +8%, 26/01 +11%, 29/01 +104%, 30/01 +110%; King Spa 7 25-26/01 +15%. Mansão 01-03/07 e 16-17/07 +10% (2 vendas novas). Panorâmicas e Afrodite de 30-31/12 esperam a resposta do dono à proposta de baixá-las. Recalcular antes de gravar."
+      "texto": "27/12 ~08:02: a gravação da Moinhos (30 e 31/12 +5% do degrau 2; 25 e 26/01 a ~R$ 595) foi RECUSADA na tela, sem explicação. A skill parou de gravar preço no PriceLabs até o dono dizer o que quer. Continuam leitura, painel, registro e propostas. Fila que estava pronta (não gravar sem o sim): Moinhos 30-31/12 +261% e 25-26/01 +7%; King Spa 2 05/01 +68%, 15-16/01 +56%, 25/01 +8%, 26/01 +11%, 29/01 +104%, 30/01 +110%; King Spa 7 25-26/01 +15%; Mansão 01-03/07 e 16-17/07 +10%. Antes disso, três pedidos tinham fechado sem resposta (25/12 à noite, 26/12 13:55 e 19:59)."
     },
     {
       "id": "natal-recanto-piso-1612",
@@ -2212,9 +2212,9 @@
       "responsavel": "dono",
       "desde": "2026-12-22",
       "urgencia": "1",
-      "atualizado_em": "2026-12-22",
+      "atualizado_em": "2026-12-27",
       "id": "mansao-3112-fechada-2212",
-      "texto": "Mansão em 31/12 com 3 suítes fechadas à mão desde 20/12 ~10:39 BRT, sem reserva (3 reservas para 6 suítes; 30/12 com 1 fechada). Perguntar o motivo antes de reabrir (venda direta fora do sistema, manutenção?). Se reabrir: 31/12 = 3 livres e 30/12 = 5; medir a Booking logo depois. Se ficar fechada: abrir a saída em 31/12 na Mansão (Override No Check-in), aprovada em 16/11, para vender 29→31."
+      "texto": "Mansão em 31/12 com 3 suítes fechadas à mão desde 20/12 ~10:39 BRT, sem reserva; em 30/12, 1 fechada. Sem elas, as 4 Mansões livres de 30/12 também não vendem: a chegada em 30/12 pede 2 noites, a saída em 31/12 está fechada e 31/12 está sem vaga. É o maior dinheiro parado do Réveillon: o plano pede ~R$ 3.166 por noite; a última Mansão vendida nesse pacote (29/11) entrou por R$ 2.977 as 2 noites. PERGUNTA ao dono: há motivo para as 3 estarem fechadas? Se não, ele reabre na tela do Beds24 (a skill está sem escrita lá) e, com o sim dele, a skill baixa o pacote para ~R$ 1.500 por noite (~R$ 3 mil cada; ~R$ 1.650 líquidos). Se sim, a saída em 31/12 só na Mansão, aprovada em 16/11, permite vender 29→31."
     },
     {
       "id": "booking-reserva-sem-cartao-2312",
@@ -2270,7 +2270,8 @@
       "responsavel": "dono",
       "desde": "2026-12-26",
       "urgencia": 1,
-      "texto": "Réveillon em 26/12 19:58: ~R$ 63 mil (R$ 57.742 no livro, mais Moinhos 30/12→01/01 e 01→03/01, vendidas hoje); 2 de 8 pacotes do Recanto vendidos. O 2º (Moinhos, Booking, 13:54) saiu a ~R$ 1.595 por noite: a proposta da manhã de baixar a Moinhos foi retirada. PROPOSTA NOVA ao dono, por noite ao hóspede em 30 e 31/12: Moinhos sobe 5% pela escada dele (1.595 → 1.674; enviado 3.443,94, +261%); Panorâmica II 1.894 → 1.700 (+197%, 2.955); Panorâmica I 1.897 → 1.750 (+194%, 3.040; o pacote de 25/12 saiu a 1.807); Afrodite 2.551 → 2.100 (+117%, 3.646). Mercado com hidro: mediana R$ 1.419, p75 R$ 1.890. Sem resposta, vale a escada de 21/12: degrau 2 nos 4 quartos (+261/+247/+235/+176%), AINDA NÃO GRAVADO."
+      "texto": "Réveillon em 27/12 10:55: ~R$ 63 mil (R$ 57.742 no livro, mais Moinhos 30/12→01/01 e 01→03/01, vendidas em 26/12). 2 de 8 pacotes do Recanto vendidos, os dois entre 25 e 26/12, no preço de hoje: Panorâmica I a R$ 3.074 as 2 noites e Moinhos a ~R$ 3.190. O dono recusou o +5% da Moinhos em 27/12 08h. PROPOSTA ATUAL (substitui a de 26/12, que baixava as Panorâmicas): manter Moinhos, Panorâmica II e Panorâmica I como estão, sem +5% e sem corte, e baixar só a Afrodite de R$ 2.551 para R$ 2.100 por noite (enviado +117%, 3.646). Conta: o corte das Panorâmicas não passava nenhum concorrente da lista (nada entre R$ 1.398 e R$ 2.357 por noite) e perdia até R$ 718 líquidos se as 3 vendessem sozinhas; a Afrodite é 1 unidade sem venda, mais cara que 90% dos hotéis, e só precisa passar de 15% para 18% de chance. Rever as Panorâmicas em 28/12 se nenhuma vender.",
+      "atualizado_em": "2026-12-27"
     },
     {
       "id": "moinhos-desconto-2-noites-2612",
@@ -2284,20 +2285,23 @@
       "responsavel": "dono",
       "desde": "2026-12-25",
       "urgencia": 1,
-      "texto": "29/12 tem 7 de 31 vendidas em 27/12 07:56, sem venda nova desde ontem à tarde. Livres: Moinhos 4, Panorâmica II 2, Panorâmica I 6, Afrodite 1, King Spa 7 5, King Spa 2 2, Mansão 4. PROPOSTA ao dono (abaixo do limite de R$ 800 líquidos do feriado, que só o dono muda): 29/12 no preço de 28/12 nas duas pousadas: Moinhos 1.097 → 735, Panorâmica II 1.098 → 767, Panorâmica I 1.100 → 779, Afrodite 1.159 → 947, King Spa 7 1.454 → 833, King Spa 2 1.449 → 775, Mansão 1.068 → 489. Lista com banheira em 29/12: mediana R$ 979."
+      "texto": "29/12 tem 8 de 31 ocupadas (27/12 10:55), 6 delas vendidas desde 25/12 no preço de hoje, sempre em estadias que chegam em 27 ou 28/12; ninguém chegou em 29/12. Livres: Recanto 13, Villa 10. PROPOSTA ao dono (abaixo do limite de R$ 800 líquidos do feriado, que só o dono muda), só no Recanto, para gravar em 28/12 às 08h e só com 9 ou mais livres: Moinhos 1.097 → 880, Panorâmica II 1.098 → 900, Panorâmica I 1.100 → 920, Afrodite 1.159 → 1.050 (enviados ~1.530, 1.565, 1.600, 1.826). Villa: RETIRADA a proposta de baixar (28/12 já está nesse preço e tem 8 livres; o corte pede 1,7 a 2,2 vezes as vendas). Mercado em 29/12: suíte com banheira, mediana R$ 1.206 (14 hotéis); quarto mais barato de cada hotel, mediana R$ 979.",
+      "atualizado_em": "2026-12-27"
     },
     {
       "id": "villa-28-12-uma-diaria-2512",
       "responsavel": "dono",
       "desde": "2026-12-25",
       "urgencia": 1,
-      "texto": "A Villa só vende 2 noites com chegada na segunda e na quarta (dono, 04/11; o Recanto já aceita 1). Em 27/12 08h, quem busca 1 noite na Villa nesses dias vê só as tarifas antigas da Booking, que não seguem o PriceLabs: 28/12 King Spa 7 R$ 1.427, King Spa 2 R$ 1.059, Mansão R$ 1.225 (plano R$ 833, 775 e 489); segunda 11/01 King Spa 7 R$ 784 e Mansão R$ 834 (plano R$ 660 e R$ 370). São 8 noites de janeiro (04, 06, 11, 13, 18, 20, 25 e 27). Das 64 reservas firmes feitas de 21 a 27/12, 20 (31%) são de 1 noite. PROPOSTA: a Villa aceita 1 diária em 28/12 e nas segundas e quartas de janeiro."
+      "texto": "A Villa só vende 2 noites com chegada na segunda e na quarta (dono, 04/11; o Recanto já aceita 1). Quem busca 1 noite nesses dias vê tarifas antigas da Booking, mais caras que o plano (medido em 27/12 10:55): 28/12 King Spa 7 R$ 1.427, King Spa 2 R$ 1.059, Mansão R$ 1.225 (plano 833, 775 e 489); segundas e quartas de janeiro King Spa 7 R$ 784 a 878 e Mansão R$ 742 a 857 (plano 660 e 370). PROPOSTA: abrir hoje 1 diária em 28/12 na King Spa 2 (2 livres) e na Mansão (4 livres); a King Spa 7 fica em 2 noites (vendeu 2 hoje de manhã assim) e abre em 28/12 às 08h se sobrar. Janeiro: testar só 06, 11 e 13/01 e decidir o resto em 14/01 (72% das reservas de 1 noite entram com 3 dias ou menos).",
+      "atualizado_em": "2026-12-27"
     },
     {
       "id": "cancelamentos-2712",
       "responsavel": "dono",
       "desde": "2026-12-27",
-      "texto": "De 21 a 27/12, 27 das 91 reservas feitas foram canceladas (30%); 17 delas em até 12 h, e 10 das 27 na faixa de 4 a 14 dias antes. Na madrugada de 27/12 caíram duas para a mesma noite (King Spa 7 e Panorâmica II, 27/12), canceladas às 05:27 do dia da chegada, sem deixar receita. Só o dono mexe na política da Booking: vale avaliar tarifa não reembolsável ou cancelamento grátis só até 3 dias antes. A skill não entra na extranet."
+      "texto": "De 21/12 a 27/12 07:54, 27 das 90 reservas feitas foram canceladas (30%); 17 em até 12 h. Em 27/12, três reservas para a própria noite caíram no dia da chegada (King Spa 7 e Panorâmica II às 05:27, King Spa 2 às 10:31). Só o dono mexe na política da Booking: vale avaliar tarifa não reembolsável na última hora ou cancelamento grátis só até 3 dias antes. A skill não entra na extranet.",
+      "atualizado_em": "2026-12-27"
     }
   ],
   "versao": "2026-11-12T13"

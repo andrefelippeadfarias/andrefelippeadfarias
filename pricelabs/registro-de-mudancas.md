@@ -11306,6 +11306,14 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **A gravação da Moinhos aberta em 26/12 19:59 fechou sem resposta;** nada foi gravado à noite. Fila refeita às 07:56: 18 datas, 4 chamadas, sem erros.
 - **Painel:** 10 conjuntos atualizados às 08:00. Testes: 715, sem falha.
 
+## 27/12/2026, 10:53 — Rotina leve, sem gravação
+- **Gravação recusada pelo dono às 08:02:** Moinhos 30 e 31/12 +5% e 25-26/01 a ~R$ 595. Nada foi gravado hoje. A skill não abre outra gravação de preço até ele dizer o que quer.
+- **Envio do dia:** saiu nos 7 quartos entre 08:10 e 08:12. Nenhuma mudança manual no PriceLabs.
+- **Movimento desde 07:53 (Booking):** King Spa 7 27→29/12 e 28→30/12 vendidas; canceladas King Spa 2 de 27/12 (10:31, no dia da chegada) e uma Mansão de 05/01 feita e desfeita em 8 minutos.
+- **Ocupadas (de 31):** 27/12 19; 28/12 18; 29/12 8; 30/12 12 (11 com reserva); 31/12 22 (19 com reserva); 01/01 11; 02/01 9.
+- **Conferência independente (3 revisores, só leitura) corrigiu a entrada das 07:53:** 90 reservas feitas de 21 a 27/12, e não 91 (uma era consulta do Airbnb); volume 20,0 noites firmes por dia nos dois períodos; janeiro 3,7 contra 3,0; valor por noite R$ 595 contra R$ 636, provisório; os R$ 979 de 29/12 são do quarto mais barato de cada hotel, e a mediana com banheira é R$ 1.206; o pacote da Panorâmica I de 25/12 entrou por R$ 3.074, e não ~R$ 3.614.
+- **Propostas refeitas:** saem o corte das Panorâmicas no Réveillon e o da Villa em 29/12. Ficam: reabrir as 3 Mansões de 31/12 (se não houver motivo), Afrodite a R$ 2.100 no Réveillon, 1 diária em 28/12 na King Spa 2 e na Mansão, e 29/12 do Recanto a R$ 880-1.050 em 28/12 às 08h, só com 9 ou mais livres.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

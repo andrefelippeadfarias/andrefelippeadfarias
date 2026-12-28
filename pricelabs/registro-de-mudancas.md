@@ -11409,6 +11409,14 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **Villa 01→03 na Booking, por noite:** King Spa 7 R$ 1.929 (3 livres), King Spa 2 R$ 1.748 (1), Mansão R$ 1.556 (6). Média do mercado: R$ 1.853 com hidro e R$ 1.441 sem. A Mansão já está no limite de R$ 800 líquidos (R$ 2.054 enviados): não desce sem o dono mudar o limite.
 - **Booking do Recanto às 16:07:** Panorâmica II (30→01 R$ 4.200,53; 01→03 R$ 2.883,55) e Afrodite (01→03 R$ 3.342,48) já com o preço novo; Moinhos e Panorâmica I ainda com o antigo, 3 minutos depois do envio. Conferir às 16:53.
 
+## 28/12/2026, 16:53 — Rotina leve, sem gravação; Réveillon do Recanto conferido na Booking
+- **Réveillon na Booking (menor tarifa, por noite, 2 noites):** 30→01 Moinhos R$ 1.771, Panorâmica II R$ 2.100, Panorâmica I R$ 2.147, Afrodite R$ 2.551; 01→03 R$ 1.215, R$ 1.442, R$ 1.451 e R$ 1.671. Os 8 valores conferem com o previsto às 16:05.
+- **Novas (Booking):** Mansão 15→17/01 e Panorâmica II 28→29/12. Sem cancelamento e sem reserva abaixo do planejado.
+- **Ocupadas (de 31):** 28/12 29 (2 Moinhos livres); 29/12 15; 30/12 20; 31/12 25 com reserva e 1 Mansão livre, mas fechada; 01/01 13; 02/01 11.
+- **Plano pela lista:** nenhum preço a mudar nas noites com movimento.
+- **29/12 no Recanto:** 12 de 16 livres, de R$ 1.066 a R$ 1.127 na Booking (às 10:53 era a partir de R$ 1.097, com o mesmo enviado). A proposta de baixar depende do dono (limite de R$ 800 líquidos do feriado).
+- **Mansão 31/12:** as 3 unidades seguem fechadas no Beds24.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

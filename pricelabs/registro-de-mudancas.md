@@ -11434,6 +11434,10 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - Etapa 1 pronta, sem gravar: King Spa 7 e 2, domingo a quinta de 05 a 31/01, R$ 598-760 → R$ 744-833 ao hóspede. Espera o sim.
 - Como desfazer: apagar a ordem e o bloco `minimo_mes`.
 
+## 28/12/2026, 21:05 — Tabela de semana e fim de semana pela lotação que o dono espera, sem gravação
+- Dono: fim de semana de 90% a 100% e semana de 50% a 60%. A tabela por suíte está em `estrategia-60-por-cento-2026-12-28.md`: com 55% e 95% dá R$ 251 mil no Recanto e R$ 200 mil na Villa; com a lotação real de outubro a dezembro, R$ 209 mil e R$ 178 mil.
+- A premissa entrou na ordem `dono-2026-12-28-meta-60`. Nenhum preço mudou; a etapa 1 (King Spa, domingo a quinta) segue à espera do sim.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

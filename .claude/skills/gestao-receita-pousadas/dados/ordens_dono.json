@@ -20834,7 +20834,20 @@
     "Villa": 200000
    },
    "ocupacao": 0.6,
-   "nota": "É meta de receita: não muda preço, piso nem limite de segurança sozinha. Estratégia em pricelabs/estrategia-60-por-cento-2026-12-28.md; a escada de preço nova espera o sim do dono."
+   "nota": "É meta de receita: não muda preço, piso nem limite de segurança sozinha. Estratégia em pricelabs/estrategia-60-por-cento-2026-12-28.md; a escada de preço nova espera o sim do dono.",
+   "premissa_lotacao": {
+    "em": "2026-12-28",
+    "texto": "aos finais de semana acredito que eu consigo uma lotação de 90% a 100%. Porém, durante a semana, acredito que a nossa lotação fique na faixa de 50% a 60%.",
+    "semana": [
+     0.5,
+     0.6
+    ],
+    "fim_de_semana": [
+     0.9,
+     1.0
+    ],
+    "nota": "Expectativa do dono, usada na tabela de semana e fim de semana da estratégia; não libera preço. De 01/10 a 27/12, sem feriado, foi 46% e 79% no Recanto e 50% e 71% na Villa."
+   }
   }
  ]
 }

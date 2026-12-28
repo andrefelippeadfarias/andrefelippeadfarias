@@ -11353,6 +11353,15 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **Skill:** o `get_neighbourhood_data` saiu do conector; o `escopo_lotacao.py mercado` passou a ler também o `get_listing_neighborhood_market` (mesma amostra: 0,56 ponto de diferença média no ano passado), com teste.
 - **Painel:** 10 conjuntos de dados atualizados às 07:59 (versões 25 dias, 24 meses_painel, 24 eventos, 21 estadias_conc, 24 analises_ia, 17 plano, 20 horizontes, 18 recomendacoes, 20 meses, 21 noites).
 
+## 28/12/2026, 10:53 — Rotina leve, sem gravação
+- **Gravações seguem paradas**, à espera da resposta do dono.
+- **Envio do dia:** os 7 quartos foram ao Beds24 entre 08:39 e 08:42, com o envio ligado. Nenhuma mudança manual no PriceLabs; preços de D0 a D68 iguais aos das 07:53.
+- **Novas (Booking):** King Spa 2 12→14/02, Mansão 12→14/02 e Mansão 19→21/02.
+- **Canceladas (Booking):** King Spa 7 17→19/02 (reservada em 17/12); Mansão 12→14/02 (51 segundos depois da King Spa 2 das mesmas datas, parece troca de suíte); Moinhos 03→05/01 (feita e cancelada em 1 minuto, às 08:17). A vigia marcou 3 cancelamentos em 3 h.
+- **Hoje e Réveillon sem mudança:** 28/12 22 de 31; 29/12 10; 30/12 13; 31/12 23; 01/01 14; 02/01 12.
+- **King Spa 2:** o desconto de 23,6% na Booking continua (30/12→01/01 a R$ 3.141,51). Nome, id e preço das duas pousadas conferem no resto; Recanto em 29/12 a partir de R$ 1.097 (razão 0,575).
+- **Plano pela lista:** nenhum preço a mudar nas noites com movimento.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

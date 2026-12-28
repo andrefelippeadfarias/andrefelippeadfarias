@@ -11372,6 +11372,19 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **King Spa 2:** segue com o desconto de 23,6% na Booking (30/12→01/01 a R$ 3.141,51).
 - **Plano pela lista (sem gravar):** 03/01 Moinhos 614→664 e King Spa 7 874→1.054; 04/01 Moinhos 516→592 e King Spa 7 1.001→1.180; 11/01 King Spa 7 660→640.
 
+## 28/12/2026, 15:40 — Pedido do dono: varredura do Réveillon e meta de R$ 150 mil, sem gravação
+- **Pedido (~15:20, literal):** "Faz a varredura aí pra gente ver como é que tá o preço do Réveillon aqui em Campos do Jordão dentro da categoria dos nossos quartos. Vamos trabalhar com os preços média de mercado para que possamos fazer as reservas no padrão do nosso hotel e conseguirmos chegar ao menos de total de reservas para esse período entre o dia 30 a dia 3 aos 150 mil reais. E diga se isso é possível dentro do escopo que estamos trabalhando."
+- **Leitura:** 18 buscas gerais e 131 buscas quarto a quarto na Booking (a lista de 19 e mais 34 hotéis com banheira).
+- **Suíte com hidro no quarto, por noite:** 30→01, 17 hotéis: p25 R$ 1.535, mediana R$ 2.144, média R$ 2.462 (R$ 2.217 sem o Estoril). 01→03, 23 hotéis: R$ 998, R$ 1.662 e R$ 1.853. Lista do dono: mediana R$ 2.796 e R$ 2.479. Sem hidro (comparação da Mansão): R$ 1.540 e R$ 1.426.
+- **Correção de medida:** a mediana de R$ 1.475 das 07:53 é a do quarto mais barato de hotéis que têm hidro em algum quarto, não a da suíte com hidro. Nas suítes comparáveis estamos 12% a 26% abaixo em 30→01.
+- **Livro 30/12 a 02/01:** R$ 80.022 (Recanto R$ 39.130, Villa R$ 40.892), sem as 4 Mansões do grupo de hoje, ainda sem valor. Restam 22 pacotes: 5 de 30→01 (Recanto) e 17 de 01→03 (Recanto 7, Villa 10).
+- **Meta de R$ 150 mil:** só com os 22 vendidos (~R$ 141 mil nos preços propostos, até ~R$ 153 mil com as 4 Mansões a ~R$ 3 mil). Cenários com as Mansões: R$ 106 mil (5 pacotes), R$ 120 mil (10) e R$ 136 mil (16). As chances de venda são hipótese da skill, com base no ritmo de 26 a 28/12.
+- **Proposta, à espera do sim (enviado):** 30-31/12 Moinhos 3.282→3.644, Panorâmica II 3.293→3.652, Panorâmica I 3.298→3.733; 01-02/01 Moinhos 2.194→2.499, Panorâmica II 2.199→2.507, Panorâmica I 2.202→2.523, Afrodite 2.654→2.906. Afrodite em 30-31/12 e Villa ficam.
+- **Correção sobre a Villa:** 01→03/01 já aparece à venda na Booking, pelas duas tarifas antigas, mesmo com a chegada fechada no Beds24. Não tirar essas tarifas antes de 03/01.
+- **Mudou no Beds24 desde 13:53:** 4 Mansões diretas 28/12→01/01; overbooking da King Spa 2 de hoje resolvido; Moinhos 01→03/01 cancelada (98184286, R$ 1.824); King Spa 2 de 31/12 fechada sem reserva.
+- **⚠️ Mansão em 31/12 com 7 reservas para 6 suítes.** A 92416976 parece cópia da 92202158. A 92416979 (Panorâmica I 31/12→03/01) parece cópia da 92202041, cancelada hoje. Juntas, R$ 5.576 do livro. A confirmar com a recepção; a skill não cancela.
+- **Ocupadas (de 31):** 28/12 30; 29/12 15; 30/12 20; 31/12 30 (com a excedente e as 3 fechadas); 01/01 13; 02/01 11.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

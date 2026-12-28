@@ -11385,6 +11385,23 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **⚠️ Mansão em 31/12 com 7 reservas para 6 suítes.** A 92416976 parece cópia da 92202158. A 92416979 (Panorâmica I 31/12→03/01) parece cópia da 92202041, cancelada hoje. Juntas, R$ 5.576 do livro. A confirmar com a recepção; a skill não cancela.
 - **Ocupadas (de 31):** 28/12 30; 29/12 15; 30/12 20; 31/12 30 (com a excedente e as 3 fechadas); 01/01 13; 02/01 11.
 
+## 28/12/2026, 16:05 — Réveillon do Recanto na média do mercado: gravado e enviado
+- **Ordem do dono (~16:00):** "Maravilha, pode aprovar.", resposta à tabela das 15:40 (ordem `dono-2026-12-28-reveillon-media-mercado`). Só estas noites do Recanto; a fila de janeiro a julho continua à espera do sim.
+- **Gravado no PriceLabs às 16:03** (piso = teto em `percent_base`, uma suíte por vez, validador sem erro), recalculado e enviado às 16:04:
+
+| Suíte | 30 e 31/12, enviado | 01 e 02/01, enviado |
+|---|---|---|
+| Moinhos | 3.282 → 3.644 (+244% → +282%) | 2.194 → 2.499 (+130% → +162%) |
+| Panorâmica II | 3.293 → 3.652 (+231% → +267%) | 2.199 → 2.507 (+121% → +152%) |
+| Panorâmica I | 3.298 → 3.733 (+219% → +261%) | 2.202 → 2.523 (+113% → +144%) |
+| Afrodite | 4.435 (sem mudança) | 2.654 → 2.906 (+58% → +73%) |
+
+- **Conferido no Beds24 às 16:04:** 16 de 16 valores. Estadia mínima, chegada e saída sem mudança; no recálculo, nenhuma outra data das quatro suítes mudou de preço até o começo de março.
+- **Falta conferir na Booking:** na rotina das 16:53 (o canal leva até 30 min).
+- **Escada de +5% por pacote (21/12) encerrada** nestas noites; o painel passa a dizer "preço na média do mercado".
+- **Equipe no Beds24 desde 15:24:** a 92416976 (Mansão 31/12, a cópia) foi cancelada às 15:33 e a 96923919 (30/12→01/01) passou da Mansão para a King Spa 2: 31/12 da Mansão sem excesso. Cancelada a Moinhos 27→29/12 (98224411, Booking) às 15:46.
+- **Desfazer:** 30-31/12 a +244/+231/+219% e 01-02/01 a +130/+121/+113/+58% (Moinhos, Panorâmica II, Panorâmica I, Afrodite).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

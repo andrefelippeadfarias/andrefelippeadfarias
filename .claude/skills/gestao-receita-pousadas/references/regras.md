@@ -335,6 +335,8 @@ Resposta do dono às 7 decisões da análise nov-fev (`pricelabs/analise-nov-fev
 
 ## 4g. Réveillon 2026/27 (dono 16/11)
 
+> **Desde 28/12 ~16:00, o Recanto em 30/12 a 02/01 segue a ordem `dono-2026-12-28-reveillon-media-mercado`:** "Vamos trabalhar com os preços média de mercado" e "Maravilha, pode aprovar". Enviado (piso = teto): 30-31/12 Moinhos +282%, Panorâmica II +267%, Panorâmica I +261%, Afrodite +164% (sem mudança); 01-02/01 +162%, +152%, +144% e +73%. A escada de +5% por pacote (21/12) acabou: venda nova não muda o preço sozinha e nada desce sozinho. Se 3 dos 7 pacotes de 01→03 venderem até 30/12, propor ao dono a mediana (R$ 1.662 ao público). A Villa segue as ordens de 16/11 e 12/12.
+
 **"Pode fazer"** (16/11/2026, ~13:15 BRT), resposta à mensagem com as decisões de `pricelabs/reveillon-2026-meta-250k.md` (seções 6, 7 e 9). Ordem `dono-2026-11-16-reveillon-250k` (`preco_por_data`, 7 quartos, noites 30/12 a 02/01), com todos os parâmetros; estado em `dados/reveillon_250k.json`; script `scripts/reveillon_250k.py` (`plano`, `orfas`, `portao`, `juntar`, `payloads`, `registrar`, `aplicar-config`, `vigia-maximo`; sequência no `SKILL.md`, passo 4d). As decisões de execução e interpretações da skill ficam na ordem em `execucao_skill`, separadas dos parâmetros aprovados. Os itens (1) e (4) da mensagem (fechar o 01→03 da Villa que vaza na Booking, pagar o PriceLabs, tirar a promoção da Villa, conferir o desconto do Recanto, promoção sem somar com Genius) são do dono.
 
 - **Blocos:** Réveillon = noites 30 e 31/12 (pacote 30→01); fim de semana = 01 e 02/01 (pacote 01→03); o 30→03 cobre os dois.

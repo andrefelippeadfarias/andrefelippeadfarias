@@ -156,12 +156,20 @@ def quadro(ordens, inv, res, hoje, curva, cfg, fp, meses=()):
               f"{n} de {e['pacotes_meta']} pacotes vendidos desde 21/12. As duas noites da Moinhos saem por cerca de "
               f"{pv.reais(sum(preco(inv, 'Q7', s) or 0 for s in e['noites']) * o['escada_pacotes'].get('fator_booking', fp['Recanto']))} na Booking.",
               "Sobe 5% a cada pacote vendido. Revisão em 26/12; nada desce sozinho.", "bom" if n >= 4 else "atencao")
+    med = ordens.get("dono-2026-12-28-reveillon-media-mercado")
+    if med and hoje.isoformat() <= med["ate"]:  # preço na média do mercado (dono, 28/12); a escada por pacote acabou
+        ns = [s for s in med["noites"] if s >= hoje.isoformat()]
+        livres = {s: pv.capacidade("Recanto") - v for s in ns if (v := pv.vendidas(inv, "Recanto", s)) is not None}
+        linha("reveillon-recanto", "Réveillon do Recanto, 30/12 a 02/01", precos_quartos(inv, med["quartos"], ns),
+              "Suítes livres: " + ", ".join(f"{pv.dia(s)} {n}" for s, n in livres.items()) + ".",
+              "Preço na média do mercado das suítes com banheira (28/12). Só muda com a palavra do dono.",
+              "bom" if livres and min(livres.values()) <= 3 else "atencao")
     villa = ["2026-12-30", "2026-12-31"]
     if hoje.isoformat() <= villa[-1]:
         v31, semvaga = reservadas(res, "Villa", villa[-1]), pv.vendidas(inv, "Villa", villa[-1]) or 0
         fechadas = f" Outras {semvaga - v31} estão sem vaga no Beds24 (fechadas à mão ou reserva nova ainda não importada)." if semvaga > v31 else ""
         linha("reveillon-villa", "Réveillon da Villa, 30 e 31/12", precos_quartos(inv, ["VK7", "VK2", "Balcony"], villa),
-              f"{v31} de 15 suítes vendidas em 31/12.{fechadas}", "Segura o preço até a revisão de 26/12; só sobe se o mercado subir.",
+              f"{v31} de 15 suítes vendidas em 31/12.{fechadas}", "Segura o preço; só sobe se o mercado subir.",
               "bom" if (v31 or 0) >= 10 else "atencao")
     if r["degraus"]:
         ds = r["degraus"]

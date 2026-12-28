@@ -19979,7 +19979,36 @@
      "nota": "O dono recusou a gravação de 30-31/12 +5% (junto com 25-26/01). Sem explicação: nenhum degrau é gravado, em nenhuma suíte, até ele responder. O pacote da Panorâmica I de 25/12 entrou por R$ 3.074 (R$ 1.537 por noite), e não ~R$ 1.807."
     }
    ],
-   "escada_pacotes": {
+   "agenda": [
+    {
+     "em": "2026-12-26",
+     "acao": "Revisar o Réveillon do Recanto e da Villa: com menos de 4 dos 8 pacotes vendidos no Recanto, levar ao dono a proposta de novo degrau; nada desce sozinho.",
+     "feito": [
+      "2026-12-26"
+     ]
+    }
+   ],
+   "noites_fora": [
+    "2026-12-30",
+    "2026-12-31",
+    "2027-01-01",
+    "2027-01-02"
+   ],
+   "substituida_em_parte": [
+    {
+     "em": "2026-12-23",
+     "por": "dono-2026-12-23-lista-concorrentes",
+     "texto": "Vamos sempre trabalhar nessa lista de concorrentes [...] Refaça toda a precifocacao para os próximos 30 dias",
+     "parte": "01 e 02/01: preço pela lista (um degrau de +15%); 30 e 31/12 seguem nesta ordem"
+    },
+    {
+     "em": "2026-12-28",
+     "por": "dono-2026-12-28-reveillon-media-mercado",
+     "texto": "Vamos trabalhar com os preços média de mercado [...] | Maravilha, pode aprovar.",
+     "parte": "as 4 noites e a escada de +5% por pacote"
+    }
+   ],
+   "escada_pacotes_encerrada": {
     "pousada": "Recanto",
     "livres_base": {
      "2026-12-30": 13,
@@ -19995,28 +20024,7 @@
     },
     "fator_booking": 0.486,
     "fator_nota": "Só a Moinhos (o painel usa este fator no texto dela): 0,486 em 26/12, 30→01 a R$ 3.190 com 2 × R$ 3.282 enviados, por um desconto de ~15% da Booking em estadias de 2 noites ou mais. Em 21/12 era 0,575. Panorâmicas e Afrodite seguem a 0,575."
-   },
-   "agenda": [
-    {
-     "em": "2026-12-26",
-     "acao": "Revisar o Réveillon do Recanto e da Villa: com menos de 4 dos 8 pacotes vendidos no Recanto, levar ao dono a proposta de novo degrau; nada desce sozinho.",
-     "feito": [
-      "2026-12-26"
-     ]
-    }
-   ],
-   "noites_fora": [
-    "2027-01-01",
-    "2027-01-02"
-   ],
-   "substituida_em_parte": [
-    {
-     "em": "2026-12-23",
-     "por": "dono-2026-12-23-lista-concorrentes",
-     "texto": "Vamos sempre trabalhar nessa lista de concorrentes [...] Refaça toda a precifocacao para os próximos 30 dias",
-     "parte": "01 e 02/01: preço pela lista (um degrau de +15%); 30 e 31/12 seguem nesta ordem"
-    }
-   ]
+   }
   },
   {
    "id": "dono-2026-12-21-recanto-fds-jan-fev",
@@ -20674,6 +20682,133 @@
     }
    ],
    "enviado": "Envio do PriceLabs às 10:41 a 10:43 BRT de 24/12; Beds24 conferido às 10:54: 2.469 de 2.469 noites (com a correção do Natal e 05/01)"
+  },
+  {
+   "id": "dono-2026-12-28-reveillon-media-mercado",
+   "data": "2026-12-28",
+   "criada_em": "2026-12-28T19:05:00Z",
+   "texto": "Faz a varredura aí pra gente ver como é que tá o preço do Réveillon aqui em Campos do Jordão dentro da categoria dos nossos quartos. Vamos trabalhar com os preços média de mercado para que possamos fazer as reservas no padrão do nosso hotel e conseguirmos chegar ao menos de total de reservas para esse período entre o dia 30 a dia 3 aos 150 mil reais. E diga se isso é possível dentro do escopo que estamos trabalhando. | Maravilha, pode aprovar.",
+   "contexto": "Dono, 28/12: pedido ~15:20 BRT e \"Maravilha, pode aprovar.\" ~16:00 BRT, resposta a \"Posso gravar no PriceLabs os preços da tabela para as quatro suítes do Recanto, de 30/12 a 02/01, e enviar aos canais?\". Responde também à recusa de 27/12 08:02 para estas noites. Não libera a fila de janeiro, março e abril, nem a Villa.",
+   "quartos": [
+    "Q7",
+    "Q2",
+    "Double",
+    "Afrodite"
+   ],
+   "de": "2026-12-30",
+   "ate": "2027-01-02",
+   "noites": [
+    "2026-12-30",
+    "2026-12-31",
+    "2027-01-01",
+    "2027-01-02"
+   ],
+   "tipo": "preco_por_data",
+   "libera": [
+    "data",
+    "fixo",
+    "acima_15"
+   ],
+   "precos_base": {
+    "30-31/12": {
+     "Q7": 3644.28,
+     "Q2": 3651.65,
+     "Double": 3732.74,
+     "Afrodite": 4435.2
+    },
+    "01-02/01": {
+     "Q7": 2499.48,
+     "Q2": 2507.4,
+     "Double": 2522.96,
+     "Afrodite": 2906.4
+    }
+   },
+   "percentual_base": {
+    "30-31/12": {
+     "Q7": 282,
+     "Q2": 267,
+     "Double": 261,
+     "Afrodite": 164
+    },
+    "01-02/01": {
+     "Q7": 162,
+     "Q2": 152,
+     "Double": 144,
+     "Afrodite": 73
+    }
+   },
+   "publico_booking_por_noite": {
+    "30→01": {
+     "Q7": 1770,
+     "Q2": 2100,
+     "Double": 2145,
+     "Afrodite": 2551
+    },
+    "01→03": {
+     "Q7": 1215,
+     "Q2": 1440,
+     "Double": 1450,
+     "Afrodite": 1670
+    }
+   },
+   "mercado": {
+    "em": "2026-12-28T18:27Z",
+    "fonte": "Booking, quarto a quarto, suíte com hidro no quarto",
+    "30→01": {
+     "hoteis": 17,
+     "p25": 1535,
+     "mediana": 2144,
+     "media": 2462
+    },
+    "01→03": {
+     "hoteis": 23,
+     "p25": 998,
+     "mediana": 1662,
+     "media": 1853
+    }
+   },
+   "regra": "Preço na média do mercado da categoria. A escada de +5% por pacote (dono-2026-12-21-reveillon-recanto) está encerrada: venda nova não muda o preço sozinha. Nada desce sozinho. Nova mudança nestas noites só com a palavra do dono; propor a mediana (R$ 1.662) em 01→03 se 3 dos 7 pacotes venderem até 30/12.",
+   "meta": "R$ 150 mil nas duas pousadas de 30/12 a 02/01 (dono-2026-12-22-escopo-lotacao). Dito ao dono: só com os 22 pacotes vendidos; provável ~R$ 120 mil.",
+   "como_desfazer": "Voltar 30-31/12 a +244/+231/+219/+164% e 01-02/01 a +130/+121/+113/+58% (Moinhos, Panorâmica II, Panorâmica I, Afrodite).",
+   "passos": [
+    {
+     "em": "2026-12-28T19:04Z",
+     "passo": "gravado, recalculado e enviado",
+     "quartos": [
+      "Q7",
+      "Q2",
+      "Double",
+      "Afrodite"
+     ],
+     "nota": "Gravações 16:03, recálculo e sync 16:04 BRT. Antes: +244/+231/+219% em 30-31/12 e +130/+121/+113/+58% em 01-02/01."
+    }
+   ],
+   "precos_enviados": {
+    "2026-12-30": {
+     "Q7": 3644.28,
+     "Q2": 3651.65,
+     "Double": 3732.74,
+     "Afrodite": 4435.2
+    },
+    "2026-12-31": {
+     "Q7": 3644.28,
+     "Q2": 3651.65,
+     "Double": 3732.74,
+     "Afrodite": 4435.2
+    },
+    "2027-01-01": {
+     "Q7": 2499.48,
+     "Q2": 2507.4,
+     "Double": 2522.96,
+     "Afrodite": 2906.4
+    },
+    "2027-01-02": {
+     "Q7": 2499.48,
+     "Q2": 2507.4,
+     "Double": 2522.96,
+     "Afrodite": 2906.4
+    }
+   }
   }
  ]
 }

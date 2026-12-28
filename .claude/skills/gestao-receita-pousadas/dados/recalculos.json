@@ -3672,6 +3672,30 @@
    "em": "2026-12-26T12:53:33Z",
    "resultado": "ok",
    "registrado_em": "2026-12-26T12:53:33Z"
+  },
+  {
+   "quarto": "Q7",
+   "em": "2026-12-28T19:04:00Z",
+   "resultado": "ok",
+   "registrado_em": "2026-12-28T19:04:11Z"
+  },
+  {
+   "quarto": "Q2",
+   "em": "2026-12-28T19:04:00Z",
+   "resultado": "ok",
+   "registrado_em": "2026-12-28T19:04:11Z"
+  },
+  {
+   "quarto": "Double",
+   "em": "2026-12-28T19:04:00Z",
+   "resultado": "ok",
+   "registrado_em": "2026-12-28T19:04:11Z"
+  },
+  {
+   "quarto": "Afrodite",
+   "em": "2026-12-28T19:04:00Z",
+   "resultado": "ok",
+   "registrado_em": "2026-12-28T19:04:11Z"
   }
  ]
 }

@@ -100,10 +100,14 @@ def quadro(ordens, inv, res, hoje, curva, cfg, fp, meses=()):
     rec, nd = receita_do_mes(res, hoje)
     mn = curva["minimo_alta"]
     alta = hoje.month in mn["meses"]
-    meta = mn["Recanto"] + mn["Villa"] if alta else curva["meta_mes"]
+    mm = curva.get("minimo_mes") or {}
+    novo = bool(mm) and hoje.isoformat()[:7] >= mm["de"]  # dono, 28/12: mínimo de todo mês, com 60% de lotação
+    meta = mm["Recanto"] + mm["Villa"] if novo else mn["Recanto"] + mn["Villa"] if alta else curva["meta_mes"]
     linha("meta", "Meta do mês" + (", alta temporada" if alta else ""), pv.reais(meta),
           f"{MES[hoje.month - 1].capitalize()} tem {pv.reais(rec)} em reservas confirmadas, no mês inteiro. De 01/11 a 20/12 a média foi "
           f"{pv.reais(curva['atingido_30_dias']['receita'])} a cada 30 dias.",
+          (f"De janeiro de 2027 em diante: no mínimo {pv.reais(mm['Recanto'])} no Recanto e {pv.reais(mm['Villa'])} na Villa por mês, "
+           f"com {mm['ocupacao']:.0%} de lotação. Objetivo da alta: {pv.reais(mn['Recanto'])} e {pv.reais(mn['Villa'])}.") if mm else
           f"Alta (dezembro, janeiro, junho, julho e agosto): no mínimo {pv.reais(mn['Recanto'])} no Recanto e {pv.reais(mn['Villa'])} na "
           f"Villa. Mês comum: {pv.reais(curva['meta_mes'])} nas duas.",
           "bom" if rec >= 0.95 * meta else "atencao" if rec >= 0.7 * meta else "ruim")
@@ -111,12 +115,13 @@ def quadro(ordens, inv, res, hoje, curva, cfg, fp, meses=()):
     if prox:
         ms = [m for m in prox if m["mes"] == prox[0]["mes"]]
         nome = MES[int(prox[0]["mes"][5:]) - 1]
-        linha("alta-proxima", f"{nome.capitalize()}, alta temporada",
+        linha("alta-proxima", f"{nome.capitalize()}, meta mínima",
               " · ".join(f"{m['pousada']} {pv.reais(m['meta_receita_mes'])}" for m in ms),
               " ".join(f"{m['pousada']}: {pv.reais(m['receita_livro'])} no livro; cada noite que falta precisa render "
                        f"{pv.reais(m['diaria_necessaria'])} e hoje rende {pv.reais(m['diaria_de_hoje'])}." for m in ms
                        if m.get("diaria_necessaria") and m.get("diaria_de_hoje")),
-              "Valor da reserva por noite, já com os descontos da Booking e antes da comissão, se a lotação chegar à meta (67% a 70%).",
+              f"Valor da reserva por noite, já com os descontos da Booking e antes da comissão, se a lotação chegar à meta ({mm['ocupacao']:.0%})."
+              if mm else "Valor da reserva por noite, já com os descontos da Booking e antes da comissão, se a lotação chegar à meta (67% a 70%).",
               "ruim" if any((m.get("diaria_necessaria") or 0) > 1.25 * (m.get("diaria_de_hoje") or 1e9) for m in ms) else "atencao")
     lista = ordens.get(LISTA) or {}
     na_lista = [s for s in lista.get("noites") or [] if hoje.isoformat() < s <= (hoje + dt.timedelta(30)).isoformat()]

@@ -11427,6 +11427,13 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **Plano pela lista (validado, sem gravar):** Moinhos 04/01 R$ 516 → 620 e King Spa 7 07/01 R$ 794 → 960, ao público.
 - **Painel:** 9 arquivos novos e as 10 seções com a hora de 19:56. Corrigido na origem: a receita contava 8 reservas canceladas e 2 repetidas (Réveillon R$ 81,8 mil → R$ 73,3 mil; dezembro R$ 328,4 mil → R$ 319,3 mil). 5 testes novos; 721 no total, todos passam.
 
+## 28/12/2026, 20:50 — Meta nova do dono (R$ 250 mil e R$ 200 mil com 60%) e estratégia, sem gravação de preço
+- Dono: "Concordo com o nosso grupo de concorrentes. Qual a melhor estratégia para atingirmos o alvo mínimo de R$200 mil na vila e 250 na Recanto dos Moinhos? Com uma estratégia de lotação de 60%." Ordem `dono-2026-12-28-meta-60` (não libera preço).
+- Meta mínima de todo mês desde janeiro de 2027 em `curva_propria.json` → `minimo_mes`; o painel mostra na atualização de 29/12, 07:53. Os R$ 300 mil e R$ 250 mil de 21/12 ficam como objetivo da alta.
+- Estratégia em `estrategia-60-por-cento-2026-12-28.md`, corrigida por três revisores. A 60% faltam ~40% de diária; mês comum pede 70% a 72%. Janeiro deve fechar em R$ 140 a 195 mil (Recanto) e R$ 135 a 205 mil (Villa).
+- Etapa 1 pronta, sem gravar: King Spa 7 e 2, domingo a quinta de 05 a 31/01, R$ 598-760 → R$ 744-833 ao hóspede. Espera o sim.
+- Como desfazer: apagar a ordem e o bloco `minimo_mes`.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

@@ -375,10 +375,14 @@ for m in meses:
         receita = rec_mes.get((m, pz), 0.0)
         rec_alvo, occ_alvo = alvo_mes(m, pz)
         # meta em vigor: a maior entre o plano de 21/12 (por tipo de noite) e o plano de 24 meses (altas temporadas)
-        # e, na alta temporada, o mínimo que o dono fixou (21/12: Recanto R$ 300 mil, Villa R$ 250 mil)
+        # e o mínimo que o dono fixou: de janeiro de 2027 em diante, R$ 250 mil no Recanto e R$ 200 mil na Villa com 60% de
+        # lotação (28/12); antes disso, só na alta temporada (21/12: R$ 300 mil e R$ 250 mil)
         alta = int(m[5:]) in curva["minimo_alta"]["meses"]
-        minimo = curva["minimo_alta"][pz] if alta else None
+        mm_ = curva.get("minimo_mes") or {}
+        novo = bool(mm_) and m >= mm_["de"]
+        minimo = mm_[pz] if novo else curva["minimo_alta"][pz] if alta else None
         rec_mes_meta = round(max(rec_alvo, mt.get("receita_alvo") or 0, minimo or 0))
+        occ_meta = mm_["ocupacao"] if novo and rec_mes_meta == minimo else max(occ_alvo, mt.get("ocupacao_alvo") or 0)
         rec_mes_base = round(max(rec_alvo * curva["base_mes"] / curva["meta_mes"], base.get("receita") or 0))
         pub_sem = media([r[f"{k}_publico_hidro"] for r in ds if r["tipo"] == "semana"])
         pub_fds = media([r[f"{k}_publico_hidro"] for r in ds if r["tipo"] == "fim de semana"])
@@ -386,7 +390,7 @@ for m in meses:
         blocos[pz] = {
             "mes": m, "rotulo": rotulo_mes(m), "pousada": pz, "chave": f"{m}|{pz}", "dias": len(ds),
             "oferta": ofer, "vendidas": vend, "ocupacao": round(vend / ofer, 4) if ofer else None,
-            "meta_ocupacao": round(max(occ_alvo, mt.get("ocupacao_alvo") or 0), 4), "base_ocupacao": base.get("ocupacao"),
+            "meta_ocupacao": round(occ_meta, 4), "base_ocupacao": base.get("ocupacao"),
             "ritmo_ocupacao": ritmo([dt.date.fromisoformat(r["data"]) for r in ds], pz), "gap_ritmo": None,
             "receita_livro": round(receita), "noites_livro": nts_mes.get((m, pz), 0),
             "meta_receita": None,
@@ -439,7 +443,7 @@ for m in meses:
     tot["gap_ritmo"] = round(tot["ocupacao"] - tot["ritmo_ocupacao"], 4) if tot["ocupacao"] is not None and rt else None
     tot["gap_ocupacao"] = round(tot["ocupacao"] - tot["meta_ocupacao"], 4) if tot["ocupacao"] is not None and tot["meta_ocupacao"] is not None else None
     tot["alta"] = r_["alta"]
-    tot["minimo_alta"] = r_["minimo_alta"] + v_["minimo_alta"] if r_["alta"] else None
+    tot["minimo_alta"] = r_["minimo_alta"] + v_["minimo_alta"] if r_["minimo_alta"] else None
     diarias(tot)
     tot["atingimento_receita"] = round(tot["receita_livro"] / tot["meta_receita"], 4) if tot.get("meta_receita") else None
     for k in ("preco_hidro", "publico_hidro", "publico_semana", "publico_fds", "preco_entrada", "adr_meta_enviada"):

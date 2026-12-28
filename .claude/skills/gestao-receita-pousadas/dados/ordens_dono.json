@@ -20809,6 +20809,32 @@
      "Afrodite": 2906.4
     }
    }
+  },
+  {
+   "id": "dono-2026-12-28-meta-60",
+   "data": "2026-12-28",
+   "criada_em": "2026-12-28T23:40:00Z",
+   "texto": "Concordo com o nosso grupo de concorrentes. Qual a melhor estratégia para atingirmos o alvo mínimo de R$200 mil na vila e 250 na Recanto dos Moinhos? Com uma estratégia de lotação de 60%.",
+   "contexto": "Dono, 28/12, ~20:20 BRT. Lido como meta mínima por mês e por pousada, valor da reserva antes da comissão, a partir de janeiro de 2027, com 60% de lotação. Confirma a lista de 19 concorrentes de 23/12. Passa a ser a meta mínima no lugar dos R$ 300 mil e R$ 250 mil de 21/12 (dono-2026-12-21-meta-alta), que ficam como objetivo maior da alta temporada. É pergunta de estratégia: NÃO aprova gravação de preço.",
+   "quartos": [
+    "Q7",
+    "Double",
+    "Afrodite",
+    "Q2",
+    "VK7",
+    "VK2",
+    "Balcony"
+   ],
+   "de": "2027-01-01",
+   "ate": "2028-12-31",
+   "tipo": "acompanhamento",
+   "libera": [],
+   "minimo_mes": {
+    "Recanto": 250000,
+    "Villa": 200000
+   },
+   "ocupacao": 0.6,
+   "nota": "É meta de receita: não muda preço, piso nem limite de segurança sozinha. Estratégia em pricelabs/estrategia-60-por-cento-2026-12-28.md; a escada de preço nova espera o sim do dono."
   }
  ]
 }

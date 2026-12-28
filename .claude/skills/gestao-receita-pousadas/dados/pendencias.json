@@ -2397,6 +2397,30 @@
       "atualizado_em": "2026-12-28",
       "id": "recanto-chegada-3112-2812",
       "texto": "A chegada em 31/12 está fechada no Recanto (regra do dono de 03/11: Ano Novo só 30→01 ou 30→03). Em 28/12 19:53 sobram 8 suítes em 31/12 (Moinhos 2, Panorâmica II 1, Panorâmica I 4, Afrodite 1) e a Booking não mostra o Recanto para quem chega no dia 31. PROPOSTA ao dono: abrir a chegada em 31/12 com saída em 03/01. Tela do Beds24: Inventory → Calendar, 31/12, 4 suítes do Recanto, Override de \"No check-in or check-out\" para \"No check-out\" (a Afrodite vai pelo PriceLabs). A estadia mínima de 2 noites e a saída fechada em 02/01 ficam."
+    },
+    {
+      "responsavel": "dono",
+      "desde": "2026-12-28",
+      "urgencia": 1,
+      "atualizado_em": "2026-12-28",
+      "id": "meta60-etapa1-king-spa-2812",
+      "texto": "Meta de R$ 250 mil (Recanto) e R$ 200 mil (Villa) com 60%: etapa 1 pronta e SEM gravar, à espera do sim do dono. King Spa 7 e 2 de domingo a quinta, 05 a 31/01 (29 datas), da base da lista para os 25% mais baratos: R$ 598-760 → R$ 744-833 ao hóspede; só sobe; teto da tarifa antiga respeitado. Refazer com o inventário do dia antes de gravar. As outras etapas e o freio estão em pricelabs/estrategia-60-por-cento-2026-12-28.md."
+    },
+    {
+      "responsavel": "skill",
+      "desde": "2026-12-28",
+      "urgencia": 2,
+      "atualizado_em": "2026-12-28",
+      "id": "curva-so-reserva-firme-2812",
+      "texto": "Ao refazer a curva própria em 04/01, usar só reserva firme no dia 0: a curva de 21/12 conta reservas canceladas depois da noite (Recanto sexta e sábado 87,5% na curva contra 81,2% firmes; Villa semana 60,4% contra 51,5%). Usar também o Airbnb pelo valor bruto (o rental_revenue dele já vem sem ~18% de comissão)."
+    },
+    {
+      "responsavel": "skill",
+      "desde": "2026-12-28",
+      "urgencia": 2,
+      "atualizado_em": "2026-12-28",
+      "id": "meta60-etapa2-0401-2812",
+      "texto": "04/01: com a medição da base, levar ao dono a etapa 2 da meta 60 (Panorâmicas e Afrodite de domingo a quinta para os 25% mais baratos, ~R$ 640 → ~R$ 770 ao hóspede; desfaz quase todo o 'Descer 10% semana' de 18/12) e a regra dos últimos 3 dias (noite com 40% ou mais vendido não volta à base). Parâmetro novo precisa de data de início e fim: sem isso muda fevereiro e março junto."
     }
   ],
   "versao": "2026-11-12T13"

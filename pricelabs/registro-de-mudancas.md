@@ -11362,6 +11362,16 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **King Spa 2:** o desconto de 23,6% na Booking continua (30/12→01/01 a R$ 3.141,51). Nome, id e preço das duas pousadas conferem no resto; Recanto em 29/12 a partir de R$ 1.097 (razão 0,575).
 - **Plano pela lista:** nenhum preço a mudar nas noites com movimento.
 
+## 28/12/2026, 13:53 — Rotina leve, sem gravação; overbooking na King Spa 2 hoje
+- **⚠️ Overbooking na King Spa 2 em 28/12:** 3 reservas para 2 unidades (98255024 e 98260273 da Booking; 98256925 direta). Hóspedes diferentes, sem duplicidade. Saída: passar a 98260273 para a última King Spa 7, que às 13:55 ainda estava à venda na Booking.
+- **⚠️ Reservas da Booking entrando em lote na Villa:** 4 no mesmo segundo às 11:52 e 1 às 13:44, já confirmadas, como em 15 e 21/12. Parecem importação manual; pedida a comparação da extranet com o Beds24.
+- **Novas:** King Spa 7 30/12→03/01, 03→05/01 e 11→12/01, King Spa 2 28→29/12 (2), Panorâmica I 30/12→01/01, Moinhos 28→29/12 e Mansão 26→27/01 (Booking); King Spa 7 30/12→01/01 e King Spa 2 28→30/12 (diretas).
+- **Cancelada:** Panorâmica I 31/12→03/01 (Airbnb, R$ 3.327, reservada em 28/08). As outras 12 "alteradas" são reservas antigas reabertas pela equipe, sem efeito nas noites livres.
+- **Ocupadas (de 31):** 28/12 26 (com a excedente); 29/12 11; 30/12 16; 31/12 25 (3 são Mansões fechadas); 01/01 14; 02/01 12; 03/01 12; 04/01 14.
+- **Réveillon (30/12 a 02/01):** 63 noites, ~R$ 80 mil (estimativa: valores das novas ainda não importados). Restam Moinhos 1, Panorâmica II 1, Panorâmica I 2, Afrodite 1 e King Spa 2 1.
+- **King Spa 2:** segue com o desconto de 23,6% na Booking (30/12→01/01 a R$ 3.141,51).
+- **Plano pela lista (sem gravar):** 03/01 Moinhos 614→664 e King Spa 7 874→1.054; 04/01 Moinhos 516→592 e King Spa 7 1.001→1.180; 11/01 King Spa 7 660→640.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

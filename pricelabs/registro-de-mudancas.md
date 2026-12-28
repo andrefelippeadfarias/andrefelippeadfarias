@@ -11402,6 +11402,13 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **Equipe no Beds24 desde 15:24:** a 92416976 (Mansão 31/12, a cópia) foi cancelada às 15:33 e a 96923919 (30/12→01/01) passou da Mansão para a King Spa 2: 31/12 da Mansão sem excesso. Cancelada a Moinhos 27→29/12 (98224411, Booking) às 15:46.
 - **Desfazer:** 30-31/12 a +244/+231/+219% e 01-02/01 a +130/+121/+113/+58% (Moinhos, Panorâmica II, Panorâmica I, Afrodite).
 
+## 28/12/2026, 16:07 — Conferência pedida pelo dono: a Villa mudou?
+- **Pergunta (literal):** "Verifique também se você fez isso na Vila Doce Amor ou só fez na Recanto dos Moinhos."
+- **Só no Recanto.** O log do PriceLabs de hoje tem 4 gravações, todas do Recanto; os preços da Villa no Beds24 de 30/12 a 02/01 são os mesmos de antes.
+- **Villa 30→01:** nada à venda na Booking. King Spa 7 e King Spa 2 lotadas em 31/12; Mansão com 5 reservas para 6 suítes e 3 fechadas à mão.
+- **Villa 01→03 na Booking, por noite:** King Spa 7 R$ 1.929 (3 livres), King Spa 2 R$ 1.748 (1), Mansão R$ 1.556 (6). Média do mercado: R$ 1.853 com hidro e R$ 1.441 sem. A Mansão já está no limite de R$ 800 líquidos (R$ 2.054 enviados): não desce sem o dono mudar o limite.
+- **Booking do Recanto às 16:07:** Panorâmica II (30→01 R$ 4.200,53; 01→03 R$ 2.883,55) e Afrodite (01→03 R$ 3.342,48) já com o preço novo; Moinhos e Panorâmica I ainda com o antigo, 3 minutos depois do envio. Conferir às 16:53.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

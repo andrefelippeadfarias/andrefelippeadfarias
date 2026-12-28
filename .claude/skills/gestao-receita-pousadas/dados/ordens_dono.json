@@ -16684,7 +16684,8 @@
       "2026-12-24",
       "2026-12-25",
       "2026-12-26",
-      "2026-12-27"
+      "2026-12-27",
+      "2026-12-28"
      ]
     }
    ],
@@ -16803,6 +16804,19 @@
      },
      "mediana": 2942,
      "leitura": "Mesmos 6 hotéis contra 26/12: 4 iguais, 1 subiu (Carballo +12%) e 1 baixou (Recanto Feliz -30%). Ascona e Impera fora da busca. Mediana de 48 hotéis: R$ 1.471 por noite em 30→01 (p25 R$ 1.040, p75 R$ 1.834) e R$ 1.418 em 30→02. Sem alta geral: a Villa não sobe."
+    },
+    {
+     "em": "2026-12-28T10:54Z",
+     "estadia": "30/12→01/01, total de 2 noites, com hidro (lista de 50)",
+     "hoteis": {
+      "Geada de Campos": 2453.61,
+      "Estoril": 6054.48,
+      "Nacional Inn": 3151.8,
+      "vila grega": 2945,
+      "Carballo": 5223.1
+     },
+     "mediana": 2950,
+     "leitura": "Mesmos 5 hotéis contra 27/12: 3 iguais e 2 baixaram (vila grega -11%, Geada -1%). Recanto Feliz, Ascona e Impera fora da busca. Mediana de 48 hotéis: R$ 1.475 por noite em 30→01 (p25 R$ 808, p75 R$ 1.899), R$ 1.265 em 30→03, R$ 1.947 em 31→01 (1 noite) e R$ 987 em 01→03. A Villa não sobe. A King Spa 2 caiu 23,6% só na Booking (R$ 4.113 → R$ 3.142)."
     }
    ],
    "nota_medicao": "22/12: a referência de R$ 2.541 (âncora de 04/12) é por noite, e a leitura de 21/12 a comparou com o total de 2 noites. A decisão não muda (nada subiu), mas a comparação certa é por noite e com os mesmos hotéis."
@@ -19840,8 +19854,10 @@
      "toda": 0,
      "acao": "Medir na Booking as suítes com hidro dos próximos 4 fins de semana e atualizar a âncora de mercado (mais de 10 dias não decide preço).",
      "feito": [
-      "2026-12-21"
-     ]
+      "2026-12-21",
+      "2026-12-28"
+     ],
+     "resultado": "28/12, hidro por noite (p25 / mediana / p75, 49 hotéis): 08→10/01 657 / 1.033 / 1.328; 15→17/01 644 / 888 / 1.170; 22→24/01 642 / 955 / 1.186; 29→31/01 590 / 888 / 1.170. Recanto a partir de 763, 795, 1.113 e 851."
     },
     {
      "em": "2027-01-04",
@@ -20276,7 +20292,11 @@
     },
     {
      "em": "2026-12-28",
-     "acao": "Réveillon: livro contra R$ 115 mil. Abaixo disso, rever 01 e 02/01 (com 7 ou mais dos 10 pacotes do Recanto livres) e pedir o sim para abrir a chegada em 31/12."
+     "acao": "Réveillon: livro contra R$ 115 mil. Abaixo disso, rever 01 e 02/01 (com 7 ou mais dos 10 pacotes do Recanto livres) e pedir o sim para abrir a chegada em 31/12.",
+     "feito": [
+      "2026-12-28"
+     ],
+     "resultado": "Livro ~R$ 70 mil (R$ 62,3 mil com valor em 50 noites + ~R$ 8,3 mil estimados em 8 noites ainda sem valor) contra R$ 115 mil: abaixo. Recanto com 5 pacotes livres (menos de 7): 01-02/01 fica como está. Proposta ao dono: abrir a chegada na Villa em 01/01, reabrir as 3 Mansões de 31/12 e abrir a chegada em 31/12."
     }
    ],
    "como_desfazer": "Apagar esta ordem: some a meta do Réveillon da agenda; nenhum preço muda.",
@@ -20420,7 +20440,11 @@
    "agenda": [
     {
      "toda": 0,
-     "acao": "Reler a lista do dono nos próximos 30 dias (references/lista-dono.md) e refazer a âncora e o plano."
+     "acao": "Reler a lista do dono nos próximos 30 dias (references/lista-dono.md) e refazer a âncora e o plano.",
+     "feito": [
+      "2026-12-28"
+     ],
+     "resultado": "28/12: 20 estadias, 19 hotéis. O mercado quase não mudou; a Figueira da Serra baixou de R$ 2.832 para R$ 1.917 nos fins de semana de janeiro e a mediana de fim de semana caiu de ~2.350-2.440 para 1.917. Plano da semana com 413 datas, validado, sem gravar."
     },
     {
      "toda": 3,

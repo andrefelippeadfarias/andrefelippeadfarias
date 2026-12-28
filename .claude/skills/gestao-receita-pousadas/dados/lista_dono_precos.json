@@ -1,6 +1,6 @@
 {
  "_doc": "Preços públicos da lista do dono lidos na Booking (2 adultos, sem login). 'a_partir_de': menor preço do hotel por estadia; 'hidro': suíte com hidro e quarto sem hidro mais baratos em 11 estadias (24→25, 25→27, 27→29, 29→30/12, 30/12→01/01, 01→03, 05→06, 08→10, 12→13, 15→17 e 19→20/01). Usado por scripts/lista_dono.py.",
- "lido_em": "2026-12-27T10:54Z",
+ "lido_em": "2026-12-28T10:55Z",
  "a_partir_de": [
   {
    "checkin": "2026-12-24",
@@ -339,7 +339,7 @@
    "hoteis": [
     {
      "id": 13952548,
-     "total": 1572.66,
+     "total": 1937.93,
      "taxas_fora": 0,
      "nota": 9.7
     },
@@ -383,7 +383,7 @@
      "id": 266611,
      "total": 1114.89,
      "taxas_fora": 10,
-     "nota": 9.5
+     "nota": 9.4
     }
    ]
   },
@@ -481,7 +481,7 @@
      "id": 266611,
      "total": 1114.89,
      "taxas_fora": 10,
-     "nota": 9.5
+     "nota": 9.4
     }
    ]
   },
@@ -559,13 +559,13 @@
     },
     {
      "id": 586142,
-     "total": 4877.82,
+     "total": 4534.38,
      "taxas_fora": 0,
      "nota": 9.4
     },
     {
      "id": 568623,
-     "total": 2399,
+     "total": 2598,
      "taxas_fora": 0,
      "nota": null
     },
@@ -602,7 +602,7 @@
     },
     {
      "id": 1099879,
-     "total": 2079.2,
+     "total": 2005.6,
      "taxas_fora": 0,
      "nota": 9.2
     },
@@ -639,13 +639,13 @@
     },
     {
      "id": 586142,
-     "total": 4868.1,
+     "total": 4534.38,
      "taxas_fora": 0,
      "nota": 9.4
     },
     {
      "id": 568623,
-     "total": 1400,
+     "total": 1049,
      "taxas_fora": 0,
      "nota": null
     },
@@ -688,7 +688,7 @@
     },
     {
      "id": 1099879,
-     "total": 1429.45,
+     "total": 1378.85,
      "taxas_fora": 0,
      "nota": 9.2
     },
@@ -763,7 +763,7 @@
      "id": 266611,
      "total": 1048.66,
      "taxas_fora": 10,
-     "nota": 9.5
+     "nota": 9.4
     }
    ]
   },
@@ -810,13 +810,13 @@
     },
     {
      "id": 379227,
-     "total": 205.8,
+     "total": 368.68,
      "taxas_fora": 0,
      "nota": null
     },
     {
      "id": 330727,
-     "total": 624,
+     "total": 396,
      "taxas_fora": 0,
      "nota": null
     }
@@ -885,7 +885,7 @@
      "id": 266611,
      "total": 1114.89,
      "taxas_fora": 10,
-     "nota": 9.5
+     "nota": 9.4
     }
    ]
   },
@@ -896,14 +896,14 @@
    "hoteis": [
     {
      "id": 9797293,
-     "total": 392.63,
+     "total": 412.25,
      "taxas_fora": 0,
      "nota": null
     },
     {
      "id": 9221250,
-     "total": 270,
-     "taxas_fora": 74.25,
+     "total": 460,
+     "taxas_fora": 116.01,
      "nota": 8.3
     },
     {
@@ -938,13 +938,13 @@
     },
     {
      "id": 379227,
-     "total": 205.8,
+     "total": 307.23,
      "taxas_fora": 0,
      "nota": null
     },
     {
      "id": 330727,
-     "total": 360,
+     "total": 379.5,
      "taxas_fora": 0,
      "nota": null
     }
@@ -1013,7 +1013,7 @@
      "id": 266611,
      "total": 1114.89,
      "taxas_fora": 10,
-     "nota": 9.5
+     "nota": 9.4
     }
    ]
   },
@@ -1030,8 +1030,8 @@
     },
     {
      "id": 9221250,
-     "total": 260,
-     "taxas_fora": 72.05,
+     "total": 290,
+     "taxas_fora": 78.64,
      "nota": 8.3
     },
     {
@@ -1066,7 +1066,7 @@
     },
     {
      "id": 379227,
-     "total": 245.7,
+     "total": 333.45,
      "taxas_fora": 0,
      "nota": null
     },
@@ -1141,7 +1141,7 @@
      "id": 266611,
      "total": 2814.82,
      "taxas_fora": 20,
-     "nota": 9.5
+     "nota": 9.4
     }
    ]
   },
@@ -1176,8 +1176,8 @@
     },
     {
      "id": 7505893,
-     "total": 2831.76,
-     "taxas_fora": 293.18,
+     "total": 1916.58,
+     "taxas_fora": 201.66,
      "nota": 9.3
     },
     {
@@ -1194,7 +1194,7 @@
     },
     {
      "id": 379227,
-     "total": 614.6,
+     "total": 834.1,
      "taxas_fora": 0,
      "nota": null
     },
@@ -1269,7 +1269,7 @@
      "id": 266611,
      "total": 1114.89,
      "taxas_fora": 10,
-     "nota": 9.5
+     "nota": 9.4
     }
    ]
   },
@@ -1310,7 +1310,7 @@
     },
     {
      "id": 379227,
-     "total": 170.1,
+     "total": 279.3,
      "taxas_fora": 0,
      "nota": null
     },
@@ -1385,7 +1385,7 @@
      "id": 266611,
      "total": 1114.89,
      "taxas_fora": 10,
-     "nota": 9.5
+     "nota": 9.4
     }
    ]
   },
@@ -1438,7 +1438,7 @@
     },
     {
      "id": 379227,
-     "total": 170.1,
+     "total": 230.85,
      "taxas_fora": 0,
      "nota": null
     },
@@ -1513,7 +1513,7 @@
      "id": 266611,
      "total": 1114.89,
      "taxas_fora": 10,
-     "nota": 9.5
+     "nota": 9.4
     }
    ]
   },
@@ -1566,7 +1566,7 @@
     },
     {
      "id": 379227,
-     "total": 170.1,
+     "total": 230.85,
      "taxas_fora": 0,
      "nota": null
     },
@@ -1641,7 +1641,7 @@
      "id": 266611,
      "total": 2814.82,
      "taxas_fora": 20,
-     "nota": 9.5
+     "nota": 9.4
     }
    ]
   },
@@ -1658,8 +1658,8 @@
     },
     {
      "id": 9221250,
-     "total": 830,
-     "taxas_fora": 212.23,
+     "total": 1090,
+     "taxas_fora": 269.38,
      "nota": 8.3
     },
     {
@@ -1676,8 +1676,8 @@
     },
     {
      "id": 7505893,
-     "total": 2831.76,
-     "taxas_fora": 293.18,
+     "total": 1916.58,
+     "taxas_fora": 201.66,
      "nota": 9.3
     },
     {
@@ -1694,7 +1694,7 @@
     },
     {
      "id": 379227,
-     "total": 614.6,
+     "total": 834.1,
      "taxas_fora": 0,
      "nota": null
     },
@@ -1769,7 +1769,7 @@
      "id": 266611,
      "total": 1114.89,
      "taxas_fora": 10,
-     "nota": 9.5
+     "nota": 9.4
     }
    ]
   },
@@ -1810,7 +1810,7 @@
     },
     {
      "id": 379227,
-     "total": 189,
+     "total": 279.3,
      "taxas_fora": 0,
      "nota": null
     },
@@ -1885,7 +1885,7 @@
      "id": 266611,
      "total": 1114.89,
      "taxas_fora": 10,
-     "nota": 9.5
+     "nota": 9.4
     }
    ]
   },
@@ -1938,7 +1938,7 @@
     },
     {
      "id": 379227,
-     "total": 170.1,
+     "total": 230.85,
      "taxas_fora": 0,
      "nota": null
     },
@@ -2013,7 +2013,7 @@
      "id": 266611,
      "total": 1114.89,
      "taxas_fora": 10,
-     "nota": 9.5
+     "nota": 9.4
     }
    ]
   },
@@ -2066,7 +2066,7 @@
     },
     {
      "id": 379227,
-     "total": 170.1,
+     "total": 230.85,
      "taxas_fora": 0,
      "nota": null
     },
@@ -2141,7 +2141,7 @@
      "id": 266611,
      "total": 2814.82,
      "taxas_fora": 20,
-     "nota": 9.5
+     "nota": 9.4
     }
    ]
   },
@@ -2152,7 +2152,7 @@
    "hoteis": [
     {
      "id": 9797293,
-     "total": 1517.85,
+     "total": 1593.75,
      "taxas_fora": 0,
      "nota": null
     },
@@ -2176,8 +2176,8 @@
     },
     {
      "id": 7505893,
-     "total": 3719.46,
-     "taxas_fora": 381.95,
+     "total": 2275.93,
+     "taxas_fora": 237.59,
      "nota": 9.3
     },
     {
@@ -2194,7 +2194,7 @@
     },
     {
      "id": 379227,
-     "total": 685.3,
+     "total": 930.05,
      "taxas_fora": 0,
      "nota": null
     },
@@ -2209,226 +2209,500 @@
   {
    "checkin": "2027-01-24",
    "checkout": "2027-01-25",
+   "grupo": "G1",
    "hoteis": [
     {
-     "id": 9797293,
-     "total": 392.63
-    },
-    {
-     "id": 9221250,
-     "total": 289
-    },
-    {
-     "id": 7601403,
-     "total": 499
-    },
-    {
-     "id": 7505893,
-     "total": 1693.05
-    },
-    {
-     "id": 390598,
-     "total": 566.39
-    },
-    {
-     "id": 330727,
-     "total": 327.75
-    },
-    {
      "id": 16083652,
-     "total": 1529.1
+     "total": 1529.1,
+     "taxas_fora": 200,
+     "nota": 9.8
     },
     {
      "id": 13952548,
-     "total": 1092.29
+     "total": 1092.29,
+     "taxas_fora": 0,
+     "nota": 9.7
     },
     {
      "id": 1074675,
-     "total": 1218.35
+     "total": 1218.35,
+     "taxas_fora": 121.84,
+     "nota": 9.7
     },
     {
      "id": 586142,
-     "total": 809.1
+     "total": 809.1,
+     "taxas_fora": 0,
+     "nota": 9.4
     },
     {
      "id": 568623,
-     "total": 250
+     "total": 250,
+     "taxas_fora": 0,
+     "nota": null
     },
     {
      "id": 461243,
-     "total": 1296.75
+     "total": 1296.75,
+     "taxas_fora": 0,
+     "nota": 9.2
     },
     {
      "id": 348210,
-     "total": 1445
+     "total": 1445,
+     "taxas_fora": 0,
+     "nota": 9.8
     },
     {
      "id": 319979,
-     "total": 979
+     "total": 979,
+     "taxas_fora": 0,
+     "nota": null
     },
     {
      "id": 282062,
-     "total": 1133.44
+     "total": 1133.44,
+     "taxas_fora": 0,
+     "nota": 9.6
     },
     {
      "id": 266611,
-     "total": 1114.89
+     "total": 1114.89,
+     "taxas_fora": 10,
+     "nota": 9.4
+    }
+   ]
+  },
+  {
+   "checkin": "2027-01-24",
+   "checkout": "2027-01-25",
+   "grupo": "G2",
+   "hoteis": [
+    {
+     "id": 9797293,
+     "total": 392.63,
+     "taxas_fora": 0,
+     "nota": null
+    },
+    {
+     "id": 9221250,
+     "total": 295,
+     "taxas_fora": 79.74,
+     "nota": 8.3
+    },
+    {
+     "id": 7601403,
+     "total": 499,
+     "taxas_fora": 100,
+     "nota": null
+    },
+    {
+     "id": 7505893,
+     "total": 1693.05,
+     "taxas_fora": 174.31,
+     "nota": 9.3
+    },
+    {
+     "id": 390598,
+     "total": 566.39,
+     "taxas_fora": 0,
+     "nota": 9.1
+    },
+    {
+     "id": 379227,
+     "total": 256.5,
+     "taxas_fora": 0,
+     "nota": null
+    },
+    {
+     "id": 330727,
+     "total": 327.75,
+     "taxas_fora": 0,
+     "nota": null
     }
    ]
   },
   {
    "checkin": "2027-01-26",
    "checkout": "2027-01-27",
+   "grupo": "G1",
    "hoteis": [
     {
      "id": 16083652,
-     "total": 1529.1
+     "total": 1529.1,
+     "taxas_fora": 200,
+     "nota": 9.8
     },
     {
      "id": 13952548,
-     "total": 1092.29
+     "total": 1092.29,
+     "taxas_fora": 0,
+     "nota": 9.7
     },
     {
      "id": 1074675,
-     "total": 882.62
+     "total": 882.62,
+     "taxas_fora": 88.26,
+     "nota": 9.7
     },
     {
      "id": 586142,
-     "total": 809.1
+     "total": 809.1,
+     "taxas_fora": 0,
+     "nota": 9.4
     },
     {
      "id": 568623,
-     "total": 250
+     "total": 250,
+     "taxas_fora": 0,
+     "nota": null
     },
     {
      "id": 461243,
-     "total": 1296.75
+     "total": 1296.75,
+     "taxas_fora": 0,
+     "nota": 9.2
     },
     {
      "id": 348210,
-     "total": 1290
+     "total": 1290,
+     "taxas_fora": 0,
+     "nota": 9.8
     },
     {
      "id": 319979,
-     "total": 979
+     "total": 979,
+     "taxas_fora": 0,
+     "nota": null
     },
     {
      "id": 282062,
-     "total": 1133.44
+     "total": 1133.44,
+     "taxas_fora": 0,
+     "nota": 9.6
     },
     {
      "id": 266611,
-     "total": 1114.89
-    },
+     "total": 1114.89,
+     "taxas_fora": 10,
+     "nota": 9.4
+    }
+   ]
+  },
+  {
+   "checkin": "2027-01-26",
+   "checkout": "2027-01-27",
+   "grupo": "G2",
+   "hoteis": [
     {
      "id": 9797293,
-     "total": 392.63
+     "total": 392.63,
+     "taxas_fora": 0,
+     "nota": null
     },
     {
      "id": 9221250,
-     "total": 289
+     "total": 295,
+     "taxas_fora": 79.74,
+     "nota": 8.3
     },
     {
      "id": 7646879,
-     "total": 368.55
+     "total": 368.55,
+     "taxas_fora": 0,
+     "nota": 9.3
     },
     {
      "id": 7601403,
-     "total": 499
+     "total": 499,
+     "taxas_fora": 100,
+     "nota": null
     },
     {
      "id": 7505893,
-     "total": 1002.4
+     "total": 1002.4,
+     "taxas_fora": 105.24,
+     "nota": 9.3
     },
     {
      "id": 1099879,
-     "total": 413.65
+     "total": 413.65,
+     "taxas_fora": 0,
+     "nota": 9.2
     },
     {
      "id": 390598,
-     "total": 566.39
+     "total": 566.39,
+     "taxas_fora": 0,
+     "nota": 9.1
+    },
+    {
+     "id": 379227,
+     "total": 256.5,
+     "taxas_fora": 0,
+     "nota": null
     },
     {
      "id": 330727,
-     "total": 327.75
+     "total": 327.75,
+     "taxas_fora": 0,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "checkin": "2027-01-28",
+   "checkout": "2027-01-29",
+   "grupo": "G1",
+   "hoteis": [
+    {
+     "id": 16083652,
+     "total": 1529.1,
+     "taxas_fora": 200,
+     "nota": 9.8
+    },
+    {
+     "id": 13952548,
+     "total": 1092.29,
+     "taxas_fora": 0,
+     "nota": 9.7
+    },
+    {
+     "id": 1074675,
+     "total": 882.62,
+     "taxas_fora": 88.26,
+     "nota": 9.7
+    },
+    {
+     "id": 586142,
+     "total": 809.1,
+     "taxas_fora": 0,
+     "nota": 9.4
+    },
+    {
+     "id": 568623,
+     "total": 250,
+     "taxas_fora": 0,
+     "nota": null
+    },
+    {
+     "id": 461243,
+     "total": 1296.75,
+     "taxas_fora": 0,
+     "nota": 9.2
+    },
+    {
+     "id": 348210,
+     "total": 1290,
+     "taxas_fora": 0,
+     "nota": 9.8
+    },
+    {
+     "id": 319979,
+     "total": 979,
+     "taxas_fora": 0,
+     "nota": null
+    },
+    {
+     "id": 282062,
+     "total": 1133.44,
+     "taxas_fora": 0,
+     "nota": 9.6
+    },
+    {
+     "id": 266611,
+     "total": 1114.89,
+     "taxas_fora": 10,
+     "nota": 9.4
+    }
+   ]
+  },
+  {
+   "checkin": "2027-01-28",
+   "checkout": "2027-01-29",
+   "grupo": "G2",
+   "hoteis": [
+    {
+     "id": 9797293,
+     "total": 392.63,
+     "taxas_fora": 0,
+     "nota": null
+    },
+    {
+     "id": 9221250,
+     "total": 221,
+     "taxas_fora": 63.48,
+     "nota": 8.3
+    },
+    {
+     "id": 7646879,
+     "total": 368.55,
+     "taxas_fora": 0,
+     "nota": 9.3
+    },
+    {
+     "id": 7601403,
+     "total": 499,
+     "taxas_fora": 100,
+     "nota": null
+    },
+    {
+     "id": 7505893,
+     "total": 1002.4,
+     "taxas_fora": 105.24,
+     "nota": 9.3
+    },
+    {
+     "id": 1099879,
+     "total": 413.65,
+     "taxas_fora": 0,
+     "nota": 9.2
+    },
+    {
+     "id": 390598,
+     "total": 566.39,
+     "taxas_fora": 0,
+     "nota": 9.1
+    },
+    {
+     "id": 379227,
+     "total": 256.5,
+     "taxas_fora": 0,
+     "nota": null
+    },
+    {
+     "id": 330727,
+     "total": 327.75,
+     "taxas_fora": 0,
+     "nota": null
     }
    ]
   },
   {
    "checkin": "2027-01-29",
    "checkout": "2027-01-31",
+   "grupo": "G1",
    "hoteis": [
     {
-     "id": 9797293,
-     "total": 1517.85
-    },
-    {
-     "id": 9221250,
-     "total": 705.5
-    },
-    {
-     "id": 7646879,
-     "total": 1579.5
-    },
-    {
-     "id": 7601403,
-     "total": 1118
-    },
-    {
-     "id": 7505893,
-     "total": 2004.8
-    },
-    {
-     "id": 1099879,
-     "total": 1378.85
-    },
-    {
-     "id": 390598,
-     "total": 1342.07
-    },
-    {
-     "id": 330727,
-     "total": 977.5
-    },
-    {
      "id": 16083652,
-     "total": 4359.6
+     "total": 4359.6,
+     "taxas_fora": 200,
+     "nota": 9.8
     },
     {
      "id": 13952548,
-     "total": 2689.29
+     "total": 2689.29,
+     "taxas_fora": 0,
+     "nota": 9.7
     },
     {
      "id": 1074675,
-     "total": 2436.69
+     "total": 2436.69,
+     "taxas_fora": 243.67,
+     "nota": 9.7
     },
     {
      "id": 586142,
-     "total": 2347.38
+     "total": 2347.38,
+     "taxas_fora": 0,
+     "nota": 9.4
     },
     {
      "id": 568623,
-     "total": 949
+     "total": 949,
+     "taxas_fora": 0,
+     "nota": null
     },
     {
      "id": 461243,
-     "total": 3958.5
+     "total": 3958.5,
+     "taxas_fora": 0,
+     "nota": 9.2
     },
     {
      "id": 348210,
-     "total": 2890
+     "total": 2890,
+     "taxas_fora": 0,
+     "nota": 9.8
     },
     {
      "id": 319979,
-     "total": 2520
+     "total": 2520,
+     "taxas_fora": 0,
+     "nota": null
     },
     {
      "id": 282062,
-     "total": 3475.88
+     "total": 3475.88,
+     "taxas_fora": 0,
+     "nota": 9.6
     },
     {
      "id": 266611,
-     "total": 16547.72
+     "total": 16547.72,
+     "taxas_fora": 20,
+     "nota": 9.4
+    }
+   ]
+  },
+  {
+   "checkin": "2027-01-29",
+   "checkout": "2027-01-31",
+   "grupo": "G2",
+   "hoteis": [
+    {
+     "id": 9797293,
+     "total": 1517.85,
+     "taxas_fora": 0,
+     "nota": null
+    },
+    {
+     "id": 9221250,
+     "total": 705.5,
+     "taxas_fora": 184.87,
+     "nota": 8.3
+    },
+    {
+     "id": 7646879,
+     "total": 1579.5,
+     "taxas_fora": 0,
+     "nota": 9.3
+    },
+    {
+     "id": 7601403,
+     "total": 1118,
+     "taxas_fora": 100,
+     "nota": null
+    },
+    {
+     "id": 7505893,
+     "total": 2004.8,
+     "taxas_fora": 210.48,
+     "nota": 9.3
+    },
+    {
+     "id": 1099879,
+     "total": 1378.85,
+     "taxas_fora": 0,
+     "nota": 9.2
+    },
+    {
+     "id": 390598,
+     "total": 1342.07,
+     "taxas_fora": 0,
+     "nota": 9.1
+    },
+    {
+     "id": 379227,
+     "total": 930.05,
+     "taxas_fora": 0,
+     "nota": null
+    },
+    {
+     "id": 330727,
+     "total": 977.5,
+     "taxas_fora": 0,
+     "nota": null
     }
    ]
   },

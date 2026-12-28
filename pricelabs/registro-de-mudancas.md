@@ -11337,6 +11337,22 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **Plano pela lista:** nenhum preço a mudar nas noites com movimento.
 - **Painel:** 10 conjuntos de dados atualizados às 19:55 (versões 23 dias, 22 meses_painel, 22 eventos, 19 estadias_conc, 22 analises_ia, 15 plano, 18 horizontes, 16 recomendacoes, 18 meses, 19 noites).
 
+## 28/12/2026, 07:53 — Rotina completa e revisão semanal, sem gravação
+- **Gravações paradas** desde a recusa de 27/12 08:02; o dono ainda não respondeu.
+- **⚠️ King Spa 2 com desconto só na Booking:** 23,6% mais barata de 28/12 a 03/01, com o preço enviado igual. 30/12→01/01 foi de R$ 4.113 para R$ 3.142; 30/12→03/01, de R$ 7.608 para R$ 5.812; 29/12 está a R$ 1.107. É o mesmo percentual do Natal (promoção "Feriado panorâmica 2"). A confirmar com o dono.
+- **Noite (19:48 às 07:53):** novas: Moinhos 27→30/12, Moinhos 01→03/01, Panorâmica II 01→04/01, 2 Mansões 12→13/01 e uma King Spa 7 direta para 27/12. Canceladas: King Spa 7 e King Spa 2 do Natal de 2027 (feitas e canceladas na mesma noite) e uma Mansão direta de 27/12.
+- **Ocupadas (de 31):** 28/12 22; 29/12 10; 30/12 13; 31/12 23 (3 são Mansões fechadas à mão); 01/01 14; 02/01 12; 03/01 11; 04/01 13.
+- **Réveillon (30/12 a 02/01):** ~R$ 70 mil no livro (58 noites; 8 ainda sem valor, estimadas em ~R$ 8,3 mil), contra o marco de R$ 115 mil do dia. Hidro 30→01: mediana R$ 1.475 e p75 R$ 1.899 por noite. Hotel a hotel, 3 iguais e 2 mais baratos: a Villa não sobe.
+- **Dinheiro parado:** Villa em 01 e 02/01 (12 livres por noite, chegada fechada); 30/12 com 18 livres contra 8 em 31/12 (10 sem pacote possível); 3 Mansões fechadas em 31/12.
+- **Semana de 21 a 27/12 contra 14 a 20/12** (por data da reserva, BRT, sem consultas): 157 noites firmes contra 189; R$ 605 por noite contra R$ 745 (27 noites ainda sem valor importado); cancelamento de 32% contra 29%. Noites de janeiro vendidas: 42 contra 25 (17 na semana de 07 a 13/12).
+- **Livro de janeiro:** Recanto R$ 49.937 (73 noites, 7 sem valor); Villa R$ 60.931 (102 noites, 2 sem valor).
+- **Lista de 19 concorrentes** (20 estadias, 40 buscas, nenhuma falha): quase tudo igual; Figueira da Serra baixou de R$ 2.832 para R$ 1.917 nos fins de semana de janeiro. Âncora atualizada até 30/01.
+- **Hidro nos próximos 4 fins de semana** (49 hotéis, mediana por noite): 08→10/01 R$ 1.033; 15→17/01 R$ 888; 22→24/01 R$ 955; 29→31/01 R$ 888. Recanto a partir de R$ 763, 795, 1.113 e 851.
+- **Mercado por noite (PriceLabs):** 29/12 56%, 30/12 75%, 31/12 89%, 01/01 83%, 02/01 44%. Contra ele, a semana está atrás nas duas pousadas de D1 a D2; de 05/01 em diante a Villa está à frente e o Recanto, atrás.
+- **Plano pela lista:** 413 datas validadas, sem gravar: altas em janeiro nas noites com venda e +10% da semana em março e abril.
+- **Skill:** o `get_neighbourhood_data` saiu do conector; o `escopo_lotacao.py mercado` passou a ler também o `get_listing_neighborhood_market` (mesma amostra: 0,56 ponto de diferença média no ano passado), com teste.
+- **Painel:** 10 conjuntos de dados atualizados às 07:59 (versões 25 dias, 24 meses_painel, 24 eventos, 21 estadias_conc, 24 analises_ia, 17 plano, 20 horizontes, 18 recomendacoes, 20 meses, 21 noites).
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

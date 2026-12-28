@@ -100,6 +100,17 @@ class TestMercado(unittest.TestCase):
         with self.assertRaises(ValueError):
             e.ler_mercado({"data": {}})
 
+    def test_le_o_formato_novo_e_pesa_pelo_numero_de_anuncios(self):
+        ds = [(H + dt.timedelta(k)).isoformat() for k in range(3)]
+        rot = ["Occupancy", "Occupancy_LY", "Occupancy_STLY", "Total_Available_Listings", "Total_Available_Listings_LY"]
+        cat = lambda o, n: {"X_values": ds, "Y_values": [[[o, None, o]], [[60, 60, 60]], [[45, 45, 45]], [[n] * 3], [[n] * 3]]}
+        b = {"data": {"data": {"Future Occ/New/Canc": {"Labels": rot, "Category": {
+            "1": cat(40, 30), "2": cat(80, 10), "-1": cat(0, 500)}}}}}
+        m = e.ler_mercado(b)
+        self.assertEqual(sorted(m), [ds[0], ds[2]])     # a noite sem ocupação fica fora
+        self.assertEqual(m[ds[0]], {"ocup": 0.5, "final_ano_passado": 0.6,
+                                    "mesma_antecedencia_ano_passado": 0.45, "ganho_7_dias": None})
+
     def test_medianas_sobrevivem_a_nova_leitura_e_vencem_quando_passam(self):
         with tempfile.TemporaryDirectory() as t:
             b, s = os.path.join(t, "b.json"), os.path.join(t, "m.json")

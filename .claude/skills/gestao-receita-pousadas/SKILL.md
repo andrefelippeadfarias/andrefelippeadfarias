@@ -185,7 +185,7 @@ Os passos detalhados abaixo continuam como referência de cada peça.
     - Nenhuma outra regra mexe na Queen (2) fora dessa faixa.
     - A Afrodite fica acima da mais cara das outras três (dono, 27/10): pelo menos 20% de domingo a quinta e 5% em sexta, sábado e feriado. Noite abaixo disso ganha piso no mesmo plano; a Regra C só vale acima desse piso. Em sexta e sábado fora de feriado, acima de R$ 1.800 na vitrine ganha teto (faixa alta do mercado, R$ 1.600 a R$ 1.800). Em noite com preço fixo do dono (piso = teto), grave o teto igual ao piso novo.
 4c. **Revisão quinzenal dos 12 meses (dono, 21/10: "A cada 15 dias sempre faça a análise dos 12 meses futuros").** Em toda rotina completa, rode `python3 scripts/revisao_12m.py devida --hoje <hoje>`. Com "VENCIDA" (15 dias ou mais desde a última):
-    - chame `get_neighbourhood_data` (Q7, `include_occupancy: true`, `include_prices: true`);
+    - chame `get_neighbourhood_data` (Q7, `include_occupancy: true`, `include_prices: true`); fora do conector desde 28/12: use `get_listing_neighborhood_market` e some a ocupação do mês à mão enquanto o `revisao_12m.py` só ler o formato antigo;
     - rode `python3 scripts/revisao_12m.py rodar --hoje <hoje> --vizinhanca <arquivo> --md pricelabs/revisao-12-meses/<hoje>.md` com os recálculos do dia (`Q7=<rec> ...`).
 
     O resultado traz, para os 13 meses seguintes, por pousada:

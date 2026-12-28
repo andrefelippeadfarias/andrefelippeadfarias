@@ -14,7 +14,7 @@ planejado, baseado na nossa lotação"; regras.md 4j). Diagnóstico antes do des
 Só lê e recomenda; não grava preço nem estadia.
 
 Uso:
-  python3 escopo_lotacao.py mercado --bruto <resposta do get_neighbourhood_data> --em AAAA-MM-DD   (grava dados/mercado_ocupacao.json)
+  python3 escopo_lotacao.py mercado --bruto <resposta do get_listing_neighborhood_market> --em AAAA-MM-DD   (grava dados/mercado_ocupacao.json)
   python3 escopo_lotacao.py mediana --em AAAA-MM-DD --noites 2026-12-23 [...] --p25 N --p50 N --p75 N --n N --estadia "23→24"
   python3 escopo_lotacao.py ver --hoje AAAA-MM-DD --inventario <inv_precos.json> [--json saida.json]
 """
@@ -58,12 +58,39 @@ def _achar(o, teste):
     return None
 
 
+def _do_listing_market(bruto: dict) -> dict | None:
+    """Mesmo formato do occupancy.daily, a partir do get_listing_neighborhood_market (o get_neighbourhood_data saiu do conector
+    em 28/12): junta os anúncios de 0 a 2 quartos pelo número de anúncios disponíveis. Não traz o ganho de 7 dias."""
+    g = _achar(bruto, lambda x: "Future Occ/New/Canc" in x)
+    if not g:
+        return None
+    g = g["Future Occ/New/Canc"]
+    col = {r: i for i, r in enumerate(g["Labels"])}
+    cats = [c for k, c in g["Category"].items() if k in ("0", "1", "2")]
+
+    def serie(ocup: str, anuncios: str) -> list:
+        out = []
+        for d in dias:
+            i = pos[d]
+            v = [(c["Y_values"][col[ocup]][0][i], c["Y_values"][col[anuncios]][0][i]) for c in cats]
+            v = [(o, n) for o, n in v if o is not None and n]
+            out.append(sum(o * n for o, n in v) / sum(n for _, n in v) if v else None)
+        return out
+
+    dias = max((c["X_values"] for c in cats), key=len)
+    cats, pos = [c for c in cats if c["X_values"] == dias], {d: i for i, d in enumerate(dias)}
+    return {"period": dias, "market_occupancy": serie("Occupancy", "Total_Available_Listings"),
+            "market_occupancy_ly": serie("Occupancy_LY", "Total_Available_Listings_LY"),
+            "market_occupancy_stly": serie("Occupancy_STLY", "Total_Available_Listings_LY")}
+
+
 def ler_mercado(bruto: dict) -> dict:
-    """{data: {ocup, final_ano_passado, mesma_antecedencia_ano_passado, ganho_7_dias}} (0 a 1) do get_neighbourhood_data."""
+    """{data: {ocup, final_ano_passado, mesma_antecedencia_ano_passado, ganho_7_dias}} (0 a 1) do get_neighbourhood_data ou
+    do get_listing_neighborhood_market."""
     oc = _achar(bruto, lambda x: isinstance(x.get("market_occupancy"), list) and len(x["market_occupancy"]) > 60
-                and isinstance(x.get("period"), list))
+                and isinstance(x.get("period"), list)) or _do_listing_market(bruto)
     if not oc:
-        raise ValueError("a resposta não traz occupancy.daily (market_occupancy por data)")
+        raise ValueError("a resposta não traz a ocupação do mercado por data (occupancy.daily ou Future Occ/New/Canc)")
     campos = {"ocup": "market_occupancy", "final_ano_passado": "market_occupancy_ly",
               "mesma_antecedencia_ano_passado": "market_occupancy_stly", "ganho_7_dias": "pickup_7_days"}
     out = {}
@@ -286,7 +313,7 @@ def main(argv=None) -> int:
         n = {k: x for k, x in sorted(n.items()) if k >= a.em}
         med = {k: x for k, x in ((carregar_mercado(a.saida) or {}).get("medianas_booking") or {}).items() if k >= a.em}
         with open(a.saida, "w", encoding="utf-8") as f:
-            json.dump({"_doc": "Ocupação do mercado por noite (PriceLabs, get_neighbourhood_data do Recanto: anúncios de até 2 quartos no "
+            json.dump({"_doc": "Ocupação do mercado por noite (PriceLabs, get_listing_neighborhood_market do Recanto: anúncios de até 2 quartos no "
                                "bairro), base do índice de lotação (escopo_lotacao.py; regras.md 4j). Refeito em toda rotina completa.",
                        "medido_em": a.em, "medianas_booking": med, "noites": n}, f, ensure_ascii=False, indent=1)
             f.write("\n")

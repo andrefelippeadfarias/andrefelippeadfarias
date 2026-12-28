@@ -259,7 +259,7 @@ for d in dias(HOJE, FIM):
 rec_mes = defaultdict(float)
 nts_mes = defaultdict(int)
 for r in res:
-    if r.get("booking_status") != "booked":
+    if r.get("booking_status") != "booked" or r.get("sem_valor"):   # nova só no Beds24, valor ainda não importado
         continue
     q = LID.get(r["listing_id"])
     if not q:

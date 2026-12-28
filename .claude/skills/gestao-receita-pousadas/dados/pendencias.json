@@ -41,7 +41,7 @@
       "responsavel": "dono",
       "desde": "2026-12-26",
       "urgencia": 1,
-      "texto": "27/12 ~08:02: a gravação da Moinhos (30 e 31/12 +5% do degrau 2; 25 e 26/01 a ~R$ 595) foi RECUSADA na tela, sem explicação. A skill parou de gravar preço no PriceLabs até o dono dizer o que quer. Continuam leitura, painel, registro e propostas. Fila que estava pronta (não gravar sem o sim): Moinhos 30-31/12 +261% e 25-26/01 +7%; King Spa 2 05/01 +68%, 15-16/01 +56%, 25/01 +8%, 26/01 +11%, 29/01 +104%, 30/01 +110%; King Spa 7 25-26/01 +15%; Mansão 01-03/07 e 16-17/07 +10%, e 08/01 +29% (4%, pela venda de 27/12 12:23). Antes disso, três pedidos tinham fechado sem resposta (25/12 à noite, 26/12 13:55 e 19:59). 28/12: a fila foi refeita com a leitura da lista de hoje (413 datas, validador sem erro; recalcular antes de gravar). Em janeiro, sobem as noites com venda: 03/01 (Panorâmica I 844→1.017, King Spa 7 874→974, King Spa 2 864→954 ao público), 04/01, 05/01 (King Spa 7), 07 a 09/01 (King Spa 7), 09/01, 15-16/01 e 29-30/01 (King Spa 2, 1.011→1.297 com 75% da pousada vendida). Março e abril: +10% da semana rumo à mediana. 28/12 16:00: o dono aprovou SÓ as 4 noites do Réveillon do Recanto (\"Maravilha, pode aprovar.\"). A fila de janeiro, março, abril e julho e a Mansão de 08/01 seguem sem gravar, à espera do sim dele.",
+      "texto": "27/12 ~08:02: a gravação da Moinhos (30 e 31/12 +5% do degrau 2; 25 e 26/01 a ~R$ 595) foi RECUSADA na tela, sem explicação. A skill parou de gravar preço no PriceLabs até o dono dizer o que quer. Continuam leitura, painel, registro e propostas. Fila que estava pronta (não gravar sem o sim): Moinhos 30-31/12 +261% e 25-26/01 +7%; King Spa 2 05/01 +68%, 15-16/01 +56%, 25/01 +8%, 26/01 +11%, 29/01 +104%, 30/01 +110%; King Spa 7 25-26/01 +15%; Mansão 01-03/07 e 16-17/07 +10%, e 08/01 +29% (4%, pela venda de 27/12 12:23). Antes disso, três pedidos tinham fechado sem resposta (25/12 à noite, 26/12 13:55 e 19:59). 28/12: a fila foi refeita com a leitura da lista de hoje (413 datas, validador sem erro; recalcular antes de gravar). Em janeiro, sobem as noites com venda: 03/01 (Panorâmica I 844→1.017, King Spa 7 874→974, King Spa 2 864→954 ao público), 04/01, 05/01 (King Spa 7), 07 a 09/01 (King Spa 7), 09/01, 15-16/01 e 29-30/01 (King Spa 2, 1.011→1.297 com 75% da pousada vendida). Março e abril: +10% da semana rumo à mediana. 28/12 16:00: o dono aprovou SÓ as 4 noites do Réveillon do Recanto (\"Maravilha, pode aprovar.\"). A fila de janeiro, março, abril e julho e a Mansão de 08/01 seguem sem gravar, à espera do sim dele. 28/12 19:53: com as vendas do dia, entram na fila Moinhos 04/01 (R$ 516 → 620 ao público) e King Spa 7 07/01 (R$ 794 → 960), validadas, sem gravar.",
       "atualizado_em": "2026-12-28"
     },
     {
@@ -363,7 +363,7 @@
       "id": "historico-beds24-2025",
       "responsavel": "dono",
       "desde": "2026-10-14",
-      "urgencia": "1",
+      "urgencia": 1,
       "texto": "O PriceLabs só tem nossas reservas desde 27/08/2026. Se você exportar do Beds24 o faturamento mensal de out/2025 a jul/2026 (por quarto), as metas passam a usar o nosso histórico e não só o do mercado. Beds24 › Relatórios › Reservas (exportar CSV) e colocar em pricelabs/historico-beds24.csv. | 21/12: o dono citou o histórico das pousadas ao fixar a meta da alta (Villa R$ 250 mil, Recanto R$ 300 mil), mas nenhum arquivo ou número chegou. Falta 2025 inteiro e abril a agosto de 2026; serve à revisão do inverno em 04/01.",
       "atualizado_em": "2026-12-21"
     },
@@ -2208,7 +2208,7 @@
       "id": "reserva-97759999-valor-20261221",
       "responsavel": "dono",
       "desde": "2026-12-21",
-      "urgencia": "1",
+      "urgencia": 1,
       "texto": "Reserva direta 97759999 (King Spa 7, 16/12, 1 noite) está com R$ 35.030 no Beds24/PriceLabs; provável R$ 350,30. Infla a receita de dezembro da Villa. A recepção corrige.",
       "atualizado_em": "2026-12-21"
     },
@@ -2216,14 +2216,14 @@
       "id": "plano-faturamento-20261221",
       "responsavel": "skill",
       "desde": "2026-12-21",
-      "urgencia": "3",
+      "urgencia": 3,
       "texto": "Plano de faturamento aprovado (\"Aplicar plano todo\") e gravado em 21/12. As 58 noites estão nos canais (Panorâmica I do Réveillon conferida na Booking às 22:55 de 21/12, R$ 3.615); datas seguintes na agenda das ordens (scripts/plano_vigor.py): 26/12 Réveillon, 04/01 curva própria, 10/01 teste da Moinhos.",
       "atualizado_em": "2026-12-21"
     },
     {
       "responsavel": "dono",
       "desde": "2026-12-21",
-      "urgencia": "2",
+      "urgencia": 2,
       "atualizado_em": "2026-12-21",
       "id": "villa-reveillon-tarifa-432138662",
       "texto": "Réveillon da Villa: a tarifa antiga 432138662 (na lista de retirada da decisão de 30/11) vende as King Spa 30→01 a R$ 4.187 e R$ 4.113, enquanto a tarifa que segue o PriceLabs (445484962) mostra R$ 7.042. Não retirar a antiga sem avisar: no mesmo dia a skill precisa baixar o enviado de 30-31/12 para ~R$ 2.950 (÷ 0,7056) para manter ~R$ 4.150 ao hóspede. Subir o enviado da Villa não muda o preço que o hóspede vê enquanto a tarifa antiga for a mais barata."
@@ -2231,7 +2231,7 @@
     {
       "responsavel": "dono",
       "desde": "2026-12-22",
-      "urgencia": "1",
+      "urgencia": 1,
       "atualizado_em": "2026-12-22",
       "id": "visibilidade-repositorio-2212",
       "texto": "Decidir a visibilidade do repositório do GitHub (recomendado: privado). Caminho: Settings → General → Danger Zone → Change repository visibility. Depois da mudança, conferir na rotina seguinte se o push desta branch continua funcionando."
@@ -2239,7 +2239,7 @@
     {
       "responsavel": "dono",
       "desde": "2026-12-22",
-      "urgencia": "1",
+      "urgencia": 1,
       "atualizado_em": "2026-12-23",
       "id": "natal-travas-2212",
       "texto": "URGENTE, tela do Beds24 (Inventory → Calendar): 24/12 Override None (6 quartos, menos a Afrodite, que vai pelo PriceLabs); 23 e 24/12 Max Stay 3 (7 quartos); 26/12 Override None (6 quartos; estava aberto e foi fechado à mão em 15/12: confirmar o motivo); 29/12 Max Stay 3 (7 quartos). O dono liberou 1 diária em 23 e 24/12 (22/12 ~11:18, ordem dono-2026-12-22-natal-uma-diaria): a estadia mínima 1 já foi gravada e enviada pelo PriceLabs. Sem o None em 24/12, 23→24 e 24→25 continuam fora da Booking nos outros 6 quartos. | 22/12 ~11:30, dono: \"Pode abrir vc mesmo por api .\" Autorizado, mas sem permissão: a chave do Beds24 só tem read:bookings, read:inventory e read:properties, e o PriceLabs recusa chegada e saída por data sem a personalização ligada na tela (erro 400, testado na Panorâmica II). Caminho: o dono gera um invite code no Beds24 (inventory, read e write) e salva como segredo de rede do ambiente PriceLabs, host api.beds24.com, cabeçalho code, sem prefixo. Depois: `BEDS24_INVITE_CODE=segredo-de-rede python3 scripts/beds24.py editar-lote --plano <lote> --aplicar` (33 itens simulados: 24/12 e 26/12 None, máxima 3 em 23, 24 e 29/12) e a King Spa 7 de hoje com numAvail 0, se ainda estiver à venda e a Villa seguir cheia. | 23/12 17:58: 24/12 aberto pelo dono na tela (7 quartos em none). 17:59: escrita por API liberada (código de convite do dono) e estadia máxima 3 gravada e conferida em 23 e 24/12 nos 7 quartos. FALTA: resposta do dono sobre 26/12 (fechado à mão em 15/12) e estadia máxima 3 em 29/12, que não estava na lista autorizada. | 23/12 ~20:15: o dono respondeu 'Mantenha fechado dia 26' (ordem dono-2026-12-23-26-12-fechado). 26/12 sai desta lista: não abrir nem perguntar de novo."
@@ -2247,7 +2247,7 @@
     {
       "responsavel": "dono",
       "desde": "2026-12-22",
-      "urgencia": "1",
+      "urgencia": 1,
       "atualizado_em": "2026-12-28",
       "id": "mansao-3112-fechada-2212",
       "texto": "Mansão em 31/12 com 3 suítes fechadas à mão desde 20/12 ~10:39 BRT, sem reserva; em 30/12, 1 fechada. Sem elas, as 4 Mansões livres de 30/12 também não vendem: a chegada em 30/12 pede 2 noites, a saída em 31/12 está fechada e 31/12 está sem vaga. É o maior dinheiro parado do Réveillon: o plano pede ~R$ 3.166 por noite; a última Mansão vendida nesse pacote (29/11) entrou por R$ 2.977 as 2 noites. PERGUNTA ao dono: há motivo para as 3 estarem fechadas? Se não, ele reabre na tela do Beds24 (a skill está sem escrita lá) e, com o sim dele, a skill baixa o pacote para ~R$ 1.500 por noite (~R$ 3 mil cada; ~R$ 1.650 líquidos). Se sim, a saída em 31/12 só na Mansão, aprovada em 16/11, permite vender 29→31. 28/12: segue fechada; faltam 2 dias. 28/12 13:55: com a King Spa 7 lotada, a Villa só tem 1 King Spa 2 à venda em 31/12. 28/12 15:24: SUPERADA. Entraram 4 Mansões diretas 28/12→01/01; não há mais Mansão livre em 30 e 31/12. Ver mansao-3112-excesso-2812. 28/12 16:07: CORREÇÃO, não está superada: com a cópia 92416976 cancelada e a 96923919 na King Spa 2, a Mansão tem 5 reservas para 6 suítes em 31/12 (−2 no Beds24 = 3 ainda fechadas à mão) e 4 em 30/12. Reabrindo, sobra 1 pacote 30→01. O enviado de R$ 4.487 está em mais que o dobro do mercado sem hidro (mediana R$ 1.540, média R$ 1.671 por noite): proposta feita ao dono, +278% (R$ 2.200 enviados, ~R$ 1.600 por noite na Booking, ~R$ 858 líquidos), só depois de a equipe reabrir e com o sim dele."
@@ -2371,7 +2371,8 @@
       "desde": "2026-12-28",
       "urgencia": 1,
       "atualizado_em": "2026-12-28",
-      "texto": "Panorâmica I 31/12→03/01: a 92416979 (direta, importada em 01/09, R$ 3.176) parece cópia da 92202041 (Airbnb, mesmas datas e suíte), que foi CANCELADA em 28/12 11:29. Se for cópia, há uma suíte presa por 3 noites sem hóspede e o livro do Réveillon perde R$ 3.176. Conferir com a recepção."
+      "texto": "Panorâmica I 31/12→03/01: a 92416979 (direta, importada em 01/09, R$ 3.176) parece cópia da 92202041 (Airbnb, mesmas datas e suíte), que foi CANCELADA em 28/12 11:29. Se for cópia, há uma suíte presa por 3 noites sem hóspede e o livro do Réveillon perde R$ 3.176. Conferir com a recepção. 28/12 17:27: a 92416979 foi cancelada no Beds24; as 3 noites voltaram a vender.",
+      "status": "resolvida"
     },
     {
       "id": "mansao-grupo-valor-2812",
@@ -2380,6 +2381,22 @@
       "urgencia": 2,
       "atualizado_em": "2026-12-28",
       "texto": "As 4 Mansões diretas de 28/12→01/01 (98262690 a 98262693) estão sem valor no Beds24. Lançar o valor para a conta dos R$ 150 mil do Réveillon (estimativa da skill: ~R$ 3 mil cada pelas noites de 30 e 31/12)."
+    },
+    {
+      "responsavel": "dono",
+      "desde": "2026-12-28",
+      "urgencia": 1,
+      "atualizado_em": "2026-12-28",
+      "id": "reveillon-cancelamentos-2812",
+      "texto": "Três reservas do Réveillon do Recanto canceladas no Beds24 em 5 minutos (28/12, 17:22 a 17:27): Panorâmica I 31/12→01/01 (95259288, Booking, R$ 512), Moinhos 30/12→01/01 (92201411, Airbnb, R$ 588) e Panorâmica I 31/12→03/01 (92416979, direta, R$ 3.176, a possível cópia). A leitura não diz quem cancelou. Conferir na Booking e no Airbnb se as duas primeiras também aparecem canceladas: se a equipe cancelou só no Beds24, o hóspede pode chegar."
+    },
+    {
+      "responsavel": "dono",
+      "desde": "2026-12-28",
+      "urgencia": 1,
+      "atualizado_em": "2026-12-28",
+      "id": "recanto-chegada-3112-2812",
+      "texto": "A chegada em 31/12 está fechada no Recanto (regra do dono de 03/11: Ano Novo só 30→01 ou 30→03). Em 28/12 19:53 sobram 8 suítes em 31/12 (Moinhos 2, Panorâmica II 1, Panorâmica I 4, Afrodite 1) e a Booking não mostra o Recanto para quem chega no dia 31. PROPOSTA ao dono: abrir a chegada em 31/12 com saída em 03/01. Tela do Beds24: Inventory → Calendar, 31/12, 4 suítes do Recanto, Override de \"No check-in or check-out\" para \"No check-out\" (a Afrodite vai pelo PriceLabs). A estadia mínima de 2 noites e a saída fechada em 02/01 ficam."
     }
   ],
   "versao": "2026-11-12T13"

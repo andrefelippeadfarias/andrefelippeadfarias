@@ -11417,6 +11417,16 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **29/12 no Recanto:** 12 de 16 livres, de R$ 1.066 a R$ 1.127 na Booking (às 10:53 era a partir de R$ 1.097, com o mesmo enviado). A proposta de baixar depende do dono (limite de R$ 800 líquidos do feriado).
 - **Mansão 31/12:** as 3 unidades seguem fechadas no Beds24.
 
+## 28/12/2026, 19:53 — Rotina leve e painel, sem gravação de preço; três cancelamentos no Réveillon
+- **⚠️ Canceladas no Beds24 em 5 minutos (17:22 a 17:27), Recanto:** Panorâmica I 31/12→01/01 (95259288, Booking, R$ 512), Moinhos 30/12→01/01 (92201411, Airbnb, R$ 588) e Panorâmica I 31/12→03/01 (92416979, direta, R$ 3.176, a possível cópia). Falta confirmar se as duas primeiras também caíram nos canais.
+- **Outras canceladas:** Moinhos 28→29/12 (98252491, 17:14) e Mansão 26→27/01 (98260707), as duas da Booking.
+- **Novas:** Moinhos 28→30/12 (direta), Moinhos 04→06/01 e King Spa 7 06→08/01 (Booking).
+- **Ocupadas (de 31):** 28/12 29; 29/12 16; 30/12 18; 31/12 22; 01/01 12; 02/01 10.
+- **Réveillon (30/12 a 02/01):** 62 noites, R$ 73,3 mil, mais 4 Mansões sem valor. O ponto de controle de 28/12 era R$ 115 mil. Recanto livre: 30/12 10, 31/12 8, 01/01 8, 02/01 10.
+- **Chegada em 31/12 fechada no Recanto** (regra de 03/11): a Booking não mostra a pousada para 31→01, 31→02 nem 31→03. Proposta ao dono: abrir 31→03.
+- **Plano pela lista (validado, sem gravar):** Moinhos 04/01 R$ 516 → 620 e King Spa 7 07/01 R$ 794 → 960, ao público.
+- **Painel:** 9 arquivos novos e as 10 seções com a hora de 19:56. Corrigido na origem: a receita contava 8 reservas canceladas e 2 repetidas (Réveillon R$ 81,8 mil → R$ 73,3 mil; dezembro R$ 328,4 mil → R$ 319,3 mil). 5 testes novos; 721 no total, todos passam.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

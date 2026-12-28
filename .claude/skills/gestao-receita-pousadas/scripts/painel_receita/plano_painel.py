@@ -167,7 +167,9 @@ def quadro(ordens, inv, res, hoje, curva, cfg, fp, meses=()):
     villa = ["2026-12-30", "2026-12-31"]
     if hoje.isoformat() <= villa[-1]:
         v31, semvaga = reservadas(res, "Villa", villa[-1]), pv.vendidas(inv, "Villa", villa[-1]) or 0
-        fechadas = f" Outras {semvaga - v31} estão sem vaga no Beds24 (fechadas à mão ou reserva nova ainda não importada)." if semvaga > v31 else ""
+        k = semvaga - v31
+        fechadas = ("" if k <= 0 else " A outra está fechada à mão no Beds24." if k == 1
+                    else f" Outras {k} estão fechadas à mão no Beds24.")
         linha("reveillon-villa", "Réveillon da Villa, 30 e 31/12", precos_quartos(inv, ["VK7", "VK2", "Balcony"], villa),
               f"{v31} de 15 suítes vendidas em 31/12.{fechadas}", "Segura o preço; só sobe se o mercado subir.",
               "bom" if (v31 or 0) >= 10 else "atencao")

@@ -1,0 +1,52 @@
+"""Painel: a lista do PriceLabs (uma importação por dia) acertada pela situação do Beds24 (28/12)."""
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "painel_receita"))
+from atualizar import com_beds24  # noqa: E402
+from plano_painel import receita_das_noites, reservadas  # noqa: E402
+
+N = ["2026-12-30", "2026-12-31"]
+
+
+def pl(i, quarto="722805", ci="2026-12-30", n=2, v="3000", st="booked"):
+    return {"listing_id": f"350362___{quarto}", "reservation_id": f"{i}___{quarto}", "check_in": ci, "no_of_days": n,
+            "booking_status": st, "rental_revenue": v, "total_cost": v}
+
+
+def bd(i, quarto=722805, de="2026-12-30", ate="2027-01-01", st="confirmed"):
+    return {"id": i, "propertyId": 350362, "roomId": quarto, "arrival": de, "departure": ate, "status": st}
+
+
+class ReservasDoPainel(unittest.TestCase):
+    def test_cancelada_no_beds24_sai_da_receita(self):
+        l, n = com_beds24([pl(1), pl(2)], [bd(1), bd(2, st="cancelled")])
+        self.assertEqual(n, {"canceladas": 1, "mudaram": 0, "novas": 0, "repetidas": 0})
+        self.assertEqual(receita_das_noites(l, N), 3000)
+        self.assertEqual(reservadas(l, "Recanto", N[1]), 1)
+
+    def test_nova_conta_como_vendida_sem_receita(self):
+        l, n = com_beds24([pl(1)], [bd(1), bd(3, st="new"), bd(4, st="inquiry"), bd(5, st="cancelled")])
+        self.assertEqual(n["novas"], 1)
+        self.assertEqual((receita_das_noites(l, N), reservadas(l, "Recanto", N[1])), (3000, 2))
+        self.assertTrue(l[-1]["sem_valor"])
+
+    def test_troca_de_suite_e_de_data_acompanha(self):
+        l, n = com_beds24([pl(1)], [bd(1, quarto=722806, de="2026-12-31", ate="2027-01-02")])
+        self.assertEqual((n["mudaram"], l[0]["listing_id"], l[0]["check_in"]), (1, "350362___722806", "2026-12-31"))
+        self.assertEqual(receita_das_noites(l, N), 1500)
+
+    def test_trocada_que_aparece_nas_duas_suites_conta_uma_vez(self):
+        l, n = com_beds24([pl(1), pl(1, quarto="722808")], [bd(1, quarto=722808)])
+        self.assertEqual((n["mudaram"], n["repetidas"]), (1, 1))
+        self.assertEqual((receita_das_noites(l, N), reservadas(l, "Recanto", N[1])), (3000, 1))
+
+    def test_fora_do_beds24_ou_ja_cancelada_nao_muda(self):
+        a = [pl(1), pl(2, st="cancelled")]
+        l, n = com_beds24(a, [bd(2)])
+        self.assertEqual((l, sum(n.values())), (a, 0))
+
+
+if __name__ == "__main__":
+    unittest.main()

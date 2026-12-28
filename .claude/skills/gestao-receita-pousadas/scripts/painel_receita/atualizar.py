@@ -7,7 +7,8 @@ Roda nas rotinas das 07:53 e das 19:53. Uso:
    estadias_*.json; refeita na revisão de segunda ou no começo do mês).
 2. Lê o inventário do Beds24 de hoje a hoje + 730 com preço (beds24.py inventario --precos).
 3. Copia as reservas do PriceLabs (get_pms_reservations, estadias de 01/12/2026 a 31/12/2028, limit 1000: a resposta
-   inteira, com success e data.data) como res24.json.
+   inteira, com success e data.data) como res24.json, com a situação de agora no Beds24 (`com_beds24`, 28/12): a lista do
+   PriceLabs só é importada uma vez por dia, perto do meio-dia, e às 19:53 ainda trazia como ativas as canceladas do dia.
 4. Roda montar_painel.py, analises_ia.py e plano_painel.py (quadro "Plano em vigor").
 5. Aba Horizontes (dono, 21/12: "mantenha o nosso painel atualizado e de acordo com o plano ao menos 2x ao dia"):
    às 07:53, com --horizontes <pasta>, copia os 5 arquivos que a revisão do dia gerou (rotina.py preparar → painel/); sem a
@@ -40,6 +41,41 @@ FIM_CALENDARIO = "2028-06-10"    # depois daqui o PriceLabs não abre calendári
 def sha(p):
     with open(p, "rb") as f:
         return hashlib.sha256(f.read()).hexdigest()
+
+
+def com_beds24(reservas, beds):
+    """Lista do PriceLabs com a situação de agora no Beds24: a cancelada sai da receita, a trocada de suíte ou de data anda
+    junto e a nova entra sem valor (conta como suíte vendida, não como receita). Devolve (lista, contagem)."""
+    atual = {int(b["id"]): b for b in beds}
+    ativa = {"new", "confirmed"}
+    lista, n, vistas, contadas = [], {"canceladas": 0, "mudaram": 0, "novas": 0, "repetidas": 0}, set(), set()
+    for r in reservas:
+        i = int(str(r["reservation_id"]).split("_")[0])
+        b = atual.get(i)
+        vistas.add(i)
+        if b and r.get("booking_status") == "booked":
+            if i in contadas:       # a trocada de suíte às vezes aparece como ativa nas duas
+                r = {**r, "booking_status": "cancelled"}
+                n["repetidas"] += 1
+            elif b["status"] not in ativa:
+                r = {**r, "booking_status": "cancelled"}
+                n["canceladas"] += 1
+            else:
+                contadas.add(i)
+                noites = (dt.date.fromisoformat(b["departure"]) - dt.date.fromisoformat(b["arrival"])).days
+                novo = {"listing_id": f"{b['propertyId']}___{b['roomId']}", "check_in": b["arrival"], "no_of_days": noites}
+                if noites > 0 and any(r.get(k) != v for k, v in novo.items()):
+                    r = {**r, **novo}
+                    n["mudaram"] += 1
+        lista.append(r)
+    for i, b in atual.items():
+        noites = (dt.date.fromisoformat(b["departure"]) - dt.date.fromisoformat(b["arrival"])).days
+        if i not in vistas and b["status"] in ativa and noites > 0:
+            lista.append({"listing_id": f"{b['propertyId']}___{b['roomId']}", "reservation_id": f"{i}___{b['roomId']}",
+                          "check_in": b["arrival"], "no_of_days": noites, "booking_status": "booked", "rental_revenue": "0",
+                          "total_cost": "0", "sem_valor": True})
+            n["novas"] += 1
+    return lista, n
 
 
 def medir_horizontes(pasta, inv, hoje, saida):
@@ -77,9 +113,15 @@ def main():
     res = json.load(open(a.reservas, encoding="utf-8"))
     if not res.get("success") or res.get("data", {}).get("next_page"):
         sys.exit("reservas incompletas: use limit 1000 (next_page precisa ser false)")
-    shutil.copy(a.reservas, os.path.join(a.pasta, "res24.json"))
-
     fim = hoje + dt.timedelta(days=730)
+    sys.path.insert(0, SCRIPTS)
+    import beds24
+    beds = beds24.reservas(hoje.replace(day=1).isoformat(), fim.isoformat(), beds24.token_de_acesso())
+    res["data"]["data"], n = com_beds24(res["data"]["data"], beds)
+    print("reservas acertadas pelo Beds24:", ", ".join(f"{v} {k}" for k, v in n.items()))
+    with open(os.path.join(a.pasta, "res24.json"), "w", encoding="utf-8") as f:
+        json.dump(res, f)
+
     with open(os.path.join(a.pasta, "inv24.json"), "w") as out:
         r = subprocess.run([sys.executable, os.path.join(SCRIPTS, "beds24.py"), "inventario", "--de", hoje.isoformat(),
                             "--ate", fim.isoformat(), "--precos"], stdout=out, stderr=subprocess.PIPE, text=True)

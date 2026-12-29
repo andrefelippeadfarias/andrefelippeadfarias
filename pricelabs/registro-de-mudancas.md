@@ -11552,7 +11552,17 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 
 ## 29/12/2026 13:53 BRT: rotina leve
 
-- **Réveillon no ar:** Moinhos e Panorâmicas saíram antes das 16:04. O próprio PriceLabs recalculou e enviou os 7 quartos entre 13:22 e 13:38, depois do cancelamento das 13:07. Beds24 confere nas 7 suítes. Na Booking, por noite: 30→01 Moinhos R$ 1.151, Panorâmica II 1.542, Panorâmica I 1.591, Afrodite 1.896; 01→03 1.080, 1.214, 1.251 e 1.452. O lembrete das 16:06 foi apagado.
+- **Réveillon no ar:** Moinhos e Panorâmicas saíram antes das 16:04. Os 7 quartos foram recalculados e enviados entre 13:22 e 13:38 sem comando da skill (causa não confirmada; corrigido às 16:57, ver a rotina das 16:53). Beds24 confere nas 7 suítes. Na Booking, por noite: 30→01 Moinhos R$ 1.151, Panorâmica II 1.542, Panorâmica I 1.591, Afrodite 1.896; 01→03 1.080, 1.214, 1.251 e 1.452. O lembrete das 16:06 foi apagado.
 - **Villa 01→03:** a chegada de 01/01 segue fechada no Beds24, e a Booking segue com as tarifas antigas (R$ 1.929, 1.748 e 1.556).
 - **Reservas desde as 10:53:** nenhuma nova e 1 cancelada (Panorâmica II, 15 a 17/01, Booking). Os 5 alertas de "reserva sem valor" são reservas antigas que o Beds24 devolve com preço 0.
 - **Gravado (13:58):** Panorâmica II 15 e 16/01 de +97% (R$ 1.960, ~R$ 1.143) para +85% (R$ 1.841, ~R$ 1.073), pela tabela de janeiro, porque a ocupação caiu com o cancelamento. Validado, 0 erro. Falta o recálculo (cota até 16:04): fica para as 16:53. Desfazer: +97%.
+
+## 29/12/2026 16:53 BRT: rotina leve
+
+- **Réveillon:** entrou 1 reserva direta, Panorâmica I de 31/12 a 03/01 (3 noites, 16:18), e caiu 1 da Booking, King Spa 7 de 30/12 a 01/01 (2 noites, 16:02, R$ 3.153). Vendidas 61 de 124 noites (Recanto 29 de 64, Villa 32 de 60). Nenhuma reserva da Booking no Réveillon desde os preços novos.
+- **King Spa 7 30→01 na Booking:** 1 suíte, R$ 3.490 pelas 2 noites (R$ 1.745 por noite, tarifa antiga 432138662), acima da que caiu e dentro da faixa que o mercado comprou. Sem mudança de preço.
+- **Villa 01→03:** chegada de 01/01 ainda fechada no Beds24; Booking igual (R$ 1.929, 1.748 e 1.556).
+- **Outras reservas:** King Spa 2 de hoje (1 noite) e Mansão de 15 a 17/01 (2 noites), Booking. Panorâmica II de 06 a 10/01 entrou às 14:49 e foi cancelada às 16:17. Sem mudança manual no PriceLabs.
+- **Panorâmica II 15 e 16/01:** R$ 1.841 já no Beds24.
+- **Gravado (16:57):** Mansão 15 e 16/01 de +19% (R$ 693, ~R$ 489) para +26% (R$ 733, ~R$ 517), pela tabela de janeiro, porque vendeu. 0 erro. Falta o recálculo (cota até 21:27). Desfazer: +19%.
+- **Correção:** o envio da tarde não veio do cancelamento. Os 7 quartos foram recalculados em sequência às 13:37 e às 14:39, a segunda sem cancelamento perto, e as reservas e cancelamentos das 15:49 às 16:17 não dispararam nada até 16:55. Pode ter sido Sync Now na tela ou lote do PriceLabs: perguntado ao dono.

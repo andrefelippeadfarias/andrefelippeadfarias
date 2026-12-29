@@ -2478,11 +2478,18 @@
       "texto": "King Spa 7 em 12 e 13/03/2027, pela venda de 29/12 09:53 BRT: enviado de R$ 1.569 para R$ 1.729 (ao hóspede, ~R$ 1.050 para ~R$ 1.157 pela tarifa certa). Passo de 10% da ordem dos 2 anos, validado em 29/12 e SEM gravar: o sim do dono de 28/12 cobre só janeiro."
     },
     {
-      "id": "reveillon-lotar-2912",
+      "id": "reveillon-lotar-envio-recanto-2912",
+      "desde": "2026-12-29",
+      "responsavel": "skill",
+      "urgencia": 0,
+      "texto": "Ordem dono-2026-12-29-reveillon-lotar: regras da Moinhos, Panorâmica II e Panorâmica I de 30/12 a 02/01 gravadas às 13:12, SEM recálculo nem envio (cota de 3 em 24 h até 16:04 BRT). Às 16:06: recalcular, conferir, sync_now e conferir no Beds24 (2.843/2.856/2.947 em 30-31/12; 2.223/2.249/2.316 em 01-02/01) e na Booking. Fechar esta pendência depois."
+    },
+    {
+      "id": "reveillon-villa-chegada-0101-2912",
       "desde": "2026-12-29",
       "responsavel": "dono",
       "urgencia": 0,
-      "texto": "Pedido do dono (29/12 ~12:50 BRT): vagas de 30/12 a 02/01, lotação, valor reservado e preço para lotar. Às 12:59: 60 de 124 noites ocupadas (Recanto 26 de 64, Villa 34 de 60); R$ 71,6 mil reservados antes da comissão, mais 4 Mansões diretas sem valor. Cabem 27 pacotes: Recanto 8 de 30→01 e 9 de 01→03, Villa 10 de 01→03; sobram 10 noites soltas (3 da Mansão em 30 e 31/12, 2 delas fechadas à mão no Beds24). Tudo vendido ao preço de hoje: R$ 143 mil (o R$ 117 mil dito às 07:53 deixava de fora o 01→03 da Villa). PROPOSTA ao hóspede na Booking por noite, SEM gravar: Recanto 30-31/12 Moinhos R$ 1.150 (+198%, enviado 2.842,92), Panorâmica II 1.540 (+187%, 2.855,65), Panorâmica I 1.590 (+185%, 2.946,90), Afrodite 1.890 (+109%, 3.511,20); 01-02/01 Moinhos 1.080 (+133%, 2.222,82), Panorâmica II 1.210 (+126%, 2.248,70), Panorâmica I 1.250 (+124%, 2.316,16), Afrodite 1.450 (+60%, 2.688,00). Validador: OK, 0 erro. Villa 01-02/01: King Spa 7 R$ 1.290 (+94%, 1.833,30), King Spa 2 1.250 (+97%, 1.774,97), Mansão 1.050 (+156%, 1.489,92). Validador: NÃO GRAVE (limite de R$ 800 pela conta antiga de 0,39; trava do fim de semana com a promoção da Villa ativa, ordem dono-2026-11-16-reveillon-250k). Só com ordem nova do dono, e só faz efeito se a equipe abrir a chegada de 01/01 no Beds24 (hoje a Booking vende pelas tarifas antigas, com preço próprio) e a estadia mínima cair de 3 para 2. Desfazer: Recanto 30-31/12 +282/+267/+261/+164%, 01-02/01 +162/+152/+144/+73%."
+      "texto": "Equipe, na tela do Beds24: abrir a chegada de 01/01 na King Spa 7, King Spa 2 e Mansão (hoje 'noCheckIn'; a skill está sem escrita no Beds24 desde 24/12). Sem isso o preço novo da Villa (R$ 1.290, 1.250 e 1.050 ao hóspede, enviado às 13:14) não aparece na Booking: seguem as tarifas antigas, a R$ 1.928, 1.748 e 1.556. Aproveitar para reabrir as Mansões vazias de 30 e 31/12 fechadas à mão e lançar o valor das 4 Mansões diretas."
     }
   ],
   "versao": "2026-11-12T13"

@@ -205,7 +205,8 @@ def quadro(ordens, inv, res, hoje, curva, cfg, fp, meses=()):
         prox_m = next(((k, m) for k, m in sorted(mr["marcos"].items()) if k >= hoje.isoformat()), None)
         linha("reveillon-meta", "Réveillon, 30/12 a 03/01, as duas pousadas", pv.reais(mr["valor"]),
               f"{pv.reais(rv)} em reservas confirmadas, antes da comissão. Vendendo tudo o que ainda cabe aos preços de hoje: cerca de {pv.reais(round(rv + reveillon_a_vender(inv, cfg, mr['noites']), -3))}.",
-              f"Preço mantido. Próximo ponto de controle: {pv.reais(prox_m[1])} em {pv.dia(prox_m[0])}." if prox_m else "Preço mantido.",
+              ("Preço baixado em 29/12 para lotar." if ordens.get("dono-2026-12-29-reveillon-lotar") else "Preço mantido.") +
+              (f" Próximo ponto de controle: {pv.reais(prox_m[1])} em {pv.dia(prox_m[0])}." if prox_m else ""),
               "bom" if prox_m and rv >= prox_m[1] else "atencao" if prox_m and rv >= 0.8 * prox_m[1] else "ruim")
     r = pv.resumo(ordens, inv, hoje, curva, pv.noites_feriado(cfg))
     for e in r["escadas"]:
@@ -216,13 +217,15 @@ def quadro(ordens, inv, res, hoje, curva, cfg, fp, meses=()):
               f"{n} de {e['pacotes_meta']} pacotes vendidos desde 21/12. As duas noites da Moinhos saem por cerca de "
               f"{pv.reais(sum(preco(inv, 'Q7', s) or 0 for s in e['noites']) * o['escada_pacotes'].get('fator_booking', fp['Recanto']))} na Booking.",
               "Sobe 5% a cada pacote vendido. Revisão em 26/12; nada desce sozinho.", "bom" if n >= 4 else "atencao")
-    med = ordens.get("dono-2026-12-28-reveillon-media-mercado")
-    if med and hoje.isoformat() <= med["ate"]:  # preço na média do mercado (dono, 28/12); a escada por pacote acabou
+    lotar = ordens.get("dono-2026-12-29-reveillon-lotar")   # dono, 29/12: preço para lotar, nas duas pousadas
+    med = lotar or ordens.get("dono-2026-12-28-reveillon-media-mercado")
+    if med and hoje.isoformat() <= med["ate"]:  # a escada por pacote acabou em 28/12
         ns = [s for s in med["noites"] if s >= hoje.isoformat()]
         livres = {s: pv.capacidade("Recanto") - v for s in ns if (v := pv.vendidas(inv, "Recanto", s)) is not None}
-        linha("reveillon-recanto", "Réveillon do Recanto, 30/12 a 02/01", precos_quartos(inv, med["quartos"], ns),
+        linha("reveillon-recanto", "Réveillon do Recanto, 30/12 a 02/01", precos_quartos(inv, [q for q in med["quartos"] if pv.POUSADA[q] == "Recanto"], ns),
               "Suítes livres: " + ", ".join(f"{pv.dia(s)} {n}" for s, n in livres.items()) + ".",
-              "Preço na média do mercado das suítes com banheira (28/12). Só muda com a palavra do dono.",
+              ("Preço baixado em 29/12 para lotar, na faixa que o mercado está vendendo." if lotar else
+               "Preço na média do mercado das suítes com banheira (28/12).") + " Só muda com a palavra do dono.",
               "bom" if livres and min(livres.values()) <= 3 else "atencao")
     villa = ["2026-12-30", "2026-12-31"]
     if hoje.isoformat() <= villa[-1]:
@@ -233,6 +236,15 @@ def quadro(ordens, inv, res, hoje, curva, cfg, fp, meses=()):
         linha("reveillon-villa", "Réveillon da Villa, 30 e 31/12", precos_quartos(inv, ["VK7", "VK2", "Balcony"], villa),
               f"{v31} de 15 suítes vendidas em 31/12.{fechadas}", "Segura o preço; só sobe se o mercado subir.",
               "bom" if (v31 or 0) >= 10 else "atencao")
+    if lotar and hoje.isoformat() <= lotar["ate"]:
+        ns = [s for s in lotar["noites"][2:] if s >= hoje.isoformat()]
+        livres = {s: pv.capacidade("Villa") - v for s in ns if (v := pv.vendidas(inv, "Villa", s)) is not None}
+        fechada = ((inv.get("VK7") or {}).get("2027-01-01") or {}).get("override") == "noCheckIn"
+        linha("reveillon-villa-0103", "Réveillon da Villa, 01 e 02/01", precos_quartos(inv, ["VK7", "VK2", "Balcony"], ns),
+              "Suítes livres: " + ", ".join(f"{pv.dia(s)} {n}" for s, n in livres.items()) + ".",
+              "Preço baixado em 29/12 para lotar, com mínimo de 2 noites." +
+              (" Só aparece na Booking depois de a equipe abrir a chegada de 01/01 no Beds24." if fechada else ""),
+              "bom" if livres and min(livres.values()) <= 3 else "atencao")
     if r["degraus"]:
         ds = r["degraus"]
         ns = [d["data"] for d in ds]

@@ -10967,6 +10967,12 @@
      "por": "dono-2026-12-21-reveillon-recanto",
      "texto": "Aplicar plano todo",
      "parte": "Recanto, noites 30/12 a 02/01: preço e escada pela ordem nova. A Villa segue como estava."
+    },
+    {
+     "em": "2026-12-29",
+     "por": "dono-2026-12-29-reveillon-lotar",
+     "texto": "Pode aprovar, Recanto e Vila",
+     "parte": "Villa, noites 01 e 02/01: preço e estadia mínima pela ordem nova; a trava do fim de semana com a promoção sai só nessas 2 noites. 30 e 31/12 seguem como estavam."
     }
    ],
    "noites_fora": {
@@ -10991,6 +10997,18 @@
     "Afrodite": [
      "2026-12-30",
      "2026-12-31",
+     "2027-01-01",
+     "2027-01-02"
+    ],
+    "VK7": [
+     "2027-01-01",
+     "2027-01-02"
+    ],
+    "VK2": [
+     "2027-01-01",
+     "2027-01-02"
+    ],
+    "Balcony": [
      "2027-01-01",
      "2027-01-02"
     ]
@@ -16669,6 +16687,12 @@
      "por": "dono-2026-12-21-reveillon-recanto",
      "texto": "Aplicar plano todo",
      "parte": "Recanto, noites 30/12 a 02/01: preço e escada pela ordem nova. A Villa segue como estava."
+    },
+    {
+     "em": "2026-12-29",
+     "por": "dono-2026-12-29-reveillon-lotar",
+     "texto": "Pode aprovar, Recanto e Vila",
+     "parte": "Villa, 01 e 02/01: descida aprovada pelo dono."
     }
    ],
    "agenda": [
@@ -20823,7 +20847,21 @@
      "Double": 2522.96,
      "Afrodite": 2906.4
     }
-   }
+   },
+   "noites_fora": [
+    "2026-12-30",
+    "2026-12-31",
+    "2027-01-01",
+    "2027-01-02"
+   ],
+   "substituida_em_parte": [
+    {
+     "em": "2026-12-29",
+     "por": "dono-2026-12-29-reveillon-lotar",
+     "texto": "Pode aprovar, Recanto e Vila",
+     "parte": "Recanto, 30/12 a 02/01: preço da ordem nova no lugar da média do mercado."
+    }
+   ]
   },
   {
    "id": "dono-2026-12-28-meta-60",
@@ -20956,6 +20994,134 @@
    "como_desfazer": "Tirar o bloco `tabela_meta` de `quartos.json` e rodar `lista_dono.py plano` de 03 a 31/01 (volta à base da lista); os preços de antes estão em `dados/tabela_meta_antes.json`.",
    "precos_enviados_em": "lista_dono_plano_gravado.json",
    "nota": "24/01 entra em `noites` só para o caso de o gatilho de 01/01 (dono-2026-11-02-aniv-sp-gatilho) tirar o domingo do feriado: aí ela passa a seguir a tabela de domingo a quinta."
+  },
+  {
+   "id": "dono-2026-12-29-reveillon-lotar",
+   "data": "2026-12-29",
+   "criada_em": "2026-12-29T16:06:00Z",
+   "texto": "Quantas vagas temos ainda para fechar do dia 30 ao dia 3? [...] E o quanto você recomenda para termos 100% de lotação no mercado com o melhor resultado possível dentro das nossas categorias de cada quarto. | Pode aprovar, Recanto e Vila",
+   "contexto": "Dono, 29/12: pedido ~12:50 BRT e \"Pode aprovar, Recanto e Vila\" ~13:06 BRT, resposta a \"Posso baixar os preços da tabela na Recanto (30/12 a 02/01) e na Villa (01 e 02/01, com mínimo de 2 noites) e enviar aos canais?\". A mensagem dizia que o sim para a Villa libera, só em 01 e 02/01, as duas travas dele: o limite de R$ 800 por noite calculado com o desconto antigo e a do fim de semana com a promoção.",
+   "quartos": [
+    "Q7",
+    "Q2",
+    "Double",
+    "Afrodite",
+    "VK7",
+    "VK2",
+    "Balcony"
+   ],
+   "de": "2026-12-30",
+   "ate": "2027-01-02",
+   "noites": [
+    "2026-12-30",
+    "2026-12-31",
+    "2027-01-01",
+    "2027-01-02"
+   ],
+   "noites_fora": {
+    "VK7": [
+     "2026-12-30",
+     "2026-12-31"
+    ],
+    "VK2": [
+     "2026-12-30",
+     "2026-12-31"
+    ],
+    "Balcony": [
+     "2026-12-30",
+     "2026-12-31"
+    ]
+   },
+   "tipo": "preco_por_data",
+   "libera": [
+    "data",
+    "fixo",
+    "acima_15",
+    "regra_g",
+    "estadia_por_data"
+   ],
+   "percentual_base": {
+    "30-31/12": {
+     "Q7": 198,
+     "Q2": 187,
+     "Double": 185,
+     "Afrodite": 109
+    },
+    "01-02/01": {
+     "Q7": 133,
+     "Q2": 126,
+     "Double": 124,
+     "Afrodite": 60,
+     "VK7": 94,
+     "VK2": 97,
+     "Balcony": 156
+    }
+   },
+   "precos_enviados": {
+    "2026-12-30": {
+     "Q7": 2842.92,
+     "Q2": 2855.65,
+     "Double": 2946.9,
+     "Afrodite": 3511.2
+    },
+    "2026-12-31": {
+     "Q7": 2842.92,
+     "Q2": 2855.65,
+     "Double": 2946.9,
+     "Afrodite": 3511.2
+    },
+    "2027-01-01": {
+     "Q7": 2222.82,
+     "Q2": 2248.7,
+     "Double": 2316.16,
+     "Afrodite": 2688.0,
+     "VK7": 1833.3,
+     "VK2": 1774.97,
+     "Balcony": 1489.92
+    },
+    "2027-01-02": {
+     "Q7": 2222.82,
+     "Q2": 2248.7,
+     "Double": 2316.16,
+     "Afrodite": 2688.0,
+     "VK7": 1833.3,
+     "VK2": 1774.97,
+     "Balcony": 1489.92
+    }
+   },
+   "publico_booking_por_noite": {
+    "30→01": {
+     "Q7": 1150,
+     "Q2": 1540,
+     "Double": 1590,
+     "Afrodite": 1890
+    },
+    "01→03": {
+     "Q7": 1080,
+     "Q2": 1210,
+     "Double": 1250,
+     "Afrodite": 1450,
+     "VK7": 1290,
+     "VK2": 1250,
+     "Balcony": 1050
+    }
+   },
+   "regra": "Nada desce nem sobe sozinho nestas noites: outra mudança só com a palavra do dono. Villa: estadia mínima de 3 para 2 em 01 e 02/01; o preço novo só aparece na Booking depois que a equipe abrir a chegada de 01/01 no Beds24 (até lá vendem as tarifas antigas, com preço próprio).",
+   "mercado": {
+    "em": "2026-12-29T15:55Z",
+    "fonte": "Booking, quarto a quarto, mesmos hotéis de 28/12",
+    "nota": "30→01 com banheira: saíram 8 das 14 suítes de até R$ 1.900 e 5 das 39 mais caras; mediana 01→03 R$ 1.363 com banheira e R$ 937 sem."
+   },
+   "cenarios": {
+    "reservado": 71630,
+    "tudo_ao_preco_de_antes": 143000,
+    "tudo_ao_preco_novo": 128000,
+    "provavel": [
+     100000,
+     105000
+    ]
+   },
+   "como_desfazer": "Recanto: 30-31/12 a +282/+267/+261/+164% e 01-02/01 a +162/+152/+144/+73% (Moinhos, Panorâmica II, Panorâmica I, Afrodite). Villa 01-02/01: +237% King Spa 7, +293% King Spa 2, +253% Mansão, com mínimo de 3 noites."
   }
  ]
 }

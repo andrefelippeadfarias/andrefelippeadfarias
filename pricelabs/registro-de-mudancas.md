@@ -11528,3 +11528,24 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **Cenários (valor de reserva, com o já reservado):** tudo vendido a preço de hoje R$ 143 mil; tudo vendido à recomendação R$ 128 mil. Estimativa do provável: ~R$ 90 mil mantendo e ~R$ 100 a 105 mil com a recomendação. A meta de R$ 150 mil não sai mais do que resta.
 - **Proposta e desfazer:** pendência `reveillon-lotar-2912`. Recanto validado com 0 erro; a Villa é barrada pelo validador e depende de ordem do dono e da equipe.
 - **Correção:** `reveillon_a_vender` (painel) deixava de fora o 01→03 da Villa, que a Booking vende pelas tarifas antigas; o "~R$ 117 mil" das 07:53 estava baixo. `fator_tela_por_data` ganhou as 3 suítes da Villa em 01 e 02/01 (só para mostrar). Testes: todos passaram.
+
+## 29/12/2026 ~13:06 BRT: Réveillon para lotar, aprovado pelo dono ("Pode aprovar, Recanto e Vila")
+
+- **Ordem:** `dono-2026-12-29-reveillon-lotar`. Substitui o preço de `dono-2026-12-28-reveillon-media-mercado` (Recanto) e, só em 01 e 02/01, o da Villa em `dono-2026-11-16-reveillon-250k`. O dono liberou as duas travas da Villa só nessas 2 noites (`excecoes_feriado_dono`: 690 nas King Spa e 785 na Mansão, pela conta antiga do validador).
+- **Antes de gravar:** nenhuma mudança manual no PriceLabs e nenhuma reserva nova. Validador: 22 itens, 0 erro, 0 aviso.
+
+| Suíte | 30-31/12 enviado | ao hóspede | 01-02/01 enviado | ao hóspede | Situação às 13:15 |
+|---|---|---|---|---|---|
+| Moinhos | 3.644 → 2.843 | 1.476 → 1.150 | 2.499 → 2.223 | 1.214 → 1.080 | gravado; recálculo e envio às 16:04 |
+| Panorâmica II | 3.652 → 2.856 | 1.972 → 1.540 | 2.507 → 2.249 | 1.354 → 1.210 | gravado; recálculo e envio às 16:04 |
+| Panorâmica I | 3.733 → 2.947 | 2.016 → 1.590 | 2.523 → 2.316 | 1.362 → 1.250 | gravado; recálculo e envio às 16:04 |
+| Afrodite | 4.435 → 3.511 | 2.395 → 1.890 | 2.906 → 2.688 | 1.569 → 1.450 | no Beds24 às 13:14 |
+| King Spa 7 | sem mudança | | 3.185 → 1.833 | 1.290 | no Beds24 às 13:14, mínimo 3 → 2 |
+| King Spa 2 | sem mudança | | 3.541 → 1.775 | 1.250 | no Beds24 às 13:14, mínimo 3 → 2 |
+| Mansão | sem mudança | | 2.054 → 1.490 | 1.050 | no Beds24 às 13:14, mínimo 3 → 2 |
+
+- **Cota:** a Moinhos e as Panorâmicas já tinham usado os 3 recálculos de 24 h; a vaga abre às 16:04. Sem recálculo o envio levaria o preço velho.
+- **Villa na Booking:** o preço ao hóspede da tabela só vale com a chegada de 01/01 aberta no Beds24 (equipe). Até lá vendem as tarifas antigas.
+- **Cancelamento:** Panorâmica II de 15 a 17/01 (2 noites, Booking), às 13:07. As duas unidades voltaram a ficar livres.
+- **Painel:** o plano em vigor mostra os preços novos e a linha da Villa em 01 e 02/01 a partir da próxima atualização.
+- **Desfazer:** Recanto 30-31/12 +282/+267/+261/+164% e 01-02/01 +162/+152/+144/+73%; Villa 01-02/01 +237/+293/+253%, mínimo 3.

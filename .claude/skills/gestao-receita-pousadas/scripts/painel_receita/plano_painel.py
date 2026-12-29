@@ -234,7 +234,9 @@ def quadro(ordens, inv, res, hoje, curva, cfg, fp, meses=()):
         fechadas = ("" if k <= 0 else " A outra está fechada à mão no Beds24." if k == 1
                     else f" Outras {k} estão fechadas à mão no Beds24.")
         linha("reveillon-villa", "Réveillon da Villa, 30 e 31/12", precos_quartos(inv, ["VK7", "VK2", "Balcony"], villa),
-              f"{v31} de 15 suítes vendidas em 31/12.{fechadas}", "Segura o preço; só sobe se o mercado subir.",
+              f"{v31} de 15 suítes vendidas em 31/12.{fechadas}",
+              "King Spa 7 em 30/12 e Mansão nas duas noites baixadas em 29/12 para vender o que sobrou. Só muda com a palavra do dono."
+              if ordens.get("dono-2026-12-29-janelas") else "Segura o preço; só sobe se o mercado subir.",
               "bom" if (v31 or 0) >= 10 else "atencao")
     if lotar and hoje.isoformat() <= lotar["ate"]:
         ns = [s for s in lotar["noites"][2:] if s >= hoje.isoformat()]

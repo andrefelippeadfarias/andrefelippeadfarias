@@ -11592,3 +11592,21 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **Booking às 19:55:** as 4 Panorâmicas I de 30/12 a 01/01 e as 5 de 01 a 03/01 já aparecem à venda (R$ 1.591 e R$ 1.251 por noite). Villa hoje: King Spa 7 R$ 1.433 com 4 livres.
 - **Equipe no Beds24:** nada aberto ainda (31/12 sem chegada nem saída nos 7 quartos; 01/01 sem chegada na Villa). Proposta das janelas segue sem o sim do dono e foi revista depois dos cancelamentos.
 - **Painel:** 10 conjuntos atualizados às 19:55.
+
+## 29/12/2026 20:50 BRT: janelas do Réveillon aplicadas (dono: "Pode aplicar as janelas e os preços")
+
+Ordem `dono-2026-12-29-janelas`. Plano validado sem erro nem aviso.
+
+| Suíte | Noite | Antes | Agora | Hóspede |
+|---|---|---|---|---|
+| King Spa 7 | 30/12 | 4.990, mínimo 2 | 2.476 (+162%), mínimo 1 | R$ 3.521 → ~R$ 1.750 |
+| Mansão | 30 e 31/12 | 4.487 | 2.200 (+278%), mínimo 2 | R$ 3.166 → ~R$ 1.550 |
+| Panorâmica II | 30/12 | mínimo 2 | mínimo 1 | preço igual |
+| Moinhos | 30/12 | mínimo 2 | mínimo 1 | preço igual |
+| Afrodite | 31/12 | sem chegada nem saída | chegada e saída abertas | preço igual |
+
+- **Envio:** King Spa 7, Panorâmica II e Afrodite conferidas no Beds24 às 20:52. Moinhos e Mansão gravadas, sem cota de recálculo até 21:27; envio agendado para as 21:30.
+- **Venda nova:** Moinhos de 30/12 a 01/01 pela Booking (98318593, 20:04). A Moinhos esgotou 31/12. Réveillon em 64 de 124 noites.
+- **Equipe no Beds24:** nada aberto até as 20:52. Sem a saída em 31/12, o mínimo de 1 noite em 30/12 não vende.
+- **Envio automático:** a King Spa 7 de 10 e 11/01 (gravada às 19:54) e a Mansão de 15 e 16/01 (gravada às 16:57) saíram sem recálculo nosso; `aprendizados.md` corrigido.
+- **Desfazer:** King Spa 7 30/12 a +428% e mínimo 2; Mansão 30 e 31/12 a +671%; mínimo 2 em 30/12 na Moinhos e na Panorâmica II; Afrodite 31/12 com 1110111.

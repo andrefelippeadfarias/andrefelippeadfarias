@@ -10973,6 +10973,12 @@
      "por": "dono-2026-12-29-reveillon-lotar",
      "texto": "Pode aprovar, Recanto e Vila",
      "parte": "Villa, noites 01 e 02/01: preço e estadia mínima pela ordem nova; a trava do fim de semana com a promoção sai só nessas 2 noites. 30 e 31/12 seguem como estavam."
+    },
+    {
+     "em": "2026-12-29",
+     "por": "dono-2026-12-29-janelas",
+     "texto": "Pode aplicar as janelas e os preços",
+     "parte": "King Spa 7 em 30/12 e Mansão em 30 e 31/12: preço pela ordem nova; mínimo de 1 noite em 30/12 na Moinhos, Panorâmica II e King Spa 7."
     }
    ],
    "noites_fora": {
@@ -11001,6 +11007,7 @@
      "2027-01-02"
     ],
     "VK7": [
+     "2026-12-30",
      "2027-01-01",
      "2027-01-02"
     ],
@@ -11009,6 +11016,8 @@
      "2027-01-02"
     ],
     "Balcony": [
+     "2026-12-30",
+     "2026-12-31",
      "2027-01-01",
      "2027-01-02"
     ]
@@ -21122,6 +21131,97 @@
     ]
    },
    "como_desfazer": "Recanto: 30-31/12 a +282/+267/+261/+164% e 01-02/01 a +162/+152/+144/+73% (Moinhos, Panorâmica II, Panorâmica I, Afrodite). Villa 01-02/01: +237% King Spa 7, +293% King Spa 2, +253% Mansão, com mínimo de 3 noites."
+  },
+  {
+   "id": "dono-2026-12-29-janelas",
+   "data": "2026-12-29",
+   "criada_em": "2026-12-29T23:04:00Z",
+   "texto": "vERIFIQUE AS JANELAS E VAMOS APROVEITAR TODAS AS OPORTUNIDADES .DE HOJE ATE O DIA 03 | Pode aplicar as janelas e os preços",
+   "contexto": "Dono, 29/12: pedido ~18:43 BRT e \"Pode aplicar as janelas e os preços\" ~20:04 BRT, resposta a \"Posso abrir as janelas (30/12 com mínimo de 1 noite na Moinhos, Panorâmica II e King Spa 7; 31/12 com chegada e saída na Afrodite) e baixar a King Spa 7 em 30/12 de R$ 3.521 para R$ 1.750 e a Mansão em 30 e 31/12 de R$ 3.166 para R$ 1.550 por noite?\". A mesma mensagem trazia a lista do que a equipe abre no Beds24, incluída a chegada no sábado 02/01 só na Moinhos, como exceção ao sábado fechado.",
+   "quartos": [
+    "Q7",
+    "Q2",
+    "Double",
+    "Afrodite",
+    "VK7",
+    "VK2",
+    "Balcony"
+   ],
+   "de": "2026-12-30",
+   "ate": "2027-01-02",
+   "noites": [
+    "2026-12-30",
+    "2026-12-31"
+   ],
+   "noites_fora": {
+    "Double": [
+     "2026-12-30",
+     "2026-12-31"
+    ],
+    "VK2": [
+     "2026-12-30",
+     "2026-12-31"
+    ],
+    "Q7": [
+     "2026-12-31"
+    ],
+    "Q2": [
+     "2026-12-31"
+    ],
+    "Afrodite": [
+     "2026-12-30"
+    ],
+    "VK7": [
+     "2026-12-31"
+    ]
+   },
+   "tipo": "preco_por_data",
+   "libera": [
+    "data",
+    "fixo",
+    "acima_15",
+    "regra_g",
+    "estadia",
+    "estadia_por_data",
+    "chegada_saida_por_data"
+   ],
+   "percentual_base": {
+    "2026-12-30": {
+     "VK7": 162,
+     "Balcony": 278
+    },
+    "2026-12-31": {
+     "Balcony": 278
+    }
+   },
+   "precos_enviados": {
+    "2026-12-30": {
+     "VK7": 2475.9,
+     "Balcony": 2199.96
+    },
+    "2026-12-31": {
+     "Balcony": 2199.96
+    }
+   },
+   "publico_booking_por_noite": {
+    "VK7": 1750,
+    "Balcony": 1550
+   },
+   "estadia": {
+    "2026-12-30": {
+     "Q7": 1,
+     "Q2": 1,
+     "VK7": 1
+    }
+   },
+   "beds24_equipe": [
+    "31/12: chegada e saída abertas na Moinhos, Panorâmica II e King Spa 7; só a chegada na Panorâmica I",
+    "01/01: chegada aberta na King Spa 7, King Spa 2 e Mansão (já aprovada em dono-2026-12-29-reveillon-lotar)",
+    "02/01: só a chegada na Moinhos (exceção ao sábado fechado)",
+    "Mansão: 2 livres em 30/12 e 1 livre em 31/12"
+   ],
+   "regra": "Vale só nestas noites; os preços da Recanto de 30/12 a 02/01 e da Villa em 01 e 02/01 seguem dono-2026-12-29-reveillon-lotar. A Panorâmica I fica com mínimo de 2 noites em 30/12 (4 livres nas duas noites). Vendidas as noites presas de 30/12, o mínimo volta a 2.",
+   "como_desfazer": "King Spa 7 30/12 a +428% (4.990) e Mansão 30-31/12 a +671% (4.487); mínimo de 2 noites em 30/12; Afrodite 31/12 com check_in e check_out 1110111."
   }
  ]
 }

@@ -1404,9 +1404,9 @@
       "id": "villa-janeiro-atras-20261116",
       "responsavel": "dono",
       "desde": "2026-11-16",
-      "urgencia": 2,
-      "texto": "Revisão dos 12 meses: janeiro/2027 da Villa atrás do mercado em duas revisões seguidas (01/11: 3% × 7%; 16/11: 6% × 8% vendido). Proposta: (a) estadia de 1 noite também às segundas e quartas de janeiro na Villa (hoje 2), (b) campanha de férias de janeiro no canal direto, ou (c) piso de dia de semana de janeiro de R$ 500 para R$ 450 no preço final só na Villa. Fevereiro, nas duas pousadas, ficou atrás pela primeira vez (acompanhar).",
-      "atualizado_em": "2026-11-16"
+      "urgencia": 1,
+      "texto": "Revisão dos 12 meses: janeiro/2027 da Villa atrás do mercado em duas revisões seguidas (01/11: 3% × 7%; 16/11: 6% × 8% vendido). Proposta: (a) estadia de 1 noite também às segundas e quartas de janeiro na Villa (hoje 2), (b) campanha de férias de janeiro no canal direto, ou (c) piso de dia de semana de janeiro de R$ 500 para R$ 450 no preço final só na Villa. Fevereiro, nas duas pousadas, ficou atrás pela primeira vez (acompanhar). | 29/12 10:53, prova nova para (a), só na Mansão: segunda e quarta pedem 2 noites (as 4 suítes do Recanto aceitam 1), então quem busca 1 diária não vê a tarifa que segue o PriceLabs (445484962), só as antigas, que não obedecem ao mínimo e estão com preço fixo alto. Mansão, 1 diária: 04/01 R$ 816 (a tarifa certa daria ~R$ 489) e 18/01 R$ 798 (daria ~R$ 370), acima da King Spa 2 com banheira (R$ 704 e R$ 753). Na terça 05/01, com mínimo 1, a Mansão aparece a R$ 402. Pedido: mínimo de 1 noite na Mansão em 04, 06, 11, 13, 18, 20, 25 e 27/01 (44 suítes-noite livres), pelo PriceLabs. A regra de estadia é do dono (04/11): só com o sim.",
+      "atualizado_em": "2026-12-29"
     },
     {
       "id": "villa-0103-aberto-booking-20261116",
@@ -2438,7 +2438,7 @@
       "desde": "2026-12-28",
       "urgencia": 3,
       "atualizado_em": "2026-12-28",
-      "texto": "Prometido ao dono em 28/12: medir todo dia de 29/12 a 04/01 (acompanhar_meta.py medir) e entregar em 05/01 o relatório de uma semana, com o que mudar em janeiro e a tabela proposta para fevereiro. Ponto de partida, 28/12 21:28 BRT: Recanto R$ 55 mil vendidos, projeção R$ 186 mil (48%); Villa R$ 71 mil, projeção R$ 193 mil (66%). Noites novas por dia, 7 dias antes → necessário: Recanto semana 2,3 → 3,8 e fim de semana 0,3 → 2,5; Villa 2,4 → 2,7 e 1,1 → 1,7. | 29/12 (0,5 dia): 1 noite nova na semana do Recanto (Moinhos 04/01, às 02:06), 0 na Villa. Projeção: Recanto R$ 172 mil (já com o desconto novo da Booking; R$ 181 mil sem ele), Villa R$ 186 mil."
+      "texto": "Prometido ao dono em 28/12: medir todo dia de 29/12 a 04/01 (acompanhar_meta.py medir) e entregar em 05/01 o relatório de uma semana, com o que mudar em janeiro e a tabela proposta para fevereiro. Ponto de partida, 28/12 21:28 BRT: Recanto R$ 55 mil vendidos, projeção R$ 186 mil (48%); Villa R$ 71 mil, projeção R$ 193 mil (66%). Noites novas por dia, 7 dias antes → necessário: Recanto semana 2,3 → 3,8 e fim de semana 0,3 → 2,5; Villa 2,4 → 2,7 e 1,1 → 1,7. | 29/12 (0,5 dia): 1 noite nova na semana do Recanto (Moinhos 04/01, às 02:06), 0 na Villa. Projeção: Recanto R$ 172 mil (já com o desconto novo da Booking; R$ 181 mil sem ele), Villa R$ 186 mil. | 29/12 10:53: +3 noites na Villa (Mansão 12→15/01, ~R$ 1,3 mil) e -2 no Recanto (Moinhos 01→03/01 cancelada, R$ 1.717)."
     },
     {
       "id": "king-spa-2-0901-mantida",
@@ -2461,7 +2461,7 @@
       "desde": "2026-12-29",
       "responsavel": "dono",
       "urgencia": 1,
-      "texto": "Recanto na Booking mais barato desde a noite de 28/12, sem mudança no preço enviado: entre 28/12 22:02 e 29/12 07:55 BRT o preço ao hóspede passou de 0,575 (semana), 0,583 (fim de semana) e 0,591 (março) para 0,54 do enviado, nas 4 suítes e em todas as datas lidas (29/12 a 16/03). Exemplos: Panorâmica I 12/01 R$ 868 → R$ 815; 15→17/01 R$ 2.292 → R$ 2.122; 30→01/01 R$ 4.294 → R$ 4.032. A Moinhos tem mais 25% em 29 a 31/12: hoje R$ 1.066 → R$ 773; 30→01/01 R$ 3.542 → R$ 2.952 (0,405, abaixo do alerta de 0,42). A Villa e os concorrentes não mudaram; nome, id e endereço conferem; sem ação manual no PriceLabs. Efeito em janeiro: projeção do Recanto de R$ 181 mil para R$ 172 mil. PERGUNTAR ao dono: foi ele ou a equipe que ligou uma promoção na extranet? Se não foi, conferir Promoções e os acessos da conta (a conta foi invadida em 03/11). Não compensar no preço enviado sem a resposta. O fator da tela fica em quartos.json → lista_dono.fator_tela_por_data; apagar quando o desconto sair."
+      "texto": "Recanto na Booking mais barato desde a noite de 28/12, sem mudança no preço enviado: entre 28/12 22:02 e 29/12 07:55 BRT o preço ao hóspede passou de 0,575 (semana), 0,583 (fim de semana) e 0,591 (março) para 0,54 do enviado, nas 4 suítes e em todas as datas lidas (29/12 a 16/03). Exemplos: Panorâmica I 12/01 R$ 868 → R$ 815; 15→17/01 R$ 2.292 → R$ 2.122; 30→01/01 R$ 4.294 → R$ 4.032. A Moinhos tem mais 25% em 29 a 31/12: hoje R$ 1.066 → R$ 773; 30→01/01 R$ 3.542 → R$ 2.952 (0,405, abaixo do alerta de 0,42). A Villa e os concorrentes não mudaram; nome, id e endereço conferem; sem ação manual no PriceLabs. Efeito em janeiro: projeção do Recanto de R$ 181 mil para R$ 172 mil. PERGUNTAR ao dono: foi ele ou a equipe que ligou uma promoção na extranet? Se não foi, conferir Promoções e os acessos da conta (a conta foi invadida em 03/11). Não compensar no preço enviado sem a resposta. O fator da tela fica em quartos.json → lista_dono.fator_tela_por_data; apagar quando o desconto sair. | 10:53: o desconto segue. 12/01 a 0,54 (Moinhos R$ 608, Panorâmica II R$ 811, Panorâmica I R$ 815) e Moinhos 30→01/01 a 0,405 (R$ 2.952)."
     },
     {
       "id": "fevereiro-king-spa-2-2912",
@@ -2469,6 +2469,13 @@
       "responsavel": "dono",
       "urgencia": 3,
       "texto": "King Spa 2 em fevereiro, pela lista de concorrentes: 17 e 18/02 de R$ 642 para R$ 617 e 20/02 de R$ 1.011 para R$ 1.081 ao hóspede. Validado em 29/12 e SEM gravar: o sim do dono de 28/12 cobre só janeiro."
+    },
+    {
+      "id": "king-spa-7-marco-2912",
+      "desde": "2026-12-29",
+      "responsavel": "dono",
+      "urgencia": 3,
+      "texto": "King Spa 7 em 12 e 13/03/2027, pela venda de 29/12 09:53 BRT: enviado de R$ 1.569 para R$ 1.729 (ao hóspede, ~R$ 1.050 para ~R$ 1.157 pela tarifa certa). Passo de 10% da ordem dos 2 anos, validado em 29/12 e SEM gravar: o sim do dono de 28/12 cobre só janeiro."
     }
   ],
   "versao": "2026-11-12T13"

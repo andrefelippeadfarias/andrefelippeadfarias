@@ -11493,6 +11493,17 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **Painel:** atualizado às 08:48, com o preço que o hóspede vê de fato e a conta do Réveillon feita na hora (antes era um número fixo de 22/12, R$ 156 mil).
 - **Skill:** `fator_tela` em `lista_dono.py` separa o que se mostra do que se grava; 729 testes passando.
 
+## 29/12/2026, 10:53 — Rotina leve: Mansão de 12 e 13/01 na tabela
+
+- **Movimento desde 07:48:** entraram Mansão 12→15/01 (10:37), King Spa 7 12→14/03 (09:53) e Moinhos 29→30/12 (09:49), todas da Booking. Saiu Moinhos 01→03/01 (Booking, R$ 1.717, cancelada às 10:26).
+- **Gravado (ordem `dono-2026-12-28-tabela-meta`), Mansão, enviado:** 12/01 594 → 617 e 13/01 559 → 582 (ao hóspede, ~R$ 419 → 435 e ~R$ 394 → 411). 14/01 ficou em 693.
+- **Conferência:** 1 recálculo (75 noites comparadas, só essas 2 mudaram) e 1 envio; às 11:03 o Beds24 tinha os 2 preços e nada mais mudou.
+- **Envio do dia:** os 7 quartos saíram entre 10:48 e 10:49, com a sincronização ligada. Sem ação manual no PriceLabs.
+- **Desconto do Recanto na Booking:** segue. 12/01 a 0,54 do enviado; Moinhos 30→01/01 a 0,405 (R$ 2.952). Sem resposta do dono ainda.
+- **Achado, Mansão com 1 diária em segunda e quarta:** o mínimo de 2 noites esconde a tarifa que segue o PriceLabs, e a Booking mostra só as antigas: R$ 816 em 04/01 (a certa daria ~R$ 489) e R$ 798 em 18/01 (~R$ 370). Na terça 05/01, com mínimo 1, aparece a R$ 402. Pedido ao dono: 1 noite na Mansão nas segundas e quartas de janeiro (pendência `villa-janeiro-atras-20261116`).
+- **Não gravado, à espera do sim:** King Spa 7 em 12 e 13/03, 1.569 → 1.729.
+- **Réveillon:** com o cancelamento, R$ 71,6 mil no livro, mais 4 Mansões sem valor lançado.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

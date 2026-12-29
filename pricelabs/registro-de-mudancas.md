@@ -11549,3 +11549,10 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **Cancelamento:** Panorâmica II de 15 a 17/01 (2 noites, Booking), às 13:07. As duas unidades voltaram a ficar livres.
 - **Painel:** o plano em vigor mostra os preços novos e a linha da Villa em 01 e 02/01 a partir da próxima atualização.
 - **Desfazer:** Recanto 30-31/12 +282/+267/+261/+164% e 01-02/01 +162/+152/+144/+73%; Villa 01-02/01 +237/+293/+253%, mínimo 3.
+
+## 29/12/2026 13:53 BRT: rotina leve
+
+- **Réveillon no ar:** Moinhos e Panorâmicas saíram antes das 16:04. O próprio PriceLabs recalculou e enviou os 7 quartos entre 13:22 e 13:38, depois do cancelamento das 13:07. Beds24 confere nas 7 suítes. Na Booking, por noite: 30→01 Moinhos R$ 1.151, Panorâmica II 1.542, Panorâmica I 1.591, Afrodite 1.896; 01→03 1.080, 1.214, 1.251 e 1.452. O lembrete das 16:06 foi apagado.
+- **Villa 01→03:** a chegada de 01/01 segue fechada no Beds24, e a Booking segue com as tarifas antigas (R$ 1.929, 1.748 e 1.556).
+- **Reservas desde as 10:53:** nenhuma nova e 1 cancelada (Panorâmica II, 15 a 17/01, Booking). Os 5 alertas de "reserva sem valor" são reservas antigas que o Beds24 devolve com preço 0.
+- **Gravado (13:58):** Panorâmica II 15 e 16/01 de +97% (R$ 1.960, ~R$ 1.143) para +85% (R$ 1.841, ~R$ 1.073), pela tabela de janeiro, porque a ocupação caiu com o cancelamento. Validado, 0 erro. Falta o recálculo (cota até 16:04): fica para as 16:53. Desfazer: +97%.

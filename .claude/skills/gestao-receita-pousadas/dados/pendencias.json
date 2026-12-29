@@ -2478,18 +2478,18 @@
       "texto": "King Spa 7 em 12 e 13/03/2027, pela venda de 29/12 09:53 BRT: enviado de R$ 1.569 para R$ 1.729 (ao hóspede, ~R$ 1.050 para ~R$ 1.157 pela tarifa certa). Passo de 10% da ordem dos 2 anos, validado em 29/12 e SEM gravar: o sim do dono de 28/12 cobre só janeiro."
     },
     {
-      "id": "reveillon-lotar-envio-recanto-2912",
-      "desde": "2026-12-29",
-      "responsavel": "skill",
-      "urgencia": 0,
-      "texto": "Ordem dono-2026-12-29-reveillon-lotar: regras da Moinhos, Panorâmica II e Panorâmica I de 30/12 a 02/01 gravadas às 13:12, SEM recálculo nem envio (cota de 3 em 24 h até 16:04 BRT). Às 16:06: recalcular, conferir, sync_now e conferir no Beds24 (2.843/2.856/2.947 em 30-31/12; 2.223/2.249/2.316 em 01-02/01) e na Booking. Fechar esta pendência depois."
-    },
-    {
       "id": "reveillon-villa-chegada-0101-2912",
       "desde": "2026-12-29",
       "responsavel": "dono",
       "urgencia": 0,
-      "texto": "Equipe, na tela do Beds24: abrir a chegada de 01/01 na King Spa 7, King Spa 2 e Mansão (hoje 'noCheckIn'; a skill está sem escrita no Beds24 desde 24/12). Sem isso o preço novo da Villa (R$ 1.290, 1.250 e 1.050 ao hóspede, enviado às 13:14) não aparece na Booking: seguem as tarifas antigas, a R$ 1.928, 1.748 e 1.556. Aproveitar para reabrir as Mansões vazias de 30 e 31/12 fechadas à mão e lançar o valor das 4 Mansões diretas."
+      "texto": "Equipe, na tela do Beds24: abrir a chegada de 01/01 na King Spa 7, King Spa 2 e Mansão (hoje 'noCheckIn'; a skill está sem escrita no Beds24 desde 24/12). Sem isso o preço novo da Villa (R$ 1.290, 1.250 e 1.050 ao hóspede, enviado às 13:14) não aparece na Booking: seguem as tarifas antigas, a R$ 1.928, 1.748 e 1.556. Aproveitar para reabrir as Mansões vazias de 30 e 31/12 fechadas à mão e lançar o valor das 4 Mansões diretas. | 13:55: ainda fechada; a Booking segue com a Villa 01→03 a R$ 1.929, 1.748 e 1.556 por noite."
+    },
+    {
+      "id": "pan2-1501-recalculo-2912",
+      "desde": "2026-12-29",
+      "responsavel": "skill",
+      "urgencia": 1,
+      "texto": "Panorâmica II 15 e 16/01: regra de +97% para +85% gravada às 13:58 (cancelamento), sem recálculo (cota até 16:04). Na rotina das 16:53, conferir se o Beds24 já mostra R$ 1.841; se não, recalcular e enviar. Depois, fechar."
     }
   ],
   "versao": "2026-11-12T13"

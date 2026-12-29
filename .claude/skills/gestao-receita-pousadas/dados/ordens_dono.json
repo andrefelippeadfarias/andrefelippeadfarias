@@ -16685,7 +16685,8 @@
       "2026-12-25",
       "2026-12-26",
       "2026-12-27",
-      "2026-12-28"
+      "2026-12-28",
+      "2026-12-29"
      ]
     }
    ],
@@ -16817,6 +16818,18 @@
      },
      "mediana": 2950,
      "leitura": "Mesmos 5 hotéis contra 27/12: 3 iguais e 2 baixaram (vila grega -11%, Geada -1%). Recanto Feliz, Ascona e Impera fora da busca. Mediana de 48 hotéis: R$ 1.475 por noite em 30→01 (p25 R$ 808, p75 R$ 1.899), R$ 1.265 em 30→03, R$ 1.947 em 31→01 (1 noite) e R$ 987 em 01→03. A Villa não sobe. A King Spa 2 caiu 23,6% só na Booking (R$ 4.113 → R$ 3.142)."
+    },
+    {
+     "em": "2026-12-29T10:55Z",
+     "estadia": "30/12→01/01, total de 2 noites, com hidro (lista de 50)",
+     "hoteis": {
+      "Geada de Campos": 2453.61,
+      "Estoril": 6054.48,
+      "Nacional Inn": 3029.4,
+      "Carballo": 5223.1
+     },
+     "mediana": 2972,
+     "leitura": "Mesmos hotéis contra 28/12: 3 iguais e 1 baixou (Nacional Inn -4%); vila grega saiu da busca. Em 39 hotéis iguais, a variação mediana é zero nas 5 estadias do Réveillon. Por noite, mediana de 49 hotéis: R$ 1.486 em 30→01 (p25 R$ 992, p75 R$ 2.013), R$ 1.192 em 30→03, R$ 2.097 em 31→01 e R$ 935 em 01→03. A Villa não sobe. Recanto caiu 6% só na Booking, e a Moinhos 17% (pendência recanto-desconto-booking-2912)."
     }
    ],
    "nota_medicao": "22/12: a referência de R$ 2.541 (âncora de 04/12) é por noite, e a leitura de 21/12 a comparou com o total de 2 noites. A decisão não muda (nada subiu), mas a comparação certa é por noite e com os mesmos hotéis."
@@ -20930,7 +20943,10 @@
      "todo_dia": true,
      "de": "2026-12-29",
      "ate": "2027-01-04",
-     "acao": "Acompanhar a tabela de janeiro: `acompanhar_meta.py medir` com o inventário e as reservas do dia; no relatório, uma linha por pousada (noites novas por dia contra o necessário, preço das vendas novas contra a tabela, projeção do mês)."
+     "acao": "Acompanhar a tabela de janeiro: `acompanhar_meta.py medir` com o inventário e as reservas do dia; no relatório, uma linha por pousada (noites novas por dia contra o necessário, preço das vendas novas contra a tabela, projeção do mês).",
+     "feito": [
+      "2026-12-29"
+     ]
     },
     {
      "em": "2027-01-05",

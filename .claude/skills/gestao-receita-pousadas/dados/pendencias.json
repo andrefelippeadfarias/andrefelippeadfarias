@@ -6,11 +6,12 @@
       "responsavel": "dono",
       "desde": "2026-12-28",
       "urgencia": 1,
-      "atualizado_em": "2026-12-28",
+      "atualizado_em": "2026-12-29",
       "texto": "King Spa 2 na noite de 28/12: 3 reservas para 2 unidades (98255024 e 98260273 da Booking, 98256925 direta 28→30/12). A 98260273 (Booking, 28→29/12) está sem unidade. Resta 1 King Spa 7 livre, ainda à venda na Booking às 13:55 por R$ 1.427: passar a 98260273 para ela no Beds24 resolve e tira a última da venda. Se a King Spa 7 vender antes, faltam suítes com hidro na Villa hoje.",
       "status": "resolvida",
       "resolvida_em": "2026-12-28",
-      "resolucao": "A 98260273 foi passada para a King Spa 7 pela equipe (visto no Beds24 às 15:24 BRT)."
+      "resolucao": "A noite de 28/12 passou; a direta 98256925 foi cancelada em 28/12 às 20:04 BRT. Em 29/12 07:54 o Beds24 não mostra quarto negativo em King Spa.",
+      "resolvido_em": "2026-12-29"
     },
     {
       "id": "booking-villa-importacao-2812",
@@ -2319,15 +2320,17 @@
       "responsavel": "dono",
       "desde": "2026-12-26",
       "urgencia": 2,
-      "texto": "A Moinhos (Suíte com Vista para a Montanha) aparece na Booking ~15% abaixo do normal em estadias de 2 noites ou mais até o Réveillon: 27→29/12 R$ 1.242, 30→01 R$ 3.190, 01→03 R$ 2.133 (0,486 do enviado); em 1 noite (27→28, 29→30) e a partir de 12/01 é o fator normal (0,575 a 0,583). A ferramenta não mostra o nome do desconto. Perguntar ao dono se é uma promoção dele na extranet e se quer manter. A skill não mexe em promoções. 26/12 16:58: 5 das 5 reservas novas da Moinhos do dia (4 da Booking entre 13:54 e 16:03, para 27, 28 e 30/12, e a de 27/01) são de 2 noites ou mais. Recomendação: manter o desconto."
+      "texto": "A Moinhos (Suíte com Vista para a Montanha) aparece na Booking ~15% abaixo do normal em estadias de 2 noites ou mais até o Réveillon: 27→29/12 R$ 1.242, 30→01 R$ 3.190, 01→03 R$ 2.133 (0,486 do enviado); em 1 noite (27→28, 29→30) e a partir de 12/01 é o fator normal (0,575 a 0,583). A ferramenta não mostra o nome do desconto. Perguntar ao dono se é uma promoção dele na extranet e se quer manter. A skill não mexe em promoções. 26/12 16:58: 5 das 5 reservas novas da Moinhos do dia (4 da Booking entre 13:54 e 16:03, para 27, 28 e 30/12, e a de 27/01) são de 2 noites ou mais. Recomendação: manter o desconto. | 29/12 07:55: cresceu. 30→01/01 a 0,405 do enviado (R$ 2.952, era R$ 3.542) e 1 noite em 29/12 também a 0,405 (R$ 773, era R$ 1.066)."
     },
     {
       "id": "piso-feriado-29-12-2512",
       "responsavel": "dono",
       "desde": "2026-12-25",
       "urgencia": 1,
-      "texto": "29/12 tem 8 de 31 ocupadas (27/12 10:55), 6 delas vendidas desde 25/12 no preço de hoje, sempre em estadias que chegam em 27 ou 28/12; ninguém chegou em 29/12. Livres: Recanto 13, Villa 10. PROPOSTA ao dono (abaixo do limite de R$ 800 líquidos do feriado, que só o dono muda), só no Recanto, para gravar em 28/12 às 08h e só com 9 ou mais livres: Moinhos 1.097 → 880, Panorâmica II 1.098 → 900, Panorâmica I 1.100 → 920, Afrodite 1.159 → 1.050 (enviados ~1.530, 1.565, 1.600, 1.826). Villa: RETIRADA a proposta de baixar (28/12 já está nesse preço e tem 8 livres; o corte pede 1,7 a 2,2 vezes as vendas). Mercado em 29/12: suíte com banheira, mediana R$ 1.206 (14 hotéis); quarto mais barato de cada hotel, mediana R$ 979. 28/12 08:00: 10 de 31 ocupadas, Recanto com 12 livres (a condição de 9 ou mais vale). Mercado com hidro de 29→30/12: p25 R$ 474, mediana R$ 786, p75 R$ 1.255; Recanto a partir de R$ 1.097. Ocupação do mercado em 29/12: 56% (43% em 22/12). 28/12 16:58: 15 de 31 ocupadas; Recanto com 12 livres de 16 (a condição de 9 ou mais segue valendo), Villa com 4. Na Booking, 1 noite sai de R$ 1.066 a R$ 1.127 (~3% abaixo da leitura das 10:53, com o mesmo enviado). Segue à espera do sim.",
-      "atualizado_em": "2026-12-28"
+      "texto": "29/12 tem 8 de 31 ocupadas (27/12 10:55), 6 delas vendidas desde 25/12 no preço de hoje, sempre em estadias que chegam em 27 ou 28/12; ninguém chegou em 29/12. Livres: Recanto 13, Villa 10. PROPOSTA ao dono (abaixo do limite de R$ 800 líquidos do feriado, que só o dono muda), só no Recanto, para gravar em 28/12 às 08h e só com 9 ou mais livres: Moinhos 1.097 → 880, Panorâmica II 1.098 → 900, Panorâmica I 1.100 → 920, Afrodite 1.159 → 1.050 (enviados ~1.530, 1.565, 1.600, 1.826). Villa: RETIRADA a proposta de baixar (28/12 já está nesse preço e tem 8 livres; o corte pede 1,7 a 2,2 vezes as vendas). Mercado em 29/12: suíte com banheira, mediana R$ 1.206 (14 hotéis); quarto mais barato de cada hotel, mediana R$ 979. 28/12 08:00: 10 de 31 ocupadas, Recanto com 12 livres (a condição de 9 ou mais vale). Mercado com hidro de 29→30/12: p25 R$ 474, mediana R$ 786, p75 R$ 1.255; Recanto a partir de R$ 1.097. Ocupação do mercado em 29/12: 56% (43% em 22/12). 28/12 16:58: 15 de 31 ocupadas; Recanto com 12 livres de 16 (a condição de 9 ou mais segue valendo), Villa com 4. Na Booking, 1 noite sai de R$ 1.066 a R$ 1.127 (~3% abaixo da leitura das 10:53, com o mesmo enviado). Segue à espera do sim. | 29/12 07:55: sem objeto. O desconto novo da Booking já pôs o Recanto de hoje em R$ 773 (Moinhos), R$ 1.031 a 1.033 (Panorâmicas) e R$ 1.089 (Afrodite), abaixo da proposta na Moinhos.",
+      "atualizado_em": "2026-12-28",
+      "resolvido_em": "2026-12-29",
+      "resolucao": "Superada pelo desconto que apareceu na Booking (recanto-desconto-booking-2912)."
     },
     {
       "id": "villa-28-12-uma-diaria-2512",
@@ -2435,7 +2438,7 @@
       "desde": "2026-12-28",
       "urgencia": 3,
       "atualizado_em": "2026-12-28",
-      "texto": "Prometido ao dono em 28/12: medir todo dia de 29/12 a 04/01 (acompanhar_meta.py medir) e entregar em 05/01 o relatório de uma semana, com o que mudar em janeiro e a tabela proposta para fevereiro. Ponto de partida, 28/12 21:28 BRT: Recanto R$ 55 mil vendidos, projeção R$ 186 mil (48%); Villa R$ 71 mil, projeção R$ 193 mil (66%). Noites novas por dia, 7 dias antes → necessário: Recanto semana 2,3 → 3,8 e fim de semana 0,3 → 2,5; Villa 2,4 → 2,7 e 1,1 → 1,7."
+      "texto": "Prometido ao dono em 28/12: medir todo dia de 29/12 a 04/01 (acompanhar_meta.py medir) e entregar em 05/01 o relatório de uma semana, com o que mudar em janeiro e a tabela proposta para fevereiro. Ponto de partida, 28/12 21:28 BRT: Recanto R$ 55 mil vendidos, projeção R$ 186 mil (48%); Villa R$ 71 mil, projeção R$ 193 mil (66%). Noites novas por dia, 7 dias antes → necessário: Recanto semana 2,3 → 3,8 e fim de semana 0,3 → 2,5; Villa 2,4 → 2,7 e 1,1 → 1,7. | 29/12 (0,5 dia): 1 noite nova na semana do Recanto (Moinhos 04/01, às 02:06), 0 na Villa. Projeção: Recanto R$ 172 mil (já com o desconto novo da Booking; R$ 181 mil sem ele), Villa R$ 186 mil."
     },
     {
       "id": "king-spa-2-0901-mantida",
@@ -2451,7 +2454,21 @@
       "desde": "2026-12-28",
       "urgencia": 1,
       "atualizado_em": "2026-12-28",
-      "texto": "Conferir na Booking o fator do Recanto em 08→10/01 e 29→31/01: a leitura de 28/12 deu 0,575, e a conta usa 0,583 de 08/01 em diante (diferença de 1,4%, tela um pouco abaixo da tabela). | 28/12 ~22:05: 12→13/01 (1 noite de semana) deu 0,575 nas 3 suítes livres; 15→17/01 (fim de semana) deu 0,583 nas 4. Falta 08→10 e 29→31/01. Diferença de 1,4% só na semana: não muda preço."
+      "texto": "Conferir na Booking o fator do Recanto em 08→10/01 e 29→31/01: a leitura de 28/12 deu 0,575, e a conta usa 0,583 de 08/01 em diante (diferença de 1,4%, tela um pouco abaixo da tabela). | 28/12 ~22:05: 12→13/01 (1 noite de semana) deu 0,575 nas 3 suítes livres; 15→17/01 (fim de semana) deu 0,583 nas 4. Falta 08→10 e 29→31/01. Diferença de 1,4% só na semana: não muda preço. | 29/12 07:55: o fator mudou para 0,54 em todas as datas, inclusive 08→10 e 29→31/01 (pendência recanto-desconto-booking-2912). Medir de novo quando o desconto sair."
+    },
+    {
+      "id": "recanto-desconto-booking-2912",
+      "desde": "2026-12-29",
+      "responsavel": "dono",
+      "urgencia": 1,
+      "texto": "Recanto na Booking mais barato desde a noite de 28/12, sem mudança no preço enviado: entre 28/12 22:02 e 29/12 07:55 BRT o preço ao hóspede passou de 0,575 (semana), 0,583 (fim de semana) e 0,591 (março) para 0,54 do enviado, nas 4 suítes e em todas as datas lidas (29/12 a 16/03). Exemplos: Panorâmica I 12/01 R$ 868 → R$ 815; 15→17/01 R$ 2.292 → R$ 2.122; 30→01/01 R$ 4.294 → R$ 4.032. A Moinhos tem mais 25% em 29 a 31/12: hoje R$ 1.066 → R$ 773; 30→01/01 R$ 3.542 → R$ 2.952 (0,405, abaixo do alerta de 0,42). A Villa e os concorrentes não mudaram; nome, id e endereço conferem; sem ação manual no PriceLabs. Efeito em janeiro: projeção do Recanto de R$ 181 mil para R$ 172 mil. PERGUNTAR ao dono: foi ele ou a equipe que ligou uma promoção na extranet? Se não foi, conferir Promoções e os acessos da conta (a conta foi invadida em 03/11). Não compensar no preço enviado sem a resposta. O fator da tela fica em quartos.json → lista_dono.fator_tela_por_data; apagar quando o desconto sair."
+    },
+    {
+      "id": "fevereiro-king-spa-2-2912",
+      "desde": "2026-12-29",
+      "responsavel": "dono",
+      "urgencia": 3,
+      "texto": "King Spa 2 em fevereiro, pela lista de concorrentes: 17 e 18/02 de R$ 642 para R$ 617 e 20/02 de R$ 1.011 para R$ 1.081 ao hóspede. Validado em 29/12 e SEM gravar: o sim do dono de 28/12 cobre só janeiro."
     }
   ],
   "versao": "2026-11-12T13"

@@ -89,8 +89,8 @@ PAR_LISTA = quartos["parametros"]["lista_dono"]
 
 
 def publico(q, s):
-    """O que o hóspede vê na Booking: price1 do Beds24 × fator medido da suíte na noite (lista_dono.fator)."""
-    return float(inv[q][s]["price1"]) * ld.fator(PAR_LISTA, q, s)
+    """O que o hóspede vê na Booking: price1 do Beds24 × fator medido da suíte na noite (lista_dono.fator_tela)."""
+    return float(inv[q][s]["price1"]) * ld.fator_tela(PAR_LISTA, q, s)
 
 
 # ---------------------------------------------------------------- feriados de 2028 (calendário oficial; Páscoa 16/04/2028)

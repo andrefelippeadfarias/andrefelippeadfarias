@@ -11472,6 +11472,27 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **Movimento desde 19:53:** King Spa 7 de 10 a 12/01 vendida pela Booking às 19:58; Panorâmica I de 19 e 20/01 às 21:02; uma reserva da Moinhos para 01 e 02/01 foi feita e cancelada em 8 minutos.
 - **Desfazer:** tirar `tabela_meta` de `quartos.json` e gravar `dados/tabela_meta_antes.json`.
 
+## 29/12/2026, 07:53 — Rotina completa: 04/01 na tabela e desconto novo do Recanto na Booking
+
+- **⚠️ Recanto mais barato só na Booking:** entre 28/12 22:02 e 29/12 07:55 o preço ao hóspede caiu para 0,54 do enviado (era 0,575 na semana, 0,583 no fim de semana e 0,591 em março), nas 4 suítes e em todas as datas lidas, de 29/12 a 16/03. O enviado não mudou e não há ação manual no PriceLabs. Nome, id e endereço conferem. A Villa e os concorrentes não mudaram. Causa: desconhecida; perguntado ao dono. Não compensado.
+
+| Suíte | Hoje, 1 noite | 30/12→01/01 | 12→13/01 | 15→17/01 |
+|---|---|---|---|---|
+| Moinhos | 1.066 → 773 | 3.542 → 2.952 | 648 → 608 | 1.848 → 1.711 |
+| Panorâmica II | 1.068 → 1.031 | 4.201 → 3.944 | 864 → 811 | 2.286 → 2.117 |
+| Panorâmica I | 1.069 → 1.033 | 4.294 → 4.032 | 868 → 815 | 2.292 → 2.122 |
+| Afrodite | 1.127 → 1.089 | 5.101 → 4.790 | esgotada | 2.645 → 2.449 |
+
+- **Gravado (ordem `dono-2026-12-28-tabela-meta`), noite de 04/01, enviado:** Moinhos 1.078 → 1.297, Panorâmica II 1.562 → 1.622, Panorâmica I 1.592 → 1.675. Motivo: venda da Moinhos em 04/01 às 02:06 pela Booking; a Moinhos completa a alta que parou no limite de 20% de ontem.
+- **Estadia:** King Spa 2 em 04/01, mínimo 2 → 1 (05/01 esgotada; regra da noite órfã).
+- **Conferência:** 4 gravações, 4 recálculos (só 04/01 mudou) e 4 envios às 08:44; às 08:45 o Beds24 tinha os 3 preços e a estadia. Cota: Moinhos e Panorâmicas sem recálculo até 16:04.
+- **Não gravado, à espera do sim:** King Spa 2 em 17, 18 e 20/02 (o sim de 28/12 cobre só janeiro).
+- **Movimento desde 28/12 19:48:** entraram King Spa 7 10→13/01, Panorâmica I 19→21/01, Panorâmica I 21→23/05 e Moinhos 04→05/01, todas da Booking. Saíram King Spa 7 28→29/12 (Booking e direta), King Spa 2 28→30/12 (direta) e Moinhos 01→03/01 (feita e cancelada em 8 minutos).
+- **Meta de janeiro, primeiro dia:** Recanto R$ 55 mil vendidos, projeção R$ 172 mil (R$ 181 mil sem o desconto novo), meta R$ 250 mil. Villa R$ 71 mil, projeção R$ 186 mil, meta R$ 200 mil. Meio dia de tabela é pouco para concluir.
+- **Réveillon:** R$ 73,3 mil no livro, mais 4 Mansões sem valor lançado. Vendendo tudo o que ainda cabe aos preços de hoje: ~R$ 117 mil, sem contar essas 4. Mercado com hidro parado (39 hotéis iguais, variação mediana zero): a Villa não sobe.
+- **Painel:** atualizado às 08:48, com o preço que o hóspede vê de fato e a conta do Réveillon feita na hora (antes era um número fixo de 22/12, R$ 156 mil).
+- **Skill:** `fator_tela` em `lista_dono.py` separa o que se mostra do que se grava; 729 testes passando.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

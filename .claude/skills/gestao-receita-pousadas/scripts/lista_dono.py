@@ -221,6 +221,15 @@ def fator(par: dict, q: str, ds: str) -> float:
     return par["fator_publico"]["Recanto" if q in RECANTO else "Villa"]
 
 
+def fator_tela(par: dict, q: str, ds: str) -> float:
+    """Preço que o hóspede vê ÷ enviado, com o desconto que só existe na Booking. Serve para mostrar e medir (painel e
+    acompanhar_meta.py); o preço enviado sai sempre de `fator`, para não compensar um desconto que o dono pode tirar."""
+    for x in par.get("fator_tela_por_data") or []:
+        if x["quarto"] == q and x["de"] <= ds <= x["ate"]:
+            return x["fator"]
+    return fator(par, q, ds)
+
+
 def alvo_do_dia(par: dict, cfg: dict, r: dict, inv: dict, d: date, hoje: date, mover: set | None = None,
                 sem_limite: bool = False) -> dict:
     """{quarto: {"de", "para", "pct", "pub", "obs"}} da noite. Só suíte livre; a noite de hoje só desce. Com `mover` (rotina

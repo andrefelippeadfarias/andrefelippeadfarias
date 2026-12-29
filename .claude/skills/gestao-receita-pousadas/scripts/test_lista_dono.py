@@ -320,6 +320,14 @@ class TestListaDono(unittest.TestCase):
         self.assertEqual(beds24.movimento_de([dict(b, cancelTime="2026-12-20T10:00:00Z")], "2026-12-23T23:15:00Z")[0]["tipo"], "alterada")
         self.assertIsNone(beds24.movimento_de([dict(b, status="new")], "2026-12-23T23:15:00Z")[0]["cancelada_em"])
 
+    def test_desconto_da_booking_so_muda_a_tela(self):
+        antes = self.plano(inv(), SEX, SEX)
+        self.par["fator_tela_por_data"] = [{"quarto": "Q7", "de": "2027-03-19", "ate": "2027-03-19", "fator": 0.4}]
+        self.assertEqual(L.fator_tela(self.par, "Q7", "2027-03-19"), 0.4)
+        self.assertEqual(L.fator_tela(self.par, "Q7", "2027-03-20"), L.fator(self.par, "Q7", "2027-03-20"))
+        self.assertEqual(L.fator_tela(self.par, "VK7", "2027-03-19"), 0.5)
+        self.assertEqual(self.plano(inv(), SEX, SEX), antes)   # o preço enviado não compensa o desconto
+
     def test_ancora_da_lista_nao_sai_para_outra_busca_enquanto_fresca(self):
         a = L.ancora(self.cfg, LISTA, precos(), {"noites": {}, "por_tipo": {}}, SEG, SEX)
         x = a["noites"]["2027-03-19"]

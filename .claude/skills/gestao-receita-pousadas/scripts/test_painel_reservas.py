@@ -5,7 +5,7 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "painel_receita"))
 from atualizar import com_beds24  # noqa: E402
-from plano_painel import receita_das_noites, reservadas  # noqa: E402
+from plano_painel import receita_das_noites, reservadas, reveillon_a_vender  # noqa: E402
 
 N = ["2026-12-30", "2026-12-31"]
 
@@ -20,6 +20,15 @@ def bd(i, quarto=722805, de="2026-12-30", ate="2027-01-01", st="confirmed"):
 
 
 class ReservasDoPainel(unittest.TestCase):
+    def test_reveillon_a_vender_conta_pacote_e_preco_da_tela(self):
+        ns = ["2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"]
+        cfg = {"parametros": {"lista_dono": {"fator_publico": {"Recanto": 0.5, "Villa": 0.7},
+                                             "fator_tela_por_data": [{"quarto": "Q7", "de": ns[0], "ate": ns[3], "fator": 0.4}]}}}
+        noite = lambda *livres: {s: {"numAvail": n, "price1": 1000} for s, n in zip(ns, livres)}
+        self.assertAlmostEqual(reveillon_a_vender({"Q7": noite(5, 2, 1, 3)}, cfg, ns), (2 + 1) * 2000 * 0.4 * 0.82)
+        self.assertEqual(reveillon_a_vender({"VK7": noite(3, 0, 4, 4)}, cfg, ns), 0)   # Villa: 01/01 fechado para chegada
+        self.assertEqual(reveillon_a_vender({"Balcony": noite(1, -2, 6, 6)}, cfg, ns), 0)   # fechada à mão com reserva
+
     def test_cancelada_no_beds24_sai_da_receita(self):
         l, n = com_beds24([pl(1), pl(2)], [bd(1), bd(2, st="cancelled")])
         self.assertEqual(n, {"canceladas": 1, "mudaram": 0, "novas": 0, "repetidas": 0})

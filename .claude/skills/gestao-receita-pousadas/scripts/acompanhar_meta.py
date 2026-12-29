@@ -86,7 +86,7 @@ def medir(cfg: dict, curva: dict, inv: dict, beds: list[dict], val: dict, hoje: 
             livre = soma = falta = novo_valor = 0.0
             for d in sorted(ns):
                 s, lead = d.isoformat(), (d - hoje).days
-                pr = [(float(z["price1"]) * ld.fator(par, q, s), int(z["numAvail"])) for q in ld.UNIDADES if pv.POUSADA[q] == p
+                pr = [(float(z["price1"]) * ld.fator_tela(par, q, s), int(z["numAvail"])) for q in ld.UNIDADES if pv.POUSADA[q] == p
                       for z in [(inv.get(q) or {}).get(s) or {}] if z.get("price1") and int(z.get("numAvail") or 0) > 0]
                 un = sum(u for _, u in pr)
                 livre += un; soma += sum(a * u for a, u in pr)

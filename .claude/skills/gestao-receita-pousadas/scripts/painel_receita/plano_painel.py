@@ -14,6 +14,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import lista_dono as ld  # noqa: E402
 import plano_vigor as pv  # noqa: E402
+from acompanhar_meta import LIVRO  # noqa: E402
 from comum import PASTA_SKILL, carregar_quartos  # noqa: E402
 from ordens import carregar_ordens  # noqa: E402
 
@@ -95,8 +96,22 @@ TABELA = "dono-2026-12-28-tabela-meta"
 def publicos_quartos(inv, cfg, quartos, noites):
     """Como precos_quartos, no preço que o hóspede vê na Booking (enviado × fator medido da suíte na noite)."""
     par = cfg["parametros"]["lista_dono"]
-    return " · ".join(f"{pv.NOMES[q]} {faixa([preco(inv, q, s) * ld.fator(par, q, s) for s in noites if preco(inv, q, s) and ((inv.get(q) or {}).get(s) or {}).get('numAvail', 0) > 0])}"
+    return " · ".join(f"{pv.NOMES[q]} {faixa([preco(inv, q, s) * ld.fator_tela(par, q, s) for s in noites if preco(inv, q, s) and ((inv.get(q) or {}).get(s) or {}).get('numAvail', 0) > 0])}"
                       for q in quartos)
+
+
+def reveillon_a_vender(inv, cfg, noites):
+    """Valor de reserva do que ainda dá para vender no Réveillon: pacotes de 30→01 e 01→03 com as duas noites livres, no
+    preço que o hóspede vê hoje. Na Villa, 01/01 está fechado para chegada: 01→03 só vende junto com 30→01."""
+    par, total = cfg["parametros"]["lista_dono"], 0.0
+    for q in ld.UNIDADES:
+        livre = {s: int(((inv.get(q) or {}).get(s) or {}).get("numAvail") or 0) for s in noites}
+        for par_noites in (noites[:2], noites[2:]):
+            alvo = noites if pv.POUSADA[q] == "Villa" and par_noites == noites[2:] else par_noites
+            n = min(livre[s] for s in alvo)
+            if n > 0:   # o Beds24 devolve negativo quando há reserva em unidade fechada à mão
+                total += n * sum((preco(inv, q, s) or 0) * ld.fator_tela(par, q, s) for s in par_noites) * LIVRO[pv.POUSADA[q]]
+    return total
 
 
 def ultima_medicao(mes, hoje):
@@ -189,7 +204,7 @@ def quadro(ordens, inv, res, hoje, curva, cfg, fp, meses=()):
         rv = receita_das_noites(res, mr["noites"])
         prox_m = next(((k, m) for k, m in sorted(mr["marcos"].items()) if k >= hoje.isoformat()), None)
         linha("reveillon-meta", "Réveillon, 30/12 a 03/01, as duas pousadas", pv.reais(mr["valor"]),
-              f"{pv.reais(rv)} em reservas confirmadas, antes da comissão. Casa cheia aos preços de hoje: cerca de {pv.reais(mr['vendavel_cheio'])}.",
+              f"{pv.reais(rv)} em reservas confirmadas, antes da comissão. Vendendo tudo o que ainda cabe aos preços de hoje: cerca de {pv.reais(round(rv + reveillon_a_vender(inv, cfg, mr['noites']), -3))}.",
               f"Preço mantido. Próximo ponto de controle: {pv.reais(prox_m[1])} em {pv.dia(prox_m[0])}." if prox_m else "Preço mantido.",
               "bom" if prox_m and rv >= prox_m[1] else "atencao" if prox_m and rv >= 0.8 * prox_m[1] else "ruim")
     r = pv.resumo(ordens, inv, hoje, curva, pv.noites_feriado(cfg))

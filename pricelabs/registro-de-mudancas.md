@@ -11454,6 +11454,19 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 
 - **Painel:** atualizado às 21:38, com a linha da tabela aprovada e o preço ao hóspede pelo fator medido.
 - **Conferência:** 7 gravações, 7 recálculos (0 diferença contra o plano) e 7 envios às 21:28; às 21:29 o Beds24 tinha 142 de 142 preços, com estadia e restrições iguais.
+- **Conferência na Booking (~22:05, 2 adultos, total da estadia):** os preços novos já aparecem nas duas pousadas.
+
+| Suíte | 12→13/01: antes → esperado → na tela | 15→17/01: antes → esperado → na tela |
+|---|---|---|
+| Moinhos | 512 → 656 → 648 | 1.590 → 1.847 → 1.848 |
+| Panorâmica II | 638 → 876 → 864 | 1.683 → 2.285 → 2.286 |
+| Panorâmica I | 639 → 880 → 868 | 1.688 → 2.291 → 2.292 |
+| Afrodite | esgotada | 2.135 → 2.644 → 2.645 |
+| King Spa 2 | esgotada | 1.881 → 1.971 → 1.971 |
+| King Spa 7 | 660 → 940 → 940 (tarifa certa); a antiga 432138662 mostra 784 | 2.041 → 2.388 → 2.388 |
+| Mansão | 370 → 419 → 419 | 978 → 978 → 978 |
+
+  No Recanto, a noite de semana aparece 1,4% abaixo da conta (fator 0,575 em vez de 0,583). Na King Spa 7 de semana, a tarifa antiga deixa a noite R$ 156 mais barata; no fim de semana ela não atrapalha.
 - **Fora da tabela por limite:** Mansão em 04, 07 e 14/01 segue a R$ 489 ao hóspede (mínimo do anúncio); Moinhos em 04/01 subiu só 20% e completa na rodada seguinte; King Spa 2 em 09/01 mantida acima da tabela.
 - **Ponto de partida (`acompanhar_meta.py`):** Recanto R$ 55 mil vendidos (14%), projeção R$ 186 mil; Villa R$ 71 mil (24%), projeção R$ 193 mil. A projeção supõe o ritmo de venda da nossa curva com o preço novo: a semana vai dizer se o ritmo aguenta.
 - **Movimento desde 19:53:** King Spa 7 de 10 a 12/01 vendida pela Booking às 19:58; Panorâmica I de 19 e 20/01 às 21:02; uma reserva da Moinhos para 01 e 02/01 foi feita e cancelada em 8 minutos.

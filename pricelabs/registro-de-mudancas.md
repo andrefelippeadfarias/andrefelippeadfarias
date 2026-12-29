@@ -11566,3 +11566,10 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **Panorâmica II 15 e 16/01:** R$ 1.841 já no Beds24.
 - **Gravado (16:57):** Mansão 15 e 16/01 de +19% (R$ 693, ~R$ 489) para +26% (R$ 733, ~R$ 517), pela tabela de janeiro, porque vendeu. 0 erro. Falta o recálculo (cota até 21:27). Desfazer: +19%.
 - **Correção:** o envio da tarde não veio do cancelamento. Os 7 quartos foram recalculados em sequência às 13:37 e às 14:39, a segunda sem cancelamento perto, e as reservas e cancelamentos das 15:49 às 16:17 não dispararam nada até 16:55. Pode ter sido Sync Now na tela ou lote do PriceLabs: perguntado ao dono.
+
+## 29/12/2026 18:43 BRT: janelas de hoje a 03/01 (pedido do dono)
+
+- **Pedido:** "vERIFIQUE AS JANELAS E VAMOS APROVEITAR TODAS AS OPORTUNIDADES .DE HOJE ATE O DIA 03". Nada gravado ainda: as aberturas são no Beds24 (sem escrita) e mudam regras do dono; proposta enviada (pendência `janelas-reveillon-2912`).
+- **Vendas desde as 16:53:** Réveillon com 68 de 124 noites (Recanto 36 de 64, Villa 32 de 60). Booking: Moinhos e Panorâmica II de 30/12 a 01/01, já no preço novo. Direta: outra Panorâmica I de 31/12 a 03/01. Mais 1 Moinhos hoje, 2 Moinhos em 04/01 e 1 Panorâmica I direta de 05 a 10/01. Cancelada: King Spa 7 de 10 a 13/01.
+- **Mapa por unidade:** presas em 30/12 Moinhos 1, Panorâmica II 1, Panorâmica I 2, King Spa 7 1; presas em 02/01 Moinhos 2, King Spa 7 1; Villa 01→03 com 10 pacotes (King Spa 7 3, King Spa 2 1, Mansão 6). Mansão em 31/12: 5 reservas para 6 suítes, 1 livre de verdade, escondida pelo fechamento manual.
+- **Mercado (19 da lista, 95 leituras, 18:44):** 30→31 só 6 dos 19 vendem 1 noite, mediana com banheira R$ 2.353; 31→03 11 dos 19, mediana com banheira R$ 2.635 por noite; 02→04 mediana com banheira R$ 1.822; hoje R$ 1.288 com banheira. Nós: nada à venda em 29→31, 31→03 e, no Recanto, 02→04.

@@ -2482,7 +2482,7 @@
       "desde": "2026-12-29",
       "responsavel": "dono",
       "urgencia": 0,
-      "texto": "Equipe, na tela do Beds24: abrir a chegada de 01/01 na King Spa 7, King Spa 2 e Mansão (hoje 'noCheckIn'; a skill está sem escrita no Beds24 desde 24/12). Sem isso o preço novo da Villa (R$ 1.290, 1.250 e 1.050 ao hóspede, enviado às 13:14) não aparece na Booking: seguem as tarifas antigas, a R$ 1.928, 1.748 e 1.556. Aproveitar para reabrir as Mansões vazias de 30 e 31/12 fechadas à mão e lançar o valor das 4 Mansões diretas. | 13:55: ainda fechada; a Booking segue com a Villa 01→03 a R$ 1.929, 1.748 e 1.556 por noite. | 16:53: ainda fechada, Booking igual."
+      "texto": "Equipe, na tela do Beds24: abrir a chegada de 01/01 na King Spa 7, King Spa 2 e Mansão (hoje 'noCheckIn'; a skill está sem escrita no Beds24 desde 24/12). Sem isso o preço novo da Villa (R$ 1.290, 1.250 e 1.050 ao hóspede, enviado às 13:14) não aparece na Booking: seguem as tarifas antigas, a R$ 1.928, 1.748 e 1.556. Aproveitar para reabrir as Mansões vazias de 30 e 31/12 fechadas à mão e lançar o valor das 4 Mansões diretas. | 13:55: ainda fechada; a Booking segue com a Villa 01→03 a R$ 1.929, 1.748 e 1.556 por noite. | 16:53: ainda fechada, Booking igual. | 18:46: ainda fechada."
     },
     {
       "id": "mansao-1501-envio-2912",
@@ -2496,7 +2496,7 @@
       "desde": "2026-12-29",
       "responsavel": "dono",
       "urgencia": 1,
-      "texto": "Reserva direta 98312553, Panorâmica I de 31/12 a 03/01 (3 noites), lançada às 16:18 de 29/12. A leitura do Beds24 da skill não traz o valor: conferir se foi lançado; a lista do PriceLabs de 30/12 (~10:59) mostra."
+      "texto": "Reserva direta 98312553, Panorâmica I de 31/12 a 03/01 (3 noites), lançada às 16:18 de 29/12. A leitura do Beds24 da skill não traz o valor: conferir se foi lançado; a lista do PriceLabs de 30/12 (~10:59) mostra. | 18:46: entrou outra igual, 98314084 (Panorâmica I, 31/12 a 03/01, direta, 17:12); conferir o valor das duas."
     },
     {
       "id": "pricelabs-envio-em-bloco-2912",
@@ -2504,6 +2504,13 @@
       "responsavel": "dono",
       "urgencia": 2,
       "texto": "Alguém clicou em Sync Now nos 7 quartos por volta das 13:37 e das 14:39 de 29/12? Os 7 foram recalculados e enviados em sequência nesses horários, sem comando da skill e sem registro manual no PriceLabs."
+    },
+    {
+      "id": "janelas-reveillon-2912",
+      "desde": "2026-12-29",
+      "responsavel": "dono",
+      "urgencia": 0,
+      "texto": "Janelas de 29/12 a 03/01 (pedido do dono 29/12 ~18:43). Aguarda o sim. SKILL (PriceLabs): 30/12 com mínimo 1 na Moinhos, Panorâmica II, Panorâmica I e King Spa 7; Afrodite 31/12 com chegada e saída abertas; King Spa 7 29/12 +118% para +75% (~R$ 1.150; libera o limite de R$ 800 da conta antiga) e 30/12 para +162% (~R$ 1.750); Mansão 30 e 31/12 para +278% (~R$ 1.550), depois de reaberta. EQUIPE (Beds24): 31/12 'none' na Moinhos, Panorâmica II, Panorâmica I e King Spa 7; 01/01 'none' na King Spa 7, King Spa 2 e Mansão; 02/01 'noCheckOut' na Moinhos; Mansão com 1 livre em 31/12 e 2 em 30/12 (5 reservas para 6 em 31/12). Vendidas as soltas de 30/12, voltar o mínimo a 2 pelo PriceLabs. 30/12 à noite: propor 31→01 de 1 noite. 02/01 de manhã: propor chegada no sábado em todas as livres."
     }
   ],
   "versao": "2026-11-12T13"

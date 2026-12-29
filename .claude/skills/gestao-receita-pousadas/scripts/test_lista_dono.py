@@ -129,6 +129,51 @@ class TestListaDono(unittest.TestCase):
         self.par["base"]["nivel_ultima_hora"] = {"VK7": 0.9}
         self.assertAlmostEqual(a(1, 0.9, dias=3)[0], 342)
 
+    def _tabela(self, **k):
+        t = {"ordem_id": "x-tabela", "de": "2027-03-10", "ate": "2027-03-20", "lotacao": {"semana": 0.5, "fds": 1.0}, "inicio": 0.9, "teto": 1.2,
+             "segura_ultima_hora": 0.4, "preco": {"semana": dict.fromkeys(L.UNIDADES, 800), "fds": dict.fromkeys(L.UNIDADES, 1000)}, **k}
+        self.par["tabela_meta"] = [t]
+        return t
+
+    def test_tabela_da_meta_comeca_abaixo_e_a_media_das_vendas_da_a_tabela(self):
+        t = L.tabela_da_noite(self.par | {"tabela_meta": [self._tabela()]}, SEG, "semana")
+        p = lambda livres, ocup, dias=20: L.alvo_tabela(t, "VK7", livres, ocup, dias, 3)
+        self.assertAlmostEqual(p(7, 0.0)[0], 720)          # nada vendido: 10% abaixo
+        self.assertAlmostEqual(p(5.25, 0.25)[0], 800)      # metade da lotação esperada: a média
+        self.assertAlmostEqual(p(3.5, 0.5)[0], 880)        # lotação esperada: 10% acima
+        self.assertAlmostEqual(p(0, 1.0)[0], 960)          # teto de 20%
+        self.assertIsNone(p(5, 0.39, 3))                   # última hora com a casa vazia: vale a base da lista
+        self.assertAlmostEqual(p(3.5, 0.5, 3)[0], 880)     # com 40% vendidos, segura
+        self.assertIsNone(L.tabela_da_noite(self.par, SEG, "feriado"))
+        self.assertIsNone(L.tabela_da_noite(self.par, dt.date(2027, 3, 21), "semana"))
+
+    def test_tabela_da_meta_no_plano_cita_a_ordem_e_segue_a_venda(self):
+        self._tabela()
+        x = self.plano(inv(1000))[("VK7", SEG.isoformat())]
+        self.assertEqual(x["ordem_id"], "x-tabela"); self.assertIn("Tabela da meta", x["motivo"])
+        self.assertAlmostEqual(x["min_price"] * 0.5, 720, delta=10)
+        # suíte esgotada que reabre por cancelamento sai do preço de proteção na rotina completa e na leve
+        for k in ({}, {"so": {"VK7": {SEG.isoformat()}}, "cancelou": {"VK7": {SEG.isoformat()}}}):
+            self.assertAlmostEqual(self.plano(inv(3000), **k)[("VK7", SEG.isoformat())]["min_price"] * 0.5, 720, delta=10)
+
+    def test_tabela_da_meta_na_ultima_hora(self):
+        self._tabela()
+        hoje = SEG - dt.timedelta(3)
+        vazia = self.plano(inv(1400), hoje=hoje)[("VK7", SEG.isoformat())]
+        self.assertIn("Base da lista", vazia["motivo"])                    # menos de 40%: base da lista
+        cheia = {"VK7": 2, "VK2": 1, "Balcony": 3}
+        self.assertNotIn(("VK7", SEG.isoformat()), self.plano(inv(1900, cheia), hoje=hoje))
+        self.assertNotIn(("VK7", SEG.isoformat()), self.plano(inv(1400, cheia), hoje=hoje))  # segura, não sobe sozinha
+        so = {"VK7": {SEG.isoformat()}}                                                       # quem vendeu sobe
+        self.assertGreater(self.plano(inv(1400, cheia), hoje=hoje, so=so)[("VK7", SEG.isoformat())]["min_price"], 1400)
+
+    def test_esgotada_nao_empurra_a_suite_livre_do_recanto(self):
+        self._tabela()
+        x = inv(1500, {"Q2": 0})
+        x["Q2"][SEG.isoformat()]["price1"] = 3000                          # esgotada com preço de proteção
+        p = self.plano(x)
+        self.assertAlmostEqual(p.get(("Double", SEG.isoformat()), {"min_price": 1500})["min_price"] * 0.5, 740, delta=25)
+
     def _horizontes(self):
         self.par.update(horizontes=[{"nome": "base", "ate": 60, "caminho": 0.0}, {"nome": "mediana", "ate": 120, "caminho": 1.0},
                                     {"nome": "nossa realidade", "ate": 360, "caminho": 0.25},

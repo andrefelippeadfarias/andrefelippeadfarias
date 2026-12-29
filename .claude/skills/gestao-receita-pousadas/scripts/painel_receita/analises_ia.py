@@ -99,7 +99,9 @@ for r in meses:
     # --- recomendações
     i_s, i_f = r.get("indice_semana"), r.get("indice_fds")
     if oc is not None and sinal in ("ruim", "atencao"):
-        acoes.append("Vender mais sem baixar o padrão: Moinhos e Mansão com preço de entrada nos dias de semana até a pousada chegar a 30% na noite; fim de semana aberto perto do mercado, subindo um degrau a cada venda; vitrine da Booking conferida.")
+        acoes.append("Preço na tabela aprovada em 28/12: começa 10% abaixo da média e sobe a cada venda. Acompanhado todo dia até 04/01, com proposta de ajuste em 05/01; vitrine da Booking conferida."
+                     if m == "2027-01" else
+                     "Preço na sua lista de concorrentes: até 60 dias entra na base e sobe a cada venda; vitrine da Booking conferida.")
     if oc is not None and sinal == "bom" and lead <= 60:
         acoes.append("No ritmo: segurar os preços. Sexta e sábado não recebem corte nos últimos 7 dias enquanto a venda seguir a nossa curva.")
     if i_s and i_s > 1.4 and dem in ("muito baixa", "baixa", "média"):
@@ -144,7 +146,7 @@ destaques = [
      f"Em {len(caros)} das estadias em que o Recanto aparece ele é o mais caro ou quase (percentil 90 ou mais){txt_fer}. "
      "Longe da data isso protege a receita; a descida começa 14 dias antes, se a venda não vier." if caros else "", "atencao"),
     ("Janeiro atrás do ritmo",
-     f"Janeiro está com {pct(jan['ocupacao'])} vendido; pela nossa curva caberia {pct(jan['ritmo_ocupacao'])} hoje, e a meta é {pct(jan['meta_ocupacao'])}. O plano de 21/12 abriu os fins de semana do Recanto perto do mercado e manteve a tarifa de entrada da Moinhos e da Mansão nos dias de semana; a decisão sobre esse teste é em 10/01."
+     f"Janeiro está com {pct(jan['ocupacao'])} vendido; pela nossa curva caberia {pct(jan['ritmo_ocupacao'])} hoje, e a meta é {pct(jan['meta_ocupacao'])}. Desde 28/12 vale a sua tabela de semana e fim de semana; em 05/01 sai o relatório de uma semana, dizendo se dá para chegar à meta e o que mudar."
      if jan and jan.get("ritmo_ocupacao") and jan["ocupacao"] < 0.9 * jan["ritmo_ocupacao"] else "",
      "ruim"),
     ("Valores das reservas",

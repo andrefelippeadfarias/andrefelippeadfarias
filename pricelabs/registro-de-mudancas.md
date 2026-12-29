@@ -11438,6 +11438,26 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - Dono: fim de semana de 90% a 100% e semana de 50% a 60%. A tabela por suíte está em `estrategia-60-por-cento-2026-12-28.md`: com 55% e 95% dá R$ 251 mil no Recanto e R$ 200 mil na Villa; com a lotação real de outubro a dezembro, R$ 209 mil e R$ 178 mil.
 - A premissa entrou na ordem `dono-2026-12-28-meta-60`. Nenhum preço mudou; a etapa 1 (King Spa, domingo a quinta) segue à espera do sim.
 
+## 28/12/2026, 21:28 — Tabela da meta no ar em janeiro, 7 suítes, 142 preços (ordem `dono-2026-12-28-tabela-meta`)
+- **Pedido do dono (28/12 ~21:00):** "Perfeito, vamos aplicar todos as mudanças que precisamos para atingir nossos objetivos. Acompanhe durante uma semana para verificarmos se será possível atingir o objetivo com os números atuais e proponha as alterações para chegarmos lá."
+- **O que mudou:** de 03 a 31/01, fora 22 a 24/01, o preço sai da tabela de semana e fim de semana aprovada por ele, e não mais da base da lista. Nenhum preço desceu. Réveillon, 22 a 24/01, fevereiro em diante, estadias, preço base e mínimos dos anúncios: iguais.
+
+| Suíte | Datas | Semana, enviado: antes → depois | Sexta e sábado, enviado: antes → depois |
+|---|---|---|---|
+| Moinhos | 26 | 878 a 1068 → 1078 a 1240 | 1326 a 1479 → 1536 a 1584 |
+| Panorâmica II | 26 | 1094 a 1463 → 1333 a 1721 | 1373 a 1522 → 1831 a 1960 |
+| Panorâmica I | 26 | 1096 a 1468 → 1375 a 1603 | 1417 a 1572 → 1934 a 1965 |
+| Afrodite | 17 | 1512 a 1512 → 1663 a 1814 | 1781 a 1982 → 2234 a 2268 |
+| King Spa 2 | 16 | 847 a 1144 → 1036 a 1333 | 1333 a 1333 → 1397 a 1397 |
+| King Spa 7 | 23 | 936 a 1238 → 1125 a 1361 | 1446 a 1578 → 1673 a 1720 |
+| Mansão | 8 | 524 a 524 → 541 a 594 | — → — |
+
+- **Conferência:** 7 gravações, 7 recálculos (0 diferença contra o plano) e 7 envios às 21:28; às 21:29 o Beds24 tinha 142 de 142 preços, com estadia e restrições iguais.
+- **Fora da tabela por limite:** Mansão em 04, 07 e 14/01 segue a R$ 489 ao hóspede (mínimo do anúncio); Moinhos em 04/01 subiu só 20% e completa na rodada seguinte; King Spa 2 em 09/01 mantida acima da tabela.
+- **Ponto de partida (`acompanhar_meta.py`):** Recanto R$ 55 mil vendidos (14%), projeção R$ 186 mil; Villa R$ 71 mil (24%), projeção R$ 193 mil. A projeção supõe o ritmo de venda da nossa curva com o preço novo: a semana vai dizer se o ritmo aguenta.
+- **Movimento desde 19:53:** King Spa 7 de 10 a 12/01 vendida pela Booking às 19:58; Panorâmica I de 19 e 20/01 às 21:02; uma reserva da Moinhos para 01 e 02/01 foi feita e cancelada em 8 minutos.
+- **Desfazer:** tirar `tabela_meta` de `quartos.json` e gravar `dados/tabela_meta_antes.json`.
+
 ## O que só pode ser feito na tela (passo a passo para você)
 
 1. **Safety Minimum Price → "Do Not Apply"** (Dynamic Pricing → Customizations → aba Groups → Edit no grupo Recanto dos Moinhos → All Customizations → Safety Minimum Price). Anote o valor atual antes.

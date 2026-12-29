@@ -12,8 +12,9 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import lista_dono as ld  # noqa: E402
 import plano_vigor as pv  # noqa: E402
-from comum import carregar_quartos  # noqa: E402
+from comum import PASTA_SKILL, carregar_quartos  # noqa: E402
 from ordens import carregar_ordens  # noqa: E402
 
 LID = {"722805": "Q7", "722806": "Double", "722807": "Afrodite", "722808": "Q2", "722813": "VK7", "722814": "Balcony",
@@ -88,6 +89,24 @@ def precos_quartos(inv, quartos, noites):
 
 
 LISTA = "dono-2026-12-23-lista-concorrentes"
+TABELA = "dono-2026-12-28-tabela-meta"
+
+
+def publicos_quartos(inv, cfg, quartos, noites):
+    """Como precos_quartos, no preço que o hóspede vê na Booking (enviado × fator medido da suíte na noite)."""
+    par = cfg["parametros"]["lista_dono"]
+    return " · ".join(f"{pv.NOMES[q]} {faixa([preco(inv, q, s) * ld.fator(par, q, s) for s in noites if preco(inv, q, s) and ((inv.get(q) or {}).get(s) or {}).get('numAvail', 0) > 0])}"
+                      for q in quartos)
+
+
+def ultima_medicao(mes, hoje):
+    """Última linha de dados/acompanhamento_meta.json do mês (acompanhar_meta.py medir): totais por pousada."""
+    try:
+        m = json.loads((PASTA_SKILL / "dados" / "acompanhamento_meta.json").read_text(encoding="utf-8"))["medicoes"]
+    except (OSError, ValueError, KeyError):
+        return None
+    ds = [d for d, x in sorted(m.items()) if x.get("mes") == mes and d <= hoje.isoformat()]
+    return (ds[-1], m[ds[-1]]["pousadas"]) if ds else None
 
 
 def quadro(ordens, inv, res, hoje, curva, cfg, fp, meses=()):
@@ -123,11 +142,32 @@ def quadro(ordens, inv, res, hoje, curva, cfg, fp, meses=()):
               f"Valor da reserva por noite, já com os descontos da Booking e antes da comissão, se a lotação chegar à meta ({mm['ocupacao']:.0%})."
               if mm else "Valor da reserva por noite, já com os descontos da Booking e antes da comissão, se a lotação chegar à meta (67% a 70%).",
               "ruim" if any((m.get("diaria_necessaria") or 0) > 1.25 * (m.get("diaria_de_hoje") or 1e9) for m in ms) else "atencao")
+    fer = pv.noites_feriado(cfg)
+    tab = ordens.get(TABELA) or {}
+    da_tabela = [s for s in tab.get("noites") or [] if s > hoje.isoformat() and s not in fer]
+    if da_tabela:   # tabela de semana e fim de semana aprovada pelo dono em 28/12, no preço que o hóspede vê
+        fds = [s for s in da_tabela if dt.date.fromisoformat(s).weekday() in (4, 5)]
+        sem = [s for s in da_tabela if s not in fds]
+        med = ultima_medicao(da_tabela[-1][:7], hoje)
+        faltam = [p["projecao"] / p["meta"] for p in med[1].values()] if med else []
+        linha("tabela-meta", f"Preço de {pv.dia(da_tabela[0])} a {pv.dia(da_tabela[-1])}, pela tabela que você aprovou em 28/12",
+              "; ".join(f"{n} {publicos_quartos(inv, cfg, ['Q7', 'VK7'], ns)}" for n, ns in (("Semana:", sem), ("Fim de semana:", fds)) if ns)
+              + " (o que o hóspede vê na Booking)",
+              (f"Medido em {pv.dia(med[0])}: " + " ".join(f"{pz} com {pv.reais(p['vendido'])} vendidos e projeção de {pv.reais(p['projecao'])}, "
+                                                       f"para a meta de {pv.reais(p['meta'])}." for pz, p in med[1].items()))
+              if med else "Sem medição ainda.",
+              "Começa 10% abaixo da média da tabela e sobe a cada venda, até 20% acima dela. Fora: 22 a 24/01. Acompanhado todo dia até 04/01; "
+              "em 05/01 sai o relatório com as mudanças propostas.",
+              "neutro" if not faltam else "bom" if min(faltam) >= 1 else "atencao" if min(faltam) >= 0.8 else "ruim")
     lista = ordens.get(LISTA) or {}
-    na_lista = [s for s in lista.get("noites") or [] if hoje.isoformat() < s <= (hoje + dt.timedelta(30)).isoformat()]
+    escopo = ordens.get("dono-2026-12-24-escopo-2-anos") or {}
+    janela = [(hoje + dt.timedelta(i)).isoformat() for i in range(1, 61)]
+    # 60 dias: noites lidas da lista e, depois delas, o escopo de 2 anos; sem feriado, Réveillon e tabela da meta
+    na_lista = [s for s in janela if s >= "2027-01-03" and s not in fer and s not in da_tabela
+                and (s in (lista.get("noites") or []) or (escopo and escopo["de"] <= s <= escopo["ate"]))]
     if na_lista:
-        fds = [s for s in na_lista if dt.date.fromisoformat(s).weekday() in (4, 5) and s >= "2027-01-03"]
-        sem = [s for s in na_lista if s not in fds and s >= "2027-01-03"]
+        fds = [s for s in na_lista if dt.date.fromisoformat(s).weekday() in (4, 5)]
+        sem = [s for s in na_lista if s not in fds]
         linha("lista-dono", f"Preço de {pv.dia(na_lista[0])} a {pv.dia(na_lista[-1])}, pela sua lista de concorrentes",
               " · ".join(f"{n} {precos_quartos(inv, ['Q7'], ns)}" for n, ns in (("Semana:", sem), ("Fim de semana:", fds)) if ns) or None,
               "19 hotéis escolhidos em 23/12. Desde 24/12 entramos na base da lista (os 10% mais baratos com banheira), para vender todas as suítes.",
@@ -199,7 +239,7 @@ def quadro(ordens, inv, res, hoje, curva, cfg, fp, meses=()):
               f"{lot['Recanto']} de {len(sem)} noites do Recanto e {lot['Villa']} da Villa já têm 5 suítes vendidas e voltaram ao preço normal.",
               "Sobe quando a pousada chega a 30% na noite. Em 10/01 decide se o teste continua.", "atencao")
     ks = (ordens.get("dono-2026-12-21-plano-faturamento") or {}).get("king_spa_7_semana_janeiro") or {}
-    ns = [s for s in ks.get("noites") or [] if s >= hoje.isoformat() and s not in na_lista]
+    ns = [s for s in ks.get("noites") or [] if s >= hoje.isoformat() and s not in na_lista and s not in da_tabela]
     if ns:
         linha("king-spa", "King Spa 7, dias de semana de janeiro", precos_quartos(inv, ["VK7"], ns),
               f"{len(ns)} noites com a venda à frente da nossa curva; +7% aprovado em 21/12.",
@@ -210,7 +250,8 @@ def quadro(ordens, inv, res, hoje, curva, cfg, fp, meses=()):
               "; ".join(f"{p['pousada']} {pv.dia(p['data'])}: {p['vendidas']} de {p['capacidade']} (curva: {round(p['esperado'])})" for p in pr) + ".",
               "No ritmo da curva, sexta e sábado não recebem corte nos últimos 7 dias.",
               "bom" if all(p["protegido"] for p in pr) else "atencao")
-    ag = [a for a in pv.agenda(ordens, hoje, avisar_dias=21) if not a["acao"].startswith(("Rotina completa", "Apagar"))]
+    ag = [a for a in pv.agenda(ordens, hoje, avisar_dias=21) if not a["acao"].startswith(("Rotina completa", "Apagar"))
+          and not a.get("diaria")]
     for i, a in enumerate(ag[:4]):
         linha(f"agenda-{i}", f"Próxima data: {pv.dia(a['em'])}", None, a["acao"], None, "ruim" if a["quando"] == "atrasado" else "neutro")
     return L

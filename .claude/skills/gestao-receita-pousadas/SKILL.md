@@ -125,7 +125,8 @@ O `scripts/rotina.py` encadeia os scripts de sempre, na ordem certa e sobre a me
 
    Sai `resumo.md`, a base do relatório, com o `plano_dia.json` validado e as fatias.
 5. **A sessão decide sobre o resumo.** A seção "Plano de faturamento (dono, 21/12)" vem primeiro: agenda das ordens, pacotes do Réveillon, degraus dos fins de semana e fim de semana protegido de corte (`regras.md` 4i). Ficam com ela:
-   - **preço pela lista do dono** (`regras.md` 4k; `references/lista-dono.md`): seção "Preço pela lista do dono" do resumo, com `plano_lista.json` validado. É o preço de D1 a D60 todo dia e de D1 a D720 às segundas (horizontes do dono, passo de até 10% depois de 60 dias); depois de gravar, `lista_dono.py registrar`;
+   - **preço pela lista do dono** (`regras.md` 4k; `references/lista-dono.md`): seção "Preço pela lista do dono" do resumo, com `plano_lista.json` validado. É o preço de D1 a D60 todo dia e de D1 a D720 às segundas (horizontes do dono, passo de até 10% depois de 60 dias); depois de gravar, `lista_dono.py registrar`. **De 03 a 31/01/2027 (fora 22 a 24/01) vale a tabela da meta que o dono aprovou em 28/12** (`lista-dono.md`, item 3b; o script já a usa);
+   - **acompanhamento da meta (dono, 28/12: "Acompanhe durante uma semana"), todo dia até 04/01:** `python3 scripts/acompanhar_meta.py medir --hoje <hoje> --inventario <inventário com --precos> --reservas <get_pms_reservations> --desde 2026-12-29T00:28:40Z`, antes de atualizar o painel; uma linha por pousada no relatório. **Em 05/01, relatório de uma semana ao dono:** dá ou não dá para chegar a R$ 250 mil e R$ 200 mil, o que mudar em janeiro e a tabela proposta para fevereiro. Nenhuma mudança da tabela sem o sim dele;
    - escopo de lotação (`regras.md` 4j): noite travada se abre antes de qualquer corte;
    - ordens do dono;
    - gatilhos B1-B9;

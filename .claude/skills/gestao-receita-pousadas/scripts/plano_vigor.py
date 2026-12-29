@@ -136,7 +136,7 @@ def agenda(ordens: dict, hoje: dt.date, avisar_dias: int = 3) -> list[dict]:
                 if (a.get("de") and h < a["de"]) or (a.get("ate") and h > a["ate"]) or h in feito:
                     continue
                 if a.get("todo_dia") or hoje.weekday() == int(a["toda"]):
-                    out.append({"ordem": o["id"], "em": h, "acao": a["acao"], "quando": "hoje"})
+                    out.append({"ordem": o["id"], "em": h, "acao": a["acao"], "quando": "hoje", "diaria": bool(a.get("todo_dia"))})
                 continue
             if feito or (a.get("ate") and h > a["ate"]):
                 continue

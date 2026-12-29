@@ -2279,7 +2279,8 @@
       "responsavel": "dono",
       "desde": "2026-12-23",
       "urgencia": 3,
-      "texto": "Villa na Booking: a tarifa antiga 432138662 TRAVA o preço das King Spa num teto, abaixo da tarifa certa (445484962, que segue o PriceLabs). Medido em 23/12 antes e depois do envio: King Spa 7 parada em R$ 820 (05/01), R$ 805 (12/01), R$ 878 (19/01), R$ 1.449 (08→10/01) e R$ 1.701 (25→27/12); King Spa 2 em R$ 704, R$ 753 e R$ 1.369 (15→17/01). A tarifa certa já mostra R$ 1.154 a R$ 1.207 na semana e R$ 1.810 no fim de semana. Na Mansão a 432138662 acompanha. A 419782010 também aparece abaixo em dia de semana (R$ 855 a R$ 979). A ordem do dono de 30/11 ('4 sim') já era retirar as duas. ATENÇÃO: é a 432138662 que segura o Réveillon da Villa em ~R$ 4.187 (30→01); sem ela aparece ~R$ 7.042. No mesmo dia em que o dono tirar, a skill baixa o enviado de 30-31/12 e 01-02/01 para o patamar da lista. Ver villa-reveillon-tarifa-432138662. | 24/12, leitura até novembro de 2027: a 419782010 e a 432138662 também seguram março, abril e feriados. Exemplo: Semana Santa, Mansão R$ 1.161 e King Spa 2 R$ 1.227 nas antigas contra R$ 1.564 e R$ 1.738 na certa; 08→12/10, King Spa 2 R$ 1.120 contra R$ 1.725. Enquanto existirem, a alta da Villa não aparece inteira na tela."
+      "texto": "Villa na Booking: a tarifa antiga 432138662 TRAVA o preço das King Spa num teto, abaixo da tarifa certa (445484962, que segue o PriceLabs). Medido em 23/12 antes e depois do envio: King Spa 7 parada em R$ 820 (05/01), R$ 805 (12/01), R$ 878 (19/01), R$ 1.449 (08→10/01) e R$ 1.701 (25→27/12); King Spa 2 em R$ 704, R$ 753 e R$ 1.369 (15→17/01). A tarifa certa já mostra R$ 1.154 a R$ 1.207 na semana e R$ 1.810 no fim de semana. Na Mansão a 432138662 acompanha. A 419782010 também aparece abaixo em dia de semana (R$ 855 a R$ 979). A ordem do dono de 30/11 ('4 sim') já era retirar as duas. ATENÇÃO: é a 432138662 que segura o Réveillon da Villa em ~R$ 4.187 (30→01); sem ela aparece ~R$ 7.042. No mesmo dia em que o dono tirar, a skill baixa o enviado de 30-31/12 e 01-02/01 para o patamar da lista. Ver villa-reveillon-tarifa-432138662. | 24/12, leitura até novembro de 2027: a 419782010 e a 432138662 também seguram março, abril e feriados. Exemplo: Semana Santa, Mansão R$ 1.161 e King Spa 2 R$ 1.227 nas antigas contra R$ 1.564 e R$ 1.738 na certa; 08→12/10, King Spa 2 R$ 1.120 contra R$ 1.725. Enquanto existirem, a alta da Villa não aparece inteira na tela. | Desde 28/12, com a tabela da meta: tirar a partir de 03/01 (depois do Réveillon). A King Spa 7 já está acima do teto da tarifa antiga (R$ 878) em 10 noites de semana de janeiro; enquanto a antiga existir, a Villa fica perto de R$ 195 mil em vez de R$ 200 mil.",
+      "atualizado_em": "2026-12-28"
     },
     {
       "id": "venda-direta-abaixo-patamar-2312",
@@ -2404,7 +2405,10 @@
       "urgencia": 1,
       "atualizado_em": "2026-12-28",
       "id": "meta60-etapa1-king-spa-2812",
-      "texto": "Meta de R$ 250 mil (Recanto) e R$ 200 mil (Villa) com 60%: etapa 1 pronta e SEM gravar, à espera do sim do dono. King Spa 7 e 2 de domingo a quinta, 05 a 31/01 (29 datas), da base da lista para os 25% mais baratos: R$ 598-760 → R$ 744-833 ao hóspede; só sobe; teto da tarifa antiga respeitado. Refazer com o inventário do dia antes de gravar. As outras etapas e o freio estão em pricelabs/estrategia-60-por-cento-2026-12-28.md."
+      "texto": "Meta de R$ 250 mil (Recanto) e R$ 200 mil (Villa) com 60%: etapa 1 pronta e SEM gravar, à espera do sim do dono. King Spa 7 e 2 de domingo a quinta, 05 a 31/01 (29 datas), da base da lista para os 25% mais baratos: R$ 598-760 → R$ 744-833 ao hóspede; só sobe; teto da tarifa antiga respeitado. Refazer com o inventário do dia antes de gravar. As outras etapas e o freio estão em pricelabs/estrategia-60-por-cento-2026-12-28.md.",
+      "status": "resolvida",
+      "resolvido_em": "2026-12-28",
+      "resolucao": "Trocada pela tabela da meta, gravada nas 7 suítes em 28/12 21:28 BRT com o sim do dono (ordem dono-2026-12-28-tabela-meta)."
     },
     {
       "responsavel": "skill",
@@ -2420,7 +2424,34 @@
       "urgencia": 2,
       "atualizado_em": "2026-12-28",
       "id": "meta60-etapa2-0401-2812",
-      "texto": "04/01: com a medição da base, levar ao dono a etapa 2 da meta 60 (Panorâmicas e Afrodite de domingo a quinta para os 25% mais baratos, ~R$ 640 → ~R$ 770 ao hóspede; desfaz quase todo o 'Descer 10% semana' de 18/12) e a regra dos últimos 3 dias (noite com 40% ou mais vendido não volta à base). Parâmetro novo precisa de data de início e fim: sem isso muda fevereiro e março junto."
+      "texto": "04/01: com a medição da base, levar ao dono a etapa 2 da meta 60 (Panorâmicas e Afrodite de domingo a quinta para os 25% mais baratos, ~R$ 640 → ~R$ 770 ao hóspede; desfaz quase todo o 'Descer 10% semana' de 18/12) e a regra dos últimos 3 dias (noite com 40% ou mais vendido não volta à base). Parâmetro novo precisa de data de início e fim: sem isso muda fevereiro e março junto.",
+      "status": "resolvida",
+      "resolvido_em": "2026-12-28",
+      "resolucao": "Trocada pela tabela da meta, gravada nas 7 suítes em 28/12 21:28 BRT com o sim do dono (ordem dono-2026-12-28-tabela-meta)."
+    },
+    {
+      "id": "tabela-meta-semana-0501",
+      "responsavel": "skill",
+      "desde": "2026-12-28",
+      "urgencia": 3,
+      "atualizado_em": "2026-12-28",
+      "texto": "Prometido ao dono em 28/12: medir todo dia de 29/12 a 04/01 (acompanhar_meta.py medir) e entregar em 05/01 o relatório de uma semana, com o que mudar em janeiro e a tabela proposta para fevereiro. Ponto de partida, 28/12 21:28 BRT: Recanto R$ 55 mil vendidos, projeção R$ 186 mil (48%); Villa R$ 71 mil, projeção R$ 193 mil (66%). Noites novas por dia, 7 dias antes → necessário: Recanto semana 2,3 → 3,8 e fim de semana 0,3 → 2,5; Villa 2,4 → 2,7 e 1,1 → 1,7."
+    },
+    {
+      "id": "king-spa-2-0901-mantida",
+      "responsavel": "skill",
+      "desde": "2026-12-28",
+      "urgencia": 1,
+      "atualizado_em": "2026-12-28",
+      "texto": "King Spa 2 em 09/01 (última, sábado) ficou em R$ 1.106 ao hóspede, acima da tabela. Se não vender até 06/01, tirar a data de quartos.json → lista_dono.mantidas: ela passa a seguir a tabela."
+    },
+    {
+      "id": "fator-recanto-janeiro-2812",
+      "responsavel": "skill",
+      "desde": "2026-12-28",
+      "urgencia": 1,
+      "atualizado_em": "2026-12-28",
+      "texto": "Conferir na Booking o fator do Recanto em 08→10/01 e 29→31/01: a leitura de 28/12 deu 0,575, e a conta usa 0,583 de 08/01 em diante (diferença de 1,4%, tela um pouco abaixo da tabela)."
     }
   ],
   "versao": "2026-11-12T13"

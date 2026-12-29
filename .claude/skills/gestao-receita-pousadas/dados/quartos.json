@@ -696,6 +696,22 @@
   "lista_dono": {
    "nota": "Dono, 24/12 ~00:15: 'mude nossa base de preço para a base da nossa concorrência, planejada pelo dono' e 'vamos ser agressivos para poder vender todas as suítes' (ordem dono-2026-12-24-base-agressiva). Entra na base da lista (10% mais baratos, suíte com banheira contra suíte com banheira; Mansão contra quarto sem banheira) e anda até a mediana (ordem de 23/12, mesmo patamar) entre 30% e 70% vendidos. De D0 a D3 fica na base.",
    "ordem_id": "dono-2026-12-24-base-agressiva",
+   "tabela_meta": [
+    {
+     "ordem_id": "dono-2026-12-28-tabela-meta",
+     "de": "2027-01-03",
+     "ate": "2027-01-31",
+     "nota": "Preço médio ao hóspede na Booking por noite, aprovado pelo dono em 28/12 para chegar a R$ 250 mil e R$ 200 mil com 55% na semana (domingo a quinta) e 95% no fim de semana (sexta e sábado). Feriado fica fora (não há coluna). Sem tabela para fevereiro: a proposta vai ao dono em 05/01.",
+     "preco": {
+      "semana": {"Q7": 710, "Q2": 860, "Double": 890, "Afrodite": 1070, "VK2": 810, "VK7": 880, "Balcony": 400},
+      "fds": {"Q7": 990, "Q2": 1180, "Double": 1250, "Afrodite": 1440, "VK2": 1000, "VK7": 1260, "Balcony": 520}
+     },
+     "lotacao": {"semana": 0.55, "fds": 0.95},
+     "inicio": 0.9,
+     "teto": 1.2,
+     "segura_ultima_hora": 0.4
+    }
+   ],
    "subida_max": {
     "3": 0.15,
     "7": 0.2
@@ -810,6 +826,12 @@
     }
    ],
    "mantidas": [
+    {
+     "de": "2027-01-09",
+     "ate": "2027-01-09",
+     "quartos": ["VK2"],
+     "motivo": "Última King Spa 2 de um sábado, já acima da tabela da meta (R$ 1.106 ao hóspede contra R$ 998): não baixa. Tirar em 06/01 se não vender."
+    },
     {
      "de": "2026-12-30",
      "ate": "2027-01-02",

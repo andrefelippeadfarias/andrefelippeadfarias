@@ -22,7 +22,19 @@ Confira os ids contra o arquivo antes de juntar (em 23/12 um leitor devolveu ids
 `scripts/lista_dono.py`:
 1. **Régua da noite.** Muitos "a partir de" são de quarto sem hidro. O preço da suíte com hidro de cada hotel = "a partir de" ÷ noites × (com hidro ÷ "a partir de") medido na amostra do mesmo tipo de noite. É estimativa fora das 4 estadias da amostra.
 2. **Base da lista, agressivo (dono, 24/12 ~00:15, ordem `dono-2026-12-24-base-agressiva`).** Entrada = **10% mais baratos** da lista (`base.percentil`) × nível da suíte (`base.nivel`): Moinhos 0,97; Panorâmica II 1,00; Panorâmica I 1,03; Afrodite 1,30; King Spa 2 1,12; King Spa 7 1,25; Mansão 1,00. Suíte com banheira contra suíte com banheira; Mansão contra os quartos sem banheira.
-3. **Vendas levam o preço da base à mediana.** Venda = metade a suíte, metade a pousada. Até 30% fica na base; de 30% a 70% anda em linha reta até a mediana × `nivel` (Moinhos 0,95 a Afrodite 1,12); acima disso, até +20% (`escada`). **De D0 a D3 não anda: fica na base** (`nivel_ultima_hora`), para vender o que sobrou. Suíte esgotada mantém o preço de proteção, só para cima.
+3. **Vendas levam o preço da base à mediana.** Venda = metade a suíte, metade a pousada. Até 30% fica na base; de 30% a 70% anda em linha reta até a mediana × `nivel` (Moinhos 0,95 a Afrodite 1,12); acima disso, até +20% (`escada`). **De D0 a D3 não anda: fica na base** (`nivel_ultima_hora`), para vender o que sobrou (nas noites da tabela da meta, item 3b). Suíte esgotada mantém o preço de proteção, só para cima.
+   **3b. Tabela da meta, 03 a 31/01/2027 (dono, 28/12 ~21:00: "vamos aplicar todos as mudanças que precisamos para atingir nossos objetivos"; ordem `dono-2026-12-28-tabela-meta`; `parametros.lista_dono.tabela_meta`).** Nessas noites a base da lista dá lugar à tabela aprovada por ele, preço **médio** ao hóspede na Booking:
+
+   | | Moinhos | Panorâmica II | Panorâmica I | Afrodite | King Spa 2 | King Spa 7 | Mansão |
+   |---|---|---|---|---|---|---|---|
+   | Semana (domingo a quinta) | 710 | 860 | 890 | 1.070 | 810 | 880 | 400 |
+   | Sexta e sábado | 990 | 1.180 | 1.250 | 1.440 | 1.000 | 1.260 | 520 |
+
+   - Preço da noite = tabela × (0,9 + 0,2 × venda ÷ lotação esperada), até 1,2. Venda = metade a suíte, metade a pousada; lotação esperada 55% na semana e 95% no fim de semana. Vazia, sai 10% abaixo; na metade do caminho, na média.
+   - **De D0 a D3:** pousada com 40% ou mais vendidos segura a tabela (não sobe sem venda nova); abaixo disso, volta à base da lista.
+   - Suíte esgotada não empurra as livres na ordem do Recanto. Cancelamento desce na rodada seguinte. Limites por rodada, mínimos, teto de 90% da King Spa e prêmio da Afrodite continuam valendo.
+   - Fora dela: Réveillon, 22 a 24/01 (feriado) e fevereiro em diante. Fevereiro só com a tabela que ele aprovar em 05/01.
+   - Desfazer: tirar o bloco `tabela_meta`; os preços de antes estão em `dados/tabela_meta_antes.json`.
 4. **Horizontes do dono (18/12; ordem `dono-2026-12-24-escopo-2-anos`: "faça os ajustes com o escopo que te ensinei para os próximos 2 anos", "tudo conforme o planejado").** `parametros.lista_dono.horizontes` diz aonde a suíte vai:
 
    | Noites | Aonde vai | Quando mexe |
@@ -43,4 +55,5 @@ Confira os ids contra o arquivo antes de juntar (em 23/12 um leitor devolveu ids
 - **Completa:** leia a lista, rode `lista_dono.py ancora --de <amanhã> --ate <última noite lida>`, inclua em `noites` da ordem as noites novas lidas, e o `rotina.py preparar` traz "Preço pela lista do dono" com `plano_lista.json` validado (D1 a D60; até D720 às segundas, com o inventário longo). Grave uma chamada por vez, recalcule e envie D1 a D7.
 - **Leve:** o `rotina.py leve` muda só o quarto e a noite com venda ou cancelamento depois da última gravação (`gravado_em`); quem vendeu sobe até o preço da suíte de cima do Recanto, sem empurrar as que não venderam. Noite só com cancelamento não sobe, só desce (24/12). Não rode o plano inteiro duas vezes no dia: o limite de subida é por rodada.
 - **Depois de gravar:** `python3 scripts/lista_dono.py registrar --plano <plano_lista.json>` (atualiza `dados/lista_dono_plano_gravado.json`, que é também o `precos_enviados` da ordem dos 2 anos) e, nas noites de Natal, `precos_enviados` da ordem do Natal.
+- **Acompanhar a tabela da meta (até 04/01, na completa):** `python3 scripts/acompanhar_meta.py medir --hoje <hoje> --inventario <inventário com --precos> --reservas <get_pms_reservations> --desde 2026-12-29T00:28:40Z`. Leva ao relatório uma linha por pousada: noites novas por dia contra o necessário, preço das vendas novas contra a tabela e projeção do mês. Em 05/01, relatório de uma semana ao dono: dá ou não dá, o que mudar em janeiro e a tabela de fevereiro.
 - O motor de pace não mexe nas noites da ordem. Nas outras, ele usa a âncora, que vem desta lista enquanto a leitura tiver até 10 dias.

@@ -606,8 +606,8 @@ def recomendacoes(cfg: dict, h: str, noites: list[dict], med: dict, itens: list[
             m = med[h][pz]
             at = m["status"].get("atras", 0) + m["status"].get("muito_atras", 0)
             if at:
-                rec.append(f"{pz}: {at} suítes-noite atrás do ritmo: o preço desce um passo por dia até vender; "
-                           "conferir a vitrine das mais vazias")
+                rec.append(f"{pz}: {at} suítes-noite atrás do ritmo: o preço já está na tabela da meta ou na base da lista e não desce "
+                           "sozinho; conferir a vitrine e as estadias das mais vazias")
     elif h == "60":
         vistos = set()
         for n in seg:

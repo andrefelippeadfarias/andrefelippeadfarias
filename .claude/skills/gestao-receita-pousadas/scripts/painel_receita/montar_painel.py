@@ -20,6 +20,9 @@ import statistics as st
 import sys
 from collections import defaultdict
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import lista_dono as ld  # noqa: E402
+
 _args = [a for a in sys.argv[1:]]
 _hoje = None
 if "--hoje" in _args:
@@ -82,7 +85,13 @@ quartos = ler(os.path.join(DADOS, "quartos.json"))
 ancora = ler(os.path.join(DADOS, "ancora_mercado.json"))
 cadastro = ler(os.path.join(DADOS, "concorrentes_hidro_vista.json"))
 curva = ler(os.path.join(DADOS, "curva_propria.json"))   # curva própria e alvo por tipo de noite (dono, 21/12)
-fpub = quartos["parametros"]["fator_publico"]
+PAR_LISTA = quartos["parametros"]["lista_dono"]
+
+
+def publico(q, s):
+    """O que o hóspede vê na Booking: price1 do Beds24 × fator medido da suíte na noite (lista_dono.fator)."""
+    return float(inv[q][s]["price1"]) * ld.fator(PAR_LISTA, q, s)
+
 
 # ---------------------------------------------------------------- feriados de 2028 (calendário oficial; Páscoa 16/04/2028)
 FER_2028 = [
@@ -239,17 +248,18 @@ for d in dias(HOJE, FIM):
         row[f"{k}_vendidas"] = vend if ofer else None
         row[f"{k}_oferta"] = ofer or None
         row[f"{k}_ocupacao"] = round(vend / ofer, 4) if ofer else None
-        num = den = 0
+        num = den = pub = 0
         for q in HIDRO[pz]:
             x = (inv.get(q) or {}).get(s) or {}
             if d <= FIM_PRECO and x.get("price1"):
                 num += float(x["price1"]) * UNI[q]
+                pub += publico(q, s) * UNI[q]
                 den += UNI[q]
         row[f"{k}_preco_hidro"] = round(num / den) if den else None
-        row[f"{k}_publico_hidro"] = round(num / den * fpub[pz]) if den else None
+        row[f"{k}_publico_hidro"] = round(pub / den) if den else None
         xe = (inv.get(ENTRADA[pz]) or {}).get(s) or {}
         row[f"{k}_preco_entrada"] = round(float(xe["price1"])) if d <= FIM_PRECO and xe.get("price1") else None
-        row[f"{k}_menor_publico"] = round(row[f"{k}_preco_entrada"] * fpub[pz]) if row[f"{k}_preco_entrada"] else None
+        row[f"{k}_menor_publico"] = round(publico(ENTRADA[pz], s)) if row[f"{k}_preco_entrada"] else None
     a = anc.get(s) or {}
     row["mercado_p25"] = a.get("p25")
     row["mercado_p50"] = a.get("p50")

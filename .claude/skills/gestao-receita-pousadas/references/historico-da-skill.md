@@ -2,6 +2,14 @@
 
 Cada mudança feita na própria Skill (regras, parâmetros, scripts, fluxo) entra aqui: data, o que mudou, por quê (evidência) e como desfazer. A entrada mais nova fica em cima.
 
+## 28/12/2026 (~21:30 BRT): tabela da meta de janeiro (ordem `dono-2026-12-28-tabela-meta`)
+- Pedido: "vamos aplicar todos as mudanças que precisamos para atingir nossos objetivos. Acompanhe durante uma semana para verificarmos se será possível atingir o objetivo com os números atuais e proponha as alterações para chegarmos lá."
+- `lista_dono.py`: `tabela_da_noite` e `alvo_tabela` (preço médio por suíte × venda da noite); nos últimos 3 dias a tabela só segura; suíte esgotada não empurra as livres. `quartos.json` → `tabela_meta`. Sem o bloco, tudo volta ao que era.
+- Novos: `scripts/acompanhar_meta.py` (medição diária, `dados/acompanhamento_meta.json`, só totais) e `dados/tabela_meta_antes.json`.
+- Painel: linha "Preço de 03/01 a 31/01, pela tabela que você aprovou"; preço ao hóspede passa a usar o fator medido por suíte e noite (`lista_dono.fator`) no lugar de 0,63 e 0,65, que davam o Recanto ~9% acima e a Villa ~8% abaixo da tela; textos da regra antiga saíram.
+- Duas revisões independentes antes de gravar (142 itens recalculados; rotinas de 7 dias simuladas) corrigiram: cancelamento que não baixava o preço, vaivém em 40% nos últimos 3 dias, suíte esgotada empurrando as livres e o 24/01 sem ordem.
+- Nenhum limite de segurança mudou. Desfazer: tirar `tabela_meta` e gravar os preços de `tabela_meta_antes.json`.
+
 ## 24/12/2026 (~01:20 BRT): escopo de 2 anos sobre a lista (ordem `dono-2026-12-24-escopo-2-anos`)
 - Pedido: "Agora faça os ajustes com o escopo que te ensinei para os próximos 2 anos" e "Tudo conforme o planejado".
 - Leitura: 18 dos 19 hotéis em 47 estadias de 22/01 a 26/12/2027 (Booking não tem preço deles para o Réveillon 2027/28 nem para 2028) e a suíte com banheira em 5 estadias. Novo `dados/lista_dono_sazonal.json`.

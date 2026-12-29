@@ -987,7 +987,7 @@
     "condicao": "noites 22, 23 e 24/01 com menos de 20% vendido na pousada (Beds24, suítes)",
     "acao": "o domingo 24/01 sai do feriado do Aniversário de SP naquela pousada: preço de domingo comum (pisos de semana do dono, sem o piso de feriado de R$ 800 reais) e estadia mínima 1"
    },
-   "nota": "Rotina completa de 01/01/2027 (07:53): conferir a condição por pousada; se valer, tirar o domingo 24/01 do feriado (quartos.json feriados[Aniversário de SP] fim 2027-01-23 para aquela pousada, ou piso_real_por_quarto) e gravar min_stay 1 e o piso de domingo no PriceLabs; se não valer, nada muda. Relatar no relatório do dia.",
+   "nota": "Rotina completa de 01/01/2027 (07:53): conferir a condição por pousada; se valer, tirar o domingo 24/01 do feriado (quartos.json feriados[Aniversário de SP] fim 2027-01-23 para aquela pousada, ou piso_real_por_quarto) e gravar min_stay 1 e o piso de domingo no PriceLabs; se não valer, nada muda. Relatar no relatório do dia. Desde 28/12: o domingo que sair do feriado passa a seguir a tabela da meta (coluna de semana), sem escolher outro preço.",
    "agenda": [
     {
      "em": "2027-01-01",
@@ -19092,6 +19092,7 @@
     "2027-01-19",
     "2027-01-20",
     "2027-01-21",
+    "2027-01-24",
     "2027-01-25",
     "2027-01-26",
     "2027-01-27",
@@ -19650,6 +19651,7 @@
     "2027-01-19",
     "2027-01-20",
     "2027-01-21",
+    "2027-01-24",
     "2027-01-25",
     "2027-01-26",
     "2027-01-27",
@@ -19848,7 +19850,7 @@
    "agenda": [
     {
      "em": "2027-01-10",
-     "acao": "Decidir o teste da Moinhos em dia de semana (R$ 696): segue só se render mais que R$ 110 por suíte e noite."
+     "acao": "Moinhos em dia de semana: conferir no relatório de uma semana (05/01) se a tabela da meta (média R$ 710 ao hóspede) rende mais por suíte e noite que os R$ 110 do teste de entrada."
     },
     {
      "toda": 0,
@@ -20463,7 +20465,7 @@
     },
     {
      "em": "2027-01-04",
-     "acao": "Medir as vendas de janeiro desde a base dos concorrentes (24/12 00:25), Recanto e Villa: suíte acima de 30% vendida tem de estar subindo para a mediana; se a semana seguir parada, levar os números ao dono."
+     "acao": "Medir as vendas de janeiro desde 24/12 (Recanto e Villa) separando antes e depois da tabela da meta (28/12 21:28 BRT) e levar ao relatório de 05/01."
     }
    ],
    "substituida_em_parte": [
@@ -20848,6 +20850,96 @@
     ],
     "nota": "Expectativa do dono, usada na tabela de semana e fim de semana da estratégia; não libera preço. De 01/10 a 27/12, sem feriado, foi 46% e 79% no Recanto e 50% e 71% na Villa."
    }
+  },
+  {
+   "id": "dono-2026-12-28-tabela-meta",
+   "data": "2026-12-28",
+   "criada_em": "2026-12-29T00:05:00Z",
+   "tipo": "preco_por_data",
+   "quartos": [
+    "Q7",
+    "Q2",
+    "Double",
+    "Afrodite",
+    "VK7",
+    "VK2",
+    "Balcony"
+   ],
+   "de": "2027-01-03",
+   "ate": "2027-01-31",
+   "noites": [
+    "2027-01-03",
+    "2027-01-04",
+    "2027-01-05",
+    "2027-01-06",
+    "2027-01-07",
+    "2027-01-08",
+    "2027-01-09",
+    "2027-01-10",
+    "2027-01-11",
+    "2027-01-12",
+    "2027-01-13",
+    "2027-01-14",
+    "2027-01-15",
+    "2027-01-16",
+    "2027-01-17",
+    "2027-01-18",
+    "2027-01-19",
+    "2027-01-20",
+    "2027-01-21",
+    "2027-01-24",
+    "2027-01-25",
+    "2027-01-26",
+    "2027-01-27",
+    "2027-01-28",
+    "2027-01-29",
+    "2027-01-30",
+    "2027-01-31"
+   ],
+   "libera": [
+    "data",
+    "fixo",
+    "acima_15",
+    "regra_g"
+   ],
+   "texto": "Perfeito, vamos aplicar todos as mudanças que precisamos para atingir nossos objetivos. Acompanhe durante uma semana para verificarmos se será possível atingir o objetivo com os números atuais e proponha as alterações para chegarmos lá.",
+   "contexto": "Dono, 28/12 ~21:00 BRT, em resposta à tabela de preços de semana e fim de semana por suíte (55% na semana e 95% no fim de semana dão R$ 251 mil no Recanto e R$ 200 mil na Villa) e à pergunta sobre começar pelas King Spa. Lido como: gravar a tabela inteira nas 7 suítes, em janeiro, que é o mês da tabela mostrada, fora Réveillon e 22 a 24/01. Substitui a base de 24/12 nessas noites. Não cobre fevereiro em diante, as tarifas da Villa na Booking nem descontos.",
+   "regra": "Preço médio ao hóspede de `quartos.json` → `parametros.lista_dono.tabela_meta`: começa 10% abaixo, passa pela média na metade da lotação esperada (55% / 95%) e chega a 10% acima nela; teto de 20% acima. De D0 a D3, pousada com 40% vendidos fica na tabela; abaixo disso volta à base da lista. O preço segue a venda do dia: cancelamento desce na rodada seguinte. Nos últimos 3 dias só sobe quem vendeu.",
+   "tabela": {
+    "semana": {
+     "Q7": 710,
+     "Q2": 860,
+     "Double": 890,
+     "Afrodite": 1070,
+     "VK2": 810,
+     "VK7": 880,
+     "Balcony": 400
+    },
+    "fds": {
+     "Q7": 990,
+     "Q2": 1180,
+     "Double": 1250,
+     "Afrodite": 1440,
+     "VK2": 1000,
+     "VK7": 1260,
+     "Balcony": 520
+    }
+   },
+   "agenda": [
+    {
+     "todo_dia": true,
+     "de": "2026-12-29",
+     "ate": "2027-01-04",
+     "acao": "Acompanhar a tabela de janeiro: `acompanhar_meta.py medir` com o inventário e as reservas do dia; no relatório, uma linha por pousada (noites novas por dia contra o necessário, preço das vendas novas contra a tabela, projeção do mês)."
+    },
+    {
+     "em": "2027-01-05",
+     "acao": "Relatório de uma semana ao dono (prometido em 28/12): dá ou não dá para chegar a R$ 250 mil e R$ 200 mil com estes preços, e as mudanças propostas para janeiro e a tabela de fevereiro."
+    }
+   ],
+   "como_desfazer": "Tirar o bloco `tabela_meta` de `quartos.json` e rodar `lista_dono.py plano` de 03 a 31/01 (volta à base da lista); os preços de antes estão em `dados/tabela_meta_antes.json`.",
+   "precos_enviados_em": "lista_dono_plano_gravado.json",
+   "nota": "24/01 entra em `noites` só para o caso de o gatilho de 01/01 (dono-2026-11-02-aniv-sp-gatilho) tirar o domingo do feriado: aí ela passa a seguir a tabela de domingo a quinta."
   }
  ]
 }

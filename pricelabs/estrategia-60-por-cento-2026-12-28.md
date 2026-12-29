@@ -67,6 +67,8 @@ Semana = domingo a quinta; fim de semana = sexta e sábado; sem feriado. 55% e 9
 - Com a tarifa antiga da Villa no ar, a Villa fica em ~R$ 195 mil no 55% / 95%.
 - Limites a respeitar ao gravar: Mansão a R$ 490 em 04, 07 e 14/01; Moinhos a R$ 990 no fim de semana só até 28/02 (depois, R$ 1.051); Afrodite no fim de semana a mais de 60 dias, ~R$ 1.500.
 
+**Aprovada e no ar desde 28/12, 21:28 BRT** ("vamos aplicar todos as mudanças que precisamos"): 142 preços, 7 suítes, 03 a 31/01 fora 22 a 24/01. Substitui as etapas acima em janeiro. Partida: projeção de R$ 186 mil no Recanto e R$ 193 mil na Villa. Medição diária até 04/01 (`scripts/acompanhar_meta.py`) e relatório em 05/01, com as mudanças propostas e a tabela de fevereiro.
+
 ## O que só o dono faz
 - **De 03/01 em diante, tirar as tarifas antigas 432138662 e 419782010 da Villa** (aprovado por ele em 30/11). Elas prendem a King Spa em R$ 805 a 878 na semana: sem isso, a escada dela para ali.
 - **Última hora e balcão:** no Recanto, a venda de semana pela Booking no dia ou na véspera rende R$ 405, contra R$ 546 com 15 dias ou mais; houve venda direta da Moinhos a R$ 400 em 27/12.

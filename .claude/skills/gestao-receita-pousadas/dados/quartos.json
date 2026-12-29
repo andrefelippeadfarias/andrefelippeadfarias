@@ -723,6 +723,24 @@
    },
    "fator_tela_por_data": [
     {
+     "quarto": "VK7",
+     "de": "2027-01-01",
+     "ate": "2027-01-02",
+     "fator": 0.6055
+    },
+    {
+     "quarto": "VK2",
+     "de": "2027-01-01",
+     "ate": "2027-01-02",
+     "fator": 0.4935
+    },
+    {
+     "quarto": "Balcony",
+     "de": "2027-01-01",
+     "ate": "2027-01-02",
+     "fator": 0.7578
+    },
+    {
      "quarto": "Q7",
      "de": "2026-12-29",
      "ate": "2026-12-31",
@@ -759,7 +777,7 @@
      "fator": 0.54
     }
    ],
-   "fator_tela_nota": "Fator que o hóspede vê de fato na Booking, medido em 29/12 07:55 e 08:42 BRT, no lugar do `fator` só para MOSTRAR e MEDIR (painel e acompanhar_meta.py). Não entra na conta do preço enviado: o Recanto caiu para 0,54 liso entre 28/12 22:02 e 29/12 07:55, sem mudança nossa (lido de 29/12 a 16/03; antes 0,575 / 0,583 / 0,591), e a Moinhos tem mais 25% em 29 a 31/12. Se o dono confirmar que o desconto fica, a decisão de compensar é dele; se sair, apagar estas linhas. Pendência recanto-desconto-booking-2912.",
+   "fator_tela_nota": "Fator que o hóspede vê de fato na Booking, medido em 29/12 07:55 e 08:42 BRT, no lugar do `fator` só para MOSTRAR e MEDIR (painel e acompanhar_meta.py). Não entra na conta do preço enviado: o Recanto caiu para 0,54 liso entre 28/12 22:02 e 29/12 07:55, sem mudança nossa (lido de 29/12 a 16/03; antes 0,575 / 0,583 / 0,591), e a Moinhos tem mais 25% em 29 a 31/12. Se o dono confirmar que o desconto fica, a decisão de compensar é dele; se sair, apagar estas linhas. Villa em 01 e 02/01: a Booking vende o 01→03 pelas tarifas antigas (preço próprio), lido em 29/12 12:54; se a chegada de 01/01 abrir no Beds24, volta a valer 0,7056. Pendência recanto-desconto-booking-2912.",
    "fator_por_data": [
     {
      "quarto": "Q7",

@@ -11517,3 +11517,14 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **28/09:** revisão automática pelo Claude: ocupação contra as metas, pickup, valor pago contra o enviado e resultado do teste de 1 noite.
 - **Queen Spa (2):** checar na extranet e no Beds24 a causa dos 66% e confirmar os cancelamentos de hoje.
 - **Dia 10:** passo 2 do preço base, se a recomendação do PriceLabs ainda indicar.
+
+## 29/12/2026 ~13:05 BRT: Réveillon, vagas e preço para lotar (análise, nada gravado)
+
+- **Pedido do dono (~12:50):** vagas de 30/12 a 03/01, lotação, valor já reservado e o preço para chegar a 100% com o melhor resultado por categoria.
+- **Vagas por noite (30/12, 31/12, 01/01, 02/01):** Recanto 10, 8, 9 e 11 de 16; Villa 3, 1, 11 e 11 de 15 (contam aqui 2 Mansões vazias que estão fechadas à mão: 1 em 30/12 e 1 em 31/12). Ocupadas: 60 de 124 (48%).
+- **Reservado:** R$ 71.630 antes da comissão (Recanto 33.137, Villa 38.493), cerca de R$ 57,5 mil depois dos 23% da Booking. Fora da conta: 4 Mansões diretas sem valor no Beds24.
+- **Mercado, mesmos hotéis em 28/12 ~15:30 e 29/12 ~12:55 (Booking, quarto a quarto, 76 leituras):** 30→01 com banheira: das 14 suítes de até R$ 1.900 por noite, 8 saíram; das 39 mais caras, 5. 01→03: 6 de 22 até R$ 1.900 e 3 de 37 acima. Quem baixou: Casa Redonda 2.144 → 1.326 (30→01) e 2.140 → 1.363 (01→03), Caminho das Pedras 2.353 → 1.288 (01→03), Luis XV 3.321 → 2.699. Suíte que some pode ser venda ou fechamento.
+- **Nós:** nenhum pacote novo de Réveillon no Recanto desde a subida de 28/12 16:04.
+- **Cenários (valor de reserva, com o já reservado):** tudo vendido a preço de hoje R$ 143 mil; tudo vendido à recomendação R$ 128 mil. Estimativa do provável: ~R$ 90 mil mantendo e ~R$ 100 a 105 mil com a recomendação. A meta de R$ 150 mil não sai mais do que resta.
+- **Proposta e desfazer:** pendência `reveillon-lotar-2912`. Recanto validado com 0 erro; a Villa é barrada pelo validador e depende de ordem do dono e da equipe.
+- **Correção:** `reveillon_a_vender` (painel) deixava de fora o 01→03 da Villa, que a Booking vende pelas tarifas antigas; o "~R$ 117 mil" das 07:53 estava baixo. `fator_tela_por_data` ganhou as 3 suítes da Villa em 01 e 02/01 (só para mostrar). Testes: todos passaram.

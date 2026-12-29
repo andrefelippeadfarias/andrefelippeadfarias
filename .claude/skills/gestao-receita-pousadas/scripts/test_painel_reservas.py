@@ -26,8 +26,10 @@ class ReservasDoPainel(unittest.TestCase):
                                              "fator_tela_por_data": [{"quarto": "Q7", "de": ns[0], "ate": ns[3], "fator": 0.4}]}}}
         noite = lambda *livres: {s: {"numAvail": n, "price1": 1000} for s, n in zip(ns, livres)}
         self.assertAlmostEqual(reveillon_a_vender({"Q7": noite(5, 2, 1, 3)}, cfg, ns), (2 + 1) * 2000 * 0.4 * 0.82)
-        self.assertEqual(reveillon_a_vender({"VK7": noite(3, 0, 4, 4)}, cfg, ns), 0)   # Villa: 01/01 fechado para chegada
-        self.assertEqual(reveillon_a_vender({"Balcony": noite(1, -2, 6, 6)}, cfg, ns), 0)   # fechada à mão com reserva
+        # Villa: a Booking vende o 01→03 sozinho, mesmo com o 30→01 esgotado ou fechado à mão com reserva
+        self.assertAlmostEqual(reveillon_a_vender({"VK7": noite(3, 0, 4, 3)}, cfg, ns), 3 * 2000 * 0.7 * 0.79)
+        self.assertAlmostEqual(reveillon_a_vender({"Balcony": noite(1, -2, 6, 6)}, cfg, ns), 6 * 2000 * 0.7 * 0.79)
+        self.assertEqual(reveillon_a_vender({"Balcony": noite(1, -2, 0, 6)}, cfg, ns), 0)
 
     def test_cancelada_no_beds24_sai_da_receita(self):
         l, n = com_beds24([pl(1), pl(2)], [bd(1), bd(2, st="cancelled")])

@@ -102,13 +102,13 @@ def publicos_quartos(inv, cfg, quartos, noites):
 
 def reveillon_a_vender(inv, cfg, noites):
     """Valor de reserva do que ainda dá para vender no Réveillon: pacotes de 30→01 e 01→03 com as duas noites livres, no
-    preço que o hóspede vê hoje. Na Villa, 01/01 está fechado para chegada: 01→03 só vende junto com 30→01."""
+    preço que o hóspede vê hoje. O 01→03 da Villa conta sozinho: o Beds24 fecha a chegada em 01/01, mas a Booking vende
+    esse pacote pelas tarifas antigas, que ignoram a trava (lido em 29/12 12:54)."""
     par, total = cfg["parametros"]["lista_dono"], 0.0
     for q in ld.UNIDADES:
         livre = {s: int(((inv.get(q) or {}).get(s) or {}).get("numAvail") or 0) for s in noites}
         for par_noites in (noites[:2], noites[2:]):
-            alvo = noites if pv.POUSADA[q] == "Villa" and par_noites == noites[2:] else par_noites
-            n = min(livre[s] for s in alvo)
+            n = min(livre[s] for s in par_noites)
             if n > 0:   # o Beds24 devolve negativo quando há reserva em unidade fechada à mão
                 total += n * sum((preco(inv, q, s) or 0) * ld.fator_tela(par, q, s) for s in par_noites) * LIVRO[pv.POUSADA[q]]
     return total

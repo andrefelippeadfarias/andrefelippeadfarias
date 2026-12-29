@@ -11452,6 +11452,7 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 | King Spa 7 | 23 | 936 a 1238 → 1125 a 1361 | 1446 a 1578 → 1673 a 1720 |
 | Mansão | 8 | 524 a 524 → 541 a 594 | — → — |
 
+- **Painel:** atualizado às 21:38, com a linha da tabela aprovada e o preço ao hóspede pelo fator medido.
 - **Conferência:** 7 gravações, 7 recálculos (0 diferença contra o plano) e 7 envios às 21:28; às 21:29 o Beds24 tinha 142 de 142 preços, com estadia e restrições iguais.
 - **Fora da tabela por limite:** Mansão em 04, 07 e 14/01 segue a R$ 489 ao hóspede (mínimo do anúncio); Moinhos em 04/01 subiu só 20% e completa na rodada seguinte; King Spa 2 em 09/01 mantida acima da tabela.
 - **Ponto de partida (`acompanhar_meta.py`):** Recanto R$ 55 mil vendidos (14%), projeção R$ 186 mil; Villa R$ 71 mil (24%), projeção R$ 193 mil. A projeção supõe o ritmo de venda da nossa curva com o preço novo: a semana vai dizer se o ritmo aguenta.

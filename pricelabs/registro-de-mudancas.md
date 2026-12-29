@@ -11573,3 +11573,22 @@ Média ao hóspede por noite (enviado × fator da Booking), antes → depois:
 - **Vendas desde as 16:53:** Réveillon com 68 de 124 noites (Recanto 36 de 64, Villa 32 de 60). Booking: Moinhos e Panorâmica II de 30/12 a 01/01, já no preço novo. Direta: outra Panorâmica I de 31/12 a 03/01. Mais 1 Moinhos hoje, 2 Moinhos em 04/01 e 1 Panorâmica I direta de 05 a 10/01. Cancelada: King Spa 7 de 10 a 13/01.
 - **Mapa por unidade:** presas em 30/12 Moinhos 1, Panorâmica II 1, Panorâmica I 2, King Spa 7 1; presas em 02/01 Moinhos 2, King Spa 7 1; Villa 01→03 com 10 pacotes (King Spa 7 3, King Spa 2 1, Mansão 6). Mansão em 31/12: 5 reservas para 6 suítes, 1 livre de verdade, escondida pelo fechamento manual.
 - **Mercado (19 da lista, 95 leituras, 18:44):** 30→31 só 6 dos 19 vendem 1 noite, mediana com banheira R$ 2.353; 31→03 11 dos 19, mediana com banheira R$ 2.635 por noite; 02→04 mediana com banheira R$ 1.822; hoje R$ 1.288 com banheira. Nós: nada à venda em 29→31, 31→03 e, no Recanto, 02→04.
+
+## 29/12/2026 19:53 BRT: rotina leve e painel
+
+- **Cancelamentos desde as 18:55:** duas diretas da Panorâmica I de 31/12 a 03/01 (98312553 e 98314084), as duas às 19:53; King Spa 7 de 28 a 30/12 (98202172, Booking) às 19:28, com a estadia em curso. Nenhuma reserva nova desde as 18:41.
+- **Réveillon:** 62 de 124 noites (Recanto 30 de 64, Villa 32 de 60); eram 68 às 18:55. Livres no Recanto: 8, 6, 9 e 11 suítes em 30/12, 31/12, 01/01 e 02/01.
+- **Janeiro, tabela aprovada em 28/12 (gravado no PriceLabs):**
+
+| Suíte | Noite | Antes | Agora | Público |
+|---|---|---|---|---|
+| Moinhos | 04/01 | 1.297 | 1.421 (+49%) | ~R$ 817 |
+| Moinhos | 05/01 | 1.240 | 1.297 (+36%) | ~R$ 746 |
+| Panorâmica I | 05/01 | 1.520 | 1.603 (+55%) | ~R$ 922 |
+| King Spa 7 | 10/01 | 1.285 | 1.238 (+31%) | ~R$ 873 |
+| King Spa 7 | 11/01 | 1.304 | 1.257 (+33%) | ~R$ 887 |
+
+- **Envio:** Moinhos e Panorâmica I recalculadas, enviadas e conferidas no Beds24 às 19:56. King Spa 7 só gravada (pendência `vk7-1001-envio-2912`).
+- **Booking às 19:55:** as 4 Panorâmicas I de 30/12 a 01/01 e as 5 de 01 a 03/01 já aparecem à venda (R$ 1.591 e R$ 1.251 por noite). Villa hoje: King Spa 7 R$ 1.433 com 4 livres.
+- **Equipe no Beds24:** nada aberto ainda (31/12 sem chegada nem saída nos 7 quartos; 01/01 sem chegada na Villa). Proposta das janelas segue sem o sim do dono e foi revista depois dos cancelamentos.
+- **Painel:** 10 conjuntos atualizados às 19:55.

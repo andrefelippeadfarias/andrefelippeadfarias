@@ -21581,9 +21581,19 @@
    "reaberta": {
     "em": "2026-12-30T16:41Z",
     "texto": "Moinhos 31/12 estava fora só por estar esgotada; reabriu com o cancelamento 92872234 (Booking, 30/12 a 02/01, cancelada 13:37 BRT). O pedido do dono cobre todas as suítes com vaga em 30 e 31/12, então entrou com o mesmo valor da Moinhos de 30/12 (teto do anúncio) e 1 diária.",
-    "situacao": "AINDA NÃO GRAVADA (30/12 13:55): o PriceLabs recusou (400, \"Pricing data for this date isn't available yet\"), porque guarda a noite como vendida até o próximo recálculo. No ar: R$ 2.843 enviados, mínimo de 2 noites."
+    "situacao": "AINDA NÃO GRAVADA (30/12 13:55): o PriceLabs recusou (400, \"Pricing data for this date isn't available yet\"), porque guarda a noite como vendida até o próximo recálculo. No ar: R$ 2.843 enviados, mínimo de 2 noites. | 30/12 15:07 a 15:20: nova tentativa, o PriceLabs não respondeu em 60 s, nem às 2 leituras seguintes. RESULTADO DESCONHECIDO: ler a regra de 31/12 antes de repetir. Agora são 2 livres (cancelada também a 94668376)."
    },
-   "conferencia_booking": "30/12 13:41 BRT. 30→31: Moinhos 2.021, Panorâmica II 2.133, Afrodite 2.132, King Spa 7 2.134. 31→01: Panorâmica I 2.697, King Spa 7 2.934, King Spa 2 2.691. Não aparecem: Panorâmica I e Mansão em 30/12 e Mansão em 31/12 (saída ou chegada de 31/12 travada no Beds24)."
+   "conferencia_booking": "30/12 13:41 BRT. 30→31: Moinhos 2.021, Panorâmica II 2.133, Afrodite 2.132, King Spa 7 2.134. 31→01: Panorâmica I 2.697, King Spa 7 2.934, King Spa 2 2.691. Não aparecem: Panorâmica I e Mansão em 30/12 e Mansão em 31/12 (saída ou chegada de 31/12 travada no Beds24).",
+   "vendas": [
+    {
+     "id": 98355014,
+     "quarto": "Double",
+     "noite": "2026-12-31",
+     "canal": "booking",
+     "em": "2026-12-30T17:53:05Z",
+     "enviado": 4994
+    }
+   ]
   }
  ]
 }

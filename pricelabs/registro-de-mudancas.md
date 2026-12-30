@@ -11735,3 +11735,11 @@ Ordem `dono-2026-12-30-regiao-75`. Referência: Booking às 12:50, 1 noite, 2 ad
 - **Tabela de janeiro:** Panorâmica I em 04/01 de R$ 1.675 para R$ 1.623 (+62% → +57%; hóspede ~R$ 933), por causa das 2 reservas diretas canceladas de 03/01. Gravada às 13:54; vai no envio automático (o `sync_now` fica para o passo das 20h).
 - **Segurança:** 3 cancelamentos diretos (98314084, 98085599, 98085597) feitos na tela do Beds24; confirmar com a equipe. Nenhuma reserva abaixo do planejado.
 - **Mudanças manuais no PriceLabs:** nenhuma.
+
+## 30/12/2026 15:20 BRT: venda de 31/12 no preço novo; Moinhos de 31/12 sem confirmação
+
+- **Venda:** Panorâmica I em 31/12, 1 noite (98355014, Booking, 14:53), com R$ 4.994 enviados (~R$ 2.697 ao hóspede). Esgotou a noite no quarto.
+- **Cancelamentos na Moinhos (Booking):** 94668376 (31/12, 3 noites, 14:05) e 98314092 (04/01, 1 noite, 13:54). A Moinhos tem 2 livres em 31/12.
+- **Moinhos 31/12 (+423%, 1 noite):** gravação enviada às 15:07 sem resposta do PriceLabs em 60 s; 2 leituras seguintes também sem resposta. Resultado desconhecido; a regra será lida antes de qualquer repetição.
+- **Livres às 15:06:** hoje 11 (nenhuma venda), amanhã 5 (Moinhos 2, King Spa 7, King Spa 2 e Mansão 1 cada), Recanto em 01/01 com 8.
+- **Equipe:** 31/12 segue travado na Panorâmica I e na Mansão.

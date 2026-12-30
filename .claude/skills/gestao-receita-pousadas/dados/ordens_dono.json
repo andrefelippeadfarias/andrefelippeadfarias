@@ -21058,6 +21058,7 @@
     ],
     "Q7": [
      "2026-12-30",
+     "2026-12-31",
      "2027-01-01",
      "2027-01-02"
     ],
@@ -21178,6 +21179,12 @@
      "por": "dono-2026-12-30-regiao-75",
      "texto": "subirmos para o valor 75% apenas da região [...] pode abrir uma diária para cada dia",
      "parte": "Panorâmica I em 30 e 31/12 e Afrodite em 30/12: preço pela ordem nova."
+    },
+    {
+     "em": "2026-12-30",
+     "por": "dono-2026-12-30-regiao-75",
+     "texto": "subirmos para o valor 75% apenas da região [...] pode abrir uma diária para cada dia",
+     "parte": "Moinhos em 31/12, reaberta por cancelamento: preço e 1 diária pela ordem nova."
     }
    ]
   },
@@ -21450,9 +21457,6 @@
     "2026-12-31"
    ],
    "noites_fora": {
-    "Q7": [
-     "2026-12-31"
-    ],
     "Q2": [
      "2026-12-31"
     ],
@@ -21483,7 +21487,8 @@
     "2026-12-31": {
      "Double": 383,
      "VK7": 428,
-     "Balcony": 514
+     "Balcony": 514,
+     "Q7": 423
     }
    },
    "precos_enviados": {
@@ -21497,7 +21502,8 @@
     "2026-12-31": {
      "Double": 4994.22,
      "VK7": 4989.6,
-     "Balcony": 3573.48
+     "Balcony": 3573.48,
+     "Q7": 4989.42
     }
    },
    "publico_booking_por_noite": {
@@ -21511,7 +21517,9 @@
     "2026-12-31": {
      "Double": 2697,
      "VK7": 2934,
-     "Balcony": 2486
+     "Balcony": 2486,
+     "Q7": 2021,
+     "VK2": 2691
     }
    },
    "estadia": {
@@ -21523,7 +21531,8 @@
      "Double": 1,
      "VK7": 1,
      "VK2": 1,
-     "Balcony": 1
+     "Balcony": 1,
+     "Q7": 1
     }
    },
    "regra": "Só estas noites. Quem já estava no valor de 75% ou acima não muda: Mansão em 30/12 (~R$ 1.530 ao hóspede, contra 911 da região sem banheira) e King Spa 2 em 31/12 (4.992 enviados). Teto de envio de R$ 5.000 por anúncio: em 31/12 a Panorâmica I e a King Spa 7 param em ~R$ 2.700 e ~R$ 2.930, abaixo dos ~R$ 4.000 de 75%; a Moinhos de 30/12 para em ~R$ 2.020. Esgotadas não mudam: Moinhos, Panorâmica II e Afrodite em 31/12 e King Spa 2 em 30/12.",
@@ -21567,8 +21576,14 @@
     "31/12: Panorâmica I de noCheckOut para None (sem isso, a noite de 30/12 não vende sozinha)",
     "31/12: Mansão de noCheckInOrCheckOut para None"
    ],
-   "como_desfazer": "30/12: Moinhos +154%, Panorâmica II +133%, Panorâmica I +185%, Afrodite +109%, King Spa 7 +162%. 31/12: Panorâmica I +185%, King Spa 7 +230%, Mansão +278%. Mínimo de 2 noites na Panorâmica I e na Mansão (30 e 31/12), na King Spa 7 e na King Spa 2 (31/12).",
-   "situacao": "Gravada em 30/12 às 13:02-13:03 BRT (10 chamadas), enviada às 13:04 com sync_now e conferida no Beds24 às 13:06. Sem recálculo: o Beds24 recusou por limite de consultas (400) e o envio não dependeu dele."
+   "como_desfazer": "30/12: Moinhos +154%, Panorâmica II +133%, Panorâmica I +185%, Afrodite +109%, King Spa 7 +162%. 31/12: Panorâmica I +185%, King Spa 7 +230%, Mansão +278%. Mínimo de 2 noites na Panorâmica I e na Mansão (30 e 31/12), na King Spa 7 e na King Spa 2 (31/12). Moinhos 31/12: +198% e mínimo de 2 noites.",
+   "situacao": "Gravada em 30/12 às 13:02-13:03 BRT (10 chamadas), enviada às 13:04 com sync_now e conferida no Beds24 às 13:06. Sem recálculo: o Beds24 recusou por limite de consultas (400) e o envio não dependeu dele.",
+   "reaberta": {
+    "em": "2026-12-30T16:41Z",
+    "texto": "Moinhos 31/12 estava fora só por estar esgotada; reabriu com o cancelamento 92872234 (Booking, 30/12 a 02/01, cancelada 13:37 BRT). O pedido do dono cobre todas as suítes com vaga em 30 e 31/12, então entrou com o mesmo valor da Moinhos de 30/12 (teto do anúncio) e 1 diária.",
+    "situacao": "AINDA NÃO GRAVADA (30/12 13:55): o PriceLabs recusou (400, \"Pricing data for this date isn't available yet\"), porque guarda a noite como vendida até o próximo recálculo. No ar: R$ 2.843 enviados, mínimo de 2 noites."
+   },
+   "conferencia_booking": "30/12 13:41 BRT. 30→31: Moinhos 2.021, Panorâmica II 2.133, Afrodite 2.132, King Spa 7 2.134. 31→01: Panorâmica I 2.697, King Spa 7 2.934, King Spa 2 2.691. Não aparecem: Panorâmica I e Mansão em 30/12 e Mansão em 31/12 (saída ou chegada de 31/12 travada no Beds24)."
   }
  ]
 }

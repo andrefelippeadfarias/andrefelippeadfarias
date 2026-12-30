@@ -2489,7 +2489,7 @@
       "desde": "2026-12-29",
       "responsavel": "equipe",
       "urgencia": 0,
-      "texto": "Beds24, falta a equipe (visto em 30/12 às 13:06): 31/12 em \"None\" na Panorâmica I (hoje \"noCheckOut\": trava a noite de 30/12 sozinha nas 3 livres) e na Mansão (hoje \"noCheckInOrCheckOut\": trava 30/12 nas 2 livres e 31/12 na livre). Já abertos pela equipe até 12:47: 31/12 na Moinhos, Panorâmica II, King Spa 7 e King Spa 2; 01/01 em todas; 02/01 \"noCheckOut\" na Moinhos. 02/01 de manhã: propor chegada no sábado em todas as livres."
+      "texto": "Beds24, falta a equipe (visto em 30/12 às 13:06): 31/12 em \"None\" na Panorâmica I (hoje \"noCheckOut\": trava a noite de 30/12 sozinha nas 3 livres) e na Mansão (hoje \"noCheckInOrCheckOut\": trava 30/12 nas 2 livres e 31/12 na livre). Já abertos pela equipe até 12:47: 31/12 na Moinhos, Panorâmica II, King Spa 7 e King Spa 2; 01/01 em todas; 02/01 \"noCheckOut\" na Moinhos. 02/01 de manhã: propor chegada no sábado em todas as livres. | 30/12 13:54: as duas ainda travadas; na Booking, Panorâmica I e Mansão não aparecem para hoje (5 das 11 suítes livres)."
     },
     {
       "id": "vk7-98202172-2912",
@@ -2503,7 +2503,7 @@
       "desde": "2026-12-29",
       "responsavel": "skill",
       "urgencia": 1,
-      "texto": "HOJE 20h (aprovado em \"Aplicar tudo\"), só se a Recanto ainda tiver 6 ou mais livres em 01/01: Moinhos +111% (978), Panorâmica II +94% (1.042), Panorâmica I +93% (1.078) em 01 e 02/01. Às 13:06 eram 6. Os outros 9 preços de \"Aplicar tudo\" foram gravados e conferidos às 08:03; os de 30 e 31/12 mudaram às 13:03 pela ordem dono-2026-12-30-regiao-75."
+      "texto": "HOJE 20h (aprovado em \"Aplicar tudo\"), só se a Recanto ainda tiver 6 ou mais livres em 01/01: Moinhos +111% (978), Panorâmica II +94% (1.042), Panorâmica I +93% (1.078) em 01 e 02/01. Às 13:54 eram 7 (Moinhos 3, Panorâmica II 2, Panorâmica I 2). Os outros 9 preços de \"Aplicar tudo\" foram gravados e conferidos às 08:03; os de 30 e 31/12 mudaram às 13:03 pela ordem dono-2026-12-30-regiao-75."
     },
     {
       "id": "vk2-0601-reaberta-3012",
@@ -2524,7 +2524,7 @@
       "desde": "2026-12-30",
       "responsavel": "skill",
       "urgencia": 0,
-      "texto": "30 e 31/12 no valor de 75% da região desde 13:04 (ordem dono-2026-12-30-regiao-75). (1) ~13:40: conferir na Booking. (2) Rotina das 16:53: se a noite de hoje não vendeu, propor ao dono descer para perto da mediana da região com banheira (R$ 1.080). Nada desce sem o sim. (3) Oferta ao dono: para 31/12 chegar a ~R$ 4.000, o teto do anúncio (R$ 5.000 enviados) teria de subir. Consultas do Airbnb sem resposta: 98343416 (King Spa 7, 30/12, 2 noites) e 98345425 (Panorâmica I, 31/12, 3 noites)."
+      "texto": "30 e 31/12 no valor de 75% da região (ordem dono-2026-12-30-regiao-75). Booking conferida às 13:41: preços certos. (1) Moinhos 31/12 reabriu às 13:37 (cancelamento 92872234): gravar +423% e mínimo 1 assim que o PriceLabs aceitar (às 13:54 recusou, falta o recálculo; cota dela só às 19:55). Plano pronto e validado no rascunho; tentar às 15:05 e nas rotinas. (2) Rotina das 16:53: se a noite de hoje não vendeu e o dono tiver dito \"Baixar às 17h\", voltar 30/12 aos preços da manhã; sem o sim, só avisar. (3) Teto do anúncio (R$ 5.000 enviados) segura 31/12 abaixo dos ~R$ 4.000. Consultas do Airbnb: 98343416 (King Spa 7, 30/12, 2 noites) e 98345425 (Panorâmica I, 31/12, 3 noites)."
     }
   ],
   "versao": "2026-11-12T13"

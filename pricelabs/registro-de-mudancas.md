@@ -11724,3 +11724,14 @@ Ordem `dono-2026-12-30-regiao-75`. Referência: Booking às 12:50, 1 noite, 2 ad
 - **Equipe no Beds24:** já abriu 31/12 (Moinhos, Panorâmica II, King Spa 7 e King Spa 2), 01/01 em todas e 02/01 na Moinhos. Falta 31/12 na Panorâmica I e na Mansão.
 - **Movimento desde 10:53:** King Spa 2 em 01/01, 2 noites (98349064, Booking); consulta do Airbnb para a Panorâmica I em 31/12 (98345425); canceladas 95101527 (King Spa 2, 30/12, Booking), 98314084 (Panorâmica I, 31/12, direta), 98085599 e 98085597 (03/01, 2 noites).
 - **Como desfazer:** 30/12 Moinhos +154%, Panorâmica II +133%, Panorâmica I +185%, Afrodite +109%, King Spa 7 +162%; 31/12 Panorâmica I +185%, King Spa 7 +230%, Mansão +278%; mínimo 2 na Panorâmica I e na Mansão (30 e 31/12), na King Spa 7 e na King Spa 2 (31/12).
+
+## 30/12/2026 13:55 BRT: conferência na Booking e rotina leve das 13:53
+
+- **Booking às 13:41, preços de 30 e 31/12 no ar como enviados:** hoje Moinhos R$ 2.021, Panorâmica II R$ 2.133, Afrodite R$ 2.132 e King Spa 7 R$ 2.134; amanhã Panorâmica I R$ 2.697, King Spa 7 R$ 2.934 e King Spa 2 R$ 2.691 (a estimativa de R$ 2.935 a 3.520 da King Spa 2 estava alta).
+- **Não aparecem para 1 noite:** Panorâmica I e Mansão hoje, Mansão amanhã (31/12 ainda travado no Beds24; pendência `janelas-reveillon-2912`).
+- **Movimento desde 13:06:** cancelada a 92872234 (Moinhos, 30/12 a 02/01, Booking, 13:37); a 98228813 (Booking, 31/12 a 04/01) aparece agora na Panorâmica I e a Panorâmica II abriu 1 vaga de 01 a 03/01. Nenhuma venda para hoje ou amanhã.
+- **Livres:** hoje 11 (Moinhos 2, Panorâmica II 1, Panorâmica I 3, Afrodite 1, King Spa 7 2, Mansão 2); amanhã 5 (Moinhos, Panorâmica I, King Spa 7, King Spa 2 e Mansão, 1 cada). Recanto em 01/01: 7, a condição das 20h segue valendo.
+- **Moinhos 31/12 (reaberta), NÃO gravada:** entra na ordem `dono-2026-12-30-regiao-75` (+423%, 1 noite). Primeira tentativa interrompida antes de rodar; a segunda, às 13:54, o PriceLabs recusou (400, "Pricing data for this date isn't available yet"). Falta o recálculo, e a cota do quarto só abre às 19:55. No ar: R$ 2.843 enviados, mínimo 2. Nova tentativa às 15:05.
+- **Tabela de janeiro:** Panorâmica I em 04/01 de R$ 1.675 para R$ 1.623 (+62% → +57%; hóspede ~R$ 933), por causa das 2 reservas diretas canceladas de 03/01. Gravada às 13:54; vai no envio automático (o `sync_now` fica para o passo das 20h).
+- **Segurança:** 3 cancelamentos diretos (98314084, 98085599, 98085597) feitos na tela do Beds24; confirmar com a equipe. Nenhuma reserva abaixo do planejado.
+- **Mudanças manuais no PriceLabs:** nenhuma.

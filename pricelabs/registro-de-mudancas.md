@@ -11669,3 +11669,5 @@ Ordem `dono-2026-12-30-aplicar-tudo`. Plano validado sem erro. Nenhuma estadia m
 - **Passo das 20h (aprovado, condicional):** se o Recanto ainda tiver 6 ou mais livres em 01/01 (agora 7), Moinhos +111%, Panorâmica II +94% e Panorâmica I +93% em 01 e 02/01.
 - **Painel:** 5 conjuntos atualizados às 08:03.
 - **Desfazer:** Moinhos 30/12 +198%; Panorâmica II 30/12 +187% e 01-02/01 +126%; Panorâmica I 01-02/01 +124%; King Spa 7 31/12 +428%; Mansão 01-02/01 +156%.
+- **Conferência independente (08:05):** os 9 preços no ar e nada mais mudou em 30/12 a 02/01. **4 das 9 noites ainda não vendem:** Moinhos e Panorâmica II de 30/12 dependem da saída aberta em 31/12, e a Mansão de 01 e 02/01, da chegada aberta em 01/01 (equipe, no Beds24).
+- **Janeiro:** no mesmo envio saíram a Panorâmica I de 06 e 07/01 (1.541 e 1.561), gravadas às 07:56. Falta a Afrodite de 07/01.

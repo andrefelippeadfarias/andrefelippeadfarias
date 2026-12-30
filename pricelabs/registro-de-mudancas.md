@@ -11618,3 +11618,11 @@ Ordem `dono-2026-12-29-janelas`. Plano validado sem erro nem aviso.
 - **Movimento:** Panorâmica I direta 98312553 (31/12 a 03/01) voltou a confirmada; 98314084 segue cancelada. King Spa 2 de hoje: Booking 98311878 cancelada às 21:20 e direta 98320179 criada 7 segundos depois, no mesmo quarto.
 - **Réveillon:** 67 de 124 noites (Recanto 35 de 64, Villa 32 de 60).
 - **Equipe no Beds24:** nada aberto ainda.
+
+## 30/12/2026 07:55 BRT: revisão dos preços de 30/12 a 02/01 (pedido do dono), proposta sem gravar
+
+- **Vendas:** 71 de 124 noites (Recanto 39 de 64, Villa 32 de 60). Desde a baixa de 29/12 13:14, a Recanto vendeu 13 noites em 5 reservas, todas com 31/12; a Villa, nenhuma. Nova: Panorâmica I de 30/12 a 03/01 pela Booking (98321829, 22:40).
+- **Mercado (07:38, 45 hotéis, com banheira, por noite):** 30→01 mediana 2.624; 31→03 2.631; 01→03 1.432 (ontem 1.398), com 25% até 1.169. O Pousada Luis XV vendeu 2 suítes e subiu de 2.699 para 3.104.
+- **Nosso ritmo:** nas últimas 55 h antes de sexta e sábado, a Recanto soma 4 a 7 suítes por noite e a Villa 2 a 4.
+- **Proposta:** pendência `revisao-precos-reveillon-3012`. Aguarda o sim do dono.
+- **Equipe no Beds24:** nada aberto até as 07:37.

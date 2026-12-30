@@ -11626,3 +11626,27 @@ Ordem `dono-2026-12-29-janelas`. Plano validado sem erro nem aviso.
 - **Nosso ritmo:** nas últimas 55 h antes de sexta e sábado, a Recanto soma 4 a 7 suítes por noite e a Villa 2 a 4.
 - **Proposta:** pendência `revisao-precos-reveillon-3012`. Aguarda o sim do dono.
 - **Equipe no Beds24:** nada aberto até as 07:37.
+
+## 30/12/2026 07:53 BRT: rotina completa
+
+**Preços gravados: 9, todos de janeiro, pela tabela aprovada em 28/12** (ordem `dono-2026-12-28-tabela-meta`; validador sem erro).
+
+| Suíte | Noite | Antes | Agora | Hóspede |
+|---|---|---|---|---|
+| King Spa 2 | 06/01 | 3.063 | 2.298 (+155%) | ~R$ 1.620 |
+| King Spa 2 | 07/01 | 3.063 | 1.225 (+36%) | ~R$ 865 |
+| King Spa 2 | 08/01 | 2.622 | 1.415 (+57%) | ~R$ 998 |
+| King Spa 2 | 19/01 | 1.054 | 1.171 (+30%) | ~R$ 826 |
+| King Spa 2 | 20 e 21/01 | 1.036 | 1.153 (+28%) | ~R$ 814 |
+| Panorâmica I | 06/01 | 1.479 | 1.541 (+49%) | ~R$ 886 |
+| Panorâmica I | 07/01 | 1.499 | 1.561 (+51%) | ~R$ 898 |
+| Afrodite | 07/01 | 1.814 | 1.882 (+12%) | ~R$ 1.082 |
+
+- **Motivo da King Spa 2:** a 95970812 (Booking) mudou de 06 a 09/01 para 19 a 22/01 e reabriu a suíte no preço de proteção. 06/01 parou no limite de queda de 25% por rodada (pendência `vk2-0601-reaberta-3012`).
+- **Envio:** King Spa 2 recalculada, enviada e conferida no Beds24 às 07:57. Panorâmica I e Afrodite só gravadas: a cota de recálculo delas fica guardada para o Réveillon, e o envio automático do PriceLabs deve levá-las. Conferir às 10:53.
+- **Não gravados:** King Spa 2 em 17, 18 e 20/02 (fevereiro espera o sim do dono) e tudo de 30/12 a 02/01 (pendência `revisao-precos-reveillon-3012`).
+- **Movimento desde as 19:53 de ontem:** Moinhos 30/12 a 01/01 e Panorâmica I 30/12 a 03/01 (Booking), King Spa 7 09 a 11/04 (Booking), King Spa 2 de 29/12 trocada de Booking para direta; cancelada a Moinhos de 29/12. Nenhuma reserva abaixo do esperado, nenhuma mudança manual no PriceLabs.
+- **Meta de janeiro (1,4 dia de tabela):** Recanto R$ 61 mil vendidos, projeção de R$ 173 mil para R$ 250 mil. Villa R$ 71 mil, projeção de R$ 182 mil para R$ 200 mil.
+- **Equipe no Beds24:** nada aberto até as 07:57 (31/12 fechado, 01/01 sem chegada na Villa).
+- **Painel:** 10 conjuntos atualizados às 07:56.
+- **Desfazer:** King Spa 2 em 06 e 07/01 +240% sem teto, 08/01 +191%, 19/01 +17%, 20 e 21/01 +15%; Panorâmica I 06/01 +43%, 07/01 +45%; Afrodite 07/01 +8%.

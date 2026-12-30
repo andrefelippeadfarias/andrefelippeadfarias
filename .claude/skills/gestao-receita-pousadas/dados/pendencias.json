@@ -2468,7 +2468,7 @@
       "desde": "2026-12-29",
       "responsavel": "dono",
       "urgencia": 3,
-      "texto": "King Spa 2 em fevereiro, pela lista de concorrentes: 17 e 18/02 de R$ 642 para R$ 617 e 20/02 de R$ 1.011 para R$ 1.081 ao hóspede. Validado em 29/12 e SEM gravar: o sim do dono de 28/12 cobre só janeiro."
+      "texto": "King Spa 2 em fevereiro, pela lista de concorrentes: 17 e 18/02 de R$ 642 para R$ 617 e 20/02 de R$ 1.011 para R$ 1.081 ao hóspede. Validado em 29/12 e SEM gravar: o sim do dono de 28/12 cobre só janeiro. | 30/12 07:54: a conta deu os mesmos preços, sem gravar."
     },
     {
       "id": "king-spa-7-marco-2912",
@@ -2511,6 +2511,13 @@
       "responsavel": "dono",
       "urgencia": 0,
       "texto": "Revisão de preços de 30/12 a 02/01 (pedido do dono 30/12 ~07:35), proposta às ~07:55 e SEM gravar: aguarda o sim. JÁ: Panorâmica I 01-02/01 +124% para +108% (hóspede 1.251 para 1.161); Panorâmica II 01-02/01 +126% para +108% (1.214 para 1.118); Moinhos 30/12 +198% para +154% (1.150 para 981); Panorâmica II 30/12 +187% para +133% (1.540 para 1.252); King Spa 7 31/12 +428% para +230% (4.990 para 3.118 enviados; pacote 30 a 01 na tarifa certa de 4.390 para ~3.290); Mansão 01-02/01 +156% para +92% (1.051 para 788; ficam ~623 antes da comissão, abaixo do limite de 800: só com o dono liberando). HOJE 20h, só se a Recanto ainda tiver 6 ou mais livres em 01/01: Moinhos +111% (978), Panorâmica II +94% (1.042), Panorâmica I +93% (1.078). Sem mexer: 30-31/12 da Panorâmica I e Afrodite, Afrodite, King Spa 01-02/01. Atenção: na King Spa 7 o pacote 30 a 01 saiu na Booking a 0,588 do enviado, não 0,7056; ler antes de mexer de novo."
+    },
+    {
+      "id": "vk2-0601-reaberta-3012",
+      "desde": "2026-12-30",
+      "responsavel": "skill",
+      "urgencia": 2,
+      "texto": "King Spa 2 em 06/01: reaberta em 29/12 22:06 BRT pela remarcação da 95970812 (06 a 09/01 para 19 a 22/01). Estava no preço de proteção de esgotada (R$ 3.063 enviado, ~R$ 2.160 ao hóspede) e o limite de queda de 25% por rodada só deixou ir a R$ 2.298 (~R$ 1.620); a tabela pede ~R$ 850. Descer mais um passo nas rotinas completas de 31/12, 01/01 e 02/01. 07 e 08/01 já estão na tabela."
     }
   ],
   "versao": "2026-11-12T13"

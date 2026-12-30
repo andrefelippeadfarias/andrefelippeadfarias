@@ -11700,3 +11700,27 @@ Proposta na pendência `revisao-jan-fev-3012`, à espera do sim do dono. Leitura
 - **Afrodite de hoje:** a mínima passou a 1 no Beds24 e a noite está na Booking por R$ 1.896. Falta só o preço, que espera o dono.
 - **Beds24:** a equipe ainda não abriu 31/12 nem a chegada de 01/01 na Villa. De 30 para 31/12 só a Afrodite aparece no Recanto.
 - **Segurança:** as duas propriedades com id, nome e endereço certos na Booking; preços na razão esperada. Alertas de reserva sem valor são os de sempre (o valor não vem na leitura do Beds24).
+
+## 30/12/2026 13:06 BRT: 30 e 31/12 no valor de 75% da região, 1 diária (dono: "subirmos para o valor 75% apenas da região [...] pode abrir uma diária para cada dia")
+
+Ordem `dono-2026-12-30-regiao-75`. Referência: Booking às 12:50, 1 noite, 2 adultos, suíte mais barata de cada hotel com taxas. Com banheira: 75% em R$ 2.135 (30/12, 37 hotéis) e R$ 4.002 (31/12, 22 hotéis). Sem banheira: R$ 911 (73 hotéis) e R$ 2.487 (35 hotéis).
+
+| Noite | Suíte | Enviado antes | Enviado agora | Hóspede antes | Hóspede agora (estimado) | Mínimo |
+|---|---|---|---|---|---|---|
+| 30/12 | Moinhos | 2.423 (+154%) | 4.989 (+423%) | 981 | ~2.020 | 1 |
+| 30/12 | Panorâmica II | 2.318 (+133%) | 3.950 (+297%) | 1.252 | ~2.130 | 1 |
+| 30/12 | Panorâmica I | 2.947 (+185%) | 3.950 (+282%) | 1.591 | ~2.130 | 2 → 1 |
+| 30/12 | Afrodite | 3.511 (+109%) | 3.948 (+135%) | 1.896 | ~2.130 | 1 |
+| 30/12 | King Spa 7 | 2.476 (+162%) | 3.629 (+284%) | 1.456 | ~2.130 | 1 |
+| 30/12 | Mansão | 2.200 | sem mudança (já acima de 911) | ~1.530 | ~1.530 | 2 → 1 |
+| 31/12 | Panorâmica I | 2.947 (+185%) | 4.994 (+383%) | 1.591 | ~2.700 | 2 → 1 |
+| 31/12 | King Spa 7 | 3.118 (+230%) | 4.990 (+428%) | ~1.830 | ~2.930 | 2 → 1 |
+| 31/12 | King Spa 2 | 4.992 (+454%) | sem mudança (no teto) | ~2.935 a 3.520 | igual | 2 → 1 |
+| 31/12 | Mansão | 2.200 (+278%) | 3.573 (+514%) | ~1.530 | ~2.490 | 2 → 1 |
+
+- **Teto do anúncio (R$ 5.000 enviados):** em 31/12 a Panorâmica I e a King Spa 7 param abaixo dos ~R$ 4.000 de 75%; a Moinhos de 30/12 para em ~R$ 2.020. Teto não alterado.
+- **Exceção:** a regra "a noite de hoje não sobe" foi dispensada só para 30/12, pela palavra do dono.
+- **Gravação:** 10 chamadas, uma por vez, 13:02-13:03; validador sem erros. Recálculo recusado em 6 quartos (400, limite de consultas do Beds24), registrado na cota; `sync_now` nos 7 às 13:04. Conferido no Beds24 às 13:06: os 8 preços e as 7 estadias mínimas.
+- **Equipe no Beds24:** já abriu 31/12 (Moinhos, Panorâmica II, King Spa 7 e King Spa 2), 01/01 em todas e 02/01 na Moinhos. Falta 31/12 na Panorâmica I e na Mansão.
+- **Movimento desde 10:53:** King Spa 2 em 01/01, 2 noites (98349064, Booking); consulta do Airbnb para a Panorâmica I em 31/12 (98345425); canceladas 95101527 (King Spa 2, 30/12, Booking), 98314084 (Panorâmica I, 31/12, direta), 98085599 e 98085597 (03/01, 2 noites).
+- **Como desfazer:** 30/12 Moinhos +154%, Panorâmica II +133%, Panorâmica I +185%, Afrodite +109%, King Spa 7 +162%; 31/12 Panorâmica I +185%, King Spa 7 +230%, Mansão +278%; mínimo 2 na Panorâmica I e na Mansão (30 e 31/12), na King Spa 7 e na King Spa 2 (31/12).

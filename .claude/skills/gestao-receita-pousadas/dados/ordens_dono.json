@@ -10985,6 +10985,12 @@
      "por": "dono-2026-12-30-aplicar-tudo",
      "texto": "Aplicar tudo",
      "parte": "King Spa 7 em 31/12: preço pela ordem nova, sem o piso do período."
+    },
+    {
+     "em": "2026-12-30",
+     "por": "dono-2026-12-30-regiao-75",
+     "texto": "subirmos para o valor 75% apenas da região [...] pode abrir uma diária para cada dia",
+     "parte": "King Spa 2 em 31/12: estadia mínima de 2 para 1 noite; o preço segue o mesmo."
     }
    ],
    "noites_fora": {
@@ -11019,6 +11025,7 @@
      "2027-01-02"
     ],
     "VK2": [
+     "2026-12-31",
      "2027-01-01",
      "2027-01-02"
     ],
@@ -21060,8 +21067,13 @@
      "2027-01-02"
     ],
     "Double": [
+     "2026-12-30",
+     "2026-12-31",
      "2027-01-01",
      "2027-01-02"
+    ],
+    "Afrodite": [
+     "2026-12-30"
     ]
    },
    "tipo": "preco_por_data",
@@ -21160,6 +21172,12 @@
      "por": "dono-2026-12-30-aplicar-tudo",
      "texto": "Aplicar tudo",
      "parte": "Preço da Moinhos em 30/12 (e em 01-02/01 pelo passo das 20h), da Panorâmica II em 30/12 e 01-02/01, da Panorâmica I e da Mansão em 01-02/01: pela ordem nova. A estadia mínima e as aberturas seguem como estavam."
+    },
+    {
+     "em": "2026-12-30",
+     "por": "dono-2026-12-30-regiao-75",
+     "texto": "subirmos para o valor 75% apenas da região [...] pode abrir uma diária para cada dia",
+     "parte": "Panorâmica I em 30 e 31/12 e Afrodite em 30/12: preço pela ordem nova."
     }
    ]
   },
@@ -21203,6 +21221,10 @@
      "2026-12-30"
     ],
     "VK7": [
+     "2026-12-30",
+     "2026-12-31"
+    ],
+    "Balcony": [
      "2026-12-31"
     ]
    },
@@ -21252,7 +21274,15 @@
     "Mansão: 2 livres em 30/12 e 1 livre em 31/12"
    ],
    "regra": "Vale só nestas noites; os preços da Recanto de 30/12 a 02/01 e da Villa em 01 e 02/01 seguem dono-2026-12-29-reveillon-lotar. A Panorâmica I fica com mínimo de 2 noites em 30/12 (4 livres nas duas noites). Vendidas as noites presas de 30/12, o mínimo volta a 2.",
-   "como_desfazer": "King Spa 7 30/12 a +428% (4.990) e Mansão 30-31/12 a +671% (4.487); mínimo de 2 noites em 30/12; Afrodite 31/12 com check_in e check_out 1110111."
+   "como_desfazer": "King Spa 7 30/12 a +428% (4.990) e Mansão 30-31/12 a +671% (4.487); mínimo de 2 noites em 30/12; Afrodite 31/12 com check_in e check_out 1110111.",
+   "substituida_em_parte": [
+    {
+     "em": "2026-12-30",
+     "por": "dono-2026-12-30-regiao-75",
+     "texto": "subirmos para o valor 75% apenas da região [...] pode abrir uma diária para cada dia",
+     "parte": "King Spa 7 em 30/12 e Mansão em 31/12: preço pela ordem nova; mínimo de 1 noite também na Panorâmica I e na Mansão."
+    }
+   ]
   },
   {
    "id": "dono-2026-12-30-aplicar-tudo",
@@ -21277,9 +21307,11 @@
    ],
    "noites_fora": {
     "Q7": [
+     "2026-12-30",
      "2026-12-31"
     ],
     "Q2": [
+     "2026-12-30",
      "2026-12-31"
     ],
     "Double": [
@@ -21288,6 +21320,7 @@
     ],
     "VK7": [
      "2026-12-30",
+     "2026-12-31",
      "2027-01-01",
      "2027-01-02"
     ],
@@ -21385,7 +21418,157 @@
     "ao_gravar": "Atualizar também percentual_base e precos_enviados desta ordem em 01 e 02/01 (Q7, Q2 e Double) com os valores do passo, além da situacao."
    },
    "regra": "Vale só nestas noites e quartos. Moinhos em 01 e 02/01 só muda pelo passo das 20h (até lá, +133%, o mesmo preço da ordem dono-2026-12-29-reveillon-lotar). Fora disso, nada sobe nem desce sem a palavra do dono. Sem mexer: Panorâmica I e Afrodite em 30 e 31/12, Afrodite em 01 e 02/01, King Spa em 01 e 02/01.",
-   "como_desfazer": "Moinhos 30/12 +198%; Panorâmica II 30/12 +187% e 01-02/01 +126%; Panorâmica I 01-02/01 +124%; King Spa 7 31/12 +428%; Mansão 01-02/01 +156%. Só o passo das 20h: Moinhos +133%, Panorâmica II e Panorâmica I +108%. Desfazendo tudo, voltar o limite da Mansão em quartos.json (limite_real 590 para 785, ordem_id dono-2026-12-29-reveillon-lotar) e tirar as noites_fora de 30/12 das ordens dono-2026-12-29-reveillon-lotar e dono-2026-11-16-reveillon-250k (King Spa 7 31/12)."
+   "como_desfazer": "Moinhos 30/12 +198%; Panorâmica II 30/12 +187% e 01-02/01 +126%; Panorâmica I 01-02/01 +124%; King Spa 7 31/12 +428%; Mansão 01-02/01 +156%. Só o passo das 20h: Moinhos +133%, Panorâmica II e Panorâmica I +108%. Desfazendo tudo, voltar o limite da Mansão em quartos.json (limite_real 590 para 785, ordem_id dono-2026-12-29-reveillon-lotar) e tirar as noites_fora de 30/12 das ordens dono-2026-12-29-reveillon-lotar e dono-2026-11-16-reveillon-250k (King Spa 7 31/12).",
+   "substituida_em_parte": [
+    {
+     "em": "2026-12-30",
+     "por": "dono-2026-12-30-regiao-75",
+     "texto": "subirmos para o valor 75% apenas da região [...] pode abrir uma diária para cada dia",
+     "parte": "Moinhos e Panorâmica II em 30/12 e King Spa 7 em 31/12: preço pela ordem nova. 01 e 02/01 e o passo das 20h seguem como estavam."
+    }
+   ]
+  },
+  {
+   "id": "dono-2026-12-30-regiao-75",
+   "data": "2026-12-30",
+   "criada_em": "2026-12-30T15:47:00Z",
+   "texto": "Verifique o valor das diárias de hoje e amanhã para subirmos para o valor 75% apenas da região, para ficarmos entre os maiores valores. De todas as suítes temos vagas, pode abrir uma diária para cada dia.",
+   "contexto": "Dono, 30/12 ~12:46 BRT, na conversa. Lido como: em 30 e 31/12, subir as suítes livres ao preço de 75% (percentil 75) da região para 1 noite na Booking, comparando com banheira com banheira e sem banheira com sem banheira (pedido dele de 23/12), e estadia mínima de 1 noite. Só sobe: quem já está acima fica como está.",
+   "quartos": [
+    "Q7",
+    "Q2",
+    "Double",
+    "Afrodite",
+    "VK7",
+    "VK2",
+    "Balcony"
+   ],
+   "de": "2026-12-30",
+   "ate": "2026-12-31",
+   "noites": [
+    "2026-12-30",
+    "2026-12-31"
+   ],
+   "noites_fora": {
+    "Q7": [
+     "2026-12-31"
+    ],
+    "Q2": [
+     "2026-12-31"
+    ],
+    "Afrodite": [
+     "2026-12-31"
+    ],
+    "VK2": [
+     "2026-12-30"
+    ]
+   },
+   "tipo": "preco_por_data",
+   "libera": [
+    "data",
+    "fixo",
+    "acima_15",
+    "regra_g",
+    "estadia",
+    "estadia_por_data"
+   ],
+   "percentual_base": {
+    "2026-12-30": {
+     "Q7": 423,
+     "Q2": 297,
+     "Double": 282,
+     "Afrodite": 135,
+     "VK7": 284
+    },
+    "2026-12-31": {
+     "Double": 383,
+     "VK7": 428,
+     "Balcony": 514
+    }
+   },
+   "precos_enviados": {
+    "2026-12-30": {
+     "Q7": 4989.42,
+     "Q2": 3950.15,
+     "Double": 3949.88,
+     "Afrodite": 3948.0,
+     "VK7": 3628.8
+    },
+    "2026-12-31": {
+     "Double": 4994.22,
+     "VK7": 4989.6,
+     "Balcony": 3573.48
+    }
+   },
+   "publico_booking_por_noite": {
+    "2026-12-30": {
+     "Q7": 2021,
+     "Q2": 2133,
+     "Double": 2133,
+     "Afrodite": 2132,
+     "VK7": 2134
+    },
+    "2026-12-31": {
+     "Double": 2697,
+     "VK7": 2934,
+     "Balcony": 2486
+    }
+   },
+   "estadia": {
+    "2026-12-30": {
+     "Double": 1,
+     "Balcony": 1
+    },
+    "2026-12-31": {
+     "Double": 1,
+     "VK7": 1,
+     "VK2": 1,
+     "Balcony": 1
+    }
+   },
+   "regra": "Só estas noites. Quem já estava no valor de 75% ou acima não muda: Mansão em 30/12 (~R$ 1.530 ao hóspede, contra 911 da região sem banheira) e King Spa 2 em 31/12 (4.992 enviados). Teto de envio de R$ 5.000 por anúncio: em 31/12 a Panorâmica I e a King Spa 7 param em ~R$ 2.700 e ~R$ 2.930, abaixo dos ~R$ 4.000 de 75%; a Moinhos de 30/12 para em ~R$ 2.020. Esgotadas não mudam: Moinhos, Panorâmica II e Afrodite em 31/12 e King Spa 2 em 30/12.",
+   "mercado": {
+    "em": "2026-12-30T15:51Z",
+    "fonte": "Booking, 2 adultos, 1 noite, suíte mais barata de cada hotel com taxas; 123 hotéis lidos em 30/12 (97 com quarto) e 102 em 31/12 (58 com quarto)",
+    "com_banheira": {
+     "2026-12-30": {
+      "hoteis": 37,
+      "p25": 744,
+      "p50": 1080,
+      "p75": 2135,
+      "p90": 2964
+     },
+     "2026-12-31": {
+      "hoteis": 22,
+      "p25": 1843,
+      "p50": 2242,
+      "p75": 4002,
+      "p90": 6440
+     }
+    },
+    "sem_banheira": {
+     "2026-12-30": {
+      "hoteis": 73,
+      "p50": 581,
+      "p75": 911
+     },
+     "2026-12-31": {
+      "hoteis": 35,
+      "p50": 1894,
+      "p75": 2487
+     }
+    },
+    "pricelabs_p75_airbnb_1q": {
+     "2026-12-30": 1492,
+     "2026-12-31": 1588
+    }
+   },
+   "beds24_equipe": [
+    "31/12: Panorâmica I de noCheckOut para None (sem isso, a noite de 30/12 não vende sozinha)",
+    "31/12: Mansão de noCheckInOrCheckOut para None"
+   ],
+   "como_desfazer": "30/12: Moinhos +154%, Panorâmica II +133%, Panorâmica I +185%, Afrodite +109%, King Spa 7 +162%. 31/12: Panorâmica I +185%, King Spa 7 +230%, Mansão +278%. Mínimo de 2 noites na Panorâmica I e na Mansão (30 e 31/12), na King Spa 7 e na King Spa 2 (31/12).",
+   "situacao": "Gravada em 30/12 às 13:02-13:03 BRT (10 chamadas), enviada às 13:04 com sync_now e conferida no Beds24 às 13:06. Sem recálculo: o Beds24 recusou por limite de consultas (400) e o envio não dependeu dele."
   }
  ]
 }

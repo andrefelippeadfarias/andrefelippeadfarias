@@ -2478,13 +2478,6 @@
       "texto": "King Spa 7 em 12 e 13/03/2027, pela venda de 29/12 09:53 BRT: enviado de R$ 1.569 para R$ 1.729 (ao hóspede, ~R$ 1.050 para ~R$ 1.157 pela tarifa certa). Passo de 10% da ordem dos 2 anos, validado em 29/12 e SEM gravar: o sim do dono de 28/12 cobre só janeiro."
     },
     {
-      "id": "reveillon-villa-chegada-0101-2912",
-      "desde": "2026-12-29",
-      "responsavel": "dono",
-      "urgencia": 0,
-      "texto": "Equipe, na tela do Beds24: abrir a chegada de 01/01 na King Spa 7, King Spa 2 e Mansão (hoje 'noCheckIn'; a skill está sem escrita no Beds24 desde 24/12). Sem isso o preço novo da Villa (R$ 1.290, 1.250 e 1.050 ao hóspede, enviado às 13:14) não aparece na Booking: seguem as tarifas antigas, a R$ 1.928, 1.748 e 1.556. Aproveitar para reabrir as Mansões vazias de 30 e 31/12 fechadas à mão e lançar o valor das 4 Mansões diretas. | 13:55: ainda fechada; a Booking segue com a Villa 01→03 a R$ 1.929, 1.748 e 1.556 por noite. | 16:53: ainda fechada, Booking igual. | 18:46: ainda fechada. | 19:56: ainda fechada. | 20:52: ainda fechada. | 21:31: ainda fechada. | 30/12 10:55: ainda fechada."
-    },
-    {
       "id": "pan1-direta-reveillon-2912",
       "desde": "2026-12-29",
       "responsavel": "dono",
@@ -2496,7 +2489,7 @@
       "desde": "2026-12-29",
       "responsavel": "equipe",
       "urgencia": 0,
-      "texto": "Janelas de 29/12 a 03/01, aprovadas pelo dono em 29/12 ~20:04 (ordem dono-2026-12-29-janelas). FALTA A EQUIPE no Beds24: (1) 01/01 'none' na King Spa 7, King Spa 2 e Mansão; (2) 31/12 'none' na Moinhos, Panorâmica II e King Spa 7, e 'noCheckOut' na Panorâmica I (só chegada); (3) 02/01 'noCheckOut' na Moinhos (só chegada); (4) Mansão com 2 livres em 30/12 e 1 em 31/12. Skill: King Spa 7, Panorâmica II e Afrodite enviadas às 20:52; Moinhos e Mansão chegaram ao Beds24 sozinhas até as 21:30, sem recálculo. Vendidas as noites presas de 30/12, voltar o mínimo a 2 pelo PriceLabs. 30/12 à noite: propor 31→01 de 1 noite. 02/01 de manhã: propor chegada no sábado em todas as livres. | 21:31: equipe ainda não abriu nada; Afrodite 31/12 a 03/01 já à venda na Booking por R$ 4.799. | 30/12 07:37: equipe ainda não abriu nada. | 30/12 08:13: o dono vai mandar a lista completa à equipe por mensagem; o controle de chegada e saída do PriceLabs NÃO foi ligado. Mansão conferida pelas reservas: 2 vazias em 30/12 e 1 em 31/12 (o Beds24 mostra 1 e -2). | 30/12 10:55: equipe ainda não abriu nada."
+      "texto": "Beds24, falta a equipe (visto em 30/12 às 13:06): 31/12 em \"None\" na Panorâmica I (hoje \"noCheckOut\": trava a noite de 30/12 sozinha nas 3 livres) e na Mansão (hoje \"noCheckInOrCheckOut\": trava 30/12 nas 2 livres e 31/12 na livre). Já abertos pela equipe até 12:47: 31/12 na Moinhos, Panorâmica II, King Spa 7 e King Spa 2; 01/01 em todas; 02/01 \"noCheckOut\" na Moinhos. 02/01 de manhã: propor chegada no sábado em todas as livres."
     },
     {
       "id": "vk7-98202172-2912",
@@ -2510,7 +2503,7 @@
       "desde": "2026-12-29",
       "responsavel": "skill",
       "urgencia": 1,
-      "texto": "Revisão de preços de 30/12 a 02/01 (pedido do dono 30/12 ~07:35), proposta às ~07:55 e SEM gravar: aguarda o sim. JÁ: Panorâmica I 01-02/01 +124% para +108% (hóspede 1.251 para 1.161); Panorâmica II 01-02/01 +126% para +108% (1.214 para 1.118); Moinhos 30/12 +198% para +154% (1.150 para 981); Panorâmica II 30/12 +187% para +133% (1.540 para 1.252); King Spa 7 31/12 +428% para +230% (4.990 para 3.118 enviados; pacote 30 a 01 na tarifa certa de 4.390 para ~3.290); Mansão 01-02/01 +156% para +92% (1.051 para 788; ficam ~623 antes da comissão, abaixo do limite de 800: só com o dono liberando). HOJE 20h, só se a Recanto ainda tiver 6 ou mais livres em 01/01: Moinhos +111% (978), Panorâmica II +94% (1.042), Panorâmica I +93% (1.078). Sem mexer: 30-31/12 da Panorâmica I e Afrodite, Afrodite, King Spa 01-02/01. Atenção: na King Spa 7 o pacote 30 a 01 saiu na Booking a 0,588 do enviado, não 0,7056; ler antes de mexer de novo. | 30/12 ~07:58: o dono respondeu \"Aplicar tudo\" (ordem dono-2026-12-30-aplicar-tudo). Os 9 preços foram gravados, enviados e conferidos no Beds24 às 08:03. Falta só o passo das 20h."
+      "texto": "HOJE 20h (aprovado em \"Aplicar tudo\"), só se a Recanto ainda tiver 6 ou mais livres em 01/01: Moinhos +111% (978), Panorâmica II +94% (1.042), Panorâmica I +93% (1.078) em 01 e 02/01. Às 13:06 eram 6. Os outros 9 preços de \"Aplicar tudo\" foram gravados e conferidos às 08:03; os de 30 e 31/12 mudaram às 13:03 pela ordem dono-2026-12-30-regiao-75."
     },
     {
       "id": "vk2-0601-reaberta-3012",
@@ -2527,11 +2520,11 @@
       "texto": "Revisão de janeiro e fevereiro (dono, 30/12 ~08:14 BRT: 'Vamos revisar os valores de janeiro e fevereiro'), proposta espera o sim; nada gravado. Preço ao hóspede na Booking por noite. JANEIRO: semana e Villa sem mudança; Recanto 08-09 e 15-16/01 Moinhos 760, Panorâmica II 870, Panorâmica I 990, Afrodite igual; 29-30/01 decide em 05/01; 22 e 23/01 Moinhos 850, Panorâmica II 920, Panorâmica I 990, Afrodite igual, King Spa 2 1.080, King Spa 7 1.250, Mansão 550; domingo 24/01 (mínima 1) 710/860/890/1.070, King Spa 2 810, King Spa 7 880, Mansão 450. FEVEREIRO: semana Panorâmica II 640, Panorâmica I 675, King Spa 2 675, King Spa 7 738; Moinhos 500 e Mansão 370 ficam (ordem de 11/12) e sobem pela venda; fins de semana iguais; Carnaval 05-08/02 Moinhos 1.130, Panorâmica II 1.150, Panorâmica I 1.190, Afrodite 1.480, Mansão 900, King Spa 7 1.590 e King Spa 2 1.540 só na próxima venda da noite; 09/02 igual. 22 a 24/01 inteiro e a Mansão do Carnaval ficam abaixo do limite de R$ 800 líquidos por noite: só com a liberação escrita do dono para essas noites. O resto passou no validador (simulação em cópia). Ao gravar: ordem nova em ordens_dono.json, refazer o plano com o inventário da hora e reservar a cota do passo das 20h (Moinhos e Panorâmicas)."
     },
     {
-      "id": "afrodite-3012-orfa",
+      "id": "regiao-75-checkpoint-3012",
       "desde": "2026-12-30",
-      "responsavel": "dono",
-      "urgencia": 1,
-      "texto": "Afrodite 30/12 ficou solta: a reserva 98338533 (Booking, 30/12 08:31 BRT) vendeu 31/12 a 03/01 e a noite de hoje segue livre com mínima 2, então ninguém consegue comprar. Chegada em 30/12 e saída em 31/12 estão abertas nela no Beds24 (não depende da equipe). Proposta ao dono às 08:42: mínima 1 e preço de R$ 1.896 para ~R$ 1.440 ao hóspede (+59% da base, 15% acima da Panorâmica II). Nada muda sem o sim. Vence hoje à noite. | 10:55: a mínima já está em 1 no Beds24 (provável regra de noite solta do PriceLabs, no envio das 08:43) e a noite aparece na Booking por R$ 1.896. Falta só o preço (~R$ 1.440), que espera o sim do dono."
+      "responsavel": "skill",
+      "urgencia": 0,
+      "texto": "30 e 31/12 no valor de 75% da região desde 13:04 (ordem dono-2026-12-30-regiao-75). (1) ~13:40: conferir na Booking. (2) Rotina das 16:53: se a noite de hoje não vendeu, propor ao dono descer para perto da mediana da região com banheira (R$ 1.080). Nada desce sem o sim. (3) Oferta ao dono: para 31/12 chegar a ~R$ 4.000, o teto do anúncio (R$ 5.000 enviados) teria de subir. Consultas do Airbnb sem resposta: 98343416 (King Spa 7, 30/12, 2 noites) e 98345425 (Panorâmica I, 31/12, 3 noites)."
     }
   ],
   "versao": "2026-11-12T13"

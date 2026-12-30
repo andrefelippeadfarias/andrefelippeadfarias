@@ -21607,7 +21607,13 @@
      "em": "2026-12-30T17:53:05Z",
      "enviado": 4994
     }
-   ]
+   ],
+   "decisao_horario": {
+    "em": "2026-12-30T18:52Z",
+    "texto": "Mantém o preço independente do horário. Vamos conseguir vender, pois a cidade está lotada.",
+    "contexto": "Resposta à pergunta se a noite de 30/12 voltaria aos preços da manhã caso não vendesse até as 17h.",
+    "efeito": "Os preços de 30 e 31/12 não descem por horário nem por falta de venda. Não perguntar de novo; só o dono muda."
+   }
   },
   {
    "id": "dono-2026-12-30-minimo-1200",
@@ -21681,7 +21687,12 @@
     "nota": "Booking 01→03/01. Panorâmica I caiu de 0,54 (08:42) para 0,4456: desconto extra de ~17,5% só nela, criado hoje, não pela skill. Se ele sair, ela passa a ~R$ 1.457. Moinhos pelo fator de 29/12 (0,486): não aparecia às 15:38 (0 livre no Beds24; reabriu até 15:50)."
    },
    "regra": "Piso de R$ 1.200 ao hóspede em 01 e 02/01 para todos os quartos. Já estavam acima e não mudam: King Spa 7 (~1.293), King Spa 2 (~1.252) e Afrodite (~1.451, vendida). A Mansão fica acima dos 90% da King Spa (Regra G) por palavra do dono. O passo das 20h de dono-2026-12-30-aplicar-tudo está cancelado. Nada desce abaixo disso sem o dono.",
-   "como_desfazer": "01 e 02/01: Moinhos +133%, Panorâmica II +108%, Panorâmica I +108%, Mansão +92%."
+   "como_desfazer": "01 e 02/01: Moinhos +133%, Panorâmica II +108%, Panorâmica I +108%, Mansão +92%.",
+   "decisao_horario": {
+    "em": "2026-12-30T18:52Z",
+    "texto": "Mantém o preço independente do horário. Vamos conseguir vender, pois a cidade está lotada.",
+    "efeito": "Mesma linha em 01 e 02/01: nenhuma descida por horário ou falta de venda sem o dono."
+   }
   }
  ]
 }

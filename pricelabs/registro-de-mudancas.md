@@ -11764,3 +11764,9 @@ Dono, 30/12 ~15:38: "Vamos ajustar o valor da diária de qualquer quarto que tem
 - **Conferido no Beds24 às 15:50:** os 4 preços novos nas duas noites, mínimo 2.
 - **Moinhos 31/12 gravada às 15:51** (ordem `dono-2026-12-30-regiao-75`): +198% para +423% (R$ 2.843 para R$ 4.989 enviados, ~R$ 1.150 para ~R$ 2.021 ao hóspede), mínimo de 2 para 1 noite. Cota de sync esgotada: segue no envio automático. Desfazer: +198%, mínimo 2.
 - **Como desfazer:** 01 e 02/01 Moinhos +133%, Panorâmica II +108%, Panorâmica I +108%, Mansão +92%.
+
+## 30/12/2026 15:55 BRT: preço do Réveillon mantido, sem descida por horário (dono)
+
+- **Dono, ~15:52:** "Mantém o preço independente do horário. Vamos conseguir vender, pois a cidade está lotada." Resposta à pergunta sobre voltar 30/12 aos preços da manhã às 17h. Nenhum preço muda; a pergunta sai das pendências.
+- **Booking às 15:53, noite de hoje:** aparecem 6 das 11 suítes livres: Moinhos 2 (R$ 2.021), Panorâmica II 1 (R$ 2.133), Afrodite 1 (R$ 2.132) e King Spa 7 2 (R$ 2.134). Não aparecem a Panorâmica I (3) e a Mansão (2), pela trava de 31/12 no Beds24, que só a equipe abre.
+- **Vendas desde 15:35:** nenhuma.

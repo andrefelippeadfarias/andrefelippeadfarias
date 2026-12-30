@@ -11690,3 +11690,13 @@ Proposta na pendência `revisao-jan-fev-3012`, à espera do sim do dono. Leitura
 - **Venda:** Afrodite de 31/12 a 03/01 (98338533, Booking, 08:31 BRT). O Recanto tem 6 livres em 01/01: Moinhos 2, Panorâmica II 1, Panorâmica I 3. A condição do passo das 20h (6 ou mais) ainda vale.
 - **Equipe no Beds24:** nada aberto (31/12 fechado; 01/01 sem chegada na Villa). De 30 para 31/12 o Recanto não aparece na Booking.
 - **Noite solta:** Afrodite de 30/12, com mínima 2 (pendência `afrodite-3012-orfa`, espera o dono).
+
+## 30/12/2026 10:56 BRT: rotina leve, nada gravado
+
+- **Movimento desde 07:53:** 1 venda (Afrodite de 31/12 a 03/01, 98338533, já registrada às 08:42), 1 consulta do Airbnb para a King Spa 7 de 30/12 a 01/01 (98343416, 10:26 BRT, ainda não é reserva) e nenhum cancelamento. 4 reservas antigas alteradas, sem mudança de quarto ou data.
+- **Envio do dia:** os 7 quartos enviados entre 08:42 e 08:43 BRT, envio automático ligado em todos. Nenhuma mudança manual no PriceLabs.
+- **Régua da tabela de janeiro:** nenhum preço a mudar.
+- **Recanto em 01/01:** 6 livres (Moinhos 2, Panorâmica II 1, Panorâmica I 3); a condição das 20h segue valendo.
+- **Afrodite de hoje:** a mínima passou a 1 no Beds24 e a noite está na Booking por R$ 1.896. Falta só o preço, que espera o dono.
+- **Beds24:** a equipe ainda não abriu 31/12 nem a chegada de 01/01 na Villa. De 30 para 31/12 só a Afrodite aparece no Recanto.
+- **Segurança:** as duas propriedades com id, nome e endereço certos na Booking; preços na razão esperada. Alertas de reserva sem valor são os de sempre (o valor não vem na leitura do Beds24).

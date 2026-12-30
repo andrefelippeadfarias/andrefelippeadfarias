@@ -30,7 +30,7 @@ Confira os ids contra o arquivo antes de juntar (em 23/12 um leitor devolveu ids
    | Nível da lista (percentil da noite) | 50% | 55% | 60% | 65% | 70% | 75% |
 
    - Preço ao hóspede = nível × `nivel` da suíte (Moinhos 0,95; Panorâmica II 0,98; Panorâmica I e King Spa 2 1,00; King Spa 7 1,02; Mansão contra os quartos sem banheira). A Afrodite segue o prêmio sobre a Panorâmica I.
-   - O enviado sai do fator **da tela** (`fator_tela_por_data`: Recanto 0,54, Villa 0,7056), porque o pedido é o valor que o hóspede vê. Se o desconto do Recanto na Booking sair, atualizar o fator e refazer o plano, senão o preço fica acima do nível.
+   - O enviado sai do fator **da tela** (`fator_tela_por_data`; sem linha nele, `fator_por_data` e `fator_publico`: Recanto 0,575 a 0,583, Villa 0,7056), porque o pedido é o valor que o hóspede vê. O desconto extra do Recanto na Booking (0,54) saiu em 30/12 às 16:54; janeiro foi regravado às 20:08. Se um desconto entrar ou sair, medir duas vezes, atualizar o fator e refazer o plano, senão o preço fica fora do nível.
    - Não desce por estar perto da data. Cancelamento desce o degrau na rodada seguinte. Limites de segurança valem: a Mansão em 22 a 24/01 fica em R$ 1.513 enviados (R$ 800 líquidos).
    - A leitura das suítes dos 19 hotéis precisa ter até 10 dias: reler as 11 estadias de janeiro até 09/01 (`accommodations_room_search` por id, `leitor-dados`).
    - Desfazer: apagar `escala_lotacao` (volta a tabela 3b) e gravar os preços de `dados/escala_50_75_antes.json`.

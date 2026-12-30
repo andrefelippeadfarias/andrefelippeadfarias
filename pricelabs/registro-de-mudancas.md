@@ -11811,3 +11811,20 @@ Conferência na Booking às 16:25 (01→03/01, por noite): Panorâmica II 1.204,
 - **Booking, Recanto:** o desconto extra que valia desde 28/12 à noite saiu entre 16:25 e 16:54. O fator voltou de 0,54 para 0,575 (1 diária) e 0,583 (2 diárias). Em 01 a 03/01: Moinhos 1.312, Panorâmica I 1.552, Panorâmica II 1.282 por noite. Em janeiro, o Recanto aparece 6% a 8% acima do nível de 50%.
 - **Decisão:** 30/12 a 02/01 não mudam (ordem do dono). Janeiro: medir de novo às 19:53; se continuar, refazer o Recanto para voltar ao nível da escala.
 - **Correção na skill:** uma entrada da agenda da ordem de janeiro estava sem o campo `em` e derrubava o quadro "Plano de faturamento" da rotina; corrigida.
+
+## 30/12/2026 20:14 BRT: janeiro do Recanto volta ao nível de 50% da lista; rotina leve das 19:53
+
+- **Motivo:** o desconto extra da Booking no Recanto (0,54 do enviado) saiu às 16:54 e continuava fora às 19:53 (0,575 em 1 diária, 0,583 em 2). O hóspede via 6% a 8% acima do nível da escala.
+- **Gravado, pela mesma ordem `dono-2026-12-30-escala-50-75`:** 107 noites de 03 a 31/01 nas 4 suítes do Recanto, preço enviado ~7% menor, 4 gravações, uma por vez, 20:08 a 20:14. Validador com 0 erros; estadia mínima e chegada/saída da Afrodite sem mudança; nenhuma ação manual no dia. Villa e 30/12 a 02/01 não mudaram.
+
+| Preço médio ao hóspede (noites livres) | Semana antes | Semana agora | Sexta e sábado antes | Sexta e sábado agora | 22 a 24/01 antes | 22 a 24/01 agora |
+|---|---|---|---|---|---|---|
+| Moinhos | 1.161 | 1.078 | 1.433 | 1.327 | 1.474 | 1.364 |
+| Panorâmica II | 1.208 | 1.122 | 1.477 | 1.369 | 1.520 | 1.412 |
+| Panorâmica I | 1.234 | 1.148 | 1.507 | 1.397 | 1.555 | 1.437 |
+| Afrodite | 1.437 | 1.332 | 1.737 | 1.610 | 1.793 | 1.659 |
+
+- **Envio:** às 20:14 ainda não tinha chegado ao Beds24; vai pelo envio automático ou por `sync_now` depois das 21:00. Conferência e painel marcados para 21:03.
+- **Reservas desde 16:50:** novas King Spa 2 de 24 a 26/02 (98363015, Booking) e King Spa 2 de 30/12 a 02/01 (98359699, direta). Canceladas Moinhos de 30/12 a 03/01 (98216719, Booking, R$ 4.326, às 17:17 do dia da chegada) e Panorâmica I de 03 a 05/01 (98085599, direta, R$ 900). Sem overbooking.
+- **Correção:** a entrada das 16:53 dizia que 98358522 e 98318593 estavam sem valor. Engano: o acesso ao Beds24 não traz o valor de reserva nenhuma (pendência `beds24-token-sem-valores-1812`); no PriceLabs a 98318593 vale R$ 1.880. `vigia_seguranca.py`, `reservas_abaixo.py`, `beds24.py rodada` e `rotina.py` passam a dizer "valores não lidos" em vez de acusar cada reserva; teste novo.
+- **Como desfazer:** recolocar as linhas de 0,54 em `fator_tela_por_data` e refazer o plano, ou somar ~8% ao enviado das 4 suítes.

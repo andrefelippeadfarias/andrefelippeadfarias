@@ -29,6 +29,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import beds24  # noqa: E402
+import vigia_seguranca  # noqa: E402
 from comum import carregar_quartos  # noqa: E402
 
 PADRAO_FATOR = {"Recanto": {"booking": 0.49, "airbnb": 0.41, "direct": 1.0},
@@ -115,14 +116,18 @@ def avaliar(reservas, cal, fatores, alerta):
     return sorted(out, key=lambda x: x["recebe_do_esperado"])
 
 
-def imprimir(lista, alerta, nomes=False):
-    """Resumo na tela (o mesmo do comando avulso e da `beds24.py rodada`). Nome do hóspede só com `nomes`."""
+def imprimir(lista, alerta, nomes=False, nao_lidos=0):
+    """Resumo na tela (o mesmo do comando avulso e da `beds24.py rodada`). Nome do hóspede só com `nomes`. `nao_lidos`:
+    reservas sem o valor na leitura (vigia_seguranca.valores_nao_lidos), que não foram comparadas."""
     for x in lista:
         nome = f" | {x['_nome']}" if nomes else ""
         print(f"{x['id']} | ref. no canal {x['booking_id'] or '-'}{nome} | {x['quarto']} {x['chegada']} {x['noites']}n | {x['canal']} | "
               f"R$ {x['valor']:.0f} de R$ {x['esperado']:.0f} esperados ({x['recebe_do_esperado']:.0%}) | por {x['lancado_por']}")
     print(f"{len(lista)} reserva(s) abaixo de {alerta:.0%} do esperado (o price1 é o de agora: se o preço subiu depois da"
           " reserva, a razão cai sem erro de lançamento; abaixo de 50% é quase sempre erro)")
+    if nao_lidos:
+        print(f"ATENÇÃO: {nao_lidos} reserva(s) NÃO comparada(s): o acesso ao Beds24 não traz o valor. Compare pelo "
+              "PriceLabs (get_pms_reservations)")
 
 
 def main(argv=None) -> int:
@@ -166,7 +171,7 @@ def main(argv=None) -> int:
     publico = [{k: v for k, v in x.items() if k != "_nome"} for x in lista]
     if a.json:
         json.dump(publico, open(a.json, "w"), ensure_ascii=False, indent=1)
-    imprimir(lista, alerta, a.nomes)
+    imprimir(lista, alerta, a.nomes, vigia_seguranca.valores_nao_lidos(novas))
     return 0
 
 

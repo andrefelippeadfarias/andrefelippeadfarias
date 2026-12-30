@@ -2170,8 +2170,8 @@
       "responsavel": "dono",
       "desde": "2026-12-18",
       "urgencia": 2,
-      "atualizado_em": "2026-12-18",
-      "texto": "O Beds24 devolve as reservas sem o campo price e sem invoiceItems (conferido nas leituras de 10 a 18/12; livro de dezembro e janeiro com receita 0). Por isso o 'reservas_abaixo.py' (dono, 21/10) não tem como comparar valores, e a vigia acusa 'reserva sem valor' em toda reserva. Provável causa: o long life token de leitura sem a permissão de dados financeiros das reservas. O dono gera um token novo no painel do Beds24 (SETTINGS > APPS & INTEGRATIONS > API) com leitura de reservas incluindo a parte financeira e troca o segredo de rede do beds24.com. Até lá, valores e receita vêm do PriceLabs (get_pms_reservations, plano B), que chega com atraso e não traz todas as reservas (o get_pms_reservations conta as noites por no_of_days: check_out é a última noite)."
+      "atualizado_em": "2026-12-30",
+      "texto": "O Beds24 devolve as reservas sem o campo price e sem invoiceItems (conferido nas leituras de 10 a 18/12; livro de dezembro e janeiro com receita 0). Por isso o 'reservas_abaixo.py' (dono, 21/10) não tem como comparar valores, e a vigia acusa 'reserva sem valor' em toda reserva. Provável causa: o long life token de leitura sem a permissão de dados financeiros das reservas. O dono gera um token novo no painel do Beds24 (SETTINGS > APPS & INTEGRATIONS > API) com leitura de reservas incluindo a parte financeira e troca o segredo de rede do beds24.com. Até lá, valores e receita vêm do PriceLabs (get_pms_reservations, plano B), que chega com atraso e não traz todas as reservas (o get_pms_reservations conta as noites por no_of_days: check_out é a última noite). | 30/12: o vigia e o reservas_abaixo não acusam mais 'reserva sem valor' quando a leitura não traz o campo; saem com uma linha 'valores não lidos'. O relatório das 16:53 passou ao dono 2 Moinhos 'sem valor' por esse motivo: engano, corrigido às 19:53 (98318593 vale R$ 1.880 no PriceLabs)."
     },
     {
       "id": "ordens-por-data-ignora-noites-1812",
@@ -2288,7 +2288,8 @@
       "responsavel": "dono",
       "desde": "2026-12-23",
       "urgencia": 2,
-      "texto": "Venda direta abaixo do novo patamar: 2 Panorâmicas I 03→05/01 lançadas em 23/12 às 22:50 (Beds24 98085597 e 98085599, origem 'API') a R$ 900 cada, R$ 450 por noite; na Booking a mesma estadia sai a ~R$ 2.741. Panorâmica I 27→29/12 direta a R$ 510 por noite no mesmo dia. Confirmar com o dono se é tabela combinada e, se não for, passar à recepção a tabela nova."
+      "texto": "Venda direta abaixo do novo patamar: 2 Panorâmicas I 03→05/01 lançadas em 23/12 às 22:50 (Beds24 98085597 e 98085599, origem 'API') a R$ 900 cada, R$ 450 por noite; na Booking a mesma estadia sai a ~R$ 2.741. Panorâmica I 27→29/12 direta a R$ 510 por noite no mesmo dia. Confirmar com o dono se é tabela combinada e, se não for, passar à recepção a tabela nova. | 30/12: a 98085599 foi cancelada na tela do Beds24; segue a 98085597.",
+      "atualizado_em": "2026-12-30"
     },
     {
       "id": "king-spa-7-cancelada-no-dia-2312",
@@ -2460,8 +2461,9 @@
       "id": "recanto-desconto-booking-2912",
       "desde": "2026-12-29",
       "responsavel": "dono",
-      "urgencia": 1,
-      "texto": "Recanto na Booking mais barato desde a noite de 28/12, sem mudança no preço enviado: entre 28/12 22:02 e 29/12 07:55 BRT o preço ao hóspede passou de 0,575 (semana), 0,583 (fim de semana) e 0,591 (março) para 0,54 do enviado, nas 4 suítes e em todas as datas lidas (29/12 a 16/03). Exemplos: Panorâmica I 12/01 R$ 868 → R$ 815; 15→17/01 R$ 2.292 → R$ 2.122; 30→01/01 R$ 4.294 → R$ 4.032. A Moinhos tem mais 25% em 29 a 31/12: hoje R$ 1.066 → R$ 773; 30→01/01 R$ 3.542 → R$ 2.952 (0,405, abaixo do alerta de 0,42). A Villa e os concorrentes não mudaram; nome, id e endereço conferem; sem ação manual no PriceLabs. Efeito em janeiro: projeção do Recanto de R$ 181 mil para R$ 172 mil. PERGUNTAR ao dono: foi ele ou a equipe que ligou uma promoção na extranet? Se não foi, conferir Promoções e os acessos da conta (a conta foi invadida em 03/11). Não compensar no preço enviado sem a resposta. O fator da tela fica em quartos.json → lista_dono.fator_tela_por_data; apagar quando o desconto sair. | 10:53: o desconto segue. 12/01 a 0,54 (Moinhos R$ 608, Panorâmica II R$ 811, Panorâmica I R$ 815) e Moinhos 30→01/01 a 0,405 (R$ 2.952). | 30/12 16:54: o desconto extra SAIU. Recanto voltou ao padrão de antes de 28/12 22:02: 0,575 em 1 diária (12/01) e 0,583 em 2 (15→17/01), nas quatro suítes; às 16:25 ainda era 0,54. Em 01→03/01: Moinhos 0,486 (R$ 1.312), Panorâmica I 0,575 (R$ 1.552), Panorâmica II 0,575 (R$ 1.282), todas acima do mínimo de R$ 1.200. Janeiro do Recanto fica 6% a 8% acima do nível da escala. Medir de novo em 30/12 19:53: se continuar, apagar as linhas do Recanto em `fator_tela_por_data` (de 03/01 em diante) e refazer o plano de janeiro do Recanto pela mesma ordem (enviado ~6% menor)."
+      "urgencia": 2,
+      "texto": "Recanto na Booking mais barato desde a noite de 28/12, sem mudança no preço enviado: entre 28/12 22:02 e 29/12 07:55 BRT o preço ao hóspede passou de 0,575 (semana), 0,583 (fim de semana) e 0,591 (março) para 0,54 do enviado, nas 4 suítes e em todas as datas lidas (29/12 a 16/03). Exemplos: Panorâmica I 12/01 R$ 868 → R$ 815; 15→17/01 R$ 2.292 → R$ 2.122; 30→01/01 R$ 4.294 → R$ 4.032. A Moinhos tem mais 25% em 29 a 31/12: hoje R$ 1.066 → R$ 773; 30→01/01 R$ 3.542 → R$ 2.952 (0,405, abaixo do alerta de 0,42). A Villa e os concorrentes não mudaram; nome, id e endereço conferem; sem ação manual no PriceLabs. Efeito em janeiro: projeção do Recanto de R$ 181 mil para R$ 172 mil. PERGUNTAR ao dono: foi ele ou a equipe que ligou uma promoção na extranet? Se não foi, conferir Promoções e os acessos da conta (a conta foi invadida em 03/11). Não compensar no preço enviado sem a resposta. O fator da tela fica em quartos.json → lista_dono.fator_tela_por_data; apagar quando o desconto sair. | 10:53: o desconto segue. 12/01 a 0,54 (Moinhos R$ 608, Panorâmica II R$ 811, Panorâmica I R$ 815) e Moinhos 30→01/01 a 0,405 (R$ 2.952). | 30/12 16:54: o desconto extra SAIU. Recanto voltou ao padrão de antes de 28/12 22:02: 0,575 em 1 diária (12/01) e 0,583 em 2 (15→17/01), nas quatro suítes; às 16:25 ainda era 0,54. Em 01→03/01: Moinhos 0,486 (R$ 1.312), Panorâmica I 0,575 (R$ 1.552), Panorâmica II 0,575 (R$ 1.282), todas acima do mínimo de R$ 1.200. Janeiro do Recanto fica 6% a 8% acima do nível da escala. Medir de novo em 30/12 19:53: se continuar, apagar as linhas do Recanto em `fator_tela_por_data` (de 03/01 em diante) e refazer o plano de janeiro do Recanto pela mesma ordem (enviado ~6% menor). | 30/12 19:53: continua fora (0,575 e 0,583, valores iguais aos das 16:54). Feito: linhas de 0,54 apagadas e janeiro do Recanto regravado às 20:08-20:14 (enviado ~7% menor, o hóspede volta ao nível da escala). Falta só saber quem ligou e quem tirou o desconto.",
+      "atualizado_em": "2026-12-30"
     },
     {
       "id": "fevereiro-king-spa-2-2912",
@@ -2531,7 +2533,8 @@
       "desde": "2026-12-30",
       "responsavel": "dono",
       "urgencia": 1,
-      "texto": "Na Booking, a Panorâmica I com chegada em 01/01 caiu de ~R$ 1.162 (08:42) para R$ 958 por noite (15:38) com o mesmo preço enviado: desconto extra de ~17,5%, só nela e só nessa chegada. Janeiro está normal: medido às 15:58 em 06→07, 11→13 e 15→17/01, fator 0,54 nas 4 suítes. Perguntar quem criou a promoção e se fica. | 30/12 16:25: o mesmo desconto extra (fator 0,4455) agora também na Moinhos, chegadas de 31/12 e 01/01; Panorâmica II segue em 0,54. Moinhos corrigida de +159% para +183% em 01 e 02/01. | 30/12 16:54: saiu (Panorâmica I a 0,575; ver recanto-desconto-booking-2912)."
+      "texto": "Na Booking, a Panorâmica I com chegada em 01/01 caiu de ~R$ 1.162 (08:42) para R$ 958 por noite (15:38) com o mesmo preço enviado: desconto extra de ~17,5%, só nela e só nessa chegada. Janeiro está normal: medido às 15:58 em 06→07, 11→13 e 15→17/01, fator 0,54 nas 4 suítes. Perguntar quem criou a promoção e se fica. | 30/12 16:25: o mesmo desconto extra (fator 0,4455) agora também na Moinhos, chegadas de 31/12 e 01/01; Panorâmica II segue em 0,54. Moinhos corrigida de +159% para +183% em 01 e 02/01. | 30/12 16:54: saiu (Panorâmica I a 0,575; ver recanto-desconto-booking-2912). | 30/12 19:55, 31/12→01/01: Panorâmica I a 0,551 (R$ 2.751) e Moinhos a 0,4455 (R$ 2.223); nas chegadas de 01/01 só a Moinhos segue com desconto próprio (0,486).",
+      "atualizado_em": "2026-12-30"
     },
     {
       "id": "mansao-2224-piso-3012",
@@ -2541,12 +2544,20 @@
       "texto": "Mansão em 22 a 24/01: a escala de 50% pede ~R$ 800 ao hóspede em 22 e 23/01; o limite de R$ 800 líquidos do feriado segura em R$ 1.068. Só muda com a liberação escrita do dono para essas 3 noites."
     },
     {
-      "id": "moinhos-sem-valor-3012",
-      "texto": "Duas reservas da Moinhos sem valor no Beds24: 98358522 (direta, 31/12 a 03/01, lançada em 30/12 16:36) e 98318593 (Booking, 30/12 a 01/01, sem valor desde a entrada em 29/12 20:04; editada em 30/12 16:33). Equipe: lançar o valor combinado da primeira e conferir na extranet o valor da segunda, para a receita do Réveillon não ficar menor do que é.",
-      "responsavel": "dono",
+      "responsavel": "equipe",
       "desde": "2026-12-30",
+      "atualizado_em": "2026-12-30",
+      "id": "mansao-96923919-reativada-3012",
       "urgencia": 1,
-      "atualizado_em": "2026-12-30"
+      "texto": "Mansão 96923919 (Booking, 30/12 a 01/01): o PriceLabs mostra cancelada (R$ 2.977) e o Beds24 mostra confirmada, editada em 30/12 às 17:48. Confirmar na extranet se está ativa e se a hospedagem será paga."
+    },
+    {
+      "responsavel": "equipe",
+      "desde": "2026-12-30",
+      "atualizado_em": "2026-12-30",
+      "id": "moinhos-98216719-cancelada-3012",
+      "urgencia": 1,
+      "texto": "Moinhos 98216719 (Booking, 30/12 a 03/01, 4 noites, R$ 4.326) cancelada às 17:17 do dia da chegada. Conferir na extranet se há multa a cobrar e se foi pedido do hóspede."
     }
   ],
   "versao": "2026-11-12T13"

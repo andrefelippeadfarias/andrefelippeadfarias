@@ -2765,6 +2765,26 @@ class TestVigiaSeguranca(unittest.TestCase):
         al2 = vs.classificar(rs2, "2026-11-06T00:00:00Z", par)
         self.assertEqual([len(a["reservas"]) for a in al2], [3, 3])
 
+    def test_3012_leitura_sem_o_campo_de_preco_nao_vira_alerta(self):
+        # 30/12: o acesso ao Beds24 não traz `price` em reserva nenhuma; duas reservas certas saíram como "sem valor"
+        import contextlib
+        import io
+        import reservas_abaixo as ra
+        import vigia_seguranca as vs
+        r = {"id": 7, "roomId": "722805", "propertyId": 350362, "arrival": "2026-12-30", "departure": "2027-01-01",
+             "status": "confirmed", "channel": "booking", "referer": "Booking.com",
+             "bookingTime": "2026-12-30T15:00:00Z", "modifiedTime": "2026-12-30T15:00:00Z"}
+        par, desde = dict(vs.PADRAO), "2026-12-30T00:00:00Z"
+        self.assertEqual(vs.classificar([r], desde, par), [])
+        self.assertEqual(vs.valores_nao_lidos([r, dict(r, status="cancelled"), dict(r, price=900)]), 1)
+        self.assertEqual([x["alerta"] for x in vs.classificar([dict(r, price=0)], desde, par)], ["reserva sem valor"])
+        self.assertEqual(vs.valores_nao_lidos([dict(r, price=0)]), 0)
+        for func in (lambda: vs.imprimir(1, desde, [], 1), lambda: ra.imprimir([], 0.7, nao_lidos=1)):
+            tela = io.StringIO()
+            with contextlib.redirect_stdout(tela):
+                func()
+            self.assertIn("não traz", tela.getvalue())
+
 
 class TestOrdensDono(unittest.TestCase):
     """30/10: excecao 'dono' só com ordem_id vigente; mudança manual do dono congela a noite."""

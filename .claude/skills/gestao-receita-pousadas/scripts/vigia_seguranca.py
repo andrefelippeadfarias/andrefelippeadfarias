@@ -6,7 +6,9 @@ Alertas:
      `parametros.seguranca.origens_conhecidas` (quartos.json). Ex.: usuário novo da equipe, integração nova.
   2. rajada de cancelamentos: `rajada_cancelamentos` (3) ou mais cancelamentos do mesmo canal em `rajada_horas` (3 h).
      Golpe comum depois de invasão da extranet: o hóspede é convencido a cancelar e pagar por fora.
-  3. reserva com valor zero: reserva confirmada ou nova sem valor (preço 0) criada no período.
+  3. reserva com valor zero: reserva confirmada ou nova sem valor (preço 0) criada no período. Só com o campo `price` na
+     leitura: o acesso sem a parte financeira não traz o campo em reserva nenhuma (30/12: duas reservas certas viraram
+     alerta "sem valor" no relatório ao dono); nesse caso sai uma linha só, "valores não lidos".
 Saída sem nomes de hóspedes (só id da reserva no Beds24, quarto, datas e origem): pode ir para arquivo e commit.
 
 Uso:
@@ -51,6 +53,13 @@ def _t(s: str | None) -> dt.datetime | None:
     return x if x.tzinfo else x.replace(tzinfo=dt.timezone.utc)
 
 
+def valores_nao_lidos(reservas: list[dict]) -> int:
+    """Reservas confirmadas ou novas cuja leitura não trouxe valor nenhum (sem `price` e sem itens de fatura): é falta de
+    leitura, não reserva a R$ 0."""
+    return sum(1 for b in reservas if (b.get("status") or "").lower() in ("confirmed", "new")
+               and b.get("price") is None and not b.get("invoiceItems"))
+
+
 def classificar(reservas: list[dict], desde: str, par: dict, quartos: dict | None = None) -> list[dict]:
     """Reservas do Beds24 (campos da API: id, roomId, arrival, departure, status, channel, referer, price,
     bookingTime, cancelTime, modifiedTime) → alertas. Função pura (testada)."""
@@ -78,7 +87,7 @@ def classificar(reservas: list[dict], desde: str, par: dict, quartos: dict | Non
             base["na_tela"] = not b.get("cancelTime")
             if tc and (not t0 or tc >= t0):
                 cancel.setdefault(b.get("channel") or "?", []).append((tc, base))
-        elif st in ("confirmed", "new"):
+        elif st in ("confirmed", "new") and b.get("price") is not None:
             try:
                 preco = float(b.get("price") or 0)
             except (TypeError, ValueError):
@@ -122,12 +131,15 @@ def classificar(reservas: list[dict], desde: str, par: dict, quartos: dict | Non
     return alertas
 
 
-def imprimir(lidas: int, desde: str, alertas: list[dict]) -> None:
+def imprimir(lidas: int, desde: str, alertas: list[dict], nao_lidos: int = 0) -> None:
     """Resumo na tela (o mesmo do comando avulso e da `beds24.py rodada`)."""
     print(f"{lidas} reservas criadas ou alteradas desde {desde}; {len(alertas)} alerta(s) de segurança")
     for x in alertas:
         print(f"- {x['alerta']}: {x.get('detalhe')} | reserva {x.get('id', x.get('reservas'))} "
               f"{x.get('quarto', '')} {x.get('chegada', '')} canal {x.get('canal')}")
+    if nao_lidos:
+        print(f"valores não lidos em {nao_lidos} reserva(s): o acesso ao Beds24 não traz preço (não é reserva sem valor); "
+              "confira pelo PriceLabs, get_pms_reservations")
 
 
 def main(argv=None) -> int:
@@ -155,7 +167,7 @@ def main(argv=None) -> int:
     if a.json:
         Path(a.json).write_text(json.dumps({"desde": a.desde, "lidas": len(reservas), "alertas": alertas},
                                            ensure_ascii=False, indent=1))
-    imprimir(len(reservas), a.desde, alertas)
+    imprimir(len(reservas), a.desde, alertas, valores_nao_lidos(reservas))
     return 0
 
 

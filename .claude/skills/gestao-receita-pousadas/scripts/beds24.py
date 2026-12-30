@@ -1147,21 +1147,23 @@ def main_rodada(a):
         abaixo = None
         avisos.append(f"reservas abaixo do planejado sem o price1 ({info_precos['erro']}): rode reservas_abaixo.py "
                       f"--arquivo {a.json or '<rodada.json>'} --desde {a.desde} depois")
+    nao_lidos = vigia_seguranca.valores_nao_lidos(lista)
     chamadas = {k: v - c0.get(k, 0) for k, v in sorted(_CHAMADAS.items()) if v - c0.get(k, 0)}
     saida = {"desde": a.desde, "lido_em": lido_em, "lidas": len(lista), "leituras_bookings": leituras,
              "chamadas": chamadas, "espera_credito_s": round(sum(_ESPERAS[e0:]), 1),
              "movimento": mov, "vigia": {"desde": a.desde, "lidas": len(lista), "alertas": alertas},
+             "valores_nao_lidos": nao_lidos,
              "abaixo": None if abaixo is None else [{k: v for k, v in x.items() if k != "_nome"} for x in abaixo],
              "alerta_reserva": alerta, "precos": info_precos, "avisos": avisos,
              "reservas": [sem_nomes(b) for b in lista]}
     print(f"Rodada do Beds24 desde {a.desde}: {leituras} leitura(s), {len(lista)} reserva(s) criada(s) ou alterada(s)")
     print("== Segurança (topo do relatório) ==")
-    vigia_seguranca.imprimir(len(lista), a.desde, alertas)
+    vigia_seguranca.imprimir(len(lista), a.desde, alertas, nao_lidos)
     print("== Reservas abaixo do planejado ==")
     if abaixo is None:
         print("sem price1: não avaliadas nesta rodada")
     else:
-        reservas_abaixo.imprimir(abaixo, alerta, a.nomes)
+        reservas_abaixo.imprimir(abaixo, alerta, a.nomes, nao_lidos)
     print("== Movimento ==")
     tipos = [x["tipo"] for x in mov]
     print(f"{tipos.count('nova')} nova(s), {tipos.count('cancelada')} cancelada(s), {tipos.count('alterada')} alterada(s)")

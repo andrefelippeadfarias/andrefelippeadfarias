@@ -486,9 +486,12 @@ def resumo_completo(P, hoje, passos, rodada, noites, junto, validacao, inv, a, p
     if isinstance(rodada, dict) and rodada:
         L += ["## Beds24 desde a rodada anterior", ""] + eventos_md(rodada.get("movimento"))
         vig = rodada.get("vigia") or rodada.get("alertas") or []
+        vig = (vig.get("alertas") or []) if isinstance(vig, dict) else vig
         if vig:
-            L += ["", f"Vigia: {len(vig)} alerta(s) (\"reserva sem valor\" em toda reserva: o Beds24 não manda valores, "
-                      "pendência beds24-token-sem-valores-1812; confira as que não forem da recepção)."]
+            L += ["", f"Vigia: {len(vig)} alerta(s) de segurança (topo do relatório)."]
+        if rodada.get("valores_nao_lidos"):
+            L += ["", f"Valores não lidos em {rodada['valores_nao_lidos']} reserva(s): o acesso ao Beds24 não traz preço "
+                      "(pendência beds24-token-sem-valores-1812); a comparação com o planejado vem do PriceLabs."]
         ab = rodada.get("abaixo") or []
         if ab:
             L += [f"Reservas abaixo do planejado: {len(ab)} (nomes só na tela: `reservas_abaixo.py --nomes`)."]

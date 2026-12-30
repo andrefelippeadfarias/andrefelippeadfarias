@@ -21791,10 +21791,6 @@
    "gravado": "2026-12-30T19:07Z a 19:10Z, 183 noites, uma suíte por vez, relidas na resposta; estadia mínima e noites vendidas sem mudança. Envio pedido às 16:10 BRT para King Spa 7, King Spa 2 e Afrodite; Moinhos, Panorâmicas e Mansão sem cota de envio hoje (volta às 21:00 BRT), vão pelo envio automático.",
    "agenda": [
     {
-     "em": "2026-12-30",
-     "acao": "19:53: medir de novo o fator do Recanto na Booking (12→13/01 e 15→17/01). O desconto extra saiu às 16:54 (0,575 em 1 diária, 0,583 em 2, contra 0,54). Se continuar, refazer janeiro do Recanto para o preço ao hóspede voltar ao nível da escala; 30/12 a 02/01 não mudam."
-    },
-    {
      "todo_dia": true,
      "de": "2026-12-31",
      "ate": "2027-01-04",
@@ -21813,7 +21809,8 @@
      "em": "2026-12-31"
     }
    ],
-   "enviado": "Beds24 às 16:53 BRT de 30/12: as 183 noites das 7 suítes certas (Moinhos, Panorâmicas e Mansão foram no envio automático)."
+   "enviado": "Beds24 às 16:53 BRT de 30/12: as 183 noites das 7 suítes certas (Moinhos, Panorâmicas e Mansão foram no envio automático).",
+   "ajuste_3012": "30/12 20:08-20:14 BRT: o desconto extra da Booking no Recanto saiu; preço enviado das 4 suítes do Recanto em 03 a 31/01 (107 noites) reduzido ~7% para o hóspede voltar ao nível da escala. Mesma ordem, mesmos degraus; Villa e 30/12 a 02/01 sem mudança."
   }
  ]
 }

@@ -823,8 +823,14 @@
     {
      "quarto": "Q7",
      "de": "2026-12-29",
-     "ate": "2026-12-31",
+     "ate": "2026-12-30",
      "fator": 0.405
+    },
+    {
+     "quarto": "Q7",
+     "de": "2026-12-31",
+     "ate": "2026-12-31",
+     "fator": 0.4455
     },
     {
      "quarto": "Q7",
@@ -833,31 +839,13 @@
      "fator": 0.486
     },
     {
-     "quarto": "Q7",
-     "de": "2027-01-03",
-     "ate": "2028-12-31",
-     "fator": 0.54
-    },
-    {
-     "quarto": "Q2",
-     "de": "2026-12-29",
-     "ate": "2028-12-31",
-     "fator": 0.54
-    },
-    {
      "quarto": "Double",
-     "de": "2026-12-29",
-     "ate": "2028-12-31",
-     "fator": 0.54
-    },
-    {
-     "quarto": "Afrodite",
-     "de": "2026-12-29",
-     "ate": "2028-12-31",
-     "fator": 0.54
+     "de": "2026-12-31",
+     "ate": "2026-12-31",
+     "fator": 0.551
     }
    ],
-   "fator_tela_nota": "Fator que o hóspede vê de fato na Booking, medido em 29/12 07:55 e 08:42 BRT, no lugar do `fator` só para MOSTRAR e MEDIR (painel e acompanhar_meta.py). Não entra na conta do preço enviado: o Recanto caiu para 0,54 liso entre 28/12 22:02 e 29/12 07:55, sem mudança nossa (lido de 29/12 a 16/03; antes 0,575 / 0,583 / 0,591), e a Moinhos tem mais 25% em 29 a 31/12. Se o dono confirmar que o desconto fica, a decisão de compensar é dele; se sair, apagar estas linhas. Pendência recanto-desconto-booking-2912.",
+   "fator_tela_nota": "Fator que o hóspede vê de fato na Booking quando difere do `fator`. O desconto extra do Recanto (0,54 liso, desde 28/12 22:02) saiu em 30/12 entre 16:25 e 16:54 e continuava fora às 19:53: 0,575 em 1 diária, 0,583 em 2 (o padrão de antes). Ficam só as noites do Réveillon com desconto próprio, medidas em 30/12 (31/12 às 19:55; 01 e 02/01 às 16:54). Serve para mostrar e medir (painel, acompanhar_meta.py) e, nas noites da `escala_lotacao`, também para o preço enviado. Pendência recanto-desconto-booking-2912.",
    "fator_por_data": [
     {
      "quarto": "Q7",

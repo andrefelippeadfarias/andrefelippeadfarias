@@ -741,6 +741,40 @@
   "lista_dono": {
    "nota": "Dono, 24/12 ~00:15: 'mude nossa base de preço para a base da nossa concorrência, planejada pelo dono' e 'vamos ser agressivos para poder vender todas as suítes' (ordem dono-2026-12-24-base-agressiva). Entra na base da lista (10% mais baratos, suíte com banheira contra suíte com banheira; Mansão contra quarto sem banheira) e anda até a mediana (ordem de 23/12, mesmo patamar) entre 30% e 70% vendidos. De D0 a D3 fica na base.",
    "ordem_id": "dono-2026-12-24-base-agressiva",
+   "escala_lotacao": [
+    {
+     "ordem_id": "dono-2026-12-30-escala-50-75",
+     "de": "2027-01-03",
+     "ate": "2027-01-31",
+     "degraus": [
+      [
+       0,
+       50
+      ],
+      [
+       0.3,
+       55
+      ],
+      [
+       0.4,
+       60
+      ],
+      [
+       0.5,
+       65
+      ],
+      [
+       0.6,
+       70
+      ],
+      [
+       0.7,
+       75
+      ]
+     ],
+     "nota": "Dono, 30/12 ~15:55. Percentil da lista dele (Mansão: quartos sem banheira) x `nivel` da suíte, por degrau de venda (metade a suíte, metade a pousada). Vence a tabela_meta e a base; não desce na última hora; cancelamento desce o degrau na rodada seguinte. O preço enviado sai do fator da tela (`fator_tela_por_data`), porque o pedido é o valor que o hóspede vê. Desfazer: apagar este bloco (volta a tabela_meta)."
+    }
+   ],
    "tabela_meta": [
     {
      "ordem_id": "dono-2026-12-28-tabela-meta",
@@ -929,14 +963,6 @@
     }
    ],
    "mantidas": [
-    {
-     "de": "2027-01-09",
-     "ate": "2027-01-09",
-     "quartos": [
-      "VK2"
-     ],
-     "motivo": "Última King Spa 2 de um sábado, já acima da tabela da meta (R$ 1.106 ao hóspede contra R$ 998): não baixa. Tirar em 06/01 se não vender."
-    },
     {
      "de": "2026-12-30",
      "ate": "2027-01-02",

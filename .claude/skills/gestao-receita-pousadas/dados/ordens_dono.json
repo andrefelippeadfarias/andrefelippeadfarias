@@ -20743,7 +20743,15 @@
      ]
     }
    ],
-   "enviado": "Envio do PriceLabs às 10:41 a 10:43 BRT de 24/12; Beds24 conferido às 10:54: 2.469 de 2.469 noites (com a correção do Natal e 05/01)"
+   "enviado": "Envio do PriceLabs às 10:41 a 10:43 BRT de 24/12; Beds24 conferido às 10:54: 2.469 de 2.469 noites (com a correção do Natal e 05/01)",
+   "substituida_em_parte": [
+    {
+     "em": "2026-12-30",
+     "por": "dono-2026-12-30-escala-50-75",
+     "texto": "vamos colocar ali o valor de 50% da nossa lista de concorrentes [...] e vamos subindo de acordo com a lotação até chegar a 75%",
+     "parte": "o preço de 03 a 31/01 nas 7 suítes (22 a 24/01)"
+    }
+   ]
   },
   {
    "id": "dono-2026-12-28-reveillon-media-mercado",
@@ -21016,7 +21024,15 @@
    ],
    "como_desfazer": "Tirar o bloco `tabela_meta` de `quartos.json` e rodar `lista_dono.py plano` de 03 a 31/01 (volta à base da lista); os preços de antes estão em `dados/tabela_meta_antes.json`.",
    "precos_enviados_em": "lista_dono_plano_gravado.json",
-   "nota": "24/01 entra em `noites` só para o caso de o gatilho de 01/01 (dono-2026-11-02-aniv-sp-gatilho) tirar o domingo do feriado: aí ela passa a seguir a tabela de domingo a quinta."
+   "nota": "24/01 entra em `noites` só para o caso de o gatilho de 01/01 (dono-2026-11-02-aniv-sp-gatilho) tirar o domingo do feriado: aí ela passa a seguir a tabela de domingo a quinta.",
+   "substituida_em_parte": [
+    {
+     "em": "2026-12-30",
+     "por": "dono-2026-12-30-escala-50-75",
+     "texto": "vamos colocar ali o valor de 50% da nossa lista de concorrentes [...] e vamos subindo de acordo com a lotação até chegar a 75%",
+     "parte": "o preço de 03 a 31/01 nas 7 suítes; o acompanhamento diário e o relatório de 05/01 continuam"
+    }
+   ]
   },
   {
    "id": "dono-2026-12-29-reveillon-lotar",
@@ -21693,6 +21709,87 @@
     "texto": "Mantém o preço independente do horário. Vamos conseguir vender, pois a cidade está lotada.",
     "efeito": "Mesma linha em 01 e 02/01: nenhuma descida por horário ou falta de venda sem o dono."
    }
+  },
+  {
+   "id": "dono-2026-12-30-escala-50-75",
+   "data": "2026-12-30",
+   "criada_em": "2026-12-30T18:56:00Z",
+   "tipo": "preco_por_data",
+   "quartos": [
+    "Q7",
+    "Q2",
+    "Double",
+    "Afrodite",
+    "VK7",
+    "VK2",
+    "Balcony"
+   ],
+   "de": "2027-01-03",
+   "ate": "2027-01-31",
+   "noites": [
+    "2027-01-03",
+    "2027-01-04",
+    "2027-01-05",
+    "2027-01-06",
+    "2027-01-07",
+    "2027-01-08",
+    "2027-01-09",
+    "2027-01-10",
+    "2027-01-11",
+    "2027-01-12",
+    "2027-01-13",
+    "2027-01-14",
+    "2027-01-15",
+    "2027-01-16",
+    "2027-01-17",
+    "2027-01-18",
+    "2027-01-19",
+    "2027-01-20",
+    "2027-01-21",
+    "2027-01-22",
+    "2027-01-23",
+    "2027-01-24",
+    "2027-01-25",
+    "2027-01-26",
+    "2027-01-27",
+    "2027-01-28",
+    "2027-01-29",
+    "2027-01-30",
+    "2027-01-31"
+   ],
+   "libera": [
+    "data",
+    "fixo",
+    "acima_15",
+    "regra_g"
+   ],
+   "texto": "Agora vamos revisar os preços de janeiro, a partir do dia 3. Vamos colocar ali o valor de 50% da nossa lista de concorrentes, né? Daquela escala de preço, e vamos subindo de acordo com a lotação até chegar a 75% passo a passo.",
+   "contexto": "Dono, 30/12 ~15:55 BRT, na conversa. Escala = os níveis (percentis) da lista dele: metade dos 19 hotéis é mais barata que o nível de 50%. Entrada no nível de 50% e degraus de 5 pontos até 75%.",
+   "regra": "Preço ao hóspede = nível da lista na noite (Mansão: quartos sem banheira) x nivel da suíte (Moinhos 0,95; Panorâmica II 0,98; Panorâmica I e King Spa 2 1,00; King Spa 7 1,02; Afrodite 20% acima da Panorâmica I na semana e 15% no fim de semana). Venda (metade a suíte, metade a pousada): até 30% fica em 50%; 30% 55%; 40% 60%; 50% 65%; 60% 70%; 70% ou mais 75%. Não desce por estar perto da data; cancelamento desce o degrau. Limites de segurança continuam: a Mansão em 22 a 24/01 fica no limite de R$ 800 líquidos.",
+   "precos_enviados_em": "lista_dono_plano_gravado.json",
+   "como_desfazer": "Apagar `escala_lotacao` de quartos.json e gravar os preços de `dados/escala_50_75_antes.json`.",
+   "gravado": "2026-12-30T19:07Z a 19:10Z, 183 noites, uma suíte por vez, relidas na resposta; estadia mínima e noites vendidas sem mudança. Envio pedido às 16:10 BRT para King Spa 7, King Spa 2 e Afrodite; Moinhos, Panorâmicas e Mansão sem cota de envio hoje (volta às 21:00 BRT), vão pelo envio automático.",
+   "agenda": [
+    {
+     "em": "2026-12-30",
+     "acao": "16:53 e 19:53: conferir no Beds24 se Moinhos, Panorâmicas e Mansão chegaram; depois das 21:00 BRT, sync_now na que faltar. Conferir na Booking uma noite de semana e um fim de semana de cada pousada, 30 min depois do envio (Moinhos na semana ~R$ 1.015 a 1.050)."
+    },
+    {
+     "todo_dia": true,
+     "de": "2026-12-31",
+     "ate": "2027-01-04",
+     "acao": "`acompanhar_meta.py medir --desde 2026-12-30T19:10:00Z`: noites novas por dia contra o ritmo da tabela em 30/12 (Recanto 4,9 na semana e 1,4 no fim de semana; Villa 2,1 e 1,4). A receita empata com ~65% desse ritmo."
+    },
+    {
+     "em": "2027-01-05",
+     "acao": "No relatório de uma semana, comparar a escala de 50% a 75% com a tabela de 28/12: noites por dia e receita por dia; propor manter ou mudar a entrada."
+    },
+    {
+     "em": "2027-01-08",
+     "acao": "Reler na Booking as suítes dos 19 hotéis nas 11 estadias de janeiro (a leitura de 30/12 vence em 09/01)."
+    }
+   ],
+   "enviado": "Beds24 às 16:11 BRT: King Spa 7 (26), King Spa 2 (23) e Afrodite (21) certas; faltam Moinhos (29), Panorâmica II (29), Panorâmica I (29) e Mansão (26)."
   }
  ]
 }

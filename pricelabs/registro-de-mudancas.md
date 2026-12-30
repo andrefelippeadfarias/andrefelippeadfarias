@@ -11770,3 +11770,26 @@ Dono, 30/12 ~15:38: "Vamos ajustar o valor da diária de qualquer quarto que tem
 - **Dono, ~15:52:** "Mantém o preço independente do horário. Vamos conseguir vender, pois a cidade está lotada." Resposta à pergunta sobre voltar 30/12 aos preços da manhã às 17h. Nenhum preço muda; a pergunta sai das pendências.
 - **Booking às 15:53, noite de hoje:** aparecem 6 das 11 suítes livres: Moinhos 2 (R$ 2.021), Panorâmica II 1 (R$ 2.133), Afrodite 1 (R$ 2.132) e King Spa 7 2 (R$ 2.134). Não aparecem a Panorâmica I (3) e a Mansão (2), pela trava de 31/12 no Beds24, que só a equipe abre.
 - **Vendas desde 15:35:** nenhuma.
+
+## 30/12/2026 16:10 BRT: janeiro (03 a 31/01) na escala de 50% a 75% da lista de concorrentes (ordem do dono)
+
+Dono, 30/12 ~15:55: "Agora vamos revisar os preços de janeiro, a partir do dia 3. Vamos colocar ali o valor de 50% da nossa lista de concorrentes, né? Daquela escala de preço, e vamos subindo de acordo com a lotação até chegar a 75% passo a passo." Ordem `dono-2026-12-30-escala-50-75`. Substitui a tabela de 28/12 nessas noites.
+
+- **Escala por lotação da noite (metade a suíte, metade a pousada):** até 30% vendido, nível de 50%; 30% 55%; 40% 60%; 50% 65%; 60% 70%; 70% ou mais 75%. Não baixa perto da data; cancelamento desce o degrau.
+- **Leitura nova:** suítes dos 19 hotéis em 11 estadias de janeiro, 209 buscas sem falha.
+
+| Preço médio ao hóspede (noites livres) | Semana antes | Semana agora | Sexta e sábado antes | Sexta e sábado agora | 22 a 24/01 antes | 22 a 24/01 agora |
+|---|---|---|---|---|---|---|
+| Moinhos | 633 | 1.090 | 845 | 1.327 | 1.030 | 1.365 |
+| Panorâmica II | 763 | 1.135 | 992 | 1.368 | 1.031 | 1.408 |
+| Panorâmica I | 803 | 1.158 | 1.052 | 1.396 | 1.033 | 1.441 |
+| Afrodite | 942 | 1.349 | 1.216 | 1.609 | 1.189 | 1.660 |
+| King Spa 2 | 872 | 1.244 | 1.019 | 1.593 | 1.456 | 1.456 |
+| King Spa 7 | 881 | 1.223 | 1.222 | 1.527 | 1.454 | 1.454 |
+| Mansão | 400 | 802 | 505 | 1.040 | 1.068 | 1.068 |
+
+- **Gravação:** validador com 0 erros; 183 noites, 7 gravações, uma por vez, 16:07 a 16:10; estadia mínima e noites vendidas sem mudança. Nenhuma mudança manual no dia.
+- **Envio:** `sync_now` às 16:10 em King Spa 7, King Spa 2 e Afrodite, conferidas no Beds24 às 16:11 (70 de 70). Moinhos, Panorâmicas e Mansão sem cota de envio hoje: envio automático do PriceLabs, ou `sync_now` depois das 21:00.
+- **22 a 24/01:** a Mansão fica no limite de R$ 800 líquidos (R$ 1.068 ao hóspede); as King Spa já estavam no nível de 50%.
+- **Atenção:** a tarifa antiga 432138662 da Villa esconde a alta das King Spa em dia de semana na Booking.
+- **Como desfazer:** apagar `escala_lotacao` de `quartos.json` e gravar os preços de `dados/escala_50_75_antes.json`.

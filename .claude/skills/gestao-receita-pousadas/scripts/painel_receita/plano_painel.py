@@ -91,6 +91,7 @@ def precos_quartos(inv, quartos, noites):
 
 LISTA = "dono-2026-12-23-lista-concorrentes"
 TABELA = "dono-2026-12-28-tabela-meta"
+ESCALA = "dono-2026-12-30-escala-50-75"
 
 
 def publicos_quartos(inv, cfg, quartos, noites):
@@ -159,20 +160,22 @@ def quadro(ordens, inv, res, hoje, curva, cfg, fp, meses=()):
               if mm else "Valor da reserva por noite, já com os descontos da Booking e antes da comissão, se a lotação chegar à meta (67% a 70%).",
               "ruim" if any((m.get("diaria_necessaria") or 0) > 1.25 * (m.get("diaria_de_hoje") or 1e9) for m in ms) else "atencao")
     fer = pv.noites_feriado(cfg)
-    tab = ordens.get(TABELA) or {}
-    da_tabela = [s for s in tab.get("noites") or [] if s > hoje.isoformat() and s not in fer]
-    if da_tabela:   # tabela de semana e fim de semana aprovada pelo dono em 28/12, no preço que o hóspede vê
+    esc = ordens.get(ESCALA)
+    tab = esc or ordens.get(TABELA) or {}
+    da_tabela = [s for s in tab.get("noites") or [] if s > hoje.isoformat() and (esc or s not in fer)]
+    if da_tabela:   # janeiro: escala de lotação do dono (30/12) ou, sem ela, a tabela de 28/12; preço que o hóspede vê
         fds = [s for s in da_tabela if dt.date.fromisoformat(s).weekday() in (4, 5)]
-        sem = [s for s in da_tabela if s not in fds]
+        sem = [s for s in da_tabela if s not in fds and s not in fer]
         med = ultima_medicao(da_tabela[-1][:7], hoje)
         faltam = [p["projecao"] / p["meta"] for p in med[1].values()] if med else []
-        linha("tabela-meta", f"Preço de {pv.dia(da_tabela[0])} a {pv.dia(da_tabela[-1])}, pela tabela que você aprovou em 28/12",
+        linha("tabela-meta", f"Preço de {pv.dia(da_tabela[0])} a {pv.dia(da_tabela[-1])}, " + ("na sua escala de 50% a 75% da lista" if esc else "pela tabela que você aprovou em 28/12"),
               "; ".join(f"{n} {publicos_quartos(inv, cfg, ['Q7', 'VK7'], ns)}" for n, ns in (("Semana:", sem), ("Fim de semana:", fds)) if ns)
               + " (o que o hóspede vê na Booking)",
               (f"Medido em {pv.dia(med[0])}: " + " ".join(f"{pz} com {pv.reais(p['vendido'])} vendidos e projeção de {pv.reais(p['projecao'])}, "
                                                        f"para a meta de {pv.reais(p['meta'])}." for pz, p in med[1].items()))
               if med else "Sem medição ainda.",
-              "Começa 10% abaixo da média da tabela e sobe a cada venda, até 20% acima dela. Fora: 22 a 24/01. Acompanhado todo dia até 04/01; "
+              ("Entra no preço do meio da lista (50%) e sobe um degrau a cada 10% de lotação, até o nível de 75%. Não baixa por estar perto da data. " if esc else
+               "Começa 10% abaixo da média da tabela e sobe a cada venda, até 20% acima dela. Fora: 22 a 24/01. ") + "Acompanhado todo dia até 04/01; "
               "em 05/01 sai o relatório com as mudanças propostas.",
               "neutro" if not faltam else "bom" if min(faltam) >= 1 else "atencao" if min(faltam) >= 0.8 else "ruim")
     lista = ordens.get(LISTA) or {}

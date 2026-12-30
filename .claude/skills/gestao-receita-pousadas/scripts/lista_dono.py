@@ -24,6 +24,12 @@ objetivos". Nas noites de `parametros.lista_dono.tabela_meta` o alvo é a tabela
 (preço médio ao hóspede por suíte), não a base da lista: começa 10% abaixo, passa pela média na metade da lotação esperada e
 chega a 10% acima nela. De D0 a D3 a casa com 40% vendidos fica na tabela; abaixo disso, volta à base da lista.
 
+Dono, 30/12 ~15:55 (ordem dono-2026-12-30-escala-50-75): "Vamos colocar ali o valor de 50% da nossa lista de concorrentes, né?
+Daquela escala de preço, e vamos subindo de acordo com a lotação até chegar a 75% passo a passo". Nas noites de
+`parametros.lista_dono.escala_lotacao` o alvo é o nível da lista (percentil) do degrau em que a venda está, × `nivel` da suíte:
+50% até 30% vendido, mais 5 pontos a cada 10% de venda, 75% com 70% vendido. Vence a tabela da meta e a base; não desce na
+última hora. O preço é o que o hóspede vê (`fator_tela`).
+
 Uso:
   python3 lista_dono.py regua  --de AAAA-MM-DD --ate AAAA-MM-DD            # percentis por noite, com e sem hidro
   python3 lista_dono.py plano  --hoje AAAA-MM-DD --de ... --ate ... --inventario inv.json --saida plano.json
@@ -198,6 +204,19 @@ def alvo_tabela(t: dict, q: str, livres: int, ocup: float, dias: int, ultima_hor
     return t["preco"][q] * min(t["teto"], t["inicio"] + 2 * (1 - t["inicio"]) * anda), anda
 
 
+def escala_da_noite(par: dict, d: date) -> dict | None:
+    """Escala de lotação do dono (30/12) que cobre a noite: {"ordem_id", "degraus": [[venda, percentil], ...], ...}."""
+    ds = d.isoformat()
+    return next((e for e in par.get("escala_lotacao") or [] if e["de"] <= ds <= e["ate"] and ds not in (e.get("fora") or [])), None)
+
+
+def alvo_escala(e: dict, par: dict, q: str, v: list, livres: int, ocup: float) -> tuple[float, int]:
+    """(preço ao hóspede, percentil da lista) do degrau em que a venda está. Venda = metade a suíte, metade a pousada."""
+    venda = ((1 - livres / UNIDADES[q]) + ocup) / 2
+    pc = max(p for x, p in e["degraus"] if venda >= x - 1e-9)
+    return quantil(v, pc / 100) * par["nivel"][q], pc
+
+
 def alvo_publico(par: dict, q: str, v: list, livres: int, ocup: float, dias: int) -> tuple[float, float]:
     """(preço ao hóspede, quanto já andou da base à mediana: 0 a 1). Entra na base da lista (`base.percentil`) × nível da
     suíte e fica nela até `base.sobe_em` da casa vendida (metade suíte, metade pousada; dono 18/12: "nos dias que atingirmos
@@ -230,6 +249,11 @@ def fator_tela(par: dict, q: str, ds: str) -> float:
     return fator(par, q, ds)
 
 
+def fator_preco(par: dict, q: str, d: date) -> float:
+    """Fator do preço enviado: na escala de lotação vale o que o hóspede vê na tela; nas outras noites, `fator`."""
+    return (fator_tela if escala_da_noite(par, d) else fator)(par, q, d.isoformat())
+
+
 def alvo_do_dia(par: dict, cfg: dict, r: dict, inv: dict, d: date, hoje: date, mover: set | None = None,
                 sem_limite: bool = False) -> dict:
     """{quarto: {"de", "para", "pct", "pub", "obs"}} da noite. Só suíte livre; a noite de hoje só desce. Com `mover` (rotina
@@ -244,7 +268,8 @@ def alvo_do_dia(par: dict, cfg: dict, r: dict, inv: dict, d: date, hoje: date, m
     sub = next((v for k, v in sorted(par["subida_max"].items(), key=lambda z: int(z[0])) if dias <= int(k)), None)
     perto, sub = sub is not None, sub if sub is not None else par["subida_max_geral"]
     sub = next((x["max"] for x in par.get("subida_max_por_data") or [] if x["de"] <= ds <= x["ate"]), sub)
-    out, tabela = {}, tabela_da_noite(par, d, tipo)
+    out, escala = {}, escala_da_noite(par, d)
+    tabela = None if escala else tabela_da_noite(par, d, tipo)
     for q in UNIDADES:
         atual = float(dia[q].get("price1") or 0)
         if not atual or (not livres[q] and mover is not None):
@@ -255,8 +280,9 @@ def alvo_do_dia(par: dict, cfg: dict, r: dict, inv: dict, d: date, hoje: date, m
         longe = dias > par.get("passo_depois_de", 9999)
         distante = longe and (tipo == "feriado" or d.month in par.get("alta_so_sobe", []))
         tab = tabela and alvo_tabela(tabela, q, livres[q], ocup[q], dias, par["base"]["ultima_hora_dias"])
-        pub, anda = tab or alvo_publico(par, q, v, livres[q], ocup[q], dias)
-        novo, obs = pub / fator(par, q, ds), []
+        pub, anda = (alvo_escala(escala, par, q, v, livres[q], ocup[q]) if escala else
+                     tab or alvo_publico(par, q, v, livres[q], ocup[q], dias))
+        novo, obs = pub / fator_preco(par, q, d), []
         if not sem_limite and novo > atual * (1 + sub):
             novo = atual * (1 + sub); obs.append(f"limite de +{round(sub * 100)}%")
         if perto and not sem_limite and novo < atual * (1 - par["descida_max_perto"]):
@@ -266,7 +292,7 @@ def alvo_do_dia(par: dict, cfg: dict, r: dict, inv: dict, d: date, hoje: date, m
             lim = max(min(novo, chao), atual * (1 + par["passo_distante"])) if novo > atual else atual * (1 - par["passo_distante"])
             if (novo > lim) == (novo > atual):
                 novo = lim; obs.append(f"passo de {round(par['passo_distante'] * 100)}%")
-        if tab and mover is None and dias <= par["base"]["ultima_hora_dias"] and novo > atual:
+        if (tab or escala) and mover is None and dias <= par["base"]["ultima_hora_dias"] and novo > atual:
             novo = atual; obs.append("última hora: segura, não sobe")  # sobe só quem vendeu (rotina leve); evita o vaivém dos 40%
         if distante and novo < atual:  # feriado e alta saem do alto e só baixam perto da data (dono, 04/11 e 08/12)
             novo = atual; obs.append("feriado ou alta, longe da data não desce")
@@ -274,7 +300,7 @@ def alvo_do_dia(par: dict, cfg: dict, r: dict, inv: dict, d: date, hoje: date, m
             if novo <= atual:
                 continue
             obs.append("esgotada, proteção")
-        out[q] = {"de": atual, "para": novo, "pct": anda * 100, "base": quantil(v, par["base"]["percentil"] / 100), "med": quantil(v, 0.5),
+        out[q] = {"de": atual, "para": novo, "pct": anda if escala else anda * 100, "escala": escala and anda, "base": quantil(v, par["base"]["percentil"] / 100), "med": quantil(v, 0.5),
                   "n": len(v), "obs": obs, "livres": livres[q], "tabela": round(tabela["preco"][q]) if tab else None}
     if mover is not None:
         for q in set(out) - mover:
@@ -369,7 +395,7 @@ def plano(cfg: dict, lista: dict, precos: dict, inv: dict, hoje: date, de: date,
         for q in man & set(alv):
             alv[q].update(para=alv[q]["de"], obs=["mantida"])
         oid = next((x["ordem_id"] for x in par.get("ordem_por_data") or [] if x["de"] <= ds <= x["ate"]), par["ordem_id"])
-        oid = (tabela_da_noite(par, d, tipo_noite(cfg, d)) or {}).get("ordem_id", oid)
+        oid = (escala_da_noite(par, d) or tabela_da_noite(par, d, tipo_noite(cfg, d)) or {}).get("ordem_id", oid)
         ant = 0.0
         for q, a in alv.items():
             if mover is not None and q not in mover and a["para"] == a["de"]:  # rotina leve: quem não vendeu não muda
@@ -406,10 +432,11 @@ def plano(cfg: dict, lista: dict, precos: dict, inv: dict, hoje: date, de: date,
                 continue
             a["para"], a["teto"] = v, v * (1 + folga)
             ant = v if sobe_ant else ant
-            f = fator(par, q, ds)
+            f = fator_preco(par, q, d)
             itens.append({"tipo": "data", "quarto": q, "data": ds, "min_price": round(v, 2), "max_price": round(v * (1 + folga), 2),
                           "preco_antes": a["de"], "excecao": "dono", "ordem_id": ordem,
-                          "motivo": (f"Tabela da meta (dono, 28/12): média R$ {a['tabela']}; vendido {round(a['pct'])}% da lotação esperada; "
+                          "motivo": (f"Escala do dono (30/12): nível de {a['escala']}% da lista (50% R$ {round(a['med'])}, {a['n']} hotéis)" if a["escala"] else
+                                     f"Tabela da meta (dono, 28/12): média R$ {a['tabela']}; vendido {round(a['pct'])}% da lotação esperada; "
                                      f"lista R$ {round(a['base'])} a {round(a['med'])}" if a["tabela"] else
                                      f"Base da lista do dono: R$ {round(a['base'])} (10% mais baratos de {a['n']} hotéis; mediana R$ {round(a['med'])}); "
                                      f"{horizonte(par, dias)['nome']}, andou {round(a['pct'])}%")
@@ -506,7 +533,7 @@ def main() -> None:
         par = cfg["parametros"]["lista_dono"]
         for ds, alv, obs in quadro:
             print(ds[5:], "seg ter qua qui sex sab dom".split()[date.fromisoformat(ds).weekday()], obs, " | ".join(
-                f"{q} {round(v['de'] * fator(par, q, ds))}→{round(v['para'] * fator(par, q, ds))} {round(v['pct'])}%" for q, v in (alv or {}).items()))
+                f"{q} {round(v['de'] * fator_preco(par, q, date.fromisoformat(ds)))}→{round(v['para'] * fator_preco(par, q, date.fromisoformat(ds)))} {round(v['pct'])}%" for q, v in (alv or {}).items()))
         print(len(itens), "itens")
         return
     if a.cmd == "ancora":

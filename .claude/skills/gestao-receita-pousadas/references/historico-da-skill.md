@@ -2,6 +2,13 @@
 
 Cada mudança feita na própria Skill (regras, parâmetros, scripts, fluxo) entra aqui: data, o que mudou, por quê (evidência) e como desfazer. A entrada mais nova fica em cima.
 
+## 30/12/2026 (~16:10 BRT): escala de lotação de janeiro, 50% a 75% da lista (ordem `dono-2026-12-30-escala-50-75`)
+- Pedido: "Vamos colocar ali o valor de 50% da nossa lista de concorrentes, né? Daquela escala de preço, e vamos subindo de acordo com a lotação até chegar a 75% passo a passo."
+- `lista_dono.py`: `escala_da_noite`, `alvo_escala` e `fator_preco` (nessas noites o enviado sai do fator da tela). `quartos.json` → `escala_lotacao`; vence `tabela_meta` e a base; sem o bloco, tudo volta ao que era. King Spa 2 de 09/01 saiu de `mantidas`.
+- Leitura nova das suítes dos 19 hotéis em 11 estadias de janeiro (209 buscas, sem falha), com os domingos e 31/01, que eram estimados ou não tinham leitura.
+- Painel, `acompanhar_meta.py` e regras citam a escala. Nenhum limite de segurança mudou.
+- Desfazer: apagar `escala_lotacao` e gravar os preços de `dados/escala_50_75_antes.json`.
+
 ## 28/12/2026 (~21:30 BRT): tabela da meta de janeiro (ordem `dono-2026-12-28-tabela-meta`)
 - Pedido: "vamos aplicar todos as mudanças que precisamos para atingir nossos objetivos. Acompanhe durante uma semana para verificarmos se será possível atingir o objetivo com os números atuais e proponha as alterações para chegarmos lá."
 - `lista_dono.py`: `tabela_da_noite` e `alvo_tabela` (preço médio por suíte × venda da noite); nos últimos 3 dias a tabela só segura; suíte esgotada não empurra as livres. `quartos.json` → `tabela_meta`. Sem o bloco, tudo volta ao que era.

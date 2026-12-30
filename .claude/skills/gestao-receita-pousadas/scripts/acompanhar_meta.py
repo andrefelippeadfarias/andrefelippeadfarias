@@ -117,7 +117,7 @@ def medir(cfg: dict, curva: dict, inv: dict, beds: list[dict], val: dict, hoje: 
 
 def texto(r: dict) -> str:
     mil = lambda v: f"R$ {v / 1000:.0f} mil"
-    L = [f"## Meta de {r['mes']}: {r['dias_de_teste']} dia(s) com a tabela", "",
+    L = [f"## Meta de {r['mes']}: {r['dias_de_teste']} dia(s) com o preço atual", "",
          "| Pousada | Vendido | Projeção | Meta | Lotação hoje → projetada |", "|---|---|---|---|---|"]
     for p, x in r["pousadas"].items():
         L.append(f"| {p} | {mil(x['vendido'])} | {mil(x['projecao'])} | {mil(x['meta'])} | {x['lotacao']:.0%} → {x['lotacao_projetada']:.0%} |")

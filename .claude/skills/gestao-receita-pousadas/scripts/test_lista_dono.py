@@ -167,6 +167,33 @@ class TestListaDono(unittest.TestCase):
         so = {"VK7": {SEG.isoformat()}}                                                       # quem vendeu sobe
         self.assertGreater(self.plano(inv(1400, cheia), hoje=hoje, so=so)[("VK7", SEG.isoformat())]["min_price"], 1400)
 
+    def _escala(self, **k):
+        e = {"ordem_id": "x-escala", "de": "2027-03-10", "ate": "2027-03-20",
+             "degraus": [[0, 50], [0.3, 55], [0.4, 60], [0.5, 65], [0.6, 70], [0.7, 75]], **k}
+        self.par["escala_lotacao"] = [e]
+        return e
+
+    def test_escala_sobe_de_5_em_5_do_nivel_50_ao_75(self):
+        e, v = self._escala(), [100 * i for i in range(1, 102)]             # percentil p = 100 + 100p
+        n = lambda livres, ocup: L.alvo_escala(e, self.par, "Double", v, livres, ocup)
+        self.assertEqual([n(6 - 6 * x, x)[1] for x in (0, .29, .3, .45, .5, .69, .7, 1)], [50, 50, 55, 60, 65, 70, 75, 75])
+        self.assertAlmostEqual(n(6, 0.0)[0], 5100 * self.par["nivel"]["Double"])
+        self.assertIsNone(L.escala_da_noite(self.par, dt.date(2027, 3, 21)))
+        self._escala(fora=[SEG.isoformat()])
+        self.assertIsNone(L.escala_da_noite(self.par, SEG))
+
+    def test_escala_vence_a_tabela_nao_desce_na_ultima_hora_e_usa_o_preco_da_tela(self):
+        self._tabela(); self._escala()
+        longe = self.plano(inv(1000), sem_limite=True)[("VK7", SEG.isoformat())]
+        self.assertEqual(longe["ordem_id"], "x-escala"); self.assertIn("nível de 50% da lista", longe["motivo"])
+        self.par["fator_tela_por_data"] = [{"quarto": "VK7", "de": "2027-03-01", "ate": "2027-03-31", "fator": 0.25}]
+        tela = self.plano(inv(1000), sem_limite=True)[("VK7", SEG.isoformat())]
+        self.assertAlmostEqual(tela["min_price"], 2 * longe["min_price"], delta=15)
+        # última hora com a casa vazia: segue a escala (não vai à base) e não sobe sem venda
+        hoje = SEG - dt.timedelta(3)
+        self.assertNotIn(("VK7", SEG.isoformat()), self.plano(inv(1000), hoje=hoje))
+        self.assertIn("nível de 50%", self.plano(inv(1000), hoje=hoje, so={"VK7": {SEG.isoformat()}})[("VK7", SEG.isoformat())]["motivo"])
+
     def test_esgotada_nao_empurra_a_suite_livre_do_recanto(self):
         self._tabela()
         x = inv(1500, {"Q2": 0})

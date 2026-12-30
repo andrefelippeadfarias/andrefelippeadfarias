@@ -2280,8 +2280,8 @@
       "responsavel": "dono",
       "desde": "2026-12-23",
       "urgencia": 3,
-      "texto": "Villa na Booking: a tarifa antiga 432138662 TRAVA o preço das King Spa num teto, abaixo da tarifa certa (445484962, que segue o PriceLabs). Medido em 23/12 antes e depois do envio: King Spa 7 parada em R$ 820 (05/01), R$ 805 (12/01), R$ 878 (19/01), R$ 1.449 (08→10/01) e R$ 1.701 (25→27/12); King Spa 2 em R$ 704, R$ 753 e R$ 1.369 (15→17/01). A tarifa certa já mostra R$ 1.154 a R$ 1.207 na semana e R$ 1.810 no fim de semana. Na Mansão a 432138662 acompanha. A 419782010 também aparece abaixo em dia de semana (R$ 855 a R$ 979). A ordem do dono de 30/11 ('4 sim') já era retirar as duas. ATENÇÃO: é a 432138662 que segura o Réveillon da Villa em ~R$ 4.187 (30→01); sem ela aparece ~R$ 7.042. No mesmo dia em que o dono tirar, a skill baixa o enviado de 30-31/12 e 01-02/01 para o patamar da lista. Ver villa-reveillon-tarifa-432138662. | 24/12, leitura até novembro de 2027: a 419782010 e a 432138662 também seguram março, abril e feriados. Exemplo: Semana Santa, Mansão R$ 1.161 e King Spa 2 R$ 1.227 nas antigas contra R$ 1.564 e R$ 1.738 na certa; 08→12/10, King Spa 2 R$ 1.120 contra R$ 1.725. Enquanto existirem, a alta da Villa não aparece inteira na tela. | Desde 28/12, com a tabela da meta: tirar a partir de 03/01 (depois do Réveillon). A King Spa 7 já está acima do teto da tarifa antiga (R$ 878) em 10 noites de semana de janeiro; enquanto a antiga existir, a Villa fica perto de R$ 195 mil em vez de R$ 200 mil. | Lido em 28/12 ~22:05, já com a tabela no ar: King Spa 7 em 12→13/01 aparece a R$ 784 pela 432138662 (era R$ 805 em 23/12), contra R$ 940 na tarifa certa: R$ 156 a menos por noite. Em 15→17/01 ela não trava (R$ 2.436 contra R$ 2.388 na certa).",
-      "atualizado_em": "2026-12-28"
+      "texto": "Villa na Booking: a tarifa antiga 432138662 TRAVA o preço das King Spa num teto, abaixo da tarifa certa (445484962, que segue o PriceLabs). Medido em 23/12 antes e depois do envio: King Spa 7 parada em R$ 820 (05/01), R$ 805 (12/01), R$ 878 (19/01), R$ 1.449 (08→10/01) e R$ 1.701 (25→27/12); King Spa 2 em R$ 704, R$ 753 e R$ 1.369 (15→17/01). A tarifa certa já mostra R$ 1.154 a R$ 1.207 na semana e R$ 1.810 no fim de semana. Na Mansão a 432138662 acompanha. A 419782010 também aparece abaixo em dia de semana (R$ 855 a R$ 979). A ordem do dono de 30/11 ('4 sim') já era retirar as duas. ATENÇÃO: é a 432138662 que segura o Réveillon da Villa em ~R$ 4.187 (30→01); sem ela aparece ~R$ 7.042. No mesmo dia em que o dono tirar, a skill baixa o enviado de 30-31/12 e 01-02/01 para o patamar da lista. Ver villa-reveillon-tarifa-432138662. | 24/12, leitura até novembro de 2027: a 419782010 e a 432138662 também seguram março, abril e feriados. Exemplo: Semana Santa, Mansão R$ 1.161 e King Spa 2 R$ 1.227 nas antigas contra R$ 1.564 e R$ 1.738 na certa; 08→12/10, King Spa 2 R$ 1.120 contra R$ 1.725. Enquanto existirem, a alta da Villa não aparece inteira na tela. | Desde 28/12, com a tabela da meta: tirar a partir de 03/01 (depois do Réveillon). A King Spa 7 já está acima do teto da tarifa antiga (R$ 878) em 10 noites de semana de janeiro; enquanto a antiga existir, a Villa fica perto de R$ 195 mil em vez de R$ 200 mil. | Lido em 28/12 ~22:05, já com a tabela no ar: King Spa 7 em 12→13/01 aparece a R$ 784 pela 432138662 (era R$ 805 em 23/12), contra R$ 940 na tarifa certa: R$ 156 a menos por noite. Em 15→17/01 ela não trava (R$ 2.436 contra R$ 2.388 na certa). | 30/12 ~15:58: a 432138662 segura a semana em 07→08/01: King Spa 7 R$ 820 e King Spa 2 R$ 704, contra R$ 960 e R$ 864 na tarifa certa. Com a escala de 50% a 75% (30/12), a certa vai a ~R$ 1.090 a R$ 1.400: a alta das King Spa na semana só aparece na Booking quando o dono tirar a antiga.",
+      "atualizado_em": "2026-12-30"
     },
     {
       "id": "venda-direta-abaixo-patamar-2312",
@@ -2506,18 +2506,11 @@
       "texto": "01 e 02/01 no mínimo de R$ 1.200 ao hóspede (ordem dono-2026-12-30-minimo-1200, dono 30/12 ~15:38). Passo das 20h CANCELADO e lembrete apagado. Gravado 15:49: Moinhos +159%, Panorâmica II +124%, Panorâmica I +161%, Mansão +193%. Conferir na Booking 01→03/01 às ~16:25 (tudo ≥ R$ 1.200). A Panorâmica I leva um desconto extra de ~17,5% criado hoje na Booking: se ele sair, ela passa a ~R$ 1.457; então propor +116%."
     },
     {
-      "id": "vk2-0601-reaberta-3012",
-      "desde": "2026-12-30",
-      "responsavel": "skill",
-      "urgencia": 2,
-      "texto": "King Spa 2 em 06/01: reaberta em 29/12 22:06 BRT pela remarcação da 95970812 (06 a 09/01 para 19 a 22/01). Estava no preço de proteção de esgotada (R$ 3.063 enviado, ~R$ 2.160 ao hóspede) e o limite de queda de 25% por rodada só deixou ir a R$ 2.298 (~R$ 1.620); a tabela pede ~R$ 850. Descer mais um passo nas rotinas completas de 31/12, 01/01 e 02/01. 07 e 08/01 já estão na tabela."
-    },
-    {
       "id": "revisao-jan-fev-3012",
       "desde": "2026-12-30",
       "responsavel": "dono",
       "urgencia": 1,
-      "texto": "Revisão de janeiro e fevereiro (dono, 30/12 ~08:14 BRT: 'Vamos revisar os valores de janeiro e fevereiro'), proposta espera o sim; nada gravado. Preço ao hóspede na Booking por noite. JANEIRO: semana e Villa sem mudança; Recanto 08-09 e 15-16/01 Moinhos 760, Panorâmica II 870, Panorâmica I 990, Afrodite igual; 29-30/01 decide em 05/01; 22 e 23/01 Moinhos 850, Panorâmica II 920, Panorâmica I 990, Afrodite igual, King Spa 2 1.080, King Spa 7 1.250, Mansão 550; domingo 24/01 (mínima 1) 710/860/890/1.070, King Spa 2 810, King Spa 7 880, Mansão 450. FEVEREIRO: semana Panorâmica II 640, Panorâmica I 675, King Spa 2 675, King Spa 7 738; Moinhos 500 e Mansão 370 ficam (ordem de 11/12) e sobem pela venda; fins de semana iguais; Carnaval 05-08/02 Moinhos 1.130, Panorâmica II 1.150, Panorâmica I 1.190, Afrodite 1.480, Mansão 900, King Spa 7 1.590 e King Spa 2 1.540 só na próxima venda da noite; 09/02 igual. 22 a 24/01 inteiro e a Mansão do Carnaval ficam abaixo do limite de R$ 800 líquidos por noite: só com a liberação escrita do dono para essas noites. O resto passou no validador (simulação em cópia). Ao gravar: ordem nova em ordens_dono.json, refazer o plano com o inventário da hora e reservar a cota do passo das 20h (Moinhos e Panorâmicas)."
+      "texto": "Revisão de janeiro e fevereiro (dono, 30/12 ~08:14 BRT: 'Vamos revisar os valores de janeiro e fevereiro'), proposta espera o sim; nada gravado. Preço ao hóspede na Booking por noite. JANEIRO: resolvido em 30/12 pela escala de 50% a 75% da lista (ordem dono-2026-12-30-escala-50-75). FEVEREIRO: semana Panorâmica II 640, Panorâmica I 675, King Spa 2 675, King Spa 7 738; Moinhos 500 e Mansão 370 ficam (ordem de 11/12) e sobem pela venda; fins de semana iguais; Carnaval 05-08/02 Moinhos 1.130, Panorâmica II 1.150, Panorâmica I 1.190, Afrodite 1.480, Mansão 900, King Spa 7 1.590 e King Spa 2 1.540 só na próxima venda da noite; 09/02 igual. A Mansão do Carnaval fica abaixo do limite de R$ 800 líquidos por noite: só com a liberação escrita do dono para essas noites. O resto passou no validador (simulação em cópia). Ao gravar: ordem nova em ordens_dono.json, refazer o plano com o inventário da hora e reservar a cota do passo das 20h (Moinhos e Panorâmicas)."
     },
     {
       "id": "regiao-75-checkpoint-3012",
@@ -2538,7 +2531,14 @@
       "desde": "2026-12-30",
       "responsavel": "dono",
       "urgencia": 1,
-      "texto": "Na Booking, a Panorâmica I em 01→03/01 caiu de ~R$ 1.162 (08:42) para R$ 958 por noite (15:38) com o mesmo preço enviado: desconto extra de ~17,5%, só nela. Perguntar quem criou a promoção e se fica. Janeiro (11→13/01) também aparece em R$ 815 por noite: medir o fator dela na próxima rotina completa."
+      "texto": "Na Booking, a Panorâmica I com chegada em 01/01 caiu de ~R$ 1.162 (08:42) para R$ 958 por noite (15:38) com o mesmo preço enviado: desconto extra de ~17,5%, só nela e só nessa chegada. Janeiro está normal: medido às 15:58 em 06→07, 11→13 e 15→17/01, fator 0,54 nas 4 suítes. Perguntar quem criou a promoção e se fica."
+    },
+    {
+      "id": "mansao-2224-piso-3012",
+      "desde": "2026-12-30",
+      "responsavel": "dono",
+      "urgencia": 2,
+      "texto": "Mansão em 22 a 24/01: a escala de 50% pede ~R$ 800 ao hóspede em 22 e 23/01; o limite de R$ 800 líquidos do feriado segura em R$ 1.068. Só muda com a liberação escrita do dono para essas 3 noites."
     }
   ],
   "versao": "2026-11-12T13"

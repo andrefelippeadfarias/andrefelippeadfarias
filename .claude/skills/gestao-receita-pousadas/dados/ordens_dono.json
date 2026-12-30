@@ -21792,7 +21792,7 @@
    "agenda": [
     {
      "em": "2026-12-30",
-     "acao": "16:53 e 19:53: conferir no Beds24 se Moinhos, Panorâmicas e Mansão chegaram; depois das 21:00 BRT, sync_now na que faltar. Conferir na Booking uma noite de semana e um fim de semana de cada pousada, 30 min depois do envio (Moinhos na semana ~R$ 1.015 a 1.050)."
+     "acao": "19:53: medir de novo o fator do Recanto na Booking (12→13/01 e 15→17/01). O desconto extra saiu às 16:54 (0,575 em 1 diária, 0,583 em 2, contra 0,54). Se continuar, refazer janeiro do Recanto para o preço ao hóspede voltar ao nível da escala; 30/12 a 02/01 não mudam."
     },
     {
      "todo_dia": true,
@@ -21809,11 +21809,11 @@
      "acao": "Reler na Booking as suítes dos 19 hotéis nas 11 estadias de janeiro (a leitura de 30/12 vence em 09/01)."
     },
     {
-     "data": "2026-12-31",
-     "acao": "Medir na Booking as chegadas de 02 a 04/01 no Recanto: o desconto extra de ~17,5% da Moinhos e da Panorâmica I apareceu só nas chegadas a 1 ou 2 dias. Se ele acompanhar a data, essas duas suítes ficam abaixo do nível da escala nos últimos dias; relatar ao dono."
+     "acao": "Medir na Booking as chegadas de 02 a 04/01 no Recanto: o desconto extra de ~17,5% da Moinhos e da Panorâmica I apareceu só nas chegadas a 1 ou 2 dias. Se ele acompanhar a data, essas duas suítes ficam abaixo do nível da escala nos últimos dias; relatar ao dono.",
+     "em": "2026-12-31"
     }
    ],
-   "enviado": "Beds24 às 16:11 BRT: King Spa 7 (26), King Spa 2 (23) e Afrodite (21) certas; faltam Moinhos (29), Panorâmica II (29), Panorâmica I (29) e Mansão (26)."
+   "enviado": "Beds24 às 16:53 BRT de 30/12: as 183 noites das 7 suítes certas (Moinhos, Panorâmicas e Mansão foram no envio automático)."
   }
  ]
 }

@@ -11803,3 +11803,11 @@ Conferência na Booking às 16:25 (01→03/01, por noite): Panorâmica II 1.204,
 - **Se o desconto sair:** a Moinhos passa a ~R$ 1.458; propor +124%.
 - **Como desfazer:** Moinhos em 01 e 02/01 a +159%.
 - **Villa:** em 07/01 as King Spa aparecem a R$ 820 e R$ 704 pela tarifa 432138662 e a R$ 957 e R$ 897 pela 419782010, contra R$ 1.400 e R$ 1.373 na tarifa certa. As duas antigas precisam sair a partir de 03/01.
+
+## 30/12/2026 16:53 BRT: rotina leve, sem mudança de preço
+
+- **Envio:** o PriceLabs mandou sozinho o que faltava. No Beds24, as 183 noites de janeiro e a Moinhos de 01 e 02/01 (2.700) estão certas.
+- **Reservas:** 1 nova, Moinhos de 31/12 a 03/01 (direta, 98358522), sem valor lançado. A 98318593 (Booking, Moinhos, 30/12 a 01/01) foi editada às 16:33 e continua sem valor desde a entrada. Pendência `moinhos-sem-valor-3012`.
+- **Booking, Recanto:** o desconto extra que valia desde 28/12 à noite saiu entre 16:25 e 16:54. O fator voltou de 0,54 para 0,575 (1 diária) e 0,583 (2 diárias). Em 01 a 03/01: Moinhos 1.312, Panorâmica I 1.552, Panorâmica II 1.282 por noite. Em janeiro, o Recanto aparece 6% a 8% acima do nível de 50%.
+- **Decisão:** 30/12 a 02/01 não mudam (ordem do dono). Janeiro: medir de novo às 19:53; se continuar, refazer o Recanto para voltar ao nível da escala.
+- **Correção na skill:** uma entrada da agenda da ordem de janeiro estava sem o campo `em` e derrubava o quadro "Plano de faturamento" da rotina; corrigida.

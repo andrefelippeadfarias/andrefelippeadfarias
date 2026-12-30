@@ -2525,6 +2525,13 @@
       "responsavel": "dono",
       "urgencia": 1,
       "texto": "Revisão de janeiro e fevereiro (dono, 30/12 ~08:14 BRT: 'Vamos revisar os valores de janeiro e fevereiro'), proposta espera o sim; nada gravado. Preço ao hóspede na Booking por noite. JANEIRO: semana e Villa sem mudança; Recanto 08-09 e 15-16/01 Moinhos 760, Panorâmica II 870, Panorâmica I 990, Afrodite igual; 29-30/01 decide em 05/01; 22 e 23/01 Moinhos 850, Panorâmica II 920, Panorâmica I 990, Afrodite igual, King Spa 2 1.080, King Spa 7 1.250, Mansão 550; domingo 24/01 (mínima 1) 710/860/890/1.070, King Spa 2 810, King Spa 7 880, Mansão 450. FEVEREIRO: semana Panorâmica II 640, Panorâmica I 675, King Spa 2 675, King Spa 7 738; Moinhos 500 e Mansão 370 ficam (ordem de 11/12) e sobem pela venda; fins de semana iguais; Carnaval 05-08/02 Moinhos 1.130, Panorâmica II 1.150, Panorâmica I 1.190, Afrodite 1.480, Mansão 900, King Spa 7 1.590 e King Spa 2 1.540 só na próxima venda da noite; 09/02 igual. 22 a 24/01 inteiro e a Mansão do Carnaval ficam abaixo do limite de R$ 800 líquidos por noite: só com a liberação escrita do dono para essas noites. O resto passou no validador (simulação em cópia). Ao gravar: ordem nova em ordens_dono.json, refazer o plano com o inventário da hora e reservar a cota do passo das 20h (Moinhos e Panorâmicas)."
+    },
+    {
+      "id": "afrodite-3012-orfa",
+      "desde": "2026-12-30",
+      "responsavel": "dono",
+      "urgencia": 1,
+      "texto": "Afrodite 30/12 ficou solta: a reserva 98338533 (Booking, 30/12 08:31 BRT) vendeu 31/12 a 03/01 e a noite de hoje segue livre com mínima 2, então ninguém consegue comprar. Chegada em 30/12 e saída em 31/12 estão abertas nela no Beds24 (não depende da equipe). Proposta ao dono às 08:42: mínima 1 e preço de R$ 1.896 para ~R$ 1.440 ao hóspede (+59% da base, 15% acima da Panorâmica II). Nada muda sem o sim. Vence hoje à noite."
     }
   ],
   "versao": "2026-11-12T13"

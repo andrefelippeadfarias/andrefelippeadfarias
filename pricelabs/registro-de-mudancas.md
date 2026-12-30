@@ -11683,3 +11683,10 @@ Proposta na pendência `revisao-jan-fev-3012`, à espera do sim do dono. Leitura
 - **Receita com a proposta (valor das reservas, antes da comissão):** janeiro Recanto ~R$ 167 mil e Villa ~R$ 172 mil no nosso ritmo de outubro a dezembro; ~R$ 231 mil e ~R$ 183 mil com 55% na semana e 95% no fim de semana. Fevereiro ~R$ 146 a 176 mil e ~R$ 127 a 191 mil; ~R$ 211 mil e ~R$ 194 mil na lotação do dono. Em fevereiro de 2026 foram R$ 155 mil e R$ 115 mil.
 - **Verificação:** 3 revisores independentes às 08:32. Corrigiram a conta da lotação do dono (inflada em 11%) e abrandaram a proposta: Moinhos e fins de semana de fevereiro sem alta, Panorâmicas com alta menor, King Spa do Carnaval só sobe com venda, 29-30/01 fica para 05/01.
 - **Dados:** `lista_dono_precos.json` e `mercado_ocupacao.json` atualizados; valem para a régua das próximas rotinas.
+
+## 30/12/2026 08:42 BRT: conferência na Booking dos preços das 08:02, nada gravado
+
+- **Preços no ar como planejado:** 01 a 03/01 Panorâmica I R$ 1.162, Panorâmica II R$ 1.118 e Moinhos R$ 1.080 por noite; pacote de 30/12 a 01/01 da King Spa 7 a R$ 3.289 na tarifa certa (445484962).
+- **Venda:** Afrodite de 31/12 a 03/01 (98338533, Booking, 08:31 BRT). O Recanto tem 6 livres em 01/01: Moinhos 2, Panorâmica II 1, Panorâmica I 3. A condição do passo das 20h (6 ou mais) ainda vale.
+- **Equipe no Beds24:** nada aberto (31/12 fechado; 01/01 sem chegada na Villa). De 30 para 31/12 o Recanto não aparece na Booking.
+- **Noite solta:** Afrodite de 30/12, com mínima 2 (pendência `afrodite-3012-orfa`, espera o dono).

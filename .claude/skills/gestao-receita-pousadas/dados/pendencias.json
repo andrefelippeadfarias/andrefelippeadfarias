@@ -2502,8 +2502,8 @@
       "id": "revisao-precos-reveillon-3012",
       "desde": "2026-12-29",
       "responsavel": "skill",
-      "urgencia": 1,
-      "texto": "HOJE 20h (aprovado em \"Aplicar tudo\"), só se a Recanto ainda tiver 6 ou mais livres em 01/01: Moinhos +111% (978), Panorâmica II +94% (1.042), Panorâmica I +93% (1.078) em 01 e 02/01. Às 15:06 eram 8 (Moinhos 4, Panorâmica II 2, Panorâmica I 2). Os outros 9 preços de \"Aplicar tudo\" foram gravados e conferidos às 08:03; os de 30 e 31/12 mudaram às 13:03 pela ordem dono-2026-12-30-regiao-75."
+      "urgencia": 0,
+      "texto": "01 e 02/01 no mínimo de R$ 1.200 ao hóspede (ordem dono-2026-12-30-minimo-1200, dono 30/12 ~15:38). Passo das 20h CANCELADO e lembrete apagado. Gravado 15:49: Moinhos +159%, Panorâmica II +124%, Panorâmica I +161%, Mansão +193%. Conferir na Booking 01→03/01 às ~16:25 (tudo ≥ R$ 1.200). A Panorâmica I leva um desconto extra de ~17,5% criado hoje na Booking: se ele sair, ela passa a ~R$ 1.457; então propor +116%."
     },
     {
       "id": "vk2-0601-reaberta-3012",
@@ -2524,7 +2524,21 @@
       "desde": "2026-12-30",
       "responsavel": "skill",
       "urgencia": 0,
-      "texto": "30 e 31/12 no valor de 75% da região (ordem dono-2026-12-30-regiao-75). Booking conferida às 13:41: preços certos. (1) Moinhos 31/12 reabriu às 13:37 (cancelamento 92872234): gravar +423% e mínimo 1 assim que o PriceLabs aceitar (às 13:54 recusou, falta o recálculo; cota dela só às 19:55). Plano pronto e validado no rascunho; tentar às 15:05 e nas rotinas. (2) Rotina das 16:53: se a noite de hoje não vendeu e o dono tiver dito \"Baixar às 17h\", voltar 30/12 aos preços da manhã; sem o sim, só avisar. (3) Teto do anúncio (R$ 5.000 enviados) segura 31/12 abaixo dos ~R$ 4.000. Consultas do Airbnb: 98343416 (King Spa 7, 30/12, 2 noites) e 98345425 (Panorâmica I, 31/12, 3 noites). | 15:20: vendida a Panorâmica I de 31/12 (98355014, Booking, 1 noite, 14:53), já no preço novo. Moinhos 31/12 agora com 2 livres; gravação das 15:07 sem resposta do PriceLabs: LER a regra antes de repetir."
+      "texto": "30 e 31/12 no valor de 75% da região (ordem dono-2026-12-30-regiao-75), conferido na Booking às 13:41. Vendida a Panorâmica I de 31/12 (98355014, 14:53) no preço novo. Moinhos 31/12 gravada às 15:51 (+423%, mínimo 1): cota de sync do dia esgotada, vai no envio automático; conferir no Beds24 às 16:53. Noite de hoje: se o dono disser \"Baixar às 17h\", voltar 30/12 aos preços da manhã; sem o sim, só avisar. Teto do anúncio (R$ 5.000 enviados) segura 31/12 abaixo dos ~R$ 4.000. Consultas do Airbnb sem resposta: 98343416 (King Spa 7, 30/12, 2 noites) e 98345425 (Panorâmica I, 31/12, 3 noites)."
+    },
+    {
+      "id": "moinhos-fechada-3112-0201-3012",
+      "desde": "2026-12-30",
+      "responsavel": "dono",
+      "urgencia": 0,
+      "texto": "Moinhos apareceu com 0 livre em 31/12, 01 e 02/01 às 15:39 e voltou a 2, 4 e 5 às 15:50, sem reserva nova nem cancelamento. Perguntar à equipe se foi um bloqueio feito e desfeito no Beds24; se repetir, avisar o dono."
+    },
+    {
+      "id": "panoramica1-desconto-novo-3012",
+      "desde": "2026-12-30",
+      "responsavel": "dono",
+      "urgencia": 1,
+      "texto": "Na Booking, a Panorâmica I em 01→03/01 caiu de ~R$ 1.162 (08:42) para R$ 958 por noite (15:38) com o mesmo preço enviado: desconto extra de ~17,5%, só nela. Perguntar quem criou a promoção e se fica. Janeiro (11→13/01) também aparece em R$ 815 por noite: medir o fator dela na próxima rotina completa."
     }
   ],
   "versao": "2026-11-12T13"

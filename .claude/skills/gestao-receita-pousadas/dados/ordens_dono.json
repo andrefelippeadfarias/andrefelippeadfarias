@@ -21315,15 +21315,21 @@
    "noites_fora": {
     "Q7": [
      "2026-12-30",
-     "2026-12-31"
+     "2026-12-31",
+     "2027-01-01",
+     "2027-01-02"
     ],
     "Q2": [
      "2026-12-30",
-     "2026-12-31"
+     "2026-12-31",
+     "2027-01-01",
+     "2027-01-02"
     ],
     "Double": [
      "2026-12-30",
-     "2026-12-31"
+     "2026-12-31",
+     "2027-01-01",
+     "2027-01-02"
     ],
     "VK7": [
      "2026-12-30",
@@ -21333,7 +21339,9 @@
     ],
     "Balcony": [
      "2026-12-30",
-     "2026-12-31"
+     "2026-12-31",
+     "2027-01-01",
+     "2027-01-02"
     ]
    },
    "tipo": "preco_por_data",
@@ -21421,7 +21429,7 @@
      "Q2": 1042,
      "Double": 1078
     },
-    "situacao": "aguardando as 20h",
+    "situacao": "CANCELADO em 30/12 ~15:42: o dono mandou o contrário (ordem dono-2026-12-30-minimo-1200, no mínimo R$ 1.200 em 01 e 02/01).",
     "ao_gravar": "Atualizar também percentual_base e precos_enviados desta ordem em 01 e 02/01 (Q7, Q2 e Double) com os valores do passo, além da situacao."
    },
    "regra": "Vale só nestas noites e quartos. Moinhos em 01 e 02/01 só muda pelo passo das 20h (até lá, +133%, o mesmo preço da ordem dono-2026-12-29-reveillon-lotar). Fora disso, nada sobe nem desce sem a palavra do dono. Sem mexer: Panorâmica I e Afrodite em 30 e 31/12, Afrodite em 01 e 02/01, King Spa em 01 e 02/01.",
@@ -21432,6 +21440,12 @@
      "por": "dono-2026-12-30-regiao-75",
      "texto": "subirmos para o valor 75% apenas da região [...] pode abrir uma diária para cada dia",
      "parte": "Moinhos e Panorâmica II em 30/12 e King Spa 7 em 31/12: preço pela ordem nova. 01 e 02/01 e o passo das 20h seguem como estavam."
+    },
+    {
+     "em": "2026-12-30",
+     "por": "dono-2026-12-30-minimo-1200",
+     "texto": "pelo menos para R$ 1.200 a diária do dia 1º e dia 2",
+     "parte": "Moinhos, Panorâmica II, Panorâmica I e Mansão em 01 e 02/01: preço pela ordem nova; passo das 20h cancelado."
     }
    ]
   },
@@ -21581,7 +21595,7 @@
    "reaberta": {
     "em": "2026-12-30T16:41Z",
     "texto": "Moinhos 31/12 estava fora só por estar esgotada; reabriu com o cancelamento 92872234 (Booking, 30/12 a 02/01, cancelada 13:37 BRT). O pedido do dono cobre todas as suítes com vaga em 30 e 31/12, então entrou com o mesmo valor da Moinhos de 30/12 (teto do anúncio) e 1 diária.",
-    "situacao": "AINDA NÃO GRAVADA (30/12 13:55): o PriceLabs recusou (400, \"Pricing data for this date isn't available yet\"), porque guarda a noite como vendida até o próximo recálculo. No ar: R$ 2.843 enviados, mínimo de 2 noites. | 30/12 15:07 a 15:20: nova tentativa, o PriceLabs não respondeu em 60 s, nem às 2 leituras seguintes. RESULTADO DESCONHECIDO: ler a regra de 31/12 antes de repetir. Agora são 2 livres (cancelada também a 94668376)."
+    "situacao": "GRAVADA em 30/12 15:51 BRT: Moinhos 31/12 +423% (R$ 4.989 enviados, ~R$ 2.021 ao hóspede), mínimo 1 noite; 2 livres. As tentativas de 13:54 (400) e 15:07 (sem resposta) não entraram. Desfazer: +198%, mínimo 2."
    },
    "conferencia_booking": "30/12 13:41 BRT. 30→31: Moinhos 2.021, Panorâmica II 2.133, Afrodite 2.132, King Spa 7 2.134. 31→01: Panorâmica I 2.697, King Spa 7 2.934, King Spa 2 2.691. Não aparecem: Panorâmica I e Mansão em 30/12 e Mansão em 31/12 (saída ou chegada de 31/12 travada no Beds24).",
    "vendas": [
@@ -21594,6 +21608,80 @@
      "enviado": 4994
     }
    ]
+  },
+  {
+   "id": "dono-2026-12-30-minimo-1200",
+   "data": "2026-12-30",
+   "criada_em": "2026-12-30T18:42:00Z",
+   "texto": "Vamos ajustar o valor da diária de qualquer quarto que temos, pelo menos para R$ 1.200 a diária do dia 1º e dia 2.",
+   "contexto": "Dono, 30/12 ~15:38 BRT, na conversa. Lido como: em 01 e 02/01, nenhum quarto abaixo de R$ 1.200 por noite no preço que o hóspede vê na Booking (o preço de todas as tabelas mostradas a ele). Sobe só quem estava abaixo.",
+   "quartos": [
+    "Q7",
+    "Q2",
+    "Double",
+    "Balcony"
+   ],
+   "de": "2027-01-01",
+   "ate": "2027-01-02",
+   "noites": [
+    "2027-01-01",
+    "2027-01-02"
+   ],
+   "tipo": "preco_por_data",
+   "libera": [
+    "data",
+    "fixo",
+    "acima_15",
+    "regra_g"
+   ],
+   "percentual_base": {
+    "2027-01-01": {
+     "Q7": 159,
+     "Q2": 124,
+     "Double": 161,
+     "Balcony": 193
+    },
+    "2027-01-02": {
+     "Q7": 159,
+     "Q2": 124,
+     "Double": 161,
+     "Balcony": 193
+    }
+   },
+   "precos_enviados": {
+    "2027-01-01": {
+     "Q7": 2470.86,
+     "Q2": 2228.8,
+     "Double": 2698.74,
+     "Balcony": 1705.26
+    },
+    "2027-01-02": {
+     "Q7": 2470.86,
+     "Q2": 2228.8,
+     "Double": 2698.74,
+     "Balcony": 1705.26
+    }
+   },
+   "publico_booking_por_noite": {
+    "01-02/01": {
+     "Q7": 1201,
+     "Q2": 1204,
+     "Double": 1202,
+     "Balcony": 1203
+    }
+   },
+   "fator_medido": {
+    "em": "2026-12-30T18:39Z",
+    "fator": {
+     "Q7": 0.4859,
+     "Q2": 0.5401,
+     "Double": 0.4456,
+     "Balcony": 0.7053
+    },
+    "nota": "Booking 01→03/01. Panorâmica I caiu de 0,54 (08:42) para 0,4456: desconto extra de ~17,5% só nela, criado hoje, não pela skill. Se ele sair, ela passa a ~R$ 1.457. Moinhos pelo fator de 29/12 (0,486): não aparecia às 15:38 (0 livre no Beds24; reabriu até 15:50)."
+   },
+   "regra": "Piso de R$ 1.200 ao hóspede em 01 e 02/01 para todos os quartos. Já estavam acima e não mudam: King Spa 7 (~1.293), King Spa 2 (~1.252) e Afrodite (~1.451, vendida). A Mansão fica acima dos 90% da King Spa (Regra G) por palavra do dono. O passo das 20h de dono-2026-12-30-aplicar-tudo está cancelado. Nada desce abaixo disso sem o dono.",
+   "como_desfazer": "01 e 02/01: Moinhos +133%, Panorâmica II +108%, Panorâmica I +108%, Mansão +92%."
   }
  ]
 }

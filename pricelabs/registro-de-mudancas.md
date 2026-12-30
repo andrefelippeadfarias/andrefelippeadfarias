@@ -11743,3 +11743,24 @@ Ordem `dono-2026-12-30-regiao-75`. Referência: Booking às 12:50, 1 noite, 2 ad
 - **Moinhos 31/12 (+423%, 1 noite):** gravação enviada às 15:07 sem resposta do PriceLabs em 60 s; 2 leituras seguintes também sem resposta. Resultado desconhecido; a regra será lida antes de qualquer repetição.
 - **Livres às 15:06:** hoje 11 (nenhuma venda), amanhã 5 (Moinhos 2, King Spa 7, King Spa 2 e Mansão 1 cada), Recanto em 01/01 com 8.
 - **Equipe:** 31/12 segue travado na Panorâmica I e na Mansão.
+
+## 30/12/2026 15:50 BRT: 01 e 02/01 com no mínimo R$ 1.200 por noite (ordem do dono)
+
+Dono, 30/12 ~15:38: "Vamos ajustar o valor da diária de qualquer quarto que temos, pelo menos para R$ 1.200 a diária do dia 1º e dia 2." Lido como preço ao hóspede na Booking. Ordem `dono-2026-12-30-minimo-1200`. Sobe só quem estava abaixo; estadia mínima de 2 noites mantida.
+
+| Suíte (01 e 02/01) | Enviado antes | Enviado agora | Hóspede antes | Hóspede agora (estimado) | Livres 01 / 02 |
+|---|---|---|---|---|---|
+| Moinhos | 2.223 (+133%) | 2.471 (+159%) | ~1.080 | ~1.201 | 4 / 5 |
+| Panorâmica II | 2.070 (+108%) | 2.229 (+124%) | 1.118 | ~1.204 | 2 / 2 |
+| Panorâmica I | 2.151 (+108%) | 2.699 (+161%) | 958 | ~1.202 | 2 / 2 |
+| Mansão | 1.117 (+92%) | 1.705 (+193%) | 788 | ~1.203 | 6 / 6 |
+
+- **Sem mudança, já acima:** King Spa 7 R$ 1.293, King Spa 2 ~R$ 1.252, Afrodite ~R$ 1.451 (vendida).
+- **Passo das 20h (que baixaria os preços) cancelado:** lembrete apagado e ordem `dono-2026-12-30-aplicar-tudo` atualizada.
+- **Exceção:** a Mansão fica acima dos 90% da suíte com banheira mais barata da Villa (Regra G) pela palavra do dono.
+- **Gravação:** validador sem erros; 4 gravações, uma por vez, 15:49; `sync_now` nos 4 quartos às 15:50 (última cota do dia).
+- **Panorâmica I:** desconto extra de ~17,5% na Booking criado hoje, não pela skill (fator de 0,54 para 0,446). Sem ele, o preço de hoje dá ~R$ 1.457.
+- **Moinhos fechou e reabriu sem reserva:** 0 livre em 31/12, 01 e 02/01 às 15:39; de volta a 2, 4 e 5 às 15:50. Causa não identificada; perguntar à equipe.
+- **Conferido no Beds24 às 15:50:** os 4 preços novos nas duas noites, mínimo 2.
+- **Moinhos 31/12 gravada às 15:51** (ordem `dono-2026-12-30-regiao-75`): +198% para +423% (R$ 2.843 para R$ 4.989 enviados, ~R$ 1.150 para ~R$ 2.021 ao hóspede), mínimo de 2 para 1 noite. Cota de sync esgotada: segue no envio automático. Desfazer: +198%, mínimo 2.
+- **Como desfazer:** 01 e 02/01 Moinhos +133%, Panorâmica II +108%, Panorâmica I +108%, Mansão +92%.

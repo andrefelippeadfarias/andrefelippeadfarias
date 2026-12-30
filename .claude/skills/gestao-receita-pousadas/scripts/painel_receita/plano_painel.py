@@ -208,6 +208,7 @@ def quadro(ordens, inv, res, hoje, curva, cfg, fp, meses=()):
               f"{pv.reais(rv)} em reservas confirmadas, antes da comissão. Vendendo tudo o que ainda cabe aos preços de hoje: cerca de {pv.reais(round(rv + reveillon_a_vender(inv, cfg, mr['noites']), -3))}.",
               (f"Preço baixado em {baixas} para lotar." if ordens.get("dono-2026-12-29-reveillon-lotar") else "Preço mantido.") +
               (" 30 e 31/12 subiram em 30/12 para o valor de 75% da região, com 1 diária." if ordens.get("dono-2026-12-30-regiao-75") else "") +
+              (" 01 e 02/01: no mínimo R$ 1.200 ao hóspede em todos os quartos." if ordens.get("dono-2026-12-30-minimo-1200") else "") +
               (f" Próximo ponto de controle: {pv.reais(prox_m[1])} em {pv.dia(prox_m[0])}." if prox_m else ""),
               "bom" if prox_m and rv >= prox_m[1] else "atencao" if prox_m and rv >= 0.8 * prox_m[1] else "ruim")
     r = pv.resumo(ordens, inv, hoje, curva, pv.noites_feriado(cfg))

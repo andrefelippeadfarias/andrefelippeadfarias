@@ -11671,3 +11671,15 @@ Ordem `dono-2026-12-30-aplicar-tudo`. Plano validado sem erro. Nenhuma estadia m
 - **Desfazer:** Moinhos 30/12 +198%; Panorâmica II 30/12 +187% e 01-02/01 +126%; Panorâmica I 01-02/01 +124%; King Spa 7 31/12 +428%; Mansão 01-02/01 +156%.
 - **Conferência independente (08:05):** os 9 preços no ar e nada mais mudou em 30/12 a 02/01. **4 das 9 noites ainda não vendem:** Moinhos e Panorâmica II de 30/12 dependem da saída aberta em 31/12, e a Mansão de 01 e 02/01, da chegada aberta em 01/01 (equipe, no Beds24).
 - **Janeiro:** no mesmo envio saíram a Panorâmica I de 06 e 07/01 (1.541 e 1.561), gravadas às 07:56. Falta a Afrodite de 07/01.
+
+## 30/12/2026 08:35 BRT: revisão de janeiro e fevereiro (dono: "Vamos revisar os valores de janeiro e fevereiro"), nada gravado
+
+Proposta na pendência `revisao-jan-fev-3012`, à espera do sim do dono. Leitura da Booking às 08:16: 19 concorrentes em 19 estadias, suítes com banheira em 5, e as nossas 2 pousadas em 14.
+
+- **Fator na tela conferido em todas as estadias de janeiro e fevereiro:** Recanto 0,54 e Villa 0,7056 (tarifa 445484962). De 29/01 em diante a Villa mostra primeiro a tarifa 419736238, sem café e com condição especial, 8% abaixo.
+- **Vendido:** janeiro na semana 17% (Recanto) e 25% (Villa); fins de semana comuns 6% e 32%; 22 a 24/01 6% e 9%, sem venda desde 11/12. Fevereiro sem Carnaval 3% e 8%; Carnaval 12% e 20%.
+- **Concorrentes, suíte com banheira por noite (10% mais baratos / 25% / mediana):** 22-24/01 850/999/1.458, o mesmo do fim de semana comum; Carnaval 1.163/1.248/2.049; semana de fevereiro 474/697/1.100; fim de semana de fevereiro 803/962/1.330. Sem banheira em 22-24/01: mediana 797.
+- **Mercado na semana, final do ano passado:** 03 a 14/01 39%, 17 a 31/01 21%, fevereiro sem os Carnavais 18%.
+- **Receita com a proposta (valor das reservas, antes da comissão):** janeiro Recanto ~R$ 167 mil e Villa ~R$ 172 mil no nosso ritmo de outubro a dezembro; ~R$ 231 mil e ~R$ 183 mil com 55% na semana e 95% no fim de semana. Fevereiro ~R$ 146 a 176 mil e ~R$ 127 a 191 mil; ~R$ 211 mil e ~R$ 194 mil na lotação do dono. Em fevereiro de 2026 foram R$ 155 mil e R$ 115 mil.
+- **Verificação:** 3 revisores independentes às 08:32. Corrigiram a conta da lotação do dono (inflada em 11%) e abrandaram a proposta: Moinhos e fins de semana de fevereiro sem alta, Panorâmicas com alta menor, King Spa do Carnaval só sobe com venda, 29-30/01 fica para 05/01.
+- **Dados:** `lista_dono_precos.json` e `mercado_ocupacao.json` atualizados; valem para a régua das próximas rotinas.

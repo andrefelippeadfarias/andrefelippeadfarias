@@ -1,15 +1,7 @@
 {
  "_doc": "Ocupação do mercado por noite (PriceLabs, get_listing_neighborhood_market do Recanto: anúncios de até 2 quartos no bairro), base do índice de lotação (escopo_lotacao.py; regras.md 4j). Refeito em toda rotina completa.",
- "medido_em": "2026-12-28",
+ "medido_em": "2026-12-30",
  "medianas_booking": {
-  "2026-12-29": {
-   "p25": 474.0,
-   "p50": 786.0,
-   "p75": 1255.0,
-   "n": 46,
-   "estadia": "29→30/12",
-   "em": "2026-12-28"
-  },
   "2026-12-30": {
    "p25": 808.0,
    "p50": 1475.0,
@@ -116,1761 +108,1749 @@
   }
  },
  "noites": {
-  "2026-12-28": {
-   "ocup": 0.5091,
-   "final_ano_passado": 0.5865,
-   "mesma_antecedencia_ano_passado": 0.5769,
-   "ganho_7_dias": null
-  },
-  "2026-12-29": {
-   "ocup": 0.561,
-   "final_ano_passado": 0.8396,
-   "mesma_antecedencia_ano_passado": 0.8208,
-   "ganho_7_dias": null
-  },
   "2026-12-30": {
-   "ocup": 0.75,
-   "final_ano_passado": 0.9623,
-   "mesma_antecedencia_ano_passado": 0.934,
+   "ocup": 0.7532,
+   "final_ano_passado": 0.9615,
+   "mesma_antecedencia_ano_passado": 0.9615,
    "ganho_7_dias": null
   },
   "2026-12-31": {
-   "ocup": 0.8889,
-   "final_ano_passado": 0.93,
-   "mesma_antecedencia_ano_passado": 0.88,
+   "ocup": 0.8933,
+   "final_ano_passado": 0.9286,
+   "mesma_antecedencia_ano_passado": 0.9082,
    "ganho_7_dias": null
   },
   "2027-01-01": {
-   "ocup": 0.8302,
-   "final_ano_passado": 0.7172,
-   "mesma_antecedencia_ano_passado": 0.596,
+   "ocup": 0.8397,
+   "final_ano_passado": 0.7216,
+   "mesma_antecedencia_ano_passado": 0.6598,
    "ganho_7_dias": null
   },
   "2027-01-02": {
-   "ocup": 0.4444,
-   "final_ano_passado": 0.5545,
-   "mesma_antecedencia_ano_passado": 0.4059,
+   "ocup": 0.4937,
+   "final_ano_passado": 0.5657,
+   "mesma_antecedencia_ano_passado": 0.4545,
    "ganho_7_dias": null
   },
   "2027-01-03": {
-   "ocup": 0.2638,
-   "final_ano_passado": 0.3737,
-   "mesma_antecedencia_ano_passado": 0.2222,
+   "ocup": 0.3086,
+   "final_ano_passado": 0.3711,
+   "mesma_antecedencia_ano_passado": 0.2371,
    "ganho_7_dias": null
   },
   "2027-01-04": {
-   "ocup": 0.25,
-   "final_ano_passado": 0.5,
-   "mesma_antecedencia_ano_passado": 0.22,
+   "ocup": 0.2515,
+   "final_ano_passado": 0.4949,
+   "mesma_antecedencia_ano_passado": 0.2222,
    "ganho_7_dias": null
   },
   "2027-01-05": {
-   "ocup": 0.2364,
-   "final_ano_passado": 0.4757,
-   "mesma_antecedencia_ano_passado": 0.2233,
+   "ocup": 0.2439,
+   "final_ano_passado": 0.4752,
+   "mesma_antecedencia_ano_passado": 0.2277,
    "ganho_7_dias": null
   },
   "2027-01-06": {
-   "ocup": 0.2182,
-   "final_ano_passado": 0.4286,
-   "mesma_antecedencia_ano_passado": 0.2381,
+   "ocup": 0.2317,
+   "final_ano_passado": 0.4272,
+   "mesma_antecedencia_ano_passado": 0.2524,
    "ganho_7_dias": null
   },
   "2027-01-07": {
-   "ocup": 0.2108,
-   "final_ano_passado": 0.3905,
-   "mesma_antecedencia_ano_passado": 0.2095,
+   "ocup": 0.2182,
+   "final_ano_passado": 0.3846,
+   "mesma_antecedencia_ano_passado": 0.2115,
    "ganho_7_dias": null
   },
   "2027-01-08": {
-   "ocup": 0.1928,
-   "final_ano_passado": 0.3367,
-   "mesma_antecedencia_ano_passado": 0.1633,
+   "ocup": 0.2061,
+   "final_ano_passado": 0.3438,
+   "mesma_antecedencia_ano_passado": 0.1771,
    "ganho_7_dias": null
   },
   "2027-01-09": {
-   "ocup": 0.1928,
-   "final_ano_passado": 0.3939,
-   "mesma_antecedencia_ano_passado": 0.1515,
+   "ocup": 0.2121,
+   "final_ano_passado": 0.4021,
+   "mesma_antecedencia_ano_passado": 0.1649,
    "ganho_7_dias": null
   },
   "2027-01-10": {
-   "ocup": 0.1325,
-   "final_ano_passado": 0.33,
-   "mesma_antecedencia_ano_passado": 0.12,
+   "ocup": 0.1455,
+   "final_ano_passado": 0.3232,
+   "mesma_antecedencia_ano_passado": 0.1212,
    "ganho_7_dias": null
   },
   "2027-01-11": {
-   "ocup": 0.1796,
-   "final_ano_passado": 0.3462,
-   "mesma_antecedencia_ano_passado": 0.1731,
+   "ocup": 0.1928,
+   "final_ano_passado": 0.3431,
+   "mesma_antecedencia_ano_passado": 0.1765,
    "ganho_7_dias": null
   },
   "2027-01-12": {
-   "ocup": 0.1497,
-   "final_ano_passado": 0.3564,
-   "mesma_antecedencia_ano_passado": 0.1584,
-   "ganho_7_dias": null
-  },
-  "2027-01-13": {
-   "ocup": 0.1265,
-   "final_ano_passado": 0.3564,
-   "mesma_antecedencia_ano_passado": 0.1287,
-   "ganho_7_dias": null
-  },
-  "2027-01-14": {
-   "ocup": 0.1506,
-   "final_ano_passado": 0.3636,
-   "mesma_antecedencia_ano_passado": 0.1111,
-   "ganho_7_dias": null
-  },
-  "2027-01-15": {
-   "ocup": 0.1411,
-   "final_ano_passado": 0.3922,
-   "mesma_antecedencia_ano_passado": 0.1471,
-   "ganho_7_dias": null
-  },
-  "2027-01-16": {
-   "ocup": 0.1585,
-   "final_ano_passado": 0.4343,
+   "ocup": 0.1566,
+   "final_ano_passado": 0.3535,
    "mesma_antecedencia_ano_passado": 0.1616,
    "ganho_7_dias": null
   },
+  "2027-01-13": {
+   "ocup": 0.1273,
+   "final_ano_passado": 0.35,
+   "mesma_antecedencia_ano_passado": 0.13,
+   "ganho_7_dias": null
+  },
+  "2027-01-14": {
+   "ocup": 0.1515,
+   "final_ano_passado": 0.3571,
+   "mesma_antecedencia_ano_passado": 0.1122,
+   "ganho_7_dias": null
+  },
+  "2027-01-15": {
+   "ocup": 0.1358,
+   "final_ano_passado": 0.39,
+   "mesma_antecedencia_ano_passado": 0.14,
+   "ganho_7_dias": null
+  },
+  "2027-01-16": {
+   "ocup": 0.1534,
+   "final_ano_passado": 0.4388,
+   "mesma_antecedencia_ano_passado": 0.1633,
+   "ganho_7_dias": null
+  },
   "2027-01-17": {
-   "ocup": 0.142,
-   "final_ano_passado": 0.2745,
-   "mesma_antecedencia_ano_passado": 0.1078,
+   "ocup": 0.1429,
+   "final_ano_passado": 0.27,
+   "mesma_antecedencia_ano_passado": 0.11,
    "ganho_7_dias": null
   },
   "2027-01-18": {
-   "ocup": 0.1111,
-   "final_ano_passado": 0.2449,
-   "mesma_antecedencia_ano_passado": 0.102,
+   "ocup": 0.1118,
+   "final_ano_passado": 0.2396,
+   "mesma_antecedencia_ano_passado": 0.1042,
    "ganho_7_dias": null
   },
   "2027-01-19": {
-   "ocup": 0.0926,
-   "final_ano_passado": 0.2621,
-   "mesma_antecedencia_ano_passado": 0.1068,
+   "ocup": 0.0932,
+   "final_ano_passado": 0.2475,
+   "mesma_antecedencia_ano_passado": 0.1089,
    "ganho_7_dias": null
   },
   "2027-01-20": {
-   "ocup": 0.1111,
-   "final_ano_passado": 0.2549,
-   "mesma_antecedencia_ano_passado": 0.1078,
+   "ocup": 0.1118,
+   "final_ano_passado": 0.25,
+   "mesma_antecedencia_ano_passado": 0.1,
    "ganho_7_dias": null
   },
   "2027-01-21": {
-   "ocup": 0.0988,
-   "final_ano_passado": 0.2264,
-   "mesma_antecedencia_ano_passado": 0.1132,
+   "ocup": 0.0994,
+   "final_ano_passado": 0.2212,
+   "mesma_antecedencia_ano_passado": 0.1058,
    "ganho_7_dias": null
   },
   "2027-01-22": {
-   "ocup": 0.0932,
-   "final_ano_passado": 0.2778,
-   "mesma_antecedencia_ano_passado": 0.1296,
+   "ocup": 0.0937,
+   "final_ano_passado": 0.2736,
+   "mesma_antecedencia_ano_passado": 0.1226,
    "ganho_7_dias": null
   },
   "2027-01-23": {
-   "ocup": 0.0926,
-   "final_ano_passado": 0.3627,
-   "mesma_antecedencia_ano_passado": 0.1176,
+   "ocup": 0.1056,
+   "final_ano_passado": 0.36,
+   "mesma_antecedencia_ano_passado": 0.12,
    "ganho_7_dias": null
   },
   "2027-01-24": {
-   "ocup": 0.1139,
-   "final_ano_passado": 0.2871,
-   "mesma_antecedencia_ano_passado": 0.0792,
+   "ocup": 0.1146,
+   "final_ano_passado": 0.2828,
+   "mesma_antecedencia_ano_passado": 0.0808,
    "ganho_7_dias": null
   },
   "2027-01-25": {
-   "ocup": 0.1384,
-   "final_ano_passado": 0.1919,
-   "mesma_antecedencia_ano_passado": 0.0707,
+   "ocup": 0.1392,
+   "final_ano_passado": 0.1959,
+   "mesma_antecedencia_ano_passado": 0.0722,
    "ganho_7_dias": null
   },
   "2027-01-26": {
-   "ocup": 0.1321,
-   "final_ano_passado": 0.1531,
-   "mesma_antecedencia_ano_passado": 0.0612,
+   "ocup": 0.1329,
+   "final_ano_passado": 0.1562,
+   "mesma_antecedencia_ano_passado": 0.0625,
    "ganho_7_dias": null
   },
   "2027-01-27": {
-   "ocup": 0.1132,
-   "final_ano_passado": 0.1275,
-   "mesma_antecedencia_ano_passado": 0.0686,
+   "ocup": 0.1139,
+   "final_ano_passado": 0.13,
+   "mesma_antecedencia_ano_passado": 0.07,
    "ganho_7_dias": null
   },
   "2027-01-28": {
-   "ocup": 0.0886,
-   "final_ano_passado": 0.1667,
-   "mesma_antecedencia_ano_passado": 0.0882,
+   "ocup": 0.0955,
+   "final_ano_passado": 0.17,
+   "mesma_antecedencia_ano_passado": 0.09,
    "ganho_7_dias": null
   },
   "2027-01-29": {
-   "ocup": 0.0759,
-   "final_ano_passado": 0.2039,
-   "mesma_antecedencia_ano_passado": 0.068,
+   "ocup": 0.0828,
+   "final_ano_passado": 0.2079,
+   "mesma_antecedencia_ano_passado": 0.0693,
    "ganho_7_dias": null
   },
   "2027-01-30": {
-   "ocup": 0.0764,
-   "final_ano_passado": 0.3,
-   "mesma_antecedencia_ano_passado": 0.06,
+   "ocup": 0.0897,
+   "final_ano_passado": 0.2857,
+   "mesma_antecedencia_ano_passado": 0.0612,
    "ganho_7_dias": null
   },
   "2027-01-31": {
-   "ocup": 0.0577,
+   "ocup": 0.0645,
+   "final_ano_passado": 0.2041,
+   "mesma_antecedencia_ano_passado": 0.051,
+   "ganho_7_dias": null
+  },
+  "2027-02-01": {
+   "ocup": 0.0784,
+   "final_ano_passado": 0.16,
+   "mesma_antecedencia_ano_passado": 0.06,
+   "ganho_7_dias": null
+  },
+  "2027-02-02": {
+   "ocup": 0.0915,
+   "final_ano_passado": 0.13,
+   "mesma_antecedencia_ano_passado": 0.06,
+   "ganho_7_dias": null
+  },
+  "2027-02-03": {
+   "ocup": 0.0987,
+   "final_ano_passado": 0.1717,
+   "mesma_antecedencia_ano_passado": 0.0707,
+   "ganho_7_dias": null
+  },
+  "2027-02-04": {
+   "ocup": 0.1046,
+   "final_ano_passado": 0.1443,
+   "mesma_antecedencia_ano_passado": 0.0722,
+   "ganho_7_dias": null
+  },
+  "2027-02-05": {
+   "ocup": 0.1176,
+   "final_ano_passado": 0.18,
+   "mesma_antecedencia_ano_passado": 0.04,
+   "ganho_7_dias": null
+  },
+  "2027-02-06": {
+   "ocup": 0.1699,
+   "final_ano_passado": 0.2525,
+   "mesma_antecedencia_ano_passado": 0.0505,
+   "ganho_7_dias": null
+  },
+  "2027-02-07": {
+   "ocup": 0.1753,
+   "final_ano_passado": 0.1616,
+   "mesma_antecedencia_ano_passado": 0.0505,
+   "ganho_7_dias": null
+  },
+  "2027-02-08": {
+   "ocup": 0.1548,
+   "final_ano_passado": 0.1442,
+   "mesma_antecedencia_ano_passado": 0.0673,
+   "ganho_7_dias": null
+  },
+  "2027-02-09": {
+   "ocup": 0.1154,
+   "final_ano_passado": 0.1569,
+   "mesma_antecedencia_ano_passado": 0.0588,
+   "ganho_7_dias": null
+  },
+  "2027-02-10": {
+   "ocup": 0.0774,
+   "final_ano_passado": 0.1176,
+   "mesma_antecedencia_ano_passado": 0.0588,
+   "ganho_7_dias": null
+  },
+  "2027-02-11": {
+   "ocup": 0.0779,
+   "final_ano_passado": 0.1386,
+   "mesma_antecedencia_ano_passado": 0.0495,
+   "ganho_7_dias": null
+  },
+  "2027-02-12": {
+   "ocup": 0.0461,
+   "final_ano_passado": 0.4,
+   "mesma_antecedencia_ano_passado": 0.0636,
+   "ganho_7_dias": null
+  },
+  "2027-02-13": {
+   "ocup": 0.0519,
+   "final_ano_passado": 0.8208,
+   "mesma_antecedencia_ano_passado": 0.0943,
+   "ganho_7_dias": null
+  },
+  "2027-02-14": {
+   "ocup": 0.0464,
+   "final_ano_passado": 0.8036,
+   "mesma_antecedencia_ano_passado": 0.1071,
+   "ganho_7_dias": null
+  },
+  "2027-02-15": {
+   "ocup": 0.0733,
+   "final_ano_passado": 0.8113,
+   "mesma_antecedencia_ano_passado": 0.1038,
+   "ganho_7_dias": null
+  },
+  "2027-02-16": {
+   "ocup": 0.0662,
+   "final_ano_passado": 0.4722,
+   "mesma_antecedencia_ano_passado": 0.0741,
+   "ganho_7_dias": null
+  },
+  "2027-02-17": {
+   "ocup": 0.0662,
+   "final_ano_passado": 0.217,
+   "mesma_antecedencia_ano_passado": 0.0283,
+   "ganho_7_dias": null
+  },
+  "2027-02-18": {
+   "ocup": 0.0724,
+   "final_ano_passado": 0.213,
+   "mesma_antecedencia_ano_passado": 0.0463,
+   "ganho_7_dias": null
+  },
+  "2027-02-19": {
+   "ocup": 0.0526,
+   "final_ano_passado": 0.3019,
+   "mesma_antecedencia_ano_passado": 0.0566,
+   "ganho_7_dias": null
+  },
+  "2027-02-20": {
+   "ocup": 0.0592,
+   "final_ano_passado": 0.3091,
+   "mesma_antecedencia_ano_passado": 0.0545,
+   "ganho_7_dias": null
+  },
+  "2027-02-21": {
+   "ocup": 0.0526,
+   "final_ano_passado": 0.2376,
+   "mesma_antecedencia_ano_passado": 0.0594,
+   "ganho_7_dias": null
+  },
+  "2027-02-22": {
+   "ocup": 0.0667,
+   "final_ano_passado": 0.1782,
+   "mesma_antecedencia_ano_passado": 0.0495,
+   "ganho_7_dias": null
+  },
+  "2027-02-23": {
+   "ocup": 0.0667,
+   "final_ano_passado": 0.1782,
+   "mesma_antecedencia_ano_passado": 0.0495,
+   "ganho_7_dias": null
+  },
+  "2027-02-24": {
+   "ocup": 0.0667,
+   "final_ano_passado": 0.1881,
+   "mesma_antecedencia_ano_passado": 0.0495,
+   "ganho_7_dias": null
+  },
+  "2027-02-25": {
+   "ocup": 0.0662,
    "final_ano_passado": 0.2178,
    "mesma_antecedencia_ano_passado": 0.0495,
    "ganho_7_dias": null
   },
-  "2027-02-01": {
-   "ocup": 0.0779,
-   "final_ano_passado": 0.165,
-   "mesma_antecedencia_ano_passado": 0.068,
+  "2027-02-26": {
+   "ocup": 0.053,
+   "final_ano_passado": 0.2427,
+   "mesma_antecedencia_ano_passado": 0.0291,
    "ganho_7_dias": null
   },
-  "2027-02-02": {
-   "ocup": 0.0909,
-   "final_ano_passado": 0.1359,
-   "mesma_antecedencia_ano_passado": 0.068,
+  "2027-02-27": {
+   "ocup": 0.0464,
+   "final_ano_passado": 0.3786,
+   "mesma_antecedencia_ano_passado": 0.0291,
    "ganho_7_dias": null
   },
-  "2027-02-03": {
-   "ocup": 0.098,
-   "final_ano_passado": 0.1765,
-   "mesma_antecedencia_ano_passado": 0.0784,
+  "2027-02-28": {
+   "ocup": 0.0331,
+   "final_ano_passado": 0.2524,
+   "mesma_antecedencia_ano_passado": 0.0291,
    "ganho_7_dias": null
   },
-  "2027-02-04": {
-   "ocup": 0.0974,
-   "final_ano_passado": 0.15,
-   "mesma_antecedencia_ano_passado": 0.08,
+  "2027-03-01": {
+   "ocup": 0.0476,
+   "final_ano_passado": 0.2178,
+   "mesma_antecedencia_ano_passado": 0.0594,
    "ganho_7_dias": null
   },
-  "2027-02-05": {
-   "ocup": 0.1104,
-   "final_ano_passado": 0.1845,
-   "mesma_antecedencia_ano_passado": 0.0388,
+  "2027-03-02": {
+   "ocup": 0.0473,
+   "final_ano_passado": 0.2075,
+   "mesma_antecedencia_ano_passado": 0.0566,
    "ganho_7_dias": null
   },
-  "2027-02-06": {
-   "ocup": 0.1623,
-   "final_ano_passado": 0.2574,
-   "mesma_antecedencia_ano_passado": 0.0495,
-   "ganho_7_dias": null
-  },
-  "2027-02-07": {
-   "ocup": 0.1677,
-   "final_ano_passado": 0.1667,
-   "mesma_antecedencia_ano_passado": 0.049,
-   "ganho_7_dias": null
-  },
-  "2027-02-08": {
-   "ocup": 0.1474,
-   "final_ano_passado": 0.1402,
-   "mesma_antecedencia_ano_passado": 0.0654,
-   "ganho_7_dias": null
-  },
-  "2027-02-09": {
-   "ocup": 0.1083,
-   "final_ano_passado": 0.1538,
-   "mesma_antecedencia_ano_passado": 0.0577,
-   "ganho_7_dias": null
-  },
-  "2027-02-10": {
-   "ocup": 0.0705,
-   "final_ano_passado": 0.1143,
-   "mesma_antecedencia_ano_passado": 0.0571,
-   "ganho_7_dias": null
-  },
-  "2027-02-11": {
-   "ocup": 0.071,
-   "final_ano_passado": 0.1442,
-   "mesma_antecedencia_ano_passado": 0.0481,
-   "ganho_7_dias": null
-  },
-  "2027-02-12": {
-   "ocup": 0.0458,
-   "final_ano_passado": 0.3982,
-   "mesma_antecedencia_ano_passado": 0.0531,
-   "ganho_7_dias": null
-  },
-  "2027-02-13": {
-   "ocup": 0.0516,
-   "final_ano_passado": 0.8241,
-   "mesma_antecedencia_ano_passado": 0.0833,
-   "ganho_7_dias": null
-  },
-  "2027-02-14": {
-   "ocup": 0.0461,
-   "final_ano_passado": 0.8087,
-   "mesma_antecedencia_ano_passado": 0.0957,
-   "ganho_7_dias": null
-  },
-  "2027-02-15": {
-   "ocup": 0.0724,
-   "final_ano_passado": 0.8165,
-   "mesma_antecedencia_ano_passado": 0.0917,
-   "ganho_7_dias": null
-  },
-  "2027-02-16": {
-   "ocup": 0.0654,
-   "final_ano_passado": 0.4685,
-   "mesma_antecedencia_ano_passado": 0.0631,
-   "ganho_7_dias": null
-  },
-  "2027-02-17": {
-   "ocup": 0.0654,
-   "final_ano_passado": 0.211,
-   "mesma_antecedencia_ano_passado": 0.0275,
-   "ganho_7_dias": null
-  },
-  "2027-02-18": {
-   "ocup": 0.0714,
-   "final_ano_passado": 0.2072,
-   "mesma_antecedencia_ano_passado": 0.045,
-   "ganho_7_dias": null
-  },
-  "2027-02-19": {
-   "ocup": 0.0519,
-   "final_ano_passado": 0.2936,
-   "mesma_antecedencia_ano_passado": 0.055,
-   "ganho_7_dias": null
-  },
-  "2027-02-20": {
-   "ocup": 0.0584,
-   "final_ano_passado": 0.3186,
-   "mesma_antecedencia_ano_passado": 0.0619,
-   "ganho_7_dias": null
-  },
-  "2027-02-21": {
-   "ocup": 0.0519,
-   "final_ano_passado": 0.2404,
-   "mesma_antecedencia_ano_passado": 0.0673,
-   "ganho_7_dias": null
-  },
-  "2027-02-22": {
-   "ocup": 0.0658,
-   "final_ano_passado": 0.1905,
-   "mesma_antecedencia_ano_passado": 0.0571,
-   "ganho_7_dias": null
-  },
-  "2027-02-23": {
-   "ocup": 0.0658,
+  "2027-03-03": {
+   "ocup": 0.0473,
    "final_ano_passado": 0.1923,
    "mesma_antecedencia_ano_passado": 0.0577,
    "ganho_7_dias": null
   },
-  "2027-02-24": {
-   "ocup": 0.0658,
-   "final_ano_passado": 0.1905,
-   "mesma_antecedencia_ano_passado": 0.0571,
-   "ganho_7_dias": null
-  },
-  "2027-02-25": {
-   "ocup": 0.0658,
-   "final_ano_passado": 0.2286,
-   "mesma_antecedencia_ano_passado": 0.0571,
-   "ganho_7_dias": null
-  },
-  "2027-02-26": {
-   "ocup": 0.0526,
-   "final_ano_passado": 0.2523,
-   "mesma_antecedencia_ano_passado": 0.0374,
-   "ganho_7_dias": null
-  },
-  "2027-02-27": {
-   "ocup": 0.0461,
-   "final_ano_passado": 0.3925,
-   "mesma_antecedencia_ano_passado": 0.0374,
-   "ganho_7_dias": null
-  },
-  "2027-02-28": {
-   "ocup": 0.0329,
-   "final_ano_passado": 0.2617,
-   "mesma_antecedencia_ano_passado": 0.0374,
-   "ganho_7_dias": null
-  },
-  "2027-03-01": {
-   "ocup": 0.0473,
-   "final_ano_passado": 0.219,
-   "mesma_antecedencia_ano_passado": 0.0667,
-   "ganho_7_dias": null
-  },
-  "2027-03-02": {
-   "ocup": 0.047,
-   "final_ano_passado": 0.2091,
-   "mesma_antecedencia_ano_passado": 0.0636,
-   "ganho_7_dias": null
-  },
-  "2027-03-03": {
-   "ocup": 0.047,
-   "final_ano_passado": 0.1944,
-   "mesma_antecedencia_ano_passado": 0.0648,
-   "ganho_7_dias": null
-  },
   "2027-03-04": {
-   "ocup": 0.0541,
-   "final_ano_passado": 0.2056,
-   "mesma_antecedencia_ano_passado": 0.0654,
+   "ocup": 0.0544,
+   "final_ano_passado": 0.2039,
+   "mesma_antecedencia_ano_passado": 0.0583,
    "ganho_7_dias": null
   },
   "2027-03-05": {
-   "ocup": 0.0473,
-   "final_ano_passado": 0.2883,
-   "mesma_antecedencia_ano_passado": 0.0631,
-   "ganho_7_dias": null
-  },
-  "2027-03-06": {
-   "ocup": 0.0473,
-   "final_ano_passado": 0.3619,
-   "mesma_antecedencia_ano_passado": 0.0667,
-   "ganho_7_dias": null
-  },
-  "2027-03-07": {
-   "ocup": 0.0473,
-   "final_ano_passado": 0.2075,
-   "mesma_antecedencia_ano_passado": 0.066,
-   "ganho_7_dias": null
-  },
-  "2027-03-08": {
-   "ocup": 0.0473,
-   "final_ano_passado": 0.1682,
-   "mesma_antecedencia_ano_passado": 0.0654,
-   "ganho_7_dias": null
-  },
-  "2027-03-09": {
-   "ocup": 0.0342,
-   "final_ano_passado": 0.1792,
-   "mesma_antecedencia_ano_passado": 0.0566,
-   "ganho_7_dias": null
-  },
-  "2027-03-10": {
-   "ocup": 0.0276,
-   "final_ano_passado": 0.2056,
+   "ocup": 0.0476,
+   "final_ano_passado": 0.2804,
    "mesma_antecedencia_ano_passado": 0.0561,
    "ganho_7_dias": null
   },
+  "2027-03-06": {
+   "ocup": 0.0476,
+   "final_ano_passado": 0.3564,
+   "mesma_antecedencia_ano_passado": 0.0594,
+   "ganho_7_dias": null
+  },
+  "2027-03-07": {
+   "ocup": 0.0476,
+   "final_ano_passado": 0.2039,
+   "mesma_antecedencia_ano_passado": 0.0583,
+   "ganho_7_dias": null
+  },
+  "2027-03-08": {
+   "ocup": 0.0476,
+   "final_ano_passado": 0.165,
+   "mesma_antecedencia_ano_passado": 0.0583,
+   "ganho_7_dias": null
+  },
+  "2027-03-09": {
+   "ocup": 0.0345,
+   "final_ano_passado": 0.1765,
+   "mesma_antecedencia_ano_passado": 0.049,
+   "ganho_7_dias": null
+  },
+  "2027-03-10": {
+   "ocup": 0.0278,
+   "final_ano_passado": 0.1942,
+   "mesma_antecedencia_ano_passado": 0.0485,
+   "ganho_7_dias": null
+  },
   "2027-03-11": {
-   "ocup": 0.0274,
-   "final_ano_passado": 0.2342,
-   "mesma_antecedencia_ano_passado": 0.0541,
+   "ocup": 0.0276,
+   "final_ano_passado": 0.2315,
+   "mesma_antecedencia_ano_passado": 0.0463,
    "ganho_7_dias": null
   },
   "2027-03-12": {
-   "ocup": 0.0205,
-   "final_ano_passado": 0.3796,
-   "mesma_antecedencia_ano_passado": 0.037,
+   "ocup": 0.0207,
+   "final_ano_passado": 0.3654,
+   "mesma_antecedencia_ano_passado": 0.0288,
    "ganho_7_dias": null
   },
   "2027-03-13": {
-   "ocup": 0.0276,
-   "final_ano_passado": 0.4722,
-   "mesma_antecedencia_ano_passado": 0.037,
+   "ocup": 0.0278,
+   "final_ano_passado": 0.4571,
+   "mesma_antecedencia_ano_passado": 0.0286,
    "ganho_7_dias": null
   },
   "2027-03-14": {
-   "ocup": 0.034,
-   "final_ano_passado": 0.2569,
-   "mesma_antecedencia_ano_passado": 0.0459,
+   "ocup": 0.0345,
+   "final_ano_passado": 0.2381,
+   "mesma_antecedencia_ano_passado": 0.0381,
    "ganho_7_dias": null
   },
   "2027-03-15": {
-   "ocup": 0.0476,
-   "final_ano_passado": 0.2286,
-   "mesma_antecedencia_ano_passado": 0.0476,
+   "ocup": 0.0483,
+   "final_ano_passado": 0.2178,
+   "mesma_antecedencia_ano_passado": 0.0396,
    "ganho_7_dias": null
   },
   "2027-03-16": {
    "ocup": 0.0414,
-   "final_ano_passado": 0.2115,
-   "mesma_antecedencia_ano_passado": 0.0481,
+   "final_ano_passado": 0.2,
+   "mesma_antecedencia_ano_passado": 0.04,
    "ganho_7_dias": null
   },
   "2027-03-17": {
    "ocup": 0.0345,
-   "final_ano_passado": 0.217,
-   "mesma_antecedencia_ano_passado": 0.0472,
+   "final_ano_passado": 0.2059,
+   "mesma_antecedencia_ano_passado": 0.0392,
    "ganho_7_dias": null
   },
   "2027-03-18": {
    "ocup": 0.0345,
-   "final_ano_passado": 0.3,
-   "mesma_antecedencia_ano_passado": 0.0455,
+   "final_ano_passado": 0.283,
+   "mesma_antecedencia_ano_passado": 0.0377,
    "ganho_7_dias": null
   },
   "2027-03-19": {
    "ocup": 0.0276,
-   "final_ano_passado": 0.4444,
-   "mesma_antecedencia_ano_passado": 0.0556,
+   "final_ano_passado": 0.4327,
+   "mesma_antecedencia_ano_passado": 0.0481,
    "ganho_7_dias": null
   },
   "2027-03-20": {
    "ocup": 0.028,
-   "final_ano_passado": 0.4425,
-   "mesma_antecedencia_ano_passado": 0.0531,
+   "final_ano_passado": 0.4312,
+   "mesma_antecedencia_ano_passado": 0.0459,
    "ganho_7_dias": null
   },
   "2027-03-21": {
    "ocup": 0.0207,
-   "final_ano_passado": 0.2952,
-   "mesma_antecedencia_ano_passado": 0.0381,
+   "final_ano_passado": 0.2871,
+   "mesma_antecedencia_ano_passado": 0.0297,
    "ganho_7_dias": null
   },
   "2027-03-22": {
    "ocup": 0.0282,
-   "final_ano_passado": 0.2336,
-   "mesma_antecedencia_ano_passado": 0.0374,
+   "final_ano_passado": 0.2233,
+   "mesma_antecedencia_ano_passado": 0.0291,
    "ganho_7_dias": null
   },
   "2027-03-23": {
    "ocup": 0.0282,
-   "final_ano_passado": 0.2476,
-   "mesma_antecedencia_ano_passado": 0.0381,
+   "final_ano_passado": 0.2376,
+   "mesma_antecedencia_ano_passado": 0.0297,
    "ganho_7_dias": null
   },
   "2027-03-24": {
    "ocup": 0.0355,
-   "final_ano_passado": 0.2075,
-   "mesma_antecedencia_ano_passado": 0.0377,
+   "final_ano_passado": 0.1961,
+   "mesma_antecedencia_ano_passado": 0.0294,
    "ganho_7_dias": null
   },
   "2027-03-25": {
    "ocup": 0.0511,
-   "final_ano_passado": 0.2621,
-   "mesma_antecedencia_ano_passado": 0.0388,
+   "final_ano_passado": 0.2673,
+   "mesma_antecedencia_ano_passado": 0.0396,
    "ganho_7_dias": null
   },
   "2027-03-26": {
-   "ocup": 0.0682,
-   "final_ano_passado": 0.381,
-   "mesma_antecedencia_ano_passado": 0.0476,
+   "ocup": 0.0677,
+   "final_ano_passado": 0.3824,
+   "mesma_antecedencia_ano_passado": 0.049,
    "ganho_7_dias": null
   },
   "2027-03-27": {
-   "ocup": 0.0709,
-   "final_ano_passado": 0.4369,
-   "mesma_antecedencia_ano_passado": 0.0485,
+   "ocup": 0.0703,
+   "final_ano_passado": 0.4356,
+   "mesma_antecedencia_ano_passado": 0.0495,
    "ganho_7_dias": null
   },
   "2027-03-28": {
-   "ocup": 0.0397,
-   "final_ano_passado": 0.2547,
-   "mesma_antecedencia_ano_passado": 0.0283,
+   "ocup": 0.04,
+   "final_ano_passado": 0.2621,
+   "mesma_antecedencia_ano_passado": 0.0291,
    "ganho_7_dias": null
   },
   "2027-03-29": {
-   "ocup": 0.032,
-   "final_ano_passado": 0.1442,
-   "mesma_antecedencia_ano_passado": 0.0288,
+   "ocup": 0.0325,
+   "final_ano_passado": 0.1485,
+   "mesma_antecedencia_ano_passado": 0.0297,
    "ganho_7_dias": null
   },
   "2027-03-30": {
-   "ocup": 0.032,
-   "final_ano_passado": 0.1333,
-   "mesma_antecedencia_ano_passado": 0.0286,
+   "ocup": 0.0325,
+   "final_ano_passado": 0.1275,
+   "mesma_antecedencia_ano_passado": 0.0294,
    "ganho_7_dias": null
   },
   "2027-03-31": {
-   "ocup": 0.032,
-   "final_ano_passado": 0.2037,
-   "mesma_antecedencia_ano_passado": 0.0093,
+   "ocup": 0.0325,
+   "final_ano_passado": 0.1981,
+   "mesma_antecedencia_ano_passado": 0.0094,
    "ganho_7_dias": null
   },
   "2027-04-01": {
-   "ocup": 0.0328,
-   "final_ano_passado": 0.3826,
-   "mesma_antecedencia_ano_passado": 0.0261,
-   "ganho_7_dias": null
-  },
-  "2027-04-02": {
-   "ocup": 0.041,
-   "final_ano_passado": 0.6182,
-   "mesma_antecedencia_ano_passado": 0.0364,
-   "ganho_7_dias": null
-  },
-  "2027-04-03": {
-   "ocup": 0.041,
-   "final_ano_passado": 0.5929,
-   "mesma_antecedencia_ano_passado": 0.0354,
-   "ganho_7_dias": null
-  },
-  "2027-04-04": {
-   "ocup": 0.041,
-   "final_ano_passado": 0.3421,
-   "mesma_antecedencia_ano_passado": 0.0439,
-   "ganho_7_dias": null
-  },
-  "2027-04-05": {
-   "ocup": 0.0328,
-   "final_ano_passado": 0.211,
-   "mesma_antecedencia_ano_passado": 0.0367,
-   "ganho_7_dias": null
-  },
-  "2027-04-06": {
-   "ocup": 0.0328,
-   "final_ano_passado": 0.213,
-   "mesma_antecedencia_ano_passado": 0.0278,
-   "ganho_7_dias": null
-  },
-  "2027-04-07": {
-   "ocup": 0.0325,
-   "final_ano_passado": 0.2407,
-   "mesma_antecedencia_ano_passado": 0.0278,
-   "ganho_7_dias": null
-  },
-  "2027-04-08": {
-   "ocup": 0.0325,
-   "final_ano_passado": 0.2832,
-   "mesma_antecedencia_ano_passado": 0.0265,
-   "ganho_7_dias": null
-  },
-  "2027-04-09": {
-   "ocup": 0.0328,
-   "final_ano_passado": 0.4732,
+   "ocup": 0.0333,
+   "final_ano_passado": 0.3929,
    "mesma_antecedencia_ano_passado": 0.0268,
    "ganho_7_dias": null
   },
-  "2027-04-10": {
-   "ocup": 0.0328,
-   "final_ano_passado": 0.5794,
-   "mesma_antecedencia_ano_passado": 0.028,
+  "2027-04-02": {
+   "ocup": 0.0417,
+   "final_ano_passado": 0.6204,
+   "mesma_antecedencia_ano_passado": 0.037,
    "ganho_7_dias": null
   },
-  "2027-04-11": {
-   "ocup": 0.0325,
-   "final_ano_passado": 0.3303,
+  "2027-04-03": {
+   "ocup": 0.0417,
+   "final_ano_passado": 0.5909,
+   "mesma_antecedencia_ano_passado": 0.0364,
+   "ganho_7_dias": null
+  },
+  "2027-04-04": {
+   "ocup": 0.0417,
+   "final_ano_passado": 0.3514,
+   "mesma_antecedencia_ano_passado": 0.045,
+   "ganho_7_dias": null
+  },
+  "2027-04-05": {
+   "ocup": 0.0333,
+   "final_ano_passado": 0.217,
+   "mesma_antecedencia_ano_passado": 0.0377,
+   "ganho_7_dias": null
+  },
+  "2027-04-06": {
+   "ocup": 0.0333,
+   "final_ano_passado": 0.219,
+   "mesma_antecedencia_ano_passado": 0.0286,
+   "ganho_7_dias": null
+  },
+  "2027-04-07": {
+   "ocup": 0.0331,
+   "final_ano_passado": 0.2381,
+   "mesma_antecedencia_ano_passado": 0.0286,
+   "ganho_7_dias": null
+  },
+  "2027-04-08": {
+   "ocup": 0.0333,
+   "final_ano_passado": 0.2818,
+   "mesma_antecedencia_ano_passado": 0.0273,
+   "ganho_7_dias": null
+  },
+  "2027-04-09": {
+   "ocup": 0.0336,
+   "final_ano_passado": 0.4679,
    "mesma_antecedencia_ano_passado": 0.0275,
    "ganho_7_dias": null
   },
-  "2027-04-12": {
-   "ocup": 0.0323,
-   "final_ano_passado": 0.1852,
-   "mesma_antecedencia_ano_passado": 0.0278,
+  "2027-04-10": {
+   "ocup": 0.0336,
+   "final_ano_passado": 0.5714,
+   "mesma_antecedencia_ano_passado": 0.0286,
    "ganho_7_dias": null
   },
-  "2027-04-13": {
-   "ocup": 0.0323,
-   "final_ano_passado": 0.1698,
+  "2027-04-11": {
+   "ocup": 0.0331,
+   "final_ano_passado": 0.3302,
    "mesma_antecedencia_ano_passado": 0.0283,
    "ganho_7_dias": null
   },
+  "2027-04-12": {
+   "ocup": 0.041,
+   "final_ano_passado": 0.181,
+   "mesma_antecedencia_ano_passado": 0.0286,
+   "ganho_7_dias": null
+  },
+  "2027-04-13": {
+   "ocup": 0.041,
+   "final_ano_passado": 0.1748,
+   "mesma_antecedencia_ano_passado": 0.0291,
+   "ganho_7_dias": null
+  },
   "2027-04-14": {
-   "ocup": 0.0323,
-   "final_ano_passado": 0.1827,
-   "mesma_antecedencia_ano_passado": 0.0192,
+   "ocup": 0.0328,
+   "final_ano_passado": 0.1782,
+   "mesma_antecedencia_ano_passado": 0.0198,
    "ganho_7_dias": null
   },
   "2027-04-15": {
-   "ocup": 0.0403,
-   "final_ano_passado": 0.1869,
-   "mesma_antecedencia_ano_passado": 0.028,
+   "ocup": 0.041,
+   "final_ano_passado": 0.1923,
+   "mesma_antecedencia_ano_passado": 0.0288,
    "ganho_7_dias": null
   },
   "2027-04-16": {
-   "ocup": 0.0407,
-   "final_ano_passado": 0.4234,
-   "mesma_antecedencia_ano_passado": 0.036,
+   "ocup": 0.0413,
+   "final_ano_passado": 0.4352,
+   "mesma_antecedencia_ano_passado": 0.037,
    "ganho_7_dias": null
   },
   "2027-04-17": {
-   "ocup": 0.0325,
-   "final_ano_passado": 0.7658,
-   "mesma_antecedencia_ano_passado": 0.036,
+   "ocup": 0.0331,
+   "final_ano_passado": 0.7685,
+   "mesma_antecedencia_ano_passado": 0.037,
    "ganho_7_dias": null
   },
   "2027-04-18": {
-   "ocup": 0.0242,
-   "final_ano_passado": 0.7458,
-   "mesma_antecedencia_ano_passado": 0.0169,
-   "ganho_7_dias": null
-  },
-  "2027-04-19": {
-   "ocup": 0.0242,
-   "final_ano_passado": 0.6637,
-   "mesma_antecedencia_ano_passado": 0.0177,
-   "ganho_7_dias": null
-  },
-  "2027-04-20": {
-   "ocup": 0.0242,
-   "final_ano_passado": 0.3362,
+   "ocup": 0.0246,
+   "final_ano_passado": 0.75,
    "mesma_antecedencia_ano_passado": 0.0172,
    "ganho_7_dias": null
   },
-  "2027-04-21": {
-   "ocup": 0.0165,
-   "final_ano_passado": 0.2037,
-   "mesma_antecedencia_ano_passado": 0.0185,
+  "2027-04-19": {
+   "ocup": 0.0246,
+   "final_ano_passado": 0.6636,
+   "mesma_antecedencia_ano_passado": 0.0182,
    "ganho_7_dias": null
   },
-  "2027-04-22": {
-   "ocup": 0.0165,
-   "final_ano_passado": 0.2832,
+  "2027-04-20": {
+   "ocup": 0.0246,
+   "final_ano_passado": 0.3451,
    "mesma_antecedencia_ano_passado": 0.0177,
    "ganho_7_dias": null
   },
+  "2027-04-21": {
+   "ocup": 0.0168,
+   "final_ano_passado": 0.2095,
+   "mesma_antecedencia_ano_passado": 0.019,
+   "ganho_7_dias": null
+  },
+  "2027-04-22": {
+   "ocup": 0.0168,
+   "final_ano_passado": 0.2909,
+   "mesma_antecedencia_ano_passado": 0.0182,
+   "ganho_7_dias": null
+  },
   "2027-04-23": {
+   "ocup": 0.0172,
+   "final_ano_passado": 0.3178,
+   "mesma_antecedencia_ano_passado": 0.0093,
+   "ganho_7_dias": null
+  },
+  "2027-04-24": {
    "ocup": 0.0169,
+   "final_ano_passado": 0.4151,
+   "mesma_antecedencia_ano_passado": 0.0094,
+   "ganho_7_dias": null
+  },
+  "2027-04-25": {
+   "ocup": 0.025,
+   "final_ano_passado": 0.2523,
+   "mesma_antecedencia_ano_passado": 0.028,
+   "ganho_7_dias": null
+  },
+  "2027-04-26": {
+   "ocup": 0.0252,
+   "final_ano_passado": 0.215,
+   "mesma_antecedencia_ano_passado": 0.028,
+   "ganho_7_dias": null
+  },
+  "2027-04-27": {
+   "ocup": 0.0336,
+   "final_ano_passado": 0.1651,
+   "mesma_antecedencia_ano_passado": 0.0275,
+   "ganho_7_dias": null
+  },
+  "2027-04-28": {
+   "ocup": 0.0336,
+   "final_ano_passado": 0.2182,
+   "mesma_antecedencia_ano_passado": 0.0273,
+   "ganho_7_dias": null
+  },
+  "2027-04-29": {
+   "ocup": 0.0339,
+   "final_ano_passado": 0.4615,
+   "mesma_antecedencia_ano_passado": 0.0288,
+   "ganho_7_dias": null
+  },
+  "2027-04-30": {
+   "ocup": 0.0345,
+   "final_ano_passado": 0.8421,
+   "mesma_antecedencia_ano_passado": 0.0263,
+   "ganho_7_dias": null
+  },
+  "2027-05-01": {
+   "ocup": 0.0342,
+   "final_ano_passado": 0.8761,
+   "mesma_antecedencia_ano_passado": 0.0177,
+   "ganho_7_dias": null
+  },
+  "2027-05-02": {
+   "ocup": 0.0351,
+   "final_ano_passado": 0.463,
+   "mesma_antecedencia_ano_passado": 0.0185,
+   "ganho_7_dias": null
+  },
+  "2027-05-03": {
+   "ocup": 0.0263,
+   "final_ano_passado": 0.21,
+   "mesma_antecedencia_ano_passado": 0.02,
+   "ganho_7_dias": null
+  },
+  "2027-05-04": {
+   "ocup": 0.0263,
+   "final_ano_passado": 0.23,
+   "mesma_antecedencia_ano_passado": 0.02,
+   "ganho_7_dias": null
+  },
+  "2027-05-05": {
+   "ocup": 0.0263,
+   "final_ano_passado": 0.1875,
+   "mesma_antecedencia_ano_passado": 0.0179,
+   "ganho_7_dias": null
+  },
+  "2027-05-06": {
+   "ocup": 0.0263,
+   "final_ano_passado": 0.2,
+   "mesma_antecedencia_ano_passado": 0.019,
+   "ganho_7_dias": null
+  },
+  "2027-05-07": {
+   "ocup": 0.027,
+   "final_ano_passado": 0.3063,
+   "mesma_antecedencia_ano_passado": 0.018,
+   "ganho_7_dias": null
+  },
+  "2027-05-08": {
+   "ocup": 0.0265,
+   "final_ano_passado": 0.422,
+   "mesma_antecedencia_ano_passado": 0.0183,
+   "ganho_7_dias": null
+  },
+  "2027-05-09": {
+   "ocup": 0.0348,
+   "final_ano_passado": 0.3036,
+   "mesma_antecedencia_ano_passado": 0.0089,
+   "ganho_7_dias": null
+  },
+  "2027-05-10": {
+   "ocup": 0.0345,
+   "final_ano_passado": 0.2523,
+   "mesma_antecedencia_ano_passado": 0.0093,
+   "ganho_7_dias": null
+  },
+  "2027-05-11": {
+   "ocup": 0.0345,
+   "final_ano_passado": 0.2105,
+   "mesma_antecedencia_ano_passado": 0.0088,
+   "ganho_7_dias": null
+  },
+  "2027-05-12": {
+   "ocup": 0.0348,
+   "final_ano_passado": 0.2364,
+   "mesma_antecedencia_ano_passado": 0.0091,
+   "ganho_7_dias": null
+  },
+  "2027-05-13": {
+   "ocup": 0.0348,
    "final_ano_passado": 0.3273,
    "mesma_antecedencia_ano_passado": 0.0091,
    "ganho_7_dias": null
   },
-  "2027-04-24": {
-   "ocup": 0.0167,
-   "final_ano_passado": 0.4128,
-   "mesma_antecedencia_ano_passado": 0.0092,
-   "ganho_7_dias": null
-  },
-  "2027-04-25": {
-   "ocup": 0.0246,
-   "final_ano_passado": 0.2455,
-   "mesma_antecedencia_ano_passado": 0.0273,
-   "ganho_7_dias": null
-  },
-  "2027-04-26": {
-   "ocup": 0.0248,
-   "final_ano_passado": 0.2091,
-   "mesma_antecedencia_ano_passado": 0.0273,
-   "ganho_7_dias": null
-  },
-  "2027-04-27": {
-   "ocup": 0.0331,
-   "final_ano_passado": 0.1696,
-   "mesma_antecedencia_ano_passado": 0.0268,
-   "ganho_7_dias": null
-  },
-  "2027-04-28": {
-   "ocup": 0.0331,
-   "final_ano_passado": 0.2212,
-   "mesma_antecedencia_ano_passado": 0.0265,
-   "ganho_7_dias": null
-  },
-  "2027-04-29": {
-   "ocup": 0.0333,
-   "final_ano_passado": 0.4579,
-   "mesma_antecedencia_ano_passado": 0.028,
-   "ganho_7_dias": null
-  },
-  "2027-04-30": {
-   "ocup": 0.0339,
-   "final_ano_passado": 0.8435,
-   "mesma_antecedencia_ano_passado": 0.0261,
-   "ganho_7_dias": null
-  },
-  "2027-05-01": {
-   "ocup": 0.0339,
-   "final_ano_passado": 0.8696,
-   "mesma_antecedencia_ano_passado": 0.0174,
-   "ganho_7_dias": null
-  },
-  "2027-05-02": {
-   "ocup": 0.0342,
-   "final_ano_passado": 0.4505,
-   "mesma_antecedencia_ano_passado": 0.018,
-   "ganho_7_dias": null
-  },
-  "2027-05-03": {
-   "ocup": 0.0256,
-   "final_ano_passado": 0.2039,
-   "mesma_antecedencia_ano_passado": 0.0194,
-   "ganho_7_dias": null
-  },
-  "2027-05-04": {
-   "ocup": 0.0256,
-   "final_ano_passado": 0.2233,
-   "mesma_antecedencia_ano_passado": 0.0194,
-   "ganho_7_dias": null
-  },
-  "2027-05-05": {
-   "ocup": 0.0256,
-   "final_ano_passado": 0.1826,
-   "mesma_antecedencia_ano_passado": 0.0174,
-   "ganho_7_dias": null
-  },
-  "2027-05-06": {
-   "ocup": 0.0256,
-   "final_ano_passado": 0.1944,
-   "mesma_antecedencia_ano_passado": 0.0185,
-   "ganho_7_dias": null
-  },
-  "2027-05-07": {
-   "ocup": 0.0263,
-   "final_ano_passado": 0.307,
-   "mesma_antecedencia_ano_passado": 0.0175,
-   "ganho_7_dias": null
-  },
-  "2027-05-08": {
-   "ocup": 0.0259,
-   "final_ano_passado": 0.4196,
-   "mesma_antecedencia_ano_passado": 0.0179,
-   "ganho_7_dias": null
-  },
-  "2027-05-09": {
-   "ocup": 0.0339,
-   "final_ano_passado": 0.2982,
-   "mesma_antecedencia_ano_passado": 0.0088,
-   "ganho_7_dias": null
-  },
-  "2027-05-10": {
-   "ocup": 0.0336,
-   "final_ano_passado": 0.2545,
+  "2027-05-14": {
+   "ocup": 0.0354,
+   "final_ano_passado": 0.5909,
    "mesma_antecedencia_ano_passado": 0.0091,
    "ganho_7_dias": null
   },
-  "2027-05-11": {
-   "ocup": 0.0336,
-   "final_ano_passado": 0.2137,
-   "mesma_antecedencia_ano_passado": 0.0085,
-   "ganho_7_dias": null
-  },
-  "2027-05-12": {
-   "ocup": 0.0339,
-   "final_ano_passado": 0.2301,
-   "mesma_antecedencia_ano_passado": 0.0088,
-   "ganho_7_dias": null
-  },
-  "2027-05-13": {
-   "ocup": 0.0339,
-   "final_ano_passado": 0.3363,
-   "mesma_antecedencia_ano_passado": 0.0088,
-   "ganho_7_dias": null
-  },
-  "2027-05-14": {
-   "ocup": 0.0345,
-   "final_ano_passado": 0.5841,
-   "mesma_antecedencia_ano_passado": 0.0088,
-   "ganho_7_dias": null
-  },
   "2027-05-15": {
-   "ocup": 0.0431,
-   "final_ano_passado": 0.7345,
-   "mesma_antecedencia_ano_passado": 0.0088,
+   "ocup": 0.0442,
+   "final_ano_passado": 0.7273,
+   "mesma_antecedencia_ano_passado": 0.0091,
    "ganho_7_dias": null
   },
   "2027-05-16": {
-   "ocup": 0.0504,
-   "final_ano_passado": 0.4609,
-   "mesma_antecedencia_ano_passado": 0.0174,
+   "ocup": 0.0513,
+   "final_ano_passado": 0.4554,
+   "mesma_antecedencia_ano_passado": 0.0179,
    "ganho_7_dias": null
   },
   "2027-05-17": {
-   "ocup": 0.042,
-   "final_ano_passado": 0.2672,
-   "mesma_antecedencia_ano_passado": 0.0172,
-   "ganho_7_dias": null
-  },
-  "2027-05-18": {
-   "ocup": 0.042,
-   "final_ano_passado": 0.2389,
+   "ocup": 0.0431,
+   "final_ano_passado": 0.2655,
    "mesma_antecedencia_ano_passado": 0.0177,
    "ganho_7_dias": null
   },
+  "2027-05-18": {
+   "ocup": 0.0431,
+   "final_ano_passado": 0.2455,
+   "mesma_antecedencia_ano_passado": 0.0182,
+   "ganho_7_dias": null
+  },
   "2027-05-19": {
-   "ocup": 0.0339,
-   "final_ano_passado": 0.2845,
-   "mesma_antecedencia_ano_passado": 0.0172,
+   "ocup": 0.0348,
+   "final_ano_passado": 0.2832,
+   "mesma_antecedencia_ano_passado": 0.0177,
    "ganho_7_dias": null
   },
   "2027-05-20": {
-   "ocup": 0.0256,
-   "final_ano_passado": 0.3158,
-   "mesma_antecedencia_ano_passado": 0.0175,
+   "ocup": 0.0263,
+   "final_ano_passado": 0.3243,
+   "mesma_antecedencia_ano_passado": 0.018,
    "ganho_7_dias": null
   },
   "2027-05-21": {
-   "ocup": 0.0261,
-   "final_ano_passado": 0.5378,
-   "mesma_antecedencia_ano_passado": 0.0168,
+   "ocup": 0.0268,
+   "final_ano_passado": 0.5345,
+   "mesma_antecedencia_ano_passado": 0.0172,
    "ganho_7_dias": null
   },
   "2027-05-22": {
-   "ocup": 0.0175,
-   "final_ano_passado": 0.6891,
-   "mesma_antecedencia_ano_passado": 0.0168,
+   "ocup": 0.018,
+   "final_ano_passado": 0.681,
+   "mesma_antecedencia_ano_passado": 0.0172,
    "ganho_7_dias": null
   },
   "2027-05-23": {
-   "ocup": 0.0174,
+   "ocup": 0.0179,
    "final_ano_passado": 0.4414,
    "mesma_antecedencia_ano_passado": 0.036,
    "ganho_7_dias": null
   },
   "2027-05-24": {
-   "ocup": 0.0171,
-   "final_ano_passado": 0.3496,
-   "mesma_antecedencia_ano_passado": 0.0325,
-   "ganho_7_dias": null
-  },
-  "2027-05-25": {
-   "ocup": 0.0171,
-   "final_ano_passado": 0.2833,
+   "ocup": 0.0175,
+   "final_ano_passado": 0.3583,
    "mesma_antecedencia_ano_passado": 0.0333,
    "ganho_7_dias": null
   },
+  "2027-05-25": {
+   "ocup": 0.0175,
+   "final_ano_passado": 0.2906,
+   "mesma_antecedencia_ano_passado": 0.0342,
+   "ganho_7_dias": null
+  },
   "2027-05-26": {
-   "ocup": 0.0331,
-   "final_ano_passado": 0.2931,
-   "mesma_antecedencia_ano_passado": 0.0345,
+   "ocup": 0.0339,
+   "final_ano_passado": 0.3009,
+   "mesma_antecedencia_ano_passado": 0.0354,
    "ganho_7_dias": null
   },
   "2027-05-27": {
-   "ocup": 0.0413,
-   "final_ano_passado": 0.3252,
-   "mesma_antecedencia_ano_passado": 0.0325,
+   "ocup": 0.0424,
+   "final_ano_passado": 0.3333,
+   "mesma_antecedencia_ano_passado": 0.0333,
    "ganho_7_dias": null
   },
   "2027-05-28": {
-   "ocup": 0.05,
-   "final_ano_passado": 0.6441,
-   "mesma_antecedencia_ano_passado": 0.0339,
+   "ocup": 0.0513,
+   "final_ano_passado": 0.6522,
+   "mesma_antecedencia_ano_passado": 0.0348,
    "ganho_7_dias": null
   },
   "2027-05-29": {
-   "ocup": 0.05,
-   "final_ano_passado": 0.7731,
-   "mesma_antecedencia_ano_passado": 0.0336,
+   "ocup": 0.0513,
+   "final_ano_passado": 0.7672,
+   "mesma_antecedencia_ano_passado": 0.0345,
    "ganho_7_dias": null
   },
   "2027-05-30": {
-   "ocup": 0.0246,
-   "final_ano_passado": 0.4153,
-   "mesma_antecedencia_ano_passado": 0.0254,
+   "ocup": 0.0252,
+   "final_ano_passado": 0.4138,
+   "mesma_antecedencia_ano_passado": 0.0259,
    "ganho_7_dias": null
   },
   "2027-05-31": {
-   "ocup": 0.0244,
-   "final_ano_passado": 0.2562,
-   "mesma_antecedencia_ano_passado": 0.0248,
+   "ocup": 0.025,
+   "final_ano_passado": 0.2542,
+   "mesma_antecedencia_ano_passado": 0.0254,
    "ganho_7_dias": null
   },
   "2027-06-01": {
-   "ocup": 0.0252,
-   "final_ano_passado": 0.254,
-   "mesma_antecedencia_ano_passado": 0.0238,
+   "ocup": 0.0259,
+   "final_ano_passado": 0.2602,
+   "mesma_antecedencia_ano_passado": 0.0244,
    "ganho_7_dias": null
   },
   "2027-06-02": {
-   "ocup": 0.0252,
-   "final_ano_passado": 0.528,
-   "mesma_antecedencia_ano_passado": 0.04,
+   "ocup": 0.0259,
+   "final_ano_passado": 0.5285,
+   "mesma_antecedencia_ano_passado": 0.0407,
    "ganho_7_dias": null
   },
   "2027-06-03": {
-   "ocup": 0.0336,
-   "final_ano_passado": 0.9237,
-   "mesma_antecedencia_ano_passado": 0.0305,
+   "ocup": 0.0345,
+   "final_ano_passado": 0.9375,
+   "mesma_antecedencia_ano_passado": 0.0312,
    "ganho_7_dias": null
   },
   "2027-06-04": {
-   "ocup": 0.0254,
-   "final_ano_passado": 0.969,
-   "mesma_antecedencia_ano_passado": 0.031,
+   "ocup": 0.0261,
+   "final_ano_passado": 0.9685,
+   "mesma_antecedencia_ano_passado": 0.0315,
    "ganho_7_dias": null
   },
   "2027-06-05": {
-   "ocup": 0.0254,
-   "final_ano_passado": 0.9603,
-   "mesma_antecedencia_ano_passado": 0.0317,
+   "ocup": 0.0261,
+   "final_ano_passado": 0.9597,
+   "mesma_antecedencia_ano_passado": 0.0323,
    "ganho_7_dias": null
   },
   "2027-06-06": {
-   "ocup": 0.0246,
-   "final_ano_passado": 0.4677,
-   "mesma_antecedencia_ano_passado": 0.0242,
+   "ocup": 0.0252,
+   "final_ano_passado": 0.4715,
+   "mesma_antecedencia_ano_passado": 0.0244,
    "ganho_7_dias": null
   },
   "2027-06-07": {
-   "ocup": 0.0244,
-   "final_ano_passado": 0.2857,
-   "mesma_antecedencia_ano_passado": 0.0159,
+   "ocup": 0.025,
+   "final_ano_passado": 0.2927,
+   "mesma_antecedencia_ano_passado": 0.0163,
    "ganho_7_dias": null
   },
   "2027-06-08": {
-   "ocup": 0.0244,
-   "final_ano_passado": 0.281,
-   "mesma_antecedencia_ano_passado": 0.0083,
+   "ocup": 0.025,
+   "final_ano_passado": 0.2773,
+   "mesma_antecedencia_ano_passado": 0.0084,
    "ganho_7_dias": null
   },
   "2027-06-09": {
-   "ocup": 0.0244,
-   "final_ano_passado": 0.2984,
-   "mesma_antecedencia_ano_passado": 0.0081,
+   "ocup": 0.025,
+   "final_ano_passado": 0.3033,
+   "mesma_antecedencia_ano_passado": 0.0082,
    "ganho_7_dias": null
   },
   "2027-06-10": {
-   "ocup": 0.0317,
-   "final_ano_passado": 0.4683,
-   "mesma_antecedencia_ano_passado": 0.0079,
+   "ocup": 0.0325,
+   "final_ano_passado": 0.4634,
+   "mesma_antecedencia_ano_passado": 0.0081,
    "ganho_7_dias": null
   },
   "2027-06-11": {
-   "ocup": 0.032,
-   "final_ano_passado": 0.8254,
-   "mesma_antecedencia_ano_passado": 0.0079,
+   "ocup": 0.0328,
+   "final_ano_passado": 0.8293,
+   "mesma_antecedencia_ano_passado": 0.0081,
    "ganho_7_dias": null
   },
   "2027-06-12": {
-   "ocup": 0.032,
-   "final_ano_passado": 0.8651,
-   "mesma_antecedencia_ano_passado": 0.0159,
+   "ocup": 0.0328,
+   "final_ano_passado": 0.8699,
+   "mesma_antecedencia_ano_passado": 0.0163,
    "ganho_7_dias": null
   },
   "2027-06-13": {
-   "ocup": 0.0244,
-   "final_ano_passado": 0.4567,
-   "mesma_antecedencia_ano_passado": 0.0157,
+   "ocup": 0.025,
+   "final_ano_passado": 0.4472,
+   "mesma_antecedencia_ano_passado": 0.0163,
    "ganho_7_dias": null
   },
   "2027-06-14": {
-   "ocup": 0.0242,
-   "final_ano_passado": 0.3465,
-   "mesma_antecedencia_ano_passado": 0.0079,
+   "ocup": 0.0248,
+   "final_ano_passado": 0.3496,
+   "mesma_antecedencia_ano_passado": 0.0081,
    "ganho_7_dias": null
   },
   "2027-06-15": {
-   "ocup": 0.0244,
-   "final_ano_passado": 0.3282,
-   "mesma_antecedencia_ano_passado": 0.0076,
+   "ocup": 0.0248,
+   "final_ano_passado": 0.3307,
+   "mesma_antecedencia_ano_passado": 0.0079,
    "ganho_7_dias": null
   },
   "2027-06-16": {
-   "ocup": 0.0246,
-   "final_ano_passado": 0.3485,
-   "mesma_antecedencia_ano_passado": 0.0076,
+   "ocup": 0.025,
+   "final_ano_passado": 0.3516,
+   "mesma_antecedencia_ano_passado": 0.0078,
    "ganho_7_dias": null
   },
   "2027-06-17": {
-   "ocup": 0.0252,
-   "final_ano_passado": 0.365,
-   "mesma_antecedencia_ano_passado": 0.0073,
+   "ocup": 0.0256,
+   "final_ano_passado": 0.3684,
+   "mesma_antecedencia_ano_passado": 0.0075,
    "ganho_7_dias": null
   },
   "2027-06-18": {
-   "ocup": 0.0175,
-   "final_ano_passado": 0.6349,
-   "mesma_antecedencia_ano_passado": 0.0079,
+   "ocup": 0.0177,
+   "final_ano_passado": 0.6393,
+   "mesma_antecedencia_ano_passado": 0.0082,
    "ganho_7_dias": null
   },
   "2027-06-19": {
    "ocup": 0.0177,
-   "final_ano_passado": 0.7008,
-   "mesma_antecedencia_ano_passado": 0.0079,
+   "final_ano_passado": 0.6992,
+   "mesma_antecedencia_ano_passado": 0.0081,
    "ganho_7_dias": null
   },
   "2027-06-20": {
-   "ocup": 0.0442,
-   "final_ano_passado": 0.3769,
-   "mesma_antecedencia_ano_passado": 0.0077,
-   "ganho_7_dias": null
-  },
-  "2027-06-21": {
-   "ocup": 0.045,
-   "final_ano_passado": 0.3465,
+   "ocup": 0.0439,
+   "final_ano_passado": 0.3651,
    "mesma_antecedencia_ano_passado": 0.0079,
    "ganho_7_dias": null
   },
+  "2027-06-21": {
+   "ocup": 0.0442,
+   "final_ano_passado": 0.3333,
+   "mesma_antecedencia_ano_passado": 0.0081,
+   "ganho_7_dias": null
+  },
   "2027-06-22": {
-   "ocup": 0.0463,
-   "final_ano_passado": 0.3285,
-   "mesma_antecedencia_ano_passado": 0.0073,
+   "ocup": 0.0455,
+   "final_ano_passado": 0.3233,
+   "mesma_antecedencia_ano_passado": 0.0075,
    "ganho_7_dias": null
   },
   "2027-06-23": {
-   "ocup": 0.0467,
-   "final_ano_passado": 0.3359,
-   "mesma_antecedencia_ano_passado": 0.0078,
+   "ocup": 0.0459,
+   "final_ano_passado": 0.3387,
+   "mesma_antecedencia_ano_passado": 0.0081,
    "ganho_7_dias": null
   },
   "2027-06-24": {
-   "ocup": 0.0467,
-   "final_ano_passado": 0.3723,
-   "mesma_antecedencia_ano_passado": 0.0073,
+   "ocup": 0.0459,
+   "final_ano_passado": 0.3731,
+   "mesma_antecedencia_ano_passado": 0.0075,
    "ganho_7_dias": null
   },
   "2027-06-25": {
-   "ocup": 0.0377,
-   "final_ano_passado": 0.5588,
-   "mesma_antecedencia_ano_passado": 0.0074,
+   "ocup": 0.0374,
+   "final_ano_passado": 0.5606,
+   "mesma_antecedencia_ano_passado": 0.0076,
    "ganho_7_dias": null
   },
   "2027-06-26": {
-   "ocup": 0.0377,
-   "final_ano_passado": 0.6894,
-   "mesma_antecedencia_ano_passado": 0.0076,
+   "ocup": 0.0385,
+   "final_ano_passado": 0.6875,
+   "mesma_antecedencia_ano_passado": 0.0078,
    "ganho_7_dias": null
   },
   "2027-06-27": {
-   "ocup": 0.0381,
-   "final_ano_passado": 0.4706,
-   "mesma_antecedencia_ano_passado": 0.0147,
+   "ocup": 0.0388,
+   "final_ano_passado": 0.4621,
+   "mesma_antecedencia_ano_passado": 0.0152,
    "ganho_7_dias": null
   },
   "2027-06-28": {
-   "ocup": 0.0288,
-   "final_ano_passado": 0.3926,
-   "mesma_antecedencia_ano_passado": 0.0148,
+   "ocup": 0.0294,
+   "final_ano_passado": 0.3864,
+   "mesma_antecedencia_ano_passado": 0.0152,
    "ganho_7_dias": null
   },
   "2027-06-29": {
-   "ocup": 0.0288,
-   "final_ano_passado": 0.3511,
-   "mesma_antecedencia_ano_passado": 0.0153,
+   "ocup": 0.0294,
+   "final_ano_passado": 0.3465,
+   "mesma_antecedencia_ano_passado": 0.0157,
    "ganho_7_dias": null
   },
   "2027-06-30": {
-   "ocup": 0.0288,
-   "final_ano_passado": 0.3939,
-   "mesma_antecedencia_ano_passado": 0.0227,
+   "ocup": 0.0294,
+   "final_ano_passado": 0.3906,
+   "mesma_antecedencia_ano_passado": 0.0234,
    "ganho_7_dias": null
   },
   "2027-07-01": {
-   "ocup": 0.0385,
-   "final_ano_passado": 0.3551,
-   "mesma_antecedencia_ano_passado": 0.0217,
+   "ocup": 0.0392,
+   "final_ano_passado": 0.3556,
+   "mesma_antecedencia_ano_passado": 0.0222,
    "ganho_7_dias": null
   },
   "2027-07-02": {
-   "ocup": 0.0481,
-   "final_ano_passado": 0.5522,
-   "mesma_antecedencia_ano_passado": 0.0149,
+   "ocup": 0.049,
+   "final_ano_passado": 0.5615,
+   "mesma_antecedencia_ano_passado": 0.0154,
    "ganho_7_dias": null
   },
   "2027-07-03": {
-   "ocup": 0.0481,
-   "final_ano_passado": 0.6316,
-   "mesma_antecedencia_ano_passado": 0.015,
+   "ocup": 0.049,
+   "final_ano_passado": 0.6336,
+   "mesma_antecedencia_ano_passado": 0.0153,
    "ganho_7_dias": null
   },
   "2027-07-04": {
-   "ocup": 0.0472,
-   "final_ano_passado": 0.4504,
-   "mesma_antecedencia_ano_passado": 0.0076,
+   "ocup": 0.0481,
+   "final_ano_passado": 0.4567,
+   "mesma_antecedencia_ano_passado": 0.0079,
    "ganho_7_dias": null
   },
   "2027-07-05": {
-   "ocup": 0.0381,
-   "final_ano_passado": 0.4615,
-   "mesma_antecedencia_ano_passado": 0.0077,
+   "ocup": 0.0388,
+   "final_ano_passado": 0.4603,
+   "mesma_antecedencia_ano_passado": 0.0079,
    "ganho_7_dias": null
   },
   "2027-07-06": {
-   "ocup": 0.0381,
-   "final_ano_passado": 0.4783,
-   "mesma_antecedencia_ano_passado": 0.0072,
-   "ganho_7_dias": null
-  },
-  "2027-07-07": {
-   "ocup": 0.0381,
-   "final_ano_passado": 0.5401,
-   "mesma_antecedencia_ano_passado": 0.0073,
-   "ganho_7_dias": null
-  },
-  "2027-07-08": {
-   "ocup": 0.0476,
-   "final_ano_passado": 0.8045,
-   "mesma_antecedencia_ano_passado": 0.015,
-   "ganho_7_dias": null
-  },
-  "2027-07-09": {
-   "ocup": 0.0476,
-   "final_ano_passado": 0.9485,
-   "mesma_antecedencia_ano_passado": 0.0147,
-   "ganho_7_dias": null
-  },
-  "2027-07-10": {
-   "ocup": 0.0476,
-   "final_ano_passado": 0.9185,
-   "mesma_antecedencia_ano_passado": 0.0148,
-   "ganho_7_dias": null
-  },
-  "2027-07-11": {
    "ocup": 0.0388,
-   "final_ano_passado": 0.5075,
-   "mesma_antecedencia_ano_passado": 0.0075,
-   "ganho_7_dias": null
-  },
-  "2027-07-12": {
-   "ocup": 0.0485,
-   "final_ano_passado": 0.5896,
-   "mesma_antecedencia_ano_passado": 0.0224,
-   "ganho_7_dias": null
-  },
-  "2027-07-13": {
-   "ocup": 0.0485,
-   "final_ano_passado": 0.6444,
-   "mesma_antecedencia_ano_passado": 0.0296,
-   "ganho_7_dias": null
-  },
-  "2027-07-14": {
-   "ocup": 0.0291,
-   "final_ano_passado": 0.7,
-   "mesma_antecedencia_ano_passado": 0.0357,
-   "ganho_7_dias": null
-  },
-  "2027-07-15": {
-   "ocup": 0.0388,
-   "final_ano_passado": 0.7518,
-   "mesma_antecedencia_ano_passado": 0.0365,
-   "ganho_7_dias": null
-  },
-  "2027-07-16": {
-   "ocup": 0.0388,
-   "final_ano_passado": 0.854,
-   "mesma_antecedencia_ano_passado": 0.0365,
-   "ganho_7_dias": null
-  },
-  "2027-07-17": {
-   "ocup": 0.0388,
-   "final_ano_passado": 0.9191,
-   "mesma_antecedencia_ano_passado": 0.0294,
-   "ganho_7_dias": null
-  },
-  "2027-07-18": {
-   "ocup": 0.0288,
-   "final_ano_passado": 0.5929,
-   "mesma_antecedencia_ano_passado": 0.0143,
-   "ganho_7_dias": null
-  },
-  "2027-07-19": {
-   "ocup": 0.0385,
-   "final_ano_passado": 0.5833,
-   "mesma_antecedencia_ano_passado": 0.0139,
-   "ganho_7_dias": null
-  },
-  "2027-07-20": {
-   "ocup": 0.0385,
-   "final_ano_passado": 0.6131,
-   "mesma_antecedencia_ano_passado": 0.0146,
-   "ganho_7_dias": null
-  },
-  "2027-07-21": {
-   "ocup": 0.0288,
-   "final_ano_passado": 0.6739,
-   "mesma_antecedencia_ano_passado": 0.0145,
-   "ganho_7_dias": null
-  },
-  "2027-07-22": {
-   "ocup": 0.0288,
-   "final_ano_passado": 0.7153,
-   "mesma_antecedencia_ano_passado": 0.0139,
-   "ganho_7_dias": null
-  },
-  "2027-07-23": {
-   "ocup": 0.0291,
-   "final_ano_passado": 0.7708,
-   "mesma_antecedencia_ano_passado": 0.0139,
-   "ganho_7_dias": null
-  },
-  "2027-07-24": {
-   "ocup": 0.0385,
-   "final_ano_passado": 0.8478,
-   "mesma_antecedencia_ano_passado": 0.0145,
-   "ganho_7_dias": null
-  },
-  "2027-07-25": {
-   "ocup": 0.0577,
-   "final_ano_passado": 0.5299,
-   "mesma_antecedencia_ano_passado": 0.0075,
-   "ganho_7_dias": null
-  },
-  "2027-07-26": {
-   "ocup": 0.0388,
-   "final_ano_passado": 0.4855,
-   "mesma_antecedencia_ano_passado": 0.0072,
-   "ganho_7_dias": null
-  },
-  "2027-07-27": {
-   "ocup": 0.0291,
-   "final_ano_passado": 0.4394,
-   "mesma_antecedencia_ano_passado": 0.0076,
-   "ganho_7_dias": null
-  },
-  "2027-07-28": {
-   "ocup": 0.0194,
-   "final_ano_passado": 0.3955,
-   "mesma_antecedencia_ano_passado": 0.0075,
-   "ganho_7_dias": null
-  },
-  "2027-07-29": {
-   "ocup": 0.0194,
-   "final_ano_passado": 0.4234,
-   "mesma_antecedencia_ano_passado": 0.0073,
-   "ganho_7_dias": null
-  },
-  "2027-07-30": {
-   "ocup": 0.0194,
-   "final_ano_passado": 0.5655,
-   "mesma_antecedencia_ano_passado": 0.0069,
-   "ganho_7_dias": null
-  },
-  "2027-07-31": {
-   "ocup": 0.0194,
-   "final_ano_passado": 0.6619,
-   "mesma_antecedencia_ano_passado": 0.0072,
-   "ganho_7_dias": null
-  },
-  "2027-08-01": {
-   "ocup": 0.0204,
-   "final_ano_passado": 0.3286,
-   "mesma_antecedencia_ano_passado": 0.0071,
-   "ganho_7_dias": null
-  },
-  "2027-08-02": {
-   "ocup": 0.0204,
-   "final_ano_passado": 0.2826,
-   "mesma_antecedencia_ano_passado": 0.0145,
-   "ganho_7_dias": null
-  },
-  "2027-08-03": {
-   "ocup": 0.0204,
-   "final_ano_passado": 0.2308,
-   "mesma_antecedencia_ano_passado": 0.014,
-   "ganho_7_dias": null
-  },
-  "2027-08-04": {
-   "ocup": 0.0204,
-   "final_ano_passado": 0.2095,
-   "mesma_antecedencia_ano_passado": 0.0068,
-   "ganho_7_dias": null
-  },
-  "2027-08-05": {
-   "ocup": 0.0204,
-   "final_ano_passado": 0.3358,
-   "mesma_antecedencia_ano_passado": 0.0073,
-   "ganho_7_dias": null
-  },
-  "2027-08-06": {
-   "ocup": 0.0204,
-   "final_ano_passado": 0.4667,
-   "mesma_antecedencia_ano_passado": 0.0067,
-   "ganho_7_dias": null
-  },
-  "2027-08-07": {
-   "ocup": 0.0204,
-   "final_ano_passado": 0.5035,
-   "mesma_antecedencia_ano_passado": 0.007,
-   "ganho_7_dias": null
-  },
-  "2027-08-08": {
-   "ocup": 0.0204,
-   "final_ano_passado": 0.3262,
-   "mesma_antecedencia_ano_passado": 0.0071,
-   "ganho_7_dias": null
-  },
-  "2027-08-09": {
-   "ocup": 0.0204,
-   "final_ano_passado": 0.2746,
-   "mesma_antecedencia_ano_passado": 0.007,
-   "ganho_7_dias": null
-  },
-  "2027-08-10": {
-   "ocup": 0.0204,
-   "final_ano_passado": 0.2917,
-   "mesma_antecedencia_ano_passado": 0.0069,
-   "ganho_7_dias": null
-  },
-  "2027-08-11": {
-   "ocup": 0.0204,
-   "final_ano_passado": 0.3066,
-   "mesma_antecedencia_ano_passado": 0.0073,
-   "ganho_7_dias": null
-  },
-  "2027-08-12": {
-   "ocup": 0.0202,
-   "final_ano_passado": 0.3493,
-   "mesma_antecedencia_ano_passado": 0.0068,
-   "ganho_7_dias": null
-  },
-  "2027-08-13": {
-   "ocup": 0.0202,
-   "final_ano_passado": 0.5238,
-   "mesma_antecedencia_ano_passado": 0.0068,
-   "ganho_7_dias": null
-  },
-  "2027-08-14": {
-   "ocup": 0.0202,
-   "final_ano_passado": 0.6866,
-   "mesma_antecedencia_ano_passado": 0.0075,
-   "ganho_7_dias": null
-  },
-  "2027-08-15": {
-   "ocup": 0.01,
    "final_ano_passado": 0.4701,
    "mesma_antecedencia_ano_passado": 0.0075,
    "ganho_7_dias": null
   },
-  "2027-08-16": {
-   "ocup": 0.0101,
-   "final_ano_passado": 0.3517,
-   "mesma_antecedencia_ano_passado": 0.0138,
+  "2027-07-07": {
+   "ocup": 0.0388,
+   "final_ano_passado": 0.5263,
+   "mesma_antecedencia_ano_passado": 0.0075,
    "ganho_7_dias": null
   },
-  "2027-08-17": {
-   "ocup": 0.0198,
-   "final_ano_passado": 0.2847,
-   "mesma_antecedencia_ano_passado": 0.0069,
+  "2027-07-08": {
+   "ocup": 0.0485,
+   "final_ano_passado": 0.7984,
+   "mesma_antecedencia_ano_passado": 0.0155,
    "ganho_7_dias": null
   },
-  "2027-08-18": {
+  "2027-07-09": {
+   "ocup": 0.0485,
+   "final_ano_passado": 0.947,
+   "mesma_antecedencia_ano_passado": 0.0152,
+   "ganho_7_dias": null
+  },
+  "2027-07-10": {
+   "ocup": 0.0485,
+   "final_ano_passado": 0.9237,
+   "mesma_antecedencia_ano_passado": 0.0153,
+   "ganho_7_dias": null
+  },
+  "2027-07-11": {
+   "ocup": 0.0396,
+   "final_ano_passado": 0.5077,
+   "mesma_antecedencia_ano_passado": 0.0077,
+   "ganho_7_dias": null
+  },
+  "2027-07-12": {
+   "ocup": 0.0495,
+   "final_ano_passado": 0.5846,
+   "mesma_antecedencia_ano_passado": 0.0231,
+   "ganho_7_dias": null
+  },
+  "2027-07-13": {
+   "ocup": 0.0495,
+   "final_ano_passado": 0.6439,
+   "mesma_antecedencia_ano_passado": 0.0303,
+   "ganho_7_dias": null
+  },
+  "2027-07-14": {
+   "ocup": 0.0297,
+   "final_ano_passado": 0.7059,
+   "mesma_antecedencia_ano_passado": 0.0368,
+   "ganho_7_dias": null
+  },
+  "2027-07-15": {
+   "ocup": 0.0396,
+   "final_ano_passado": 0.7463,
+   "mesma_antecedencia_ano_passado": 0.0373,
+   "ganho_7_dias": null
+  },
+  "2027-07-16": {
+   "ocup": 0.0396,
+   "final_ano_passado": 0.8571,
+   "mesma_antecedencia_ano_passado": 0.0376,
+   "ganho_7_dias": null
+  },
+  "2027-07-17": {
+   "ocup": 0.0396,
+   "final_ano_passado": 0.9318,
+   "mesma_antecedencia_ano_passado": 0.0303,
+   "ganho_7_dias": null
+  },
+  "2027-07-18": {
+   "ocup": 0.0294,
+   "final_ano_passado": 0.5839,
+   "mesma_antecedencia_ano_passado": 0.0146,
+   "ganho_7_dias": null
+  },
+  "2027-07-19": {
+   "ocup": 0.0392,
+   "final_ano_passado": 0.5786,
+   "mesma_antecedencia_ano_passado": 0.0143,
+   "ganho_7_dias": null
+  },
+  "2027-07-20": {
+   "ocup": 0.0392,
+   "final_ano_passado": 0.6015,
+   "mesma_antecedencia_ano_passado": 0.015,
+   "ganho_7_dias": null
+  },
+  "2027-07-21": {
+   "ocup": 0.0291,
+   "final_ano_passado": 0.6642,
+   "mesma_antecedencia_ano_passado": 0.0149,
+   "ganho_7_dias": null
+  },
+  "2027-07-22": {
+   "ocup": 0.0294,
+   "final_ano_passado": 0.7071,
+   "mesma_antecedencia_ano_passado": 0.0143,
+   "ganho_7_dias": null
+  },
+  "2027-07-23": {
+   "ocup": 0.0297,
+   "final_ano_passado": 0.7786,
+   "mesma_antecedencia_ano_passado": 0.0143,
+   "ganho_7_dias": null
+  },
+  "2027-07-24": {
+   "ocup": 0.0392,
+   "final_ano_passado": 0.8444,
+   "mesma_antecedencia_ano_passado": 0.0148,
+   "ganho_7_dias": null
+  },
+  "2027-07-25": {
+   "ocup": 0.0588,
+   "final_ano_passado": 0.5231,
+   "mesma_antecedencia_ano_passado": 0.0077,
+   "ganho_7_dias": null
+  },
+  "2027-07-26": {
+   "ocup": 0.0396,
+   "final_ano_passado": 0.4851,
+   "mesma_antecedencia_ano_passado": 0.0075,
+   "ganho_7_dias": null
+  },
+  "2027-07-27": {
+   "ocup": 0.0297,
+   "final_ano_passado": 0.4341,
+   "mesma_antecedencia_ano_passado": 0.0078,
+   "ganho_7_dias": null
+  },
+  "2027-07-28": {
    "ocup": 0.0198,
-   "final_ano_passado": 0.2766,
+   "final_ano_passado": 0.3923,
+   "mesma_antecedencia_ano_passado": 0.0077,
+   "ganho_7_dias": null
+  },
+  "2027-07-29": {
+   "ocup": 0.0198,
+   "final_ano_passado": 0.4135,
+   "mesma_antecedencia_ano_passado": 0.0075,
+   "ganho_7_dias": null
+  },
+  "2027-07-30": {
+   "ocup": 0.0198,
+   "final_ano_passado": 0.5674,
    "mesma_antecedencia_ano_passado": 0.0071,
    "ganho_7_dias": null
   },
-  "2027-08-19": {
+  "2027-07-31": {
    "ocup": 0.0198,
-   "final_ano_passado": 0.3357,
+   "final_ano_passado": 0.6593,
+   "mesma_antecedencia_ano_passado": 0.0074,
+   "ganho_7_dias": null
+  },
+  "2027-08-01": {
+   "ocup": 0.0208,
+   "final_ano_passado": 0.3235,
+   "mesma_antecedencia_ano_passado": 0.0074,
+   "ganho_7_dias": null
+  },
+  "2027-08-02": {
+   "ocup": 0.0208,
+   "final_ano_passado": 0.2761,
+   "mesma_antecedencia_ano_passado": 0.0149,
+   "ganho_7_dias": null
+  },
+  "2027-08-03": {
+   "ocup": 0.0208,
+   "final_ano_passado": 0.223,
+   "mesma_antecedencia_ano_passado": 0.0144,
+   "ganho_7_dias": null
+  },
+  "2027-08-04": {
+   "ocup": 0.0208,
+   "final_ano_passado": 0.2083,
+   "mesma_antecedencia_ano_passado": 0.0069,
+   "ganho_7_dias": null
+  },
+  "2027-08-05": {
+   "ocup": 0.0208,
+   "final_ano_passado": 0.3308,
+   "mesma_antecedencia_ano_passado": 0.0075,
+   "ganho_7_dias": null
+  },
+  "2027-08-06": {
+   "ocup": 0.0208,
+   "final_ano_passado": 0.4658,
+   "mesma_antecedencia_ano_passado": 0.0068,
+   "ganho_7_dias": null
+  },
+  "2027-08-07": {
+   "ocup": 0.0208,
+   "final_ano_passado": 0.5071,
+   "mesma_antecedencia_ano_passado": 0.0071,
+   "ganho_7_dias": null
+  },
+  "2027-08-08": {
+   "ocup": 0.0208,
+   "final_ano_passado": 0.3212,
+   "mesma_antecedencia_ano_passado": 0.0073,
+   "ganho_7_dias": null
+  },
+  "2027-08-09": {
+   "ocup": 0.0208,
+   "final_ano_passado": 0.2609,
+   "mesma_antecedencia_ano_passado": 0.0072,
+   "ganho_7_dias": null
+  },
+  "2027-08-10": {
+   "ocup": 0.0208,
+   "final_ano_passado": 0.2714,
+   "mesma_antecedencia_ano_passado": 0.0071,
+   "ganho_7_dias": null
+  },
+  "2027-08-11": {
+   "ocup": 0.0208,
+   "final_ano_passado": 0.2932,
+   "mesma_antecedencia_ano_passado": 0.0075,
+   "ganho_7_dias": null
+  },
+  "2027-08-12": {
+   "ocup": 0.0206,
+   "final_ano_passado": 0.338,
    "mesma_antecedencia_ano_passado": 0.007,
    "ganho_7_dias": null
   },
+  "2027-08-13": {
+   "ocup": 0.0206,
+   "final_ano_passado": 0.5175,
+   "mesma_antecedencia_ano_passado": 0.007,
+   "ganho_7_dias": null
+  },
+  "2027-08-14": {
+   "ocup": 0.0206,
+   "final_ano_passado": 0.6846,
+   "mesma_antecedencia_ano_passado": 0.0077,
+   "ganho_7_dias": null
+  },
+  "2027-08-15": {
+   "ocup": 0.0102,
+   "final_ano_passado": 0.4615,
+   "mesma_antecedencia_ano_passado": 0.0077,
+   "ganho_7_dias": null
+  },
+  "2027-08-16": {
+   "ocup": 0.0103,
+   "final_ano_passado": 0.3404,
+   "mesma_antecedencia_ano_passado": 0.0142,
+   "ganho_7_dias": null
+  },
+  "2027-08-17": {
+   "ocup": 0.0202,
+   "final_ano_passado": 0.2786,
+   "mesma_antecedencia_ano_passado": 0.0071,
+   "ganho_7_dias": null
+  },
+  "2027-08-18": {
+   "ocup": 0.0202,
+   "final_ano_passado": 0.2628,
+   "mesma_antecedencia_ano_passado": 0.0073,
+   "ganho_7_dias": null
+  },
+  "2027-08-19": {
+   "ocup": 0.0202,
+   "final_ano_passado": 0.3381,
+   "mesma_antecedencia_ano_passado": 0.0072,
+   "ganho_7_dias": null
+  },
   "2027-08-20": {
-   "ocup": 0.0198,
-   "final_ano_passado": 0.5035,
+   "ocup": 0.0202,
+   "final_ano_passado": 0.4964,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-08-21": {
-   "ocup": 0.0198,
-   "final_ano_passado": 0.6165,
+   "ocup": 0.0202,
+   "final_ano_passado": 0.6124,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-08-22": {
-   "ocup": 0.0198,
-   "final_ano_passado": 0.365,
+   "ocup": 0.0202,
+   "final_ano_passado": 0.3609,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-08-23": {
-   "ocup": 0.02,
-   "final_ano_passado": 0.2681,
+   "ocup": 0.0204,
+   "final_ano_passado": 0.2687,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-08-24": {
-   "ocup": 0.0198,
-   "final_ano_passado": 0.2296,
+   "ocup": 0.0202,
+   "final_ano_passado": 0.2137,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-08-25": {
-   "ocup": 0.0198,
-   "final_ano_passado": 0.1901,
+   "ocup": 0.0202,
+   "final_ano_passado": 0.1812,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-08-26": {
-   "ocup": 0.0198,
-   "final_ano_passado": 0.2374,
+   "ocup": 0.0202,
+   "final_ano_passado": 0.2296,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-08-27": {
-   "ocup": 0.0198,
-   "final_ano_passado": 0.4676,
-   "mesma_antecedencia_ano_passado": 0.0072,
+   "ocup": 0.0202,
+   "final_ano_passado": 0.4667,
+   "mesma_antecedencia_ano_passado": 0.0074,
    "ganho_7_dias": null
   },
   "2027-08-28": {
-   "ocup": 0.0196,
-   "final_ano_passado": 0.558,
-   "mesma_antecedencia_ano_passado": 0.0072,
+   "ocup": 0.02,
+   "final_ano_passado": 0.5448,
+   "mesma_antecedencia_ano_passado": 0.0075,
    "ganho_7_dias": null
   },
   "2027-08-29": {
-   "ocup": 0.01,
-   "final_ano_passado": 0.2847,
+   "ocup": 0.0102,
+   "final_ano_passado": 0.2782,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-08-30": {
-   "ocup": 0.01,
-   "final_ano_passado": 0.2319,
-   "mesma_antecedencia_ano_passado": 0.0072,
+   "ocup": 0.0102,
+   "final_ano_passado": 0.2239,
+   "mesma_antecedencia_ano_passado": 0.0075,
    "ganho_7_dias": null
   },
   "2027-08-31": {
-   "ocup": 0.01,
-   "final_ano_passado": 0.2448,
+   "ocup": 0.0102,
+   "final_ano_passado": 0.2374,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-09-01": {
    "ocup": 0.0,
-   "final_ano_passado": 0.2662,
+   "final_ano_passado": 0.2667,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-09-02": {
    "ocup": 0.0,
-   "final_ano_passado": 0.2887,
+   "final_ano_passado": 0.2878,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-09-03": {
    "ocup": 0.0,
-   "final_ano_passado": 0.5035,
+   "final_ano_passado": 0.5036,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-09-04": {
    "ocup": 0.0,
-   "final_ano_passado": 0.9161,
+   "final_ano_passado": 0.9143,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-09-05": {
-   "ocup": 0.0099,
-   "final_ano_passado": 0.8849,
+   "ocup": 0.0101,
+   "final_ano_passado": 0.8815,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-09-06": {
-   "ocup": 0.0099,
-   "final_ano_passado": 0.4651,
+   "ocup": 0.0101,
+   "final_ano_passado": 0.4683,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-09-07": {
-   "ocup": 0.0099,
-   "final_ano_passado": 0.2746,
+   "ocup": 0.0101,
+   "final_ano_passado": 0.2734,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-09-08": {
-   "ocup": 0.0099,
+   "ocup": 0.0101,
    "final_ano_passado": 0.2482,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-09-09": {
-   "ocup": 0.0099,
+   "ocup": 0.0101,
    "final_ano_passado": 0.2482,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-09-10": {
-   "ocup": 0.0099,
-   "final_ano_passado": 0.3759,
+   "ocup": 0.0101,
+   "final_ano_passado": 0.3796,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-09-11": {
-   "ocup": 0.0099,
-   "final_ano_passado": 0.4196,
+   "ocup": 0.0101,
+   "final_ano_passado": 0.4245,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-09-12": {
    "ocup": 0.0,
-   "final_ano_passado": 0.3077,
+   "final_ano_passado": 0.3,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-09-13": {
    "ocup": 0.0,
-   "final_ano_passado": 0.2482,
-   "mesma_antecedencia_ano_passado": 0.0142,
+   "final_ano_passado": 0.2409,
+   "mesma_antecedencia_ano_passado": 0.0146,
    "ganho_7_dias": null
   },
   "2027-09-14": {
    "ocup": 0.0,
-   "final_ano_passado": 0.2606,
+   "final_ano_passado": 0.2518,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-09-15": {
    "ocup": 0.0,
-   "final_ano_passado": 0.305,
+   "final_ano_passado": 0.292,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-09-16": {
    "ocup": 0.0,
-   "final_ano_passado": 0.3061,
+   "final_ano_passado": 0.3007,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-09-17": {
    "ocup": 0.0,
-   "final_ano_passado": 0.4266,
+   "final_ano_passado": 0.4245,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-09-18": {
    "ocup": 0.0,
-   "final_ano_passado": 0.5,
+   "final_ano_passado": 0.4929,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-09-19": {
    "ocup": 0.0,
-   "final_ano_passado": 0.3066,
+   "final_ano_passado": 0.306,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-09-20": {
    "ocup": 0.0,
-   "final_ano_passado": 0.2057,
+   "final_ano_passado": 0.2044,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-09-21": {
    "ocup": 0.0,
-   "final_ano_passado": 0.1972,
+   "final_ano_passado": 0.1957,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-09-22": {
    "ocup": 0.0,
-   "final_ano_passado": 0.2162,
+   "final_ano_passado": 0.2083,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-09-23": {
    "ocup": 0.0,
-   "final_ano_passado": 0.2937,
+   "final_ano_passado": 0.2878,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-09-24": {
-   "ocup": 0.0267,
-   "final_ano_passado": 0.5396,
+   "ocup": 0.0263,
+   "final_ano_passado": 0.5481,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-09-25": {
    "ocup": 0.0267,
-   "final_ano_passado": 0.6014,
+   "final_ano_passado": 0.6074,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-09-26": {
    "ocup": 0.0135,
-   "final_ano_passado": 0.4436,
+   "final_ano_passado": 0.4496,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-09-27": {
    "ocup": 0.0137,
-   "final_ano_passado": 0.2483,
+   "final_ano_passado": 0.2482,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-09-28": {
    "ocup": 0.0,
-   "final_ano_passado": 0.1871,
+   "final_ano_passado": 0.1852,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-09-29": {
    "ocup": 0.0,
-   "final_ano_passado": 0.1818,
+   "final_ano_passado": 0.1799,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-09-30": {
    "ocup": 0.0,
-   "final_ano_passado": 0.2463,
+   "final_ano_passado": 0.2462,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-10-01": {
    "ocup": 0.0,
-   "final_ano_passado": 0.2966,
+   "final_ano_passado": 0.2979,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-10-02": {
    "ocup": 0.0,
-   "final_ano_passado": 0.3143,
+   "final_ano_passado": 0.3212,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-10-03": {
    "ocup": 0.0,
-   "final_ano_passado": 0.2263,
+   "final_ano_passado": 0.218,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-10-04": {
    "ocup": 0.0,
-   "final_ano_passado": 0.2057,
+   "final_ano_passado": 0.2029,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-10-05": {
    "ocup": 0.0,
-   "final_ano_passado": 0.1825,
+   "final_ano_passado": 0.1805,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-10-06": {
    "ocup": 0.0,
-   "final_ano_passado": 0.1818,
+   "final_ano_passado": 0.1799,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-10-07": {
    "ocup": 0.0,
-   "final_ano_passado": 0.2624,
+   "final_ano_passado": 0.2628,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-10-08": {
    "ocup": 0.0,
-   "final_ano_passado": 0.4577,
+   "final_ano_passado": 0.4532,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-10-09": {
    "ocup": 0.0,
-   "final_ano_passado": 0.705,
+   "final_ano_passado": 0.7037,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-10-10": {
    "ocup": 0.0,
-   "final_ano_passado": 0.6736,
+   "final_ano_passado": 0.6667,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-10-11": {
    "ocup": 0.0,
-   "final_ano_passado": 0.3706,
+   "final_ano_passado": 0.3571,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-10-12": {
    "ocup": 0.0,
-   "final_ano_passado": 0.2336,
+   "final_ano_passado": 0.2388,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-10-13": {
    "ocup": 0.0,
-   "final_ano_passado": 0.25,
-   "mesma_antecedencia_ano_passado": 0.0069,
+   "final_ano_passado": 0.2482,
+   "mesma_antecedencia_ano_passado": 0.0071,
    "ganho_7_dias": null
   },
   "2027-10-14": {
    "ocup": 0.0,
-   "final_ano_passado": 0.274,
+   "final_ano_passado": 0.2727,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-10-15": {
    "ocup": 0.0,
-   "final_ano_passado": 0.4315,
+   "final_ano_passado": 0.4336,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-10-16": {
    "ocup": 0.0,
-   "final_ano_passado": 0.5188,
+   "final_ano_passado": 0.5154,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
@@ -1882,397 +1862,409 @@
   },
   "2027-10-18": {
    "ocup": 0.0139,
-   "final_ano_passado": 0.2391,
+   "final_ano_passado": 0.2239,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-10-19": {
    "ocup": 0.0274,
-   "final_ano_passado": 0.219,
+   "final_ano_passado": 0.2256,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-10-20": {
    "ocup": 0.0274,
-   "final_ano_passado": 0.2105,
+   "final_ano_passado": 0.2171,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-10-21": {
    "ocup": 0.0139,
-   "final_ano_passado": 0.2044,
+   "final_ano_passado": 0.203,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-10-22": {
    "ocup": 0.0139,
-   "final_ano_passado": 0.3182,
+   "final_ano_passado": 0.3178,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-10-23": {
    "ocup": 0.0139,
-   "final_ano_passado": 0.371,
+   "final_ano_passado": 0.3636,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-10-24": {
    "ocup": 0.0137,
-   "final_ano_passado": 0.1985,
+   "final_ano_passado": 0.2016,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-10-25": {
    "ocup": 0.0,
-   "final_ano_passado": 0.1667,
+   "final_ano_passado": 0.1714,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-10-26": {
    "ocup": 0.0,
-   "final_ano_passado": 0.1752,
+   "final_ano_passado": 0.1805,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-10-27": {
    "ocup": 0.0,
-   "final_ano_passado": 0.1702,
+   "final_ano_passado": 0.1752,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-10-28": {
    "ocup": 0.0,
-   "final_ano_passado": 0.2867,
+   "final_ano_passado": 0.295,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-10-29": {
    "ocup": 0.0,
-   "final_ano_passado": 0.5175,
+   "final_ano_passado": 0.5177,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-10-30": {
    "ocup": 0.0,
-   "final_ano_passado": 0.8108,
+   "final_ano_passado": 0.8138,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-10-31": {
    "ocup": 0.0,
-   "final_ano_passado": 0.7007,
+   "final_ano_passado": 0.7063,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-11-01": {
    "ocup": 0.0,
-   "final_ano_passado": 0.2826,
+   "final_ano_passado": 0.2889,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-11-02": {
    "ocup": 0.0,
-   "final_ano_passado": 0.2041,
+   "final_ano_passado": 0.2098,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-11-03": {
    "ocup": 0.0,
-   "final_ano_passado": 0.1875,
+   "final_ano_passado": 0.1929,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-11-04": {
    "ocup": 0.0,
-   "final_ano_passado": 0.2319,
+   "final_ano_passado": 0.2388,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-11-05": {
    "ocup": 0.0,
-   "final_ano_passado": 0.3986,
+   "final_ano_passado": 0.4104,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-11-06": {
    "ocup": 0.0,
-   "final_ano_passado": 0.4397,
+   "final_ano_passado": 0.4493,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-11-07": {
    "ocup": 0.0,
-   "final_ano_passado": 0.3309,
+   "final_ano_passado": 0.3182,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-11-08": {
    "ocup": 0.0,
-   "final_ano_passado": 0.25,
+   "final_ano_passado": 0.2424,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-11-09": {
    "ocup": 0.0,
-   "final_ano_passado": 0.2279,
+   "final_ano_passado": 0.2256,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-11-10": {
    "ocup": 0.0,
-   "final_ano_passado": 0.2444,
+   "final_ano_passado": 0.2443,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-11-11": {
    "ocup": 0.0,
-   "final_ano_passado": 0.2714,
+   "final_ano_passado": 0.2721,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-11-12": {
    "ocup": 0.0,
-   "final_ano_passado": 0.4122,
+   "final_ano_passado": 0.4097,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-11-13": {
    "ocup": 0.0,
-   "final_ano_passado": 0.5733,
+   "final_ano_passado": 0.5714,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-11-14": {
    "ocup": 0.0,
-   "final_ano_passado": 0.3451,
+   "final_ano_passado": 0.3551,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-11-15": {
    "ocup": 0.0,
-   "final_ano_passado": 0.2837,
+   "final_ano_passado": 0.292,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-11-16": {
    "ocup": 0.0,
-   "final_ano_passado": 0.2778,
+   "final_ano_passado": 0.2857,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-11-17": {
    "ocup": 0.0,
-   "final_ano_passado": 0.3264,
-   "mesma_antecedencia_ano_passado": 0.0069,
+   "final_ano_passado": 0.3357,
+   "mesma_antecedencia_ano_passado": 0.0071,
    "ganho_7_dias": null
   },
   "2027-11-18": {
    "ocup": 0.0,
-   "final_ano_passado": 0.4459,
+   "final_ano_passado": 0.4444,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-11-19": {
    "ocup": 0.0,
-   "final_ano_passado": 0.8571,
+   "final_ano_passado": 0.8667,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-11-20": {
    "ocup": 0.0,
-   "final_ano_passado": 0.8618,
+   "final_ano_passado": 0.8725,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-11-21": {
    "ocup": 0.0,
-   "final_ano_passado": 0.3987,
+   "final_ano_passado": 0.4027,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-11-22": {
    "ocup": 0.0,
-   "final_ano_passado": 0.2667,
+   "final_ano_passado": 0.2671,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-11-23": {
    "ocup": 0.0,
-   "final_ano_passado": 0.2448,
+   "final_ano_passado": 0.2446,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-11-24": {
    "ocup": 0.0,
-   "final_ano_passado": 0.1806,
+   "final_ano_passado": 0.1857,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-11-25": {
    "ocup": 0.0,
-   "final_ano_passado": 0.277,
-   "mesma_antecedencia_ano_passado": 0.0068,
+   "final_ano_passado": 0.2847,
+   "mesma_antecedencia_ano_passado": 0.0069,
    "ganho_7_dias": null
   },
   "2027-11-26": {
    "ocup": 0.0,
-   "final_ano_passado": 0.5,
+   "final_ano_passado": 0.5137,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-11-27": {
    "ocup": 0.0,
-   "final_ano_passado": 0.6154,
+   "final_ano_passado": 0.6241,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-11-28": {
    "ocup": 0.0,
-   "final_ano_passado": 0.3873,
+   "final_ano_passado": 0.3929,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-11-29": {
    "ocup": 0.0,
-   "final_ano_passado": 0.2653,
+   "final_ano_passado": 0.2708,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-11-30": {
    "ocup": 0.0,
-   "final_ano_passado": 0.2643,
+   "final_ano_passado": 0.2721,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-12-01": {
    "ocup": 0.0,
-   "final_ano_passado": 0.2222,
+   "final_ano_passado": 0.2282,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-12-02": {
    "ocup": 0.0,
-   "final_ano_passado": 0.255,
+   "final_ano_passado": 0.2621,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-12-03": {
    "ocup": 0.0,
-   "final_ano_passado": 0.4065,
+   "final_ano_passado": 0.4172,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-12-04": {
    "ocup": 0.0,
-   "final_ano_passado": 0.5503,
+   "final_ano_passado": 0.5578,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-12-05": {
    "ocup": 0.0,
-   "final_ano_passado": 0.3904,
+   "final_ano_passado": 0.4014,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-12-06": {
    "ocup": 0.0,
-   "final_ano_passado": 0.3597,
+   "final_ano_passado": 0.3556,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-12-07": {
    "ocup": 0.0,
-   "final_ano_passado": 0.269,
+   "final_ano_passado": 0.2695,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-12-08": {
    "ocup": 0.0,
-   "final_ano_passado": 0.269,
+   "final_ano_passado": 0.2624,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-12-09": {
    "ocup": 0.0,
-   "final_ano_passado": 0.2715,
+   "final_ano_passado": 0.2635,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-12-10": {
    "ocup": 0.0,
-   "final_ano_passado": 0.3699,
+   "final_ano_passado": 0.3662,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-12-11": {
    "ocup": 0.0,
-   "final_ano_passado": 0.5479,
+   "final_ano_passado": 0.5493,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-12-12": {
    "ocup": 0.0,
-   "final_ano_passado": 0.3506,
+   "final_ano_passado": 0.3444,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-12-13": {
-   "ocup": 0.0139,
-   "final_ano_passado": 0.3087,
+   "ocup": 0.0135,
+   "final_ano_passado": 0.3082,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-12-14": {
-   "ocup": 0.0139,
-   "final_ano_passado": 0.2789,
+   "ocup": 0.0135,
+   "final_ano_passado": 0.2759,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-12-15": {
-   "ocup": 0.0143,
-   "final_ano_passado": 0.298,
+   "ocup": 0.0135,
+   "final_ano_passado": 0.2953,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-12-16": {
-   "ocup": 0.0145,
-   "final_ano_passado": 0.3038,
+   "ocup": 0.0135,
+   "final_ano_passado": 0.2987,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-12-17": {
-   "ocup": 0.0149,
-   "final_ano_passado": 0.4539,
+   "ocup": 0.0139,
+   "final_ano_passado": 0.4459,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-12-18": {
    "ocup": 0.0,
-   "final_ano_passado": 0.5419,
+   "final_ano_passado": 0.5364,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-12-19": {
    "ocup": 0.0,
-   "final_ano_passado": 0.4626,
+   "final_ano_passado": 0.4545,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-12-20": {
    "ocup": 0.0,
-   "final_ano_passado": 0.4481,
+   "final_ano_passado": 0.4333,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-12-21": {
    "ocup": 0.0,
-   "final_ano_passado": 0.4861,
+   "final_ano_passado": 0.4786,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   },
   "2027-12-22": {
    "ocup": 0.0,
-   "final_ano_passado": 0.5294,
+   "final_ano_passado": 0.5302,
+   "mesma_antecedencia_ano_passado": 0.0,
+   "ganho_7_dias": null
+  },
+  "2027-12-23": {
+   "ocup": 0.0,
+   "final_ano_passado": 0.7651,
+   "mesma_antecedencia_ano_passado": 0.0,
+   "ganho_7_dias": null
+  },
+  "2027-12-24": {
+   "ocup": 0.0,
+   "final_ano_passado": 0.7451,
    "mesma_antecedencia_ano_passado": 0.0,
    "ganho_7_dias": null
   }

@@ -11793,3 +11793,13 @@ Dono, 30/12 ~15:55: "Agora vamos revisar os preços de janeiro, a partir do dia 
 - **22 a 24/01:** a Mansão fica no limite de R$ 800 líquidos (R$ 1.068 ao hóspede); as King Spa já estavam no nível de 50%.
 - **Atenção:** a tarifa antiga 432138662 da Villa esconde a alta das King Spa em dia de semana na Booking.
 - **Como desfazer:** apagar `escala_lotacao` de `quartos.json` e gravar os preços de `dados/escala_50_75_antes.json`.
+
+## 30/12/2026 16:26 BRT: Moinhos em 01 e 02/01 volta ao mínimo de R$ 1.200 (ordem do dono)
+
+Conferência na Booking às 16:25 (01→03/01, por noite): Panorâmica II 1.204, Panorâmica I 1.202, Mansão 1.203, King Spa 7 1.293 e **Moinhos 1.101**, abaixo do mínimo da ordem `dono-2026-12-30-minimo-1200`. Motivo: o desconto extra de ~17,5% da Booking, que estava só na Panorâmica I, passou a valer também na Moinhos (chegadas de 31/12 e 01/01). Não foi criado pela skill.
+
+- **Gravado:** Moinhos em 01 e 02/01 de +159% (2.471) para +183% (2.700), ~R$ 1.203 ao hóspede. Validador com 0 erros; mínimo de 2 noites preservado. As 31 ações do dia no histórico são da skill, nenhuma manual.
+- **Envio:** sem cota de `sync_now` na Moinhos hoje; vai pelo envio automático ou depois das 21:00.
+- **Se o desconto sair:** a Moinhos passa a ~R$ 1.458; propor +124%.
+- **Como desfazer:** Moinhos em 01 e 02/01 a +159%.
+- **Villa:** em 07/01 as King Spa aparecem a R$ 820 e R$ 704 pela tarifa 432138662 e a R$ 957 e R$ 897 pela 419782010, contra R$ 1.400 e R$ 1.373 na tarifa certa. As duas antigas precisam sair a partir de 03/01.

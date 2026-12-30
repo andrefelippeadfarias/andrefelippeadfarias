@@ -21658,13 +21658,13 @@
    ],
    "percentual_base": {
     "2027-01-01": {
-     "Q7": 159,
+     "Q7": 183,
      "Q2": 124,
      "Double": 161,
      "Balcony": 193
     },
     "2027-01-02": {
-     "Q7": 159,
+     "Q7": 183,
      "Q2": 124,
      "Double": 161,
      "Balcony": 193
@@ -21672,13 +21672,13 @@
    },
    "precos_enviados": {
     "2027-01-01": {
-     "Q7": 2470.86,
+     "Q7": 2699.82,
      "Q2": 2228.8,
      "Double": 2698.74,
      "Balcony": 1705.26
     },
     "2027-01-02": {
-     "Q7": 2470.86,
+     "Q7": 2699.82,
      "Q2": 2228.8,
      "Double": 2698.74,
      "Balcony": 1705.26
@@ -21686,7 +21686,7 @@
    },
    "publico_booking_por_noite": {
     "01-02/01": {
-     "Q7": 1201,
+     "Q7": 1203,
      "Q2": 1204,
      "Double": 1202,
      "Balcony": 1203
@@ -21695,7 +21695,7 @@
    "fator_medido": {
     "em": "2026-12-30T18:39Z",
     "fator": {
-     "Q7": 0.4859,
+     "Q7": 0.4455,
      "Q2": 0.5401,
      "Double": 0.4456,
      "Balcony": 0.7053
@@ -21708,6 +21708,26 @@
     "em": "2026-12-30T18:52Z",
     "texto": "Mantém o preço independente do horário. Vamos conseguir vender, pois a cidade está lotada.",
     "efeito": "Mesma linha em 01 e 02/01: nenhuma descida por horário ou falta de venda sem o dono."
+   },
+   "correcoes": [
+    {
+     "em": "2026-12-30T19:26:26Z",
+     "quarto": "Q7",
+     "de": 159,
+     "para": 183,
+     "motivo": "Booking 01→03/01 às 16:25 BRT: Moinhos a R$ 1.101 por noite (fator 0,4455), abaixo do mínimo da ordem. O desconto extra de ~17,5% da Panorâmica I agora também vale na Moinhos (chegadas de 31/12 e 01/01). Se ele sair, a Moinhos passa a ~R$ 1.458: propor +124%."
+    }
+   ],
+   "conferencia_booking": {
+    "em": "2026-12-30T19:25Z",
+    "estadia": "01→03/01",
+    "por_noite": {
+     "Q7": 1101,
+     "Q2": 1204,
+     "Double": 1202,
+     "Balcony": 1203,
+     "VK7": 1293
+    }
    }
   },
   {
@@ -21787,6 +21807,10 @@
     {
      "em": "2027-01-08",
      "acao": "Reler na Booking as suítes dos 19 hotéis nas 11 estadias de janeiro (a leitura de 30/12 vence em 09/01)."
+    },
+    {
+     "data": "2026-12-31",
+     "acao": "Medir na Booking as chegadas de 02 a 04/01 no Recanto: o desconto extra de ~17,5% da Moinhos e da Panorâmica I apareceu só nas chegadas a 1 ou 2 dias. Se ele acompanhar a data, essas duas suítes ficam abaixo do nível da escala nos últimos dias; relatar ao dono."
     }
    ],
    "enviado": "Beds24 às 16:11 BRT: King Spa 7 (26), King Spa 2 (23) e Afrodite (21) certas; faltam Moinhos (29), Panorâmica II (29), Panorâmica I (29) e Mansão (26)."

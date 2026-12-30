@@ -2482,21 +2482,21 @@
       "desde": "2026-12-29",
       "responsavel": "dono",
       "urgencia": 0,
-      "texto": "Equipe, na tela do Beds24: abrir a chegada de 01/01 na King Spa 7, King Spa 2 e Mansão (hoje 'noCheckIn'; a skill está sem escrita no Beds24 desde 24/12). Sem isso o preço novo da Villa (R$ 1.290, 1.250 e 1.050 ao hóspede, enviado às 13:14) não aparece na Booking: seguem as tarifas antigas, a R$ 1.928, 1.748 e 1.556. Aproveitar para reabrir as Mansões vazias de 30 e 31/12 fechadas à mão e lançar o valor das 4 Mansões diretas. | 13:55: ainda fechada; a Booking segue com a Villa 01→03 a R$ 1.929, 1.748 e 1.556 por noite. | 16:53: ainda fechada, Booking igual. | 18:46: ainda fechada. | 19:56: ainda fechada. | 20:52: ainda fechada."
+      "texto": "Equipe, na tela do Beds24: abrir a chegada de 01/01 na King Spa 7, King Spa 2 e Mansão (hoje 'noCheckIn'; a skill está sem escrita no Beds24 desde 24/12). Sem isso o preço novo da Villa (R$ 1.290, 1.250 e 1.050 ao hóspede, enviado às 13:14) não aparece na Booking: seguem as tarifas antigas, a R$ 1.928, 1.748 e 1.556. Aproveitar para reabrir as Mansões vazias de 30 e 31/12 fechadas à mão e lançar o valor das 4 Mansões diretas. | 13:55: ainda fechada; a Booking segue com a Villa 01→03 a R$ 1.929, 1.748 e 1.556 por noite. | 16:53: ainda fechada, Booking igual. | 18:46: ainda fechada. | 19:56: ainda fechada. | 20:52: ainda fechada. | 21:31: ainda fechada."
     },
     {
       "id": "pan1-direta-reveillon-2912",
       "desde": "2026-12-29",
       "responsavel": "dono",
-      "urgencia": 0,
-      "texto": "As duas reservas diretas da Panorâmica I de 31/12 a 03/01 (98312553 e 98314084) foram canceladas juntas em 29/12 às 19:53 BRT. Perguntar à equipe o motivo e se dá para recuperar; as 2 suítes voltaram à venda (~R$ 4.090 cada, de 31/12 a 03/01, com a chegada em 31/12 aberta)."
+      "urgencia": 1,
+      "texto": "Panorâmica I direta de 31/12 a 03/01: 98312553 foi cancelada às 19:53 e voltou a confirmada até as 21:30 de 29/12. A outra, 98314084, segue cancelada: perguntar à equipe se era duplicada ou se dá para recuperar. Falta o valor da que ficou."
     },
     {
       "id": "janelas-reveillon-2912",
       "desde": "2026-12-29",
       "responsavel": "equipe",
       "urgencia": 0,
-      "texto": "Janelas de 29/12 a 03/01, aprovadas pelo dono em 29/12 ~20:04 (ordem dono-2026-12-29-janelas). FALTA A EQUIPE no Beds24: (1) 01/01 'none' na King Spa 7, King Spa 2 e Mansão; (2) 31/12 'none' na Moinhos, Panorâmica II e King Spa 7, e 'noCheckOut' na Panorâmica I (só chegada); (3) 02/01 'noCheckOut' na Moinhos (só chegada); (4) Mansão com 2 livres em 30/12 e 1 em 31/12. Skill: King Spa 7, Panorâmica II e Afrodite enviadas às 20:52; Moinhos e Mansão gravadas às 20:51, recalcular e enviar depois das 21:27. Vendidas as noites presas de 30/12, voltar o mínimo a 2 pelo PriceLabs. 30/12 à noite: propor 31→01 de 1 noite. 02/01 de manhã: propor chegada no sábado em todas as livres."
+      "texto": "Janelas de 29/12 a 03/01, aprovadas pelo dono em 29/12 ~20:04 (ordem dono-2026-12-29-janelas). FALTA A EQUIPE no Beds24: (1) 01/01 'none' na King Spa 7, King Spa 2 e Mansão; (2) 31/12 'none' na Moinhos, Panorâmica II e King Spa 7, e 'noCheckOut' na Panorâmica I (só chegada); (3) 02/01 'noCheckOut' na Moinhos (só chegada); (4) Mansão com 2 livres em 30/12 e 1 em 31/12. Skill: King Spa 7, Panorâmica II e Afrodite enviadas às 20:52; Moinhos e Mansão chegaram ao Beds24 sozinhas até as 21:30, sem recálculo. Vendidas as noites presas de 30/12, voltar o mínimo a 2 pelo PriceLabs. 30/12 à noite: propor 31→01 de 1 noite. 02/01 de manhã: propor chegada no sábado em todas as livres. | 21:31: equipe ainda não abriu nada; Afrodite 31/12 a 03/01 já à venda na Booking por R$ 4.799."
     },
     {
       "id": "vk7-98202172-2912",

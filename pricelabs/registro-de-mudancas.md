@@ -11610,3 +11610,11 @@ Ordem `dono-2026-12-29-janelas`. Plano validado sem erro nem aviso.
 - **Equipe no Beds24:** nada aberto até as 20:52. Sem a saída em 31/12, o mínimo de 1 noite em 30/12 não vende.
 - **Envio automático:** a King Spa 7 de 10 e 11/01 (gravada às 19:54) e a Mansão de 15 e 16/01 (gravada às 16:57) saíram sem recálculo nosso; `aprendizados.md` corrigido.
 - **Desfazer:** King Spa 7 30/12 a +428% e mínimo 2; Mansão 30 e 31/12 a +671%; mínimo 2 em 30/12 na Moinhos e na Panorâmica II; Afrodite 31/12 com 1110111.
+
+## 29/12/2026 21:30 BRT: conferência das janelas
+
+- **Beds24:** Moinhos 30/12 com mínimo 1 e Mansão 30 e 31/12 a 2.200, recebidos sem recálculo nosso (cota preservada: 1 em cada). Todas as mudanças da ordem `dono-2026-12-29-janelas` que cabem à skill estão no ar.
+- **Booking (21:31):** Afrodite de 31/12 a 03/01 à venda por R$ 4.799 (R$ 1.600 por noite). King Spa 7 de 30/12 a 01/01: tarifa certa em R$ 4.390, mas a mais barata segue a antiga 432138662, R$ 3.490. De 30 a 31/12, nada à venda nas duas pousadas: a saída em 31/12 continua fechada.
+- **Movimento:** Panorâmica I direta 98312553 (31/12 a 03/01) voltou a confirmada; 98314084 segue cancelada. King Spa 2 de hoje: Booking 98311878 cancelada às 21:20 e direta 98320179 criada 7 segundos depois, no mesmo quarto.
+- **Réveillon:** 67 de 124 noites (Recanto 35 de 64, Villa 32 de 60).
+- **Equipe no Beds24:** nada aberto ainda.

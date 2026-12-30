@@ -293,9 +293,9 @@
     ],
     "de": "2027-01-01",
     "ate": "2027-01-02",
-    "limite_real": 785,
-    "ordem_id": "dono-2026-12-29-reveillon-lotar",
-    "ordem": "Dono, 29/12 ~13:06 BRT: \"Pode aprovar, Recanto e Vila\", resposta à proposta que dizia que o sim libera o limite de R$ 800 (calculado com o desconto antigo) só em 01 e 02/01. Pelo desconto de hoje (0,7056 na tela × 0,79) chegam ~R$ 1.019 na King Spa 7, R$ 988 na King Spa 2 e R$ 830 na Mansão por noite, antes da comissão; pela conta antiga do validador, R$ 715, R$ 692 e R$ 790. Só para itens com excecao dono e esta ordem."
+    "limite_real": 590,
+    "ordem_id": "dono-2026-12-30-aplicar-tudo",
+    "ordem": "Dono, 29/12 ~13:06 BRT: \"Pode aprovar, Recanto e Vila\", resposta à proposta que dizia que o sim libera o limite de R$ 800 (calculado com o desconto antigo) só em 01 e 02/01. Pelo desconto de hoje (0,7056 na tela × 0,79) chegam ~R$ 1.019 na King Spa 7, R$ 988 na King Spa 2 e R$ 830 na Mansão por noite, antes da comissão; pela conta antiga do validador, R$ 715, R$ 692 e R$ 790. Só para itens com excecao dono e esta ordem. | Dono, 30/12 ~07:58 BRT: \"Aplicar tudo\", resposta a \"Posso aplicar os preços da tabela e o passo das 20h, com a Mansão a R$ 788 em 01 e 02/01, abaixo do seu limite de R$ 800?\". Mansão em 01 e 02/01 a R$ 788 na tela (R$ 1.117 enviados): ~R$ 623 por noite antes da comissão pela conta de hoje (0,7056 × 0,79), R$ 592 pela conta antiga do validador. Limite de R$ 785 para R$ 590, só nestas 2 noites, só na Mansão e só para itens com excecao dono e esta ordem."
    }
   ],
   "padrao_qualidade_diaria": 1000,

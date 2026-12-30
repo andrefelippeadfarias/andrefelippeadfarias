@@ -131,6 +131,7 @@ def quadro(ordens, inv, res, hoje, curva, cfg, fp, meses=()):
         L.append({"chave": chave, "ordem": len(L) + 1, "frente": frente, "preco": precos, "situacao": situacao, "regra": regra,
                   "sinal": sinal})
 
+    baixas = "29 e 30/12" if ordens.get("dono-2026-12-30-aplicar-tudo") else "29/12"   # as baixas do Réveillon que o dono aprovou
     rec, nd = receita_do_mes(res, hoje)
     mn = curva["minimo_alta"]
     alta = hoje.month in mn["meses"]
@@ -205,7 +206,7 @@ def quadro(ordens, inv, res, hoje, curva, cfg, fp, meses=()):
         prox_m = next(((k, m) for k, m in sorted(mr["marcos"].items()) if k >= hoje.isoformat()), None)
         linha("reveillon-meta", "Réveillon, 30/12 a 03/01, as duas pousadas", pv.reais(mr["valor"]),
               f"{pv.reais(rv)} em reservas confirmadas, antes da comissão. Vendendo tudo o que ainda cabe aos preços de hoje: cerca de {pv.reais(round(rv + reveillon_a_vender(inv, cfg, mr['noites']), -3))}.",
-              ("Preço baixado em 29/12 para lotar." if ordens.get("dono-2026-12-29-reveillon-lotar") else "Preço mantido.") +
+              (f"Preço baixado em {baixas} para lotar." if ordens.get("dono-2026-12-29-reveillon-lotar") else "Preço mantido.") +
               (f" Próximo ponto de controle: {pv.reais(prox_m[1])} em {pv.dia(prox_m[0])}." if prox_m else ""),
               "bom" if prox_m and rv >= prox_m[1] else "atencao" if prox_m and rv >= 0.8 * prox_m[1] else "ruim")
     r = pv.resumo(ordens, inv, hoje, curva, pv.noites_feriado(cfg))
@@ -224,7 +225,7 @@ def quadro(ordens, inv, res, hoje, curva, cfg, fp, meses=()):
         livres = {s: pv.capacidade("Recanto") - v for s in ns if (v := pv.vendidas(inv, "Recanto", s)) is not None}
         linha("reveillon-recanto", "Réveillon do Recanto, 30/12 a 02/01", precos_quartos(inv, [q for q in med["quartos"] if pv.POUSADA[q] == "Recanto"], ns),
               "Suítes livres: " + ", ".join(f"{pv.dia(s)} {n}" for s, n in livres.items()) + ".",
-              ("Preço baixado em 29/12 para lotar, na faixa que o mercado está vendendo." if lotar else
+              (f"Preço baixado em {baixas} para lotar, na faixa que o mercado está vendendo." if lotar else
                "Preço na média do mercado das suítes com banheira (28/12).") + " Só muda com a palavra do dono.",
               "bom" if livres and min(livres.values()) <= 3 else "atencao")
     villa = ["2026-12-30", "2026-12-31"]
@@ -235,7 +236,7 @@ def quadro(ordens, inv, res, hoje, curva, cfg, fp, meses=()):
                     else f" Outras {k} estão fechadas à mão no Beds24.")
         linha("reveillon-villa", "Réveillon da Villa, 30 e 31/12", precos_quartos(inv, ["VK7", "VK2", "Balcony"], villa),
               f"{v31} de 15 suítes vendidas em 31/12.{fechadas}",
-              "King Spa 7 em 30/12 e Mansão nas duas noites baixadas em 29/12 para vender o que sobrou. Só muda com a palavra do dono."
+              f"King Spa 7 e Mansão baixadas em {baixas} para vender o que sobrou. Só muda com a palavra do dono."
               if ordens.get("dono-2026-12-29-janelas") else "Segura o preço; só sobe se o mercado subir.",
               "bom" if (v31 or 0) >= 10 else "atencao")
     if lotar and hoje.isoformat() <= lotar["ate"]:
@@ -244,7 +245,7 @@ def quadro(ordens, inv, res, hoje, curva, cfg, fp, meses=()):
         fechada = ((inv.get("VK7") or {}).get("2027-01-01") or {}).get("override") == "noCheckIn"
         linha("reveillon-villa-0103", "Réveillon da Villa, 01 e 02/01", precos_quartos(inv, ["VK7", "VK2", "Balcony"], ns),
               "Suítes livres: " + ", ".join(f"{pv.dia(s)} {n}" for s, n in livres.items()) + ".",
-              "Preço baixado em 29/12 para lotar, com mínimo de 2 noites." +
+              f"Preço baixado em {baixas} para lotar, com mínimo de 2 noites." +
               (" Só aparece na Booking depois de a equipe abrir a chegada de 01/01 no Beds24." if fechada else ""),
               "bom" if livres and min(livres.values()) <= 3 else "atencao")
     if r["degraus"]:

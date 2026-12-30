@@ -11650,3 +11650,22 @@ Ordem `dono-2026-12-29-janelas`. Plano validado sem erro nem aviso.
 - **Equipe no Beds24:** nada aberto até as 07:57 (31/12 fechado, 01/01 sem chegada na Villa).
 - **Painel:** 10 conjuntos atualizados às 07:56.
 - **Desfazer:** King Spa 2 em 06 e 07/01 +240% sem teto, 08/01 +191%, 19/01 +17%, 20 e 21/01 +15%; Panorâmica I 06/01 +43%, 07/01 +45%; Afrodite 07/01 +8%.
+
+## 30/12/2026 08:02 BRT: preços de 30/12 a 02/01 aplicados (dono: "Aplicar tudo")
+
+Ordem `dono-2026-12-30-aplicar-tudo`. Plano validado sem erro. Nenhuma estadia mínima, chegada ou saída mudou.
+
+| Suíte | Noite | Antes | Agora | Hóspede |
+|---|---|---|---|---|
+| Moinhos | 30/12 | 2.843 | 2.423 (+154%) | R$ 1.150 → R$ 981 |
+| Panorâmica II | 30/12 | 2.856 | 2.318 (+133%) | R$ 1.540 → R$ 1.252 |
+| King Spa 7 | 31/12 | 4.990 | 3.118 (+230%) | pacote 30→01 de R$ 4.390 na tarifa certa (R$ 3.490 na antiga) → ~R$ 3.290 |
+| Panorâmica I | 01 e 02/01 | 2.316 | 2.151 (+108%) | R$ 1.251 → R$ 1.161 |
+| Panorâmica II | 01 e 02/01 | 2.249 | 2.070 (+108%) | R$ 1.214 → R$ 1.118 |
+| Mansão | 01 e 02/01 | 1.490 | 1.117 (+92%) | R$ 1.050 → R$ 788 |
+
+- **Limite da Mansão:** o dono liberou por escrito ficar abaixo de R$ 800 em 01 e 02/01. Limite de R$ 785 para R$ 590 (conta antiga do validador), só nessas 2 noites e nessa suíte; na conta de hoje chegam ~R$ 623 por noite antes da comissão.
+- **Envio:** os 5 quartos recalculados e enviados às 08:02; os 9 preços conferidos no Beds24 às 08:03.
+- **Passo das 20h (aprovado, condicional):** se o Recanto ainda tiver 6 ou mais livres em 01/01 (agora 7), Moinhos +111%, Panorâmica II +94% e Panorâmica I +93% em 01 e 02/01.
+- **Painel:** 5 conjuntos atualizados às 08:03.
+- **Desfazer:** Moinhos 30/12 +198%; Panorâmica II 30/12 +187% e 01-02/01 +126%; Panorâmica I 01-02/01 +124%; King Spa 7 31/12 +428%; Mansão 01-02/01 +156%.

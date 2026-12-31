@@ -11872,3 +11872,13 @@ Conferência na Booking às 16:25 (01→03/01, por noite): Panorâmica II 1.204,
 - **R$ 1.200 em 01 e 02/01 conferido na Booking (10:55):** Moinhos R$ 1.203, Panorâmica II R$ 1.205, Panorâmica I R$ 1.421, King Spa 7 R$ 1.275, Mansão R$ 1.203.
 - **Reservas desde 07:48:** King Spa 2 de 31/12 (98381570, direta), a Villa lotou em 31/12; cancelada a Moinhos 31/12 a 03/01 (98367991, direta, repetida), que reabriu 1 Moinhos em 31/12, à venda na Booking a R$ 2.223. Nenhuma de janeiro. Sem overbooking e sem alerta de segurança.
 - **Desfazer:** gravar o bloco `antes` de `dados/escala_50_75_3112.json`.
+
+## 31/12/2026 13:53 BRT: rotina leve
+
+- **⚠️ King Spa 2, 31/12: 3 reservas para 2 unidades no Beds24** (igual às 13:53 e às 14:01). A equipe passou para ela a 92202158 (estava na Mansão, 13:25) e a 96343991 (estava na King Spa 7, 13:45). Abriram 1 King Spa 7, à venda na Booking a ~R$ 2.930, e 1 Mansão, fechada para chegada. Cabem todos: 14 reservas para 15 suítes. Dono avisado no celular às 13:55. A skill não move reservas.
+- **King Spa 2:** 1 unidade fechada em 31/12 e 01/01 sem reserva, depois das 12:05. Não desfeito; a confirmar com a equipe.
+- **Preço gravado: 1, pela ordem `dono-2026-12-30-regiao-75`** (toda suíte com vaga em 30 e 31/12 a 75% da região e 1 diária). A Panorâmica II de 31/12 reabriu com o cancelamento da 93183452 (Booking, R$ 2.733, 12:15): 2.856 (+187%) → 4.995 (+402%), ~R$ 1.504 → ~R$ 2.630 ao hóspede; mínimo de 2 → 1 noite. Validador sem erro; nenhuma mudança manual nos registros. **Envio:** o `sync_now` das 13:58 saiu antes do recálculo e não levou o preço; recalculada às 14:01 (R$ 4.995, mínimo 1). Cota de envio do dia esgotada: segue no envio automático; às 14:04 o Beds24 ainda tinha o preço antigo.
+- **Janeiro na Booking às 13:54, como previsto:** 12→13/01 Moinhos R$ 1.030, Panorâmica II R$ 1.184, Panorâmica I R$ 1.187; 05→06/01 R$ 1.220 a 1.225; 15→17/01 Moinhos R$ 1.376. O desconto do Recanto segue em 0,5265.
+- **Reservas desde 11:55:** nova King Spa 7 de 01 a 03/01 (98391405, Booking); canceladas Panorâmica II 31/12 (93183452) e King Spa 2 31/12 (98381570, direta). Janeiro (03 a 31): nenhuma em 30 e 31/12. Sem alerta de segurança.
+- **Livres:** 31/12, 3 (Moinhos 1, Panorâmica II 1, Mansão 1) mais a King Spa 7 que falta voltar à 96343991; 01/01, 13; 02/01, 14. A equipe abriu 02/01 na King Spa 7: R$ 1.293 por 1 noite na Booking.
+- **Desfazer:** Panorâmica II 31/12 +187% e mínimo de 2 noites.

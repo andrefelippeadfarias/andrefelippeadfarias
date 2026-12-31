@@ -21491,9 +21491,6 @@
     "2026-12-31"
    ],
    "noites_fora": {
-    "Q2": [
-     "2026-12-31"
-    ],
     "Afrodite": [
      "2026-12-31"
     ],
@@ -21522,7 +21519,8 @@
      "Double": 383,
      "VK7": 428,
      "Balcony": 514,
-     "Q7": 423
+     "Q7": 423,
+     "Q2": 402
     }
    },
    "precos_enviados": {
@@ -21537,7 +21535,8 @@
      "Double": 4994.22,
      "VK7": 4989.6,
      "Balcony": 3573.48,
-     "Q7": 4989.42
+     "Q7": 4989.42,
+     "Q2": 4994.9
     }
    },
    "publico_booking_por_noite": {
@@ -21566,7 +21565,8 @@
      "VK7": 1,
      "VK2": 1,
      "Balcony": 1,
-     "Q7": 1
+     "Q7": 1,
+     "Q2": 1
     }
    },
    "regra": "Só estas noites. Quem já estava no valor de 75% ou acima não muda: Mansão em 30/12 (~R$ 1.530 ao hóspede, contra 911 da região sem banheira) e King Spa 2 em 31/12 (4.992 enviados). Teto de envio de R$ 5.000 por anúncio: em 31/12 a Panorâmica I e a King Spa 7 param em ~R$ 2.700 e ~R$ 2.930, abaixo dos ~R$ 4.000 de 75%; a Moinhos de 30/12 para em ~R$ 2.020. Esgotadas não mudam: Moinhos, Panorâmica II e Afrodite em 31/12 e King Spa 2 em 30/12.",
@@ -21633,7 +21633,18 @@
     "texto": "Mantém o preço independente do horário. Vamos conseguir vender, pois a cidade está lotada.",
     "contexto": "Resposta à pergunta se a noite de 30/12 voltaria aos preços da manhã caso não vendesse até as 17h.",
     "efeito": "Os preços de 30 e 31/12 não descem por horário nem por falta de venda. Não perguntar de novo; só o dono muda."
-   }
+   },
+   "reaberta_3112": {
+    "em": "2026-12-31T16:55Z",
+    "texto": "Panorâmica II 31/12 estava fora só por estar esgotada; reabriu com o cancelamento 93183452 (Booking, 1 noite, cancelada 12:15 BRT de 31/12). O pedido do dono cobre todas as suítes com vaga em 30 e 31/12: mesmo tratamento da Moinhos em 30/12 (teto do anúncio e 1 diária). Desfazer: +187%, mínimo 2.",
+    "situacao": "GRAVADA em 31/12 13:58 BRT; PriceLabs calculou R$ 4.995 e mínimo 1 às 14:01; às 14:04 o Beds24 ainda mostrava 2.856 e mínimo 2 (cota de envio do dia esgotada, segue no envio automático)."
+   },
+   "agenda": [
+    {
+     "em": "2026-12-31",
+     "acao": "16:53: conferir se a Panorâmica II de hoje chegou ao Beds24 (4.995, mínimo 1) e aparece na Booking a ~R$ 2.630 por 1 noite; ver se a King Spa 2 saiu do overbooking (pendência overbooking-ks2-3112)."
+    }
+   ]
   },
   {
    "id": "dono-2026-12-30-minimo-1200",
@@ -21847,7 +21858,11 @@
     },
     {
      "em": "2026-12-31",
-     "acao": "13:53: conferir na Booking, por noite: 12→13/01 Moinhos ~R$ 1.030, Panorâmica II ~R$ 1.184, Panorâmica I ~R$ 1.187; 05→06/01 ~R$ 1.221. Se aparecer ~9% acima disso, o desconto saiu de novo: avisar o dono, medir às 16:53 e só então regravar."
+     "acao": "13:53: conferir na Booking, por noite: 12→13/01 Moinhos ~R$ 1.030, Panorâmica II ~R$ 1.184, Panorâmica I ~R$ 1.187; 05→06/01 ~R$ 1.221. Se aparecer ~9% acima disso, o desconto saiu de novo: avisar o dono, medir às 16:53 e só então regravar.",
+     "feito": [
+      "2026-12-31"
+     ],
+     "resultado": "Desconto igual (0,5265). 12→13/01: Moinhos 1.030, Panorâmica II 1.184, Panorâmica I 1.187; 05→06/01: 1.220 a 1.225; 15→17/01: 1.376 a 1.672; 26→27/01: 1.030 a 1.300. Tudo como previsto."
     }
    ],
    "enviado": "Beds24 às 16:53 BRT de 30/12: as 183 noites das 7 suítes certas (Moinhos, Panorâmicas e Mansão foram no envio automático).",

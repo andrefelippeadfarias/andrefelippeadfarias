@@ -11882,3 +11882,10 @@ Conferência na Booking às 16:25 (01→03/01, por noite): Panorâmica II 1.204,
 - **Reservas desde 11:55:** nova King Spa 7 de 01 a 03/01 (98391405, Booking); canceladas Panorâmica II 31/12 (93183452) e King Spa 2 31/12 (98381570, direta). Janeiro (03 a 31): nenhuma em 30 e 31/12. Sem alerta de segurança.
 - **Livres:** 31/12, 3 (Moinhos 1, Panorâmica II 1, Mansão 1) mais a King Spa 7 que falta voltar à 96343991; 01/01, 13; 02/01, 14. A equipe abriu 02/01 na King Spa 7: R$ 1.293 por 1 noite na Booking.
 - **Desfazer:** Panorâmica II 31/12 +187% e mínimo de 2 noites.
+
+**Atualização das 14:51 BRT (sem gravação de preço):**
+- **Panorâmica II vendida às 14:42, de 31/12 a 03/01** (98393767, Booking), ainda no preço anterior: a Booking pedia de R$ 3.913 a R$ 4.261 pelas 3 noites às 13:55. O preço de R$ 4.995 não chegou ao Beds24 e fica sem efeito. **O Recanto lotou em 31/12 (16 de 16).**
+- A equipe passou a 95435971 (Booking, 29/12 a 02/01) da King Spa 7 para a Moinhos às 14:44. Moinhos sem vaga em 31/12; King Spa 7 com 2 livres hoje, à venda a R$ 2.934.
+- **King Spa 2 segue com 3 reservas para 2 suítes.** Villa hoje: 13 reservas para 15 suítes.
+- Nova: Panorâmica I 19 a 21/03 (98393017, Booking, 14:11); passo de preço na rotina das 16:53.
+- Livres: 01/01, 12; 02/01, 13.

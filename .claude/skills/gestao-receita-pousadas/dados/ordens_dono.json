@@ -21637,12 +21637,12 @@
    "reaberta_3112": {
     "em": "2026-12-31T16:55Z",
     "texto": "Panorâmica II 31/12 estava fora só por estar esgotada; reabriu com o cancelamento 93183452 (Booking, 1 noite, cancelada 12:15 BRT de 31/12). O pedido do dono cobre todas as suítes com vaga em 30 e 31/12: mesmo tratamento da Moinhos em 30/12 (teto do anúncio e 1 diária). Desfazer: +187%, mínimo 2.",
-    "situacao": "GRAVADA em 31/12 13:58 BRT; PriceLabs calculou R$ 4.995 e mínimo 1 às 14:01; às 14:04 o Beds24 ainda mostrava 2.856 e mínimo 2 (cota de envio do dia esgotada, segue no envio automático)."
+    "situacao": "Gravada em 31/12 13:58 BRT, nunca chegou ao Beds24 (até 14:51 seguia 2.856 e mínimo 2). A suíte vendeu às 14:42 de 31/12 a 03/01 (98393767, Booking) no preço anterior, R$ 3.913 a R$ 4.261 as 3 noites na Booking. Sem efeito, a não ser que cancele."
    },
    "agenda": [
     {
      "em": "2026-12-31",
-     "acao": "16:53: conferir se a Panorâmica II de hoje chegou ao Beds24 (4.995, mínimo 1) e aparece na Booking a ~R$ 2.630 por 1 noite; ver se a King Spa 2 saiu do overbooking (pendência overbooking-ks2-3112)."
+     "acao": "16:53: ver se a King Spa 2 saiu do overbooking (pendência overbooking-ks2-3112) e quantas King Spa 7 restam para hoje. A Panorâmica II já vendeu."
     }
    ]
   },

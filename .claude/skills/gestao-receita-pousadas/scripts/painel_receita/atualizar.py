@@ -5,7 +5,9 @@ Roda nas rotinas das 07:53 e das 19:53. Uso:
 
 1. Copia a pesquisa de concorrentes da Booking guardada em dados/painel_concorrentes (comp_*.json e
    estadias_*.json; refeita na revisão de segunda ou no começo do mês).
-2. Lê o inventário do Beds24 de hoje a hoje + 730 com preço (beds24.py inventario --precos).
+2. Lê o inventário do Beds24 de hoje a hoje + 730 com preço (beds24.py inventario --precos). Depois das 21:00 BRT o Beds24
+   já está no dia seguinte (UTC) e não devolve a noite de hoje: passe --anterior com uma leitura de hoje feita antes das
+   21:00; sem ela o script para (30/12: a noite saía vazia e o mês corrente ficava com um dia a menos).
 3. Copia as reservas do PriceLabs (get_pms_reservations, estadias de 01/12/2026 a 31/12/2028, limit 1000: a resposta
    inteira, com success e data.data) como res24.json, com a situação de agora no Beds24 (`com_beds24`, 28/12): a lista do
    PriceLabs só é importada uma vez por dia, perto do meio-dia, e às 19:53 ainda trazia como ativas as canceladas do dia.
@@ -78,6 +80,21 @@ def com_beds24(reservas, beds):
     return lista, n
 
 
+def completar_hoje(inv, anterior, dia):
+    """Põe em `inv` a noite `dia` que o Beds24 já não devolve, tirada de uma leitura anterior do mesmo dia. Devolve os quartos
+    que continuam sem a noite."""
+    faltam = []
+    for q, noites in inv.items():
+        if not isinstance(noites, dict) or dia in noites:
+            continue
+        x = ((anterior or {}).get(q) or {}).get(dia)
+        if x:
+            noites[dia] = x
+        else:
+            faltam.append(q)
+    return faltam
+
+
 def medir_horizontes(pasta, inv, hoje, saida):
     """Revisão por horizonte com o preço e a venda do Beds24 (mesmo cálculo da manhã, sem plano de alinhamento)."""
     cals = []
@@ -103,6 +120,7 @@ def main():
     ap.add_argument("--pasta", required=True)
     ap.add_argument("--reservas", required=True)
     ap.add_argument("--hoje")
+    ap.add_argument("--anterior", help="inventário de hoje lido antes das 21:00 BRT (--precos --json), para a noite de hoje")
     a = ap.parse_args()
     hoje = dt.date.fromisoformat(a.hoje) if a.hoje else (dt.datetime.utcnow() - dt.timedelta(hours=3)).date()
     os.makedirs(a.pasta, exist_ok=True)
@@ -127,6 +145,15 @@ def main():
                             "--ate", fim.isoformat(), "--precos"], stdout=out, stderr=subprocess.PIPE, text=True)
     if r.returncode != 0:
         sys.exit("Beds24 falhou: " + r.stderr[-500:])
+    inv_p = os.path.join(a.pasta, "inv24.json")
+    inv = json.load(open(inv_p, encoding="utf-8"))
+    ant = json.load(open(a.anterior, encoding="utf-8")) if a.anterior else None
+    faltam = completar_hoje(inv, ant, hoje.isoformat())
+    if faltam:
+        sys.exit(f"o Beds24 não devolveu a noite de {hoje.isoformat()} ({', '.join(faltam)}): depois das 21:00 BRT passe "
+                 "--anterior com o inventário lido hoje antes das 21:00")
+    with open(inv_p, "w", encoding="utf-8") as f:
+        json.dump(inv, f)
 
     for s in ("montar_painel.py", "analises_ia.py"):
         r = subprocess.run([sys.executable, "-I", os.path.join(AQUI, s), a.pasta, "--hoje", hoje.isoformat()],

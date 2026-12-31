@@ -11828,3 +11828,10 @@ Conferência na Booking às 16:25 (01→03/01, por noite): Panorâmica II 1.204,
 - **Reservas desde 16:50:** novas King Spa 2 de 24 a 26/02 (98363015, Booking) e King Spa 2 de 30/12 a 02/01 (98359699, direta). Canceladas Moinhos de 30/12 a 03/01 (98216719, Booking, R$ 4.326, às 17:17 do dia da chegada) e Panorâmica I de 03 a 05/01 (98085599, direta, R$ 900). Sem overbooking.
 - **Correção:** a entrada das 16:53 dizia que 98358522 e 98318593 estavam sem valor. Engano: o acesso ao Beds24 não traz o valor de reserva nenhuma (pendência `beds24-token-sem-valores-1812`); no PriceLabs a 98318593 vale R$ 1.880. `vigia_seguranca.py`, `reservas_abaixo.py`, `beds24.py rodada` e `rotina.py` passam a dizer "valores não lidos" em vez de acusar cada reserva; teste novo.
 - **Como desfazer:** recolocar as linhas de 0,54 em `fator_tela_por_data` e refazer o plano, ou somar ~8% ao enviado das 4 suítes.
+
+## 30/12/2026 21:05 BRT: janeiro do Recanto conferido nos canais e painel publicado
+
+- **Envio:** 107 de 107 noites certas no Beds24 às 21:03, pelo envio automático (nenhum `sync_now` usado).
+- **Booking, 12→13/01:** Moinhos R$ 1.015, Panorâmica II R$ 1.167, Panorâmica I R$ 1.171, os valores previstos.
+- **Reserva nova:** Panorâmica I de 31/12 a 03/01 (direta, 98365418). A Panorâmica I fica sem vaga em 31/12 e com 1 em 01 e 02/01. Nenhum degrau de janeiro mudou.
+- **Painel:** publicado às 21:05 com os preços novos. O `atualizar.py` ganhou `--anterior`: depois das 21:00 BRT o Beds24 não devolve a noite de hoje, e o painel sairia com 30/12 vazio; agora completa com a leitura anterior ou para. Teste novo.

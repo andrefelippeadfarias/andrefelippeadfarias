@@ -2484,7 +2484,8 @@
       "desde": "2026-12-29",
       "responsavel": "dono",
       "urgencia": 1,
-      "texto": "Panorâmica I direta de 31/12 a 03/01: 98312553 foi cancelada às 19:53 e voltou a confirmada até as 21:30 de 29/12. A outra, 98314084, segue cancelada: perguntar à equipe se era duplicada ou se dá para recuperar. Falta o valor da que ficou."
+      "texto": "Panorâmica I direta de 31/12 a 03/01: 98312553 foi cancelada às 19:53 e voltou a confirmada até as 21:30 de 29/12. A outra, 98314084, segue cancelada: perguntar à equipe se era duplicada ou se dá para recuperar. Falta o valor da que ficou. | 30/12 21:03: entrou outra direta nas mesmas datas, 98365418 (Panorâmica I, 31/12 a 03/01), que pode ser a 98314084 de volta. Falta o valor dela.",
+      "atualizado_em": "2026-12-30"
     },
     {
       "id": "janelas-reveillon-2912",

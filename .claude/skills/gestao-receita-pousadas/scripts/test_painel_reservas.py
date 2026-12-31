@@ -4,7 +4,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "painel_receita"))
-from atualizar import com_beds24  # noqa: E402
+from atualizar import com_beds24, completar_hoje  # noqa: E402
 from plano_painel import receita_das_noites, reservadas, reveillon_a_vender  # noqa: E402
 
 N = ["2026-12-30", "2026-12-31"]
@@ -57,6 +57,14 @@ class ReservasDoPainel(unittest.TestCase):
         a = [pl(1), pl(2, st="cancelled")]
         l, n = com_beds24(a, [bd(2)])
         self.assertEqual((l, sum(n.values())), (a, 0))
+
+    def test_noite_de_hoje_depois_das_21h_vem_da_leitura_anterior(self):
+        # 30/12 21:03: o Beds24 (já no dia 31 em UTC) não devolveu a noite de 30/12 e dezembro ficou com uma noite só
+        nova = {"Q7": {"2026-12-31": {"numAvail": 2}}, "VK2": {"2026-12-31": {"numAvail": 1}}, "_lido_em": "x"}
+        velha = {"Q7": {"2026-12-30": {"numAvail": 3}, "2026-12-31": {"numAvail": 9}}}
+        self.assertEqual(completar_hoje(nova, velha, "2026-12-30"), ["VK2"])
+        self.assertEqual(nova["Q7"], {"2026-12-31": {"numAvail": 2}, "2026-12-30": {"numAvail": 3}})
+        self.assertEqual(completar_hoje(nova, None, "2026-12-31"), [])
 
 
 if __name__ == "__main__":

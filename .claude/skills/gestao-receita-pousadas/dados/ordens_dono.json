@@ -21743,7 +21743,11 @@
    "agenda": [
     {
      "em": "2026-12-31",
-     "acao": "10:53: conferir na Booking 01→03/01, por noite: Panorâmica II ~R$ 1.205, Mansão ~R$ 1.203 e as outras acima de R$ 1.200."
+     "acao": "10:53: conferir na Booking 01→03/01, por noite: Panorâmica II ~R$ 1.205, Mansão ~R$ 1.203 e as outras acima de R$ 1.200.",
+     "feito": [
+      "2026-12-31"
+     ],
+     "resultado": "Booking 01→03/01 às 10:55, por noite: Moinhos R$ 1.203, Panorâmica II R$ 1.205, Panorâmica I R$ 1.421, King Spa 7 R$ 1.275, Mansão R$ 1.203. Todas acima de R$ 1.200."
     }
    ]
   },
@@ -21831,15 +21835,24 @@
     },
     {
      "em": "2026-12-31",
-     "acao": "10:53: medir de novo na Booking o Recanto em 05→06, 12→13 e 15→17/01. Se o fator continuar ~0,5265, pôr em `fator_tela_por_data` (Q7, Q2, Double, Afrodite, 03 a 31/01), refazer `lista_dono.py plano --de 2027-01-03 --ate 2027-01-31 --sem-limite` com a lista relida hoje, validar, gravar e enviar (simulação das 08:00: 107 noites, +11% no enviado). Se tiver voltado a ~0,575, gravar só as 9 noites do plano normal (06/01 +8%, 07/01 Afrodite −7%, Mansão 04, 11 e 18/01 +4%)."
+     "acao": "10:53: medir de novo na Booking o Recanto em 05→06, 12→13 e 15→17/01. Se o fator continuar ~0,5265, pôr em `fator_tela_por_data` (Q7, Q2, Double, Afrodite, 03 a 31/01), refazer `lista_dono.py plano --de 2027-01-03 --ate 2027-01-31 --sem-limite` com a lista relida hoje, validar, gravar e enviar (simulação das 08:00: 107 noites, +11% no enviado). Se tiver voltado a ~0,575, gravar só as 9 noites do plano normal (06/01 +8%, 07/01 Afrodite −7%, Mansão 04, 11 e 18/01 +4%).",
+     "feito": [
+      "2026-12-31"
+     ],
+     "resultado": "0,5265 em 01, 03, 05, 12, 15 a 17 e 26/01, nas 4 suítes (Moinhos 0,4455 nas chegadas de 01 e 03/01). 107 noites regravadas."
     },
     {
      "em": "2027-01-01",
      "acao": "Ritmo de janeiro (03 a 31/01) pela hora da reserva no Beds24: 12, 11 e 12 noites por dia em 27, 28 e 29/12; 0 em 30/12 e 0 até 07:58 de 31/12. Ver se a venda voltou depois da virada; em 03/01 levar a comparação ao dono, antes do relatório de 05/01."
+    },
+    {
+     "em": "2026-12-31",
+     "acao": "13:53: conferir na Booking, por noite: 12→13/01 Moinhos ~R$ 1.030, Panorâmica II ~R$ 1.184, Panorâmica I ~R$ 1.187; 05→06/01 ~R$ 1.221. Se aparecer ~9% acima disso, o desconto saiu de novo: avisar o dono, medir às 16:53 e só então regravar."
     }
    ],
    "enviado": "Beds24 às 16:53 BRT de 30/12: as 183 noites das 7 suítes certas (Moinhos, Panorâmicas e Mansão foram no envio automático).",
-   "ajuste_3012": "30/12 20:08-20:14 BRT: o desconto extra da Booking no Recanto saiu; preço enviado das 4 suítes do Recanto em 03 a 31/01 (107 noites) reduzido ~7% para o hóspede voltar ao nível da escala. Mesma ordem, mesmos degraus; Villa e 30/12 a 02/01 sem mudança. No Beds24 às 21:03 (107 de 107); Booking em 12→13/01: Moinhos R$ 1.015, Panorâmica II R$ 1.167, Panorâmica I R$ 1.171."
+   "ajuste_3012": "30/12 20:08-20:14 BRT: o desconto extra da Booking no Recanto saiu; preço enviado das 4 suítes do Recanto em 03 a 31/01 (107 noites) reduzido ~7% para o hóspede voltar ao nível da escala. Mesma ordem, mesmos degraus; Villa e 30/12 a 02/01 sem mudança. No Beds24 às 21:03 (107 de 107); Booking em 12→13/01: Moinhos R$ 1.015, Panorâmica II R$ 1.167, Panorâmica I R$ 1.171.",
+   "ajuste_3112": "31/12 11:00-12:03 BRT: desconto da Booking no Recanto a 0,5265, medido às 07:55 e às 10:55 em 7 estadias de janeiro; enviado das 4 suítes do Recanto subiu ~11% em 04 a 31/01 (103 noites; 06/01 ~18%, com a lista relida) para o hóspede ver o nível da escala. Villa: King Spa 7 06/01 +8%, Mansão 04, 11 e 18/01 +4%. Mesmos degraus. Moinhos de 03/01 ficou (dentro de 3 dias o preço não sobe sem venda). No Beds24 às 12:05, 107 de 107. Desfazer: dados/escala_50_75_3112.json, bloco 'antes'."
   }
  ]
 }

@@ -11895,3 +11895,12 @@ Conferência na Booking às 16:25 (01→03/01, por noite): Panorâmica II 1.204,
 - Estudo em `pricelabs/estrategia-ritmo-janeiro-2026-12-31.md`; proposta (bloco e 167 preços) em `dados/ritmo_proposta_3112.json`. Validador na cópia de simulação: 0 erros. Quatro revisores independentes; correções incorporadas.
 - `lista_dono.py` ganhou a regra `ritmo`, desligada: só vale com o bloco em `quartos.json` e a ordem do dono registrada. Sem o bloco, a saída é igual à de antes.
 - **Até o sim do dono, vale a ordem de 30/12 (escala de 50% a 75% da lista).**
+
+## 31/12/2026 16:53 BRT: rotina leve
+
+- **Preço gravado: 1 suíte, 2 noites, pela ordem `dono-2026-12-24-escopo-2-anos`:** Panorâmica I 19/03 +91% → +97% e 20/03 +91% → +100% (enviado 1.975 → 2.037 e 2.068; ~R$ 1.167 → ~R$ 1.204 e R$ 1.222 ao hóspede), pela venda das 14:11 (98393017). Validador sem erro; mínimo de 2 noites relido igual; nenhuma mudança manual nos registros. Segue no envio automático (guardei as cotas de recálculo e envio de janeiro). **Desfazer:** +91% nas duas noites.
+- **Movimento desde 14:50:** nenhuma reserva nova. Cancelada a King Spa 7 95257723 (Booking, 31/12 a 03/01, R$ 5.809), às 14:56 do dia da chegada. A equipe voltou a 95435971 para a King Spa 7 (14:52) e passou a 98378705 da King Spa 2 para a King Spa 7 (14:57): **overbooking da King Spa 2 resolvido.**
+- **Hoje:** Recanto 15 de 16 e Villa 13 de 15. À venda na Booking por 1 noite: Moinhos 1 a R$ 2.223 e King Spa 7 1 a R$ 2.934. Mansão 1 livre, fechada para chegada. Preços mantidos (dono, 30/12: "Mantém o preço independente do horário").
+- **Livres:** 01/01, 12 à venda e 1 King Spa 2 fechada sem reserva; 02/01, 14.
+- **Janeiro (03 a 31):** nenhuma reserva nova desde 29/12 e 1 noite cancelada no Recanto. A proposta "Ritmo" segue à espera do sim do dono; o inventário de 03/01 em diante não mudou desde o cálculo.
+- Sem alerta de segurança.

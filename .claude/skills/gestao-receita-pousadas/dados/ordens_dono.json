@@ -20520,7 +20520,8 @@
      "toda": 3,
      "acao": "Reler a lista do dono nos próximos 30 dias (references/lista-dono.md) e refazer a âncora e o plano.",
      "feito": [
-      "2026-12-24"
+      "2026-12-24",
+      "2026-12-31"
      ]
     },
     {
@@ -21018,7 +21019,8 @@
      "ate": "2027-01-04",
      "acao": "Acompanhar a tabela de janeiro: `acompanhar_meta.py medir` com o inventário e as reservas do dia; no relatório, uma linha por pousada (noites novas por dia contra o necessário, preço das vendas novas contra a tabela, projeção do mês).",
      "feito": [
-      "2026-12-29"
+      "2026-12-29",
+      "2026-12-31"
      ]
     },
     {
@@ -21642,7 +21644,11 @@
    "agenda": [
     {
      "em": "2026-12-31",
-     "acao": "16:53: ver se a King Spa 2 saiu do overbooking (pendência overbooking-ks2-3112) e quantas King Spa 7 restam para hoje. A Panorâmica II já vendeu."
+     "acao": "16:53: ver se a King Spa 2 saiu do overbooking (pendência overbooking-ks2-3112) e quantas King Spa 7 restam para hoje. A Panorâmica II já vendeu.",
+     "feito": [
+      "2026-12-31"
+     ],
+     "resultado": "16:53: King Spa 2 fora do overbooking (98378705 passou para a King Spa 7; 2 reservas para 2 suítes). Livres hoje: King Spa 7 1 (R$ 2.934 na Booking), Moinhos 1 (R$ 2.223; reabriu quando a 95435971 voltou à King Spa 7) e Mansão 1 (fechada para chegada)."
     }
    ]
   },
@@ -21826,7 +21832,10 @@
      "todo_dia": true,
      "de": "2026-12-31",
      "ate": "2027-01-04",
-     "acao": "`acompanhar_meta.py medir --desde 2026-12-30T19:10:00Z`: noites novas por dia contra o ritmo da tabela em 30/12 (Recanto 4,9 na semana e 1,4 no fim de semana; Villa 2,1 e 1,4). A receita empata com ~65% desse ritmo."
+     "acao": "`acompanhar_meta.py medir --desde 2026-12-30T19:10:00Z`: noites novas por dia contra o ritmo da tabela em 30/12 (Recanto 4,9 na semana e 1,4 no fim de semana; Villa 2,1 e 1,4). A receita empata com ~65% desse ritmo.",
+     "feito": [
+      "2026-12-31"
+     ]
     },
     {
      "em": "2027-01-05",

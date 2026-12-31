@@ -11915,3 +11915,10 @@ Conferência na Booking às 16:25 (01→03/01, por noite): Panorâmica II 1.204,
 - **Medição do teste** começa às 17:45 (`acompanhar_meta.py`, bloco "Teste do ritmo"). Ponto de partida, 03 a 17/01: Recanto 39 de 240 noites (16%, faltam 105), Villa 80 de 225 (36%, faltam 55). Janeiro: R$ 64 mil e R$ 74 mil; projeção R$ 178 mil e R$ 176 mil. Decisões: 06, 10 e 17/01.
 - **Meta de janeiro** no painel: R$ 200 mil por pousada, no mínimo (dono, 31/12).
 - **Desfazer:** apagar `lista_dono.ritmo` e `estadia_por_dia_chegada.por_periodo` de `quartos.json` e gravar `dados/ritmo_antes.json` (preço e estadia das 203 noites de antes).
+
+## 31/12/2026 18:15 BRT: conferência do "Ritmo" na Booking (só leitura)
+
+- **Beds24, 18:15:** as 7 suítes com o preço do plano nas 167 noites e 1 noite de domingo a quinta. A Panorâmica II chegou pelo envio automático; não precisou do envio das 21:00.
+- **Booking, preço ao hóspede (lido / previsto):** 12→13/01 Moinhos 547,56 / 548 e Panorâmica I 663,92 / 664; 15→17/01 Moinhos 1.566,86 / 1.566, Panorâmica I 1.926,99 / 1.926 e Afrodite 2.263,95 / 2.264; 06→07/01 King Spa 7 766,99 / 767, King Spa 2 654,80 / 655 e Mansão 369,73 / 370; 15→17/01 King Spa 7 2.080,11 / 2.080, King Spa 2 1.965,10 / 1.965 e Mansão 1.219,98 / 1.220. Panorâmica II já nova: 633,91 em 12/01 e 1.801,68 em 15→17/01.
+- **Tarifa antiga da Villa (432138662):** às 17:43 a King Spa 7 de 06/01 saía por R$ 820 nela, com o enviado em 1.739 (R$ 1.227 na tarifa certa). Com o preço novo as duas quase empatam; a trava volta a pesar quando a suíte subir.
+- **Reservas desde 17:30:** 1 nova, Moinhos 22 a 26/12/2027 (98397490). Nada em janeiro; nenhum cancelamento; nenhum alerta de segurança.

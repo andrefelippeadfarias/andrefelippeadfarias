@@ -2575,14 +2575,6 @@
       "texto": "King Spa 7 95257723 (Booking, 31/12 a 03/01, 3 noites, R$ 5.809) cancelada às 14:56 do próprio dia da chegada: conferir na extranet se há multa a cobrar."
     },
     {
-      "responsavel": "skill",
-      "desde": "2026-12-31",
-      "atualizado_em": "2026-12-31",
-      "id": "ritmo-envio-q2-3112",
-      "urgencia": 0,
-      "texto": "Panorâmica II de 03 a 31/01 gravada no PriceLabs às 17:36 de 31/12, sem cota de envio. Conferir no Beds24 (price1) na rotina das 19:53 e, se ainda velha, sync_now depois das 21:00 (recálculo só em 01/01 às 07:59)."
-    },
-    {
       "responsavel": "equipe",
       "desde": "2026-12-31",
       "atualizado_em": "2026-12-31",
@@ -2597,6 +2589,14 @@
       "id": "ritmo-tarifas-villa-3112",
       "urgencia": 1,
       "texto": "Tirar as tarifas antigas da Villa na extranet da Booking (432138662 e 419782010): com elas, a King Spa não passa de ~R$ 820 ao hóspede quando encher, e a subida do Ritmo não aparece."
+    },
+    {
+      "responsavel": "skill",
+      "desde": "2026-12-31",
+      "atualizado_em": "2026-12-31",
+      "id": "moinhos-98397490-natal2027",
+      "urgencia": 0,
+      "texto": "Moinhos 22 a 26/12/2027 (4 noites, Booking, reserva 98397490, 31/12 17:51): conferir o valor pelo PriceLabs (esperado perto de R$ 4,6 mil ao hóspede). É a primeira venda do Natal de 2027 na Moinhos; ver se a noite ganha passo pela regra das datas distantes."
     }
   ],
   "versao": "2026-11-12T13"

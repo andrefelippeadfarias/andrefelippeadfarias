@@ -122,6 +122,8 @@ def neutra(cfg: dict) -> dict:
                 q["max"] = int(lim["teto_fora"])
     cfg["feriados"] = feriados_fixos(cfg.get("feriados"))
     _natal_com_minimo_2(cfg, rh)
+    # 31/12: 1 noite de domingo a quinta em janeiro (dono-2026-12-31-ritmo-janeiro) é operação; os testes conferem a regra geral
+    ((cfg.get("parametros") or {}).get("estadia_por_dia_chegada") or {}).pop("por_periodo", None)
     # 18/12: exceções ao limite de segurança da operação (as que citam `ordem_id`, como a da suíte de entrada de
     # janeiro) não entram nos testes, que conferem a lógica com o limite normal; as antigas, sem ordem_id, ficam
     ls = cfg.get("limites_seguranca") or {}

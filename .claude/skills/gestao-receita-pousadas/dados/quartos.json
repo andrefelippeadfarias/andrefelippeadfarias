@@ -422,7 +422,27 @@
    "orfa_em_feriado_ordem_id": "dono-2026-11-05-afrodite-sexta-orfas-feriado",
    "orfa_em_feriado_nota": "Dono 05/11/2026 ~12:05 BRT ('Isso, pode abrir Afrodite, saída de sexta. As faixas por dia, eu acho que está dentro do escopo por enquanto. As noites órfãs do feriado, a gente pode abrir.'; ordem dono-2026-11-05-afrodite-sexta-orfas-feriado): a noite órfã (livre no quarto com a noite seguinte esgotada nele) leva 1 diária também em feriado e véspera de feriado, nunca em noite de pacote (Natal 23→25/12 e Ano Novo 30/12→01 e 30/12→03/01: regra_h_beds24.estadia_minima_por_data, estadia_maxima_por_data e override_por_data). No feriado a órfã desce a 1 (plano do PriceLabs, também o só de estadia, e lote do Beds24); quando a noite seguinte reabre, a estadia volta à do feriado pelo plano completo (calendario_12m plano sem --so-estadia), como toda estadia de feriado abaixo da exigida (o plano só de estadia lista a falta; o lote do Beds24 não mexe, para não desfazer liberação de 1 noite em feriado dada pelo dono). Acima da do feriado não desce sozinha. O dia isolado do feriado (1 entre noites esgotadas) é órfã também: fica como informação aceita. Aplicada por validar_plano (orfa_permitida, noite_orfa_decide, estadia_planejada), calendario_12m (plano do PriceLabs e lote do Beds24) e pace.ajustar_tetos. Desligar (false) volta ao comportamento de 04/11 (órfã só fora de feriado).",
    "ordem_id": "dono-2026-11-04-estadia-dia-chegada",
-   "nota": "Dono 04/11/2026 21:00 BRT: 'Vamos ajustar aqui uma estratégia que eu sempre usei. Abriremos apenas para uma diária. A diária de domingo, a diária de terça e a diária de quinta. Todas as outras deverão ser com no mínimo 2 dias.' Perguntado (1) se feriados e pacotes seguem com as regras próprias, (2) se noite órfã e última hora liberam 1 diária e (3) se começa em 05/11: 'Sim, mantém feriados e pacotes; libera órfã; começa amanhã'. Estadia mínima pelo DIA DE CHEGADA, nos 7 quartos, desde as noites de 05/11, no Beds24 e no PriceLabs por data (o envio do PriceLabs leva a estadia ao Beds24; no Beds24 'stayThrough', com valores 1 e 2, dá o mesmo que pela chegada). Sábado: Regra H (2 e fechado para entrada e saída), intacta. Feriado, véspera e pacote ficam com a estadia própria (feriados; regra_h_beds24.estadia_minima_por_data), inclusive quando a noite seria órfã; temporada do calendário acima do dia vale (pico de julho 11-25/07/2027 e CBQ 16/09/2027 com 2). Noite órfã (livre no quarto com a noite seguinte esgotada nele) com 1, fora de feriado, pacote e sábado (o sábado órfão segue regra_h_beds24.orfas, ordem de 02/11; a sexta órfã passou a esta regra). Última hora não libera: saem a Regra A de 14 dias (regra_a_janela_dias) e a exceção 'regra_h' de sábado de última hora. Abaixo da estadia do dia só a noite órfã ou ordem do dono mais nova que libere 'estadia'. Aplicada por validar_plano (estadia_exigida, estadia_alvo, estadia_planejada), calendario_12m (plano do PriceLabs e lote do Beds24, nos dois sentidos) e pace.ajustar_tetos. Estadia de feriado acima da regra não se reduz sozinha (pendência do dono). 05/11 (dono, ordem dono-2026-11-05-afrodite-sexta-orfas-feriado, 'Isso, pode abrir Afrodite, saída de sexta. As faixas por dia, eu acho que está dentro do escopo por enquanto. As noites órfãs do feriado, a gente pode abrir.'): a saída de sexta da Afrodite abriu (regra_h_beds24.sexta_reaberta_por_quarto) e a chave aguardando_dono (quartas da Afrodite fora da regra do dia) foi apagada: as quartas da Afrodite seguem a regra (2 noites, qua→sex). A noite órfã vale também em feriado e véspera, fora de pacote (orfa_em_feriado)."
+   "nota": "Dono 04/11/2026 21:00 BRT: 'Vamos ajustar aqui uma estratégia que eu sempre usei. Abriremos apenas para uma diária. A diária de domingo, a diária de terça e a diária de quinta. Todas as outras deverão ser com no mínimo 2 dias.' Perguntado (1) se feriados e pacotes seguem com as regras próprias, (2) se noite órfã e última hora liberam 1 diária e (3) se começa em 05/11: 'Sim, mantém feriados e pacotes; libera órfã; começa amanhã'. Estadia mínima pelo DIA DE CHEGADA, nos 7 quartos, desde as noites de 05/11, no Beds24 e no PriceLabs por data (o envio do PriceLabs leva a estadia ao Beds24; no Beds24 'stayThrough', com valores 1 e 2, dá o mesmo que pela chegada). Sábado: Regra H (2 e fechado para entrada e saída), intacta. Feriado, véspera e pacote ficam com a estadia própria (feriados; regra_h_beds24.estadia_minima_por_data), inclusive quando a noite seria órfã; temporada do calendário acima do dia vale (pico de julho 11-25/07/2027 e CBQ 16/09/2027 com 2). Noite órfã (livre no quarto com a noite seguinte esgotada nele) com 1, fora de feriado, pacote e sábado (o sábado órfão segue regra_h_beds24.orfas, ordem de 02/11; a sexta órfã passou a esta regra). Última hora não libera: saem a Regra A de 14 dias (regra_a_janela_dias) e a exceção 'regra_h' de sábado de última hora. Abaixo da estadia do dia só a noite órfã ou ordem do dono mais nova que libere 'estadia'. Aplicada por validar_plano (estadia_exigida, estadia_alvo, estadia_planejada), calendario_12m (plano do PriceLabs e lote do Beds24, nos dois sentidos) e pace.ajustar_tetos. Estadia de feriado acima da regra não se reduz sozinha (pendência do dono). 05/11 (dono, ordem dono-2026-11-05-afrodite-sexta-orfas-feriado, 'Isso, pode abrir Afrodite, saída de sexta. As faixas por dia, eu acho que está dentro do escopo por enquanto. As noites órfãs do feriado, a gente pode abrir.'): a saída de sexta da Afrodite abriu (regra_h_beds24.sexta_reaberta_por_quarto) e a chave aguardando_dono (quartas da Afrodite fora da regra do dia) foi apagada: as quartas da Afrodite seguem a regra (2 noites, qua→sex). A noite órfã vale também em feriado e véspera, fora de pacote (orfa_em_feriado).",
+   "por_periodo": [
+    {
+     "de": "2027-01-03",
+     "ate": "2027-01-31",
+     "fora": [
+      "2027-01-22",
+      "2027-01-23",
+      "2027-01-24"
+     ],
+     "por_dia": {
+      "seg": 1,
+      "ter": 1,
+      "qua": 1,
+      "qui": 1,
+      "dom": 1
+     },
+     "ordem_id": "dono-2026-12-31-ritmo-janeiro",
+     "nota": "Dono 31/12/2026 ~16:57 BRT ('Vamos aplicar o plano na íntegra'): 1 noite de domingo a quinta nas 7 suítes. Sexta e sábado seguem com 2 até 7 dias antes; a pousada abaixo de 50% vendida solta 1 noite (agenda da ordem)."
+    }
+   ]
   },
   "piso_feriado_real_padrao": 1000,
   "regra_g_desconto": 0.1,
@@ -1140,6 +1160,145 @@
      "ate": "2027-02-28",
      "dias": 60,
      "motivo": "Fevereiro inteiro na base: as ordens do dono de 11/12 (Moinhos e Mansão cheias na semana) e de 21/12 (fins de semana) valem até 28/02"
+    }
+   ],
+   "ritmo": [
+    {
+     "ordem_id": "dono-2026-12-31-ritmo-janeiro",
+     "de": "2027-01-03",
+     "ate": "2027-01-31",
+     "fora": [
+      "2027-01-22",
+      "2027-01-23",
+      "2027-01-24"
+     ],
+     "precos": [
+      {
+       "ate": "2027-01-17",
+       "preco": {
+        "semana": {
+         "Q7": 640,
+         "Q2": 720,
+         "Double": 780,
+         "Afrodite": 940,
+         "VK7": 820,
+         "VK2": 720,
+         "Balcony": 430
+        },
+        "fds": {
+         "Q7": 780,
+         "Q2": 900,
+         "Double": 960,
+         "Afrodite": 1130,
+         "VK7": 1040,
+         "VK2": 920,
+         "Balcony": 540
+        }
+       },
+       "lotacao": {
+        "Recanto": {
+         "semana": 0.55,
+         "fds": 0.7
+        },
+        "Villa": {
+         "semana": 0.6,
+         "fds": 0.65
+        }
+       }
+      },
+      {
+       "ate": "2027-01-31",
+       "preco": {
+        "semana": {
+         "Q7": 570,
+         "Q2": 630,
+         "Double": 690,
+         "Afrodite": 830,
+         "VK7": 720,
+         "VK2": 620,
+         "Balcony": 430
+        },
+        "fds": {
+         "Q7": 730,
+         "Q2": 840,
+         "Double": 900,
+         "Afrodite": 1060,
+         "VK7": 960,
+         "VK2": 840,
+         "Balcony": 520
+        }
+       },
+       "lotacao": {
+        "Recanto": {
+         "semana": 0.35,
+         "fds": 0.5
+        },
+        "Villa": {
+         "semana": 0.42,
+         "fds": 0.5
+        }
+       }
+      }
+     ],
+     "curva": [
+      [
+       0,
+       1.0
+      ],
+      [
+       1,
+       0.9
+      ],
+      [
+       3,
+       0.84
+      ],
+      [
+       5,
+       0.76
+      ],
+      [
+       7,
+       0.68
+      ],
+      [
+       10,
+       0.6
+      ],
+      [
+       14,
+       0.5
+      ],
+      [
+       21,
+       0.38
+      ],
+      [
+       30,
+       0.28
+      ]
+     ],
+     "entrada": 0.85,
+     "entrada_fds": 0.9,
+     "entrada_por_quarto": {
+      "VK7": 0.9
+     },
+     "cheio": 1.2,
+     "lotado": 0.8,
+     "teto": 1.3,
+     "segura_depois_de": 14,
+     "passo": 0.1,
+     "vespera": {
+      "dias": 1,
+      "casa_ate": 0.4,
+      "mult": 0.8
+     },
+     "promo_ultima_hora": {
+      "Q7": {
+       "dias": 3,
+       "fator": 0.4455
+      }
+     }
     }
    ]
   }

@@ -83,8 +83,13 @@ def aguardando_dono(cfg: dict, quarto: str | None, d: date) -> str | None:
 
 def estadia_do_dia(cfg: dict, d: date) -> int | None:
     """Estadia mínima do dia da semana pela ordem de 04/11 (seg 2, ter 1, qua 2, qui 1, sex 2, sáb 2, dom 1), sem
-    feriado, pacote nem temporada (isso é `validar_plano.estadia_exigida`); None fora da vigência da regra."""
-    v = ((regra_dia_chegada(cfg, d) or {}).get("por_dia") or {}).get(DIAS_CHAVE[d.weekday()])
+    feriado, pacote nem temporada (isso é `validar_plano.estadia_exigida`); None fora da vigência da regra. O período com
+    regra própria do dono (`por_periodo`; 31/12: 1 noite de domingo a quinta em janeiro) vence a regra geral."""
+    r, dia, ds = regra_dia_chegada(cfg, d) or {}, DIAS_CHAVE[d.weekday()], d.isoformat()
+    v = (r.get("por_dia") or {}).get(dia)
+    for p in r.get("por_periodo") or []:
+        if p["de"] <= ds <= p["ate"] and ds not in (p.get("fora") or []) and dia in p["por_dia"]:
+            v = p["por_dia"][dia]
     return int(v) if v is not None else None
 
 

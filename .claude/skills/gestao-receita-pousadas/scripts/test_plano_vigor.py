@@ -210,7 +210,8 @@ class TestMinimoDaAlta(unittest.TestCase):
             return pp.quadro({}, {}, [], hoje, CURVA, cfg, {"Recanto": .63, "Villa": .65}, meses)
         self.assertEqual(meta(dt.date(2026, 12, 29))[0]["preco"], "R$ 550.000")
         # dono, 28/12: "alvo mínimo de R$200 mil na vila e 250 na Recanto [...] lotação de 60%", em todo mês desde janeiro
-        self.assertEqual(meta(dt.date(2027, 1, 5))[0]["preco"], "R$ 450.000")
+        # janeiro: "pelo menos atingir os 200 mil reais aí em cada pousada, no mínimo" (dono, 31/12)
+        self.assertEqual(meta(dt.date(2027, 1, 5))[0]["preco"], "R$ 400.000")
         self.assertEqual(meta(dt.date(2027, 2, 5))[0]["preco"], "R$ 450.000")
         jan = [{"mes": "2027-01", "pousada": "Villa", "minimo_alta": 250000, "meta_receita_mes": 250000, "receita_livro": 55550,
                 "diaria_necessaria": 819, "diaria_de_hoje": 556}]

@@ -2,6 +2,13 @@
 
 Cada mudança feita na própria Skill (regras, parâmetros, scripts, fluxo) entra aqui: data, o que mudou, por quê (evidência) e como desfazer. A entrada mais nova fica em cima.
 
+## 31/12/2026 (~17:45 BRT): estratégia "Ritmo" de janeiro (ordem `dono-2026-12-31-ritmo-janeiro`)
+- Pedido: "Vamos aplicar o plano na íntegra." (`pricelabs/estrategia-ritmo-janeiro-2026-12-31.md`).
+- `quartos.json`: `lista_dono.ritmo` ligado (com `teste`: metas e datas de decisão) e `estadia_por_dia_chegada.por_periodo` (1 noite de domingo a quinta, 03 a 31/01 menos 22 a 24/01), lido por `comum.estadia_do_dia`. A escala de 30/12 ficou só em 22 a 24/01.
+- `curva_propria.json` → `minimo_mes.por_mes`: janeiro em R$ 200 mil por pousada (dono, 31/12); `plano_vigor.minimo_do_mes` é a leitura única.
+- `acompanhar_meta.py`: bloco "Teste do ritmo" (noites brutas por dia, quinzena contra 60%, os dois limites de decisão). Painel cita a estratégia nova.
+- Nenhum limite de segurança mudou. Desfazer: apagar `ritmo` e `por_periodo` e gravar `dados/ritmo_antes.json`.
+
 ## 30/12/2026 (~16:10 BRT): escala de lotação de janeiro, 50% a 75% da lista (ordem `dono-2026-12-30-escala-50-75`)
 - Pedido: "Vamos colocar ali o valor de 50% da nossa lista de concorrentes, né? Daquela escala de preço, e vamos subindo de acordo com a lotação até chegar a 75% passo a passo."
 - `lista_dono.py`: `escala_da_noite`, `alvo_escala` e `fator_preco` (nessas noites o enviado sai do fator da tela). `quartos.json` → `escala_lotacao`; vence `tabela_meta` e a base; sem o bloco, tudo volta ao que era. King Spa 2 de 09/01 saiu de `mantidas`.

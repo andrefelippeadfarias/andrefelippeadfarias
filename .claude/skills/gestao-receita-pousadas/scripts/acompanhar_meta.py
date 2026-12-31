@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -50,12 +51,13 @@ def medir(cfg: dict, curva: dict, inv: dict, beds: list[dict], val: dict, hoje: 
     par, ini = cfg["parametros"]["lista_dono"], dt.date.fromisoformat(mes + "-01")
     dias = [d for d in (ini + dt.timedelta(k) for k in range(31)) if d.month == ini.month]
     tab = next((t for t in par.get("tabela_meta") or [] if t["de"][:7] == mes), None)
+    rit = next((e for e in par.get("ritmo") or [] if e["de"][:7] == mes and e.get("teste")), None)   # teste do dono de 31/12
     t0 = dt.datetime.fromisoformat(desde.replace("Z", "+00:00"))
     corrido = max((dt.datetime.fromisoformat(agora.replace("Z", "+00:00")) - t0).total_seconds() / 86400, 1e-9)
     antes = (t0 - dt.timedelta(7)).strftime("%Y-%m-%dT%H:%M:%SZ")
     out = {"em": agora, "mes": mes, "dias_de_teste": round(corrido, 1), "pousadas": {}}
     for p in ("Recanto", "Villa"):
-        cap, meta, tipos = pv.capacidade(p), float(curva["minimo_mes"][p]), {}
+        cap, meta, tipos = pv.capacidade(p), pv.minimo_do_mes(curva, p, mes), {}
         for t in ("semana", "fds", "feriado"):
             ns = {d for d in dias if tipo_noite(cfg, d) == t}
             x = dict(noites=len(ns), vendidas=0, receita=0.0, sem_valor=0, novas=0, canceladas=0, novas_valor=0.0, novas_com_valor=0,
@@ -112,6 +114,18 @@ def medir(cfg: dict, curva: dict, inv: dict, beds: list[dict], val: dict, hoje: 
                               "lotacao": round(sum(x["vendidas"] for x in tipos.values()) / (cap * len(dias)), 3),
                               "lotacao_projetada": round(sum(x["projecao_noites"] for x in tipos.values()) / (cap * len(dias)), 3),
                               "tipos": tipos}
+        if rit:   # quinzena contra os 60% e noites brutas por dia: toda reserva feita desde o início do teste, cancelada depois ou não
+            z, m = rit["teste"], [b for b in beds if pv.POUSADA.get(LID.get(b.get("roomId"))) == p]
+            qz = sum(1 for b in m if b["status"] in ATIVA for d in noites_do_mes(b, mes) if z["quinzena"][0] <= d.isoformat() <= z["quinzena"][1])
+            novas = [(b, sum(1 for d in noites_do_mes(b, mes) if rit["de"] <= d.isoformat() <= rit["ate"])) for b in m
+                     if b["status"] in ATIVA | {"cancelled"} and (b.get("bookingTime") or "") >= desde]
+            cabe = cap * ((dt.date.fromisoformat(z["quinzena"][1]) - dt.date.fromisoformat(z["quinzena"][0])).days + 1)
+            out["pousadas"][p]["teste"] = {
+                "quinzena": qz, "cabe": cabe, "ocupacao": round(qz / cabe, 3), "faltam": max(0, math.ceil(z["ocupacao"] * cabe) - qz),
+                "brutas": sum(n for _, n in novas), "brutas_por_dia": round(sum(n for _, n in novas) / corrido, 1),
+                "valor_bruto": round(sum((val.get(int(b["id"])) or 0) * n for b, n in novas))}
+    if rit:
+        out["teste"] = {**rit["teste"], "brutas_por_dia": round(sum(x["teste"]["brutas"] for x in out["pousadas"].values()) / corrido, 1)}
     return out
 
 
@@ -127,6 +141,16 @@ def texto(r: dict) -> str:
         for t, z in x["tipos"].items():
             L.append(f"| {p}, {t} | {z['vendidas']} ({z['lotacao']:.0%}) | {z['por_dia_novas']} ({z['por_dia_antes']}) | {z['canceladas']} | "
                      f"{z['por_dia_preciso'] if t != 'feriado' else '-'} | {z['tela_das_novas'] or '-'} | {z['preco_no_ar'] or '-'} |")
+    if r.get("teste"):
+        z = r["teste"]
+        dia = lambda s: f"{s[8:]}/{s[5:7]}"
+        L += ["", f"### Teste do ritmo ({dia(z['quinzena'][0])} a {dia(z['quinzena'][1])} contra {z['ocupacao']:.0%})", "",
+              "| Pousada | Vendidas na quinzena | Faltam para o alvo | Noites brutas novas no mês | Por dia | Valor bruto |", "|---|---|---|---|---|---|"]
+        for p, x in r["pousadas"].items():
+            t = x["teste"]
+            L.append(f"| {p} | {t['quinzena']} de {t['cabe']} ({t['ocupacao']:.0%}) | {t['faltam']} | {t['brutas']} | {t['brutas_por_dia']} | R$ {t['valor_bruto']} |")
+        L.append(f"As duas somadas: **{z['brutas_por_dia']} noites brutas por dia** (antes: {z['referencia_brutas_por_dia']}). Em {dia(z['primeira_decisao'])}: "
+                 f"{z['resolveu']} ou mais, o preço resolveu; menos de {z['nao_e_preco']}, o problema não é preço.")
     return "\n".join(L)
 
 

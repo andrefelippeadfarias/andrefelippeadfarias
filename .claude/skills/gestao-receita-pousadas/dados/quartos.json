@@ -1298,6 +1298,18 @@
        "dias": 3,
        "fator": 0.4455
       }
+     },
+     "teste": {
+      "desde": "2026-12-31T20:45:00Z",
+      "quinzena": [
+       "2027-01-03",
+       "2027-01-17"
+      ],
+      "ocupacao": 0.6,
+      "referencia_brutas_por_dia": 16,
+      "resolveu": 13,
+      "nao_e_preco": 8,
+      "primeira_decisao": "2027-01-06"
      }
     }
    ]

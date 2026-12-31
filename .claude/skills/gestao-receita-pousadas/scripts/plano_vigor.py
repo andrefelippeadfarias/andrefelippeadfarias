@@ -65,6 +65,12 @@ def vendidas(inv: dict, pousada: str, s: str) -> int | None:
     return sum(min(UNIDADES[q], max(0, UNIDADES[q] - int(v["numAvail"]))) for q, v in zip(qs, leit))
 
 
+def minimo_do_mes(curva: dict, pousada: str, mes: str) -> float:
+    """Meta mínima de receita da pousada no mês (`minimo_mes`; o mês com meta própria do dono em `por_mes` vence)."""
+    mm = curva["minimo_mes"]
+    return float(((mm.get("por_mes") or {}).get(mes) or mm)[pousada])
+
+
 def capacidade(pousada: str) -> int:
     return sum(UNIDADES[q] for q, p in POUSADA.items() if p == pousada)
 

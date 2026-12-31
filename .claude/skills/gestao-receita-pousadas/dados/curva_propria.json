@@ -62,5 +62,5 @@
   "ate": "2026-12-20",
   "receita": 318000
  },
- "minimo_mes": {"_doc": "Meta mínima de receita por mês e pousada, com 60% de lotação (dono, 28/12; ordem dono-2026-12-28-meta-60). Vale para todos os meses a partir de janeiro de 2027 e passa a ser a meta mínima no lugar de minimo_alta, que fica como objetivo maior da alta temporada.", "de": "2027-01", "Recanto": 250000, "Villa": 200000, "ocupacao": 0.6}
+ "minimo_mes": {"_doc": "Meta mínima de receita por mês e pousada, com 60% de lotação (dono, 28/12; ordem dono-2026-12-28-meta-60). Vale para todos os meses a partir de janeiro de 2027 e passa a ser a meta mínima no lugar de minimo_alta, que fica como objetivo maior da alta temporada.", "de": "2027-01", "Recanto": 250000, "Villa": 200000, "por_mes": {"2027-01": {"Recanto": 200000, "Villa": 200000, "_doc": "Dono, 31/12: \"conseguirmos pelo menos atingir os 200 mil reais aí em cada pousada, no mínimo\" (ordem dono-2026-12-31-ritmo-janeiro)."}}, "ocupacao": 0.6}
 }

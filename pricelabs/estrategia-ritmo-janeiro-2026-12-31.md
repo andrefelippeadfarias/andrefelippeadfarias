@@ -2,7 +2,7 @@
 
 Pedido do dono (31/12, ~15:00 BRT, literal): "vamos dar uma olhadinha então nas reservas do dia 3 em diante agora, para fazermos um estudo aí completo, análise de mercado e montar uma estratégia que realmente faça a gente atingir ali os 60% da nossa estadia durante essa semana, nesses próximos 15 dias e com os objetivos que temos para o mês, de conseguirmos pelo menos atingir os 200 mil reais aí em cada pousada, no mínimo." E: "Se balize aí nas melhores estratégias do mercado, tá? Esquece tudo que eu já passei para você. Vamos fazer um teste agora com uma nova estratégia."
 
-**Situação: proposta. Nada foi gravado no PriceLabs nem no Beds24.** "Tela" = preço ao hóspede na Booking; "valor" = o que entra pela reserva antes da comissão (tela × 0,82 no Recanto e × 0,79 na Villa). Quatro revisores independentes refizeram as contas; o texto já traz as correções deles.
+**Situação: aprovada pelo dono em 31/12 ~16:57 ("Vamos aplicar o plano na íntegra") e no ar desde 17:40 (Panorâmica II depois das 21:00, por falta de cota de envio).** "Tela" = preço ao hóspede na Booking; "valor" = o que entra pela reserva antes da comissão (tela × 0,82 no Recanto e × 0,79 na Villa). Quatro revisores independentes refizeram as contas; o texto já traz as correções deles.
 
 ## 1. Onde estamos (Beds24 e PriceLabs, 31/12 ~15:00)
 | | Vendido 03 a 17/01 | Faltam para 60% | Contando os cancelamentos | Janeiro vendido | Falta para R$ 200 mil |

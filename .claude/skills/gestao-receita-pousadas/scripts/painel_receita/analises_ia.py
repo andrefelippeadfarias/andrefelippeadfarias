@@ -99,7 +99,7 @@ for r in meses:
     # --- recomendações
     i_s, i_f = r.get("indice_semana"), r.get("indice_fds")
     if oc is not None and sinal in ("ruim", "atencao"):
-        acoes.append("Preço na sua escala de 30/12: entra em 50% da lista de concorrentes e sobe com a lotação, até 75%. Acompanhado todo dia até 04/01, com proposta de ajuste em 05/01; vitrine da Booking conferida."
+        acoes.append("Preço pelo ritmo de venda, a estratégia que você aprovou em 31/12: noite atrasada entra mais barata, noite que enche sobe. 1 diária de domingo a quinta. Medido todo dia; primeira decisão em 06/01."
                      if m == "2027-01" else
                      "Preço na sua lista de concorrentes: até 60 dias entra na base e sobe a cada venda; vitrine da Booking conferida.")
     if oc is not None and sinal == "bom" and lead <= 60:
@@ -146,7 +146,7 @@ destaques = [
      f"Em {len(caros)} das estadias em que o Recanto aparece ele é o mais caro ou quase (percentil 90 ou mais){txt_fer}. "
      "Longe da data isso protege a receita; a descida começa 14 dias antes, se a venda não vier." if caros else "", "atencao"),
     ("Janeiro atrás do ritmo",
-     f"Janeiro está com {pct(jan['ocupacao'])} vendido; pela nossa curva caberia {pct(jan['ritmo_ocupacao'])} hoje, e a meta é {pct(jan['meta_ocupacao'])}. Desde 30/12 vale a sua escala de 50% a 75% da lista de concorrentes; em 05/01 sai o relatório de uma semana, dizendo se dá para chegar à meta e o que mudar."
+     f"Janeiro está com {pct(jan['ocupacao'])} vendido; pela nossa curva caberia {pct(jan['ritmo_ocupacao'])} hoje, e a meta é {pct(jan['meta_ocupacao'])}. Desde 31/12 vale a estratégia de ritmo que você aprovou: preço que sobe onde vende e baixa onde está atrasado. Em 06/01 sai a primeira decisão do teste, dizendo se o preço resolveu ou se o problema é outro."
      if jan and jan.get("ritmo_ocupacao") and jan["ocupacao"] < 0.9 * jan["ritmo_ocupacao"] else "",
      "ruim"),
     ("Valores das reservas",

@@ -2423,31 +2423,12 @@
       "texto": "Ao refazer a curva própria em 04/01, usar só reserva firme no dia 0: a curva de 21/12 conta reservas canceladas depois da noite (Recanto sexta e sábado 87,5% na curva contra 81,2% firmes; Villa semana 60,4% contra 51,5%). Usar também o Airbnb pelo valor bruto (o rental_revenue dele já vem sem ~18% de comissão)."
     },
     {
-      "responsavel": "skill",
-      "desde": "2026-12-28",
-      "urgencia": 2,
-      "atualizado_em": "2026-12-28",
-      "id": "meta60-etapa2-0401-2812",
-      "texto": "04/01: com a medição da base, levar ao dono a etapa 2 da meta 60 (Panorâmicas e Afrodite de domingo a quinta para os 25% mais baratos, ~R$ 640 → ~R$ 770 ao hóspede; desfaz quase todo o 'Descer 10% semana' de 18/12) e a regra dos últimos 3 dias (noite com 40% ou mais vendido não volta à base). Parâmetro novo precisa de data de início e fim: sem isso muda fevereiro e março junto.",
-      "status": "resolvida",
-      "resolvido_em": "2026-12-28",
-      "resolucao": "Trocada pela tabela da meta, gravada nas 7 suítes em 28/12 21:28 BRT com o sim do dono (ordem dono-2026-12-28-tabela-meta)."
-    },
-    {
       "id": "tabela-meta-semana-0501",
       "responsavel": "skill",
       "desde": "2026-12-28",
       "urgencia": 3,
       "atualizado_em": "2026-12-28",
-      "texto": "Prometido ao dono em 28/12: medir todo dia de 29/12 a 04/01 (acompanhar_meta.py medir) e entregar em 05/01 o relatório de uma semana, com o que mudar em janeiro e a tabela proposta para fevereiro. Ponto de partida, 28/12 21:28 BRT: Recanto R$ 55 mil vendidos, projeção R$ 186 mil (48%); Villa R$ 71 mil, projeção R$ 193 mil (66%). Noites novas por dia, 7 dias antes → necessário: Recanto semana 2,3 → 3,8 e fim de semana 0,3 → 2,5; Villa 2,4 → 2,7 e 1,1 → 1,7. | 29/12 (0,5 dia): 1 noite nova na semana do Recanto (Moinhos 04/01, às 02:06), 0 na Villa. Projeção: Recanto R$ 172 mil (já com o desconto novo da Booking; R$ 181 mil sem ele), Villa R$ 186 mil. | 29/12 10:53: +3 noites na Villa (Mansão 12→15/01, ~R$ 1,3 mil) e -2 no Recanto (Moinhos 01→03/01 cancelada, R$ 1.717)."
-    },
-    {
-      "id": "king-spa-2-0901-mantida",
-      "responsavel": "skill",
-      "desde": "2026-12-28",
-      "urgencia": 1,
-      "atualizado_em": "2026-12-28",
-      "texto": "King Spa 2 em 09/01 (última, sábado) ficou em R$ 1.106 ao hóspede, acima da tabela. Se não vender até 06/01, tirar a data de quartos.json → lista_dono.mantidas: ela passa a seguir a tabela."
+      "texto": "Prometido ao dono em 28/12: medir todo dia de 29/12 a 04/01 (acompanhar_meta.py medir) e entregar em 05/01 o relatório de uma semana, com o que mudar em janeiro e a tabela proposta para fevereiro. Ponto de partida, 28/12 21:28 BRT: Recanto R$ 55 mil vendidos, projeção R$ 186 mil (48%); Villa R$ 71 mil, projeção R$ 193 mil (66%). Noites novas por dia, 7 dias antes → necessário: Recanto semana 2,3 → 3,8 e fim de semana 0,3 → 2,5; Villa 2,4 → 2,7 e 1,1 → 1,7. | 29/12 (0,5 dia): 1 noite nova na semana do Recanto (Moinhos 04/01, às 02:06), 0 na Villa. Projeção: Recanto R$ 172 mil (já com o desconto novo da Booking; R$ 181 mil sem ele), Villa R$ 186 mil. | 29/12 10:53: +3 noites na Villa (Mansão 12→15/01, ~R$ 1,3 mil) e -2 no Recanto (Moinhos 01→03/01 cancelada, R$ 1.717). | 31/12 17:45: janeiro passou para a estratégia Ritmo. O relatório de 05/01 compara tabela (28 a 30/12), escala (30 e 31/12) e ritmo; a decisão é em 06/01."
     },
     {
       "id": "fator-recanto-janeiro-2812",
@@ -2514,7 +2495,7 @@
       "desde": "2026-12-30",
       "responsavel": "dono",
       "urgencia": 1,
-      "texto": "Revisão de janeiro e fevereiro (dono, 30/12 ~08:14 BRT: 'Vamos revisar os valores de janeiro e fevereiro'), proposta espera o sim; nada gravado. Preço ao hóspede na Booking por noite. JANEIRO: resolvido em 30/12 pela escala de 50% a 75% da lista (ordem dono-2026-12-30-escala-50-75). FEVEREIRO: semana Panorâmica II 640, Panorâmica I 675, King Spa 2 675, King Spa 7 738; Moinhos 500 e Mansão 370 ficam (ordem de 11/12) e sobem pela venda; fins de semana iguais; Carnaval 05-08/02 Moinhos 1.130, Panorâmica II 1.150, Panorâmica I 1.190, Afrodite 1.480, Mansão 900, King Spa 7 1.590 e King Spa 2 1.540 só na próxima venda da noite; 09/02 igual. A Mansão do Carnaval fica abaixo do limite de R$ 800 líquidos por noite: só com a liberação escrita do dono para essas noites. O resto passou no validador (simulação em cópia). Ao gravar: ordem nova em ordens_dono.json, refazer o plano com o inventário da hora e reservar a cota do passo das 20h (Moinhos e Panorâmicas)."
+      "texto": "Revisão de janeiro e fevereiro (dono, 30/12 ~08:14 BRT: 'Vamos revisar os valores de janeiro e fevereiro'), proposta espera o sim; nada gravado. Preço ao hóspede na Booking por noite. JANEIRO: resolvido em 31/12 pela estratégia Ritmo. FEVEREIRO: semana Panorâmica II 640, Panorâmica I 675, King Spa 2 675, King Spa 7 738; Moinhos 500 e Mansão 370 ficam (ordem de 11/12) e sobem pela venda; fins de semana iguais; Carnaval 05-08/02 Moinhos 1.130, Panorâmica II 1.150, Panorâmica I 1.190, Afrodite 1.480, Mansão 900, King Spa 7 1.590 e King Spa 2 1.540 só na próxima venda da noite; 09/02 igual. A Mansão do Carnaval fica abaixo do limite de R$ 800 líquidos por noite: só com a liberação escrita do dono para essas noites. O resto passou no validador (simulação em cópia). Ao gravar: ordem nova em ordens_dono.json, refazer o plano com o inventário da hora e reservar a cota do passo das 20h (Moinhos e Panorâmicas)."
     },
     {
       "id": "regiao-75-checkpoint-3012",
@@ -2578,14 +2559,6 @@
       "texto": "Réveillon sem valor lançado que a skill consiga ler: diretas Moinhos 98358522, 98365732 e 98367991 e Panorâmica I 98365418 (todas 31/12 a 03/01). As da Booking chegam pelo PriceLabs em algumas horas: 98378705 (King Spa 2 31/12), 98371181 (King Spa 7 01 a 03/01), 98368686 (King Spa 7 31/12 a 03/01), 98355014 (Panorâmica I 31/12). | 31/12 10:53: Moinhos 98367991 cancelada (era a repetida da 98365732). Nova direta: King Spa 2 de 31/12 (98381570), também sem valor. | 31/12 13:53: a King Spa 2 98381570 foi cancelada às 13:49. Nova da Booking, valor a caminho: King Spa 7 98391405 (01 a 03/01)."
     },
     {
-      "responsavel": "skill",
-      "desde": "2026-12-31",
-      "atualizado_em": "2026-12-31",
-      "id": "janeiro-parou-3112",
-      "urgencia": 1,
-      "texto": "Janeiro (03 a 31/01) vendeu 12, 11 e 12 noites por dia em 27, 28 e 29/12, e nenhuma em 30/12 nem até 07:58 de 31/12 (hora da reserva no Beds24). O preço subiu para 50% da lista em 30/12 às 16:10, mas o dia já vinha zerado antes, com a procura toda no Réveillon (21 noites). Cedo para culpar o preço. Comparar em 01, 02 e 03/01; em 03/01 levar ao dono se seguir abaixo de ~65% do ritmo (Recanto 4,9 + 1,4; Villa 2,1 + 1,4 por dia)."
-    },
-    {
       "responsavel": "equipe",
       "desde": "2026-12-31",
       "atualizado_em": "2026-12-31",
@@ -2594,20 +2567,36 @@
       "texto": "Panorâmica II 93183452 (Booking, 31/12, 1 noite, R$ 2.733) cancelada às 12:15 do próprio dia: conferir na extranet se a multa será cobrada."
     },
     {
-      "responsavel": "dono",
-      "desde": "2026-12-31",
-      "atualizado_em": "2026-12-31",
-      "id": "ritmo-janeiro-3112",
-      "urgencia": 1,
-      "texto": "Aprovar a estratégia Ritmo para 03 a 31/01 (menos 22 a 24/01): preços de dados/ritmo_proposta_3112.json e 1 diária de domingo a quinta. Recalcular o plano com o inventário da hora antes de gravar. Passos em pricelabs/estrategia-ritmo-janeiro-2026-12-31.md, seção 8."
-    },
-    {
       "responsavel": "equipe",
       "desde": "2026-12-31",
       "atualizado_em": "2026-12-31",
       "id": "vk7-95257723-3112",
       "urgencia": 1,
       "texto": "King Spa 7 95257723 (Booking, 31/12 a 03/01, 3 noites, R$ 5.809) cancelada às 14:56 do próprio dia da chegada: conferir na extranet se há multa a cobrar."
+    },
+    {
+      "responsavel": "skill",
+      "desde": "2026-12-31",
+      "atualizado_em": "2026-12-31",
+      "id": "ritmo-envio-q2-3112",
+      "urgencia": 0,
+      "texto": "Panorâmica II de 03 a 31/01 gravada no PriceLabs às 17:36 de 31/12, sem cota de envio. Conferir no Beds24 (price1) na rotina das 19:53 e, se ainda velha, sync_now depois das 21:00 (recálculo só em 01/01 às 07:59)."
+    },
+    {
+      "responsavel": "equipe",
+      "desde": "2026-12-31",
+      "atualizado_em": "2026-12-31",
+      "id": "ritmo-acoes-equipe-3112",
+      "urgencia": 1,
+      "texto": "Parte do plano Ritmo que é da equipe (seção 6): multa das canceladas no dia, cartão válido ou sinal na sexta e no sábado, confirmar por WhatsApp 7 e 3 dias antes, 1 venda direta por dia por pousada, avaliação em todo check-out."
+    },
+    {
+      "responsavel": "dono",
+      "desde": "2026-12-31",
+      "atualizado_em": "2026-12-31",
+      "id": "ritmo-tarifas-villa-3112",
+      "urgencia": 1,
+      "texto": "Tirar as tarifas antigas da Villa na extranet da Booking (432138662 e 419782010): com elas, a King Spa não passa de ~R$ 820 ao hóspede quando encher, e a subida do Ritmo não aparece."
     }
   ],
   "versao": "2026-11-12T13"

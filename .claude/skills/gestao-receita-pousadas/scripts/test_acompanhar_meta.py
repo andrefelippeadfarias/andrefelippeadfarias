@@ -45,6 +45,18 @@ class TestAcompanhar(unittest.TestCase):
         self.assertEqual(r["falta_na_projecao"], max(0, r["meta"] - r["projecao"]))
         self.assertIn("| Recanto |", A.texto(self.medir(b, {1: 500.0})))
 
+    def test_teste_do_ritmo_conta_noites_brutas_e_a_quinzena(self):
+        b = [res(1, 722805, "2027-01-14", "2027-01-19", "2026-12-29T10:00:00Z"),          # 5 noites novas, 4 na quinzena (14 a 17)
+             res(2, 722805, "2027-01-12", "2027-01-13", "2026-12-20T10:00:00Z"),          # antiga
+             res(3, 722813, "2027-01-20", "2027-01-23", "2026-12-29T10:00:00Z", "cancelled", "2026-12-30T10:00:00Z"),  # bruta conta
+             res(4, 722813, "2027-01-01", "2027-01-03", "2026-12-29T10:00:00Z")]          # antes de 03/01: fora do teste
+        r = self.medir(b, {1: 500.0})
+        t = r["pousadas"]["Recanto"]["teste"]
+        self.assertEqual((t["quinzena"], t["cabe"], t["faltam"], t["brutas"], t["valor_bruto"]), (5, 240, 139, 5, 2500))
+        self.assertEqual((r["pousadas"]["Villa"]["teste"]["brutas"], r["teste"]["brutas_por_dia"]), (3, 4.0))
+        self.assertEqual(r["pousadas"]["Recanto"]["meta"], 200000)
+        self.assertIn("Teste do ritmo", A.texto(r))
+
 
 if __name__ == "__main__":
     unittest.main()

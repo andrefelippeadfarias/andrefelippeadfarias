@@ -22,6 +22,7 @@ from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import lista_dono as ld  # noqa: E402
+import plano_vigor as pv  # noqa: E402
 
 _args = [a for a in sys.argv[1:]]
 _hoje = None
@@ -390,8 +391,9 @@ for m in meses:
         alta = int(m[5:]) in curva["minimo_alta"]["meses"]
         mm_ = curva.get("minimo_mes") or {}
         novo = bool(mm_) and m >= mm_["de"]
-        minimo = mm_[pz] if novo else curva["minimo_alta"][pz] if alta else None
-        rec_mes_meta = round(max(rec_alvo, mt.get("receita_alvo") or 0, minimo or 0))
+        proprio = (mm_.get("por_mes") or {}).get(m) if novo else None   # mês com meta própria do dono (janeiro de 2027: 31/12)
+        minimo = pv.minimo_do_mes(curva, pz, m) if novo else curva["minimo_alta"][pz] if alta else None
+        rec_mes_meta = round(minimo if proprio else max(rec_alvo, mt.get("receita_alvo") or 0, minimo or 0))
         occ_meta = mm_["ocupacao"] if novo and rec_mes_meta == minimo else max(occ_alvo, mt.get("ocupacao_alvo") or 0)
         rec_mes_base = round(max(rec_alvo * curva["base_mes"] / curva["meta_mes"], base.get("receita") or 0))
         pub_sem = media([r[f"{k}_publico_hidro"] for r in ds if r["tipo"] == "semana"])

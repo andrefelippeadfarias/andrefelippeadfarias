@@ -11904,3 +11904,14 @@ Conferência na Booking às 16:25 (01→03/01, por noite): Panorâmica II 1.204,
 - **Livres:** 01/01, 12 à venda e 1 King Spa 2 fechada sem reserva; 02/01, 14.
 - **Janeiro (03 a 31):** nenhuma reserva nova desde 29/12 e 1 noite cancelada no Recanto. A proposta "Ritmo" segue à espera do sim do dono; o inventário de 03/01 em diante não mudou desde o cálculo.
 - Sem alerta de segurança.
+
+## 31/12/2026 16:57 a 17:45 BRT: estratégia "Ritmo" aplicada em janeiro
+
+- **Ordem do dono, 31/12 ~16:57:** "estrategia-ritmo-janeiro-2026-12-31.md Vamos aplicar o plano na íntegra." Registrada como `dono-2026-12-31-ritmo-janeiro`. Vale em 03 a 31/01 menos 22 a 24/01, nas 7 suítes; a escala de 30/12 ficou só em 22 a 24/01.
+- **Preço gravado: 167 noites** (Moinhos 26, Panorâmica II 26, Panorâmica I 26, Afrodite 17, King Spa 7 26, King Spa 2 20, Mansão 26), iguais ao plano aprovado. Validador sem erro. Nenhuma reserva nova nem mudança manual entre o cálculo e a gravação.
+- **Estadia: 22 noites de segunda e quarta da Villa de 2 para 1 noite** (King Spa 7 e Mansão 04, 06, 11, 13, 18, 20, 25 e 27/01; King Spa 2 06, 11, 18, 20, 25 e 27/01). Agora todas as noites de domingo a quinta do período aceitam 1 diária.
+- **Envio:** Moinhos chegou sozinha ao Beds24 até 17:34. Panorâmica I, Afrodite, King Spa 7, Mansão e King Spa 2 recalculadas (115 noites conferidas contra o plano, nada fora dele muda) e enviadas às 17:39; no Beds24 às 17:40. **Falta a Panorâmica II**, sem cota de envio até 21:00.
+- **Booking, 17:43:** Moinhos 12→13/01 a R$ 547,56 (previsto R$ 548). As demais ainda no preço antigo, com 3 minutos de envio; releitura marcada para 18:15.
+- **Medição do teste** começa às 17:45 (`acompanhar_meta.py`, bloco "Teste do ritmo"). Ponto de partida, 03 a 17/01: Recanto 39 de 240 noites (16%, faltam 105), Villa 80 de 225 (36%, faltam 55). Janeiro: R$ 64 mil e R$ 74 mil; projeção R$ 178 mil e R$ 176 mil. Decisões: 06, 10 e 17/01.
+- **Meta de janeiro** no painel: R$ 200 mil por pousada, no mínimo (dono, 31/12).
+- **Desfazer:** apagar `lista_dono.ritmo` e `estadia_por_dia_chegada.por_periodo` de `quartos.json` e gravar `dados/ritmo_antes.json` (preço e estadia das 203 noites de antes).

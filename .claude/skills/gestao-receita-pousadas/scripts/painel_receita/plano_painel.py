@@ -143,7 +143,9 @@ def quadro(ordens, inv, res, hoje, curva, cfg, fp, meses=()):
     linha("meta", "Meta do mês" + (", alta temporada" if alta else ""), pv.reais(meta),
           f"{MES[hoje.month - 1].capitalize()} tem {pv.reais(rec)} em reservas confirmadas, no mês inteiro. De 01/11 a 20/12 a média foi "
           f"{pv.reais(curva['atingido_30_dias']['receita'])} a cada 30 dias.",
-          (f"De janeiro de 2027 em diante: no mínimo {pv.reais(mm['Recanto'])} no Recanto e {pv.reais(mm['Villa'])} na Villa por mês, "
+          ("".join(f"{MES[int(m[5:]) - 1].capitalize()} de {m[:4]}: no mínimo " + " e ".join(f"{pv.reais(v)} {'no' if k == 'Recanto' else 'na'} {k}" for k, v in x.items() if not k.startswith("_")) + ". "
+                   for m, x in sorted((mm.get("por_mes") or {}).items()) if m >= hoje.isoformat()[:7]) +
+           f"{'Nos outros meses de 2027' if mm.get('por_mes') else 'De janeiro de 2027 em diante'}: no mínimo {pv.reais(mm['Recanto'])} no Recanto e {pv.reais(mm['Villa'])} na Villa por mês, "
            f"com {mm['ocupacao']:.0%} de lotação. Objetivo da alta: {pv.reais(mn['Recanto'])} e {pv.reais(mn['Villa'])}.") if mm else
           f"Alta (dezembro, janeiro, junho, julho e agosto): no mínimo {pv.reais(mn['Recanto'])} no Recanto e {pv.reais(mn['Villa'])} na "
           f"Villa. Mês comum: {pv.reais(curva['meta_mes'])} nas duas.",

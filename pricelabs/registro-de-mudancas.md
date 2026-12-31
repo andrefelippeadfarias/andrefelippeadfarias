@@ -11922,3 +11922,15 @@ Conferência na Booking às 16:25 (01→03/01, por noite): Panorâmica II 1.204,
 - **Booking, preço ao hóspede (lido / previsto):** 12→13/01 Moinhos 547,56 / 548 e Panorâmica I 663,92 / 664; 15→17/01 Moinhos 1.566,86 / 1.566, Panorâmica I 1.926,99 / 1.926 e Afrodite 2.263,95 / 2.264; 06→07/01 King Spa 7 766,99 / 767, King Spa 2 654,80 / 655 e Mansão 369,73 / 370; 15→17/01 King Spa 7 2.080,11 / 2.080, King Spa 2 1.965,10 / 1.965 e Mansão 1.219,98 / 1.220. Panorâmica II já nova: 633,91 em 12/01 e 1.801,68 em 15→17/01.
 - **Tarifa antiga da Villa (432138662):** às 17:43 a King Spa 7 de 06/01 saía por R$ 820 nela, com o enviado em 1.739 (R$ 1.227 na tarifa certa). Com o preço novo as duas quase empatam; a trava volta a pesar quando a suíte subir.
 - **Reservas desde 17:30:** 1 nova, Moinhos 22 a 26/12/2027 (98397490). Nada em janeiro; nenhum cancelamento; nenhum alerta de segurança.
+
+## 31/12/2026 19:53 BRT: rotina leve e painel
+
+- **Nenhum preço gravado.** Plano do dia vazio; Réveillon mantido (dono, 30/12: "Mantém o preço independente do horário").
+- **Primeira venda do "Ritmo":** King Spa 2 em 09/01 (sábado, 1 noite, Booking, 98398058), às 18:25, 46 minutos depois do envio. Era a última; a noite estava a ~R$ 1.634 ao hóspede e foi a ~R$ 928. Uma venda só: ainda não prova nada.
+- **Cancelada:** King Spa 7 98368686 (Booking, 31/12 a 03/01, 3 noites, R$ 4.473), às 18:31 do dia da chegada. É a segunda do dia na King Spa 7 (a outra: 95257723, R$ 5.809).
+- **Hoje:** Recanto 15 de 16, Villa 12 de 15. Livres: Moinhos 1, King Spa 7 2 e Mansão 1 (fechada para chegada). King Spa 2 com 2 reservas em 2 suítes: o -1 do calendário é ajuste manual, sem overbooking.
+- **Livres à venda:** 01/01, 13 (mais 1 King Spa 2 fechada sem reserva); 02/01, 15.
+- **08 e 09/01:** Recanto 12% e 12%, Villa 40% e 47%. As duas abaixo de 50%: a regra de 7 dias antes (1 noite) vale amanhã.
+- **Meta de janeiro, medida e guardada:** Recanto R$ 64 mil, projeção R$ 172 mil; Villa R$ 72 mil, projeção R$ 174 mil (caiu com o cancelamento de hoje). 03 a 17/01: 39 de 240 e 81 de 225.
+- **Beds24:** as 7 suítes seguem com o preço do plano nas 167 noites. Sem alerta de segurança.
+- **Painel:** 9 conjuntos atualizados às 19:56, com a estratégia nova. Corrigidos três textos que ainda citavam a meta de R$ 250 mil do Recanto em janeiro e "sem desconto nas suítes de cima".

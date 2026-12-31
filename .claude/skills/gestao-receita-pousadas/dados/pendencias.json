@@ -2600,6 +2600,14 @@
       "id": "pan2-93183452-3112",
       "urgencia": 2,
       "texto": "Panorâmica II 93183452 (Booking, 31/12, 1 noite, R$ 2.733) cancelada às 12:15 do próprio dia: conferir na extranet se a multa será cobrada."
+    },
+    {
+      "responsavel": "dono",
+      "desde": "2026-12-31",
+      "atualizado_em": "2026-12-31",
+      "id": "ritmo-janeiro-3112",
+      "urgencia": 1,
+      "texto": "Aprovar a estratégia Ritmo para 03 a 31/01 (menos 22 a 24/01): preços de dados/ritmo_proposta_3112.json e 1 diária de domingo a quinta. Recalcular o plano com o inventário da hora antes de gravar. Passos em pricelabs/estrategia-ritmo-janeiro-2026-12-31.md, seção 8."
     }
   ],
   "versao": "2026-11-12T13"

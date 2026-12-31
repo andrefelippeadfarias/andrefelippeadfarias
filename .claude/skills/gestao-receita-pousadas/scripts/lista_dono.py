@@ -30,6 +30,11 @@ Daquela escala de preço, e vamos subindo de acordo com a lotação até chegar 
 50% até 30% vendido, mais 5 pontos a cada 10% de venda, 75% com 70% vendido. Vence a tabela da meta e a base; não desce na
 última hora. O preço é o que o hóspede vê (`fator_tela`).
 
+Dono, 31/12 ~15:00: "Esquece tudo que eu já passei para você. Vamos fazer um teste agora com uma nova estratégia". Nas noites de
+`parametros.lista_dono.ritmo` o alvo sai do nosso ritmo de venda, não da lista: preço normal da suíte (semana, domingo e fim de
+semana, por quinzena) × um multiplicador que compara o vendido com o que a nossa curva pede naquela antecedência. Vence a
+escala, a tabela e a base. Estudo em pricelabs/estrategia-ritmo-janeiro-2026-12-31.md.
+
 Uso:
   python3 lista_dono.py regua  --de AAAA-MM-DD --ate AAAA-MM-DD            # percentis por noite, com e sem hidro
   python3 lista_dono.py plano  --hoje AAAA-MM-DD --de ... --ate ... --inventario inv.json --saida plano.json
@@ -217,6 +222,46 @@ def alvo_escala(e: dict, par: dict, q: str, v: list, livres: int, ocup: float) -
     return quantil(v, pc / 100) * par["nivel"][q], pc
 
 
+def ritmo_da_noite(par: dict, d: date) -> dict | None:
+    """Bloco de ritmo (teste de 31/12) que cobre a noite, com `preco` e `lotacao` já no tipo e na quinzena dela."""
+    ds, fds = d.isoformat(), d.weekday() in (4, 5)
+    for e in par.get("ritmo") or []:
+        x = next((x for x in e["precos"] if ds <= x["ate"]), None)
+        if x and e["de"] <= ds <= e["ate"] and ds not in (e.get("fora") or []):
+            t = "fds" if fds else "semana"
+            return {**e, "fds": fds, "preco": x["preco"][t], "lotacao": {c: v[t] for c, v in x["lotacao"].items()}}
+    return None
+
+
+def curva_ritmo(e: dict, dias: int) -> float:
+    """Quanto da lotação final já costuma estar vendido a `dias` da noite (reta entre os pontos de `curva`)."""
+    pts = sorted(e["curva"])
+    if dias <= pts[0][0]:
+        return pts[0][1]
+    for (a, x), (b, y) in zip(pts, pts[1:]):
+        if dias <= b:
+            return x + (y - x) * (dias - a) / (b - a)
+    return pts[-1][1]
+
+
+def alvo_ritmo(e: dict, q: str, livres: int, ocup: float, dias: int) -> tuple[float, float]:
+    """(preço ao hóspede, vendido ÷ esperado). Vendido = suíte e pousada; a suíte de poucas unidades pesa menos (a Afrodite, 1
+    unidade, quase só a casa). Metade do esperado ou menos: preço de entrada; no ritmo: preço normal; 50% acima do ritmo: preço
+    cheio; quase tudo vendido (`lotado`): `teto`. Longe da data (`segura_depois_de`) não desce do normal. Na véspera de semana
+    com a casa vazia (`vespera`), a suíte atrasada baixa mais."""
+    casa, peso = "Recanto" if q in RECANTO else "Villa", min(0.5, UNIDADES[q] / 14)
+    venda = peso * (1 - livres / UNIDADES[q]) + (1 - peso) * ocup
+    r = venda / max(e["lotacao"][casa] * curva_ritmo(e, dias), 1e-9)
+    entrada = 1.0 if dias > e["segura_depois_de"] else (e.get("entrada_por_quarto") or {}).get(q, e["entrada_fds" if e["fds"] else "entrada"])
+    m = entrada if r <= 0.5 else entrada + (1 - entrada) * (r - 0.5) / 0.5 if r <= 1 else min(e["cheio"], 1 + (e["cheio"] - 1) * (r - 1) / 0.5)
+    v = e["vespera"]
+    if venda >= e["lotado"]:
+        m = e["teto"]
+    elif not e["fds"] and dias <= v["dias"] and ocup < v["casa_ate"] and r < 1:
+        m = min(m, v["mult"])
+    return e["preco"][q] * m, r
+
+
 def alvo_publico(par: dict, q: str, v: list, livres: int, ocup: float, dias: int) -> tuple[float, float]:
     """(preço ao hóspede, quanto já andou da base à mediana: 0 a 1). Entra na base da lista (`base.percentil`) × nível da
     suíte e fica nela até `base.sobe_em` da casa vendida (metade suíte, metade pousada; dono 18/12: "nos dias que atingirmos
@@ -250,8 +295,8 @@ def fator_tela(par: dict, q: str, ds: str) -> float:
 
 
 def fator_preco(par: dict, q: str, d: date) -> float:
-    """Fator do preço enviado: na escala de lotação vale o que o hóspede vê na tela; nas outras noites, `fator`."""
-    return (fator_tela if escala_da_noite(par, d) else fator)(par, q, d.isoformat())
+    """Fator do preço enviado: na escala de lotação e no ritmo vale o que o hóspede vê na tela; nas outras noites, `fator`."""
+    return (fator_tela if ritmo_da_noite(par, d) or escala_da_noite(par, d) else fator)(par, q, d.isoformat())
 
 
 def alvo_do_dia(par: dict, cfg: dict, r: dict, inv: dict, d: date, hoje: date, mover: set | None = None,
@@ -268,31 +313,41 @@ def alvo_do_dia(par: dict, cfg: dict, r: dict, inv: dict, d: date, hoje: date, m
     sub = next((v for k, v in sorted(par["subida_max"].items(), key=lambda z: int(z[0])) if dias <= int(k)), None)
     perto, sub = sub is not None, sub if sub is not None else par["subida_max_geral"]
     sub = next((x["max"] for x in par.get("subida_max_por_data") or [] if x["de"] <= ds <= x["ate"]), sub)
-    out, escala = {}, escala_da_noite(par, d)
-    tabela = None if escala else tabela_da_noite(par, d, tipo)
+    ritmo = ritmo_da_noite(par, d)
+    out, escala = {}, None if ritmo else escala_da_noite(par, d)
+    tabela = None if escala or ritmo else tabela_da_noite(par, d, tipo)
     for q in UNIDADES:
         atual = float(dia[q].get("price1") or 0)
         if not atual or (not livres[q] and mover is not None):
             continue
         v = list(r["sem_hidro" if q == "Balcony" else "hidro"].values())
-        if len(v) < 6:
+        if len(v) < 6 and not ritmo:
             continue
         longe = dias > par.get("passo_depois_de", 9999)
         distante = longe and (tipo == "feriado" or d.month in par.get("alta_so_sobe", []))
         tab = tabela and alvo_tabela(tabela, q, livres[q], ocup[q], dias, par["base"]["ultima_hora_dias"])
-        pub, anda = (alvo_escala(escala, par, q, v, livres[q], ocup[q]) if escala else
+        pub, anda = (alvo_ritmo(ritmo, q, livres[q], ocup[q], dias) if ritmo else
+                     alvo_escala(escala, par, q, v, livres[q], ocup[q]) if escala else
                      tab or alvo_publico(par, q, v, livres[q], ocup[q], dias))
-        novo, obs = pub / fator_preco(par, q, d), []
-        if not sem_limite and novo > atual * (1 + sub):
+        f, obs = fator_preco(par, q, d), []
+        promo = ((ritmo or {}).get("promo_ultima_hora") or {}).get(q)  # desconto da Booking que só vale perto da data
+        if promo and dias <= promo["dias"]:
+            f = min(f, promo["fator"])
+        entra = bool(promo) and dias == promo["dias"]  # no dia em que ele entra, o enviado sobe para o hóspede ver o mesmo preço
+        novo = pub / f
+        reabriu = ritmo and atual * f > ritmo["preco"][q] * ritmo["teto"] * 1.05  # estava esgotada, com preço de proteção
+        if ritmo and not sem_limite and livres[q] and not entra and not reabriu and abs(novo / atual - 1) > ritmo["passo"]:
+            novo = atual * (1 + math.copysign(ritmo["passo"], novo - atual)); obs.append(f"passo de {round(ritmo['passo'] * 100)}%")
+        if not sem_limite and not entra and novo > atual * (1 + sub):
             novo = atual * (1 + sub); obs.append(f"limite de +{round(sub * 100)}%")
-        if perto and not sem_limite and novo < atual * (1 - par["descida_max_perto"]):
+        if perto and not sem_limite and not reabriu and novo < atual * (1 - par["descida_max_perto"]):
             novo = atual * (1 - par["descida_max_perto"]); obs.append(f"limite de -{round(par['descida_max_perto'] * 100)}%")
-        if longe and not sem_limite:  # até a base da lista vai na hora; dela em diante, um passo por revisão
+        if longe and not sem_limite and not ritmo:  # até a base da lista vai na hora; dela em diante, um passo por revisão
             chao = quantil(v, par["base"]["percentil"] / 100) * min(1.0, par["base"]["nivel"][q]) / fator(par, q, ds)
             lim = max(min(novo, chao), atual * (1 + par["passo_distante"])) if novo > atual else atual * (1 - par["passo_distante"])
             if (novo > lim) == (novo > atual):
                 novo = lim; obs.append(f"passo de {round(par['passo_distante'] * 100)}%")
-        if (tab or escala) and mover is None and dias <= par["base"]["ultima_hora_dias"] and novo > atual:
+        if (tab or escala or ritmo) and mover is None and dias <= par["base"]["ultima_hora_dias"] and novo > atual and not entra:
             novo = atual; obs.append("última hora: segura, não sobe")  # sobe só quem vendeu (rotina leve); evita o vaivém dos 40%
         if distante and novo < atual:  # feriado e alta saem do alto e só baixam perto da data (dono, 04/11 e 08/12)
             novo = atual; obs.append("feriado ou alta, longe da data não desce")
@@ -300,7 +355,8 @@ def alvo_do_dia(par: dict, cfg: dict, r: dict, inv: dict, d: date, hoje: date, m
             if novo <= atual:
                 continue
             obs.append("esgotada, proteção")
-        out[q] = {"de": atual, "para": novo, "pct": anda if escala else anda * 100, "escala": escala and anda, "base": quantil(v, par["base"]["percentil"] / 100), "med": quantil(v, 0.5),
+        out[q] = {"de": atual, "para": novo, "pct": anda if escala else anda * 100, "escala": escala and anda, "ritmo": ritmo and (round(anda * 100), round(ritmo["preco"][q])), "fator": f,
+                  "base": quantil(v, par["base"]["percentil"] / 100) if v else 0, "med": quantil(v, 0.5) if v else 0,
                   "n": len(v), "obs": obs, "livres": livres[q], "tabela": round(tabela["preco"][q]) if tab else None}
     if mover is not None:
         for q in set(out) - mover:
@@ -385,6 +441,8 @@ def plano(cfg: dict, lista: dict, precos: dict, inv: dict, hoje: date, de: date,
         r = regua(precos, lista, cfg, d)
         if saz and dias > 30 and (not r or "hidro" not in r["medido"] or len(r["hidro"]) < par.get("leitura_min_hoteis", 15)):
             r = regua_sazonal(saz, cfg, d)
+        if not r and ritmo_da_noite(par, d):  # o ritmo não usa a lista: segue sem a leitura dela
+            r = {"hidro": {}, "sem_hidro": {}, "medido": {}}
         if not r:
             quadro.append((ds, None, "sem leitura da lista")); continue
         man = {q for m in par.get("mantidas") or [] if m["de"] <= ds <= m["ate"] for q in m.get("quartos") or UNIDADES}
@@ -395,7 +453,7 @@ def plano(cfg: dict, lista: dict, precos: dict, inv: dict, hoje: date, de: date,
         for q in man & set(alv):
             alv[q].update(para=alv[q]["de"], obs=["mantida"])
         oid = next((x["ordem_id"] for x in par.get("ordem_por_data") or [] if x["de"] <= ds <= x["ate"]), par["ordem_id"])
-        oid = (escala_da_noite(par, d) or tabela_da_noite(par, d, tipo_noite(cfg, d)) or {}).get("ordem_id", oid)
+        oid = (ritmo_da_noite(par, d) or escala_da_noite(par, d) or tabela_da_noite(par, d, tipo_noite(cfg, d)) or {}).get("ordem_id", oid)
         ant = 0.0
         for q, a in alv.items():
             if mover is not None and q not in mover and a["para"] == a["de"]:  # rotina leve: quem não vendeu não muda
@@ -419,6 +477,8 @@ def plano(cfg: dict, lista: dict, precos: dict, inv: dict, hoje: date, de: date,
                 a["obs"].append("hoje não sobe"); a["para"] = a["de"]; continue
             if v > a["de"] and ds in (cancelou or {}).get(q, ()):
                 a["obs"].append("cancelamento não sobe preço"); a["para"] = a["de"]; continue
+            if a["ritmo"] and mover is not None and v < a["de"] and ds not in (cancelou or {}).get(q, ()):
+                a["obs"].append("venda não baixa preço"); a["para"] = a["de"]; continue
             if so_subir and v < a["de"]:
                 a["obs"].append("já no patamar"); a["para"] = a["de"]; continue
             # depois de 120 dias o PriceLabs pode subir até +20% sozinho (dono, 14/10: "flutuação de preço natural")
@@ -432,10 +492,11 @@ def plano(cfg: dict, lista: dict, precos: dict, inv: dict, hoje: date, de: date,
                 continue
             a["para"], a["teto"] = v, v * (1 + folga)
             ant = v if sobe_ant else ant
-            f = fator_preco(par, q, d)
+            f = a["fator"]
             itens.append({"tipo": "data", "quarto": q, "data": ds, "min_price": round(v, 2), "max_price": round(v * (1 + folga), 2),
                           "preco_antes": a["de"], "excecao": "dono", "ordem_id": ordem,
-                          "motivo": (f"Escala do dono (30/12): nível de {a['escala']}% da lista (50% R$ {round(a['med'])}, {a['n']} hotéis)" if a["escala"] else
+                          "motivo": (f"Ritmo (teste do dono, 31/12): vendido {a['ritmo'][0]}% do que a nossa curva pede; preço normal R$ {a['ritmo'][1]}" if a["ritmo"] else
+                                     f"Escala do dono (30/12): nível de {a['escala']}% da lista (50% R$ {round(a['med'])}, {a['n']} hotéis)" if a["escala"] else
                                      f"Tabela da meta (dono, 28/12): média R$ {a['tabela']}; vendido {round(a['pct'])}% da lotação esperada; "
                                      f"lista R$ {round(a['base'])} a {round(a['med'])}" if a["tabela"] else
                                      f"Base da lista do dono: R$ {round(a['base'])} (10% mais baratos de {a['n']} hotéis; mediana R$ {round(a['med'])}); "

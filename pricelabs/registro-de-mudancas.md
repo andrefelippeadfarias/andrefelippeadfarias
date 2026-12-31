@@ -11889,3 +11889,9 @@ Conferência na Booking às 16:25 (01→03/01, por noite): Panorâmica II 1.204,
 - **King Spa 2 segue com 3 reservas para 2 suítes.** Villa hoje: 13 reservas para 15 suítes.
 - Nova: Panorâmica I 19 a 21/03 (98393017, Booking, 14:11); passo de preço na rotina das 16:53.
 - Livres: 01/01, 12; 02/01, 13.
+
+**15:00 a 15:30 BRT: estudo de janeiro e estratégia nova "Ritmo", a pedido do dono (nada gravado no PriceLabs nem no Beds24):**
+- Pedido: 60% de 03 a 17/01 e pelo menos R$ 200 mil por pousada em janeiro, com as melhores práticas do mercado ("Esquece tudo que eu já passei para você. Vamos fazer um teste agora com uma nova estratégia").
+- Estudo em `pricelabs/estrategia-ritmo-janeiro-2026-12-31.md`; proposta (bloco e 167 preços) em `dados/ritmo_proposta_3112.json`. Validador na cópia de simulação: 0 erros. Quatro revisores independentes; correções incorporadas.
+- `lista_dono.py` ganhou a regra `ritmo`, desligada: só vale com o bloco em `quartos.json` e a ordem do dono registrada. Sem o bloco, a saída é igual à de antes.
+- **Até o sim do dono, vale a ordem de 30/12 (escala de 50% a 75% da lista).**

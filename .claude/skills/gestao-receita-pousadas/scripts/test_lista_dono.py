@@ -194,6 +194,65 @@ class TestListaDono(unittest.TestCase):
         self.assertNotIn(("VK7", SEG.isoformat()), self.plano(inv(1000), hoje=hoje))
         self.assertIn("nível de 50%", self.plano(inv(1000), hoje=hoje, so={"VK7": {SEG.isoformat()}})[("VK7", SEG.isoformat())]["motivo"])
 
+    def _ritmo(self, **k):
+        pr = {t: {q: v * m for q, v in zip(L.UNIDADES, (600, 700, 750, 950, 800, 720, 420))} for t, m in (("semana", 1), ("fds", 1.4))}
+        lot = {c: {"semana": 0.5, "fds": 0.8} for c in ("Recanto", "Villa")}
+        e = {"ordem_id": "x-ritmo", "de": "2027-03-10", "ate": "2027-03-20", "precos": [{"ate": "2027-03-20", "preco": pr, "lotacao": lot}],
+             "curva": [[0, 1.0], [3, 0.8], [14, 0.4], [30, 0.2]], "entrada": 0.85, "entrada_fds": 0.9, "cheio": 1.2, "lotado": 0.8,
+             "teto": 1.3, "segura_depois_de": 14, "passo": 0.1, "vespera": {"dias": 1, "casa_ate": 0.4, "mult": 0.8}, **k}
+        self.par["ritmo"] = [e]
+        return e
+
+    def test_ritmo_preco_segue_a_venda_contra_a_curva(self):
+        self._ritmo()
+        e = L.ritmo_da_noite(self.par, SEG)
+        a = lambda livres, ocup, dias, q="VK7": L.alvo_ritmo(e, q, livres, ocup, dias)[0]
+        self.assertAlmostEqual(L.curva_ritmo(e, 14), 0.4); self.assertAlmostEqual(L.curva_ritmo(e, 40), 0.2)
+        self.assertAlmostEqual(a(7, 0.0, 10), 800 * 0.85)                   # vazia dentro de 14 dias: entrada
+        self.assertAlmostEqual(a(7, 0.0, 20), 800)                          # longe da data segura o normal
+        self.assertAlmostEqual(a(7 * 0.8, 0.2, 14), 800)                    # no ritmo (20% de 20%): normal
+        self.assertAlmostEqual(a(7 * 0.7, 0.3, 14), 960)                    # 50% acima do ritmo: cheio
+        self.assertAlmostEqual(a(7 * 0.2, 0.8, 5), 1040)                    # quase tudo vendido: teto
+        self.assertAlmostEqual(a(7, 0.3, 1), 640)                           # véspera de semana com a casa vazia
+        self.assertGreater(a(1, 0.35, 1), 800 * 0.85)                       # véspera: quem vende no ritmo não baixa
+        self.assertGreater(a(1, 0.2, 14, "Afrodite"), 950 * 0.95)           # 1 unidade: vale a casa, não a própria venda
+        f = L.ritmo_da_noite(self.par, SEX)
+        self.assertAlmostEqual(L.alvo_ritmo(f, "VK7", 7, 0.0, 1)[0], 800 * 1.4 * 0.9)  # fim de semana não liquida na véspera
+        self._ritmo(ate="2027-04-30")
+        self.assertIsNone(L.ritmo_da_noite(self.par, dt.date(2027, 4, 10)))  # sem preço para a quinzena: volta às outras regras
+
+    def test_ritmo_vence_a_escala_cita_a_ordem_e_anda_um_passo_por_dia(self):
+        self._escala(); self._ritmo()
+        x = self.plano(inv(1600), sem_limite=True)[("VK7", SEG.isoformat())]
+        self.assertEqual(x["ordem_id"], "x-ritmo"); self.assertIn("Ritmo", x["motivo"])
+        self.assertAlmostEqual(self.plano(inv(1700))[("VK7", SEG.isoformat())]["min_price"], 1530, delta=20)
+        self._ritmo(fora=[SEG.isoformat()])
+        self.assertIsNone(L.ritmo_da_noite(self.par, SEG))
+
+    def test_ritmo_suite_que_reabre_vai_direto_ao_alvo(self):
+        self._ritmo()
+        x = self.plano(inv(3000))[("VK7", SEG.isoformat())]                 # 3.000 era preço de proteção de esgotada
+        f = L.fator_tela(self.par, "VK7", SEG.isoformat())
+        self.assertLessEqual(x["min_price"] * f, 820)
+
+    def test_ritmo_desconto_de_ultima_hora_e_compensado_uma_vez(self):
+        d = HOJE + dt.timedelta(3)
+        self._ritmo(de="2027-03-01")
+        f = L.fator_tela(self.par, "VK7", d.isoformat())
+        r, iv = {"hidro": {}, "sem_hidro": {}, "medido": {}}, inv(680 / f)
+        base = L.alvo_do_dia(self.par, self.cfg, r, iv, d, HOJE)["VK7"]["para"]  # e o ritmo roda sem leitura da lista
+        self._ritmo(de="2027-03-01", promo_ultima_hora={"VK7": {"dias": 3, "fator": f * 0.85}})
+        com = L.alvo_do_dia(self.par, self.cfg, r, iv, d, HOJE)["VK7"]
+        self.assertAlmostEqual(com["para"] * 0.85, base, delta=1); self.assertAlmostEqual(com["fator"], f * 0.85)
+        depois = L.alvo_do_dia(self.par, self.cfg, r, inv(com["para"]), d, HOJE + dt.timedelta(1))["VK7"]
+        self.assertLessEqual(depois["para"], com["para"] + 0.01)
+
+    def test_ritmo_venda_nova_nao_baixa_preco(self):
+        self._ritmo()
+        alto, ds = inv(1900), SEG.isoformat()
+        self.assertNotIn(("VK7", ds), self.plano(alto, so={"VK7": {ds}}))
+        self.assertIn(("VK7", ds), self.plano(alto, so={"VK7": {ds}}, cancelou={"VK7": {ds}}))
+
     def test_esgotada_nao_empurra_a_suite_livre_do_recanto(self):
         self._tabela()
         x = inv(1500, {"Q2": 0})

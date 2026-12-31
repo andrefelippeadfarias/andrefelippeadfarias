@@ -3907,6 +3907,18 @@
    "resultado": "falha",
    "erro": "400: limite de consultas do Beds24 (temporário)",
    "registrado_em": "2026-12-30T16:03:58Z"
+  },
+  {
+   "quarto": "Q2",
+   "em": "2026-12-31T10:59:52Z",
+   "resultado": "ok",
+   "registrado_em": "2026-12-31T10:59:52Z"
+  },
+  {
+   "quarto": "Balcony",
+   "em": "2026-12-31T10:59:52Z",
+   "resultado": "ok",
+   "registrado_em": "2026-12-31T10:59:52Z"
   }
  ]
 }

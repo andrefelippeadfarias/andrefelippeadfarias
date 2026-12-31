@@ -11835,3 +11835,25 @@ Conferência na Booking às 16:25 (01→03/01, por noite): Panorâmica II 1.204,
 - **Booking, 12→13/01:** Moinhos R$ 1.015, Panorâmica II R$ 1.167, Panorâmica I R$ 1.171, os valores previstos.
 - **Reserva nova:** Panorâmica I de 31/12 a 03/01 (direta, 98365418). A Panorâmica I fica sem vaga em 31/12 e com 1 em 01 e 02/01. Nenhum degrau de janeiro mudou.
 - **Painel:** publicado às 21:05 com os preços novos. O `atualizar.py` ganhou `--anterior`: depois das 21:00 BRT o Beds24 não devolve a noite de hoje, e o painel sairia com 30/12 vazio; agora completa com a leitura anterior ou para. Teste novo.
+
+## 31/12/2026 07:53 BRT: rotina completa
+
+**Preços gravados: 4, pela ordem dos R$ 1.200 em 01 e 02/01** (`dono-2026-12-30-minimo-1200`; validador sem erro, sem mudança manual nos registros).
+
+| Suíte | Noites | Antes | Agora | Hóspede, por noite |
+|---|---|---|---|---|
+| Panorâmica II | 01 e 02/01 | 2.229 (+124%) | 2.288 (+130%) | R$ 1.174 → ~R$ 1.205 |
+| Mansão | 01 e 02/01 | 1.705 (+193%) | 1.729 (+197%) | R$ 1.186 → ~R$ 1.203 |
+
+- **Envio:** as duas recalculadas e enviadas às 07:59; conferidas no Beds24 às 08:00. Booking: conferir às 10:53. Mínimo de 2 noites mantido.
+- **Desconto da Booking no Recanto voltou, maior:** 0,5265 do enviado nas 4 suítes em 03, 04, 05, 07 e 12/01 (0,575 às 21:03 de 30/12). 12→13/01: Moinhos R$ 1.015 → R$ 929. A Moinhos tem outro desconto nas chegadas de 01 a 03/01 (0,4455). Janeiro não foi regravado: medir de novo às 10:53 (agenda da ordem `dono-2026-12-30-escala-50-75`).
+- **Villa, 03→04/01:** King Spa 7 a R$ 820 e King Spa 2 a R$ 704 pelas tarifas antigas; a escala manda R$ 1.700 e R$ 1.666.
+- **Lista do dono relida** em 01→03, 03→04, 05→06, 07→08, 08→10 e 10→11/01: medianas 3.941 (antes 4.271), 1.049 (1.059), 725 (739), 883 (879), 1.917 (2.118) e 979 (879). O plano de janeiro teria 9 ajustes pequenos (06/01 +8%, Afrodite 07/01 −7%, Mansão 04, 11 e 18/01 +4%); seguram até a medição das 10:53.
+- **Reservas desde 19:58 de 30/12:** King Spa 2 31/12 (98378705), King Spa 7 01 a 03/01 (98371181), King Spa 7 31/12 a 03/01 (98368686), Mansão 19 a 21/02 (98366031), todas da Booking; Moinhos 31/12 a 03/01 duas vezes (98365732 e 98367991, diretas). Canceladas King Spa 2 30/12 a 02/01 (98359699, direta) e Moinhos 04/01 (98280106, Booking, R$ 545). Consulta do Airbnb: King Spa 2 31/12 (98366483). Sem overbooking.
+- **31/12: 30 de 31 vendidas.** Livres: King Spa 2 em 31/12; 13 em 01/01; 14 em 02/01.
+- **Réveillon (30/12 a 02/01):** 84 de 124 noites, R$ 77.396 com valor lançado e 8 reservas (19 noites) sem valor ainda. Estimativa com elas: ~R$ 100 mil.
+- **Efeito da base (hora da reserva, Beds24):** 27 a 30/12, 34,0 noites firmes por dia (8,8 de janeiro) e 30% de cancelamento; 21 a 23/12, 16,7 (1,7) e 37%. **Janeiro, de 03 em diante: 12, 11 e 12 noites por dia em 27, 28 e 29/12; zero em 30/12 e até 07:58 de 31/12** (pendência `janeiro-parou-3112`).
+- **Meta de janeiro:** Recanto R$ 62 mil vendidos de R$ 250 mil; Villa R$ 76 mil de R$ 200 mil.
+- **Proposta ao dono:** 1 diária em 01 e 02/01 e sábado aberto no Beds24 (pendência `sabado-0201-3112`).
+- **Painel:** 10 conjuntos publicados às 08:03.
+- **Desfazer:** Panorâmica II +124% e Mansão +193% em 01 e 02/01.

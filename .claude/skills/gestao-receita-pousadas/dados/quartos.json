@@ -822,27 +822,45 @@
    "fator_tela_por_data": [
     {
      "quarto": "Q7",
-     "de": "2026-12-29",
-     "ate": "2026-12-30",
-     "fator": 0.405
-    },
-    {
-     "quarto": "Q7",
      "de": "2026-12-31",
      "ate": "2026-12-31",
      "fator": 0.4455
-    },
-    {
-     "quarto": "Q7",
-     "de": "2027-01-01",
-     "ate": "2027-01-02",
-     "fator": 0.486
     },
     {
      "quarto": "Double",
      "de": "2026-12-31",
      "ate": "2026-12-31",
      "fator": 0.551
+    },
+    {
+     "quarto": "Q7",
+     "de": "2027-01-01",
+     "ate": "2027-01-02",
+     "fator": 0.4455
+    },
+    {
+     "quarto": "Q2",
+     "de": "2027-01-01",
+     "ate": "2027-01-02",
+     "fator": 0.5265
+    },
+    {
+     "quarto": "Double",
+     "de": "2027-01-01",
+     "ate": "2027-01-02",
+     "fator": 0.5265
+    },
+    {
+     "quarto": "VK7",
+     "de": "2027-01-01",
+     "ate": "2027-01-02",
+     "fator": 0.6958
+    },
+    {
+     "quarto": "Balcony",
+     "de": "2027-01-01",
+     "ate": "2027-01-02",
+     "fator": 0.6958
     }
    ],
    "fator_tela_nota": "Fator que o hóspede vê de fato na Booking quando difere do `fator`. O desconto extra do Recanto (0,54 liso, desde 28/12 22:02) saiu em 30/12 entre 16:25 e 16:54 e continuava fora às 19:53: 0,575 em 1 diária, 0,583 em 2 (o padrão de antes). Ficam só as noites do Réveillon com desconto próprio, medidas em 30/12 (31/12 às 19:55; 01 e 02/01 às 16:54). Serve para mostrar e medir (painel, acompanhar_meta.py) e, nas noites da `escala_lotacao`, também para o preço enviado. Pendência recanto-desconto-booking-2912.",

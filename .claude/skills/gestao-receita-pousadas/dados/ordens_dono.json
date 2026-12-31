@@ -20688,7 +20688,11 @@
     },
     {
      "em": "2026-12-31",
-     "acao": "Medir de novo o efeito da base com 27 a 30/12 (dias sem Natal), contra 21 a 23/12: 20,0 noites firmes por dia, 3,7 noites de janeiro por dia, 25% de cancelamento e R$ 595 por noite. Contar por data BRT e deixar de fora o status inquiry."
+     "acao": "Medir de novo o efeito da base com 27 a 30/12 (dias sem Natal), contra 21 a 23/12: 20,0 noites firmes por dia, 3,7 noites de janeiro por dia, 25% de cancelamento e R$ 595 por noite. Contar por data BRT e deixar de fora o status inquiry.",
+     "feito": [
+      "2026-12-31"
+     ],
+     "resultado": "Pela hora da reserva no Beds24 (BRT, sem inquiry, situação de 31/12 07:58): 27 a 30/12 34,0 noites firmes por dia (8,8 de janeiro a partir de 03/01, 13,8 do Réveillon, 11,5 do resto), 30% das reservas canceladas; 21 a 23/12, na mesma conta, 16,7 por dia (1,7 de janeiro), 37%. Valor por noite, só das reservas com valor no PriceLabs: R$ 735 contra R$ 609 (inclui o Réveillon)."
     }
    ],
    "medicao_efeito": {
@@ -21659,29 +21663,29 @@
    "percentual_base": {
     "2027-01-01": {
      "Q7": 183,
-     "Q2": 124,
+     "Q2": 130,
      "Double": 161,
-     "Balcony": 193
+     "Balcony": 197
     },
     "2027-01-02": {
      "Q7": 183,
-     "Q2": 124,
+     "Q2": 130,
      "Double": 161,
-     "Balcony": 193
+     "Balcony": 197
     }
    },
    "precos_enviados": {
     "2027-01-01": {
      "Q7": 2699.82,
-     "Q2": 2228.8,
+     "Q2": 2288.5,
      "Double": 2698.74,
-     "Balcony": 1705.26
+     "Balcony": 1728.54
     },
     "2027-01-02": {
      "Q7": 2699.82,
-     "Q2": 2228.8,
+     "Q2": 2288.5,
      "Double": 2698.74,
-     "Balcony": 1705.26
+     "Balcony": 1728.54
     }
    },
    "publico_booking_por_noite": {
@@ -21703,7 +21707,7 @@
     "nota": "Booking 01→03/01. Panorâmica I caiu de 0,54 (08:42) para 0,4456: desconto extra de ~17,5% só nela, criado hoje, não pela skill. Se ele sair, ela passa a ~R$ 1.457. Moinhos pelo fator de 29/12 (0,486): não aparecia às 15:38 (0 livre no Beds24; reabriu até 15:50)."
    },
    "regra": "Piso de R$ 1.200 ao hóspede em 01 e 02/01 para todos os quartos. Já estavam acima e não mudam: King Spa 7 (~1.293), King Spa 2 (~1.252) e Afrodite (~1.451, vendida). A Mansão fica acima dos 90% da King Spa (Regra G) por palavra do dono. O passo das 20h de dono-2026-12-30-aplicar-tudo está cancelado. Nada desce abaixo disso sem o dono.",
-   "como_desfazer": "01 e 02/01: Moinhos +133%, Panorâmica II +108%, Panorâmica I +108%, Mansão +92%.",
+   "como_desfazer": "01 e 02/01: Moinhos +133%, Panorâmica II +108%, Panorâmica I +108%, Mansão +92%. Só a correção de 31/12: Panorâmica II +124%, Mansão +193%.",
    "decisao_horario": {
     "em": "2026-12-30T18:52Z",
     "texto": "Mantém o preço independente do horário. Vamos conseguir vender, pois a cidade está lotada.",
@@ -21716,6 +21720,13 @@
      "de": 159,
      "para": 183,
      "motivo": "Booking 01→03/01 às 16:25 BRT: Moinhos a R$ 1.101 por noite (fator 0,4455), abaixo do mínimo da ordem. O desconto extra de ~17,5% da Panorâmica I agora também vale na Moinhos (chegadas de 31/12 e 01/01). Se ele sair, a Moinhos passa a ~R$ 1.458: propor +124%."
+    },
+    {
+     "em": "2026-12-31T10:59:04Z",
+     "quarto": "Q2 e Balcony",
+     "de": "Q2 +124%, Balcony +193%",
+     "para": "Q2 +130%, Balcony +197%",
+     "motivo": "Booking 01→03/01 às 07:55 BRT de 31/12, por noite: Panorâmica II R$ 1.174 (fator 0,5265) e Mansão R$ 1.186 (0,6958), abaixo do mínimo. Os outros estão acima: Moinhos 1.203, Panorâmica I 1.421, King Spa 7 1.275. Enviado e conferido no Beds24 às 08:00."
     }
    ],
    "conferencia_booking": {
@@ -21728,7 +21739,13 @@
      "Balcony": 1203,
      "VK7": 1293
     }
-   }
+   },
+   "agenda": [
+    {
+     "em": "2026-12-31",
+     "acao": "10:53: conferir na Booking 01→03/01, por noite: Panorâmica II ~R$ 1.205, Mansão ~R$ 1.203 e as outras acima de R$ 1.200."
+    }
+   ]
   },
   {
    "id": "dono-2026-12-30-escala-50-75",
@@ -21806,7 +21823,19 @@
     },
     {
      "acao": "Medir na Booking as chegadas de 02 a 04/01 no Recanto: o desconto extra de ~17,5% da Moinhos e da Panorâmica I apareceu só nas chegadas a 1 ou 2 dias. Se ele acompanhar a data, essas duas suítes ficam abaixo do nível da escala nos últimos dias; relatar ao dono.",
-     "em": "2026-12-31"
+     "em": "2026-12-31",
+     "feito": [
+      "2026-12-31"
+     ],
+     "resultado": "Acompanha a data, só na Moinhos: chegadas de 01 e 03/01 a 0,4455 do enviado (R$ 1.101 em 03/01, contra R$ 1.421 da escala); 04/01 em diante 0,5265. E o desconto geral do Recanto voltou, maior: 0,5265 em 04, 05, 07 e 12/01 nas 4 suítes (0,575 às 21:03 de 30/12)."
+    },
+    {
+     "em": "2026-12-31",
+     "acao": "10:53: medir de novo na Booking o Recanto em 05→06, 12→13 e 15→17/01. Se o fator continuar ~0,5265, pôr em `fator_tela_por_data` (Q7, Q2, Double, Afrodite, 03 a 31/01), refazer `lista_dono.py plano --de 2027-01-03 --ate 2027-01-31 --sem-limite` com a lista relida hoje, validar, gravar e enviar (simulação das 08:00: 107 noites, +11% no enviado). Se tiver voltado a ~0,575, gravar só as 9 noites do plano normal (06/01 +8%, 07/01 Afrodite −7%, Mansão 04, 11 e 18/01 +4%)."
+    },
+    {
+     "em": "2027-01-01",
+     "acao": "Ritmo de janeiro (03 a 31/01) pela hora da reserva no Beds24: 12, 11 e 12 noites por dia em 27, 28 e 29/12; 0 em 30/12 e 0 até 07:58 de 31/12. Ver se a venda voltou depois da virada; em 03/01 levar a comparação ao dono, antes do relatório de 05/01."
     }
    ],
    "enviado": "Beds24 às 16:53 BRT de 30/12: as 183 noites das 7 suítes certas (Moinhos, Panorâmicas e Mansão foram no envio automático).",

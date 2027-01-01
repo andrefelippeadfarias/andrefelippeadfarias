@@ -11934,3 +11934,26 @@ Conferência na Booking às 16:25 (01→03/01, por noite): Panorâmica II 1.204,
 - **Meta de janeiro, medida e guardada:** Recanto R$ 64 mil, projeção R$ 172 mil; Villa R$ 72 mil, projeção R$ 174 mil (caiu com o cancelamento de hoje). 03 a 17/01: 39 de 240 e 81 de 225.
 - **Beds24:** as 7 suítes seguem com o preço do plano nas 167 noites. Sem alerta de segurança.
 - **Painel:** 9 conjuntos atualizados às 19:56, com a estratégia nova. Corrigidos três textos que ainda citavam a meta de R$ 250 mil do Recanto em janeiro e "sem desconto nas suítes de cima".
+
+## 01/01/2027 07:53 BRT: rotina completa (Ritmo, primeiro dia)
+
+- **Gravado no PriceLabs: 20 datas, 7 suítes, pela ordem `dono-2026-12-31-ritmo-janeiro`** (validador sem erro; recálculo: só estes preços mudaram até 31/03). Preço ao hóspede na Booking, previsto:
+
+| Noite | Suíte | Enviado, antes → depois | Hóspede, antes → depois | Motivo |
+|---|---|---|---|---|
+| 15/01 (sexta) | Moinhos | 1.488 → 1.345 | 783 → 708 | atrás da curva a 14 dias |
+| 15/01 | Panorâmica II | 1.711 → 1.542 | 901 → 812 | idem |
+| 15/01 | Panorâmica I | 1.830 → 1.654 | 963 → 871 | idem |
+| 15/01 | Afrodite | 2.150 → 1.949 | 1.132 → 1.026 | idem |
+| 15/01 | King Spa 7 | 1.474 → 1.399 | 1.040 → 987 | idem |
+| 06/01 | Mansão | 524 → 565 | 370 → 398 | vendeu na madrugada |
+| 09/01 | King Spa 2 | 1.315 → 1.451 | esgotada | proteção |
+
+- **Estadia: 1 noite em 08 e 09/01 nas 7 suítes** (Recanto 12% e 12% vendido, Villa 40% e 47%; regra de 7 dias antes, abaixo de 50%). Sábado 09/01 aberto na Afrodite pelo PriceLabs. **Nas outras 6 suítes o sábado segue fechado no Beds24: depende da equipe.**
+- **Envio:** Panorâmica I e II, Afrodite, King Spa 7 e King Spa 2 no Beds24 às 08:01. **Moinhos e Mansão recusadas pelo limite mensal do `sync_now` (30 por quarto)**: ficam para o envio automático. Às 08:03 ainda estavam com 2 noites em 08 e 09/01 e o preço velho.
+- **Não gravado:** Moinhos (+16%) e Panorâmicas (+5%) em 04/01. O desconto extra da Moinhos vale só nas chegadas até 03/01 (medido: 03→04/01 R$ 543,96; 04→05/01 R$ 627,59).
+- **Domingo 24/01:** condição da ordem de 02/11 atingida (Recanto 6%, Villa 9%), mas o plano de 31/12 diz que 22 a 24/01 não muda. Levado ao dono, nada gravado.
+- **Movimento da noite:** King Spa 2 e King Spa 7 em 03/01 (1 noite cada, direto), King Spa 7 01→03/01 (Booking), Mansão 06/01 (Booking), Moinhos 31/12 3 noites (Booking). Nenhum cancelamento; sem overbooking.
+- **Ritmo, 14 h de teste:** 4 noites novas de janeiro, todas na Villa. 03 a 17/01: Recanto 39 de 240 (16%), Villa 84 de 225 (37%).
+- **Dezembro fechado** (noites de 01 a 31/12, antes da comissão, com a situação de hoje no Beds24): Recanto R$ 183.686 (288 noites, 58%; 9 sem valor lançado), Villa R$ 178.148 (255 noites, 55%; 9 sem valor). Metas de alta: R$ 300 mil e R$ 250 mil.
+- **Painel:** 10 conjuntos atualizados às 08:05.

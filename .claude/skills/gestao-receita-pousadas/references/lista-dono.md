@@ -28,6 +28,8 @@ Confira os ids contra o arquivo antes de juntar (em 23/12 um leitor devolveu ids
    - Cada suíte tem um preço normal ao hóspede por tipo de noite (semana = domingo a quinta) e quinzena. O vendido da noite (suíte e pousada) é comparado com o que a nossa curva já costuma ter vendido naquela antecedência: metade ou menos, preço de entrada (−15%; −10% na sexta, no sábado e na King Spa 7); no ritmo, normal; 50% acima, +20%; noite 80% vendida, +30%.
    - A mais de 14 dias não desce do normal. Véspera de domingo a quinta com a pousada abaixo de 40%: −20%. Passo de até 10% por revisão da manhã. Venda nova nunca baixa preço; a noite de hoje nunca sobe; noite que reabre vai direto ao preço da regra.
    - Estadia: 1 noite de domingo a quinta (`estadia_por_dia_chegada.por_periodo`). Sexta e sábado com 2 até 7 dias antes; pousada abaixo de 50%: 1 noite (PriceLabs) e sábado aberto (equipe, no Beds24).
+   - Desconto extra da Booking na Moinhos (`promo_ultima_hora`): conta só nas chegadas até `ate` (03/01, medido em 01/01). Antes de subir o enviado por causa dele, medir a noite na Booking.
+   - 08 e 09/01 (01/01, a 7 dias, as duas pousadas abaixo de 50%): 1 noite em `por_periodo` e sábado 09/01 em `regra_h_beds24.sabados_excecao`. Repetir em 08/01 (15 e 16/01) e 22/01 (29 e 30/01).
    - Medir todo dia: `acompanhar_meta.py medir --desde 2026-12-31T20:45:00Z` (bloco "Teste do ritmo": noites brutas por dia, quinzena contra 60%). Decisão em 06/01; relatórios em 10 e 17/01.
    - Desfazer: apagar `ritmo` e `por_periodo` e gravar `dados/ritmo_antes.json`.
 

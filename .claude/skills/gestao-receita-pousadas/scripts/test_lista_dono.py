@@ -246,6 +246,8 @@ class TestListaDono(unittest.TestCase):
         self.assertAlmostEqual(com["para"] * 0.85, base, delta=1); self.assertAlmostEqual(com["fator"], f * 0.85)
         depois = L.alvo_do_dia(self.par, self.cfg, r, inv(com["para"]), d, HOJE + dt.timedelta(1))["VK7"]
         self.assertLessEqual(depois["para"], com["para"] + 0.01)
+        self._ritmo(de="2027-03-01", promo_ultima_hora={"VK7": {"dias": 3, "fator": f * 0.85, "ate": (d - dt.timedelta(1)).isoformat()}})
+        self.assertAlmostEqual(L.alvo_do_dia(self.par, self.cfg, r, iv, d, HOJE)["VK7"]["para"], base, delta=1)  # a chegada já passou do `ate`
 
     def test_ritmo_venda_nova_nao_baixa_preco(self):
         self._ritmo()

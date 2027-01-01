@@ -991,7 +991,11 @@
    "agenda": [
     {
      "em": "2027-01-01",
-     "acao": "22 a 24/01: pousada com menos de 20% vendido tira o domingo 24/01 do feriado (preço de domingo comum, estadia 1)."
+     "acao": "22 a 24/01: pousada com menos de 20% vendido tira o domingo 24/01 do feriado (preço de domingo comum, estadia 1).",
+     "feito": [
+      "2027-01-01"
+     ],
+     "resultado": "Condição atingida: Recanto 3 de 48 (6%) e Villa 4 de 45 (9%). Não aplicado: o plano que o dono aprovou em 31/12 diz que 22 a 24/01 não muda. Perguntado ao dono em 01/01 (pendência aniv-sp-gatilho-0101)."
     }
    ]
   },
@@ -21020,7 +21024,8 @@
      "acao": "Acompanhar a tabela de janeiro: `acompanhar_meta.py medir` com o inventário e as reservas do dia; no relatório, uma linha por pousada (noites novas por dia contra o necessário, preço das vendas novas contra a tabela, projeção do mês).",
      "feito": [
       "2026-12-29",
-      "2026-12-31"
+      "2026-12-31",
+      "2027-01-01"
      ]
     },
     {
@@ -21863,7 +21868,11 @@
     },
     {
      "em": "2027-01-01",
-     "acao": "Ritmo de janeiro (03 a 31/01) pela hora da reserva no Beds24: 12, 11 e 12 noites por dia em 27, 28 e 29/12; 0 em 30/12 e 0 até 07:58 de 31/12. Ver se a venda voltou depois da virada; em 03/01 levar a comparação ao dono, antes do relatório de 05/01."
+     "acao": "Ritmo de janeiro (03 a 31/01) pela hora da reserva no Beds24: 12, 11 e 12 noites por dia em 27, 28 e 29/12; 0 em 30/12 e 0 até 07:58 de 31/12. Ver se a venda voltou depois da virada; em 03/01 levar a comparação ao dono, antes do relatório de 05/01.",
+     "feito": [
+      "2027-01-01"
+     ],
+     "resultado": "Voltou devagar: desde 31/12 17:45, 4 noites de janeiro, todas na Villa (09, 06 e duas em 03/01); Recanto zero. Ritmo de ~6,7 noites por dia nas duas, contra 16 em 27 a 29/12. Levar a comparação em 03/01."
     },
     {
      "em": "2026-12-31",
@@ -21940,11 +21949,18 @@
      "todo_dia": true,
      "de": "2027-01-01",
      "ate": "2027-01-31",
-     "acao": "Ritmo: noites e reais de reserva nova para 03 a 31/01 por pousada desde 31/12 17:00 (`acompanhar_meta.py medir --desde 2026-12-31T20:00:00Z`). Referência: 16 noites brutas por dia nas duas somadas (27 a 29/12); para R$ 200 mil, ~R$ 7 mil e ~11 noites por dia e por pousada."
+     "acao": "Ritmo: noites e reais de reserva nova para 03 a 31/01 por pousada desde 31/12 17:00 (`acompanhar_meta.py medir --desde 2026-12-31T20:00:00Z`). Referência: 16 noites brutas por dia nas duas somadas (27 a 29/12); para R$ 200 mil, ~R$ 7 mil e ~11 noites por dia e por pousada.",
+     "feito": [
+      "2027-01-01"
+     ]
     },
     {
      "em": "2027-01-01",
-     "acao": "Fim de semana 08 e 09/01 a 7 dias: pousada abaixo de 50% vendida leva 1 noite (PriceLabs) e o sábado 09/01 aberto para entrada e saída (equipe, no Beds24)."
+     "acao": "Fim de semana 08 e 09/01 a 7 dias: pousada abaixo de 50% vendida leva 1 noite (PriceLabs) e o sábado 09/01 aberto para entrada e saída (equipe, no Beds24).",
+     "feito": [
+      "2027-01-01"
+     ],
+     "resultado": "Recanto 12% e 12%, Villa 40% e 47%: as duas abaixo de 50%. 1 noite em 08 e 09/01 nas 7 suítes (PriceLabs, 07:58). Sábado 09/01 aberto na Afrodite pelo PriceLabs; nas outras 6 suítes é da equipe, no Beds24."
     },
     {
      "em": "2027-01-08",
@@ -21965,6 +21981,11 @@
     {
      "em": "2027-01-17",
      "acao": "Relatório ao dono: lotação de 03 a 17/01 contra 60% e janeiro contra R$ 200 mil por pousada."
+    },
+    {
+     "em": "2027-01-02",
+     "acao": "Conferir na Booking se o desconto extra da Moinhos acabou nas chegadas de 04/01 em diante (04→05/01 deve sair por ~R$ 628) e se a Moinhos e a Mansão receberam pelo envio automático a 1 noite em 08 e 09/01, a Moinhos de 15/01 a R$ 1.345 e a Mansão de 06/01 a R$ 565 (valores enviados).",
+     "nota": "0,5265 do enviado: fica como está. 0,4455: desconto de 2 dias antes; em `promo_ultima_hora.Q7` pôr `dias` 2 e tirar `ate`."
     }
    ]
   }

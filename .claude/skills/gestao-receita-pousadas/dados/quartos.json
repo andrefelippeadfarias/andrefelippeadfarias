@@ -441,6 +441,16 @@
      },
      "ordem_id": "dono-2026-12-31-ritmo-janeiro",
      "nota": "Dono 31/12/2026 ~16:57 BRT ('Vamos aplicar o plano na íntegra'): 1 noite de domingo a quinta nas 7 suítes. Sexta e sábado seguem com 2 até 7 dias antes; a pousada abaixo de 50% vendida solta 1 noite (agenda da ordem)."
+    },
+    {
+     "de": "2027-01-08",
+     "ate": "2027-01-09",
+     "por_dia": {
+      "sex": 1,
+      "sab": 1
+     },
+     "ordem_id": "dono-2026-12-31-ritmo-janeiro",
+     "nota": "01/01/2027 07:53, a 7 dias: Recanto com 12% vendido e Villa com 40% e 47%, as duas abaixo de 50%. 1 noite nas 7 suítes; sábado aberto em `regra_h_beds24.sabados_excecao`."
     }
    ]
   },
@@ -480,7 +490,8 @@
    "nota": "Dono 02/11/2026: 'Preciso que mantenha todos os sábados fechados sempre, tanto para a entrada quanto para a saída.' Todo sábado fica noCheckInOrCheckOut no Beds24 nos 7 quartos, em todo o horizonte, inclusive em feriado (a Afrodite também no PriceLabs por data, porque o envio dela leva chegada/saída). O fim de semana vende de sexta a domingo ou mais. Substitui a Regra H de 01/11 (chegada no sábado liberada) e as exceções de 01/11 (Natal 26/12 no Recanto e 02/01 na Afrodite). Exceção só com nova ordem do dono. Auditoria: calendario_12m.py (--plano-beds24).",
    "sabado_override": "noCheckInOrCheckOut",
    "sabados_excecao": {
-    "2026-12-26": "noCheckInOrCheckOut"
+    "2026-12-26": "noCheckInOrCheckOut",
+    "2027-01-09": "none"
    },
    "sabados_excecao_nota": "Dono 02/11 ('Pode fazer', proposta 2; ordem dono-2026-11-02-festas-sabado-aberto): nos sábados de festa 26/12 e 02/01, entrada e saída abertas nos 7 quartos (Afrodite também no PriceLabs, check_in/check_out 1111111). 03/11: o sábado 02/01 saiu da exceção e fica fechado (pacote fechado do Ano Novo, dono 03/11). Dono 23/12 ('Mantenha fechado dia 26', ordem dono-2026-12-23-26-12-fechado): 26/12 volta a ficar sem entrada e sem saída nos 6 tipos já fechados; a Afrodite segue aberta, como estava. A data continua na lista para que noite órfã e janela não a reabram.",
    "orfas": {
@@ -1296,7 +1307,9 @@
      "promo_ultima_hora": {
       "Q7": {
        "dias": 3,
-       "fator": 0.4455
+       "fator": 0.4455,
+       "ate": "2027-01-03",
+       "nota": "Medido na Booking em 01/01/2027 08:10: chegada 03/01 a 0,4455 e 04/01 (3 dias antes) a 0,5265. O desconto extra da Moinhos é das chegadas até 03/01. Remedir em 02/01: se 04/01 cair para 0,4455, é desconto de 2 dias antes (`dias`: 2, sem `ate`)."
       }
      },
      "teste": {

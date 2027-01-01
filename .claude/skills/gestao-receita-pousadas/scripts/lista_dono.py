@@ -331,6 +331,7 @@ def alvo_do_dia(par: dict, cfg: dict, r: dict, inv: dict, d: date, hoje: date, m
                      tab or alvo_publico(par, q, v, livres[q], ocup[q], dias))
         f, obs = fator_preco(par, q, d), []
         promo = ((ritmo or {}).get("promo_ultima_hora") or {}).get(q)  # desconto da Booking que só vale perto da data
+        promo = promo if promo and ds <= promo.get("ate", ds) else None  # `ate`: última chegada que leva o desconto
         if promo and dias <= promo["dias"]:
             f = min(f, promo["fator"])
         entra = bool(promo) and dias == promo["dias"]  # no dia em que ele entra, o enviado sobe para o hóspede ver o mesmo preço

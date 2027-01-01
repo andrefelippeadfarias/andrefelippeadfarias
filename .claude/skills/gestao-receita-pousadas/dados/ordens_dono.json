@@ -21984,7 +21984,7 @@
     },
     {
      "em": "2027-01-02",
-     "acao": "Conferir na Booking se o desconto extra da Moinhos acabou nas chegadas de 04/01 em diante (04→05/01 deve sair por ~R$ 628) e se a Moinhos e a Mansão receberam pelo envio automático a 1 noite em 08 e 09/01, a Moinhos de 15/01 a R$ 1.345 e a Mansão de 06/01 a R$ 565 (valores enviados).",
+     "acao": "Conferir na Booking se o desconto extra da Moinhos acabou nas chegadas de 04/01 em diante (04→05/01 deve sair por ~R$ 628).",
      "nota": "0,5265 do enviado: fica como está. 0,4455: desconto de 2 dias antes; em `promo_ultima_hora.Q7` pôr `dias` 2 e tirar `ate`."
     }
    ]

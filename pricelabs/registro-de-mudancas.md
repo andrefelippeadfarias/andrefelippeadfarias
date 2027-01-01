@@ -11957,3 +11957,12 @@ Conferência na Booking às 16:25 (01→03/01, por noite): Panorâmica II 1.204,
 - **Ritmo, 14 h de teste:** 4 noites novas de janeiro, todas na Villa. 03 a 17/01: Recanto 39 de 240 (16%), Villa 84 de 225 (37%).
 - **Dezembro fechado** (noites de 01 a 31/12, antes da comissão, com a situação de hoje no Beds24): Recanto R$ 183.686 (288 noites, 58%; 9 sem valor lançado), Villa R$ 178.148 (255 noites, 55%; 9 sem valor). Metas de alta: R$ 300 mil e R$ 250 mil.
 - **Painel:** 10 conjuntos atualizados às 08:05.
+
+## 01/01/2027 10:53 BRT: rotina leve
+
+- **Movimento:** nova, Mansão 15 a 17/01 (2 noites, Booking, 98417369); cancelada, King Spa 2 05/01 (1 noite, Booking, 98188376, R$ 592). Quatro reservas de 30 e 31/12 só com alteração de registro. Sem alerta de segurança.
+- **Gravado, pela ordem `dono-2026-12-31-ritmo-janeiro`** (validador sem erro): King Spa 2 05/01 2.072 → 946 (~R$ 1.462 → R$ 668 ao hóspede; a noite reabriu com o preço de esgotada); Mansão 15/01 856 → 920 e 16/01 873 → 920 (~R$ 604 e R$ 616 → R$ 649; 4 de 6 vendidas).
+- **Envio:** King Spa 2 recalculada, enviada e confirmada no Beds24 às 10:58. Mansão sem recálculo (próxima vaga 12:04) e sem envio por API no mês: espera o envio automático; conferir às 13:53.
+- **Moinhos e Mansão da manhã chegaram ao Beds24** no envio automático das 08:13 (1 noite em 08 e 09/01, Moinhos 15/01 a 1.345, Mansão 06/01 a 565).
+- **Booking, 15 a 17/01, igual ao previsto:** Moinhos 1.491,57, Panorâmica II 1.712,70, Panorâmica I 1.834,33, Afrodite 2.158,12, King Spa 7 2.027,19, Mansão 1.219,98. Identificação das duas propriedades correta.
+- **Hoje e amanhã:** 11 e 13 suítes livres, sem venda nova. Sem resposta do dono sobre 1 diária.

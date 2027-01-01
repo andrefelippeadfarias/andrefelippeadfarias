@@ -44,6 +44,8 @@ Noites já vendidas de janeiro contra o que a casa costuma ter vendido com a mes
 
 **Também não é a posição:** na busca com banheira o Recanto vem em 1º em 05-07, 08-10 e 15-17/01 (ordem do conector).
 
+**Primeiro sinal do preço novo:** às 12:17 de 01/01 entrou pela Booking uma Moinhos de quinta a sábado, 07 a 09/01 (98421482). A saída no sábado só foi possível porque o dia 09 está aberto. As tabelas acima são de antes dela.
+
 ## 3. O preço que ainda está fora: 22 a 24/01
 
 | Estadia | Recanto, a mais barata | Mediana dos outros com banheira | Mais baratos que nós | Posição | Mesmos hotéis ÷ 15-17/01 | Nós ÷ 15-17/01 |
@@ -69,7 +71,7 @@ Noites já vendidas de janeiro contra o que a casa costuma ter vendido com a mes
 | 4 | **Domingo 24/01** como domingo comum, 1 noite, nas duas pousadas (a ordem de 02/11 já previa): Moinhos 570, Panorâmica II 630, Panorâmica I 690, Afrodite 830, King Spa 7 720, King Spa 2 620, Mansão 430 | skill, com o sim | hoje |
 | 5 | **Oferta direta para hóspedes antigos** (seção 5). A de dezembro, a R$ 650, ficou acima da Booking | dono ou recepção | hoje ou amanhã cedo |
 | 6 | **Airbnb do Recanto:** primeiro achar e tirar o desconto de ~15% para 2 noites, depois baixar de 62% para 53% do enviado. Fica igual à Booking e, com a comissão menor (18% contra 23%), deixa ~30% mais por noite. Se o desconto da Booking mudar 3% ou mais, a skill avisa o novo número | dono | esta semana |
-| 7 | **Não mudar a tabela do resto de janeiro antes de 06/01** (os degraus automáticos seguem). Critério só do Recanto: 6 ou mais noites novas por dia = preço resolvido; menos de 4 = não é preço. Ele vendia 7,3 por dia em 27 a 29/12; desde o Ritmo, zero (a Villa, 6) | skill | diário |
+| 7 | **Não mudar a tabela do resto de janeiro antes de 06/01** (os degraus automáticos seguem). Critério só do Recanto: 6 ou mais noites novas por dia = preço resolvido; menos de 4 = não é preço. Ele vendia 7,3 por dia em 27 a 29/12; desde o Ritmo, 2 (a Villa, 6) | skill | diário |
 
 **O item 3 mexe num limite do dono.** O mínimo de feriado é R$ 800 líquidos por noite. Na régua da skill a Moinhos a R$ 880 fica em R$ 702; as outras três respeitam. Essa régua é antiga: hoje, pela Booking e depois da comissão, a Moinhos deixa ~R$ 556 a R$ 880 e ~R$ 875 a R$ 1.386. A receita empata se a Moinhos vender ~1,6 vez mais (1,3 a 1,4 nas outras).
 

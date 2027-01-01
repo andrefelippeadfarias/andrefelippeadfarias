@@ -11998,3 +11998,4 @@ Conferência na Booking às 16:25 (01→03/01, por noite): Panorâmica II 1.204,
 - **22 a 24/01:** nós a 1,86 vez o fim de semana anterior; 41 concorrentes com banheira, 1,00. Proposta levada ao dono.
 - **Correção:** o "anúncio sem nota" da análise de 12/12 estava errado; a nota é 9,2 (tela do dono de 08/12).
 - Ofertas diretas de dezembro (R$ 650 e o feriadão) marcadas como "não enviar"; textos novos na análise.
+- **12:17:** primeira venda do Recanto com o preço do Ritmo: Moinhos 07 a 09/01, Booking (98421482), com saída no sábado 09/01, aberto pela equipe.

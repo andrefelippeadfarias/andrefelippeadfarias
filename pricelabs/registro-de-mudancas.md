@@ -12021,5 +12021,13 @@ Conferência na Booking às 16:25 (01→03/01, por noite): Panorâmica II 1.204,
 - **15→16/01 com 1 noite já vende na Booking:** Moinhos R$ 708, Panorâmica II 812, Panorâmica I 871, Afrodite 1.026.
 - **Noite de hoje no Recanto (1 noite):** Moinhos R$ 1.203, Panorâmica II 1.205, Panorâmica I 1.421, todas acima do mínimo de R$ 1.200.
 - **Venda nova:** Mansão 04/01, 1 noite (98422751). Nenhum cancelamento.
-- **Moinhos 07/01 (Ritmo, venda de 12:17):** 1.116 → 1.193 enviados (R$ 588 → 628 ao hóspede), de volta ao preço normal. Recalculado; vai no envio automático. Desfazer: piso e teto +17% da base.
+- **Moinhos 07/01 (Ritmo, venda de 12:17):** 1.116 → 1.192 enviados (R$ 588 → 628 ao hóspede), de volta ao preço normal. Recalculado; vai no envio automático. Desfazer: piso e teto +17% da base.
 - **Falta a equipe:** Mansão em 02/01 segue fechada no Beds24 (Override). As 6 Mansões livres de hoje não vendem por 1 noite até abrir.
+
+## 01/01/2027 16:53 BRT: rotina leve
+- **Vendas novas (6):** 4 Mansões em 09/01, 1 noite (98430182, 98430183 e 98430184 numa reserva só; 98430097 dois minutos antes, com outro número); Moinhos 15→17/01 (98428306); King Spa 7 02/01, 1 noite (98427139). São as primeiras vendas do que foi aberto hoje: sábado 09/01 com 1 noite e 15 a 16/01 no Recanto.
+- **Cancelamento (1):** Moinhos 02/01, 1 noite (98426221), cancelada 6 minutos depois de feita; a vaga voltou.
+- **Mansão 09/01 (Ritmo, 5 de 6 vendidas):** 728 → 803 enviados (R$ 514 → 567 ao hóspede), passo de 10%, 1 noite mantida. Recalculado, sem outra noite mexida; vai no envio automático. Desfazer: piso e teto +25% da base.
+- **Villa em 09/01:** 11 de 15 vendidas. A King Spa 7 (3 livres, R$ 1.120) entra na revisão das 07:53 de 02/01, pela mesma regra.
+- **Moinhos 07/01:** os 1.192 de 13:53 chegaram ao Beds24.
+- **Falta a equipe:** Mansão em 02/01 segue fechada no Beds24 (Override); 6 livres hoje e amanhã. Confirmar cartão das 4 Mansões de 09/01.

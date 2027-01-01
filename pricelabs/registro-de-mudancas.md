@@ -11984,3 +11984,9 @@ Conferência na Booking às 16:25 (01→03/01, por noite): Panorâmica II 1.204,
 - **Booking, 1 diária amanhã (02→03/01):** Moinhos R$ 1.202,85, King Spa 7 R$ 1.275,40, Mansão R$ 1.534,86.
 - **King Spa 7 de hoje abaixo do mínimo de R$ 1.200:** o enviado não mudou (1.833); a Booking dá ~15% a mais só na estadia de 1 noite de hoje (2 noites: R$ 1.275 por noite). Nada gravado; perguntado ao dono.
 - **Reservas desde 10:50:** nenhuma nova.
+
+## 01/01/2027 12:03 BRT: King Spa 7 de hoje vendida antes do aumento (nada gravado)
+
+- **Dono:** "Sim" a "Posso subir a King Spa 7 de hoje (01/01) para cerca de R$ 1.200 na Booking?".
+- **Leitura antes de gravar:** a suíte foi vendida às 11:53 (98420581, Booking, 1 noite), 53 minutos depois de liberada a 1 diária. Zero livre no Beds24 e fora da Booking. **Nenhum preço mudado.** A autorização fica para o caso de ela reabrir hoje (+116%, enviado ~2.041).
+- **Livres:** hoje 10 (Moinhos 2, Panorâmica II 1, Panorâmica I 1, Mansão 6); 02/01 13. O sábado 02/01 segue fechado no Beds24 nas 4 suítes.

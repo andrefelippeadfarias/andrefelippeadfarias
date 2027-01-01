@@ -3,11 +3,11 @@
   "itens": [
     {
       "id": "vk7-0101-abaixo-1200",
-      "responsavel": "dono",
+      "responsavel": "skill",
       "desde": "2027-01-01",
       "urgencia": 1,
       "data_alvo": "2027-01-01",
-      "texto": "King Spa 7, 1 diária de hoje (01→02/01), aparece a R$ 1.077,80 na Booking, abaixo do mínimo de R$ 1.200 do dono (30/12). O enviado não mudou (1.833); a Booking dá ~15% a mais de desconto só na estadia de 1 noite de hoje (01→03/01 sai a R$ 1.275 por noite; 02→03/01 a R$ 1.275). Para voltar a ~R$ 1.200 só nesta noite: enviado ~2.041 (+116%); a estadia de 2 noites sobe ~R$ 75 por noite. Não gravado: o dono disse 'sem mexer nos preços' em 01/01 e a noite de hoje só sobe com a palavra dele. Perguntado às 11:36."
+      "texto": "King Spa 7, 1 diária de hoje (01→02/01), aparece a R$ 1.077,80 na Booking, abaixo do mínimo de R$ 1.200 do dono (30/12). O enviado não mudou (1.833); a Booking dá ~15% a mais de desconto só na estadia de 1 noite de hoje (01→03/01 sai a R$ 1.275 por noite; 02→03/01 a R$ 1.275). Para voltar a ~R$ 1.200 só nesta noite: enviado ~2.041 (+116%); a estadia de 2 noites sobe ~R$ 75 por noite. Não gravado: o dono disse 'sem mexer nos preços' em 01/01 e a noite de hoje só sobe com a palavra dele. Perguntado às 11:36. | 12:03: o dono disse 'Sim' a subir, mas a suíte foi vendida às 11:53 (98420581, Booking, 1 noite, 0 livre). Nada gravado. Se ela reabrir hoje: +116% (enviado ~2.041), já autorizado. Fecha em 02/01."
     },
     {
       "id": "sync-limite-mensal-0101",
@@ -2557,7 +2557,7 @@
       "atualizado_em": "2027-01-01",
       "id": "sabado-0201-3112",
       "urgencia": 1,
-      "texto": "Sábado 02/01 aberto para entrada e saída no Beds24 (Override None) na Moinhos, Panorâmica I, Panorâmica II e Mansão. Ordem dono-2027-01-01-uma-diaria-0101-0201 (\"Sim\", 01/01 ~10:58). Sem isso, a diária avulsa de hoje não vende (a saída é no sábado) e a de amanhã também não (a entrada é no sábado; na Moinhos só falta a saída). A estadia de 1 noite já está no PriceLabs. King Spa 7 já aberta. Livres às 10:58: hoje 11 (Moinhos 2, Panorâmica II 1, Panorâmica I 1, King Spa 7 1, Mansão 6); 02/01 13 (Moinhos 3, Panorâmica II 1, Panorâmica I 1, King Spa 7 2, Mansão 6). | 11:33: 1 noite já chegou também à Moinhos e à Mansão. 02/01 segue fechado nas 4. Na Booking, 1 diária: hoje King Spa 7 R$ 1.078 (e Mansão R$ 1.535 na tarifa 447656299); amanhã Moinhos R$ 1.203, King Spa 7 R$ 1.275 e Mansão R$ 1.535. O Recanto não aparece para hoje: a saída de sábado está fechada.",
+      "texto": "Sábado 02/01 aberto para entrada e saída no Beds24 (Override None) na Moinhos, Panorâmica I, Panorâmica II e Mansão. Ordem dono-2027-01-01-uma-diaria-0101-0201 (\"Sim\", 01/01 ~10:58). Sem isso, a diária avulsa de hoje não vende (a saída é no sábado) e a de amanhã também não (a entrada é no sábado; na Moinhos só falta a saída). A estadia de 1 noite já está no PriceLabs. King Spa 7 já aberta. Livres às 10:58: hoje 11 (Moinhos 2, Panorâmica II 1, Panorâmica I 1, King Spa 7 1, Mansão 6); 02/01 13 (Moinhos 3, Panorâmica II 1, Panorâmica I 1, King Spa 7 2, Mansão 6). | 11:33: 1 noite já chegou também à Moinhos e à Mansão. 02/01 segue fechado nas 4. Na Booking, 1 diária: hoje King Spa 7 R$ 1.078 (e Mansão R$ 1.535 na tarifa 447656299); amanhã Moinhos R$ 1.203, King Spa 7 R$ 1.275 e Mansão R$ 1.535. O Recanto não aparece para hoje: a saída de sábado está fechada. | 12:03: King Spa 7 de hoje vendida (98420581). Livres: hoje 10 (Moinhos 2, Panorâmica II 1, Panorâmica I 1, Mansão 6), 02/01 13. 02/01 ainda fechado nas 4. Quando abrir, medir na Booking a 1 diária de hoje: o desconto extra de ~15% pode levar a Mansão a ~R$ 1.017, abaixo do mínimo de R$ 1.200 do dono.",
       "data_alvo": "2027-01-01"
     },
     {

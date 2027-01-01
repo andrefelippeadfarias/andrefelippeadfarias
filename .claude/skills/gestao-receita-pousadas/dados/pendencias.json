@@ -2,19 +2,19 @@
   "nota": "Lista única de pendências. responsavel: dono | tela | skill. Fechar com resolvido_em e commit. O relatório traz os 3 itens mais urgentes do dono.",
   "itens": [
     {
-      "id": "fds-0901-abrir-sabado",
-      "responsavel": "equipe",
+      "id": "vk7-0101-abaixo-1200",
+      "responsavel": "dono",
       "desde": "2027-01-01",
       "urgencia": 1,
-      "data_alvo": "2027-01-02",
-      "texto": "Abrir o sábado 09/01 para entrada e saída no Beds24 (override 'none') em Moinhos, Panorâmica I, Panorâmica II, King Spa 7, King Spa 2 e Mansão. Ordem dono-2026-12-31-ritmo-janeiro: as duas pousadas estão abaixo de 50% a 7 dias. A Afrodite já abriu pelo PriceLabs. A estadia de 1 noite em 08 e 09/01 já foi enviada em 5 suítes; Moinhos e Mansão vão no envio automático. Sem o sábado aberto, a 1 noite de sexta e a de sábado não vendem."
+      "data_alvo": "2027-01-01",
+      "texto": "King Spa 7, 1 diária de hoje (01→02/01), aparece a R$ 1.077,80 na Booking, abaixo do mínimo de R$ 1.200 do dono (30/12). O enviado não mudou (1.833); a Booking dá ~15% a mais de desconto só na estadia de 1 noite de hoje (01→03/01 sai a R$ 1.275 por noite; 02→03/01 a R$ 1.275). Para voltar a ~R$ 1.200 só nesta noite: enviado ~2.041 (+116%); a estadia de 2 noites sobe ~R$ 75 por noite. Não gravado: o dono disse 'sem mexer nos preços' em 01/01 e a noite de hoje só sobe com a palavra dele. Perguntado às 11:36."
     },
     {
       "id": "sync-limite-mensal-0101",
       "responsavel": "skill",
       "desde": "2027-01-01",
       "urgencia": 2,
-      "texto": "O PriceLabs recusou o sync_now da Moinhos e da Mansão em 01/01 08:00 ('monthly rate limit'; são 30 por quarto por período de cobrança, e a data de virada não aparece na API). As duas dependem do envio automático (todo dia ~07:43 BRT e, às vezes, ~1 h depois do recálculo). As outras 5 podem chegar ao limite. Até virar o período: sync_now só para preço ou estadia de D0 a D3, um por quarto por dia; tentar Moinhos e Mansão de novo a cada rotina completa que precise delas e anotar o dia em que voltar. | 10:53: a recusa não atrasou nada. O envio automático das 08:13, 15 min depois da gravação, levou a Moinhos e a Mansão ao Beds24. Para essas duas: gravar, recalcular e conferir no Beds24 em 15 a 60 min.",
+      "texto": "O PriceLabs recusou o sync_now da Moinhos e da Mansão em 01/01 08:00 ('monthly rate limit'; são 30 por quarto por período de cobrança, e a data de virada não aparece na API). As duas dependem do envio automático (todo dia ~07:43 BRT e, às vezes, ~1 h depois do recálculo). As outras 5 podem chegar ao limite. Até virar o período: sync_now só para preço ou estadia de D0 a D3, um por quarto por dia; tentar Moinhos e Mansão de novo a cada rotina completa que precise delas e anotar o dia em que voltar. | 10:53: a recusa não atrasou nada. O envio automático das 08:13, 15 min depois da gravação, levou a Moinhos e a Mansão ao Beds24. Para essas duas: gravar, recalcular e conferir no Beds24 em 15 a 60 min. | 11:33: Mansão 15 e 16/01 a 920 e 1 noite em 01 e 02/01 chegaram à Mansão e à Moinhos sem envio por API, em até 32 min.",
       "atualizado_em": "2027-01-01"
     },
     {
@@ -2557,7 +2557,7 @@
       "atualizado_em": "2027-01-01",
       "id": "sabado-0201-3112",
       "urgencia": 1,
-      "texto": "Sábado 02/01 aberto para entrada e saída no Beds24 (Override None) na Moinhos, Panorâmica I, Panorâmica II e Mansão. Ordem dono-2027-01-01-uma-diaria-0101-0201 (\"Sim\", 01/01 ~10:58). Sem isso, a diária avulsa de hoje não vende (a saída é no sábado) e a de amanhã também não (a entrada é no sábado; na Moinhos só falta a saída). A estadia de 1 noite já está no PriceLabs. King Spa 7 já aberta. Livres às 10:58: hoje 11 (Moinhos 2, Panorâmica II 1, Panorâmica I 1, King Spa 7 1, Mansão 6); 02/01 13 (Moinhos 3, Panorâmica II 1, Panorâmica I 1, King Spa 7 2, Mansão 6).",
+      "texto": "Sábado 02/01 aberto para entrada e saída no Beds24 (Override None) na Moinhos, Panorâmica I, Panorâmica II e Mansão. Ordem dono-2027-01-01-uma-diaria-0101-0201 (\"Sim\", 01/01 ~10:58). Sem isso, a diária avulsa de hoje não vende (a saída é no sábado) e a de amanhã também não (a entrada é no sábado; na Moinhos só falta a saída). A estadia de 1 noite já está no PriceLabs. King Spa 7 já aberta. Livres às 10:58: hoje 11 (Moinhos 2, Panorâmica II 1, Panorâmica I 1, King Spa 7 1, Mansão 6); 02/01 13 (Moinhos 3, Panorâmica II 1, Panorâmica I 1, King Spa 7 2, Mansão 6). | 11:33: 1 noite já chegou também à Moinhos e à Mansão. 02/01 segue fechado nas 4. Na Booking, 1 diária: hoje King Spa 7 R$ 1.078 (e Mansão R$ 1.535 na tarifa 447656299); amanhã Moinhos R$ 1.203, King Spa 7 R$ 1.275 e Mansão R$ 1.535. O Recanto não aparece para hoje: a saída de sábado está fechada.",
       "data_alvo": "2027-01-01"
     },
     {

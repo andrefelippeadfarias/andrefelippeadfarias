@@ -11976,3 +11976,11 @@ Conferência na Booking às 16:25 (01→03/01, por noite): Panorâmica II 1.204,
 - **Falta a equipe:** sábado 02/01 fechado na Moinhos (saída) e nas Panorâmicas e Mansão (entrada e saída). Só a King Spa 7 vende 1 diária nos dois dias sem isso.
 - **Booking, 11:02, 01→02/01 na Villa:** a tarifa 447656299 já vendia 1 diária, mais cara (King Spa 7 R$ 1.607,18, Mansão R$ 1.534,86); a tarifa do preço do PriceLabs deve aparecer em 15 a 35 min (~R$ 1.293 e ~R$ 1.220).
 - **Desfazer:** estadia 2 nas duas noites; 02/01 em noCheckOut na Moinhos e noCheckInOrCheckOut nas Panorâmicas e na Mansão.
+
+## 01/01/2027 11:33 BRT: conferência da 1 diária (só leitura)
+
+- **Beds24:** 1 noite em 01 e 02/01 nas 5 suítes; a Moinhos e a Mansão receberam pelo envio automático em até 32 min, junto com a Mansão de 15 e 16/01 a 920. **A equipe abriu o sábado 09/01 nas 6 suítes.** O sábado 02/01 segue fechado na Moinhos (saída), nas Panorâmicas e na Mansão (entrada e saída).
+- **Booking, 1 diária hoje (01→02/01):** Villa com King Spa 7 a R$ 1.077,80 e Mansão a R$ 1.534,86 (tarifa 447656299); Recanto sem nenhuma suíte, pela saída fechada.
+- **Booking, 1 diária amanhã (02→03/01):** Moinhos R$ 1.202,85, King Spa 7 R$ 1.275,40, Mansão R$ 1.534,86.
+- **King Spa 7 de hoje abaixo do mínimo de R$ 1.200:** o enviado não mudou (1.833); a Booking dá ~15% a mais só na estadia de 1 noite de hoje (2 noites: R$ 1.275 por noite). Nada gravado; perguntado ao dono.
+- **Reservas desde 10:50:** nenhuma nova.

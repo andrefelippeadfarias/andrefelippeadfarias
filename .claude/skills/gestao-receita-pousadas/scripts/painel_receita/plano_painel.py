@@ -178,8 +178,9 @@ def quadro(ordens, inv, res, hoje, curva, cfg, fp, meses=()):
               (f"Medido em {pv.dia(med[0])}: " + " ".join(f"{pz} com {pv.reais(p['vendido'])} vendidos e projeção de {pv.reais(p['projecao'])}, "
                                                        f"para a meta de {pv.reais(p['meta'])}." for pz, p in med[1].items()))
               if med else "Sem medição ainda.",
-              "Noite atrasada contra a nossa curva entra até 15% abaixo do preço normal; a que enche sobe até 30%. 1 diária de domingo a quinta. 22 a 24/01 não "
-              "mudam. Alvo: 60% de 03 a 17/01. Primeira decisão em 06/01; relatórios em 10 e 17/01." if rit else
+              "Noite atrasada contra a nossa curva entra até 15% abaixo do preço normal; a que enche sobe até 30%. 1 diária de domingo a quinta. " +
+              ("No Recanto, 22 e 23/01 têm preço aprovado em 01/01, que só sobe; na Villa, 22 a 24/01 ficam na escala da sua lista. "
+               if ordens.get("dono-2027-01-01-recanto-aniv-sp") else "22 a 24/01 não mudam. ") + "Alvo: 60% de 03 a 17/01. Primeira decisão em 06/01; relatórios em 10 e 17/01." if rit else
               ("Entra no preço do meio da lista (50%) e sobe um degrau a cada 10% de lotação, até o nível de 75%. Não baixa por estar perto da data. " if esc else
                "Começa 10% abaixo da média da tabela e sobe a cada venda, até 20% acima dela. Fora: 22 a 24/01. ") + "Acompanhado todo dia até 04/01; "
               "em 05/01 sai o relatório com as mudanças propostas.",
@@ -231,12 +232,13 @@ def quadro(ordens, inv, res, hoje, curva, cfg, fp, meses=()):
               "Sobe 5% a cada pacote vendido. Revisão em 26/12; nada desce sozinho.", "bom" if n >= 4 else "atencao")
     lotar = ordens.get("dono-2026-12-29-reveillon-lotar")   # dono, 29/12: preço para lotar, nas duas pousadas
     med = lotar or ordens.get("dono-2026-12-28-reveillon-media-mercado")
+    uma = "No mínimo R$ 1.200 ao hóspede, com 1 diária (ordens de 30/12 e 01/01)." if ordens.get("dono-2027-01-01-uma-diaria-0101-0201") else ""
     if med and hoje.isoformat() <= med["ate"]:  # a escada por pacote acabou em 28/12
         ns = [s for s in med["noites"] if s >= hoje.isoformat()]
         livres = {s: pv.capacidade("Recanto") - v for s in ns if (v := pv.vendidas(inv, "Recanto", s)) is not None}
         linha("reveillon-recanto", "Réveillon do Recanto, 30/12 a 02/01", precos_quartos(inv, [q for q in med["quartos"] if pv.POUSADA[q] == "Recanto"], ns),
               "Suítes livres: " + ", ".join(f"{pv.dia(s)} {n}" for s, n in livres.items()) + ".",
-              (f"Preço baixado em {baixas} para lotar, na faixa que o mercado está vendendo." if lotar else
+              (uma if uma else f"Preço baixado em {baixas} para lotar, na faixa que o mercado está vendendo." if lotar else
                "Preço na média do mercado das suítes com banheira (28/12).") + " Só muda com a palavra do dono.",
               "bom" if livres and min(livres.values()) <= 3 else "atencao")
     villa = ["2026-12-30", "2026-12-31"]
@@ -256,7 +258,7 @@ def quadro(ordens, inv, res, hoje, curva, cfg, fp, meses=()):
         fechada = ((inv.get("VK7") or {}).get("2027-01-01") or {}).get("override") == "noCheckIn"
         linha("reveillon-villa-0103", "Réveillon da Villa, 01 e 02/01", precos_quartos(inv, ["VK7", "VK2", "Balcony"], ns),
               "Suítes livres: " + ", ".join(f"{pv.dia(s)} {n}" for s, n in livres.items()) + ".",
-              f"Preço baixado em {baixas} para lotar, com mínimo de 2 noites." +
+              (uma or f"Preço baixado em {baixas} para lotar, com mínimo de 2 noites.") +
               (" Só aparece na Booking depois de a equipe abrir a chegada de 01/01 no Beds24." if fechada else ""),
               "bom" if livres and min(livres.values()) <= 3 else "atencao")
     if r["degraus"]:
@@ -289,6 +291,8 @@ def quadro(ordens, inv, res, hoje, curva, cfg, fp, meses=()):
     if pr:
         linha("fds-proximo", "Próximo fim de semana", precos_quartos(inv, ["Q7", "VK7"], sorted({p["data"] for p in pr})),
               "; ".join(f"{p['pousada']} {pv.dia(p['data'])}: {p['vendidas']} de {p['capacidade']} (curva: {round(p['esperado'])})" for p in pr) + ".",
+              ("Atrasada contra a curva, entra até 10% abaixo do preço normal; a que enche sobe até 30%. 1 diária a partir de 7 dias antes, "
+               "se a pousada estiver abaixo de 50%.") if rit and pr[0]["data"] in da_tabela else
               "No ritmo da curva, sexta e sábado não recebem corte nos últimos 7 dias.",
               "bom" if all(p["protegido"] for p in pr) else "atencao")
     ag = [a for a in pv.agenda(ordens, hoje, avisar_dias=21) if not a["acao"].startswith(("Rotina completa", "Apagar"))

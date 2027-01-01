@@ -4075,6 +4075,12 @@
    "em": "2027-01-01T20:03:01Z",
    "resultado": "ok",
    "registrado_em": "2027-01-01T20:03:01Z"
+  },
+  {
+   "quarto": "Balcony",
+   "em": "2027-01-01T23:19:18Z",
+   "resultado": "ok",
+   "registrado_em": "2027-01-01T23:19:18Z"
   }
  ]
 }

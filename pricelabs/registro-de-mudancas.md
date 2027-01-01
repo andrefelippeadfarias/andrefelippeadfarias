@@ -12031,3 +12031,12 @@ Conferência na Booking às 16:25 (01→03/01, por noite): Panorâmica II 1.204,
 - **Villa em 09/01:** 11 de 15 vendidas. A King Spa 7 (3 livres, R$ 1.120) entra na revisão das 07:53 de 02/01, pela mesma regra.
 - **Moinhos 07/01:** os 1.192 de 13:53 chegaram ao Beds24.
 - **Falta a equipe:** Mansão em 02/01 segue fechada no Beds24 (Override); 6 livres hoje e amanhã. Confirmar cartão das 4 Mansões de 09/01.
+
+## 01/01/2027 19:53 BRT: rotina leve e painel
+- **Vendas novas (2):** Mansão 03/01, 1 noite (98435053); King Spa 7 09/02, terça de Carnaval, 1 noite, direta (98431327, valor a confirmar com a equipe).
+- **Cancelamento (1):** Moinhos 07→09/01 (98421482), a venda das 12:17, cancelada às 20:09.
+- **Preços (Ritmo), ao hóspede:** Mansão 03/01 R$ 377 → 415 (535 → 588 enviados, recalculado); Moinhos 07/01 R$ 628 → 583 (1.192 → ~1.107 enviados), porque o cancelamento pôs a noite de volta abaixo da curva. A Moinhos está sem recálculo até 07:59 de 02/01: o novo valor sai no envio automático da manhã.
+- **Saldo do dia (reservas feitas em 01/01 e ativas às 20:20):** 13 reservas e 15 noites; Villa 12 reservas e 13 noites, Recanto 1 reserva e 2 noites (Moinhos 15→17/01). Cancelamentos no dia: 3 (Moinhos 07→09/01 e 02/01, feitas e desfeitas no mesmo dia; King Spa 2 05/01).
+- **Medição de janeiro:** Recanto R$ 68 mil vendidos, projeção R$ 157 mil; Villa R$ 80 mil, projeção R$ 180 mil; meta R$ 200 mil cada. Teste do Ritmo: 14,4 noites brutas por dia nas duas (Villa 10,8; Recanto 3,6, antes dos cancelamentos).
+- **Painel:** 10 arquivos publicados às 20:20. O quadro "Plano em vigor" ganhou as ordens de hoje (Recanto 22 e 23/01 com preço próprio; 01 e 02/01 com 1 diária e mínimo de R$ 1.200; próximo fim de semana pela regra do Ritmo). Testes todos verdes.
+- **Falta a equipe:** Mansão em 02/01 segue fechada no Beds24 (Override).

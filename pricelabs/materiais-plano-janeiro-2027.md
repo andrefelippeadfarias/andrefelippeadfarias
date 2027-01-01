@@ -29,6 +29,8 @@ Preparado em 10/12/2026 (madrugada) a partir da análise de janeiro (`pricelabs/
 
 ## 1. Oferta direta "Meio de semana na serra" (10 a 28/01), decisão 6
 
+> **Não enviar com R$ 650 (01/01/2027).** A Moinhos está a R$ 548 a 653 na Booking de domingo a quinta. Texto novo em `analise-recanto-2027-01-01.md`, seção 5. Vale também para o lembrete de terça 05/01 (1.4).
+
 ### A condição
 
 - **O que inclui:** suíte Moinhos (banheira de hidromassagem e vista para a montanha), café da manhã e late checkout, por **R$ 650 a noite** para o casal.
@@ -127,6 +129,8 @@ Publique só para os "Melhores amigos". Não fixe nos destaques nem reposte no f
 ---
 
 ## 2. "Feriadão de SP na serra" (sexta 22 a segunda 25/01), decisão 5
+
+> **Não enviar (01/01/2027).** O mercado cobra nesse feriado o mesmo que num fim de semana comum; se o dono aprovar os preços novos de 22 a 24/01, as 3 noites saem a ~R$ 2.330 na Booking, menos que este pacote. Ver `analise-recanto-2027-01-01.md`.
 
 ### A condição
 

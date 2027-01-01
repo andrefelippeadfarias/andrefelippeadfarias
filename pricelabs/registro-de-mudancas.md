@@ -11990,3 +11990,11 @@ Conferência na Booking às 16:25 (01→03/01, por noite): Panorâmica II 1.204,
 - **Dono:** "Sim" a "Posso subir a King Spa 7 de hoje (01/01) para cerca de R$ 1.200 na Booking?".
 - **Leitura antes de gravar:** a suíte foi vendida às 11:53 (98420581, Booking, 1 noite), 53 minutos depois de liberada a 1 diária. Zero livre no Beds24 e fora da Booking. **Nenhum preço mudado.** A autorização fica para o caso de ela reabrir hoje (+116%, enviado ~2.041).
 - **Livres:** hoje 10 (Moinhos 2, Panorâmica II 1, Panorâmica I 1, Mansão 6); 02/01 13. O sábado 02/01 segue fechado no Beds24 nas 4 suítes.
+
+## 01/01/2027 12:25 BRT: diagnóstico do Recanto, a pedido do dono (só leitura, nada gravado)
+- Pedido: "dar uma olhadinha na estratégia aí da Recanto dos Moinhos [...] as reservas não estão entrando". Análise e plano em `pricelabs/analise-recanto-2027-01-01.md`, com 3 revisões independentes.
+- **Onde está o atraso:** sexta e sábado (08-09 e 15-16/01: 6 noites, normal 33) e 25 a 31/01 (4, normal 24). De domingo a quinta não está provado.
+- **Por quê:** preço de janeiro alto de novembro até 23/12 (5 noites vendidas de 02/11 a 13/12, contra 48 da Villa), pouca venda direta (9 contra 31) e Airbnb parado nas duas casas.
+- **22 a 24/01:** nós a 1,86 vez o fim de semana anterior; 41 concorrentes com banheira, 1,00. Proposta levada ao dono.
+- **Correção:** o "anúncio sem nota" da análise de 12/12 estava errado; a nota é 9,2 (tela do dono de 08/12).
+- Ofertas diretas de dezembro (R$ 650 e o feriadão) marcadas como "não enviar"; textos novos na análise.

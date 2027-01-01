@@ -11999,3 +11999,19 @@ Conferência na Booking às 16:25 (01→03/01, por noite): Panorâmica II 1.204,
 - **Correção:** o "anúncio sem nota" da análise de 12/12 estava errado; a nota é 9,2 (tela do dono de 08/12).
 - Ofertas diretas de dezembro (R$ 650 e o feriadão) marcadas como "não enviar"; textos novos na análise.
 - **12:17:** primeira venda do Recanto com o preço do Ritmo: Moinhos 07 a 09/01, Booking (98421482), com saída no sábado 09/01, aberto pela equipe.
+
+## 01/01/2027 12:47 BRT: Recanto, preços novos de 22 a 24/01 e 1 noite em 15 e 16/01 (ordem do dono)
+- **Ordem (~12:33):** "Pode aplicar os dois na Recanto", resposta a "Posso aplicar no Recanto os preços novos de 22 a 24/01, com a Moinhos abaixo do seu mínimo de feriado em 22 e 23/01, e liberar 1 noite em 15 e 16/01?". Ordens `dono-2027-01-01-recanto-aniv-sp` e `dono-2027-01-01-recanto-fds-1501`.
+- **Gravado no PriceLabs (12:46 a 12:47), uma suíte por vez, relido na resposta:**
+
+| Suíte | 22 e 23/01: enviado (ao hóspede) | 24/01: enviado (ao hóspede) |
+|---|---|---|
+| Moinhos | 2.633 → 1.679 (R$ 1.386 → 884) | 2.519 → 1.088 (1.326 → 573) |
+| Panorâmica II | 2.716 → 1.920 (1.430 → 1.011) | 2.597 → 1.204 (1.367 → 634) |
+| Panorâmica I | 2.771 → 2.058 (1.459 → 1.083) | 2.647 → 1.313 (1.394 → 691) |
+| Afrodite | 3.192 → 2.419 (1.681 → 1.274) | 3.058 → 1.579 (1.610 → 831) |
+
+- **Estadia:** 1 noite em 15, 16 e 24/01 nas 4 suítes; sábado 16/01 aberto na Afrodite pelo PriceLabs. Nas Moinhos e Panorâmicas a equipe já tinha aberto 16/01 e 02/01 no Beds24 (visto às 12:36). Falta só a Mansão em 02/01.
+- **Limite de feriado (R$ 800 líquidos):** liberado só na Moinhos em 22 e 23/01 (R$ 700 na régua 0,42) e, pela ordem de 02/11, no domingo 24/01 do Recanto (piso de R$ 500 ao hóspede). A Villa não mudou.
+- **Conferência:** recálculo igual ao plano, sem outra noite mexida; Panorâmicas e Afrodite no Beds24 às 12:48. A Moinhos está sem cota mensal de envio e vai no envio automático.
+- **Skill:** `lista_dono.ritmo` aceita bloco só de algumas suítes (`quartos`); em 22 e 23/01 o preço sobe com a venda e nunca desce do aprovado. Auditoria refeita: nada a desfazer.

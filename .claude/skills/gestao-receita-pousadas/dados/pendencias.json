@@ -984,9 +984,9 @@
       "id": "aniv-sp-gatilho-0101",
       "responsavel": "dono",
       "desde": "2026-11-02",
-      "urgencia": 1,
+      "urgencia": 2,
       "data_alvo": "2027-01-10",
-      "texto": "PERGUNTA AO DONO em 01/01 (pricelabs/analise-recanto-2027-01-01.md, itens 3 e 4): 22 e 23/01 no Recanto a 880 / 1.010 / 1.080 / 1.270 ao hóspede (hoje 1.386 / 1.430 / 1.459 / 1.681), sobe com a venda e não desce disso; só a Moinhos fura o piso de feriado (R$ 702 na régua 0,42, contra R$ 800), então precisa do sim dele registrado em excecoes_feriado_dono; e o domingo 24/01 como domingo comum nas duas pousadas. Motivo: 41 hotéis com banheira cobram em 22-24/01 o mesmo que em 15-17/01; nós, 1,86 vez. | Domingo 24/01 (Aniversário de SP na segunda 25/01). A ordem de 02/11 manda tirar o domingo do feriado se 22 a 24/01 estiver abaixo de 20% vendido: em 01/01 o Recanto tem 3 de 48 (6%) e a Villa 4 de 45 (9%). O plano Ritmo, aprovado em 31/12, diz que 22 a 24/01 não muda. NÃO APLICADO: perguntado ao dono. Recomendação: soltar só o domingo (preço de domingo comum do Ritmo ao hóspede: Moinhos 570, Panorâmica II 630, Panorâmica I 690, Afrodite 830, King Spa 7 720, King Spa 2 620, Mansão 430; hoje 1.326, 1.367, 1.394, 1.610, 1.454, 1.456 e 1.068; 1 noite); sexta e sábado ficam. Com o sim: quartos.json feriados do Aniversário de SP termina em 23/01 e 24/01 sai do `fora` do ritmo e do `por_periodo`.",
+      "texto": "Falta só a Villa: domingo 24/01 como domingo comum (King Spa 7 720, King Spa 2 620, Mansão 430 ao hóspede, 1 noite), pela ordem de 02/11: 4 de 45 vendidas (9%), gatilho 20%. O dono aprovou em 01/01 ~12:33 só o Recanto ('Pode aplicar os dois na Recanto', ordem dono-2027-01-01-recanto-aniv-sp, gravada). 22 a 24/01 na Villa: 4 vendidas, normal 10; levar proposta com a leitura do Recanto em 08/01.",
       "atualizado_em": "2027-01-01"
     },
     {
@@ -2557,7 +2557,7 @@
       "atualizado_em": "2027-01-01",
       "id": "sabado-0201-3112",
       "urgencia": 1,
-      "texto": "Sábado 02/01 aberto para entrada e saída no Beds24 (Override None) na Moinhos, Panorâmica I, Panorâmica II e Mansão. Ordem dono-2027-01-01-uma-diaria-0101-0201 (\"Sim\", 01/01 ~10:58). Sem isso, a diária avulsa de hoje não vende (a saída é no sábado) e a de amanhã também não (a entrada é no sábado; na Moinhos só falta a saída). A estadia de 1 noite já está no PriceLabs. King Spa 7 já aberta. Livres às 10:58: hoje 11 (Moinhos 2, Panorâmica II 1, Panorâmica I 1, King Spa 7 1, Mansão 6); 02/01 13 (Moinhos 3, Panorâmica II 1, Panorâmica I 1, King Spa 7 2, Mansão 6). | 11:33: 1 noite já chegou também à Moinhos e à Mansão. 02/01 segue fechado nas 4. Na Booking, 1 diária: hoje King Spa 7 R$ 1.078 (e Mansão R$ 1.535 na tarifa 447656299); amanhã Moinhos R$ 1.203, King Spa 7 R$ 1.275 e Mansão R$ 1.535. O Recanto não aparece para hoje: a saída de sábado está fechada. | 12:03: King Spa 7 de hoje vendida (98420581). Livres: hoje 10 (Moinhos 2, Panorâmica II 1, Panorâmica I 1, Mansão 6), 02/01 13. 02/01 ainda fechado nas 4. Quando abrir, medir na Booking a 1 diária de hoje: o desconto extra de ~15% pode levar a Mansão a ~R$ 1.017, abaixo do mínimo de R$ 1.200 do dono.",
+      "texto": "01/01 12:36: a equipe abriu o sábado 02/01 no Beds24 na Moinhos, Panorâmica I e Panorâmica II, e também 15-16/01 com 1 noite e sábado 16/01 aberto. FALTA SÓ A MANSÃO em 02/01 (hoje noCheckInOrCheckOut): Override None. Ordem dono-2027-01-01-uma-diaria-0101-0201.",
       "data_alvo": "2027-01-01"
     },
     {
@@ -2609,15 +2609,6 @@
       "texto": "Moinhos 22 a 26/12/2027 (4 noites, Booking, reserva 98397490, 31/12 17:51): conferir o valor pelo PriceLabs (esperado perto de R$ 4,6 mil ao hóspede). É a primeira venda do Natal de 2027 na Moinhos; ver se a noite ganha passo pela regra das datas distantes."
     },
     {
-      "id": "recanto-fds-1501-antecipar",
-      "responsavel": "dono",
-      "desde": "2027-01-01",
-      "urgencia": 1,
-      "data_alvo": "2027-01-08",
-      "texto": "PERGUNTA AO DONO em 01/01: liberar já (a regra do Ritmo só libera em 08/01) 1 noite em 15 e 16/01 no Recanto, e a equipe abrir o sábado 16/01 no Beds24. Recanto com 2 de 32 vendidas nessas noites, normal 15. Com o sim: `por_periodo` de estadia e sabados_excecao, como em 08 e 09/01.",
-      "atualizado_em": "2027-01-01"
-    },
-    {
       "id": "recanto-releitura-0401",
       "responsavel": "skill",
       "desde": "2027-01-01",
@@ -2633,6 +2624,15 @@
       "urgencia": 3,
       "data_alvo": "2027-01-11",
       "texto": "A régua fator_real 0,42 do Recanto (piso de R$ 800 líquidos = R$ 1.905 enviados) é de outubro. Com a Booking a 0,5265 e comissão de 23% do valor, o líquido é ~0,33 do enviado: o piso de hoje deixa ~R$ 633, não R$ 800. Medir com as reservas de dezembro e levar ao dono; é limite de segurança, só ele muda.",
+      "atualizado_em": "2027-01-01"
+    },
+    {
+      "id": "recanto-2224-conferir-0101",
+      "responsavel": "skill",
+      "desde": "2027-01-01",
+      "urgencia": 0,
+      "data_alvo": "2027-01-01",
+      "texto": "Na rotina das 13:53 de 01/01: (1) Moinhos no Beds24 em 22 e 23/01 a 1.679, 24/01 a 1.088 com 1 noite (envio automático; a cota mensal acabou); (2) na Booking, Recanto em 22→24/01 a ~R$ 884 na Moinhos (ou ~1.011 na Panorâmica II enquanto ela não chegar) e em 15→16/01 com 1 noite à venda.",
       "atualizado_em": "2027-01-01"
     }
   ],

@@ -112,7 +112,9 @@ def neutra(cfg: dict) -> dict:
         rh.pop(k, None)
     # 23/12: o dono mandou manter 26/12 fechado (dono-2026-12-23-26-12-fechado); os testes do mecanismo de sábado de
     # festa aberto partem do estado de 02/11. O fechado tem teste próprio (test_calendario_sabado.TestFestaFechada)
-    (rh.get("sabados_excecao") or {}).pop("2027-01-09", None)  # fim de semana solto pela ordem do Ritmo (01/01/2027)
+    for sab in ("2027-01-09", "2027-01-16"):  # fins de semana soltos pelo Ritmo e pela ordem do Recanto (01/01/2027)
+        for chave in ("sabados_excecao", "sabados_excecao_por_quarto"):
+            (rh.get(chave) or {}).pop(sab, None)
     if "2026-12-26" in (rh.get("sabados_excecao") or {}):
         rh["sabados_excecao"]["2026-12-26"] = "none"
         rh.pop("sabados_excecao_por_quarto", None)

@@ -296,6 +296,29 @@
     "limite_real": 590,
     "ordem_id": "dono-2026-12-30-aplicar-tudo",
     "ordem": "Dono, 29/12 ~13:06 BRT: \"Pode aprovar, Recanto e Vila\", resposta à proposta que dizia que o sim libera o limite de R$ 800 (calculado com o desconto antigo) só em 01 e 02/01. Pelo desconto de hoje (0,7056 na tela × 0,79) chegam ~R$ 1.019 na King Spa 7, R$ 988 na King Spa 2 e R$ 830 na Mansão por noite, antes da comissão; pela conta antiga do validador, R$ 715, R$ 692 e R$ 790. Só para itens com excecao dono e esta ordem. | Dono, 30/12 ~07:58 BRT: \"Aplicar tudo\", resposta a \"Posso aplicar os preços da tabela e o passo das 20h, com a Mansão a R$ 788 em 01 e 02/01, abaixo do seu limite de R$ 800?\". Mansão em 01 e 02/01 a R$ 788 na tela (R$ 1.117 enviados): ~R$ 623 por noite antes da comissão pela conta de hoje (0,7056 × 0,79), R$ 592 pela conta antiga do validador. Limite de R$ 785 para R$ 590, só nestas 2 noites, só na Mansão e só para itens com excecao dono e esta ordem."
+   },
+   {
+    "quartos": [
+     "Q7"
+    ],
+    "de": "2027-01-22",
+    "ate": "2027-01-23",
+    "limite_real": 700,
+    "ordem_id": "dono-2027-01-01-recanto-aniv-sp",
+    "ordem": "Dono, 01/01/2027 ~12:33 BRT: \"Pode aplicar os dois na Recanto\", resposta a \"Posso aplicar no Recanto os preços novos de 22 a 24/01, com a Moinhos abaixo do seu mínimo de feriado em 22 e 23/01, e liberar 1 noite em 15 e 16/01?\". Moinhos a R$ 880 na tela = R$ 1.671 enviados = R$ 702 na régua 0,42. Só a Moinhos e só estas 2 noites; as outras três seguem com R$ 800. Só para itens com excecao dono e esta ordem."
+   },
+   {
+    "quartos": [
+     "Q7",
+     "Q2",
+     "Double",
+     "Afrodite"
+    ],
+    "de": "2027-01-24",
+    "ate": "2027-01-24",
+    "limite_real": 399,
+    "ordem_id": "dono-2027-01-01-recanto-aniv-sp",
+    "ordem": "Dono, 01/01/2027 ~12:33 BRT: \"Pode aplicar os dois na Recanto\", resposta a \"Posso aplicar no Recanto os preços novos de 22 a 24/01, com a Moinhos abaixo do seu mínimo de feriado em 22 e 23/01, e liberar 1 noite em 15 e 16/01?\". A pergunta trazia os preços do domingo 24/01 (Moinhos 570, Panorâmica II 630, Panorâmica I 690, Afrodite 830). Ordem de 02/11 (dono-2026-11-02-aniv-sp-gatilho, \"Pode fazer.\"): com menos de 20% vendido, o domingo 24/01 sai do feriado e vale o piso de semana, sem os R$ 800. Limite = R$ 500 ao hóspede (R$ 950 enviados x 0,42). Só para itens com excecao dono e esta ordem."
    }
   ],
   "padrao_qualidade_diaria": 1000,
@@ -491,9 +514,10 @@
    "sabado_override": "noCheckInOrCheckOut",
    "sabados_excecao": {
     "2026-12-26": "noCheckInOrCheckOut",
-    "2027-01-09": "none"
+    "2027-01-09": "none",
+    "2027-01-16": "noCheckInOrCheckOut"
    },
-   "sabados_excecao_nota": "Dono 02/11 ('Pode fazer', proposta 2; ordem dono-2026-11-02-festas-sabado-aberto): nos sábados de festa 26/12 e 02/01, entrada e saída abertas nos 7 quartos (Afrodite também no PriceLabs, check_in/check_out 1111111). 03/11: o sábado 02/01 saiu da exceção e fica fechado (pacote fechado do Ano Novo, dono 03/11). Dono 23/12 ('Mantenha fechado dia 26', ordem dono-2026-12-23-26-12-fechado): 26/12 volta a ficar sem entrada e sem saída nos 6 tipos já fechados; a Afrodite segue aberta, como estava. A data continua na lista para que noite órfã e janela não a reabram.",
+   "sabados_excecao_nota": "Dono 02/11 ('Pode fazer', proposta 2; ordem dono-2026-11-02-festas-sabado-aberto): nos sábados de festa 26/12 e 02/01, entrada e saída abertas nos 7 quartos (Afrodite também no PriceLabs, check_in/check_out 1111111). 03/11: o sábado 02/01 saiu da exceção e fica fechado (pacote fechado do Ano Novo, dono 03/11). Dono 23/12 ('Mantenha fechado dia 26', ordem dono-2026-12-23-26-12-fechado): 26/12 volta a ficar sem entrada e sem saída nos 6 tipos já fechados; a Afrodite segue aberta, como estava. A data continua na lista para que noite órfã e janela não a reabram. 01/01/2027 (dono, 'Pode aplicar os dois na Recanto', ordem dono-2027-01-01-recanto-fds-1501): sábado 16/01 aberto só no Recanto (`sabados_excecao_por_quarto`); na Villa segue fechado até a regra do Ritmo em 08/01.",
    "orfas": {
     "ativa": true,
     "sabado_esgotado": "noCheckIn",
@@ -587,11 +611,35 @@
      "Q7": 1,
      "Q2": 1,
      "VK7": 1
+    },
+    "2027-01-15": {
+     "Q7": 1,
+     "Q2": 1,
+     "Double": 1,
+     "Afrodite": 1
+    },
+    "2027-01-16": {
+     "Q7": 1,
+     "Q2": 1,
+     "Double": 1,
+     "Afrodite": 1
+    },
+    "2027-01-24": {
+     "Q7": 1,
+     "Q2": 1,
+     "Double": 1,
+     "Afrodite": 1
     }
    },
    "override_por_data_por_quarto_motivo": "Dono 16/11 ('Pode fazer', ordem dono-2026-11-16-reveillon-250k): 01→03 aberto por pousada depois do portão; exceções das noites soltas por quarto; dono 29/12 ('Pode aplicar as janelas e os preços', ordem dono-2026-12-29-janelas): 31/12 aberto por quarto, 30/12 com 1 noite nas suítes com noite presa e chegada em 02/01 na Moinhos",
    "sabados_excecao_por_quarto": {
     "2026-12-26": {
+     "Afrodite": "none"
+    },
+    "2027-01-16": {
+     "Q7": "none",
+     "Q2": "none",
+     "Double": "none",
      "Afrodite": "none"
     }
    }
@@ -1328,6 +1376,61 @@
       "nao_e_preco": 8,
       "primeira_decisao": "2027-01-06"
      }
+    },
+    {
+     "ordem_id": "dono-2027-01-01-recanto-aniv-sp",
+     "quartos": [
+      "Q7",
+      "Q2",
+      "Double",
+      "Afrodite"
+     ],
+     "de": "2027-01-22",
+     "ate": "2027-01-23",
+     "precos": [
+      {
+       "ate": "2027-01-23",
+       "preco": {
+        "semana": {},
+        "fds": {
+         "Q7": 880,
+         "Q2": 1010,
+         "Double": 1080,
+         "Afrodite": 1270
+        }
+       },
+       "lotacao": {
+        "Recanto": {
+         "semana": 0.35,
+         "fds": 0.5
+        },
+        "Villa": {
+         "semana": 0.42,
+         "fds": 0.5
+        }
+       }
+      }
+     ],
+     "entrada": 1.0,
+     "entrada_fds": 1.0,
+     "entrada_por_quarto": {},
+     "promo_ultima_hora": {},
+     "teste": null,
+     "nota": "Dono 01/01/2027: preços aprovados para 22 e 23/01, só no Recanto (fim de semana comum do Ritmo + 20%). Sobe com a venda e nunca desce deles. A Villa segue na escala de 30/12."
+    },
+    {
+     "ordem_id": "dono-2027-01-01-recanto-aniv-sp",
+     "quartos": [
+      "Q7",
+      "Q2",
+      "Double",
+      "Afrodite"
+     ],
+     "de": "2027-01-24",
+     "ate": "2027-01-24",
+     "promo_ultima_hora": {},
+     "teste": null,
+     "nota": "Dono 01/01/2027 (e gatilho de 02/11): o domingo 24/01 do Recanto é domingo comum: tabela, degraus e véspera do Ritmo, 1 noite. Nunca abaixo de R$ 500 ao hóspede (excecoes_feriado_dono)."
     }
    ]
   }

@@ -229,6 +229,28 @@ class TestListaDono(unittest.TestCase):
         self._ritmo(fora=[SEG.isoformat()])
         self.assertIsNone(L.ritmo_da_noite(self.par, SEG))
 
+    def test_ritmo_so_de_uma_casa_herda_o_primeiro_bloco_e_nao_toca_a_outra(self):
+        """Dono, 01/01/2027: "Pode aplicar os dois na Recanto". 22 a 24/01 muda só no Recanto; a Villa segue na escala."""
+        self._escala(); e, ds = self._ritmo(fora=[SEG.isoformat()]), SEG.isoformat()
+        novo = {"Q7": 1000, "Q2": 1200, "Double": 1400, "Afrodite": 1750}
+        pr = [{"ate": "2027-03-20", "lotacao": e["precos"][0]["lotacao"], "preco": {"semana": novo, "fds": novo}}]
+        antes = self.plano(inv(1600), sem_limite=True)
+        self.par["ritmo"].append({"ordem_id": "x-recanto", "quartos": list(L.RECANTO), "de": ds, "ate": ds, "precos": pr,
+                                  "entrada": 1.0, "entrada_fds": 1.0, "entrada_por_quarto": {}})
+        self.assertIsNone(L.ritmo_da_noite(self.par, SEG)); self.assertIsNone(L.ritmo_da_noite(self.par, SEG, "VK7"))
+        r = L.ritmo_da_noite(self.par, SEG, "Q7")
+        self.assertEqual((r["curva"], r["teto"]), (e["curva"], e["teto"]))  # o que o bloco não diz vem do primeiro
+        for dias in (20, 7, 1, 0):
+            self.assertGreaterEqual(L.alvo_ritmo({**r, "vespera": {**r["vespera"], "casa_ate": 0}}, "Q7", 7, 0.0, dias)[0], 1000)
+        depois = self.plano(inv(1600), sem_limite=True)
+        for q in L.UNIDADES:
+            x = depois.get((q, ds))
+            if q in L.RECANTO:
+                self.assertEqual(x["ordem_id"], "x-recanto")
+                self.assertAlmostEqual(x["min_price"] * L.fator_tela(self.par, q, ds), novo[q], delta=15)
+            else:
+                self.assertEqual(x, antes.get((q, ds)))
+
     def test_ritmo_suite_que_reabre_vai_direto_ao_alvo(self):
         self._ritmo()
         x = self.plano(inv(3000))[("VK7", SEG.isoformat())]                 # 3.000 era preço de proteção de esgotada

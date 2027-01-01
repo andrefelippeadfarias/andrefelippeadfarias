@@ -222,10 +222,16 @@ def alvo_escala(e: dict, par: dict, q: str, v: list, livres: int, ocup: float) -
     return quantil(v, pc / 100) * par["nivel"][q], pc
 
 
-def ritmo_da_noite(par: dict, d: date) -> dict | None:
-    """Bloco de ritmo (teste de 31/12) que cobre a noite, com `preco` e `lotacao` já no tipo e na quinzena dela."""
+def ritmo_da_noite(par: dict, d: date, q: str | None = None) -> dict | None:
+    """Bloco de ritmo (teste de 31/12) que cobre a noite, com `preco` e `lotacao` já no tipo e na quinzena dela. Bloco com
+    `quartos` vale só para eles (01/01/2027: Recanto em 22 a 24/01; a Villa segue na escala) e herda do primeiro o que não
+    disser. Sem `q`, só os blocos da casa toda."""
     ds, fds = d.isoformat(), d.weekday() in (4, 5)
     for e in par.get("ritmo") or []:
+        if e.get("quartos"):
+            if q not in e["quartos"]:
+                continue
+            e = {**par["ritmo"][0], "fora": [], **e}
         x = next((x for x in e["precos"] if ds <= x["ate"]), None)
         if x and e["de"] <= ds <= e["ate"] and ds not in (e.get("fora") or []):
             t = "fds" if fds else "semana"
@@ -296,7 +302,7 @@ def fator_tela(par: dict, q: str, ds: str) -> float:
 
 def fator_preco(par: dict, q: str, d: date) -> float:
     """Fator do preço enviado: na escala de lotação e no ritmo vale o que o hóspede vê na tela; nas outras noites, `fator`."""
-    return (fator_tela if ritmo_da_noite(par, d) or escala_da_noite(par, d) else fator)(par, q, d.isoformat())
+    return (fator_tela if ritmo_da_noite(par, d, q) or escala_da_noite(par, d) else fator)(par, q, d.isoformat())
 
 
 def alvo_do_dia(par: dict, cfg: dict, r: dict, inv: dict, d: date, hoje: date, mover: set | None = None,
@@ -313,10 +319,11 @@ def alvo_do_dia(par: dict, cfg: dict, r: dict, inv: dict, d: date, hoje: date, m
     sub = next((v for k, v in sorted(par["subida_max"].items(), key=lambda z: int(z[0])) if dias <= int(k)), None)
     perto, sub = sub is not None, sub if sub is not None else par["subida_max_geral"]
     sub = next((x["max"] for x in par.get("subida_max_por_data") or [] if x["de"] <= ds <= x["ate"]), sub)
-    ritmo = ritmo_da_noite(par, d)
-    out, escala = {}, None if ritmo else escala_da_noite(par, d)
-    tabela = None if escala or ritmo else tabela_da_noite(par, d, tipo)
+    out = {}
     for q in UNIDADES:
+        ritmo = ritmo_da_noite(par, d, q)
+        escala = None if ritmo else escala_da_noite(par, d)
+        tabela = None if escala or ritmo else tabela_da_noite(par, d, tipo)
         atual = float(dia[q].get("price1") or 0)
         if not atual or (not livres[q] and mover is not None):
             continue
@@ -442,7 +449,7 @@ def plano(cfg: dict, lista: dict, precos: dict, inv: dict, hoje: date, de: date,
         r = regua(precos, lista, cfg, d)
         if saz and dias > 30 and (not r or "hidro" not in r["medido"] or len(r["hidro"]) < par.get("leitura_min_hoteis", 15)):
             r = regua_sazonal(saz, cfg, d)
-        if not r and ritmo_da_noite(par, d):  # o ritmo não usa a lista: segue sem a leitura dela
+        if not r and any(ritmo_da_noite(par, d, q) for q in UNIDADES):  # o ritmo não usa a lista: segue sem a leitura dela
             r = {"hidro": {}, "sem_hidro": {}, "medido": {}}
         if not r:
             quadro.append((ds, None, "sem leitura da lista")); continue
@@ -453,10 +460,10 @@ def plano(cfg: dict, lista: dict, precos: dict, inv: dict, hoje: date, de: date,
         alv = alvo_do_dia(par, cfg, r, inv, d, d - timedelta(days=dias), mover, sem_limite)
         for q in man & set(alv):
             alv[q].update(para=alv[q]["de"], obs=["mantida"])
-        oid = next((x["ordem_id"] for x in par.get("ordem_por_data") or [] if x["de"] <= ds <= x["ate"]), par["ordem_id"])
-        oid = (ritmo_da_noite(par, d) or escala_da_noite(par, d) or tabela_da_noite(par, d, tipo_noite(cfg, d)) or {}).get("ordem_id", oid)
+        padrao = next((x["ordem_id"] for x in par.get("ordem_por_data") or [] if x["de"] <= ds <= x["ate"]), par["ordem_id"])
         ant = 0.0
         for q, a in alv.items():
+            oid = (ritmo_da_noite(par, d, q) or escala_da_noite(par, d) or tabela_da_noite(par, d, tipo_noite(cfg, d)) or {}).get("ordem_id", padrao)
             if mover is not None and q not in mover and a["para"] == a["de"]:  # rotina leve: quem não vendeu não muda
                 continue
             pa = premio_afrodite(d, tipo_noite(cfg, d), dias) if q == "Afrodite" else 1.0

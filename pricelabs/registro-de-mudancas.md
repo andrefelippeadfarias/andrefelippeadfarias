@@ -12015,3 +12015,11 @@ Conferência na Booking às 16:25 (01→03/01, por noite): Panorâmica II 1.204,
 - **Limite de feriado (R$ 800 líquidos):** liberado só na Moinhos em 22 e 23/01 (R$ 700 na régua 0,42) e, pela ordem de 02/11, no domingo 24/01 do Recanto (piso de R$ 500 ao hóspede). A Villa não mudou.
 - **Conferência:** recálculo igual ao plano, sem outra noite mexida; Panorâmicas e Afrodite no Beds24 às 12:48. A Moinhos está sem cota mensal de envio e vai no envio automático.
 - **Skill:** `lista_dono.ritmo` aceita bloco só de algumas suítes (`quartos`); em 22 e 23/01 o preço sobe com a venda e nunca desce do aprovado. Auditoria refeita: nada a desfazer.
+
+## 01/01/2027 13:53 BRT: rotina leve
+- **Recanto 22 a 24/01 conferido:** a Moinhos chegou ao Beds24 pelo envio automático (1.679, 1.679 e 1.088; 24/01 com 1 noite). Na Booking, 22→24/01 por noite: Moinhos R$ 884, Panorâmica II 1.011, Panorâmica I 1.084, Afrodite 1.274; domingo 24→25/01: 573, 634, 691, 831.
+- **15→16/01 com 1 noite já vende na Booking:** Moinhos R$ 708, Panorâmica II 812, Panorâmica I 871, Afrodite 1.026.
+- **Noite de hoje no Recanto (1 noite):** Moinhos R$ 1.203, Panorâmica II 1.205, Panorâmica I 1.421, todas acima do mínimo de R$ 1.200.
+- **Venda nova:** Mansão 04/01, 1 noite (98422751). Nenhum cancelamento.
+- **Moinhos 07/01 (Ritmo, venda de 12:17):** 1.116 → 1.193 enviados (R$ 588 → 628 ao hóspede), de volta ao preço normal. Recalculado; vai no envio automático. Desfazer: piso e teto +17% da base.
+- **Falta a equipe:** Mansão em 02/01 segue fechada no Beds24 (Override). As 6 Mansões livres de hoje não vendem por 1 noite até abrir.

@@ -2625,15 +2625,6 @@
       "data_alvo": "2027-01-11",
       "texto": "A régua fator_real 0,42 do Recanto (piso de R$ 800 líquidos = R$ 1.905 enviados) é de outubro. Com a Booking a 0,5265 e comissão de 23% do valor, o líquido é ~0,33 do enviado: o piso de hoje deixa ~R$ 633, não R$ 800. Medir com as reservas de dezembro e levar ao dono; é limite de segurança, só ele muda.",
       "atualizado_em": "2027-01-01"
-    },
-    {
-      "id": "recanto-2224-conferir-0101",
-      "responsavel": "skill",
-      "desde": "2027-01-01",
-      "urgencia": 0,
-      "data_alvo": "2027-01-01",
-      "texto": "Na rotina das 13:53 de 01/01: (1) Moinhos no Beds24 em 22 e 23/01 a 1.679, 24/01 a 1.088 com 1 noite (envio automático; a cota mensal acabou); (2) na Booking, Recanto em 22→24/01 a ~R$ 884 na Moinhos (ou ~1.011 na Panorâmica II enquanto ela não chegar) e em 15→16/01 com 1 noite à venda.",
-      "atualizado_em": "2027-01-01"
     }
   ],
   "versao": "2026-11-12T13"

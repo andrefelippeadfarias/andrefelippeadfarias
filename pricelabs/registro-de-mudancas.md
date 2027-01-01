@@ -11965,4 +11965,14 @@ Conferência na Booking às 16:25 (01→03/01, por noite): Panorâmica II 1.204,
 - **Envio:** King Spa 2 recalculada, enviada e confirmada no Beds24 às 10:58. Mansão sem recálculo (próxima vaga 12:04) e sem envio por API no mês: espera o envio automático; conferir às 13:53.
 - **Moinhos e Mansão da manhã chegaram ao Beds24** no envio automático das 08:13 (1 noite em 08 e 09/01, Moinhos 15/01 a 1.345, Mansão 06/01 a 565).
 - **Booking, 15 a 17/01, igual ao previsto:** Moinhos 1.491,57, Panorâmica II 1.712,70, Panorâmica I 1.834,33, Afrodite 2.158,12, King Spa 7 2.027,19, Mansão 1.219,98. Identificação das duas propriedades correta.
-- **Hoje e amanhã:** 11 e 13 suítes livres, sem venda nova. Sem resposta do dono sobre 1 diária.
+- **Hoje e amanhã:** 11 e 13 suítes livres, sem venda nova.
+
+## 01/01/2027 11:00 BRT: 1 diária em 01 e 02/01, a pedido do dono
+
+- **Dono, ~10:58:** "Sim" a "Posso liberar 1 diária hoje (01/01) e amanhã (02/01) nas suítes livres das duas pousadas, sem mexer nos preços?". Ordem `dono-2027-01-01-uma-diaria-0101-0201`.
+- **Gravado no PriceLabs:** estadia mínima de 2 para 1 em 01 e 02/01 na Moinhos, Panorâmica I, Panorâmica II, King Spa 7 e Mansão (5 chamadas). Preço conferido na resposta: igual (+183%, +161%, +130%, +94%, +197%).
+- **Validador:** barrava sábado de feriado com 1 noite mesmo com ordem do dono. Passou a aceitar só quando a ordem nomeia a noite, a suíte e a estadia; ordem genérica continua barrada (teste novo). Os limites de segurança de preço não foram tocados.
+- **Beds24, 11:02:** Panorâmica I, Panorâmica II e King Spa 7 com 1 noite. Moinhos e Mansão esperam o envio automático (limite mensal do `sync_now`).
+- **Falta a equipe:** sábado 02/01 fechado na Moinhos (saída) e nas Panorâmicas e Mansão (entrada e saída). Só a King Spa 7 vende 1 diária nos dois dias sem isso.
+- **Booking, 11:02, 01→02/01 na Villa:** a tarifa 447656299 já vendia 1 diária, mais cara (King Spa 7 R$ 1.607,18, Mansão R$ 1.534,86); a tarifa do preço do PriceLabs deve aparecer em 15 a 35 min (~R$ 1.293 e ~R$ 1.220).
+- **Desfazer:** estadia 2 nas duas noites; 02/01 em noCheckOut na Moinhos e noCheckInOrCheckOut nas Panorâmicas e na Mansão.

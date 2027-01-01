@@ -21988,6 +21988,57 @@
      "nota": "0,5265 do enviado: fica como está. 0,4455: desconto de 2 dias antes; em `promo_ultima_hora.Q7` pôr `dias` 2 e tirar `ate`."
     }
    ]
+  },
+  {
+   "id": "dono-2027-01-01-uma-diaria-0101-0201",
+   "data": "2027-01-01",
+   "criada_em": "2027-01-01T13:59:00Z",
+   "texto": "Sim",
+   "contexto": "Resposta do dono na conversa, 01/01 ~10:58 BRT, a \"Posso liberar 1 diária hoje (01/01) e amanhã (02/01) nas suítes livres das duas pousadas, sem mexer nos preços?\".",
+   "quartos": [
+    "Q7",
+    "Q2",
+    "Double",
+    "VK7",
+    "Balcony"
+   ],
+   "de": "2027-01-01",
+   "ate": "2027-01-02",
+   "noites": [
+    "2027-01-01",
+    "2027-01-02"
+   ],
+   "tipo": "preco_por_data",
+   "libera": [
+    "data",
+    "estadia",
+    "estadia_por_data",
+    "chegada_saida_por_data"
+   ],
+   "estadia": {
+    "2027-01-01": {
+     "Q7": 1,
+     "Q2": 1,
+     "Double": 1,
+     "VK7": 1,
+     "Balcony": 1
+    },
+    "2027-01-02": {
+     "Q7": 1,
+     "Q2": 1,
+     "Double": 1,
+     "VK7": 1,
+     "Balcony": 1
+    }
+   },
+   "regra": "Mínimo de 1 noite em 01 e 02/01 nas suítes com vaga. O preço não muda (dono-2026-12-30-minimo-1200: no mínimo R$ 1.200 ao hóspede). Para a diária avulsa vender, o sábado 02/01 precisa estar aberto no Beds24 para entrada e saída. Suíte esgotada que reabrir nas duas noites entra na mesma regra.",
+   "beds24_equipe": [
+    "02/01: Override de noCheckOut para None na Moinhos",
+    "02/01: Override de noCheckInOrCheckOut para None na Panorâmica I, Panorâmica II e Mansão",
+    "King Spa 7 já está aberta"
+   ],
+   "como_desfazer": "Mínimo de 2 noites em 01 e 02/01; 02/01 em noCheckOut na Moinhos e noCheckInOrCheckOut na Panorâmica I, Panorâmica II e Mansão.",
+   "situacao": "Gravada no PriceLabs em 01/01 às 11:00-11:01 BRT (5 chamadas; preço igual). No Beds24 às 11:02: Panorâmica I, Panorâmica II e King Spa 7 com 1 noite. Moinhos e Mansão sem envio por API no mês: esperam o envio automático. Falta a equipe abrir o sábado 02/01 no Beds24 (Moinhos, Panorâmica I, Panorâmica II e Mansão)."
   }
  ]
 }

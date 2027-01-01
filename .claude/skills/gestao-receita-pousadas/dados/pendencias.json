@@ -2552,12 +2552,13 @@
       "texto": "Moinhos 98216719 (Booking, 30/12 a 03/01, 4 noites, R$ 4.326) cancelada às 17:17 do dia da chegada. Conferir na extranet se há multa a cobrar e se foi pedido do hóspede."
     },
     {
-      "responsavel": "dono",
+      "responsavel": "equipe",
       "desde": "2026-12-31",
       "atualizado_em": "2027-01-01",
       "id": "sabado-0201-3112",
       "urgencia": 1,
-      "texto": "01 e 02/01: 27 noites livres (01/01: Moinhos 2, Panorâmica II 2, Panorâmica I 1, King Spa 7 1, King Spa 2 1, Mansão 6; 02/01: Moinhos 3, Panorâmica II 2, Panorâmica I 1, King Spa 7 2, Mansão 6), só com mínimo de 2 noites e sábado 02/01 fechado para chegada e saída (só a Moinhos aceita chegada). Nas últimas 24 h entraram 2 reservas de 01→03/01. Três noites estão presas de vez: King Spa 2 em 01/01 (02/01 esgotado) e uma Moinhos e uma King Spa 7 em 02/01. PROPOSTA: 1 diária em 01 e 02/01 (PriceLabs, a skill grava) e 02/01 em \"None\" no Beds24 nas 7 suítes (equipe), sem mexer em preço. Vale ~R$ 33 mil de tabela. Risco: vender a sexta e ficar com o sábado sozinho; pequeno, porque o sábado também passa a vender 1 noite. | 31/12 13:53: vendeu mais uma King Spa 7 de 01→03/01 (98391405). Livres agora: 01/01 13 (Moinhos 3, Panorâmica II 2, Panorâmica I 1, King Spa 2 1 fechada, Mansão 6); 02/01 14 (Moinhos 4, Panorâmica II 2, Panorâmica I 1, King Spa 7 1, Mansão 6). A equipe já abriu 02/01 na King Spa 7 (1 diária). | 31/12 14:51: vendeu a Panorâmica II de 31/12 a 03/01 (98393767). Livres: 01/01 12 (Moinhos 2, Panorâmica II 1, Panorâmica I 1, King Spa 7 1, King Spa 2 1 fechada, Mansão 6); 02/01 13 (Moinhos 4, Panorâmica II 1, Panorâmica I 1, King Spa 7 1, Mansão 6). Às 16:53 de 31/12: 01/01 com 12 à venda (Moinhos 3, Panorâmica II 1, Panorâmica I 1, King Spa 7 1, Mansão 6; King Spa 2 1 fechada sem reserva) e 02/01 com 14 (Moinhos 4, Panorâmica II 1, Panorâmica I 1, King Spa 7 2, Mansão 6). | 01/01 08:01: 24 noites livres. Hoje 11 (Moinhos 2, Panorâmica II 1, Panorâmica I 1, King Spa 7 1, Mansão 6); 02/01 13 (Moinhos 3, Panorâmica II 1, Panorâmica I 1, King Spa 7 2, Mansão 6). Mínimo de 2 noites; 1 venda de 01→03/01 na madrugada (King Spa 7, 98402849). | 10:58: sem venda nova; 11 e 13 livres. Para vender 1 diária HOJE também é preciso abrir a saída de sábado 02/01 no Beds24: está fechada na Moinhos (noCheckOut), nas Panorâmicas e na Mansão. Só a King Spa 7 já está aberta."
+      "texto": "Sábado 02/01 aberto para entrada e saída no Beds24 (Override None) na Moinhos, Panorâmica I, Panorâmica II e Mansão. Ordem dono-2027-01-01-uma-diaria-0101-0201 (\"Sim\", 01/01 ~10:58). Sem isso, a diária avulsa de hoje não vende (a saída é no sábado) e a de amanhã também não (a entrada é no sábado; na Moinhos só falta a saída). A estadia de 1 noite já está no PriceLabs. King Spa 7 já aberta. Livres às 10:58: hoje 11 (Moinhos 2, Panorâmica II 1, Panorâmica I 1, King Spa 7 1, Mansão 6); 02/01 13 (Moinhos 3, Panorâmica II 1, Panorâmica I 1, King Spa 7 2, Mansão 6).",
+      "data_alvo": "2027-01-01"
     },
     {
       "responsavel": "equipe",

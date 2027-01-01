@@ -327,6 +327,19 @@ class TestValidador(unittest.TestCase):
         self.assertTrue(any("sábado com 1 noite" in x for x in erros(
             [item(quarto="Double", data="2026-10-17", min_stay=1, excecao="dono")], hoje=quarta)))
 
+    def test_sabado_de_feriado_so_com_a_noite_nomeada(self):
+        """Dono, 01/01/2027: "Sim" a 1 diária em 01 e 02/01. Só a ordem que nomeia noite, suíte e estadia abre o sábado de
+        feriado; a genérica, outra suíte, outra noite ou outro número continuam barrados."""
+        nova = ORDENS["teste-dono-estadia-nova"]
+        def barra(estadia, quarto="Double"):
+            o = dict(ORDENS, nomeada=dict(nova, id="nomeada", estadia=estadia))
+            return any("sábado com 1 noite" in x for x in erros(
+                [item(quarto=quarto, data="2027-01-02", min_stay=1, excecao="dono", ordem_id="nomeada")],
+                hoje=date(2027, 1, 1), ordens=o))
+        self.assertFalse(barra({"2027-01-02": {"Double": 1}}))
+        for estadia in ({}, {"2027-01-02": {"Q7": 1}}, {"2027-01-01": {"Double": 1}}, {"2027-01-02": {"Double": 2}}):
+            self.assertTrue(barra(estadia), estadia)
+
     def test_piso_feriado(self):
         piso = CFG["feriados"][0]["piso_real"]
         ok, baixo = round(piso / 0.42) + 5, round(piso / 0.42) - 50

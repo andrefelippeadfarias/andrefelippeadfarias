@@ -940,10 +940,15 @@ class Validador:
                     # 'estadia'
                     # dono 05/11: o sábado órfão também em feriado (orfa_ok já conferiu pacote e sábado de festa)
                     # dono 16/11: a janela provada (entrada no sábado com estadia 1) também, em feriado inclusive
-                    ok = orfa_ok or janela_ok or (not fer and lib_est)
+                    # dono 01/01/2027 ("Sim" a 1 diária em 01 e 02/01): em feriado, só a ordem que nomeia a noite, a
+                    # suíte e a estadia em `estadia`; a ordem genérica continua sem abrir sábado de feriado
+                    nomeada = lib_est and ((((self.ordens or {}).get(it.get("ordem_id") or "") or {}).get("estadia") or {})
+                                           .get(d.isoformat()) or {}).get(q["curto"]) == ms
+                    ok = orfa_ok or janela_ok or (lib_est and (not fer or nomeada))
                     msg = ("sábado com 1 noite: desde 05/11 (dono 04/11, última hora não libera) só o sábado órfão de 02/11 "
                            f"(orfa 'sábado' com orfa_prova, ou excecao 'dono' com a ordem {ordem_orfa}; em feriado também, "
-                           "dono 05/11) ou ordem do dono mais nova que libere 'estadia', fora de feriado" + nao_libera)
+                           "dono 05/11) ou ordem do dono mais nova que libere 'estadia' (em feriado, só se ela nomear a "
+                           "noite e a suíte em `estadia`)" + nao_libera)
                 else:
                     # A política de não vender sábado sozinho é do dono: ordem expressa dele que libere 'estadia' também.
                     ok = janela_ok or (not fer and (lib_est or orfa_ok)) or (

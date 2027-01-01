@@ -557,27 +557,31 @@
      "VK7": "none"
     },
     "2027-01-02": {
-     "Q7": "noCheckOut"
+     "Q7": "none",
+     "Q2": "none",
+     "Double": "none",
+     "VK7": "none",
+     "Balcony": "none"
     }
    },
    "estadia_minima_por_data_por_quarto": {
     "2027-01-01": {
-     "Q7": 2,
-     "Q2": 2,
-     "Double": 2,
+     "Q7": 1,
+     "Q2": 1,
+     "Double": 1,
      "Afrodite": 2,
-     "VK7": 2,
+     "VK7": 1,
      "VK2": 2,
-     "Balcony": 2
+     "Balcony": 1
     },
     "2027-01-02": {
-     "Q7": 2,
-     "Q2": 2,
-     "Double": 2,
+     "Q7": 1,
+     "Q2": 1,
+     "Double": 1,
      "Afrodite": 2,
-     "VK7": 2,
+     "VK7": 1,
      "VK2": 2,
-     "Balcony": 2
+     "Balcony": 1
     },
     "2026-12-30": {
      "Q7": 1,

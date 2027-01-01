@@ -12025,7 +12025,7 @@ Conferência na Booking às 16:25 (01→03/01, por noite): Panorâmica II 1.204,
 - **Falta a equipe:** Mansão em 02/01 segue fechada no Beds24 (Override). As 6 Mansões livres de hoje não vendem por 1 noite até abrir.
 
 ## 01/01/2027 16:53 BRT: rotina leve
-- **Vendas novas (6):** 4 Mansões em 09/01, 1 noite (98430182, 98430183 e 98430184 numa reserva só; 98430097 dois minutos antes, com outro número); Moinhos 15→17/01 (98428306); King Spa 7 02/01, 1 noite (98427139). São as primeiras vendas do que foi aberto hoje: sábado 09/01 com 1 noite e 15 a 16/01 no Recanto.
+- **Vendas novas (6):** 4 Mansões em 09/01, 1 noite (98430182, 98430183 e 98430184 numa reserva só; 98430097 dois minutos antes, com outro número); Moinhos 15→17/01 (98428306); King Spa 7 02/01, 1 noite (98427139). As 4 Mansões e a King Spa 7 só foram possíveis com a 1 noite aberta hoje; a Moinhos é de 2 noites, que já era permitida.
 - **Cancelamento (1):** Moinhos 02/01, 1 noite (98426221), cancelada 6 minutos depois de feita; a vaga voltou.
 - **Mansão 09/01 (Ritmo, 5 de 6 vendidas):** 728 → 803 enviados (R$ 514 → 567 ao hóspede), passo de 10%, 1 noite mantida. Recalculado, sem outra noite mexida; vai no envio automático. Desfazer: piso e teto +25% da base.
 - **Villa em 09/01:** 11 de 15 vendidas. A King Spa 7 (3 livres, R$ 1.120) entra na revisão das 07:53 de 02/01, pela mesma regra.

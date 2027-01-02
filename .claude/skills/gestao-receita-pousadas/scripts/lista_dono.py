@@ -269,6 +269,27 @@ def alvo_ritmo(e: dict, q: str, livres: int, ocup: float, dias: int) -> tuple[fl
     return e["preco"][q] * m, r
 
 
+def vespera_da_noite(par: dict, d: date, q: str, dias: int) -> dict | None:
+    """Preço de véspera do dono (02/01/2027, Recanto) que cobre a noite: domingo a quinta, de D0 a `dias`. {"ordem_id",
+    "degraus": [{"ate_vendidas", "preco": {suíte: R$ na tela}}, ...], ...}."""
+    ds = d.isoformat()
+    return next((e for e in par.get("vespera") or [] if q in e["quartos"] and e["de"] <= ds <= e["ate"] and ds not in (e.get("fora") or [])
+                 and d.weekday() not in (4, 5) and 0 <= dias <= e["dias"]), None)
+
+
+def alvo_vespera(e: dict, q: str, livres: dict, atual: float, f: float, decide: bool, reabriu: bool) -> tuple[float | None, str]:
+    """(preço enviado, motivo) pela conta das vendidas da casa na manhã da véspera; None devolve a noite ao ritmo. Com
+    `decide` falso (rotina leve e dia da chegada), quem já tem o preço da véspera fica com ele. Nunca sobe a suíte à venda."""
+    vend = sum(UNIDADES[c] - livres[c] for c in e["quartos"])
+    casa = sum(UNIDADES[c] for c in e["quartos"])
+    p = next((x["preco"][q] for x in e["degraus"] if vend <= x["ate_vendidas"]), None)
+    if not decide and atual * f <= max(x["preco"][q] for x in e["degraus"]) * 1.03:  # 1,03: o percentual inteiro arredonda para cima
+        return atual, "preço da véspera vale até o fim do dia"
+    if p is None:
+        return (None, "") if reabriu else (atual, f"{vend} de {casa} vendidas, não muda")
+    return min(atual, p / f), f"{vend} de {casa} vendidas"
+
+
 def alvo_publico(par: dict, q: str, v: list, livres: int, ocup: float, dias: int) -> tuple[float, float]:
     """(preço ao hóspede, quanto já andou da base à mediana: 0 a 1). Entra na base da lista (`base.percentil`) × nível da
     suíte e fica nela até `base.sobe_em` da casa vendida (metade suíte, metade pousada; dono 18/12: "nos dias que atingirmos
@@ -358,6 +379,11 @@ def alvo_do_dia(par: dict, cfg: dict, r: dict, inv: dict, d: date, hoje: date, m
                 novo = lim; obs.append(f"passo de {round(par['passo_distante'] * 100)}%")
         if (tab or escala or ritmo) and mover is None and dias <= par["base"]["ultima_hora_dias"] and novo > atual and not entra:
             novo = atual; obs.append("última hora: segura, não sobe")  # sobe só quem vendeu (rotina leve); evita o vaivém dos 40%
+        vesp, regra = vespera_da_noite(par, d, q, dias), None
+        if vesp and livres[q]:  # direto ao degrau: sem o passo de 10% nem o limite de descida
+            x, motivo = alvo_vespera(vesp, q, livres, atual, f, dias == vesp["dias"] and mover is None, bool(reabriu))
+            if x is not None:
+                novo, obs, regra = x, [motivo], vesp["ordem_id"]
         if distante and novo < atual:  # feriado e alta saem do alto e só baixam perto da data (dono, 04/11 e 08/12)
             novo = atual; obs.append("feriado ou alta, longe da data não desce")
         if not livres[q]:  # esgotada: só sobe, para não reabrir com o preço velho se uma reserva cair
@@ -366,7 +392,8 @@ def alvo_do_dia(par: dict, cfg: dict, r: dict, inv: dict, d: date, hoje: date, m
             obs.append("esgotada, proteção")
         out[q] = {"de": atual, "para": novo, "pct": anda if escala else anda * 100, "escala": escala and anda, "ritmo": ritmo and (round(anda * 100), round(ritmo["preco"][q])), "fator": f,
                   "base": quantil(v, par["base"]["percentil"] / 100) if v else 0, "med": quantil(v, 0.5) if v else 0,
-                  "n": len(v), "obs": obs, "livres": livres[q], "tabela": round(tabela["preco"][q]) if tab else None}
+                  "n": len(v), "obs": obs, "livres": livres[q], "tabela": round(tabela["preco"][q]) if tab else None,
+                  "vespera": regra, "peso": f if vesp else 1.0}  # na véspera a ordem entre as suítes vale na tela (o desconto da Moinhos em 03/01)
     if mover is not None:
         for q in set(out) - mover:
             out[q].update(para=out[q]["de"], obs=["sem movimento"])
@@ -374,8 +401,9 @@ def alvo_do_dia(par: dict, cfg: dict, r: dict, inv: dict, d: date, hoje: date, m
         for q in reversed(RECANTO):  # quem vendeu sobe só até a suíte de cima, que não vendeu
             if q in out:
                 pa = premio_afrodite(d, tipo, dias) if acima == "Afrodite" else 1.0
-                if acima and q in mover and out[q]["para"] > out[acima]["para"] / pa:
-                    out[q]["para"] = out[acima]["para"] / pa
+                teto = acima and out[acima]["para"] * out[acima]["peso"] / pa / out[q]["peso"]
+                if acima and q in mover and out[q]["para"] > teto + 0.01:
+                    out[q]["para"] = teto
                     out[q]["obs"].append("até a suíte de cima")
                 acima = q
     # ordem do Recanto (dono, 21 e 22/10): Moinhos <= Panorâmica II <= Panorâmica I < Afrodite, entre as livres
@@ -383,11 +411,12 @@ def alvo_do_dia(par: dict, cfg: dict, r: dict, inv: dict, d: date, hoje: date, m
     for q in RECANTO:
         if q in out:
             if mover is not None and q not in mover:
-                ant = out[q]["para"]; continue
-            m = ant * (premio_afrodite(d, tipo, dias) if q == "Afrodite" else 1.0)
+                ant = out[q]["para"] * out[q]["peso"]; continue
+            m = ant * (premio_afrodite(d, tipo, dias) if q == "Afrodite" else 1.0) / out[q]["peso"]
+            m = min(m, out[q]["de"]) if out[q]["vespera"] else m  # na véspera ninguém sobe, nem pela ordem
             if out[q]["para"] < m:
                 out[q]["para"] = m; out[q]["obs"].append("ordem do Recanto")
-            ant = out[q]["para"] if livres[q] else ant  # a esgotada (preço de proteção) não empurra a que está à venda
+            ant = out[q]["para"] * out[q]["peso"] if livres[q] else ant  # a esgotada (preço de proteção) não empurra a que está à venda
     ks = [out[q]["para"] for q in ("VK7", "VK2") if q in out]
     if "Balcony" in out and ks and out["Balcony"]["para"] > 0.9 * min(ks):
         out["Balcony"]["para"] = 0.9 * min(ks); out["Balcony"]["obs"].append("Regra G")
@@ -464,21 +493,21 @@ def plano(cfg: dict, lista: dict, precos: dict, inv: dict, hoje: date, de: date,
         padrao = next((x["ordem_id"] for x in par.get("ordem_por_data") or [] if x["de"] <= ds <= x["ate"]), par["ordem_id"])
         ant = 0.0
         for q, a in alv.items():
-            oid = (ritmo_da_noite(par, d, q) or escala_da_noite(par, d) or tabela_da_noite(par, d, tipo_noite(cfg, d)) or {}).get("ordem_id", padrao)
+            oid = a["vespera"] or (ritmo_da_noite(par, d, q) or escala_da_noite(par, d) or tabela_da_noite(par, d, tipo_noite(cfg, d)) or {}).get("ordem_id", padrao)
             if mover is not None and q not in mover and a["para"] == a["de"]:  # rotina leve: quem não vendeu não muda
                 continue
-            pa = premio_afrodite(d, tipo_noite(cfg, d), dias) if q == "Afrodite" else 1.0
+            pa = (premio_afrodite(d, tipo_noite(cfg, d), dias) if q == "Afrodite" else 1.0) / a["peso"]
             sobe_ant = q in RECANTO and a["livres"] > 0
             if q in man:
-                ant = a["para"] if sobe_ant else ant
+                ant = a["para"] * a["peso"] if sobe_ant else ant
                 continue
             if mover is not None and a["para"] == a["de"]:
                 continue
-            piso, ordem, nome = piso_da_noite(cfg, par, q, d, oid, dias)
+            piso, ordem, nome = (piso_duro_do_plano(cfg, q, d)[0], oid, "limite de segurança") if a["vespera"] else piso_da_noite(cfg, par, q, d, oid, dias)
             if a["para"] < piso:
                 a["para"] = piso; a["obs"].append(nome)
             if q in RECANTO:  # o piso e o arredondamento não invertem Moinhos <= Panorâmica II <= Panorâmica I < Afrodite
-                a["para"] = max(a["para"], ant * pa)
+                a["para"] = max(a["para"], min(ant * pa, a["de"]) if a["vespera"] else ant * pa)
             if a["para"] >= cfg["por_curto"][q]["min"] and ordem != oid:
                 ordem = oid
             k, v = pct_base(cfg, q, a["para"])
@@ -494,17 +523,18 @@ def plano(cfg: dict, lista: dict, precos: dict, inv: dict, hoje: date, de: date,
             folga = par.get("teto_distante", 0) if dias > 120 else 0
             g = ((gravado or {}).get(ds) or {}).get(q)
             solto = folga if g and abs(v / g - 1) < 0.005 else 0
-            fora_da_ordem = q in RECANTO and a["de"] < ant * pa * 0.995
+            fora_da_ordem = q in RECANTO and not a["vespera"] and a["de"] < ant * pa * 0.995
             if 1 - par["tolerancia"] < a["de"] / v < (1 + solto) * (1 + par["tolerancia"]) and not fora_da_ordem:
                 a["obs"].append("igual"); a["para"] = a["de"]
-                ant = a["de"] if sobe_ant else ant
+                ant = a["de"] * a["peso"] if sobe_ant else ant
                 continue
             a["para"], a["teto"] = v, v * (1 + folga)
-            ant = v if sobe_ant else ant
+            ant = v * a["peso"] if sobe_ant else ant
             f = a["fator"]
             itens.append({"tipo": "data", "quarto": q, "data": ds, "min_price": round(v, 2), "max_price": round(v * (1 + folga), 2),
                           "preco_antes": a["de"], "excecao": "dono", "ordem_id": ordem,
-                          "motivo": (f"Ritmo (teste do dono, 31/12): vendido {a['ritmo'][0]}% do que a nossa curva pede; preço normal R$ {a['ritmo'][1]}" if a["ritmo"] else
+                          "motivo": (f"Véspera do Recanto (dono, 02/01)" if a["vespera"] else
+                                     f"Ritmo (teste do dono, 31/12): vendido {a['ritmo'][0]}% do que a nossa curva pede; preço normal R$ {a['ritmo'][1]}" if a["ritmo"] else
                                      f"Escala do dono (30/12): nível de {a['escala']}% da lista (50% R$ {round(a['med'])}, {a['n']} hotéis)" if a["escala"] else
                                      f"Tabela da meta (dono, 28/12): média R$ {a['tabela']}; vendido {round(a['pct'])}% da lotação esperada; "
                                      f"lista R$ {round(a['base'])} a {round(a['med'])}" if a["tabela"] else

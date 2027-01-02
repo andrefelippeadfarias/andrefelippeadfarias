@@ -12066,3 +12066,14 @@ Conferência na Booking às 16:25 (01→03/01, por noite): Panorâmica II 1.204,
 - **Bloco de R$ 500 fora do Ritmo:** a ordem das 11:15 não entrou em `quartos.json` nem em `ordens_dono.json`; espera a resposta do dono ao estudo. O plano de 31/12 segue em vigor.
 - **Estudo:** `pricelabs/analise-independente-recanto-2027-01-02.md` (seis análises, três revisões críticas). Esperado de domingo a quinta: ~39% sem mudança, ~45% com o plano inteiro. 60% no mês só com 51% na semana e 85% na sexta e no sábado.
 - **Correções da revisão:** o ganho do preço caiu de ~15 para ~8 noites, porque a base certa é o Ritmo, que já baixa 20% na véspera; o fim de semana projetado é 67%, não 85%; o Airbnb estava contado duas vezes.
+
+## 02/01/2027 12:28 BRT: Recanto, preço de véspera aprovado pelo dono
+- **Dono, ~12:20, literal:** "Pode executar.", em resposta a "Posso baixar o preço da véspera e do dia no Recanto, de domingo a quinta, de amanhã até 31/01 (menos 24/01), com a Moinhos a R$ 400 ou R$ 450?", com a tabela na tela. Ordem `dono-2027-01-02-recanto-vespera`.
+- **Regra (tela da Booking):** até 5 vendidas de 16, Moinhos 400, Panorâmica II 435, Panorâmica I 470, Afrodite 600; de 6 a 9, 450, 490, 530 e 680; 10 ou mais não muda. Decidido às 07:53 da véspera, vale até o fim do dia da chegada.
+- **Gravado para 03/01 (4 vendidas):** Moinhos 1.154 → 906 enviados (−5%; ~R$ 514 → ~R$ 404 na tela, com o desconto extra de 03/01), Panorâmica II 1.164 → 836 (−16%; ~R$ 613 → ~R$ 440), Panorâmica I 1.137 → 900 (−13%; ~R$ 599 → ~R$ 474). Afrodite esgotada.
+- **Panorâmica I de volta ao preço anterior em 19 noites de 04 a 31/01** (o que entrou no ar entre 12:04 e 12:23 vinha do pedido das 11:15, trocado por este): valores de `dados/recanto_semana_antes_0201.json`.
+- **Validador:** 22 itens, 0 erro, 3 avisos (mínimo de R$ 500, liberado pela ordem). Releitura igual ao gravado.
+- **Recálculo:** Panorâmica II e Panorâmica I às 12:26, iguais ao plano, nenhuma outra noite mexida. Moinhos sem cota até 12:47.
+- **Envio:** Panorâmica II por `sync_now`, 836 no Beds24 às 12:27. Moinhos e Panorâmica I dependem do envio automático (limite de envios do mês já gasto).
+- **Código:** `lista_dono.py` (`vespera_da_noite`, `alvo_vespera`), 4 testes novos. Na véspera a ordem das suítes vale na tela e ninguém sobe por ela.
+- **Desfazer:** apagar `lista_dono.vespera` de `quartos.json`; 03/01 volta a Moinhos 1.154, Panorâmica II 1.164, Panorâmica I 1.189.

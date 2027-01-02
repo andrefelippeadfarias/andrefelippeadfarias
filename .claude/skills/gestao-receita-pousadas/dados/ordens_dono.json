@@ -21993,6 +21993,13 @@
      ],
      "resultado": "Acabou. Moinhos 04→05/01 a R$ 627,59 na Booking, 0,5265 do enviado: o desconto extra valia só para chegadas até 03/01. Nada a mudar em `promo_ultima_hora.Q7`."
     }
+   ],
+   "substituida_em_parte": [
+    {
+     "por": "dono-2027-01-02-recanto-vespera",
+     "texto": "Pode executar.",
+     "parte": "Recanto, domingo a quinta de 03 a 31/01 (menos 24/01): a véspera de -20% com a casa abaixo de 40% dá lugar aos degraus da ordem nova, de D0 a D1. O resto do Ritmo e a Villa continuam."
+    }
    ]
   },
   {
@@ -22132,6 +22139,76 @@
    },
    "regra": "Recanto: 1 noite em 15 e 16/01 já, sem esperar 08/01, e sábado 16/01 aberto para entrada e saída. O preço segue o Ritmo. Na Villa a regra do Ritmo decide em 08/01.",
    "como_desfazer": "Mínimo de 2 noites em 15 e 16/01 e sábado 16/01 em noCheckInOrCheckOut."
+  },
+  {
+   "id": "dono-2027-01-02-recanto-vespera",
+   "data": "2027-01-02",
+   "criada_em": "2027-01-02T15:20:00Z",
+   "texto": "Pode executar.",
+   "contexto": "Resposta do dono na conversa, 02/01 ~12:20 BRT, a \"Posso baixar o preço da véspera e do dia no Recanto, de domingo a quinta, de amanhã até 31/01 (menos 24/01), com a Moinhos a R$ 400 ou R$ 450?\", com a tabela na tela e o aviso de que fura o mínimo de R$ 500, o mínimo dos anúncios e o plano de 31/12. Estudo: pricelabs/analise-independente-recanto-2027-01-02.md, seção 5. Antes, às ~11:15: \"Seja mais agressivo na recanto para dias de semana\"; às ~11:37 pediu a análise independente, que trocou a tabela das 11:15 (Moinhos ~R$ 502 em todas as noites) por esta.",
+   "tipo": "preco_por_data",
+   "quartos": [
+    "Q7",
+    "Q2",
+    "Double",
+    "Afrodite"
+   ],
+   "de": "2027-01-03",
+   "ate": "2027-01-31",
+   "noites": [
+    "2027-01-03",
+    "2027-01-04",
+    "2027-01-05",
+    "2027-01-06",
+    "2027-01-07",
+    "2027-01-10",
+    "2027-01-11",
+    "2027-01-12",
+    "2027-01-13",
+    "2027-01-14",
+    "2027-01-17",
+    "2027-01-18",
+    "2027-01-19",
+    "2027-01-20",
+    "2027-01-21",
+    "2027-01-25",
+    "2027-01-26",
+    "2027-01-27",
+    "2027-01-28",
+    "2027-01-31"
+   ],
+   "libera": [
+    "data",
+    "fixo",
+    "acima_15",
+    "abaixo_piso"
+   ],
+   "regra": "Recanto, domingo a quinta de 03 a 31/01, menos 24/01. Preço na tela da Booking, 1 noite. Conta das vendidas da casa na manhã da véspera (07:53): até 5 de 16, Moinhos 400, Panorâmica II 435, Panorâmica I 470, Afrodite 600; de 6 a 9, 450, 490, 530 e 680; 10 ou mais, não muda. O preço decidido vale até o fim do dia da chegada, sem nova queda e sem subir. Nunca gravar na noite anterior à véspera: o cancelamento grátis ainda está aberto. Mais longe que isso, continua o Ritmo de 31/12. Limite de segurança mantido (70% do mínimo de referência).",
+   "como_desfazer": "Apagar `lista_dono.vespera` de quartos.json. As noites de D0 a D1 voltam ao Ritmo na rotina das 07:53 (preços de antes de 03/01: Moinhos 1.154, Panorâmica II 1.164, Panorâmica I 1.189 enviados).",
+   "agenda": [
+    {
+     "todo_dia": true,
+     "de": "2027-01-03",
+     "ate": "2027-01-31",
+     "acao": "Depois que o preço da véspera entrar, conferir a Moinhos na Booking (1 noite). Abaixo de R$ 380 na tela: a Booking ligou outro desconto; subir o enviado no mesmo dia e avisar o dono. Em 03/01 às 07:53, conferir antes de gravar se o desconto extra da Moinhos (0,4455) acabou nas chegadas de 04/01 também na véspera."
+    },
+    {
+     "em": "2027-01-08",
+     "acao": "Acompanhar: vendas firmes da véspera e do dia, chegadas de 04 a 07/01, Recanto e Villa. 4 noites não provam nada: não muda preço."
+    },
+    {
+     "em": "2027-01-11",
+     "acao": "Semana inteira depois do feriado: rever as metas por semana (46, 42, 40, 33, 10) e levar ao dono o fim de semana, se seguir abaixo da metade do normal."
+    },
+    {
+     "em": "2027-01-15",
+     "acao": "Vendas firmes da véspera e do dia, 04 a 14/01, Recanto e Villa. Normal do Recanto 2 a 2,7 por noite; esperado com o corte 2,4 a 3,5. Abaixo de 2, ou Villa caindo na última hora (normal ~2,4 por noite): levar ao dono a escolha de parar ou manter."
+    },
+    {
+     "em": "2027-01-31",
+     "acao": "Acaba em 31/01. Não levar a fevereiro sem conta nova e sem o sim do dono (risco de o hóspede aprender a esperar a véspera)."
+    }
+   ]
   }
  ]
 }

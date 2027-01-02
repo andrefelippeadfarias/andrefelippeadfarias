@@ -1432,6 +1432,44 @@
      "teste": null,
      "nota": "Dono 01/01/2027 (e gatilho de 02/11): o domingo 24/01 do Recanto é domingo comum: tabela, degraus e véspera do Ritmo, 1 noite. Nunca abaixo de R$ 500 ao hóspede (excecoes_feriado_dono)."
     }
+   ],
+   "vespera": [
+    {
+     "ordem_id": "dono-2027-01-02-recanto-vespera",
+     "quartos": [
+      "Q7",
+      "Q2",
+      "Double",
+      "Afrodite"
+     ],
+     "de": "2027-01-03",
+     "ate": "2027-01-31",
+     "fora": [
+      "2027-01-24"
+     ],
+     "dias": 1,
+     "degraus": [
+      {
+       "ate_vendidas": 5,
+       "preco": {
+        "Q7": 400,
+        "Q2": 435,
+        "Double": 470,
+        "Afrodite": 600
+       }
+      },
+      {
+       "ate_vendidas": 9,
+       "preco": {
+        "Q7": 450,
+        "Q2": 490,
+        "Double": 530,
+        "Afrodite": 680
+       }
+      }
+     ],
+     "nota": "Dono 02/01/2027 (\"Pode executar.\"): preço na tela da Booking, de domingo a quinta, decidido na rotina das 07:53 da véspera pelas vendidas da casa (de 16) e válido até o fim do dia da chegada. 10 ou mais vendidas: não muda. 24/01 segue a ordem de 01/01."
+    }
    ]
   }
  },

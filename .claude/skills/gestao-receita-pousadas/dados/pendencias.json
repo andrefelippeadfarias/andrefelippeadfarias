@@ -2640,8 +2640,17 @@
       "responsavel": "dono",
       "desde": "2027-01-02",
       "urgencia": 1,
-      "data_alvo": "2027-01-02",
-      "texto": "Resposta ao estudo pricelabs/analise-independente-recanto-2027-01-02.md, seção 2: (1) véspera e dia de domingo a quinta até 31/01, na tela: até 5 vendidas Moinhos 400, Panorâmica II 435, Panorâmica I 470, Afrodite 600; de 6 a 9 vendidas 450, 490, 530 e 680; 10 ou mais não muda (fura os R$ 500, o mínimo dos anúncios e o Ritmo); opção mais agressiva: somar o pedido das 11:15 (502, 576, 593, 796 em todas as noites); (2) nome e café na Booking; (3) Airbnb a 45% de domingo a quinta ou 53% em tudo (substitui o pedido de 53% de 01/01); (4) R$ 350 no Pix para noite a mais e WhatsApp; (5) tarifa de última hora sem cancelamento grátis; (6) criança. Sem o sim: devolver a Panorâmica I ao preço anterior (dados/recanto_semana_antes_0201.json). Gravar a véspera sempre às 07:53, nunca na noite anterior; conferir o desconto extra da Moinhos na Booking antes.",
+      "data_alvo": "2027-01-08",
+      "texto": "Estudo pricelabs/analise-independente-recanto-2027-01-02.md, seção 2. (1) RESPONDIDO em 02/01 (\"Pode executar.\"): preço de véspera, ordem dono-2027-01-02-recanto-vespera; Panorâmica I de volta ao preço anterior em 04 a 31/01. ABERTOS, do dono: (2) ajustes na Booking (texto para quem ajuda o dono entregue em 02/01); (3) Airbnb a 45% de domingo a quinta ou 53% em tudo (substitui o pedido de 53% de 01/01); (4) R$ 350 no Pix para noite a mais e WhatsApp; (5) tarifa de última hora sem cancelamento grátis; (6) casal com 1 criança.",
+      "atualizado_em": "2027-01-02"
+    },
+    {
+      "id": "recanto-vespera-0201",
+      "responsavel": "skill",
+      "desde": "2027-01-02",
+      "urgencia": 0,
+      "data_alvo": "2027-01-31",
+      "texto": "Preço de véspera do Recanto (ordem dono-2027-01-02-recanto-vespera), toda manhã às 07:53 até 31/01: a rotina já calcula. Depois de gravar, conferir no Beds24 e a Moinhos na Booking (abaixo de R$ 380: outro desconto ligado, subir e avisar). 03/01: medir 04/01 na Booking ANTES de gravar; se a Moinhos ainda estiver em 0,4455 do enviado, estender `promo_ultima_hora.Q7.ate`. Limite de envio (sync_now) do mês já gasto na Moinhos e na Panorâmica I: dependem do envio automático, ~30 a 50 min. Medir vendas firmes em D1 e D0: 08/01 só acompanhar, 11/01 metas e fim de semana, 15/01 decisão do dono.",
       "atualizado_em": "2027-01-02"
     }
   ],

@@ -286,6 +286,62 @@ class TestListaDono(unittest.TestCase):
         self._ritmo(de="2027-03-01", promo_ultima_hora={"VK7": {"dias": 3, "fator": f * 0.85, "ate": (d - dt.timedelta(1)).isoformat()}})
         self.assertAlmostEqual(L.alvo_do_dia(self.par, self.cfg, r, iv, d, HOJE)["VK7"]["para"], base, delta=1)  # a chegada já passou do `ate`
 
+    def _vespera(self, d, **k):
+        self._ritmo(de="2027-03-01")
+        lo, hi = {"Q7": 400, "Q2": 435, "Double": 470, "Afrodite": 600}, {"Q7": 450, "Q2": 490, "Double": 530, "Afrodite": 680}
+        self.par["vespera"] = [{"ordem_id": "x-vespera", "quartos": list(L.RECANTO), "de": "2027-03-01", "ate": "2027-03-31", "dias": 1,
+                                "degraus": [{"ate_vendidas": 5, "preco": lo}, {"ate_vendidas": 9, "preco": hi}], **k}]
+        return d.isoformat(), lo, hi
+
+    def _dia(self, d, hoje, iv, so=None):
+        r = {"hidro": {}, "sem_hidro": {}, "medido": {}}
+        return L.alvo_do_dia(self.par, self.cfg, r, iv, d, hoje, so)
+
+    def test_vespera_do_recanto_pela_conta_das_vendidas(self):
+        """Dono, 02/01/2027 ("Pode executar."): até 5 vendidas, 6 a 9, 10 ou mais; domingo a quinta; só o Recanto."""
+        d = HOJE + dt.timedelta(1); ds, lo, hi = self._vespera(d)
+        f = {q: L.fator_tela(self.par, q, ds) for q in L.UNIDADES}
+        for livres, alvo in (({"Q7": 4, "Q2": 1}, lo), ({"Q7": 2, "Q2": 1}, hi)):        # 4 e 6 vendidas
+            x = self._dia(d, HOJE, inv(1600, livres))
+            for q in L.RECANTO:
+                self.assertAlmostEqual(x[q]["para"] * f[q], alvo[q], delta=1); self.assertEqual(x[q]["vespera"], "x-vespera")
+            self.assertIsNone(x["VK7"]["vespera"])
+        x = self._dia(d, HOJE, inv(1600, {"Q7": 0, "Q2": 1, "Double": 4}))                # 10 vendidas: não muda
+        self.assertEqual([x[q]["para"] for q in ("Q2", "Double", "Afrodite")], [1600] * 3)
+        self.assertEqual(self._dia(d, HOJE, inv(700))["Q7"]["para"], 700)                 # nunca sobe
+        iv = inv(lo["Q2"] / f["Q2"], {"Q7": 2, "Q2": 1}); iv["Q7"][ds]["price1"] = 3000    # reabriu e iria a 450; a II está a 435 e não sobe
+        x = self._dia(d, HOJE, iv, {"Q7", "Q2"})
+        self.assertAlmostEqual(x["Q7"]["para"] * f["Q7"], lo["Q2"], delta=1); self.assertAlmostEqual(x["Q2"]["para"] * f["Q2"], lo["Q2"], delta=1)
+        longe = self._dia(HOJE + dt.timedelta(2), HOJE, inv(1600))["Q7"]                  # D2: segue o ritmo
+        self.assertIsNone(longe["vespera"]); self.assertGreater(longe["para"] * f["Q7"], 450)
+        self.par["vespera"][0]["fora"] = [ds]
+        self.assertIsNone(self._dia(d, HOJE, inv(1600))["Q7"]["vespera"])
+        self.assertIsNone(L.vespera_da_noite(self.par, SEX, "Q7", 1)); self.assertIsNone(L.vespera_da_noite(self.par, SEG, "Q7", 2))
+
+    def test_vespera_vale_ate_o_fim_do_dia_e_a_reaberta_entra_no_degrau(self):
+        d = HOJE + dt.timedelta(1); ds, lo, hi = self._vespera(d); f = L.fator_tela(self.par, "Q7", ds)
+        iv = inv(lo["Q7"] / f, {"Q7": 1})                                                 # vendeu: 6 vendidas, a tabela diria 450
+        self.assertAlmostEqual(self._dia(d, HOJE, iv, {"Q7"})["Q7"]["para"], lo["Q7"] / f)
+        iv = inv(hi["Q7"] / f)                                                            # cancelou: 0 vendidas, a tabela diria 400
+        for hoje, so in ((HOJE, {"Q7"}), (d, None), (d, {"Q7"})):
+            self.assertAlmostEqual(self._dia(d, hoje, iv, so)["Q7"]["para"], hi["Q7"] / f)
+        self.assertAlmostEqual(self._dia(d, d, inv(3000), {"Q7"})["Q7"]["para"] * f, lo["Q7"], delta=1)  # estava com preço de proteção
+
+    def test_vespera_ordem_na_tela_com_o_desconto_da_moinhos_e_piso_do_dono(self):
+        """Em 03/01 a Moinhos tem 15% a mais de desconto: o enviado dela passa o da Panorâmica II e a tela fica na ordem."""
+        d = HOJE + dt.timedelta(1); ds, lo, _ = self._vespera(d)
+        f = L.fator_tela(self.par, "Q7", ds)
+        self.par["ritmo"][0]["promo_ultima_hora"] = {"Q7": {"dias": 3, "fator": f * 0.85}}
+        self.cfg["limites_seguranca"]["piso_vitrine_semana_suites"] = 500
+        it = [i for i in self.plano(inv(1600), d, d).values() if i["quarto"] in L.RECANTO]
+        self.assertEqual([i["ordem_id"] for i in it], ["x-vespera"] * 4)
+        tela = [i["min_price"] * (f * 0.85 if i["quarto"] == "Q7" else L.fator_tela(self.par, i["quarto"], ds)) for i in it]
+        self.assertEqual(tela, sorted(tela)); self.assertGreater(it[0]["min_price"], it[1]["min_price"])
+        for t, q in zip(tela, L.RECANTO):
+            self.assertAlmostEqual(t, lo[q], delta=10)
+            self.assertGreaterEqual(t, lo[q] - 0.01)
+        self.assertIn("Véspera do Recanto", it[0]["motivo"])
+
     def test_ritmo_venda_nova_nao_baixa_preco(self):
         self._ritmo()
         alto, ds = inv(1900), SEG.isoformat()

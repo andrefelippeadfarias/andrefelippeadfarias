@@ -27,12 +27,21 @@ Confira os ids contra o arquivo antes de juntar (em 23/12 um leitor devolveu ids
 
    - Cada suíte tem um preço normal ao hóspede por tipo de noite (semana = domingo a quinta) e quinzena. O vendido da noite (suíte e pousada) é comparado com o que a nossa curva já costuma ter vendido naquela antecedência: metade ou menos, preço de entrada (−15%; −10% na sexta, no sábado e na King Spa 7); no ritmo, normal; 50% acima, +20%; noite 80% vendida, +30%.
    - A mais de 14 dias não desce do normal. Véspera de domingo a quinta com a pousada abaixo de 40%: −20%. Passo de até 10% por revisão da manhã. Venda nova nunca baixa preço; a noite de hoje nunca sobe; noite que reabre vai direto ao preço da regra.
+   - **Véspera do Recanto, 03 a 31/01 de domingo a quinta, menos 24/01 (dono, 02/01/2027 ~12:20: "Pode executar."; ordem `dono-2027-01-02-recanto-vespera`; `parametros.lista_dono.vespera`).** No lugar do −20% acima, só no Recanto. Preço na tela da Booking, pelas vendidas da casa (de 16) na rotina das 07:53 da véspera:
+
+     | Vendidas | Moinhos | Panorâmica II | Panorâmica I | Afrodite |
+     |---|---|---|---|---|
+     | até 5 | 400 | 435 | 470 | 600 |
+     | 6 a 9 | 450 | 490 | 530 | 680 |
+     | 10 ou mais | não muda | não muda | não muda | não muda |
+
+     Vai direto ao degrau, sem o passo de 10%, e vale até o fim do dia da chegada: não cai de novo, não sobe com venda nem com cancelamento. Suíte que reabre recebe o degrau do momento. Nunca gravar na noite anterior à véspera (o cancelamento grátis ainda está aberto). O preço de longe não muda. Fura os R$ 500 e o mínimo dos anúncios por ordem do dono; o limite de segurança (70% do mínimo de referência) continua. Depois de entrar, conferir a Moinhos na Booking: abaixo de R$ 380, a Booking ligou outro desconto; subir no mesmo dia e avisar. Datas de revisão em `agenda`, na ordem. Acaba em 31/01.
    - Estadia: 1 noite de domingo a quinta (`estadia_por_dia_chegada.por_periodo`). Sexta e sábado com 2 até 7 dias antes; pousada abaixo de 50%: 1 noite (PriceLabs) e sábado aberto (equipe, no Beds24).
    - Desconto extra da Booking na Moinhos (`promo_ultima_hora`): conta só nas chegadas até `ate` (03/01, medido em 01/01). Antes de subir o enviado por causa dele, medir a noite na Booking.
    - 08 e 09/01 (01/01, a 7 dias, as duas pousadas abaixo de 50%): 1 noite em `por_periodo` e sábado 09/01 em `regra_h_beds24.sabados_excecao`. Repetir em 08/01 (15 e 16/01) e 22/01 (29 e 30/01).
    - **22 a 24/01 só no Recanto (dono, 01/01/2027 ~12:33: "Pode aplicar os dois na Recanto"; ordem `dono-2027-01-01-recanto-aniv-sp`).** Blocos de `ritmo` com `quartos`: valem só para eles e herdam do primeiro bloco o que não disserem. 22 e 23/01: Moinhos 880, Panorâmica II 1.010, Panorâmica I 1.080, Afrodite 1.270 ao hóspede, 2 noites; sobe com a venda (até +30%) e **nunca desce** disso. Domingo 24/01: domingo comum (570, 630, 690, 830), 1 noite, com os degraus do Ritmo, nunca abaixo de R$ 500. Motivo: 41 hotéis com banheira cobram o mesmo que no fim de semana anterior; nós cobrávamos 1,86 vez. A Villa segue na escala (3a).
    - 15 e 16/01 só no Recanto (mesma resposta; ordem `dono-2027-01-01-recanto-fds-1501`): 1 noite e sábado 16/01 aberto desde 01/01 (`estadia_minima_por_data_por_quarto` e `sabados_excecao_por_quarto`). Em 08/01 a regra decide só a Villa; se ela também soltar, trocar por `por_periodo` e `sabados_excecao`, como em 08 e 09/01.
-   - Medir todo dia: `acompanhar_meta.py medir --desde 2026-12-31T20:45:00Z` (bloco "Teste do ritmo": noites brutas por dia, quinzena contra 60%). Decisão em 06/01; relatórios em 10 e 17/01.
+   - Medir todo dia: `acompanhar_meta.py medir --desde 2026-12-31T20:45:00Z` (bloco "Teste do ritmo": noites brutas por dia, quinzena contra 60%). Decisão em 06/01 (no Recanto, a leitura da última hora é em 15/01); relatórios em 10 e 17/01.
    - Desfazer: apagar `ritmo` e `por_periodo` e gravar `dados/ritmo_antes.json`.
 
    **3a. Escala de lotação, 03 a 31/01/2027, desde 31/12 só em 22, 23 e 24/01 e desde 01/01 só na Villa (dono, 30/12 ~15:55: "Vamos colocar ali o valor de 50% da nossa lista de concorrentes, né? Daquela escala de preço, e vamos subindo de acordo com a lotação até chegar a 75% passo a passo"; ordem `dono-2026-12-30-escala-50-75`; `parametros.lista_dono.escala_lotacao`).** Vence a tabela da meta (3b) e a base (2), inclusive em 22 a 24/01.

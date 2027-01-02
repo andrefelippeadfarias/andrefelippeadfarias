@@ -12112,3 +12112,13 @@ Conferência na Booking às 16:25 (01→03/01, por noite): Panorâmica II 1.204,
 **Prova.** 54 testes da lista e todas as suítes; 2.400 rodadas sorteadas de venda e cancelamento com o inventário de hoje: nenhuma trava furada.
 
 **Não aplicado, espera o dono.** Degrau de 2 e 3 dias antes (pendência `recanto-degrau-d2-d3`).
+
+## 02/01/2027 17:26 BRT: rotina leve das 16:53
+
+**Movimento desde 16:38.** Novas: Panorâmica I 04→07/01 (Booking, 16:51), Moinhos 02→05/01 (direta, 16:56) e Mansão 19→21/02 (Booking, 16:58). Nenhum cancelamento, alerta de segurança ou mudança manual de preço.
+
+**Gravado (validador: 7 itens, 0 erros, 0 avisos; relido igual).** Primeira rodada com a regra que refaz as 4 suítes do Recanto (`dono-2027-01-02-recanto-ajuste-rapido`): Panorâmica I 04/01 +36% (1.334 → 1.406; público ~R$ 702 → ~R$ 740), 05/01 +44% (1.427 → 1.489; ~R$ 751 → ~R$ 784) e 06/01 +39% (1.324 → 1.437; ~R$ 697 → ~R$ 757); Moinhos 06/01 +16% (1.078 → 1.107; ~R$ 568 → ~R$ 583); Panorâmica II 06/01 +22% (1.164 → 1.214; ~R$ 613 → ~R$ 639); Afrodite 06/01 −4% (1.529 → 1.613; ~R$ 805 → ~R$ 849) e 07/01 +1% (1.596 → 1.697; ~R$ 840 → ~R$ 893). Sem recálculo; envio automático, conferir às 18:23. A sessão reiniciou entre as gravações: a da Afrodite foi repetida com os mesmos valores.
+
+**Conferido no Beds24 às 17:25.** Os preços das 16:40 estão no ar: Mansão 03, 04 e 05/01 (652, 716, 617), Moinhos 06/01 (1.078) e King Spa 7 08/01 (1.635).
+
+**Para as 18:23.** As vendas da Moinhos 02→05/01 e da Mansão 19→21/02 entraram depois da leitura das 16:53.

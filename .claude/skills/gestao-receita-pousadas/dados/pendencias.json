@@ -2354,8 +2354,8 @@
       "id": "cancelamentos-2712",
       "responsavel": "dono",
       "desde": "2026-12-27",
-      "texto": "De 21/12 a 27/12 07:54, 27 das 90 reservas feitas foram canceladas (30%); 17 em até 12 h. Em 27/12, três reservas para a própria noite caíram no dia da chegada (King Spa 7 e Panorâmica II às 05:27, King Spa 2 às 10:31). Só o dono mexe na política da Booking: vale avaliar tarifa não reembolsável na última hora ou cancelamento grátis só até 3 dias antes. A skill não entra na extranet. 27/12 16:53: vigia apontou 3 cancelamentos da Booking em 1h30: Afrodite 29/12 (Beds24 98216561, 25 min depois de reservar), King Spa 7 26→28/12 (98150168, marcado no-show às 16:49) e Mansão de 27/12 (98210219, 16:50). As duas páginas da Booking conferem (id, nome, endereço e preço). Falta a recepção confirmar os dois últimos. Com eles, 5 reservas com chegada em 27/12 caíram no próprio dia. 19:53: a recepção da Villa marcou no-show em 4 reservas diretas antigas da King Spa 7 (17/12, 21/12, 22/12 e 23→25/12; Beds24 97808129, 96055396, 97673262, 96353612): 5 noites e R$ 3.070 que contavam como vendidas. PERGUNTA ao dono: houve hospedagem ou cobrança? A Mansão cancelada às 16:50 foi seguida de outra Mansão direta às 16:57, para a mesma noite.",
-      "atualizado_em": "2026-12-27"
+      "texto": "De 21/12 a 27/12 07:54, 27 das 90 reservas feitas foram canceladas (30%); 17 em até 12 h. Em 27/12, três reservas para a própria noite caíram no dia da chegada (King Spa 7 e Panorâmica II às 05:27, King Spa 2 às 10:31). Só o dono mexe na política da Booking: vale avaliar tarifa não reembolsável na última hora ou cancelamento grátis só até 3 dias antes. A skill não entra na extranet. 27/12 16:53: vigia apontou 3 cancelamentos da Booking em 1h30: Afrodite 29/12 (Beds24 98216561, 25 min depois de reservar), King Spa 7 26→28/12 (98150168, marcado no-show às 16:49) e Mansão de 27/12 (98210219, 16:50). As duas páginas da Booking conferem (id, nome, endereço e preço). Falta a recepção confirmar os dois últimos. Com eles, 5 reservas com chegada em 27/12 caíram no próprio dia. 19:53: a recepção da Villa marcou no-show em 4 reservas diretas antigas da King Spa 7 (17/12, 21/12, 22/12 e 23→25/12; Beds24 97808129, 96055396, 97673262, 96353612): 5 noites e R$ 3.070 que contavam como vendidas. PERGUNTA ao dono: houve hospedagem ou cobrança? A Mansão cancelada às 16:50 foi seguida de outra Mansão direta às 16:57, para a mesma noite. | 02/01/2027 08:32: a tarifa do dia seguinte (03→04/01) mostra cancelamento grátis até 23h59 do dia da chegada nas duas pousadas. Desde 01/11: 34% das reservas da Booking canceladas no Recanto (96 de 285) e 28% na Villa (109 de 384).",
+      "atualizado_em": "2027-01-02"
     },
     {
       "id": "reveillon-media-mercado-2812",
@@ -2525,8 +2525,8 @@
       "desde": "2026-12-30",
       "responsavel": "dono",
       "urgencia": 1,
-      "texto": "Na Booking, a Panorâmica I com chegada em 01/01 caiu de ~R$ 1.162 (08:42) para R$ 958 por noite (15:38) com o mesmo preço enviado: desconto extra de ~17,5%, só nela e só nessa chegada. Janeiro está normal: medido às 15:58 em 06→07, 11→13 e 15→17/01, fator 0,54 nas 4 suítes. Perguntar quem criou a promoção e se fica. | 30/12 16:25: o mesmo desconto extra (fator 0,4455) agora também na Moinhos, chegadas de 31/12 e 01/01; Panorâmica II segue em 0,54. Moinhos corrigida de +159% para +183% em 01 e 02/01. | 30/12 16:54: saiu (Panorâmica I a 0,575; ver recanto-desconto-booking-2912). | 30/12 19:55, 31/12→01/01: Panorâmica I a 0,551 (R$ 2.751) e Moinhos a 0,4455 (R$ 2.223); nas chegadas de 01/01 só a Moinhos segue com desconto próprio (0,486). | 31/12 07:55: saiu da Panorâmica I; na Moinhos segue e acompanha a data (chegadas de 01 e 03/01 a 0,4455; de 04/01 em diante, só o desconto geral). Em 03/01 a Moinhos aparece a R$ 1.101, e a escala pede R$ 1.421. | 31/12 10:55: na Moinhos segue nas chegadas de 01 e 03/01 (0,4455). | 01/01 08:10: Moinhos 03→04/01 a R$ 543,96 (0,4455) e 04→05/01 a R$ 627,59 (0,5265). O desconto extra vale só para chegadas até 03/01; `promo_ultima_hora.Q7.ate`. Remedir em 02/01.",
-      "atualizado_em": "2027-01-01"
+      "texto": "Na Booking, a Panorâmica I com chegada em 01/01 caiu de ~R$ 1.162 (08:42) para R$ 958 por noite (15:38) com o mesmo preço enviado: desconto extra de ~17,5%, só nela e só nessa chegada. Janeiro está normal: medido às 15:58 em 06→07, 11→13 e 15→17/01, fator 0,54 nas 4 suítes. Perguntar quem criou a promoção e se fica. | 30/12 16:25: o mesmo desconto extra (fator 0,4455) agora também na Moinhos, chegadas de 31/12 e 01/01; Panorâmica II segue em 0,54. Moinhos corrigida de +159% para +183% em 01 e 02/01. | 30/12 16:54: saiu (Panorâmica I a 0,575; ver recanto-desconto-booking-2912). | 30/12 19:55, 31/12→01/01: Panorâmica I a 0,551 (R$ 2.751) e Moinhos a 0,4455 (R$ 2.223); nas chegadas de 01/01 só a Moinhos segue com desconto próprio (0,486). | 31/12 07:55: saiu da Panorâmica I; na Moinhos segue e acompanha a data (chegadas de 01 e 03/01 a 0,4455; de 04/01 em diante, só o desconto geral). Em 03/01 a Moinhos aparece a R$ 1.101, e a escala pede R$ 1.421. | 31/12 10:55: na Moinhos segue nas chegadas de 01 e 03/01 (0,4455). | 01/01 08:10: Moinhos 03→04/01 a R$ 543,96 (0,4455) e 04→05/01 a R$ 627,59 (0,5265). O desconto extra vale só para chegadas até 03/01; `promo_ultima_hora.Q7.ate`. Remedir em 02/01. | 02/01 07:54: Moinhos 04→05/01 a R$ 627,59 (0,5265). O desconto extra acabou nas chegadas de 04/01 em diante.",
+      "atualizado_em": "2027-01-02"
     },
     {
       "id": "mansao-2224-piso-3012",
@@ -2554,10 +2554,10 @@
     {
       "responsavel": "equipe",
       "desde": "2026-12-31",
-      "atualizado_em": "2027-01-01",
+      "atualizado_em": "2027-01-02",
       "id": "sabado-0201-3112",
       "urgencia": 1,
-      "texto": "01/01 12:36: a equipe abriu o sábado 02/01 no Beds24 na Moinhos, Panorâmica I e Panorâmica II, e também 15-16/01 com 1 noite e sábado 16/01 aberto. FALTA SÓ A MANSÃO em 02/01 (hoje noCheckInOrCheckOut): Override None. Ordem dono-2027-01-01-uma-diaria-0101-0201.",
+      "texto": "01/01 12:36: a equipe abriu o sábado 02/01 no Beds24 na Moinhos, Panorâmica I e Panorâmica II, e também 15-16/01 com 1 noite e sábado 16/01 aberto. FALTA SÓ A MANSÃO em 02/01 (hoje noCheckInOrCheckOut): Override None. Ordem dono-2027-01-01-uma-diaria-0101-0201. | 02/01 08:31: 12 livres hoje (Moinhos 3, Panorâmica II 1, Panorâmica I 1, King Spa 7 1, Mansão 6). As 6 Mansões seguem fechadas para entrada e saída no Beds24 (Override None pela equipe).",
       "data_alvo": "2027-01-01"
     },
     {
@@ -2625,6 +2625,15 @@
       "data_alvo": "2027-01-11",
       "texto": "A régua fator_real 0,42 do Recanto (piso de R$ 800 líquidos = R$ 1.905 enviados) é de outubro. Com a Booking a 0,5265 e comissão de 23% do valor, o líquido é ~0,33 do enviado: o piso de hoje deixa ~R$ 633, não R$ 800. Medir com as reservas de dezembro e levar ao dono; é limite de segurança, só ele muda.",
       "atualizado_em": "2027-01-01"
+    },
+    {
+      "responsavel": "equipe",
+      "desde": "2027-01-02",
+      "atualizado_em": "2027-01-02",
+      "id": "recanto-cancel-relampago-0201",
+      "urgencia": 1,
+      "texto": "Recanto: cancelamentos em até 30 minutos da reserva na Booking. Desde 01/11: 26 de 285 reservas (9%) no Recanto contra 13 de 384 (3%) na Villa; 7 das 26 foram refeitas para a mesma data. Em 01 e 02/01 foram 5 em 11 horas: 98426221 (6 min), 98440219/20/21 (as 3 Moinhos de 02/01, 4 min) e 98441113 (1,4 min). Hipóteses a conferir na extranet e no Beds24, sem mudar nada antes: mensagem automática enviada logo depois da reserva (pedido de Pix, sinal ou cartão), cobrança que o hóspede só vê na confirmação, recusa de cartão. Comparar com a mensagem da Villa e ligar para o contato das 3 Moinhos. Na Booking, 03→04/01 aceita cancelamento grátis até 23h59 do dia da chegada (03/01), no Recanto e na Villa: não explica a diferença entre as duas, mas pesa nos cancelamentos das duas (pendência cancelamentos-2712, decisão do dono).",
+      "data_alvo": "2027-01-03"
     }
   ],
   "versao": "2026-11-12T13"

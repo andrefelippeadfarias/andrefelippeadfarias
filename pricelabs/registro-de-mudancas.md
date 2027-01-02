@@ -12040,3 +12040,15 @@ Conferência na Booking às 16:25 (01→03/01, por noite): Panorâmica II 1.204,
 - **Medição de janeiro:** Recanto R$ 68 mil vendidos, projeção R$ 157 mil; Villa R$ 80 mil, projeção R$ 180 mil; meta R$ 200 mil cada. Teste do Ritmo: 14,4 noites brutas por dia nas duas (Villa 10,8; Recanto 3,6, antes dos cancelamentos).
 - **Painel:** 10 arquivos publicados às 20:20. O quadro "Plano em vigor" ganhou as ordens de hoje (Recanto 22 e 23/01 com preço próprio; 01 e 02/01 com 1 diária e mínimo de R$ 1.200; próximo fim de semana pela regra do Ritmo). Testes todos verdes.
 - **Falta a equipe:** Mansão em 02/01 segue fechada no Beds24 (Override).
+
+## 02/01/2027 07:53 BRT: rotina completa e painel
+- **Vendas desde as 20:20 de ontem:** na Villa, 4 Mansões e 1 King Spa 2 para a própria noite de 01/01 (diretas, 21:38; valores a informar), Mansão 09→11/01 e 15→17/01, King Spa 7 04/01, 29/01→01/02 e 03→06/09, King Spa 2 07→11/05. No Recanto, Moinhos 07/01 (1 noite).
+- **Cancelamentos:** Recanto, 3 Moinhos de 02/01 (4 minutos depois de reservar) e Panorâmica I 09/01 (1,4 minuto); Villa, Mansão 09/01 e King Spa 7 11→14/03.
+- **Preços (Ritmo), 30 noites de janeiro em 7 suítes:** 10 sobem e 20 descem. Ao hóspede, os principais: 09/01 King Spa 7 1.120 → 1.234 e Mansão 567 → 624; King Spa 7 29/01 1.034 → 1.140 e 31/01 773 → 853; King Spa 2 15 e 16/01 973 → 1.062 e 992 → 1.087; Moinhos 07/01 583 → 623; Recanto 16/01 Moinhos 783 → 718, Panorâmica II 901 → 812, Panorâmica I 963 → 871, Afrodite 1.132 → 1.026; véspera 03/01 Moinhos 544 → 514, Panorâmica II 644 → 613, Panorâmica I 664 → 626. Valores enviados antes e depois em `dados/lista_dono_plano_gravado.json` e no commit (desfazer: voltar piso e teto ao valor anterior).
+- **Gravação em duas partes:** a sessão reiniciou às 07:56 com 2 das 7 suítes gravadas; às 08:28 o log do PriceLabs confirmou só essas 2, e as outras 5 entraram às 08:28 e 08:29. Recálculo das 7 suítes: 30 de 30 no valor do plano, nenhuma outra mudança até 31/03.
+- **Envio:** King Spa 7, King Spa 2, Panorâmica II e Afrodite chegaram ao Beds24 na hora. **A Panorâmica I também bateu no limite mensal de envio manual**, como a Moinhos e a Mansão: as três (11 noites) vão pelo envio automático; conferir às 10:53.
+- **Fevereiro e março (47 noites) não gravados:** dependem do sim do dono (`revisao-jan-fev-3012`).
+- **Medição de janeiro:** Recanto R$ 69 mil vendidos, projeção R$ 154 mil; Villa R$ 89 mil, projeção R$ 186 mil; meta R$ 200 mil cada. Teste do Ritmo (03 a 31/01): 26 noites brutas, 16,1 por dia nas duas; 22 seguem ativas (Villa 19, Recanto 3).
+- **Moinhos 04→05/01 a R$ 627,59 na Booking:** o desconto extra acabou, como previsto.
+- **Cancelamentos em até 30 minutos, Booking, desde 01/11:** Recanto 26 de 285 (9%), Villa 13 de 384 (3%). Pendência `recanto-cancel-relampago-0201`.
+- **Painel:** 10 arquivos publicados às 08:32.

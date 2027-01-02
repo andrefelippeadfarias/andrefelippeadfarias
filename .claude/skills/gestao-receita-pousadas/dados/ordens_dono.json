@@ -21025,7 +21025,8 @@
      "feito": [
       "2026-12-29",
       "2026-12-31",
-      "2027-01-01"
+      "2027-01-01",
+      "2027-01-02"
      ]
     },
     {
@@ -21951,7 +21952,8 @@
      "ate": "2027-01-31",
      "acao": "Ritmo: noites e reais de reserva nova para 03 a 31/01 por pousada desde 31/12 17:00 (`acompanhar_meta.py medir --desde 2026-12-31T20:00:00Z`). Referência: 16 noites brutas por dia nas duas somadas (27 a 29/12); para R$ 200 mil, ~R$ 7 mil e ~11 noites por dia e por pousada.",
      "feito": [
-      "2027-01-01"
+      "2027-01-01",
+      "2027-01-02"
      ]
     },
     {
@@ -21985,7 +21987,11 @@
     {
      "em": "2027-01-02",
      "acao": "Conferir na Booking se o desconto extra da Moinhos acabou nas chegadas de 04/01 em diante (04→05/01 deve sair por ~R$ 628).",
-     "nota": "0,5265 do enviado: fica como está. 0,4455: desconto de 2 dias antes; em `promo_ultima_hora.Q7` pôr `dias` 2 e tirar `ate`."
+     "nota": "0,5265 do enviado: fica como está. 0,4455: desconto de 2 dias antes; em `promo_ultima_hora.Q7` pôr `dias` 2 e tirar `ate`.",
+     "feito": [
+      "2027-01-02"
+     ],
+     "resultado": "Acabou. Moinhos 04→05/01 a R$ 627,59 na Booking, 0,5265 do enviado: o desconto extra valia só para chegadas até 03/01. Nada a mudar em `promo_ultima_hora.Q7`."
     }
    ]
   },

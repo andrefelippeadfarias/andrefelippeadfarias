@@ -251,6 +251,21 @@ class TestListaDono(unittest.TestCase):
             else:
                 self.assertEqual(x, antes.get((q, ds)))
 
+    def test_ritmo_bloco_de_uma_casa_vence_o_geral_e_so_cobre_o_tipo_com_preco(self):
+        # 02/01/2027 (dono: "Seja mais agressivo na recanto para dias de semana"): o bloco do Recanto na semana fica dentro do geral
+        e = self._ritmo(); lot = e["precos"][0]["lotacao"]
+        pr = {"semana": {q: 500 + 10 * i for i, q in enumerate(L.RECANTO)}, "fds": {}}
+        self.par["ritmo"].append({"ordem_id": "x-semana", "quartos": list(L.RECANTO), "de": e["de"], "ate": e["ate"], "entrada": 1.0,
+                                  "precos": [{"ate": e["ate"], "preco": pr, "lotacao": lot}], "vespera": {"dias": 1, "casa_ate": 0.4, "mult": 1.0}})
+        self.assertEqual(L.ritmo_da_noite(self.par, SEG, "Q7")["ordem_id"], "x-semana")
+        self.assertEqual(L.ritmo_da_noite(self.par, SEG, "VK7")["ordem_id"], "x-ritmo")
+        self.assertEqual(L.ritmo_da_noite(self.par, SEX, "Q7")["ordem_id"], "x-ritmo")
+        self.assertEqual(L.ritmo_da_noite(self.par, SEG)["ordem_id"], "x-ritmo")
+        r = L.ritmo_da_noite(self.par, SEG, "Q7")
+        for dias in (0, 1, 7, 30):  # casa vazia: nunca abaixo do preço de saída, nem na véspera
+            self.assertAlmostEqual(L.alvo_ritmo(r, "Q7", 7, 0.0, dias)[0], 500)
+        self.assertGreater(L.alvo_ritmo(r, "Q7", 1, 0.9, 7)[0], 600)  # vendendo, sobe
+
     def test_ritmo_suite_que_reabre_vai_direto_ao_alvo(self):
         self._ritmo()
         x = self.plano(inv(3000))[("VK7", SEG.isoformat())]                 # 3.000 era preço de proteção de esgotada

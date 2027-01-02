@@ -225,16 +225,17 @@ def alvo_escala(e: dict, par: dict, q: str, v: list, livres: int, ocup: float) -
 def ritmo_da_noite(par: dict, d: date, q: str | None = None) -> dict | None:
     """Bloco de ritmo (teste de 31/12) que cobre a noite, com `preco` e `lotacao` já no tipo e na quinzena dela. Bloco com
     `quartos` vale só para eles (01/01/2027: Recanto em 22 a 24/01; a Villa segue na escala) e herda do primeiro o que não
-    disser. Sem `q`, só os blocos da casa toda."""
+    disser. Ele vence o bloco geral na mesma noite (02/01/2027: semana do Recanto mais agressiva) e só cobre o tipo de noite
+    para o qual traz preço da suíte. Sem `q`, só os blocos da casa toda."""
     ds, fds = d.isoformat(), d.weekday() in (4, 5)
-    for e in par.get("ritmo") or []:
+    for e in sorted(par.get("ritmo") or [], key=lambda e: not e.get("quartos")):
         if e.get("quartos"):
             if q not in e["quartos"]:
                 continue
             e = {**par["ritmo"][0], "fora": [], **e}
         x = next((x for x in e["precos"] if ds <= x["ate"]), None)
-        if x and e["de"] <= ds <= e["ate"] and ds not in (e.get("fora") or []):
-            t = "fds" if fds else "semana"
+        t = "fds" if fds else "semana"
+        if x and e["de"] <= ds <= e["ate"] and ds not in (e.get("fora") or []) and (q is None or q in x["preco"][t]):
             return {**e, "fds": fds, "preco": x["preco"][t], "lotacao": {c: v[t] for c, v in x["lotacao"].items()}}
     return None
 

@@ -12052,3 +12052,10 @@ Conferência na Booking às 16:25 (01→03/01, por noite): Panorâmica II 1.204,
 - **Moinhos 04→05/01 a R$ 627,59 na Booking:** o desconto extra acabou, como previsto.
 - **Cancelamentos em até 30 minutos, Booking, desde 01/11:** Recanto 26 de 285 (9%), Villa 13 de 384 (3%). Pendência `recanto-cancel-relampago-0201`.
 - **Painel:** 10 arquivos publicados às 08:32.
+
+## 02/01/2027 10:53 BRT: rotina leve, envio do dia conferido
+- **Movimento desde 07:45:** nenhuma venda e nenhum cancelamento; 1 reserva antiga da Moinhos (saída hoje) com alteração de registro. Sem alerta de segurança. Sem mudança manual no PriceLabs.
+- **Envio:** os 7 quartos foram enviados sozinhos entre 08:43 e 08:44. As 11 noites que faltavam (Moinhos 4, Panorâmica I 2, Mansão 5) chegaram: 30 de 30 no Beds24, com 1 noite em 09 e 16/01 no Recanto e em 09/01 na Villa.
+- **Booking, lido e previsto:** 03→04/01 Moinhos 514,11 / 514, Panorâmica II 612,85 / 613, Panorâmica I 626,01 / 626; 16→17/01 Moinhos 718,15 / 718, Panorâmica II 811,86 / 812, Panorâmica I 870,83 / 871, Afrodite 1.026,15 / 1.026; 09→10/01 King Spa 7 1.233,39 / 1.234 e Mansão 624,46 / 624. Identificação das duas propriedades correta.
+- **CORREÇÃO, Mansão de hoje (02→03/01):** os registros de 01/01 e das 07:53 diziam que ela não vendia por estar fechada no Beds24. A Booking mostra as 6 à venda por 1 noite, a **R$ 1.534,86** (tarifa 447656299), e não a ~R$ 1.220, que é o preço enviado (1.729). O mesmo valor já aparecia em 01/01 às 11:02. Fica mais cara que a King Spa 7 com banheira (R$ 1.275,40). Nenhum dos preços do Beds24 (price1 a price7, 1.556 a 1.729) explica o valor; hipótese: preço antigo parado na Booking enquanto o dia está com Override noCheckInOrCheckOut. A equipe põe o Override em None e a Booking deve receber o preço atual. Nenhum preço mexido.
+- **Cancelamento grátis na Booking:** chegada de amanhã, até 23h59 do próprio dia; chegadas de 09 e 16/01, até 2 dias antes. A regra mais solta é só a da última hora.

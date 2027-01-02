@@ -293,9 +293,9 @@ class TestListaDono(unittest.TestCase):
                                 "degraus": [{"ate_vendidas": 5, "preco": lo}, {"ate_vendidas": 9, "preco": hi}], **k}]
         return d.isoformat(), lo, hi
 
-    def _dia(self, d, hoje, iv, so=None):
+    def _dia(self, d, hoje, iv, so=None, dec=None):
         r = {"hidro": {}, "sem_hidro": {}, "medido": {}}
-        return L.alvo_do_dia(self.par, self.cfg, r, iv, d, hoje, so)
+        return L.alvo_do_dia(self.par, self.cfg, r, iv, d, hoje, so, decisoes=dec)
 
     def test_vespera_do_recanto_pela_conta_das_vendidas(self):
         """Dono, 02/01/2027 ("Pode executar."): até 5 vendidas, 6 a 9, 10 ou mais; domingo a quinta; só o Recanto."""
@@ -318,14 +318,90 @@ class TestListaDono(unittest.TestCase):
         self.assertIsNone(self._dia(d, HOJE, inv(1600))["Q7"]["vespera"])
         self.assertIsNone(L.vespera_da_noite(self.par, SEX, "Q7", 1)); self.assertIsNone(L.vespera_da_noite(self.par, SEG, "Q7", 2))
 
-    def test_vespera_vale_ate_o_fim_do_dia_e_a_reaberta_entra_no_degrau(self):
+    def test_vespera_decidida_de_manha_vale_ate_o_fim_do_dia(self):
+        """Nem venda, nem cancelamento, nem nova rodada mudam a suíte que já estava à venda na decisão; a que reabre recebe o
+        degrau da decisão (revisão de 02/01/2027)."""
         d = HOJE + dt.timedelta(1); ds, lo, hi = self._vespera(d); f = L.fator_tela(self.par, "Q7", ds)
-        iv = inv(lo["Q7"] / f, {"Q7": 1})                                                 # vendeu: 6 vendidas, a tabela diria 450
-        self.assertAlmostEqual(self._dia(d, HOJE, iv, {"Q7"})["Q7"]["para"], lo["Q7"] / f)
-        iv = inv(hi["Q7"] / f)                                                            # cancelou: 0 vendidas, a tabela diria 400
-        for hoje, so in ((HOJE, {"Q7"}), (d, None), (d, {"Q7"})):
-            self.assertAlmostEqual(self._dia(d, hoje, iv, so)["Q7"]["para"], hi["Q7"] / f)
-        self.assertAlmostEqual(self._dia(d, d, inv(3000), {"Q7"})["Q7"]["para"] * f, lo["Q7"], delta=1)  # estava com preço de proteção
+        conta = lambda vend, *esg: {ds: {"vendidas": vend, "esgotadas": list(esg)}}
+        rodadas = ((HOJE, {"Q7"}), (HOJE, None), (d, None), (d, {"Q7"}))
+        for dec, preco, livres in ((conta(6), 450 / f, {"Q7": 7}), (conta(4), 400 / f, {"Q7": 1}), (conta(10), 1183, {"Q7": 5}), (None, 1183, {"Q7": 5})):
+            for hoje, so in rodadas:
+                if dec or (hoje, so) != (HOJE, None):  # sem decisão guardada, a completa da véspera decide
+                    self.assertAlmostEqual(self._dia(d, hoje, inv(preco, livres), so, dec)["Q7"]["para"], preco)
+        for hoje, so in rodadas:
+            x = self._dia(d, hoje, inv(3000), so, conta(7, "Q7"))["Q7"]                       # esgotada na decisão, com preço de proteção
+            self.assertAlmostEqual(x["para"] * f, hi["Q7"], delta=1); self.assertTrue(x["reabre"])
+            x = self._dia(d, hoje, inv(1183), so, conta(7, "Q7"))["Q7"]                       # esgotada com preço comum
+            self.assertAlmostEqual(x["para"] * f, hi["Q7"], delta=1)
+        self.assertAlmostEqual(self._dia(d, d, inv(3000), {"Q7"})["Q7"]["para"] * f, lo["Q7"], delta=1)  # sem decisão guardada: conta de agora
+        x = self._dia(d, HOJE, inv(1183), None, conta(10, "Q7"))["Q7"]                        # 10 ou mais: não muda nem a que reabriu
+        self.assertEqual(x["para"], 1183)
+
+    def test_vespera_segura_a_moinhos_quando_a_de_cima_reabre_mais_barata(self):
+        d = HOJE + dt.timedelta(1); ds, lo, hi = self._vespera(d); f = {q: L.fator_tela(self.par, q, ds) for q in L.RECANTO}
+        iv = inv(450 / f["Q7"]); iv["Q2"][ds]["price1"] = 3000
+        x = self._dia(d, HOJE, iv, {"Q7", "Q2"}, {ds: {"vendidas": 5, "esgotadas": ["Q2"]}})
+        self.assertAlmostEqual(x["Q7"]["para"] * f["Q7"], 450); self.assertAlmostEqual(x["Q2"]["para"] * f["Q2"], 450)
+
+    def test_vespera_reaberta_com_venda_no_meio_tambem_baixa(self):
+        d = HOJE + dt.timedelta(1); ds, lo, hi = self._vespera(d); f = L.fator_tela(self.par, "Q2", ds)
+        iv = inv(450 / f); iv["Q2"][ds]["price1"], iv["Double"][ds]["price1"] = 3000, 530 / f
+        x = self.plano(iv, d, d, so={"Q2": {ds}}, decisoes={ds: {"vendidas": 7, "esgotadas": ["Q2"]}})
+        self.assertAlmostEqual(x[("Q2", ds)]["min_price"] * f, hi["Q2"], delta=10)
+        self.assertNotIn(("Q7", ds), x)
+
+    def test_vespera_inventario_incompleto_nao_muda_e_nao_decide(self):
+        d = HOJE + dt.timedelta(1); ds, *_ = self._vespera(d); iv = inv(1600)
+        self.assertEqual(L.decisoes_vespera(self.par, iv, HOJE, d, d), {ds: {"ordem_id": "x-vespera", "vendidas": 0, "esgotadas": []}})
+        self.assertEqual(L.decisoes_vespera(self.par, iv, HOJE, d, d, {ds: {}}), {})               # já decidida
+        self.assertEqual(L.decisoes_vespera(self.par, iv, d, d, d), {})                            # no dia não decide
+        del iv["Double"]
+        self.assertEqual(self._dia(d, HOJE, iv)["Q7"]["para"], 1600); self.assertEqual(L.decisoes_vespera(self.par, iv, HOJE, d, d), {})
+
+    def test_vespera_registrada_a_primeira_decisao_vale_e_a_passada_sai(self):
+        g = {"vespera": {"2027-03-01": {"vendidas": 1}, "2027-03-02": {"vendidas": 6}}}
+        g = L.registrar(g, [], "2027-03-02T11:00:00Z", {"2027-03-02": {"vendidas": 5}, "2027-03-03": {"vendidas": 2}}, "2027-03-02T10:54:00Z")
+        self.assertEqual(g["vespera"], {"2027-03-02": {"vendidas": 6}, "2027-03-03": {"vendidas": 2}})
+        self.assertEqual((g["lido_em"], g["gravado_em"]), ("2027-03-02T10:54:00Z", "2027-03-02T11:00:00Z"))
+
+    def test_rotina_passa_a_noite_de_hoje_so_com_preco_de_vespera(self):
+        """A suíte que cancela no dia da chegada recebe o degrau: a rotina leve ignorava a noite de hoje (revisão de 02/01)."""
+        import tempfile
+        from unittest import mock
+        import comum
+        import rotina
+        ds, am = HOJE.isoformat(), (HOJE + dt.timedelta(1)).isoformat()
+        def args(noites=None):
+            visto = []
+            def rodar(passos, nome, a, log):
+                visto.append(a); passos.append({"ok": False, "fim": ""})
+            with tempfile.TemporaryDirectory() as t, mock.patch.object(rotina, "rodar", rodar), \
+                    mock.patch.object(comum, "carregar_quartos", lambda: self.cfg):
+                rotina.lista_dono_md([], t, HOJE, "inv", noites)
+            return " ".join(visto[-1]) if visto else ""
+        self._vespera(HOJE)
+        x = args({"Afrodite": [ds], "VK7": [ds]})
+        self.assertIn(f"--de {ds} --ate {ds}", x); self.assertIn(f"Afrodite={ds}", x); self.assertNotIn("VK7", x)
+        self.assertIn(f"--de {ds}", args()); self.assertIn("--hoje-so-vespera", args())
+        self.par["vespera"] = []
+        self.assertEqual(args({"Afrodite": [ds], "VK7": [ds]}), ""); self.assertIn(f"--de {am}", args())
+
+    def test_validador_recusa_o_preco_de_vespera_antes_da_vespera(self):
+        from validar_plano import Validador
+        self._vespera(HOJE)
+        it = {"tipo": "data", "quarto": "Q7", "data": (HOJE + dt.timedelta(2)).isoformat(), "min_price": 763.2, "max_price": 763.2,
+              "preco_antes": 1200.0, "excecao": "dono", "ordem_id": "x-vespera", "motivo": "teste"}
+        for hoje, erra in ((HOJE, True), (HOJE + dt.timedelta(1), False), (HOJE + dt.timedelta(2), False)):
+            v = Validador(self.cfg, hoje, {}, ordens={}); v.validar([dict(it)])
+            self.assertEqual(any("só vai de D1 a D0" in e for e in v.erros), erra)
+
+    def test_hoje_so_com_preco_de_vespera(self):
+        ds, *_ = self._vespera(HOJE); iv = inv(1600, {"Q7": 7}); iv["Afrodite"][ds]["price1"] = 3300
+        dec = {ds: {"vendidas": 6, "esgotadas": ["Afrodite"]}}
+        x = self.plano(iv, HOJE, HOJE, hoje_so_vespera=True, decisoes=dec)
+        self.assertEqual(list(x), [("Afrodite", ds)])
+        self.par["vespera"] = []
+        self.assertEqual(self.plano(iv, HOJE, HOJE, hoje_so_vespera=True), {})
 
     def test_vespera_ordem_na_tela_com_o_desconto_da_moinhos_e_piso_do_dono(self):
         """Em 03/01 a Moinhos tem 15% a mais de desconto: o enviado dela passa o da Panorâmica II e a tela fica na ordem."""
@@ -490,6 +566,9 @@ class TestListaDono(unittest.TestCase):
             json.dump({"gravado_em": "2026-12-23T21:28:08Z"}, f); f.flush()
             m = [{"reservada_em": "2026-12-23T21:15:25Z"}, {"reservada_em": "2026-12-23T21:46:04Z"},
                  {"reservada_em": "2026-12-01T00:00:00Z", "cancelada_em": "2026-12-23T22:00:00Z"}]
+            self.assertEqual(rotina.depois_da_lista(m, f.name), m[1:])
+            f.seek(0); f.truncate()  # a venda que entrou entre a leitura e a gravação conta (Panorâmica II, 02/01/2027 15:21Z)
+            json.dump({"gravado_em": "2026-12-23T22:30:00Z", "lido_em": "2026-12-23T21:20:00Z"}, f); f.flush()
             self.assertEqual(rotina.depois_da_lista(m, f.name), m[1:])
 
     def test_cancelamento_sem_hora_usa_a_hora_da_alteracao(self):

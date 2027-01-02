@@ -12077,3 +12077,16 @@ Conferência na Booking às 16:25 (01→03/01, por noite): Panorâmica II 1.204,
 - **Envio:** Panorâmica II por `sync_now`, 836 no Beds24 às 12:27. Moinhos e Panorâmica I dependem do envio automático (limite de envios do mês já gasto).
 - **Código:** `lista_dono.py` (`vespera_da_noite`, `alvo_vespera`), 4 testes novos. Na véspera a ordem das suítes vale na tela e ninguém sobe por ela.
 - **Desfazer:** apagar `lista_dono.vespera` de `quartos.json`; 03/01 volta a Moinhos 1.154, Panorâmica II 1.164, Panorâmica I 1.189.
+
+## 02/01/2027 12:50 BRT: véspera do Recanto no ar e regra travada na conta da manhã
+
+**Preços (nenhuma gravação nova).** Os 22 preços das 12:26 estão no Beds24 desde as 12:45: Moinhos 906, Panorâmica II 836 e Panorâmica I 900 em 03/01, mais as 19 noites da Panorâmica I. **Primeira venda com o preço da véspera: Panorâmica II de 03/01, pela Booking, às 12:35 (reserva 98463890), 8 minutos depois do envio; esgotou a suíte.** Recanto em 03/01: 5 de 16 vendidas; o preço fica (a conta vale até o fim do dia). Booking às 12:46 ainda com o preço antigo nas Panorâmica I e Moinhos (598,63 e 514,11): o canal leva uns 30 minutos; conferir às 13:53.
+
+**Código (sem mudar a ordem do dono; dois revisores acharam casos em que a regra não era cumprida depois da decisão).**
+- A conta das 07:53 (vendidas e suítes esgotadas) fica guardada em `lista_dono_plano_gravado.json` → `vespera` e vale até o fim do dia da chegada: cancelamento, venda ou rodada repetida não contam de novo. Antes, com 10 ou mais vendidas, um cancelamento à tarde baixava a suíte.
+- Suíte que reabre na véspera à noite ou no próprio dia recebe o degrau (a rotina ignorava a noite de hoje); a Moinhos não cai junto.
+- A rotina leve olha as vendas a partir da leitura do inventário (`lido_em`), não da gravação: a venda da Panorâmica II de 07 e 08/01 (12:21) entra na rotina das 13:53. Plano à parte: `registrar --parcial`.
+- Validador recusa preço da véspera a mais de 1 dia da chegada e data à frente do relógio. Inventário incompleto: nada muda.
+- Conta de 03/01 registrada à mão: 4 vendidas, Afrodite esgotada.
+
+**Prova.** 50 testes da lista e todas as suítes; 6 meses de janeiro simulados pela rotina real (174 manhãs, 696 leves, ~3.000 vendas e ~1.370 cancelamentos sorteados): 0 suítes decididas mudaram, 59 reaberturas no degrau da conta, 0 planos recusados pelo validador.

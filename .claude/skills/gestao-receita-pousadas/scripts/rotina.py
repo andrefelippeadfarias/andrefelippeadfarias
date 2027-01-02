@@ -291,9 +291,11 @@ def suite_entrada_md(trocas: list[dict]) -> list[str]:
 
 
 def depois_da_lista(mov: list[dict], arq: str | None = None) -> list[dict]:
-    """Movimento posterior à última gravação da lista: a venda que o plano gravado já contou não sobe o preço de novo."""
+    """Movimento posterior ao inventário do último plano gravado da lista: a venda que ele já contou não sobe o preço de novo, e
+    a que entrou entre a leitura e a gravação não se perde."""
     arq = arq or os.path.join(AQUI, "..", "dados", "lista_dono_plano_gravado.json")
-    em = (ler_json(arq).get("gravado_em") or "") if os.path.exists(arq) else ""
+    g = ler_json(arq) if os.path.exists(arq) else {}
+    em = (g.get("lido_em") or g.get("gravado_em") or "")[:19]
     return [m for m in mov if max(m.get("reservada_em") or "", m.get("cancelada_em") or "", m.get("alterada_em") or "") > em]
 
 
@@ -311,10 +313,15 @@ def lista_dono_md(passos: list, P: str, hoje: dt.date, inv_p: str, noites: dict 
     inteiro (até D720) em dia de revisão funda, às segundas; na leve, só o quarto e a noite com venda ou cancelamento depois
     da última gravação da lista, em qualquer distância. Deixa `plano_lista.json` e as fatias prontos; quem grava é a sessão."""
     import lista_dono
-    so = faixas_de_noites({q: v for q, v in ((q, [d for d in v if d > hoje.isoformat()]) for q, v in (noites or {}).items()) if v})
+    from comum import carregar_quartos
+    par, h = carregar_quartos()["parametros"]["lista_dono"], hoje.isoformat()
+    # a noite de hoje só entra com preço de véspera: a suíte que reabre recebe o degrau do dia (dono, 02/01/2027)
+    vesp = {q for q in lista_dono.UNIDADES if lista_dono.vespera_da_noite(par, hoje, q, 0)}
+    vale = {q: [d for d in v if d > h or d == h and q in vesp] for q, v in (noites or {}).items()}
+    so = faixas_de_noites({q: v for q, v in vale.items() if v})
     if noites is not None and not so:
         return []
-    alcance = max((dt.date.fromisoformat(d) - hoje).days for v in noites.values() for d in v) if so else \
+    alcance = max((dt.date.fromisoformat(d) - hoje).days for v in vale.values() for d in v) if so else \
         720 if lista_dono.fundo_do_dia(hoje) else 60
     ate = hoje + dt.timedelta(alcance)
     if alcance > 68:  # o inventário da rotina vai só até D68
@@ -323,8 +330,8 @@ def lista_dono_md(passos: list, P: str, hoje: dt.date, inv_p: str, noites: dict 
               ate.isoformat(), "--precos", "--json", inv_p], f"{P}/inv_lista.log")
     pl = f"{P}/plano_lista.json"
     rodar(passos, "lista do dono: plano", ["lista_dono.py", "plano", "--hoje", hoje.isoformat(), "--de",
-          (hoje + dt.timedelta(1)).isoformat(), "--ate", ate.isoformat(), "--inventario", inv_p,
-          "--saida", pl] + (["--noites"] + so if so else [])
+          (hoje if vesp else hoje + dt.timedelta(1)).isoformat(), "--ate", ate.isoformat(), "--inventario", inv_p,
+          "--saida", pl, "--hoje-so-vespera"] + (["--noites"] + so if so else [])
           + (["--cancelou"] + faixas_de_noites(cancelou) if cancelou else []), f"{P}/plano_lista.txt")
     L = ["## Preço pela lista do dono (regras.md 4k)", ""]
     if not passos[-1]["ok"]:

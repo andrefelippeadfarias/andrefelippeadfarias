@@ -655,6 +655,9 @@ class Validador:
                              "nenhum script mexe nela")
         fer = periodo_feriado(self.cfg, d)
         antecedencia = (d - self.hoje).days
+        vesp = self.vesperas().get(it.get("ordem_id"))
+        if vesp is not None and not 0 <= antecedencia <= vesp:  # nunca antes: o cancelamento grátis ainda está aberto
+            self.erro(i, it, f"preço de véspera do dono ({it['ordem_id']}) só vai de D{vesp} a D0; a noite está a D{antecedencia}")
         self.validar_chegada_saida(i, it, q, d, excecao)
         self.validar_preco_por_data(i, it, q, d)
         self.validar_restricoes_ordem(i, it, q, d)
@@ -1010,6 +1013,10 @@ class Validador:
                     dst[caminho[-1]] = copy.deepcopy(orig[caminho[-1]])
         self.estados[oid] = est
         return est
+
+    def vesperas(self) -> dict:
+        """{ordem_id: dias antes da chegada} dos preços de véspera do dono (parametros.lista_dono.vespera, 02/01/2027)."""
+        return {e["ordem_id"]: e["dias"] for e in (self.cfg["parametros"].get("lista_dono") or {}).get("vespera") or []}
 
     def validar_restricoes_ordem(self, i, it, q, d):
         """Travas das ordens com `restricoes` que cobrem o quarto e a noite, cite o item a ordem ou não (revisão de 16/11:
@@ -2007,6 +2014,8 @@ def main(argv=None) -> int:
                   protegidas=plano.get("ancora_em_protecao"), suspeitas=carregar_suspeitas(a.suspeitas),
                   vigentes=plano.get("precos_vigentes"), validade=plano.get("regras_com_validade"))
     v.validar(plano.get("itens", []))
+    if hoje > hoje_brt(cfg) and any(it.get("ordem_id") in v.vesperas() for it in plano.get("itens", [])):
+        v.erros.append(f"--hoje {hoje} está à frente do relógio de Brasília ({hoje_brt(cfg)}): preço de véspera sairia um dia antes")
     for m in v.avisos:
         print(m)
     for m in v.erros:

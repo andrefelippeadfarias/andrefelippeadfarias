@@ -3686,5 +3686,15 @@
    "VK7": 1455.3,
    "Balcony": 878.82
   }
- }
+ },
+ "vespera": {
+  "2027-01-03": {
+   "ordem_id": "dono-2027-01-02-recanto-vespera",
+   "vendidas": 4,
+   "esgotadas": [
+    "Afrodite"
+   ]
+  }
+ },
+ "lido_em": "2027-01-02T11:30:54Z"
 }

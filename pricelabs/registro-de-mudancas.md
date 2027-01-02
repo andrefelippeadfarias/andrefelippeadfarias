@@ -12098,3 +12098,17 @@ Conferência na Booking às 16:25 (01→03/01, por noite): Panorâmica II 1.204,
 **Gravado (validador: 2 itens, 0 erros, 0 avisos; relido igual).** Ritmo de janeiro, venda nova: Panorâmica II 07/01 +32% (1.194 → 1.313; público ~R$ 629 → ~R$ 692, passo de 10%); Mansão 05/01 −1% (524 → 576; público ~R$ 370 → ~R$ 407). Sem recálculo: a Mansão está sem cota até as 17:03, e a última da Panorâmica II fica para a véspera de amanhã. Entram pelo envio automático; conferir no Beds24 às 16:53.
 
 **Mansão de hoje:** a equipe abriu as 6 no Beds24 (Override None). Na Booking, R$ 1.203,04 (era 1.534,86), 6 livres; King Spa 7 R$ 1.275,40, 1 livre.
+
+## 02/01/2027 16:50 BRT: Recanto, ajustes mais rápidos a pedido do dono
+
+**Pedido (~16:35).** "Verifique a lotação da Recanto para essa semana , vamos fazer os ajustes de forma mais rapida . para que os preços fiquem mais dinamicos ."
+
+**Lotação do Recanto (16:38, de 16).** 02/01 12; 03/01 6; 04/01 6; 05/01 6; 06/01 4; 07/01 6; 08/01 5; 09/01 4. De 03 a 09/01: 37 de 112 (33%).
+
+**Gravado (validador OK; relido igual).** Vendas da tarde: Moinhos 06/01 +13% (1.040 → 1.078; público ~R$ 548 → ~R$ 568); Mansão 03/01 +12% (588 → 652), 04/01 +23% (693 → 716) e 05/01 +6% (576 → 617); King Spa 7 08/01 +73% (1.503 → 1.635) e 02 e 03/03 +8% (926 → 1.021). King Spa 7 recalculada às 16:41; o `sync_now` dela bateu no limite do mês, como Moinhos, Panorâmica I e Mansão. Às 16:44 os 5 preços próximos ainda não estavam no Beds24: entram pelo envio automático, conferir na rodada seguinte.
+
+**Regra nova (ordem `dono-2027-01-02-recanto-ajuste-rapido`).** Recanto, domingo a quinta, de 2 a 7 dias antes: cada rodada refaz as 4 suítes pelos preços do Ritmo, não só a que vendeu. Sem venda na suíte: sobe 10% por rodada até o alvo, nunca nos 3 últimos dias; desce só com cancelamento na casa naquela noite. 5 rodadas a mais por dia: 12:23, 15:23, 18:23, 21:23 e 23:23 (tarefa nova). Motivo: 24% das vendas do Recanto desde 19/12 entraram entre 20h e 24h, sem rodada das 19:53 às 07:53.
+
+**Prova.** 54 testes da lista e todas as suítes; 2.400 rodadas sorteadas de venda e cancelamento com o inventário de hoje: nenhuma trava furada.
+
+**Não aplicado, espera o dono.** Degrau de 2 e 3 dias antes (pendência `recanto-degrau-d2-d3`).

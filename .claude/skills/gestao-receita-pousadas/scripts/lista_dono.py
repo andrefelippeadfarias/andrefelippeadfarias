@@ -277,6 +277,15 @@ def vespera_da_noite(par: dict, d: date, q: str, dias: int) -> dict | None:
                  and d.weekday() not in (4, 5) and 0 <= dias <= e["dias"]), None)
 
 
+def reavalia_da_noite(par: dict, d: date, dias: int) -> set:
+    """Suítes que a rotina leve refaz na noite mesmo sem venda nelas (dono, 02/01/2027: "ajustes de forma mais rapida"): o
+    preço que só mudaria às 07:53 do dia seguinte muda na rodada. Só domingo a quinta, noite do Ritmo."""
+    e, ds = par.get("reavalia_leve") or {}, d.isoformat()
+    if not e or not e["de"] <= ds <= e["ate"] or ds in (e.get("fora") or []) or d.weekday() in (4, 5) or not e["dias"][0] <= dias <= e["dias"][1]:
+        return set()
+    return {q for q in e["quartos"] if ritmo_da_noite(par, d, q)}
+
+
 def conta_vespera(e: dict, inv: dict, ds: str) -> dict | None:
     """{"vendidas", "esgotadas"} da casa na noite; None com a leitura incompleta (suíte ausente não conta como vendida)."""
     livres = {q: ((inv.get(q) or {}).get(ds) or {}).get("numAvail") for q in e["quartos"]}
@@ -346,10 +355,10 @@ def fator_preco(par: dict, q: str, d: date) -> float:
 
 
 def alvo_do_dia(par: dict, cfg: dict, r: dict, inv: dict, d: date, hoje: date, mover: set | None = None,
-                sem_limite: bool = False, decisoes: dict | None = None) -> dict:
+                sem_limite: bool = False, decisoes: dict | None = None, sem_venda: set | None = None) -> dict:
     """{quarto: {"de", "para", "pct", "pub", "obs"}} da noite. Só suíte livre; a noite de hoje só desce. Com `mover` (rotina
     leve), só esses quartos mudam: os outros ficam no preço atual e seguram a ordem do Recanto. `decisoes`: {noite: conta da
-    manhã da véspera} já registradas."""
+    manhã da véspera} já registradas. `sem_venda`: as de `mover` que a rotina leve só reavalia."""
     ds, dias, tipo = d.isoformat(), (d - hoje).days, tipo_noite(cfg, d)
     dia = {q: (inv.get(q) or {}).get(ds) or {} for q in UNIDADES}
     livres = {q: max(0, int(x.get("numAvail") or 0)) for q, x in dia.items()}
@@ -396,7 +405,7 @@ def alvo_do_dia(par: dict, cfg: dict, r: dict, inv: dict, d: date, hoje: date, m
             lim = max(min(novo, chao), atual * (1 + par["passo_distante"])) if novo > atual else atual * (1 - par["passo_distante"])
             if (novo > lim) == (novo > atual):
                 novo = lim; obs.append(f"passo de {round(par['passo_distante'] * 100)}%")
-        if (tab or escala or ritmo) and mover is None and dias <= par["base"]["ultima_hora_dias"] and novo > atual and not entra:
+        if (tab or escala or ritmo) and (mover is None or q in (sem_venda or ())) and dias <= par["base"]["ultima_hora_dias"] and novo > atual and not entra:
             novo = atual; obs.append("última hora: segura, não sobe")  # sobe só quem vendeu (rotina leve); evita o vaivém dos 40%
         vesp, regra, segura = vespera_da_noite(par, d, q, dias), None, False
         if vesp and livres[q]:  # direto ao degrau: sem o passo de 10% nem o limite de descida
@@ -484,17 +493,21 @@ def piso_da_noite(cfg: dict, par: dict, q: str, d: date, oid: str, dias: int = 0
 def plano(cfg: dict, lista: dict, precos: dict, inv: dict, hoje: date, de: date, ate: date,
           so: dict | None = None, sem_limite: bool = False, so_subir: bool = False, saz: dict | None = None,
           fundo: set[int] | None = None, gravado: dict | None = None, cancelou: dict | None = None,
-          decisoes: dict | None = None, hoje_so_vespera: bool = False) -> tuple[list, list]:
+          decisoes: dict | None = None, hoje_so_vespera: bool = False, reavalia: bool = False) -> tuple[list, list]:
     """Com `saz`, a noite a mais de 30 dias usa a régua sazonal, a não ser que a suíte tenha sido medida nela. `fundo`: os
     horizontes em revisão funda; fora dela, a noite a mais de 60 dias só muda com venda. `gravado`: {noite: {quarto: R$}} da
     última gravação; a noite que o PriceLabs subiu sozinho dentro da folga não é regravada. `cancelou`: {quarto: noites} em
     que só houve cancelamento na rotina leve; ali o preço pode descer, nunca subir (24/12, Mansão 21-22/05/2027).
-    `decisoes`: contas da véspera já registradas. `hoje_so_vespera`: da noite de hoje, só a suíte com preço de véspera."""
+    `decisoes`: contas da véspera já registradas. `hoje_so_vespera`: da noite de hoje, só a suíte com preço de véspera.
+    `reavalia`: na rotina leve, refaz também as suítes de `reavalia_da_noite`; sem venda nelas, sobem só até o alvo e fora da
+    última hora, e descem só quando a casa perdeu reserva na noite."""
     par = cfg["parametros"]["lista_dono"]
     itens, quadro = [], []
     for d in noites(max(de, hoje), ate):
         ds = d.isoformat()
         mover = {q for q, v in so.items() if ds in v} if so is not None else None
+        sem_venda = reavalia_da_noite(par, d, (d - hoje).days) - mover if reavalia and mover is not None else set()
+        mover = mover | sem_venda if mover is not None else None
         if mover is not None and not mover:
             continue
         dias = (d - hoje).days
@@ -511,7 +524,7 @@ def plano(cfg: dict, lista: dict, precos: dict, inv: dict, hoje: date, de: date,
         for h in par.get("horizonte_por_data") or []:  # noite que segue outro horizonte por ordem do dono
             if h["de"] <= ds <= h["ate"]:
                 dias = min(dias, h["dias"])
-        alv = alvo_do_dia(par, cfg, r, inv, d, d - timedelta(days=dias), mover, sem_limite, decisoes)
+        alv = alvo_do_dia(par, cfg, r, inv, d, d - timedelta(days=dias), mover, sem_limite, decisoes, sem_venda)
         if d == hoje and hoje_so_vespera:
             alv = {q: a for q, a in alv.items() if a["vespera"]}
             if not alv:
@@ -521,6 +534,7 @@ def plano(cfg: dict, lista: dict, precos: dict, inv: dict, hoje: date, de: date,
         padrao = next((x["ordem_id"] for x in par.get("ordem_por_data") or [] if x["de"] <= ds <= x["ate"]), par["ordem_id"])
         ant = 0.0
         for q, a in alv.items():
+            caiu = any(ds in (cancelou or {}).get(x, ()) for x in (RECANTO if q in sem_venda else (q,)))
             oid = a["vespera"] or (ritmo_da_noite(par, d, q) or escala_da_noite(par, d) or tabela_da_noite(par, d, tipo_noite(cfg, d)) or {}).get("ordem_id", padrao)
             if mover is not None and q not in mover and a["para"] == a["de"]:  # rotina leve: quem não vendeu não muda
                 continue
@@ -541,9 +555,9 @@ def plano(cfg: dict, lista: dict, precos: dict, inv: dict, hoje: date, de: date,
             k, v = pct_base(cfg, q, a["para"])
             if d == hoje and v > a["de"]:  # a noite de hoje nunca sobe
                 a["obs"].append("hoje não sobe"); a["para"] = a["de"]; continue
-            if v > a["de"] and ds in (cancelou or {}).get(q, ()):
+            if v > a["de"] and caiu:
                 a["obs"].append("cancelamento não sobe preço"); a["para"] = a["de"]; continue
-            if a["ritmo"] and mover is not None and not a["reabre"] and v < a["de"] and ds not in (cancelou or {}).get(q, ()):
+            if a["ritmo"] and mover is not None and not a["reabre"] and v < a["de"] and not caiu:
                 a["obs"].append("venda não baixa preço"); a["para"] = a["de"]; continue
             if so_subir and v < a["de"]:
                 a["obs"].append("já no patamar"); a["para"] = a["de"]; continue
@@ -642,6 +656,7 @@ def main() -> None:
     x.add_argument("--fundo", default="auto", help="auto (pela data), nenhum ou lista: 120,360,720")
     x.add_argument("--cancelou", nargs="+", help="noites só com cancelamento (formato do --noites): o preço delas não sobe")
     x.add_argument("--hoje-so-vespera", action="store_true", help="da noite de hoje, só a suíte com preço de véspera (Recanto, janeiro de 2027)")
+    x.add_argument("--reavalia", action="store_true", help="rotina leve: refaz também as suítes de `reavalia_leve`, mesmo sem --noites")
     x.add_argument("--so-subir", action="store_true", help="não baixa a suíte que já está no patamar da lista ou acima")
     x.add_argument("--sem-limite", action="store_true", help="reajuste único pedido pelo dono: vai direto ao alvo, sem o limite por rodada")
     x = s.add_parser("registrar"); x.add_argument("--plano", required=True)
@@ -660,12 +675,12 @@ def main() -> None:
         saz = json.loads(ARQ_SAZONAL.read_text()) if ARQ_SAZONAL.exists() else None
         grav = json.loads(ARQ_GRAVADO.read_text()) if ARQ_GRAVADO.exists() else {}
         itens, quadro = plano(cfg, lista, precos, inv, *(date.fromisoformat(z) for z in (a.hoje, a.de, a.ate)),
-                              ler_faixas(a.noites) if a.noites else None, a.sem_limite, a.so_subir, saz,
+                              ler_faixas(a.noites) if a.noites else {} if a.reavalia else None, a.sem_limite, a.so_subir, saz,
                               fundo_do_dia(date.fromisoformat(a.hoje)) if a.fundo == "auto" else set() if a.fundo == "nenhum" else
                               {int(z) for z in a.fundo.split(",")},
-                              grav.get("precos"), ler_faixas(a.cancelou) if a.cancelou else None, grav.get("vespera"), a.hoje_so_vespera)
+                              grav.get("precos"), ler_faixas(a.cancelou) if a.cancelou else None, grav.get("vespera"), a.hoje_so_vespera, a.reavalia)
         par = cfg["parametros"]["lista_dono"]
-        vesp = {} if a.noites else decisoes_vespera(par, inv, *(date.fromisoformat(z) for z in (a.hoje, a.de, a.ate)), grav.get("vespera"))
+        vesp = {} if a.noites or a.reavalia else decisoes_vespera(par, inv, *(date.fromisoformat(z) for z in (a.hoje, a.de, a.ate)), grav.get("vespera"))
         Path(a.saida).write_text(json.dumps({"hoje": a.hoje, "itens": itens, "vespera": vesp, "lido_em": inv.get("_lido_em")}, ensure_ascii=False, indent=1))
         for ds, x in vesp.items():
             print(f"Véspera do Recanto {ds[8:]}/{ds[5:7]}: {x['vendidas']} de {sum(UNIDADES[q] for q in RECANTO)} vendidas. Decisão do dia: depois de gravar, rode `registrar --plano` mesmo sem item dessa noite.")

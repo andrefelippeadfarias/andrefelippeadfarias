@@ -1470,7 +1470,26 @@
      ],
      "nota": "Dono 02/01/2027 (\"Pode executar.\"): preço na tela da Booking, de domingo a quinta, decidido na rotina das 07:53 da véspera pelas vendidas da casa (de 16) e válido até o fim do dia da chegada. 10 ou mais vendidas: não muda. 24/01 segue a ordem de 01/01."
     }
-   ]
+   ],
+   "reavalia_leve": {
+    "ordem_id": "dono-2027-01-02-recanto-ajuste-rapido",
+    "quartos": [
+     "Q7",
+     "Q2",
+     "Double",
+     "Afrodite"
+    ],
+    "dias": [
+     2,
+     7
+    ],
+    "de": "2027-01-04",
+    "ate": "2027-01-31",
+    "fora": [
+     "2027-01-24"
+    ],
+    "nota": "Dono, 02/01/2027 ~16:35: 'vamos fazer os ajustes de forma mais rapida . para que os preços fiquem mais dinamicos .' Domingo a quinta, de 2 a 7 dias antes: cada rodada do dia refaz as 4 suítes com os preços já aprovados do Ritmo (sem venda na suíte: sobe até o alvo, 10% por rodada, fora dos 3 últimos dias; desce só se a casa perdeu reserva na noite). Véspera e dia seguem a decisão das 07:53. Desfazer: apagar este bloco."
+   }
   }
  },
  "feriados": [

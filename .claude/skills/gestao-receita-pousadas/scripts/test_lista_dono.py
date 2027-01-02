@@ -424,6 +424,57 @@ class TestListaDono(unittest.TestCase):
         self.assertNotIn(("VK7", ds), self.plano(alto, so={"VK7": {ds}}))
         self.assertIn(("VK7", ds), self.plano(alto, so={"VK7": {ds}}, cancelou={"VK7": {ds}}))
 
+    def _reavalia(self):
+        self._ritmo(de="2027-03-01", ate="2027-03-31", precos=[{**self._ritmo()["precos"][0], "ate": "2027-03-31"}])
+        self.par["vespera"], self.par["reavalia_leve"] = [], {"quartos": list(L.RECANTO), "dias": [2, 7], "de": "2027-03-01", "ate": "2027-03-31"}
+
+    def test_reavalia_as_irmas_do_recanto_na_rotina_leve(self):
+        """Dono, 02/01/2027: "ajustes de forma mais rapida". A venda de uma suíte refaz as outras na mesma rodada."""
+        self._reavalia()
+        d5, d3 = HOJE + dt.timedelta(7), HOJE + dt.timedelta(3)  # segunda (D7) e quinta (D3)
+        i = inv(1300, {"Q7": 1, "Q2": 1, "Double": 1})
+        so = {"Q7": {d5.isoformat(), d3.isoformat()}, "VK7": {d5.isoformat()}}
+        p = self.plano(i, HOJE, d5, so=so, reavalia=True)
+        self.assertTrue({(q, d5.isoformat()) for q in ("Q7", "Q2", "Double", "Afrodite")} <= set(p))
+        for q in ("Q2", "Double", "Afrodite"):                                 # um passo de 10% por rodada (ou o mínimo do anúncio)
+            self.assertLessEqual(p[(q, d5.isoformat())]["min_price"], max(1300 * 1.1, self.cfg["por_curto"][q]["min"]) + 20)
+            self.assertNotIn((q, d3.isoformat()), p)                            # última hora: sem venda nela, não sobe
+        self.assertNotIn(("VK2", d5.isoformat()), p); self.assertNotIn(("Balcony", d5.isoformat()), p)
+        self.assertEqual({q for q, _ in self.plano(i, HOJE, d5, so=so) if q in L.RECANTO}, set())  # sem a opção, a de cima parada segura até quem vendeu
+
+    def test_reavalia_desce_so_com_cancelamento_na_casa(self):
+        self._reavalia()
+        d = HOJE + dt.timedelta(3); ds = d.isoformat()
+        alto = inv(1900)
+        self.assertEqual(self.plano(alto, d, d, so={}, reavalia=True), {})
+        p = self.plano(alto, d, d, so={"Double": {ds}}, cancelou={"Double": {ds}}, reavalia=True)
+        self.assertTrue({"Q7", "Q2", "Double"} <= {q for q, _ in p} <= set(L.RECANTO))
+        self.assertTrue(all(x["min_price"] < 1900 for x in p.values()))
+
+    def test_reavalia_so_domingo_a_quinta_e_na_janela(self):
+        self._reavalia()
+        f = lambda k: L.reavalia_da_noite(self.par, HOJE + dt.timedelta(k), k)
+        self.assertEqual([k for k in range(12) if f(k)], [2, 3, 6, 7])          # quarta, quinta, domingo, segunda
+        self.par["ritmo"] = []
+        self.assertEqual(f(2), set())
+
+    def test_rotina_leve_reavalia_mesmo_sem_movimento_e_nao_decide_a_vespera(self):
+        import tempfile
+        from unittest import mock
+        import comum
+        import rotina
+        self._reavalia(); visto = []
+        def rodar(passos, nome, a, log):
+            visto.append(" ".join(a)); passos.append({"ok": False, "fim": ""})
+        with tempfile.TemporaryDirectory() as t, mock.patch.object(rotina, "rodar", rodar), mock.patch.object(comum, "carregar_quartos", lambda: self.cfg):
+            rotina.lista_dono_md([], t, HOJE, "inv", {})
+            self.assertIn("--reavalia", visto[-1]); self.assertNotIn("--noites", visto[-1])
+            self.assertIn(f"--ate {(HOJE + dt.timedelta(7)).isoformat()}", visto[-1])
+            rotina.lista_dono_md([], t, HOJE, "inv")
+            self.assertNotIn("--reavalia", visto[-1])
+            self.par["reavalia_leve"] = None
+            self.assertEqual(rotina.lista_dono_md([], t, HOJE, "inv", {}), [])
+
     def test_esgotada_nao_empurra_a_suite_livre_do_recanto(self):
         self._tabela()
         x = inv(1500, {"Q2": 0})

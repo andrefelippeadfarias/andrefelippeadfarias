@@ -22209,6 +22209,25 @@
      "acao": "Acaba em 31/01. Não levar a fevereiro sem conta nova e sem o sim do dono (risco de o hóspede aprender a esperar a véspera)."
     }
    ]
+  },
+  {
+   "id": "dono-2027-01-02-recanto-ajuste-rapido",
+   "data": "2027-01-02",
+   "criada_em": "2027-01-02T19:35:00Z",
+   "texto": "Verifique a lotação da Recanto para essa semana , vamos fazer os ajustes de forma mais rapida . para que os preços fiquem mais dinamicos .",
+   "contexto": "Mensagem do dono na conversa, 02/01 ~16:35 BRT. Lida como velocidade dentro dos preços já aprovados; degrau novo de preço (2 e 3 dias antes) foi para pergunta.",
+   "quartos": [
+    "Q7",
+    "Q2",
+    "Double",
+    "Afrodite"
+   ],
+   "de": "2027-01-04",
+   "ate": "2027-01-31",
+   "tipo": "regra",
+   "libera": [],
+   "regra": "Recanto, domingo a quinta, de 2 a 7 dias antes (menos 24/01): toda rotina do dia refaz as 4 suítes pelos preços do Ritmo, e não só a que vendeu. Sem venda na suíte: sobe até o alvo, 10% por rodada, nunca nos 3 últimos dias; desce só se a casa perdeu reserva naquela noite. Rodadas extras às 12:23, 15:23, 18:23, 21:23 e 23:23 (tarefa \"Ajuste rápido de preços\"). Véspera e dia seguem a decisão das 07:53. Fim de semana, feriado e Villa não mudam de regra.",
+   "como_desfazer": "Apagar `lista_dono.reavalia_leve` de quartos.json e desligar a tarefa \"Ajuste rápido de preços\"."
   }
  ]
 }

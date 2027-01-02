@@ -2654,6 +2654,15 @@
       "data_alvo": "2027-01-31",
       "texto": "Preço de véspera do Recanto (ordem dono-2027-01-02-recanto-vespera), toda manhã às 07:53 até 31/01: a rotina já calcula e guarda a conta da manhã (rode o `registrar` mesmo sem item da noite). Depois de gravar, conferir no Beds24 e a Moinhos na Booking (abaixo de R$ 380: outro desconto ligado, subir e avisar). 03/01: medir 04/01 na Booking ANTES de gravar; se a Moinhos ainda estiver em 0,4455 do enviado, estender `promo_ultima_hora.Q7.ate`. Limite de envio (sync_now) do mês já gasto na Moinhos e na Panorâmica I: dependem do envio automático, ~30 a 50 min. Medir vendas firmes em D1 e D0: 08/01 só acompanhar, 11/01 metas e fim de semana, 15/01 decisão do dono. Conferir na lista do PriceLabs o valor da reserva 98463890 (Panorâmica II, 03/01, vendida às 12:35 de 02/01): preço novo ~R$ 440 ou antigo ~R$ 613 na tela.",
       "atualizado_em": "2027-01-02"
+    },
+    {
+      "id": "recanto-degrau-d2-d3",
+      "responsavel": "dono",
+      "desde": "2027-01-02",
+      "urgencia": "alta",
+      "data_alvo": "2027-01-03",
+      "atualizado_em": "2027-01-02",
+      "texto": "Espera o sim do dono: degrau de 2 e 3 dias antes no Recanto, domingo a quinta até 31/01 (menos 24/01), na tela da Booking, pela conta das vendidas da casa às 07:53: até 5 de 16, Moinhos 500 / Panorâmica II 545 / Panorâmica I 590 / Afrodite 750; 6 a 9, 548 / 613 / 664 / 805; 10 ou mais, preço do Ritmo. Nunca abaixo de R$ 500. Modelo do estudo de 02/01: +1 a +5 noites no mês, resultado de −R$ 1.000 a +R$ 200. Risco: quem já reservou mais caro pode cancelar sem custo até 2 dias antes e refazer."
     }
   ],
   "versao": "2026-11-12T13"

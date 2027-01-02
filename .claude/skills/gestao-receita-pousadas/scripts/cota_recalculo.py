@@ -29,7 +29,7 @@ adiantado) já conta. Com --agora (repetição ou teste), tentativa depois desse
   429 do limite da conta não virar uma cascata que gasta 1 vaga de cada quarto;
 - o quarto teve falha ou 429 desde o início da rodada: nunca repita na mesma rodada um recálculo que falhou; com 400
   "Beds24 temporarily unavailable", espere a próxima rodada; com 429, espere e não insista. Sem --rodada-desde, a rodada
-  começa na última rotina agendada (07:53, 10:53, 13:53, 16:53 ou 19:53 BRT) antes de agora.
+  começa na última rotina agendada (07:53; das 10:53 às 21:23, a cada 1h30; 23:23 BRT) antes de agora.
 Sai 2 em erro (quarto desconhecido, horário inválido ou sem fuso, arquivo corrompido): também quer dizer "não recalcule".
 Aviso (não barra): se esta for a 3ª tentativa do quarto em 24 h e a vaga só reabrir depois da próxima rotina das 07:53
 BRT, o recálculo dessa rotina completa fica sem vaga; a decisão é de quem chama.
@@ -60,7 +60,7 @@ ESPERA_429_CONTA = timedelta(minutes=1)
 LIMITE_API_MINUTO = 60
 LIMITE_API_HORA = 1000
 RESULTADOS = ("ok", "falha", "429")
-ROTINAS_BRT = (time(7, 53), time(10, 53), time(13, 53), time(16, 53), time(19, 53))
+ROTINAS_BRT = (time(7, 53), time(10, 53), time(12, 23), time(13, 53), time(15, 23), time(16, 53), time(18, 23), time(19, 53), time(21, 23), time(23, 23))
 ROTINA_COMPLETA_BRT = time(7, 53)
 # --em/--id-ms além disso no futuro é engano de digitação; até isso, é o relógio do MCP adiantado e a tentativa já conta
 FOLGA_FUTURO = timedelta(minutes=5)
@@ -270,7 +270,7 @@ def abre_em(instantes: list[datetime], limite: int, janela: timedelta) -> dateti
 
 
 def inicio_rodada(agora: datetime, tz) -> datetime:
-    """Última rotina agendada (07:53, 10:53, 13:53, 16:53, 19:53 BRT) até agora."""
+    """Última rotina agendada (`ROTINAS_BRT`) até agora."""
     local = agora.astimezone(tz)
     cands = [datetime.combine(local.date() - timedelta(days=k), h, tzinfo=tz) for k in (0, 1) for h in ROTINAS_BRT]
     return max(c for c in cands if c <= local).astimezone(timezone.utc)

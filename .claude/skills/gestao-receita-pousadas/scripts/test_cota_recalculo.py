@@ -136,10 +136,10 @@ class TestTravaDaRodada(BaseCota):
         self.assertEqual(len(s["na_rodada"]), 1)
 
     def test_inicio_rodada_padrao(self):
-        # 06:00 BRT: a última rotina foi a das 19:53 BRT da véspera
-        self.assertEqual(cota.inicio_rodada(T("2026-11-08T09:00:00Z"), TZ), T("2026-11-07T22:53:00Z"))
+        # 06:00 BRT: a última rotina foi a das 23:23 BRT da véspera (desde 02/01/2027)
+        self.assertEqual(cota.inicio_rodada(T("2026-11-08T09:00:00Z"), TZ), T("2026-11-08T02:23:00Z"))
         self.assertEqual(cota.inicio_rodada(T("2026-11-08T10:53:00Z"), TZ), T("2026-11-08T10:53:00Z"))
-        self.assertEqual(cota.inicio_rodada(T("2026-11-08T16:00:00Z"), TZ), T("2026-11-08T13:53:00Z"))
+        self.assertEqual(cota.inicio_rodada(T("2026-11-08T16:00:00Z"), TZ), T("2026-11-08T15:23:00Z"))
 
 
 class TestContaPorMinuto(BaseCota):

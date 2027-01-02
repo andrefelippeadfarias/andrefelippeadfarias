@@ -311,7 +311,7 @@ def lista_dono_md(passos: list, P: str, hoje: dt.date, inv_p: str, noites: dict 
                   cancelou: dict | None = None) -> list[str]:
     """Preço pela lista de concorrentes do dono (23 e 24/12, regras.md 4k). Na completa, D1 a D60 todo dia e o calendário
     inteiro (até D720) em dia de revisão funda, às segundas; na leve, só o quarto e a noite com venda ou cancelamento depois
-    da última gravação da lista, em qualquer distância. Deixa `plano_lista.json` e as fatias prontos; quem grava é a sessão."""
+    da última gravação da lista, em qualquer distância, e as suítes de `reavalia_leve` (Recanto, domingo a quinta). Deixa `plano_lista.json` e as fatias prontos; quem grava é a sessão."""
     import lista_dono
     from comum import carregar_quartos
     par, h = carregar_quartos()["parametros"]["lista_dono"], hoje.isoformat()
@@ -319,9 +319,10 @@ def lista_dono_md(passos: list, P: str, hoje: dt.date, inv_p: str, noites: dict 
     vesp = {q for q in lista_dono.UNIDADES if lista_dono.vespera_da_noite(par, hoje, q, 0)}
     vale = {q: [d for d in v if d > h or d == h and q in vesp] for q, v in (noites or {}).items()}
     so = faixas_de_noites({q: v for q, v in vale.items() if v})
-    if noites is not None and not so:
+    reav = [k for k in range(69) if lista_dono.reavalia_da_noite(par, hoje + dt.timedelta(k), k)] if noites is not None else []
+    if noites is not None and not so and not reav:
         return []
-    alcance = max((dt.date.fromisoformat(d) - hoje).days for v in vale.values() for d in v) if so else \
+    alcance = max([(dt.date.fromisoformat(d) - hoje).days for v in vale.values() for d in v] + reav) if so or reav else \
         720 if lista_dono.fundo_do_dia(hoje) else 60
     ate = hoje + dt.timedelta(alcance)
     if alcance > 68:  # o inventário da rotina vai só até D68
@@ -331,7 +332,7 @@ def lista_dono_md(passos: list, P: str, hoje: dt.date, inv_p: str, noites: dict 
     pl = f"{P}/plano_lista.json"
     rodar(passos, "lista do dono: plano", ["lista_dono.py", "plano", "--hoje", hoje.isoformat(), "--de",
           (hoje if vesp else hoje + dt.timedelta(1)).isoformat(), "--ate", ate.isoformat(), "--inventario", inv_p,
-          "--saida", pl, "--hoje-so-vespera"] + (["--noites"] + so if so else [])
+          "--saida", pl, "--hoje-so-vespera"] + (["--noites"] + so if so else []) + (["--reavalia"] if reav else [])
           + (["--cancelou"] + faixas_de_noites(cancelou) if cancelou else []), f"{P}/plano_lista.txt")
     L = ["## Preço pela lista do dono (regras.md 4k)", ""]
     if not passos[-1]["ok"]:

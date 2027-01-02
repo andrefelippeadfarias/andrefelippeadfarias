@@ -140,6 +140,8 @@ O `scripts/rotina.py` encadeia os scripts de sempre, na ordem certa e sobre a me
    - **painel inteiro, às 07:53 e às 19:53** (dono, 21/12: "mantenha o nosso painel atualizado e de acordo com o plano ao menos 2x ao dia"): `get_pms_reservations` (pms beds24, `start_date` 2026-12-01, `end_date` 2028-12-31, `limit` 1000; a resposta grande vai para um arquivo), depois `python3 scripts/painel_receita/atualizar.py --pasta <rascunho>/painel_receita --reservas <arquivo>`. Às 07:53 some `--horizontes <rascunho>/painel` (os 5 arquivos da revisão da manhã); às 19:53, sem essa opção, ele mede os horizontes de novo pelo Beds24, sem chamada ao PriceLabs. Rode depois de gravar e enviar os preços, para o quadro "Plano em vigor" mostrar o que está nos canais. Suba os arquivos de `saida/enviar.json` → `enviar`, faça o batch dos `datasets` (`references/ferramentas.md`, "Painel de receita") e some o `sha` a `dados/painel_concorrentes/ultimo_envio.json`;
    - registro, aprendizados, commit e push, relatório.
 
+**Ajuste rápido (12:23, 15:23, 18:23, 21:23 e 23:23; dono, 02/01/2027: "ajustes de forma mais rapida"):** o mesmo `rotina.py leve` das outras rodadas (`--desde` = UTC do início da rodada anterior − 5 min; inventário da última rodada copiado para a pasta nova). Sem item no plano e sem alerta: nada de gravação, commit, PriceLabs ou Booking; uma linha ao dono. Com item: logs, grave uma chamada por vez, confira, `lista_dono.py registrar`, registro, commit e push. Sem recálculo e sem painel.
+
 **Rotina leve (10:53, 13:53, 16:53, 19:53):** `python3 scripts/rotina.py leve --pasta <rascunho do dia> --hoje <hoje> --desde <UTC da rodada anterior − 5 min>`. Ele faz:
 - Beds24 (rodada e inventário D0-D68);
 - diferença de inventário contra a leitura anterior;

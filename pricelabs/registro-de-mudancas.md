@@ -12122,3 +12122,7 @@ Conferência na Booking às 16:25 (01→03/01, por noite): Panorâmica II 1.204,
 **Conferido no Beds24 às 17:25.** Os preços das 16:40 estão no ar: Mansão 03, 04 e 05/01 (652, 716, 617), Moinhos 06/01 (1.078) e King Spa 7 08/01 (1.635).
 
 **Para as 18:23.** As vendas da Moinhos 02→05/01 e da Mansão 19→21/02 entraram depois da leitura das 16:53.
+
+## 02/01/2027, fim da tarde: o dono decide esperar o desconto de 2 e 3 dias antes
+
+"Esperar até 06/01". Nada muda nos preços. Em 06/01, às 07:53, levar a leitura das noites de 03, 04 e 05/01 com preço de véspera e perguntar de novo (pendência `recanto-degrau-d2-d3`).

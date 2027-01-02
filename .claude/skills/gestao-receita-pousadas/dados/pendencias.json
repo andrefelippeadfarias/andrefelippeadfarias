@@ -2657,12 +2657,12 @@
     },
     {
       "id": "recanto-degrau-d2-d3",
-      "responsavel": "dono",
+      "responsavel": "skill",
       "desde": "2027-01-02",
       "urgencia": "alta",
-      "data_alvo": "2027-01-03",
+      "data_alvo": "2027-01-06",
       "atualizado_em": "2027-01-02",
-      "texto": "Espera o sim do dono: degrau de 2 e 3 dias antes no Recanto, domingo a quinta até 31/01 (menos 24/01), na tela da Booking, pela conta das vendidas da casa às 07:53: até 5 de 16, Moinhos 500 / Panorâmica II 545 / Panorâmica I 590 / Afrodite 750; 6 a 9, 548 / 613 / 664 / 805; 10 ou mais, preço do Ritmo. Nunca abaixo de R$ 500. Modelo do estudo de 02/01: +1 a +5 noites no mês, resultado de −R$ 1.000 a +R$ 200. Risco: quem já reservou mais caro pode cancelar sem custo até 2 dias antes e refazer."
+      "texto": "Dono, 02/01 ao fim da tarde: \"Esperar até 06/01\". NÃO aplicar antes, nem por ordem implícita. Em 06/01 (07:53), levar ao dono a leitura das noites com preço de véspera (03, 04 e 05/01): vendidas às 07:53 da véspera e no fim do dia da chegada, vendas de D1 e D0 por suíte e valor de cada uma, contra o normal do Recanto (2 a 2,7 por noite), e perguntar de novo. Proposta: degrau de 2 e 3 dias antes no Recanto, domingo a quinta até 31/01 (menos 24/01), na tela da Booking, pela conta das vendidas da casa às 07:53: até 5 de 16, Moinhos 500 / Panorâmica II 545 / Panorâmica I 590 / Afrodite 750; 6 a 9, 548 / 613 / 664 / 805; 10 ou mais, preço do Ritmo. Nunca abaixo de R$ 500. Modelo do estudo de 02/01: +1 a +5 noites no mês, resultado de −R$ 1.000 a +R$ 200. Risco: quem já reservou mais caro pode cancelar sem custo até 2 dias antes e refazer."
     }
   ],
   "versao": "2026-11-12T13"

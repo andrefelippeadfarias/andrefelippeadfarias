@@ -12090,3 +12090,11 @@ Conferência na Booking às 16:25 (01→03/01, por noite): Panorâmica II 1.204,
 - Conta de 03/01 registrada à mão: 4 vendidas, Afrodite esgotada.
 
 **Prova.** 50 testes da lista e todas as suítes; 6 meses de janeiro simulados pela rotina real (174 manhãs, 696 leves, ~3.000 vendas e ~1.370 cancelamentos sorteados): 0 suítes decididas mudaram, 59 reaberturas no degrau da conta, 0 planos recusados pelo validador.
+
+## 02/01/2027 14:04 BRT: rotina leve das 13:53
+
+**Movimento desde 10:53.** Novas: Panorâmica II 03/01 e 07→09/01, Mansão 03→05/01 e 05/01. Canceladas: King Spa 7 03/01 (4 minutos depois de feita), Mansão 03/01 (16 minutos depois; 6 minutos mais tarde entrou a de 03→05/01) e a direta 98085597 (Panorâmica I 03→05/01, já contada). Sem alerta de segurança; sem mudança manual de preço no PriceLabs.
+
+**Gravado (validador: 2 itens, 0 erros, 0 avisos; relido igual).** Ritmo de janeiro, venda nova: Panorâmica II 07/01 +32% (1.194 → 1.313; público ~R$ 629 → ~R$ 692, passo de 10%); Mansão 05/01 −1% (524 → 576; público ~R$ 370 → ~R$ 407). Sem recálculo: a Mansão está sem cota até as 17:03, e a última da Panorâmica II fica para a véspera de amanhã. Entram pelo envio automático; conferir no Beds24 às 16:53.
+
+**Mansão de hoje:** a equipe abriu as 6 no Beds24 (Override None). Na Booking, R$ 1.203,04 (era 1.534,86), 6 livres; King Spa 7 R$ 1.275,40, 1 livre.

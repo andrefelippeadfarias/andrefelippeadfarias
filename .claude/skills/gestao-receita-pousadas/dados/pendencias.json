@@ -2558,8 +2558,9 @@
       "atualizado_em": "2027-01-02",
       "id": "sabado-0201-3112",
       "urgencia": 1,
-      "texto": "01/01 12:36: a equipe abriu o sábado 02/01 no Beds24 na Moinhos, Panorâmica I e Panorâmica II, e também 15-16/01 com 1 noite e sábado 16/01 aberto. FALTA SÓ A MANSÃO em 02/01 (hoje noCheckInOrCheckOut): Override None. Ordem dono-2027-01-01-uma-diaria-0101-0201. | 02/01 08:31: 12 livres hoje (Moinhos 3, Panorâmica II 1, Panorâmica I 1, King Spa 7 1, Mansão 6). As 6 Mansões seguem fechadas para entrada e saída no Beds24 (Override None pela equipe). | 02/01 10:58 CORREÇÃO: a Booking vende as 6 Mansões de hoje por 1 noite a R$ 1.534,86, não a ~R$ 1.220 (preço enviado 1.729), acima da King Spa 7 (R$ 1.275,40). O Override precisa ir para None para o preço atual entrar.",
-      "data_alvo": "2027-01-01"
+      "texto": "01/01 12:36: a equipe abriu o sábado 02/01 no Beds24 na Moinhos, Panorâmica I e Panorâmica II, e também 15-16/01 com 1 noite e sábado 16/01 aberto. FALTA SÓ A MANSÃO em 02/01 (hoje noCheckInOrCheckOut): Override None. Ordem dono-2027-01-01-uma-diaria-0101-0201. | 02/01 08:31: 12 livres hoje (Moinhos 3, Panorâmica II 1, Panorâmica I 1, King Spa 7 1, Mansão 6). As 6 Mansões seguem fechadas para entrada e saída no Beds24 (Override None pela equipe). | 02/01 10:58 CORREÇÃO: a Booking vende as 6 Mansões de hoje por 1 noite a R$ 1.534,86, não a ~R$ 1.220 (preço enviado 1.729), acima da King Spa 7 (R$ 1.275,40). O Override precisa ir para None para o preço atual entrar. | 02/01 13:54 RESOLVIDO: a equipe pôs Override None nas 6 Mansões; na Booking, hoje, R$ 1.203,04 (era 1.534,86), 6 livres.",
+      "data_alvo": "2027-01-01",
+      "resolvido_em": "2027-01-02"
     },
     {
       "responsavel": "equipe",

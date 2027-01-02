@@ -2651,7 +2651,7 @@
       "desde": "2027-01-02",
       "urgencia": 0,
       "data_alvo": "2027-01-31",
-      "texto": "Preço de véspera do Recanto (ordem dono-2027-01-02-recanto-vespera), toda manhã às 07:53 até 31/01: a rotina já calcula e guarda a conta da manhã (rode o `registrar` mesmo sem item da noite). Depois de gravar, conferir no Beds24 e a Moinhos na Booking (abaixo de R$ 380: outro desconto ligado, subir e avisar). 03/01: medir 04/01 na Booking ANTES de gravar; se a Moinhos ainda estiver em 0,4455 do enviado, estender `promo_ultima_hora.Q7.ate`. Limite de envio (sync_now) do mês já gasto na Moinhos e na Panorâmica I: dependem do envio automático, ~30 a 50 min. Medir vendas firmes em D1 e D0: 08/01 só acompanhar, 11/01 metas e fim de semana, 15/01 decisão do dono.",
+      "texto": "Preço de véspera do Recanto (ordem dono-2027-01-02-recanto-vespera), toda manhã às 07:53 até 31/01: a rotina já calcula e guarda a conta da manhã (rode o `registrar` mesmo sem item da noite). Depois de gravar, conferir no Beds24 e a Moinhos na Booking (abaixo de R$ 380: outro desconto ligado, subir e avisar). 03/01: medir 04/01 na Booking ANTES de gravar; se a Moinhos ainda estiver em 0,4455 do enviado, estender `promo_ultima_hora.Q7.ate`. Limite de envio (sync_now) do mês já gasto na Moinhos e na Panorâmica I: dependem do envio automático, ~30 a 50 min. Medir vendas firmes em D1 e D0: 08/01 só acompanhar, 11/01 metas e fim de semana, 15/01 decisão do dono. Conferir na lista do PriceLabs o valor da reserva 98463890 (Panorâmica II, 03/01, vendida às 12:35 de 02/01): preço novo ~R$ 440 ou antigo ~R$ 613 na tela.",
       "atualizado_em": "2027-01-02"
     }
   ],

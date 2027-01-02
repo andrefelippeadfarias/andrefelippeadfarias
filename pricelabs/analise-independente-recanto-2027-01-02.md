@@ -132,12 +132,12 @@ Nome, café, Airbnb e preço mudam na mesma semana: vou saber se o conjunto vend
 |---|---|---|
 | Nome da Moinhos | Suíte com Vista para a Montanha | **Suíte com Banheira de Hidromassagem e Vista para a Montanha** |
 | Nome da Afrodite | igual ao da Panorâmica I | Suíte Superior com Banheira de Hidromassagem (35 m²) |
-| Nome da Panorâmica II | **Quarto** com Cama King-size e Banheira... | **Suíte** com Cama King-size e Banheira de Hidromassagem |
-| Tarifa flexível | R$ 548 sem café e R$ 596 com café | uma só, R$ 548 com café |
+| Nome da Panorâmica II | Quarto com Cama King-size e Banheira... | deixar como está: "Suíte" ficaria igual ao nome da Panorâmica I |
+| Tarifa flexível | R$ 548 sem café; R$ 596 é um pacote com café, estacionamento e internet (os dois últimos já são grátis) | R$ 548 com café, editando o plano que já existe; apagar o pacote |
 | Comodidade do quarto | "Banheira de hidromassagem" | marcar também "privativa" |
 | Conferir se existe | vista do lago, lounge executivo, boliche, arco e flecha, tênis | tirar o que não existir |
 
-Se a Booking só oferecer nomes prontos, escolha um que tenha "banheira de hidromassagem". Nome e café estavam no "Aplique tudo" de 30/11 e ainda não aparecem na Booking.
+A ajuda da Booking (lida em 02/01) diz que o nome sai de uma lista pronta, que o "nome personalizado" é só interno e que quarto com reserva futura muda por mensagem na caixa de entrada da extranet: escolher um nome da lista com "banheira de hidromassagem". Nome e café estavam no "Aplique tudo" de 30/11 e ainda não aparecem na Booking.
 
 Frase de venda: "Suíte com banheira de hidromassagem privativa, nota 9,2 na Booking e café da manhã, a partir de R$ 548 de domingo a quinta." Não escrever "o melhor preço": dois hotéis cobram ~R$ 508.
 

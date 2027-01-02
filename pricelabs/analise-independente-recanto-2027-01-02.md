@@ -141,6 +141,13 @@ A ajuda da Booking (lida em 02/01) diz que o nome sai de uma lista pronta, que o
 
 Frase de venda: "Suíte com banheira de hidromassagem privativa, nota 9,2 na Booking e café da manhã, a partir de R$ 548 de domingo a quinta." Não escrever "o melhor preço": dois hotéis cobram ~R$ 508.
 
+**Correções de 02/01, 12:31, depois da leitura item a item na Booking:**
+- **Última hora:** em 03/01 as três ofertas de cada suíte cancelam de graça até 23h59 do dia da chegada. Pode ser o programa Smart Flex, em que a Booking estende o cancelamento, procura outro hóspede e pode pagar a noite perdida (não confirmado). Ver na extranet se está ligado antes de mudar qualquer política.
+- **Café:** já existe a oferta de R$ 548 com café e sem cancelamento grátis, e na última hora o café já sai pelo mesmo preço. O ganho vale só para reserva com 2 dias ou mais; as 7 a 20 noites da seção 6 devem ser otimistas. Não achei como limitar de domingo a quinta: vale para todas as datas.
+- **Pacote de R$ 596:** tirar só depois de conferir no site que o café entrou na tarifa flexível. Se o plano nasceu junto com o pacote, apagar um apaga o outro.
+- **Beds24:** o botão "Update at Booking.com" do conteúdo troca o que foi mudado à mão na extranet. Pode explicar os ajustes de 30/11 que não aparecem (hipótese).
+- **Criança:** o máximo de hóspedes precisa mudar na Booking e no Beds24 no mesmo dia.
+
 **b) WhatsApp.** Só quem reservou direto, pelo site ou pediu orçamento. Nunca contato que veio da Booking. Até 100 por dia e nada em post aberto. Lançar no Beds24 antes de confirmar. Quem recebeu o texto de R$ 500 de 01/01 precisa saber do preço novo.
 
 > Olá! Aqui é a Pousada Recanto dos Moinhos, em Campos do Jordão.
